@@ -429,6 +429,15 @@ const DEFAULT_BANANA_REWARD_RATE = 6.8;
 /** Bananas per dinar. Fifteen times the default is already implausible. */
 const MAX_BANANA_REWARD_RATE = 100;
 
+/**
+ * The most bananas one order can earn.
+ *
+ * «اجعل الحد الأقصى للنقاط التي يكسبها من الطلب 1,000,000 لكل طلب» — owner,
+ * 2026-11-20. At the default rate a 990,000-dinar Switch would mint about
+ * 6.7 million; it earns 1,000,000.
+ */
+export const MAX_BANANAS_PER_ORDER = 1_000_000;
+
 export function bananaRewardRate(settings: Record<string, unknown> | undefined): number {
   const usable = (value: unknown): number => {
     const n = toNumber(value);
@@ -1278,13 +1287,17 @@ export async function createOrderForUser(
 
   // Reward Banana Calculation (Safe)
   try {
-    const bananaEligible = items.every((item) => !["hardware", "device"].includes(item.kind));
+    /*
+      Every order earns, consoles included: «نينتندو سويتش بـ 990,000 يكسب
+      1,000,000 فقط» (owner, 2026-11-20). The per-order ceiling below is what
+      keeps a big purchase in bounds, so hardware no longer needs shutting out.
+    */
     /*
       Under maintenance a purchase earns no bananas: earning is half of the
       banana feature, and a balance that grows while it cannot be spent is a
       debt that lands all at once on the day it reopens.
     */
-    if (bananaEligible && order.paymentStatus === "paid" && !isUnderMaintenance("bananas")) {
+    if (order.paymentStatus === "paid" && !isUnderMaintenance("bananas")) {
       /*
         The rate the admin actually typed.
 
@@ -1325,7 +1338,10 @@ export async function createOrderForUser(
         reason: nobody paid for it.
       */
       const bananaBase = isWheelPrize ? finalItemsTotal : paidItemsTotal;
-      const bananaReward = Math.floor(bananaBase * rewardRate);
+      const bananaReward = Math.min(
+        Math.floor(bananaBase * rewardRate),
+        MAX_BANANAS_PER_ORDER,
+      );
 
       const existingReward = await d1First(
         `SELECT id FROM banana_ledger WHERE user_id = ? AND reference_id = ? AND type = 'reward'`,

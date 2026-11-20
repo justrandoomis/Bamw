@@ -243,7 +243,7 @@ describe("the bananas and the market", () => {
   it("mints no bananas on a purchase while the bananas are under maintenance", () => {
     const source = readFileSync(path.resolve(__dirname, "orders.server.ts"), "utf8");
     expect(source).toMatch(
-      /if \(bananaEligible && order\.paymentStatus === "paid" && !isUnderMaintenance\("bananas"\)\)/,
+      /if \(order\.paymentStatus === "paid" && !isUnderMaintenance\("bananas"\)\)/,
     );
   });
 });

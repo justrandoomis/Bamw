@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "motion/react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import React, { useState, useEffect, useMemo, Suspense, lazy } from "react";
 import { useStoreData } from "../hooks/useStoreData";
 import { tr, useTranslation } from "../i18n";
@@ -33,6 +33,8 @@ import { HomeGameZone } from "./HomeGameZone";
 import { StoreServices } from "./StoreServices";
 import { SectionErrorBoundary } from "./SectionErrorBoundary";
 import { isUnderMaintenance } from "@/lib/maintenance";
+import { usePromotions } from "@/hooks/usePromotions";
+import { PromoSlideView, isPromoSlide, promoSlides } from "./HomePromoSlides";
 
 preloadSound("hover");
 preloadSound("hover_s");
@@ -161,7 +163,22 @@ export default function HomeView({
   );
   const shows = (items: unknown[]) => shelvesLoading || items.length > 0;
 
-  const activeBanners = useMemo(() => banners.filter((b) => b && b.isActive !== false), [banners]);
+  /*
+    The shop's own two slides lead (3+1 offer, banana wheel), then the admin's
+    picture banners. Each of the two shows only while what it advertises is on.
+  */
+  const promotions = usePromotions();
+  const navigate = useNavigate();
+  const activeBanners = useMemo(
+    () => [
+      ...promoSlides({
+        buy3get1: promotions.buy3get1.enabled,
+        wheel: !isUnderMaintenance("roulette"),
+      }),
+      ...banners.filter((b) => b && b.isActive !== false),
+    ],
+    [banners, promotions.buy3get1.enabled],
+  );
 
   useEffect(() => {
     // Preload top game covers & 3D box assets on home load
@@ -278,6 +295,10 @@ export default function HomeView({
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.4, ease: "easeInOut" }}
                       onClick={() => {
+                        if (isPromoSlide(banner)) {
+                          void navigate({ to: banner.to });
+                          return;
+                        }
                         if (banner.targetUrl) {
                           try {
                             const opened = window.open(
@@ -296,7 +317,9 @@ export default function HomeView({
                         }
                       }}
                     >
-                      {banner.imageUrl && !isImgFailed ? (
+                      {isPromoSlide(banner) ? (
+                        <PromoSlideView slide={banner} repeat={promotions.buy3get1.repeat} />
+                      ) : banner.imageUrl && !isImgFailed ? (
                         <img
                           src={cdnImage(banner.imageUrl, { width: 1400 })}
                           alt="Hero"

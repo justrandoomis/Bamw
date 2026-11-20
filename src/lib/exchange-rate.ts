@@ -78,6 +78,9 @@ export function isDollarRechargeMethod(method: string | null | undefined): boole
  */
 const DOLLAR_AMOUNT_CEILING = 10_000;
 
+/** The deposit bonus is over (owner, 2026-11-20): every top-up credits exactly what was paid. */
+export const DEPOSIT_BONUS_PERCENT = 0;
+
 export interface RechargeCredit {
   /** Whole dinars the wallet receives. */
   credited: number;
@@ -88,7 +91,7 @@ export interface RechargeCredit {
 }
 
 /**
- * What the wallet receives for a top-up request: the eShop bonus applied, and
+ * What the wallet receives for a top-up request (no bonus any more), and
  * a dollar amount converted at the shop's rate — the figure the top-up sheet
  * promised. One function for the approval and for the card the reviewer sees,
  * so the two cannot disagree.
@@ -99,10 +102,14 @@ export function rechargeCredit(
   settings: Record<string, unknown> | null | undefined,
 ): RechargeCredit {
   const rate = resolveUsdIqdRate(settings);
-  const bonusPercent =
-    method === "eshop_card" && settings?.["nintendoBonusEnabled"] !== false
-      ? Number(settings?.["nintendoBonusPercent"] || 15)
-      : 0;
+  /*
+    «انهاء البونص على الإيداع ( لا مزيد من الأموال الإضافية )» — owner,
+    2026-11-20. A top-up credits what was paid and nothing more, whatever the
+    old `nintendoBonusEnabled` / `nintendoBonusPercent` settings still say.
+    The field stays on the result so the approval card and the Telegram line
+    keep reading it; it is always 0 now.
+  */
+  const bonusPercent = DEPOSIT_BONUS_PERCENT;
   const withBonus = amount * (1 + bonusPercent / 100);
   const dollars = isDollarRechargeMethod(method) && amount < DOLLAR_AMOUNT_CEILING;
   return {

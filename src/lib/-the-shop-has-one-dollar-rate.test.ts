@@ -38,10 +38,16 @@ describe("resolveUsdIqdRate", () => {
 describe("rechargeCredit", () => {
   const settings = { usdExchangeRate: 1500, nintendoBonusPercent: 15 };
 
-  it("converts an eShop card's dollars, bonus included, at the shop's rate", () => {
-    // $20 + 15% = $23 → 34,500 IQD; it used to credit 23.
+  it("converts an eShop card's dollars at the shop's rate, with no bonus any more", () => {
+    // The deposit bonus ended 2026-11-20: $20 → 30,000 IQD even with a 15% setting left behind.
     const credit = rechargeCredit("eshop_card", 20, settings);
-    expect(credit).toMatchObject({ credited: 34_500, dollars: true, bonusPercent: 15, rate: 1500 });
+    expect(credit).toMatchObject({ credited: 30_000, dollars: true, bonusPercent: 0, rate: 1500 });
+  });
+
+  it("gives no bonus even when the old setting still says it is on", () => {
+    expect(
+      rechargeCredit("eshop_card", 10, { ...settings, nintendoBonusEnabled: true }).credited,
+    ).toBe(15_000);
   });
 
   it("converts a crypto transfer without a bonus", () => {

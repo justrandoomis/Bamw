@@ -16,7 +16,7 @@ import BinanceTopUpSection from "@/components/BinanceTopUpSection";
 import { uploadFileWithProgress } from "@/lib/api";
 import { prepareImageForUpload } from "@/lib/imageForUpload";
 import { cn } from "@/lib/utils";
-import { resolveUsdIqdRate, usdToIqd } from "@/lib/exchange-rate";
+import { DEPOSIT_BONUS_PERCENT, resolveUsdIqdRate, usdToIqd } from "@/lib/exchange-rate";
 import {
   availableMethods,
   methodInfo,
@@ -80,8 +80,9 @@ export function TopUpModal({
   const [showQr, setShowQr] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const nintendoBonusEnabled = settings?.["nintendoBonusEnabled"] !== false;
-  const nintendoBonusPercent = Number(settings?.["nintendoBonusPercent"] || 15);
+  // The deposit bonus has ended (owner, 2026-11-20): the sheet promises no extra.
+  const nintendoBonusEnabled = DEPOSIT_BONUS_PERCENT > 0;
+  const nintendoBonusPercent = DEPOSIT_BONUS_PERCENT;
   // The shop's one dollar rate — the same number approval credits at.
   const usdIqdRate = resolveUsdIqdRate(settings);
 
@@ -435,7 +436,8 @@ export function TopUpModal({
                       </div>
                     </div>
                   )}
-                  {method === "crypto" && amountValue > 0 && (
+                  {(method === "crypto" || (method === "eshop_card" && !nintendoBonusEnabled)) &&
+                    amountValue > 0 && (
                     <p className="text-xs text-muted-foreground">
                       يُضاف إلى رصيدك ≈{" "}
                       <span className="font-bold text-foreground" dir="ltr">
