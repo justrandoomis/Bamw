@@ -10,7 +10,7 @@ import { playSound, preloadSound } from "../utils/audio";
 import { onlyPictured, squareCardFirst } from "@/lib/listingOrder";
 import { filterPurchasable } from "@/lib/purchasable";
 import { getProductCategory, isGameProduct } from "@/lib/productSection";
-import { productImageUrl } from "@/lib/productImages";
+import { productImageUrl, resolveProductImage } from "@/lib/productImages";
 import { listingPrice } from "@/lib/productPricing";
 import {
   CartridgeStrip,
@@ -208,12 +208,13 @@ export default function HomeView({
   /* Real covers for the drawn slides: the home page's own games, best first. */
   const promoCovers = useMemo(
     () =>
-      nintendoGames
-        .map((p) => productImageUrl(p, "listing"))
-        .filter((url) => Boolean(url) && !/placeholder/i.test(url))
+      adminProducts
+        .filter((p) => isGameProduct(p))
+        .map((p) => resolveProductImage(p, "listing"))
+        .filter((img) => Boolean(img.url) && !img.isPlaceholder)
         .slice(0, 8)
-        .map((url) => cdnImage(url, { width: 240 })),
-    [nintendoGames],
+        .map((img) => cdnImage(img.url, { width: 240 })),
+    [adminProducts],
   );
 
   const playHoverSound1 = () => playSound("hover_s", 0.8);
