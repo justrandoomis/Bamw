@@ -1,21 +1,27 @@
 /**
- * Two hero slides the shop draws itself, ahead of the admin's picture banners.
+ * The hero: two slides the shop draws itself.
  *
  *   «اضف بانر جديد يعرض اشتري 3 ألعاب واحصل على 1 مجانا ، والبانر 2 هو
  *    استبدال نقاط الموز بلعبة مثل العجلة» — owner, 2026-11-20.
  *   «the hero banner is suck for style and font fix it need motion graphic»
+ *   «remove old hero , and improve the motion graphic of the 2 banner
+ *    [ make images of games changes , and change the background ]»
  *
  * Motion graphics in markup, not pictures: real game covers from the shop's
- * own catalogue, real text (Cairo at its heaviest), and a short animation that
- * plays each time the slide comes round — the 3+1 cards fly in and the fourth
- * flips over free; the wheel spins, slows on a game and hands it over.
+ * own catalogue, real text (Cairo at its heaviest), and animation that keeps
+ * going while the slide is up —
+ *   - 3+1: the four cards flip to a new set of games every couple of seconds,
+ *     the fourth always the free one; behind them a slow colour field and the
+ *     free game's own cover, blurred, changing with it.
+ *   - Wheel: it spins, lands on a game, hands it over, and spins again with
+ *     new games on its wedges; behind it a night sky with turning light rays.
  *
  * Each slide disappears by itself when what it advertises is off: the 3+1
  * slide follows the offer's switch, the wheel slide the roulette's
- * maintenance line. Reduced motion shows the final frame, still.
+ * maintenance line. Reduced motion shows one still frame.
  */
-import { motion, useReducedMotion, type Transition } from "motion/react";
-import type { ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { tr } from "../i18n";
 import { BananaIcon } from "./Icons";
@@ -29,16 +35,16 @@ export interface PromoSlide {
   bgColor: string;
 }
 
-/** How long a drawn slide stays up: long enough for its animation to land. */
-export const PROMO_SLIDE_MS = 8000;
+/** How long a drawn slide stays up: three rounds of cards, two spins. */
+export const PROMO_SLIDE_MS = 9000;
 
 export function promoSlides(opts: { buy3get1: boolean; wheel: boolean }): PromoSlide[] {
   const slides: PromoSlide[] = [];
   if (opts.buy3get1) {
-    slides.push({ id: "promo-buy3get1", builtin: true, to: "/games", bgColor: "#7a0009" });
+    slides.push({ id: "promo-buy3get1", builtin: true, to: "/games", bgColor: "#2a0410" });
   }
   if (opts.wheel) {
-    slides.push({ id: "promo-banana-wheel", builtin: true, to: "/wheel", bgColor: "#120f07" });
+    slides.push({ id: "promo-banana-wheel", builtin: true, to: "/wheel", bgColor: "#0b0620" });
   }
   return slides;
 }
@@ -54,7 +60,7 @@ export function PromoSlideView({
 }: {
   slide: PromoSlide;
   repeat: boolean;
-  /** Small cover pictures of real games, best first. May be empty. */
+  /** Cover pictures of real games, already shuffled. May be empty. */
   covers: string[];
 }) {
   return slide.id === "promo-buy3get1" ? (
@@ -68,12 +74,39 @@ export function PromoSlideView({
 
 const EASE_OUT: Transition["ease"] = [0.16, 1, 0.3, 1];
 
-/* The mobile header sits over the hero, as on the default slide. */
+/*
+  The header floats over the top of the hero and the page's rounded panel
+  (with the slide dots) over the bottom, at every width. The content sits in
+  the space between, so neither ever covers it.
+*/
 const FRAME =
-  "relative w-full h-full overflow-hidden select-none flex items-center px-4 sm:px-12 pt-[calc(var(--header-h)+0.25rem)] sm:pt-0";
+  "relative w-full h-full overflow-hidden select-none flex items-center px-4 sm:px-12 pt-[calc(var(--header-h,56px)+0.25rem)] pb-9 sm:pb-14";
 
 const HEADLINE =
   "font-black leading-[1.08] tracking-tight text-[26px] min-[400px]:text-[30px] sm:text-5xl md:text-6xl";
+
+/** A counter that ticks every `ms` while the slide is up (never under reduced motion). */
+function useTicker(ms: number, still: boolean, firstAfter = ms): number {
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (still) return;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const first = setTimeout(() => {
+      setTick((t) => t + 1);
+      interval = setInterval(() => setTick((t) => t + 1), ms);
+    }, firstAfter);
+    return () => {
+      clearTimeout(first);
+      if (interval) clearInterval(interval);
+    };
+  }, [ms, still, firstAfter]);
+  return tick;
+}
+
+/** Cover `n` of the pool, wrapping; undefined when there is no pool. */
+function pick(covers: string[], n: number): string | undefined {
+  return covers.length ? covers[((n % covers.length) + covers.length) % covers.length] : undefined;
+}
 
 /** One line of a headline, rising out of a mask. */
 function Rise({
@@ -114,7 +147,17 @@ function Kicker({ children, still, tone }: { children: ReactNode; still: boolean
   );
 }
 
-function Cta({ children, delay, still, tone }: { children: ReactNode; delay: number; still: boolean; tone: string }) {
+function Cta({
+  children,
+  delay,
+  still,
+  tone,
+}: {
+  children: ReactNode;
+  delay: number;
+  still: boolean;
+  tone: string;
+}) {
   return (
     <motion.span
       className={`relative mt-2.5 inline-flex items-center overflow-hidden rounded-full px-4 py-1.5 text-xs font-black shadow-lg sm:mt-5 sm:px-7 sm:py-3 sm:text-base ${tone}`}
@@ -141,8 +184,8 @@ function Burst({ delay, still, color }: { delay: number; still: boolean; color: 
   if (still) return null;
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-0">
-      {Array.from({ length: 8 }, (_, i) => {
-        const angle = (i / 8) * Math.PI * 2;
+      {Array.from({ length: 10 }, (_, i) => {
+        const angle = (i / 10) * Math.PI * 2;
         return (
           <motion.span
             key={i}
@@ -150,8 +193,8 @@ function Burst({ delay, still, color }: { delay: number; still: boolean; color: 
             style={{ background: color, boxShadow: `0 0 8px ${color}` }}
             initial={{ x: 0, y: 0, opacity: 0, scale: 0.4 }}
             animate={{
-              x: Math.cos(angle) * 46,
-              y: Math.sin(angle) * 46,
+              x: Math.cos(angle) * 52,
+              y: Math.sin(angle) * 52,
               opacity: [0, 1, 0],
               scale: [0.4, 1.2, 0.6],
             }}
@@ -163,9 +206,15 @@ function Burst({ delay, still, color }: { delay: number; still: boolean; color: 
   );
 }
 
-function Cover({ src, label }: { src: string | undefined; label: string }) {
+function CoverImg({ src, label }: { src: string | undefined; label: string }) {
   return src ? (
-    <img src={src} alt="" className="h-full w-full object-cover" decoding="async" draggable={false} />
+    <img
+      src={src}
+      alt=""
+      className="h-full w-full object-cover"
+      decoding="async"
+      draggable={false}
+    />
   ) : (
     <span className="grid h-full w-full place-items-center text-2xl font-black text-white/90 sm:text-4xl">
       {label}
@@ -175,32 +224,82 @@ function Cover({ src, label }: { src: string | undefined; label: string }) {
 
 /* ─────────────────────────────── 3 + 1 ─────────────────────────────────── */
 
+const CARD_ROUND_MS = 2600;
+
+/** A soft colour blob drifting on its own loop. */
+function Blob({
+  className,
+  still,
+  path,
+  seconds,
+}: {
+  className: string;
+  still: boolean;
+  path: { x: string[]; y: string[] };
+  seconds: number;
+}) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={`pointer-events-none absolute rounded-full blur-3xl ${className}`}
+      animate={still ? undefined : { x: path.x, y: path.y, scale: [1, 1.15, 0.95, 1] }}
+      transition={{ duration: seconds, repeat: Infinity, ease: "easeInOut" }}
+    />
+  );
+}
+
 function Buy3Get1Slide({ repeat, covers }: { repeat: boolean; covers: string[] }) {
   const still = Boolean(useReducedMotion());
-  const cards = [0, 1, 2, 3];
+  // The first set lands with the entrance; later sets flip in every round.
+  const round = useTicker(CARD_ROUND_MS, still, 2400);
+  const setOf = (i: number) => pick(covers, round * 4 + i);
+  const featured = setOf(3);
 
   return (
-    <div
-      className={`${FRAME} bg-[radial-gradient(130%_150%_at_90%_0%,#ff3344_0%,#E60012_38%,#7a0009_100%)] text-white`}
-    >
-      {/* Halftone texture and a slow light sweep. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#fff_1px,transparent_1.4px)] [background-size:14px_14px] [mask-image:linear-gradient(to_left,black,transparent_70%)]"
-      />
-      {!still && (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-y-10 w-40 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent"
-          initial={{ left: "-30%" }}
-          animate={{ left: "130%" }}
-          transition={{ duration: 2.6, delay: 0.4, repeat: Infinity, repeatDelay: 2.2, ease: "easeInOut" }}
+    <div className={`${FRAME} bg-[#2a0410] text-white`}>
+      {/* Background: the free game's cover, huge and blurred, under a moving colour field. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <AnimatePresence initial={false}>
+          {featured && (
+            <motion.img
+              key={featured}
+              src={featured}
+              alt=""
+              className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.45 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2 }}
+            />
+          )}
+        </AnimatePresence>
+        <Blob
+          still={still}
+          seconds={11}
+          className="-start-20 -top-24 size-80 bg-[#E60012]/70"
+          path={{ x: ["0%", "25%", "-10%", "0%"], y: ["0%", "20%", "35%", "0%"] }}
         />
-      )}
+        <Blob
+          still={still}
+          seconds={13}
+          className="-bottom-32 end-1/4 size-96 bg-[#ff2d6f]/55"
+          path={{ x: ["0%", "-30%", "15%", "0%"], y: ["0%", "-25%", "-5%", "0%"] }}
+        />
+        <Blob
+          still={still}
+          seconds={9}
+          className="end-[-6rem] top-1/4 size-72 bg-[#ff8a00]/45"
+          path={{ x: ["0%", "-20%", "-35%", "0%"], y: ["0%", "15%", "-20%", "0%"] }}
+        />
+        {/* Darken toward the text so it always reads. */}
+        <div className="absolute inset-0 bg-gradient-to-l from-[#2a0410]/85 via-[#2a0410]/40 to-transparent" />
+        {/* Fine diagonal lines for texture. */}
+        <div className="absolute inset-0 opacity-[0.07] [background-image:repeating-linear-gradient(135deg,#fff_0_1px,transparent_1px_10px)]" />
+      </div>
 
       <div className="relative z-10 flex w-full items-center justify-between gap-3 sm:gap-10">
         <div className="min-w-0 max-w-[54%] sm:max-w-lg">
-          <Kicker still={still} tone="bg-white/20 text-white backdrop-blur">
+          <Kicker still={still} tone="bg-white/15 text-white ring-1 ring-white/25 backdrop-blur">
             <span className="size-1.5 rounded-full bg-[#FFE135]" />
             {tr("عرض الألعاب")}
           </Kicker>
@@ -208,7 +307,11 @@ function Buy3Get1Slide({ repeat, covers }: { repeat: boolean; covers: string[] }
             <Rise delay={0.15} still={still}>
               {tr("اشترِ")} <span className="text-[1.15em]">3</span> {tr("ألعاب")}
             </Rise>
-            <Rise delay={0.3} still={still} className="text-[#FFE135] drop-shadow-[0_3px_0_rgba(90,0,6,0.55)]">
+            <Rise
+              delay={0.3}
+              still={still}
+              className="text-[#FFE135] drop-shadow-[0_3px_0_rgba(90,0,6,0.55)]"
+            >
               {tr("والرابعة مجاناً")}
             </Rise>
           </h2>
@@ -225,78 +328,67 @@ function Buy3Get1Slide({ repeat, covers }: { repeat: boolean; covers: string[] }
           </Cta>
         </div>
 
-        {/* Four covers in a fan; the fourth flips over, free. */}
-        <div
-          aria-hidden="true"
-          className="relative flex shrink-0 items-end [perspective:700px]"
-          dir="ltr"
-        >
-          {cards.map((i) => {
+        {/* Four covers in a fan; every round they flip to new games, the fourth free. */}
+        <div aria-hidden="true" className="relative flex shrink-0 items-end [perspective:700px]" dir="ltr">
+          {[0, 1, 2, 3].map((i) => {
             const free = i === 3;
             const rot = (i - 1.5) * 6;
+            const src = setOf(i);
             return (
               <motion.div
                 key={i}
-                className={`relative -ml-3 h-[86px] w-[60px] overflow-hidden rounded-lg first:ml-0 sm:-ml-5 sm:h-[168px] sm:w-[116px] sm:rounded-xl md:h-[196px] md:w-[136px] ${
-                  free
-                    ? "z-10 bg-[#FFE135] ring-[3px] ring-[#FFE135]"
-                    : "bg-white/15 ring-2 ring-white/70"
+                className={`relative -ml-3 h-[86px] w-[60px] first:ml-0 sm:-ml-5 sm:h-[168px] sm:w-[116px] md:h-[180px] md:w-[124px] ${
+                  free ? "z-10" : ""
                 }`}
                 style={{ rotate: rot, y: Math.abs(i - 1.5) * 6 }}
-                initial={
-                  still
-                    ? false
-                    : free
-                      ? { rotateY: 90, opacity: 0, scale: 0.8 }
-                      : { y: -120, opacity: 0, rotate: rot - 25 }
-                }
-                animate={
-                  free
-                    ? {
-                        rotateY: 0,
-                        opacity: 1,
-                        scale: 1.06,
-                        boxShadow: still
-                          ? "0 0 28px rgba(255,225,53,0.7)"
-                          : [
-                              "0 0 0px rgba(255,225,53,0)",
-                              "0 0 34px rgba(255,225,53,0.9)",
-                              "0 0 16px rgba(255,225,53,0.5)",
-                            ],
-                      }
-                    : { y: Math.abs(i - 1.5) * 6, opacity: 1, rotate: rot }
-                }
-                transition={
-                  free
-                    ? {
-                        rotateY: { duration: 0.7, delay: 1.25, ease: EASE_OUT },
-                        opacity: { duration: 0.2, delay: 1.25 },
-                        scale: { type: "spring", stiffness: 260, damping: 14, delay: 1.25 },
-                        boxShadow: { duration: 1.6, delay: 1.6, repeat: Infinity, repeatType: "reverse" },
-                      }
-                    : { type: "spring", stiffness: 220, damping: 18, delay: 0.35 + i * 0.18 }
-                }
+                initial={still ? false : { y: -120, opacity: 0, rotate: rot - 25 }}
+                animate={{ y: Math.abs(i - 1.5) * 6, opacity: 1, rotate: rot, scale: free ? 1.06 : 1 }}
+                transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.35 + i * 0.18 }}
               >
-                <Cover src={covers[i]} label={String(i + 1)} />
-                {!free && (
-                  <span className="absolute bottom-1 left-1 grid size-4 place-items-center rounded-full bg-black/70 text-[9px] font-black sm:size-6 sm:text-xs">
-                    {i + 1}
-                  </span>
-                )}
-                {free && <span className="absolute inset-0 bg-[#FFE135]/20" />}
+                <div
+                  className={`relative h-full w-full overflow-hidden rounded-lg sm:rounded-xl [transform-style:preserve-3d] ${
+                    free
+                      ? "bg-[#FFE135] ring-[3px] ring-[#FFE135] shadow-[0_0_30px_rgba(255,225,53,0.75)]"
+                      : "bg-white/10 ring-2 ring-white/70 shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
+                  }`}
+                >
+                  <AnimatePresence initial={false} mode="popLayout">
+                    <motion.div
+                      key={`${round}-${src ?? i}`}
+                      className="absolute inset-0 [backface-visibility:hidden]"
+                      initial={{ rotateY: -90, opacity: 0.4 }}
+                      animate={{ rotateY: 0, opacity: 1 }}
+                      exit={{ rotateY: 90, opacity: 0.4 }}
+                      transition={{ duration: 0.45, delay: i * 0.09, ease: EASE_OUT }}
+                    >
+                      <CoverImg src={src} label={String(i + 1)} />
+                    </motion.div>
+                  </AnimatePresence>
+                  {!free && (
+                    <span className="absolute bottom-1 left-1 z-10 grid size-4 place-items-center rounded-full bg-black/70 text-[9px] font-black sm:size-6 sm:text-xs">
+                      {i + 1}
+                    </span>
+                  )}
+                </div>
               </motion.div>
             );
           })}
 
-          {/* The stamp lands on the fourth card. */}
+          {/* The stamp lands on the fourth card, and lands again on every new free game. */}
           <motion.span
+            key={still ? "stamp" : `stamp-${round}`}
             className="absolute -bottom-2 right-[-6px] z-20 rounded-md border-2 border-white bg-[#FFE135] px-1.5 py-0.5 text-[11px] font-black text-[#9a000c] shadow-[0_6px_14px_rgba(0,0,0,0.35)] sm:-bottom-3 sm:right-[-10px] sm:px-3 sm:py-1 sm:text-xl"
             initial={still ? false : { scale: 2.6, rotate: -28, opacity: 0 }}
             animate={{ scale: 1, rotate: -10, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 420, damping: 16, delay: 1.85 }}
+            transition={{
+              type: "spring",
+              stiffness: 420,
+              damping: 16,
+              delay: round === 0 ? 1.85 : 0.5,
+            }}
           >
             {tr("مجاناً")}
-            <Burst delay={1.9} still={still} color="#FFE135" />
+            <Burst delay={round === 0 ? 1.9 : 0.55} still={still} color="#FFE135" />
           </motion.span>
         </div>
       </div>
@@ -307,46 +399,64 @@ function Buy3Get1Slide({ repeat, covers }: { repeat: boolean; covers: string[] }
 /* ──────────────────────────── banana wheel ─────────────────────────────── */
 
 const WEDGES = 8;
-const WEDGE_COLORS = ["#FFE135", "#2b2410", "#FFB800", "#E60012"];
+const WEDGE_COLORS = ["#FFE135", "#3b1d7a", "#FFB800", "#E60012"];
 const WHEEL_GRADIENT = `conic-gradient(${Array.from({ length: WEDGES }, (_, i) => {
   const c = WEDGE_COLORS[i % WEDGE_COLORS.length];
   return `${c} ${(i * 360) / WEDGES}deg ${((i + 1) * 360) / WEDGES}deg`;
 }).join(",")})`;
 
-/* The wheel lands with wedge 0 under the pointer: whole turns plus the
-   half-wedge that centres it. */
-const LANDING = 360 * 4 + 360 / WEDGES / 2;
-const SPIN_DELAY = 0.55;
-const SPIN_SECONDS = 3.4;
-const WIN_AT = SPIN_DELAY + SPIN_SECONDS;
+const SPIN_SECONDS = 2.8;
+const HOLD_SECONDS = 1.5;
+const FIRST_SPIN_DELAY = 0.55;
+/* Landing wedges, one per spin, so each spin stops somewhere new. */
+const LANDINGS = [0, 3, 6, 1, 4, 7, 2, 5];
+
+/** The wheel's angle after spin `n`: three more turns, centring that spin's wedge under the pointer. */
+function wheelAngle(n: number): number {
+  const wedge = LANDINGS[n % LANDINGS.length]!;
+  const centre = (wedge + 0.5) * (360 / WEDGES);
+  return -(1080 * (n + 1) + centre);
+}
 
 function BananaWheelSlide({ covers }: { covers: string[] }) {
   const still = Boolean(useReducedMotion());
-  const prize = covers[0];
+  // Spin 0 starts with the slide; each later spin follows the last one's win.
+  const spin = useTicker(
+    (SPIN_SECONDS + HOLD_SECONDS) * 1000,
+    still,
+    (FIRST_SPIN_DELAY + SPIN_SECONDS + HOLD_SECONDS) * 1000,
+  );
+  // New games on the wedges for every spin.
+  const wedgeCover = (i: number) => pick(covers, spin * WEDGES + i);
+  const prize = wedgeCover(LANDINGS[spin % LANDINGS.length]!);
+  const spinDelay = spin === 0 ? FIRST_SPIN_DELAY : 0;
 
   return (
-    <div
-      className={`${FRAME} bg-[radial-gradient(120%_150%_at_20%_0%,#5a4700_0%,#241d06_42%,#0d0b05_100%)] text-white`}
-    >
-      {/* Bananas drifting up, behind everything. */}
+    <div className={`${FRAME} bg-[#0b0620] text-white`}>
+      {/* Background: a night sky, turning light rays behind the wheel, and twinkling lights. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {[8, 26, 47, 63, 81, 92].map((left, i) => (
+        <div className="absolute inset-0 bg-[radial-gradient(90%_120%_at_18%_50%,#3b1d7a_0%,#1a0b3d_45%,#0b0620_100%)]" />
+        <motion.div
+          className="absolute left-[18%] top-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30 [background:repeating-conic-gradient(from_0deg,rgba(255,225,53,0.55)_0deg_6deg,transparent_6deg_22deg)] [mask-image:radial-gradient(closest-side,black,transparent)]"
+          animate={still ? undefined : { rotate: 360 }}
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+        />
+        {Array.from({ length: 18 }, (_, i) => (
           <motion.span
-            key={left}
-            className="absolute bottom-[-30px] text-[#FFE135] opacity-30"
-            style={{ left: `${left}%` }}
-            initial={still ? false : { y: 0, rotate: i * 30 }}
-            animate={still ? undefined : { y: -420, rotate: i * 30 + 180 }}
-            transition={{ duration: 7 + (i % 3), delay: i * 0.7, repeat: Infinity, ease: "linear" }}
-          >
-            <BananaIcon className="size-5 sm:size-8" />
-          </motion.span>
+            key={i}
+            className="absolute size-1 rounded-full bg-[#FFE9A0] shadow-[0_0_6px_#FFE135]"
+            style={{ left: `${(i * 53) % 100}%`, top: `${(i * 37 + 11) % 100}%` }}
+            animate={still ? undefined : { opacity: [0.15, 1, 0.15], scale: [0.6, 1.3, 0.6] }}
+            transition={{ duration: 2 + (i % 4) * 0.6, delay: (i % 6) * 0.4, repeat: Infinity }}
+          />
         ))}
+        {/* Darken toward the text so it always reads. */}
+        <div className="absolute inset-0 bg-gradient-to-l from-[#0b0620]/80 via-transparent to-transparent" />
       </div>
 
       <div className="relative z-10 flex w-full items-center justify-between gap-3 sm:gap-10">
         <div className="min-w-0 max-w-[54%] sm:max-w-lg">
-          <Kicker still={still} tone="bg-[#FFE135] text-[#241d06]">
+          <Kicker still={still} tone="bg-[#FFE135] text-[#1a0b3d]">
             <BananaIcon className="size-3 sm:size-3.5" />
             {tr("نقاط الموز")}
           </Kicker>
@@ -370,50 +480,81 @@ function BananaWheelSlide({ covers }: { covers: string[] }) {
           >
             {tr("تذاكر العجلة بالموز · كل دورة فرصة للعبة")}
           </motion.p>
-          <Cta delay={0.8} still={still} tone="bg-[#FFE135] text-[#241d06]">
+          <Cta delay={0.8} still={still} tone="bg-[#FFE135] text-[#1a0b3d]">
             {tr("دوّر العجلة")}
           </Cta>
         </div>
 
         <div aria-hidden="true" className="relative shrink-0">
-          {/* Glow under the wheel. */}
-          <div className="absolute inset-[-14%] rounded-full bg-[#FFE135]/25 blur-2xl" />
+          {/* Lights around the rim, chasing. */}
+          <div className="absolute inset-[-10px] rounded-full sm:inset-[-16px]">
+            {Array.from({ length: 16 }, (_, i) => {
+              const a = (i / 16) * 360;
+              return (
+                <motion.span
+                  key={i}
+                  className="absolute size-1.5 rounded-full bg-[#FFE135] shadow-[0_0_8px_#FFE135] sm:size-2.5"
+                  style={{
+                    left: `${50 + 50 * Math.sin((a * Math.PI) / 180)}%`,
+                    top: `${50 - 50 * Math.cos((a * Math.PI) / 180)}%`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                  animate={still ? undefined : { opacity: [0.25, 1, 0.25] }}
+                  transition={{ duration: 0.9, delay: (i % 4) * 0.22, repeat: Infinity }}
+                />
+              );
+            })}
+          </div>
 
           {/* The pointer ticks while the wheel turns. */}
           <motion.div
+            key={still ? "pointer" : `pointer-${spin}`}
             className="absolute -top-2 left-1/2 z-20 -translate-x-1/2 origin-top sm:-top-3"
             initial={false}
             animate={still ? undefined : { rotate: [0, -14, 0, -10, 0, -6, 0] }}
-            transition={{ duration: SPIN_SECONDS, delay: SPIN_DELAY, ease: "easeOut" }}
+            transition={{ duration: SPIN_SECONDS, delay: spinDelay, ease: "easeOut" }}
           >
             <div className="h-0 w-0 border-x-[9px] border-t-[16px] border-x-transparent border-t-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)] sm:border-x-[13px] sm:border-t-[24px]" />
           </motion.div>
 
           <motion.div
-            className="relative size-[118px] rounded-full border-[3px] border-white shadow-[0_10px_40px_rgba(0,0,0,0.5)] sm:size-[210px] sm:border-[6px] md:size-[240px]"
+            className="relative size-[118px] rounded-full border-[3px] border-white shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_60px_rgba(255,225,53,0.25)] sm:size-[200px] sm:border-[6px] md:size-[220px]"
             style={{ background: WHEEL_GRADIENT }}
             initial={still ? false : { rotate: 0 }}
-            animate={{ rotate: -LANDING }}
-            transition={{ duration: SPIN_SECONDS, delay: SPIN_DELAY, ease: [0.12, 0.75, 0.2, 1] }}
+            animate={{ rotate: wheelAngle(spin) }}
+            transition={{ duration: SPIN_SECONDS, delay: spinDelay, ease: [0.12, 0.75, 0.2, 1] }}
           >
-            {/* A game cover on every wedge. */}
+            {/* A game cover on every wedge; a new set each spin. */}
             {Array.from({ length: WEDGES }, (_, i) => {
               const angle = (i + 0.5) * (360 / WEDGES);
+              const src = wedgeCover(i);
               return (
                 <span
                   key={i}
-                  className="absolute left-1/2 top-1/2 size-[22px] overflow-hidden rounded-md ring-2 ring-white/80 sm:size-[40px] sm:rounded-lg"
+                  className="absolute left-1/2 top-1/2 size-[22px] overflow-hidden rounded-md bg-white/20 ring-2 ring-white/80 sm:size-[40px] sm:rounded-lg"
                   style={{
                     transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-140%) rotate(${-angle}deg)`,
                   }}
                 >
-                  {covers[i] ? (
-                    <img src={covers[i]} alt="" className="h-full w-full object-cover" draggable={false} />
-                  ) : (
-                    <span className="grid h-full w-full place-items-center bg-white/20">
-                      <BananaIcon className="size-3 sm:size-5" />
-                    </span>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {src ? (
+                      <motion.img
+                        key={src}
+                        src={src}
+                        alt=""
+                        className="absolute inset-0 h-full w-full object-cover"
+                        draggable={false}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.35 }}
+                      />
+                    ) : (
+                      <span className="grid h-full w-full place-items-center text-[#FFE135]">
+                        <BananaIcon className="size-3 sm:size-5" />
+                      </span>
+                    )}
+                  </AnimatePresence>
                 </span>
               );
             })}
@@ -422,21 +563,30 @@ function BananaWheelSlide({ covers }: { covers: string[] }) {
             </span>
           </motion.div>
 
-          {/* The win: the landed game pops out with its tag. */}
-          <motion.div
-            className="absolute -left-1 top-[58%] z-30 -translate-y-1/2 sm:-left-6"
-            initial={still ? false : { scale: 0, opacity: 0, rotate: -20 }}
-            animate={{ scale: 1, opacity: 1, rotate: -8 }}
-            transition={{ type: "spring", stiffness: 300, damping: 14, delay: still ? 0 : WIN_AT }}
-          >
-            <div className="relative h-[62px] w-[44px] overflow-hidden rounded-lg bg-white/20 ring-[3px] ring-[#FFE135] shadow-[0_0_30px_rgba(255,225,53,0.8)] sm:h-[110px] sm:w-[78px] sm:rounded-xl">
-              <Cover src={prize} label="🎮" />
-            </div>
-            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#E60012] px-1.5 py-0.5 text-[9px] font-black text-white shadow sm:-bottom-3 sm:px-3 sm:text-sm">
-              {tr("ربحت!")}
-            </span>
-            <Burst delay={WIN_AT + 0.05} still={still} color="#FFE135" />
-          </motion.div>
+          {/* The win: this spin's game pops out with its tag. */}
+          <AnimatePresence>
+            <motion.div
+              key={still ? "win" : `win-${spin}`}
+              className="absolute -left-1 top-[58%] z-30 -translate-y-1/2 sm:-left-6"
+              initial={still ? false : { scale: 0, opacity: 0, rotate: -20 }}
+              animate={{ scale: 1, opacity: 1, rotate: -8 }}
+              exit={{ scale: 0.4, opacity: 0, transition: { duration: 0.25 } }}
+              transition={{
+                type: "spring",
+                stiffness: 300,
+                damping: 14,
+                delay: still ? 0 : spinDelay + SPIN_SECONDS,
+              }}
+            >
+              <div className="relative h-[62px] w-[44px] overflow-hidden rounded-lg bg-white/20 ring-[3px] ring-[#FFE135] shadow-[0_0_30px_rgba(255,225,53,0.8)] sm:h-[110px] sm:w-[78px] sm:rounded-xl">
+                <CoverImg src={prize} label="🎮" />
+              </div>
+              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#E60012] px-1.5 py-0.5 text-[9px] font-black text-white shadow sm:-bottom-3 sm:px-3 sm:text-sm">
+                {tr("ربحت!")}
+              </span>
+              <Burst delay={spinDelay + SPIN_SECONDS + 0.05} still={still} color="#FFE135" />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

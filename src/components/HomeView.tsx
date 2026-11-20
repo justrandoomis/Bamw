@@ -164,21 +164,20 @@ export default function HomeView({
   const shows = (items: unknown[]) => shelvesLoading || items.length > 0;
 
   /*
-    The shop's own two slides lead (3+1 offer, banana wheel), then the admin's
-    picture banners. Each of the two shows only while what it advertises is on.
+    The hero is the shop's own two drawn slides (3+1 offer, banana wheel).
+    «remove old hero» — owner, 2026-11-20: the admin's picture banners no
+    longer show beside them. They come back only if both drawn slides are
+    switched off, so the hero is never empty.
   */
   const promotions = usePromotions();
   const navigate = useNavigate();
-  const activeBanners = useMemo(
-    () => [
-      ...promoSlides({
-        buy3get1: promotions.buy3get1.enabled,
-        wheel: !isUnderMaintenance("roulette"),
-      }),
-      ...banners.filter((b) => b && b.isActive !== false),
-    ],
-    [banners, promotions.buy3get1.enabled],
-  );
+  const activeBanners = useMemo(() => {
+    const drawn = promoSlides({
+      buy3get1: promotions.buy3get1.enabled,
+      wheel: !isUnderMaintenance("roulette"),
+    });
+    return drawn.length > 0 ? drawn : banners.filter((b) => b && b.isActive !== false);
+  }, [banners, promotions.buy3get1.enabled]);
 
   useEffect(() => {
     // Preload top game covers & 3D box assets on home load
@@ -205,17 +204,36 @@ export default function HomeView({
     return () => clearTimeout(timer);
   }, [activeBanners.length, currentBannerIndex, currentIsPromo]);
 
-  /* Real covers for the drawn slides: the home page's own games, best first. */
-  const promoCovers = useMemo(
-    () =>
-      adminProducts
-        .filter((p) => isGameProduct(p))
-        .map((p) => resolveNintendoImageUrl(p, "listing-card"))
-        .filter((url) => Boolean(url) && !/placeholder/i.test(url))
-        .slice(0, 8)
-        .map((url) => cdnImage(url, { width: 240 })),
-    [adminProducts],
-  );
+  /*
+    Real covers for the drawn slides, which keep changing them: a pool of
+    distinct games (one per title, so two editions never sit side by side),
+    taken from the best forty and shuffled once per visit.
+  */
+  const promoCovers = useMemo(() => {
+    const seenTitle = new Set<string>();
+    const seenUrl = new Set<string>();
+    const pool: string[] = [];
+    for (const p of adminProducts) {
+      if (pool.length >= 40) break;
+      if (!isGameProduct(p)) continue;
+      const url = resolveNintendoImageUrl(p, "listing-card");
+      if (!url || /placeholder/i.test(url) || seenUrl.has(url)) continue;
+      const title = String(p.titleEn || p.title || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\u0600-\u06ff]+/g, " ")
+        .replace(/\b(deluxe|edition|nintendo switch 2|switch 2|remastered)\b/g, "")
+        .trim();
+      if (title && seenTitle.has(title)) continue;
+      seenUrl.add(url);
+      if (title) seenTitle.add(title);
+      pool.push(cdnImage(url, { width: 240 }));
+    }
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j]!, pool[i]!];
+    }
+    return pool.slice(0, 24);
+  }, [adminProducts]);
 
   const playHoverSound1 = () => playSound("hover_s", 0.8);
   const playHoverSound2 = () => playSound("hover", 0.8);
@@ -285,7 +303,7 @@ export default function HomeView({
 
       {/* Hero Banner Section */}
       <SectionErrorBoundary sectionName="HeroBanner" fallback={defaultHeroFallback}>
-        <div className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[220px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
+        <div className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[270px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
           {!isClient || (isPending && !hasProducts) ? (
             <div className="w-full h-full bg-[var(--surface)] animate-pulse animate-skeleton-shimmer" />
           ) : activeBanners.length > 0 ? (
