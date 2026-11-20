@@ -10,7 +10,7 @@ import { playSound, preloadSound } from "../utils/audio";
 import { onlyPictured, squareCardFirst } from "@/lib/listingOrder";
 import { filterPurchasable } from "@/lib/purchasable";
 import { getProductCategory, isGameProduct } from "@/lib/productSection";
-import { productImageUrl, resolveProductImage } from "@/lib/productImages";
+import { productImageUrl } from "@/lib/productImages";
 import { listingPrice } from "@/lib/productPricing";
 import {
   CartridgeStrip,
@@ -210,10 +210,10 @@ export default function HomeView({
     () =>
       adminProducts
         .filter((p) => isGameProduct(p))
-        .map((p) => resolveProductImage(p, "listing"))
-        .filter((img) => Boolean(img.url) && !img.isPlaceholder)
+        .map((p) => resolveNintendoImageUrl(p, "listing-card"))
+        .filter((url) => Boolean(url) && !/placeholder/i.test(url))
         .slice(0, 8)
-        .map((img) => cdnImage(img.url, { width: 240 })),
+        .map((url) => cdnImage(url, { width: 240 })),
     [adminProducts],
   );
 
