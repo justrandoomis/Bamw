@@ -1,5 +1,8 @@
 # The games database loader's run-once token (scripts/games-db-load.mjs).
 #
+# Third load, 2026-11-20: the owner asked for the newest games (Nintendo's
+# index now lists about 230 more titles than on 2026-11-05).
+#
 # Second load, 2026-11-05, for the owner's «every game should be full in
 # information»: every title again with the rest of Nintendo's facts (play
 # modes, local and online players, Nintendo Switch Online, cloud saves, the
@@ -12,4 +15,4 @@
 # twice. To run again, replace the line below with a NEW token (letters,
 # digits, dots, dashes or underscores, 6 to 80 characters) and push; a later
 # run writes only the titles that changed. Remove the line to go back to dry.
-2026-11-05-games-db-details-1
+2026-11-20-games-db-load-1
