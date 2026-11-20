@@ -663,6 +663,14 @@ export const Route = createFileRoute("/api/admin/orders")({
                 console.error("[cancel_order:saveOrder_err]", saveErr);
               }
 
+              /* Nor does it keep the bananas it earned at checkout. */
+              try {
+                const { reverseOrderBananaReward } = await import("@/lib/orders.server");
+                await reverseOrderBananaReward(String(order.userId ?? ""), String(order.id));
+              } catch (bananaErr) {
+                console.error("[cancel_order:banana_reversal_err]", bananaErr);
+              }
+
               /*
                 A cancelled order earns nobody a referral reward.
 

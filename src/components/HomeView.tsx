@@ -34,7 +34,7 @@ import { StoreServices } from "./StoreServices";
 import { SectionErrorBoundary } from "./SectionErrorBoundary";
 import { isUnderMaintenance } from "@/lib/maintenance";
 import { usePromotions } from "@/hooks/usePromotions";
-import { PromoSlideView, isPromoSlide, promoSlides } from "./HomePromoSlides";
+import { PROMO_SLIDE_MS, PromoSlideView, isPromoSlide, promoSlides } from "./HomePromoSlides";
 
 preloadSound("hover");
 preloadSound("hover_s");
@@ -194,13 +194,27 @@ export default function HomeView({
     });
   }, [adminProducts, activeBanners]);
 
+  /* A drawn slide stays up long enough for its animation to land. */
+  const currentIsPromo = isPromoSlide(activeBanners[currentBannerIndex]);
   useEffect(() => {
     if (activeBanners.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentBannerIndex((prev) => (prev + 1) % activeBanners.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [activeBanners.length]);
+    const timer = setTimeout(
+      () => setCurrentBannerIndex((prev) => (prev + 1) % activeBanners.length),
+      currentIsPromo ? PROMO_SLIDE_MS : 5000,
+    );
+    return () => clearTimeout(timer);
+  }, [activeBanners.length, currentBannerIndex, currentIsPromo]);
+
+  /* Real covers for the drawn slides: the home page's own games, best first. */
+  const promoCovers = useMemo(
+    () =>
+      nintendoGames
+        .map((p) => productImageUrl(p, "listing"))
+        .filter((url) => Boolean(url) && !/placeholder/i.test(url))
+        .slice(0, 8)
+        .map((url) => cdnImage(url, { width: 240 })),
+    [nintendoGames],
+  );
 
   const playHoverSound1 = () => playSound("hover_s", 0.8);
   const playHoverSound2 = () => playSound("hover", 0.8);
@@ -318,7 +332,11 @@ export default function HomeView({
                       }}
                     >
                       {isPromoSlide(banner) ? (
-                        <PromoSlideView slide={banner} repeat={promotions.buy3get1.repeat} />
+                        <PromoSlideView
+                          slide={banner}
+                          repeat={promotions.buy3get1.repeat}
+                          covers={promoCovers}
+                        />
                       ) : banner.imageUrl && !isImgFailed ? (
                         <img
                           src={cdnImage(banner.imageUrl, { width: 1400 })}

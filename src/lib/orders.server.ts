@@ -455,6 +455,54 @@ export function bananaRewardRate(settings: Record<string, unknown> | undefined):
   );
 }
 
+/**
+ * Takes back the bananas an order earned when the order is cancelled.
+ *
+ * An admin cancel refunds the wallet; the bananas minted at checkout stayed,
+ * so a cancelled order still paid out its reward. With consoles earning up to
+ * the 1,000,000 ceiling that is a real leak. The reversal is one ledger row
+ * per order ('adjustment', reference 'order_cancel'), so a second cancel finds
+ * it and does nothing; it never takes more than the member still holds.
+ */
+export async function reverseOrderBananaReward(
+  userId: string,
+  orderId: string,
+): Promise<number> {
+  if (!userId || !orderId) return 0;
+  const reward = await d1First<{ amount: number }>(
+    `SELECT amount FROM banana_ledger WHERE user_id = ? AND reference_id = ? AND type = 'reward' LIMIT 1`,
+    userId,
+    orderId,
+  );
+  const earned = Math.floor(Number(reward?.amount ?? 0));
+  if (!(earned > 0)) return 0;
+  const already = await d1First<{ id: string }>(
+    `SELECT id FROM banana_ledger WHERE user_id = ? AND reference_id = ? AND type = 'adjustment' AND reference_type = 'order_cancel' LIMIT 1`,
+    userId,
+    orderId,
+  );
+  if (already) return 0;
+  const row = await d1First<{ banana_balance: number }>(
+    `SELECT banana_balance FROM users WHERE id = ? LIMIT 1`,
+    userId,
+  );
+  const before = Math.max(0, Math.floor(Number(row?.banana_balance ?? 0)));
+  const take = Math.min(earned, before);
+  if (take <= 0) return 0;
+  await d1Batch([
+    {
+      sql: `UPDATE users SET banana_balance = banana_balance - ? WHERE id = ? AND banana_balance >= ?`,
+      params: [take, userId, take],
+    },
+    {
+      sql: `INSERT INTO banana_ledger (id, user_id, amount, type, direction, balance_before, balance_after, reference_type, reference_id, created_at)
+            SELECT ?, ?, ?, 'adjustment', 'out', ?, ?, 'order_cancel', ?, ? WHERE changes() = 1`,
+      params: [randomId("blg"), userId, take, before, before - take, orderId, new Date().toISOString()],
+    },
+  ]);
+  return take;
+}
+
 export async function createOrderForUser(
   user: User,
   lines: CheckoutLine[],
