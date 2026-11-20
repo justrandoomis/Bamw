@@ -57,10 +57,12 @@ export function joinShared<T>(shared: Promise<T>, options: SharedWaitOptions<T>)
   if (fulfilled.has(shared)) return shared;
   return new Promise<T>((resolve, reject) => {
     let finished = false;
-    const timer = setTimeout(() => {
-      if (finished) return;
-      finished = true;
-      console.warn("[shared-wait:abandoned]", { label: options.label, waitedMs: options.waitMs });
+    const restartHere = (why: string, waitedMs?: number) => {
+      console.warn("[shared-wait:abandoned]", {
+        label: options.label,
+        why,
+        ...(waitedMs ? { waitedMs } : {}),
+      });
       let next: Promise<T>;
       try {
         next = options.restart();
@@ -69,6 +71,11 @@ export function joinShared<T>(shared: Promise<T>, options: SharedWaitOptions<T>)
         return;
       }
       next.then(resolve, reject);
+    };
+    const timer = setTimeout(() => {
+      if (finished) return;
+      finished = true;
+      restartHere("timeout", options.waitMs);
     }, options.waitMs);
     shared.then(
       (value) => {
@@ -81,10 +88,29 @@ export function joinShared<T>(shared: Promise<T>, options: SharedWaitOptions<T>)
         if (finished) return;
         finished = true;
         clearTimeout(timer);
+        /*
+          The same abandonment, reported instead of left pending. Since the
+          handle_cross_request_promise_resolution compatibility behaviour, a
+          joiner whose shared promise belongs to a request that has ended is
+          rejected at once with "This promise was created by a request that has
+          since ended…". Passing that on failed /api/data with a 500 on every
+          request that joined a dead load (seen 2026-11-20). It is the case the
+          timer exists for, so it gets the timer's answer: start again here.
+        */
+        if (isCrossRequestRejection(error)) {
+          restartHere("cross-request promise");
+          return;
+        }
         reject(error);
       },
     );
   });
+}
+
+/** The runtime's refusal to settle a promise owned by a request that has ended. */
+export function isCrossRequestRejection(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  return /created by a request that has since ended|cross[_ -]request[_ ]promise/i.test(message);
 }
 
 /*

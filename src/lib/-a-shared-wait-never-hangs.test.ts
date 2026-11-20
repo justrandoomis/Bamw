@@ -58,6 +58,22 @@ describe("joinShared", () => {
     expect(restart).not.toHaveBeenCalled();
   });
 
+  it("starts the work itself when the runtime rejects a promise from an ended request", async () => {
+    // Workers (handle_cross_request_promise_resolution): joining a load owned by
+    // a request that has ended rejects at once instead of hanging. 2026-11-20:
+    // that rejection reached /api/data as a 500 on most requests.
+    const shared = Promise.reject(
+      new Error(
+        "This promise was created by a request that has since ended, so it can never settle.",
+      ),
+    );
+    const restart = vi.fn(async () => "own");
+
+    const joined = joinShared(shared, { label: "t", waitMs: 5_000, restart });
+    await expect(joined).resolves.toBe("own");
+    expect(restart).toHaveBeenCalledTimes(1);
+  });
+
   it("does not restart after the shared work already answered", async () => {
     const shared = trackShared(Promise.resolve("done"));
     await shared;
