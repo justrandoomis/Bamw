@@ -10,10 +10,7 @@ import {
   deactivateGameDevicePerformance,
   syncGameDevicePerformance,
 } from "@/lib/devicePerformance.server";
-import {
-  normalizeGameDevicePerformance,
-  validateGameDevicePerformance,
-} from "@/lib/devicePerformance";
+import { normalizeGameDevicePerformance } from "@/lib/devicePerformance";
 import { releaseProductIdentity } from "@/lib/product-identity.server";
 import { resolveCategoryType } from "@/lib/productSection";
 
@@ -144,28 +141,11 @@ export const Route = createFileRoute("/api/admin/products/$productId")({
           productToSave = normalizeProductCompareAtPrices(productToSave);
           if (Array.isArray(productToSave.types)) productToSave.variants = productToSave.types;
 
-          if (productSection(productToSave, currentStore.categories || []) === "game") {
-            /*
-              `allowUnstarted` — this is an admin editing a product that already
-              exists. A supplier listing that is still a name and a price has no
-              performance table because nobody has written one, and refusing the
-              save meant a misspelt title could never be corrected.
-            */
-            const performanceIssues = validateGameDevicePerformance(
-              productToSave as Record<string, unknown>,
-              { allowUnstarted: true },
-            ).filter((i) => i.severity === "error");
-            if (performanceIssues.length) {
-              return json(
-                {
-                  error: performanceIssues.map((issue) => issue.message).join("\n"),
-                  code: "DEVICE_PERFORMANCE_REQUIRED",
-                  issues: performanceIssues,
-                },
-                { status: 400 },
-              );
-            }
-          }
+          /*
+            Device performance is not required to save a game (owner's ruling,
+            2026-11-21): the table is filled in on its own tab when the facts
+            are known. Imports stay strict — see gameImportParser.
+          */
 
           try {
             productToSave = await autoTranslateProduct(productToSave);

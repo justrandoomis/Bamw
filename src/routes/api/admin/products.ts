@@ -41,10 +41,7 @@ import {
   deactivateGameDevicePerformance,
   syncGameDevicePerformance,
 } from "@/lib/devicePerformance.server";
-import {
-  normalizeGameDevicePerformance,
-  validateGameDevicePerformance,
-} from "@/lib/devicePerformance";
+import { normalizeGameDevicePerformance } from "@/lib/devicePerformance";
 import { categoryFilterAliases, resolveCategoryType } from "@/lib/productSection";
 import { sanitizeSlug, uniqueSlug } from "@/lib/productSlug";
 import { checkPublishable, isPublishing } from "@/lib/publishGate";
@@ -61,15 +58,6 @@ function productSection(product: Partial<Product>, categories: Record<string, un
     String(product.kind || ""),
     String(product.schemaId || ""),
   );
-}
-
-function performanceValidation(product: Partial<Product>, categories: Record<string, unknown>[]) {
-  return productSection(product, categories) === "game"
-    ? validateGameDevicePerformance(product as Record<string, unknown>, {
-        // An admin saving from the panel, not an import. See the option's note.
-        allowUnstarted: true,
-      }).filter((issue) => issue.severity === "error")
-    : [];
 }
 
 function hardwareProducts(products: Product[], categories: Record<string, unknown>[]) {
@@ -505,20 +493,11 @@ export const Route = createFileRoute("/api/admin/products")({
             );
           }
 
-          const performanceIssues = performanceValidation(
-            productToSave,
-            currentStore.categories || [],
-          );
-          if (performanceIssues.length) {
-            return json(
-              {
-                error: performanceIssues.map((issue) => issue.message).join("\n"),
-                code: "DEVICE_PERFORMANCE_REQUIRED",
-                issues: performanceIssues,
-              },
-              { status: 400 },
-            );
-          }
+          /*
+            Device performance is not required to save a game (owner's ruling,
+            2026-11-21): the table is filled in on its own tab when the facts
+            are known. Imports stay strict — see gameImportParser.
+          */
 
           // 8. Auto-translate ONLY this single product
           try {
@@ -951,20 +930,11 @@ export const Route = createFileRoute("/api/admin/products")({
             payload.isHidden === true,
           );
 
-          const performanceIssues = performanceValidation(
-            productToSave,
-            currentStore.categories || [],
-          );
-          if (performanceIssues.length) {
-            return json(
-              {
-                error: performanceIssues.map((issue) => issue.message).join("\n"),
-                code: "DEVICE_PERFORMANCE_REQUIRED",
-                issues: performanceIssues,
-              },
-              { status: 400 },
-            );
-          }
+          /*
+            Device performance is not required to save a game (owner's ruling,
+            2026-11-21): the table is filled in on its own tab when the facts
+            are known. Imports stay strict — see gameImportParser.
+          */
 
           /*
             The publication floor.

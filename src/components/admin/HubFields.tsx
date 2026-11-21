@@ -24,35 +24,76 @@ async function uploadImage(file: File): Promise<string> {
 export default function HubFields({
   formData,
   onChange,
+  omitKeys = [],
+  omitGroups = [],
 }: {
   formData: Form;
   onChange: (field: string, value: unknown) => void;
+  /** Keys the surrounding editor already shows; one field, one input. */
+  omitKeys?: string[];
+  /** Whole groups the shop does not use. Their stored values are kept. */
+  omitGroups?: string[];
 }) {
-  const [active, setActive] = useState(HUB_GROUPS[0]?.id ?? "");
-  const group = HUB_GROUPS.find((g) => g.id === active) ?? HUB_GROUPS[0];
+  const groups = HUB_GROUPS.filter((g) => !omitGroups.includes(g.id))
+    .map((g) => ({
+      ...g,
+      fields: g.fields.filter((f) => !omitKeys.includes(f.key)),
+    }))
+    .filter((g) => g.fields.length > 0);
+  const [active, setActive] = useState(groups[0]?.id ?? "");
+  const group = groups.find((g) => g.id === active) ?? groups[0];
+
+  /* How many of a group's fields hold something — shown on its chip, so the
+     groups still empty are visible without opening each one. */
+  const filled = (fields: FieldDef[]) =>
+    fields.filter((f) => {
+      const v = formData[f.key];
+      if (Array.isArray(v)) return v.length > 0;
+      if (typeof v === "boolean") return v;
+      return v !== undefined && v !== null && String(v).trim() !== "";
+    }).length;
 
   return (
-    <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-      <div className="border-b pb-2 mb-2">
-        <h2 className="text-lg font-bold">تفاصيل صفحة اللعبة</h2>
+    <div className="space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+      <div>
+        <h2 className="text-[15px] font-bold">تفاصيل صفحة اللعبة</h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          ما يظهر في أقسام صفحة اللعبة. الرقم على كل قسم = الحقول المعبأة منه.
+        </p>
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        {HUB_GROUPS.map((g) => (
-          <button
-            key={g.id}
-            type="button"
-            onClick={() => setActive(g.id)}
-            className={cn(
-              "rounded-full px-3 py-1.5 text-xs font-bold transition-colors",
-              g.id === active
-                ? "bg-black text-white"
-                : "bg-muted text-muted-foreground hover:bg-border",
-            )}
-          >
-            {g.label}
-          </button>
-        ))}
+        {groups.map((g) => {
+          const count = filled(g.fields);
+          return (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => setActive(g.id)}
+              aria-pressed={g.id === active}
+              className={cn(
+                "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors",
+                g.id === active
+                  ? "bg-foreground text-background"
+                  : "bg-muted text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {g.label}
+              {count > 0 ? (
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 text-[10px] tabular-nums",
+                    g.id === active
+                      ? "bg-background/20"
+                      : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+                  )}
+                >
+                  {count}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
       </div>
 
       {group ? (
@@ -87,7 +128,7 @@ function Label({ field }: { field: FieldDef }) {
 }
 
 const inputClass =
-  "w-full border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-black bg-card";
+  "w-full border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-foreground/60 bg-background";
 
 function Field({
   field,
