@@ -128,6 +128,34 @@ export function linkShopProducts(index, products, { isSellable = () => true } = 
       links.set(match.game.euId, { productId: String(product.id), how: match.how });
     }
   }
+  /*
+    The same game on the other console. The shop sells one product for a game
+    (Balatro for Switch 1, say); Nintendo lists the Switch 2 build as its own
+    title. Left unlinked, that title showed on the «to order» shelf beside the
+    product the shop already sells — the same game twice. It is linked to that
+    product instead, when exactly one linked title shares its name.
+  */
+  const consoleFold = (title) =>
+    foldTitle(title)
+      .replace(/\b(nintendo )?switch 2 edition\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  const linkedByName = new Map();
+  for (const game of index ?? []) {
+    const link = game?.euId && links.get(game.euId);
+    if (!link) continue;
+    const key = consoleFold(game.title);
+    if (!key) continue;
+    const seen = linkedByName.get(key);
+    linkedByName.set(key, seen && seen.productId !== link.productId ? null : { productId: link.productId, platform: game.platform });
+  }
+  for (const game of index ?? []) {
+    if (!game?.euId || links.has(game.euId)) continue;
+    const twin = linkedByName.get(consoleFold(game.title));
+    if (twin && twin.platform !== game.platform) {
+      links.set(game.euId, { productId: twin.productId, how: "other-console" });
+    }
+  }
   return links;
 }
 

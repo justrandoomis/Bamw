@@ -1,5 +1,9 @@
 # The games database loader's run-once token (scripts/games-db-load.mjs).
 #
+# Fifth load, 2026-11-21: the owner saw games on the «to order» shelf that
+# the shop already sells. Links the other console's build of a sold game to
+# that product, and the games added or re-linked today.
+#
 # Fourth load, 2026-11-20 (later): link the ~430 games the shop added today to
 # their database pages (shop links are computed at load time).
 #
@@ -18,4 +22,4 @@
 # twice. To run again, replace the line below with a NEW token (letters,
 # digits, dots, dashes or underscores, 6 to 80 characters) and push; a later
 # run writes only the titles that changed. Remove the line to go back to dry.
-2026-11-20-games-db-load-2
+2026-11-21-games-db-load-1

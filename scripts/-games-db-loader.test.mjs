@@ -258,6 +258,26 @@ describe("which product a title links to", () => {
     expect(normalise("Nintendo Switch Sports")).toBe("nintendo switch sports");
   });
 
+  it("links the other console's build of a game the shop sells to that product, so it is not offered twice", () => {
+    const games = [
+      toFacts(doc({ fs_id: "500", title: "Balatro", url: "/en-gb/Games/b-500.html", nsuid_txt: ["50"] })),
+      toFacts(doc({ fs_id: "501", title: "Balatro", url: "/en-gb/Games/b-501.html", nsuid_txt: ["51"], playable_on_txt: ["BEE"] })),
+      toFacts(doc({ fs_id: "502", title: "Hades II", url: "/en-gb/Games/h-502.html", nsuid_txt: ["52"] })),
+      toFacts(
+        doc({ fs_id: "503", title: "Hades II – Nintendo Switch™ 2 Edition", url: "/en-gb/Games/h-503.html", nsuid_txt: ["53"], playable_on_txt: ["BEE"] }),
+      ),
+      toFacts(doc({ fs_id: "504", title: "Unsold", url: "/en-gb/Games/u-504.html", nsuid_txt: ["54"], playable_on_txt: ["BEE"] })),
+    ];
+    const links = linkShopProducts(games, [
+      { id: "balatro", title: "Balatro", platform: "switch1" },
+      { id: "hades", title: "Hades II", platform: "switch1" },
+    ]);
+    expect(links.get("500")).toEqual({ productId: "balatro", how: "title" });
+    expect(links.get("501")).toEqual({ productId: "balatro", how: "other-console" });
+    expect(links.get("503")).toEqual({ productId: "hades", how: "other-console" });
+    expect(links.has("504")).toBe(false);
+  });
+
   it("reads past the supplier's codes and a pair of games, and across consoles only where nothing is ambiguous", () => {
     const games = [
       toFacts(doc({ fs_id: "400", title: "Chained Together", url: "/en-gb/Games/c-400.html", nsuid_txt: ["40"] })),
