@@ -18,6 +18,36 @@ export interface CdnImageOptions {
   trim?: boolean;
 }
 
+/*
+  Our own stored pictures, resized by Cloudflare at the edge.
+
+  `/api/files` reads `w` but cannot resize in the Worker, so a card asking for
+  360 px received the stored original — 194 KB on average, 2.7 MB at worst
+  (measured 2026-11-30). Image Transformations is enabled on the banan.to zone
+  (same day), and `/cdn-cgi/image/<options>/<path>` fetches the original from
+  this origin, resizes it, picks AVIF/WebP from the browser's Accept, and keeps
+  the result at the edge.
+
+  Widths are bucketed to three sizes: every distinct (picture, options) pair is
+  one "unique transformation", and the account's free allowance is 5,000 a
+  month for ~1,300 stored product pictures.
+
+  Production builds only (same answer on the server and in the browser, so no
+  hydration mismatch); the dev server has no `/cdn-cgi`. Private folders are
+  never routed through it — the edge would cache a member's file.
+*/
+const RESIZE_BUCKETS = [400, 800, 1600];
+const PRIVATE_FILES = /^\/api\/files\/(chat|uploads|wallets|orders|support|receipts|documents)\//i;
+
+function resizedOwnFile(path: string, options?: CdnImageOptions): string | null {
+  if (!import.meta.env.PROD) return null;
+  if (!options?.width || options.width <= 0) return null;
+  if (!path.startsWith("/api/files/") || PRIVATE_FILES.test(path)) return null;
+  if (!/\.(png|jpe?g|webp|avif)$/i.test(path.split("?")[0]!)) return null;
+  const width = RESIZE_BUCKETS.find((b) => options.width! <= b) ?? RESIZE_BUCKETS[RESIZE_BUCKETS.length - 1]!;
+  return `/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down${path.split("?")[0]}`;
+}
+
 /**
  * Route remote and catalog images through the Cloudflare edge proxy (`/api/img`)
  * with smart AVIF / WebP transformation, width constraints, and edge caching.
@@ -47,6 +77,8 @@ export function cdnImage(src?: string | null, options?: CdnImageOptions): string
     try {
       const url = new URL(src);
       if (typeof window !== "undefined" && url.host === window.location.host) {
+        const resized = resizedOwnFile(url.pathname, options);
+        if (resized) return resized;
         return queryString ? `${url.pathname}?${params.toString()}` : src;
       }
       return `/api/img?u=${encodeURIComponent(src)}${queryString}`;
@@ -54,6 +86,9 @@ export function cdnImage(src?: string | null, options?: CdnImageOptions): string
       return src;
     }
   }
+
+  const resized = resizedOwnFile(src, options);
+  if (resized) return resized;
 
   // Local images (e.g. /img/... or /uploads/...)
   if (queryString && src.startsWith("/")) {
