@@ -1487,3 +1487,22 @@ html {
     animation: none;
   }
 }
+
+/*
+  iPhone: no zoom when typing.
+
+  iOS Safari zooms the page into any focused field whose text is under 16px,
+  and does not zoom back out — the shop's search box, chat composer and forms
+  use 12–14px, so every tap on one threw the layout off (owner, 2026-11-30).
+  16px is the threshold, so fields get exactly that on iOS only
+  (`-webkit-touch-callout` exists only there); Android and desktop keep their
+  sizes. Pinch-zoom stays available — the viewport is not locked.
+*/
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select,
+  [contenteditable="true"] {
+    font-size: 16px !important;
+  }
+}
