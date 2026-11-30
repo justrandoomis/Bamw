@@ -80,12 +80,12 @@ export function GameCard({
         {/* Platform tag */}
         <div className="absolute start-2 top-2 z-10 flex flex-wrap gap-1">
           {isSwitch2 ? (
-            <span className="inline-flex items-center gap-1 rounded-md bg-red-600/90 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-md bg-red-600/90 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
               <Sparkles className="h-3 w-3" />
               Switch 2
             </span>
           ) : (
-            <span className="inline-flex items-center rounded-md bg-black/60 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm backdrop-blur-md">
+            <span className="inline-flex items-center rounded-md bg-black/60 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
               Switch
             </span>
           )}
@@ -93,7 +93,7 @@ export function GameCard({
 
         {/* Rating tag */}
         {rating && !onDeal ? (
-          <div className="absolute bottom-2 end-2 z-10 flex items-center gap-1 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-bold text-amber-400 shadow-sm backdrop-blur-md">
+          <div className="absolute bottom-2 end-2 z-10 flex items-center gap-1 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-bold text-amber-400 shadow-sm">
             <Star className="h-3 w-3 fill-current" />
             <span>{rating}</span>
           </div>

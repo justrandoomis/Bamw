@@ -16,6 +16,27 @@ import NintendoGameCard from "./NintendoGameCard";
 const PRIORITY_CARDS = 3;
 
 /**
+ * How many cards of each batch get the fade-up entrance. The home page mounts
+ * five or six shelves at once; giving every card its own entrance was ~30
+ * simultaneous animations at load for cards mostly off to the side of a
+ * horizontal scroller. The first few — the ones actually in view — still rise.
+ */
+const ANIMATED_PER_BATCH = 4;
+
+/**
+ * The spinner at the end of a shelf turns only while a batch is actually on
+ * its way. It used to spin forever at the far end of every horizontal shelf
+ * that had more to show — off-screen, but still a running animation each.
+ */
+function ShelfSpinner({ loading, className }: { loading: boolean; className: string }) {
+  return (
+    <div
+      className={`${className} rounded-full border-2 border-border border-t-red-500 ${loading ? "animate-spin" : ""}`}
+    />
+  );
+}
+
+/**
  * Horizontal cartridge shelf. Renders in batches: reaching the end of the strip
  * reveals the next batch with the staggered fade-in.
  */
@@ -28,7 +49,7 @@ export function CartridgeStrip({
   clickedId: string | number | null;
   onSelect: (game: any) => void;
 }) {
-  const { visible, hasMore, sentinelRef, delayFor } = useBatches(games, 8);
+  const { visible, hasMore, sentinelRef, delayFor, loading, batchSize } = useBatches(games, 8);
 
   return (
     <div
@@ -42,7 +63,12 @@ export function CartridgeStrip({
       aria-label="Nintendo Switch cartridges"
     >
       {visible.map((game, i) => (
-        <StaggerItem key={game.id} className="shrink-0" delay={delayFor(i)}>
+        <StaggerItem
+          key={game.id}
+          className="shrink-0"
+          delay={delayFor(i)}
+          animate={i % batchSize < ANIMATED_PER_BATCH}
+        >
           <Cartridge
             game={game}
             index={i}
@@ -60,7 +86,7 @@ export function CartridgeStrip({
           ref={sentinelRef}
           className="shrink-0 w-[115px] h-[196px] flex items-center justify-center"
         >
-          <div className="w-6 h-6 border-2 border-border border-t-red-500 rounded-full animate-spin" />
+          <ShelfSpinner loading={loading} className="w-6 h-6" />
         </div>
       )}
     </div>
@@ -97,7 +123,11 @@ export function NintendoGameStrip({
   formatPrice: (value: number | string) => string;
   direction: "ltr" | "rtl";
 }) {
-  const { visible, hasMore, sentinelRef, delayFor } = useBatches(products, 12, 250);
+  const { visible, hasMore, sentinelRef, delayFor, loading, batchSize } = useBatches(
+    products,
+    12,
+    250,
+  );
 
   return (
     <div
@@ -110,6 +140,7 @@ export function NintendoGameStrip({
           key={String(product.id ?? product.slug ?? index)}
           className="shrink-0 snap-start"
           delay={delayFor(index)}
+          animate={index % batchSize < ANIMATED_PER_BATCH}
         >
           <NintendoGameCard
             product={product}
@@ -126,7 +157,7 @@ export function NintendoGameStrip({
           className="flex min-h-[190px] w-16 shrink-0 items-center justify-center"
           aria-hidden="true"
         >
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-border border-t-red-500" />
+          <ShelfSpinner loading={loading} className="h-6 w-6" />
         </div>
       ) : null}
     </div>
@@ -160,7 +191,14 @@ export function ProductStrip({
   loading?: boolean;
 }) {
   const [clickedId, setClickedId] = useState<string | number | null>(null);
-  const { visible, hasMore, sentinelRef, delayFor } = useBatches(products, 8);
+  const {
+    visible,
+    hasMore,
+    sentinelRef,
+    delayFor,
+    loading: batchLoading,
+    batchSize,
+  } = useBatches(products, 8);
 
   if (loading && products.length === 0) {
     return (
@@ -184,7 +222,12 @@ export function ProductStrip({
       dir="ltr"
     >
       {visible.map((product, i) => (
-        <StaggerItem key={product.id || i} className="shrink-0" delay={delayFor(i)}>
+        <StaggerItem
+          key={product.id || i}
+          className="shrink-0"
+          delay={delayFor(i)}
+          animate={i % batchSize < ANIMATED_PER_BATCH}
+        >
           <div
             className={`w-[140px] sm:w-[160px] bg-card rounded-2xl p-2 shadow-sm border border-border snap-start cursor-pointer hover:shadow-md transition-all group relative ${clickedId === product.id ? "scale-[0.98] opacity-90" : ""}`}
             onPointerDown={onPress}
@@ -207,7 +250,8 @@ export function ProductStrip({
                 usage={imageRole}
                 alt={product.title}
                 loading={i < PRIORITY_CARDS ? "eager" : "lazy"}
-                fetchPriority={i < PRIORITY_CARDS ? "high" : "auto"}
+                /* Below the fold (each shelf is a LazySection): never "high" — that is for the hero. */
+                fetchPriority="auto"
                 className="w-full rounded-xl"
                 imgClassName="group-hover:scale-105 transition-transform duration-300"
               />
@@ -237,7 +281,7 @@ export function ProductStrip({
       ))}
       {hasMore && (
         <div ref={sentinelRef} className="shrink-0 w-[140px] flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-border border-t-red-500 rounded-full animate-spin" />
+          <ShelfSpinner loading={batchLoading} className="w-6 h-6" />
         </div>
       )}
     </div>

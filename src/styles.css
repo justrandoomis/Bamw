@@ -109,7 +109,9 @@
   --shadow-soft: var(--clay-2);
   --shadow-lift: var(--clay-3);
 
-  --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* `backwards`: hidden while delayed, then the animation lets go once done
+     (the end state is the element's own), so nothing lingers as a live animation. */
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-fade-in: fade-in 0.4s ease both;
 }
 
@@ -1365,5 +1367,123 @@ html {
 @media (prefers-contrast: more) {
   :is(.bg-card, .bg-popover, .bg-white):is(.border, .border-2) {
     border-color: var(--foreground) !important;
+  }
+}
+
+/* ------------------------- Home hero motion loops --------------------------
+ * The drawn hero slides (HomePromoSlides.tsx) used `motion` with
+ * `repeat: Infinity` for their background loops: ~40 JS-driven animations,
+ * a blur filter re-applied every frame, and a shine that animated `left`
+ * (layout). They are CSS now — transform and opacity only, so the compositor
+ * runs them off the main thread — and every one of them stops while the hero
+ * is off-screen or the tab is hidden (`data-promo-paused`, set by the slide).
+ * Duration and delay are set inline per element.
+ */
+.promo-loop {
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+[data-promo-paused] .promo-loop {
+  animation-play-state: paused;
+}
+.promo-shine {
+  animation-name: promo-shine;
+  animation-timing-function: linear;
+}
+.promo-rays {
+  animation-name: promo-rays;
+  animation-timing-function: linear;
+}
+.promo-twinkle {
+  animation-name: promo-twinkle;
+}
+.promo-blink {
+  animation-name: promo-blink;
+}
+.promo-blob-a {
+  animation-name: promo-blob-a;
+}
+.promo-blob-b {
+  animation-name: promo-blob-b;
+}
+.promo-blob-c {
+  animation-name: promo-blob-c;
+}
+
+/* A 0.9s sweep, then a 2.4s rest: 0.9 / 3.3 ≈ 27%. Skewed like the old one. */
+@keyframes promo-shine {
+  0% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  27%,
+  100% {
+    transform: translateX(540%) skewX(-12deg);
+  }
+}
+@keyframes promo-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes promo-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+@keyframes promo-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes promo-blob-a {
+  0%,
+  100% {
+    transform: none;
+  }
+  33% {
+    transform: translate(25%, 20%) scale(1.15);
+  }
+  66% {
+    transform: translate(-10%, 35%) scale(0.95);
+  }
+}
+@keyframes promo-blob-b {
+  0%,
+  100% {
+    transform: none;
+  }
+  33% {
+    transform: translate(-30%, -25%) scale(1.15);
+  }
+  66% {
+    transform: translate(15%, -5%) scale(0.95);
+  }
+}
+@keyframes promo-blob-c {
+  0%,
+  100% {
+    transform: none;
+  }
+  33% {
+    transform: translate(-20%, 15%) scale(1.15);
+  }
+  66% {
+    transform: translate(-35%, -20%) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-loop {
+    animation: none;
   }
 }

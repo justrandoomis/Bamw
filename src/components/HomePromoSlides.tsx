@@ -21,7 +21,7 @@
  * maintenance line. Reduced motion shows one still frame.
  */
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 
 import { tr } from "../i18n";
 import { BananaIcon } from "./Icons";
@@ -63,11 +63,52 @@ export function PromoSlideView({
   /** Cover pictures of real games, already shuffled. May be empty. */
   covers: string[];
 }) {
-  return slide.id === "promo-buy3get1" ? (
-    <Buy3Get1Slide repeat={repeat} covers={covers} />
-  ) : (
-    <BananaWheelSlide covers={covers} />
+  const ref = useRef<HTMLDivElement | null>(null);
+  const paused = usePaused(ref);
+  return (
+    /*
+      Performance: the looping layers below are CSS animations (transform /
+      opacity only), and `data-promo-paused` freezes all of them — plus the
+      card / wheel tickers — while the hero is scrolled away or the tab is
+      hidden. Nothing animates where nobody can see it.
+    */
+    <div ref={ref} className="h-full w-full" data-promo-paused={paused ? "" : undefined}>
+      {slide.id === "promo-buy3get1" ? (
+        <Buy3Get1Slide repeat={repeat} covers={covers} paused={paused} />
+      ) : (
+        <BananaWheelSlide covers={covers} paused={paused} />
+      )}
+    </div>
   );
+}
+
+/** True while the element is off-screen or the tab is hidden. */
+function usePaused(ref: RefObject<HTMLElement | null>): boolean {
+  const [offscreen, setOffscreen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
+      if (e) setOffscreen(!e.isIntersecting);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const onVis = () => setHidden(document.visibilityState === "hidden");
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+  return offscreen || hidden;
+}
+
+/** Inline timing for one CSS loop (see `.promo-loop` in styles.css). */
+function loop(seconds: number, delay = 0): CSSProperties {
+  return { animationDuration: `${seconds}s`, animationDelay: `${delay}s` };
 }
 
 /* ───────────────────────────── shared pieces ───────────────────────────── */
@@ -167,12 +208,11 @@ function Cta({
     >
       {children}
       {!still && (
-        <motion.span
+        /* The shine sweeps with transform (compositor only), not `left` (layout every frame). */
+        <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-white/50 blur-[2px]"
-          initial={{ left: "-40%" }}
-          animate={{ left: "140%" }}
-          transition={{ duration: 0.9, delay: delay + 0.6, repeat: Infinity, repeatDelay: 2.4 }}
+          className="promo-loop promo-shine pointer-events-none absolute inset-y-0 -left-[40%] w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+          style={loop(3.3, delay + 0.6)}
         />
       )}
     </motion.span>
@@ -226,32 +266,51 @@ function CoverImg({ src, label }: { src: string | undefined; label: string }) {
 
 const CARD_ROUND_MS = 2600;
 
-/** A soft colour blob drifting on its own loop. */
+/**
+ * A soft colour blob drifting on its own loop.
+ *
+ * The softness is a radial gradient, not `filter: blur()`: a 64px blur on a
+ * 300–400px layer that moves every frame was re-filtered on the GPU each frame,
+ * the costliest thing on the home page on a phone. The drift is a CSS
+ * transform loop (`promo-blob-a/b/c` in styles.css), paused off-screen.
+ */
 function Blob({
   className,
+  color,
   still,
   path,
   seconds,
 }: {
   className: string;
+  color: string;
   still: boolean;
-  path: { x: string[]; y: string[] };
+  path: "a" | "b" | "c";
   seconds: number;
 }) {
   return (
-    <motion.div
+    <div
       aria-hidden="true"
-      className={`pointer-events-none absolute rounded-full blur-3xl ${className}`}
-      animate={still ? undefined : { x: path.x, y: path.y, scale: [1, 1.15, 0.95, 1] }}
-      transition={{ duration: seconds, repeat: Infinity, ease: "easeInOut" }}
+      className={`pointer-events-none absolute rounded-full ${still ? "" : `promo-loop promo-blob-${path}`} ${className}`}
+      style={{
+        background: `radial-gradient(circle closest-side, ${color} 0%, ${color} 30%, transparent 100%)`,
+        ...(still ? null : loop(seconds)),
+      }}
     />
   );
 }
 
-function Buy3Get1Slide({ repeat, covers }: { repeat: boolean; covers: string[] }) {
+function Buy3Get1Slide({
+  repeat,
+  covers,
+  paused,
+}: {
+  repeat: boolean;
+  covers: string[];
+  paused: boolean;
+}) {
   const still = Boolean(useReducedMotion());
   // The first set lands with the entrance; later sets flip in every round.
-  const round = useTicker(CARD_ROUND_MS, still, 2400);
+  const round = useTicker(CARD_ROUND_MS, still || paused, 2400);
   const setOf = (i: number) => pick(covers, round * 4 + i);
   const featured = setOf(3);
 
@@ -261,35 +320,52 @@ function Buy3Get1Slide({ repeat, covers }: { repeat: boolean; covers: string[] }
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <AnimatePresence initial={false}>
           {featured && (
-            <motion.img
+            /*
+              The fade runs on a plain wrapper and the blur sits on the picture
+              inside it. With the blur on the animated element itself the
+              compositor re-filtered a full-slide layer every frame of every
+              cross-fade; this way the blur is painted once into the wrapper's
+              layer and only that layer's opacity animates.
+            */
+            <motion.div
               key={featured}
-              src={featured}
-              alt=""
-              className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl"
+              className="absolute inset-0"
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.45 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1.2 }}
-            />
+            >
+              <img
+                src={featured}
+                alt=""
+                decoding="async"
+                draggable={false}
+                className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl"
+              />
+            </motion.div>
           )}
         </AnimatePresence>
+        {/* Each gradient blob is 16rem wider than the old 64px-blurred disc (same centre), so the soft edge reaches where the blur's did. */}
         <Blob
           still={still}
           seconds={11}
-          className="-start-20 -top-24 size-80 bg-[#E60012]/70"
-          path={{ x: ["0%", "25%", "-10%", "0%"], y: ["0%", "20%", "35%", "0%"] }}
+          color="rgb(230 0 18 / 0.7)"
+          className="-start-[13rem] -top-[14rem] size-[36rem]"
+          path="a"
         />
         <Blob
           still={still}
           seconds={13}
-          className="-bottom-32 end-1/4 size-96 bg-[#ff2d6f]/55"
-          path={{ x: ["0%", "-30%", "15%", "0%"], y: ["0%", "-25%", "-5%", "0%"] }}
+          color="rgb(255 45 111 / 0.55)"
+          className="-bottom-[16rem] end-[calc(25%-8rem)] size-[40rem]"
+          path="b"
         />
         <Blob
           still={still}
           seconds={9}
-          className="end-[-6rem] top-1/4 size-72 bg-[#ff8a00]/45"
-          path={{ x: ["0%", "-20%", "-35%", "0%"], y: ["0%", "15%", "-20%", "0%"] }}
+          color="rgb(255 138 0 / 0.45)"
+          className="end-[-14rem] top-[calc(25%-8rem)] size-[34rem]"
+          path="c"
         />
         {/* Darken toward the text so it always reads. */}
         <div className="absolute inset-0 bg-gradient-to-l from-[#2a0410]/85 via-[#2a0410]/40 to-transparent" />
@@ -299,7 +375,7 @@ function Buy3Get1Slide({ repeat, covers }: { repeat: boolean; covers: string[] }
 
       <div className="relative z-10 flex w-full items-center justify-between gap-3 sm:gap-10">
         <div className="min-w-0 max-w-[54%] sm:max-w-lg">
-          <Kicker still={still} tone="bg-white/15 text-white ring-1 ring-white/25 backdrop-blur">
+          <Kicker still={still} tone="bg-white/20 text-white ring-1 ring-white/25">
             <span className="size-1.5 rounded-full bg-[#FFE135]" />
             {tr("عرض الألعاب")}
           </Kicker>
@@ -418,12 +494,12 @@ function wheelAngle(n: number): number {
   return -(1080 * (n + 1) + centre);
 }
 
-function BananaWheelSlide({ covers }: { covers: string[] }) {
+function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolean }) {
   const still = Boolean(useReducedMotion());
   // Spin 0 starts with the slide; each later spin follows the last one's win.
   const spin = useTicker(
     (SPIN_SECONDS + HOLD_SECONDS) * 1000,
-    still,
+    still || paused,
     (FIRST_SPIN_DELAY + SPIN_SECONDS + HOLD_SECONDS) * 1000,
   );
   // New games on the wedges for every spin.
@@ -436,18 +512,20 @@ function BananaWheelSlide({ covers }: { covers: string[] }) {
       {/* Background: a night sky, turning light rays behind the wheel, and twinkling lights. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(90%_120%_at_18%_50%,#3b1d7a_0%,#1a0b3d_45%,#0b0620_100%)]" />
-        <motion.div
-          className="absolute left-[18%] top-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30 [background:repeating-conic-gradient(from_0deg,rgba(255,225,53,0.55)_0deg_6deg,transparent_6deg_22deg)] [mask-image:radial-gradient(closest-side,black,transparent)]"
-          animate={still ? undefined : { rotate: 360 }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+        {/* CSS loops (transform / opacity), paused with the slide — see `.promo-loop`. */}
+        <div
+          className={`absolute left-[18%] top-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30 [background:repeating-conic-gradient(from_0deg,rgba(255,225,53,0.55)_0deg_6deg,transparent_6deg_22deg)] [mask-image:radial-gradient(closest-side,black,transparent)] ${still ? "" : "promo-loop promo-rays"}`}
+          style={still ? undefined : loop(40)}
         />
         {Array.from({ length: 18 }, (_, i) => (
-          <motion.span
+          <span
             key={i}
-            className="absolute size-1 rounded-full bg-[#FFE9A0] shadow-[0_0_6px_#FFE135]"
-            style={{ left: `${(i * 53) % 100}%`, top: `${(i * 37 + 11) % 100}%` }}
-            animate={still ? undefined : { opacity: [0.15, 1, 0.15], scale: [0.6, 1.3, 0.6] }}
-            transition={{ duration: 2 + (i % 4) * 0.6, delay: (i % 6) * 0.4, repeat: Infinity }}
+            className={`absolute size-1 rounded-full bg-[#FFE9A0] shadow-[0_0_6px_#FFE135] ${still ? "" : "promo-loop promo-twinkle"}`}
+            style={{
+              left: `${(i * 53) % 100}%`,
+              top: `${(i * 37 + 11) % 100}%`,
+              ...(still ? null : loop(2 + (i % 4) * 0.6, (i % 6) * 0.4)),
+            }}
           />
         ))}
         {/* Darken toward the text so it always reads. */}
@@ -491,16 +569,15 @@ function BananaWheelSlide({ covers }: { covers: string[] }) {
             {Array.from({ length: 16 }, (_, i) => {
               const a = (i / 16) * 360;
               return (
-                <motion.span
+                <span
                   key={i}
-                  className="absolute size-1.5 rounded-full bg-[#FFE135] shadow-[0_0_8px_#FFE135] sm:size-2.5"
+                  className={`absolute size-1.5 rounded-full bg-[#FFE135] shadow-[0_0_8px_#FFE135] sm:size-2.5 ${still ? "" : "promo-loop promo-blink"}`}
                   style={{
                     left: `${50 + 50 * Math.sin((a * Math.PI) / 180)}%`,
                     top: `${50 - 50 * Math.cos((a * Math.PI) / 180)}%`,
                     transform: "translate(-50%, -50%)",
+                    ...(still ? null : loop(0.9, (i % 4) * 0.22)),
                   }}
-                  animate={still ? undefined : { opacity: [0.25, 1, 0.25] }}
-                  transition={{ duration: 0.9, delay: (i % 4) * 0.22, repeat: Infinity }}
                 />
               );
             })}

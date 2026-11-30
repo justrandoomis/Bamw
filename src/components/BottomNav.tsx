@@ -49,7 +49,7 @@ export default function BottomNav({
     */
     <div
       dir="rtl"
-      className="mx-auto mb-[max(env(safe-area-inset-bottom),0.75rem)] flex w-[calc(100%-1.5rem)] max-w-lg shrink-0 transform-gpu items-center justify-around rounded-[28px] border border-[var(--clay-rim)] bg-[var(--page)]/80 px-2 py-2 backdrop-blur-xl clay-3 pointer-events-auto sm:gap-6 z-50"
+      className="mx-auto mb-[max(env(safe-area-inset-bottom),0.75rem)] flex w-[calc(100%-1.5rem)] max-w-lg shrink-0 transform-gpu items-center justify-around rounded-[28px] border border-[var(--clay-rim)] bg-[var(--page)]/95 px-2 py-2 md:bg-[var(--page)]/80 md:backdrop-blur-xl clay-3 pointer-events-auto sm:gap-6 z-50"
     >
       {navItems.map((item) => {
         const isActive =

@@ -105,7 +105,7 @@ export function HomeBananaMarket() {
             </div>
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-leaf/10 px-2.5 py-1 text-[11px] font-black text-leaf">
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-60 motion-reduce:hidden" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-60 [animation-iteration-count:4] motion-reduce:hidden" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-leaf" />
               </span>
               {t("السوق مباشر")}

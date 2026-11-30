@@ -515,7 +515,12 @@ export const Route = createFileRoute("/api/data")({
             limit,
             category,
             isAdmin: Boolean(viewer?.isAdmin),
-            dealsKey,
+            /*
+              The payload carries the admin's availability (ChatView reads
+              `adminPresence.online`), so the stored copy is keyed on it too —
+              without the clock, which `availabilityKeyFor` strips.
+            */
+            dealsKey: `${dealsKey}~${etagFor(availabilityKeyFor(availability))}`,
           });
           const cacheKey = cacheKeyUrl ? new Request(cacheKeyUrl, { method: "GET" }) : null;
 
@@ -525,6 +530,10 @@ export const Route = createFileRoute("/api/data")({
               .catch(() => undefined);
             if (cached) {
               const headers = new Headers(cached.headers);
+              // The stored copy carries a long internal lifetime; what the
+              // browser and the edge are told stays the public one.
+              headers.set("cache-control", "public, max-age=0, s-maxage=5, must-revalidate");
+              headers.delete("age");
               headers.set("x-cache-status", "worker-hit");
               headers.set("server-timing", `worker-cache;dur=${Date.now() - startTime}`);
               return new Response(cached.body, { status: cached.status, headers });
@@ -630,8 +639,22 @@ export const Route = createFileRoute("/api/data")({
             worse trade than the few milliseconds this costs once per revision.
           */
           if (cacheKey && servesProducts) {
+            /*
+              Stored with its own long lifetime, not the browser-facing one.
+
+              `caches.default` honours the `cache-control` of what is put into
+              it, and the response above says `s-maxage=5` — so the entry built
+              for a revision died five seconds later, and nearly every shopper
+              paid the full rebuild (~3 s measured on 2026-11-30, against
+              ~0.2 s for a hit). The key already carries the revision and the
+              deals key, which is what makes a stale answer impossible, so the
+              stored copy may live as long as the revision does. A hit restores
+              the public headers before it is returned (see the match above).
+            */
+            const stored = new Headers(headers);
+            stored.set("cache-control", "public, max-age=86400");
             await workerCache()
-              ?.put(cacheKey, response.clone())
+              ?.put(cacheKey, new Response(payload, { headers: stored }))
               .catch(() => {});
           }
           return response;

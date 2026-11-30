@@ -5,6 +5,7 @@ import { detectTrimCrop } from "@/lib/imageTrim.server";
 import { fetchRemoteImage, readLimitedBody, safeRemoteImageUrl } from "@/lib/security.server";
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
 import { joinShared } from "@/lib/shared-wait.server";
+import { withUpstreamWidth } from "@/lib/upstreamImageWidth";
 
 const MAX_BYTES = 12 * 1024 * 1024;
 // SVG is deliberately excluded: it is an active document, so echoing one
@@ -161,7 +162,9 @@ export const Route = createFileRoute("/api/img")({
           const startFetch = (): Promise<{ buffer: Uint8Array; mime: string } | null> => {
             const holder: { promise?: Promise<{ buffer: Uint8Array; mime: string } | null> } = {};
             const own: Promise<{ buffer: Uint8Array; mime: string } | null> = (holder.promise = (async () => {
-              const res = await fetchRemoteImage(safeUrl.toString(), {
+              // Hosts that resize through the URL are asked for the width
+              // here — sharp, below, does not load in the Worker.
+              const res = await fetchRemoteImage(withUpstreamWidth(safeUrl, targetWidth).toString(), {
                 headers: {
                   accept: "image/avif,image/webp,image/*,*/*;q=0.8",
                   "User-Agent":

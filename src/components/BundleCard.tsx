@@ -49,7 +49,7 @@ const ART_HAIRLINE =
 
 /* A small raised chip laid over the artwork. */
 const ART_CHIP =
-  "inline-flex h-7 min-w-0 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--clay-rim)] bg-card/90 px-2.5 text-[11.5px] font-bold text-foreground shadow-sm backdrop-blur-md";
+  "inline-flex h-7 min-w-0 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--clay-rim)] bg-card/90 px-2.5 text-[11.5px] font-bold text-foreground shadow-sm";
 
 /* The saving, in the shop's green, shaded like a filled button. */
 const SAVING_CHIP =

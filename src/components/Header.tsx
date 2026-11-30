@@ -120,7 +120,7 @@ export default function Header({
   }, [isHome]);
   const overlay = isHome && !scrolled;
   const chip = overlay
-    ? "bg-black/20 text-white backdrop-blur-md border border-white/20"
+    ? "bg-black/30 text-white border border-white/20"
     : "bg-card text-foreground border border-border";
 
   /*
@@ -403,7 +403,7 @@ export default function Header({
                     suppressHydrationWarning
                     className={`w-full h-10 rounded-full outline-none px-4 ps-10 text-sm transition-all shadow-sm ${
                       overlay
-                        ? "bg-black/20 border border-white/20 text-white backdrop-blur-md placeholder-white/70 focus:border-white focus:bg-black/40"
+                        ? "bg-black/30 border border-white/20 text-white placeholder-white/70 focus:border-white focus:bg-black/40"
                         : /* A field is clay pressed in: a well in the bar, not a pill on it. */
                           "clay-well bg-card/70 border border-transparent text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:bg-card"
                     }`}

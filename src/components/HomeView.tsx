@@ -125,7 +125,10 @@ export default function HomeView({
       ),
     [store?.products],
   );
-  const adminCategories: any[] = Array.isArray(store?.categories) ? store.categories : [];
+  const adminCategories: any[] = useMemo(
+    () => (Array.isArray(store?.categories) ? store.categories : []),
+    [store?.categories],
+  );
 
   /*
     Every fixed shelf, filled once. A shelf with nothing on it is not drawn at
@@ -162,6 +165,75 @@ export default function HomeView({
     [adminProducts],
   );
   const shows = (items: unknown[]) => shelvesLoading || items.length > 0;
+
+  /*
+    The admin's own category shelves, built once per catalogue.
+
+    This was done inline in the JSX: for every custom category, a filter over
+    the whole catalogue (2,000+ products) plus a picture lookup per match —
+    on EVERY render of the home page, which re-renders each time the hero
+    changes slide. One pass now groups the products by category, and only when
+    the catalogue or the category list actually changes.
+  */
+  const customShelves = useMemo(() => {
+    const shelves = adminCategories
+      .filter((category) => {
+        if (!category) return false;
+        const catId = String(category.id || category.key || "").toLowerCase();
+        const catTitle = String(category.title || category.name || "").toLowerCase();
+        if (
+          catId === "nintendo-switch-games" ||
+          catId === "cat_nintendo" ||
+          catId === "nintendo_games" ||
+          catId === "cat_1" ||
+          catId === "hardware" ||
+          catId === "cat_hardware" ||
+          catId === "accessories" ||
+          catId === "cat_accessories" ||
+          catId === "amiibo" ||
+          catId === "cat_amiibo" ||
+          catId === "gift-cards" ||
+          catId === "cat_gift_cards" ||
+          catId === "used" ||
+          catId === "cat_used" ||
+          catId === "bundles" ||
+          catTitle.includes("nintendo switch") ||
+          catTitle.includes("هاردوير") ||
+          catTitle.includes("إكسسوار") ||
+          catTitle.includes("amiibo") ||
+          catTitle.includes("تعبئة") ||
+          catTitle.includes("مستخدم")
+        ) {
+          return false;
+        }
+        return true;
+      });
+    if (shelves.length === 0) return [];
+    const byCategory = new Map<unknown, any[]>();
+    for (const category of shelves) byCategory.set(category.id, []);
+    for (const p of adminProducts) {
+      const a = byCategory.get(p.category);
+      if (a) a.push(p);
+      const b = byCategory.get(p.categoryId);
+      if (b && b !== a) b.push(p);
+    }
+    return shelves
+      .map((category) => {
+        const mapGame = (p: any) => ({
+          id: p.id,
+          slug: p.slug,
+          title: p.titleEn || p.english_name || p.title || "Item",
+          price: p.price ?? 0,
+          image: resolveNintendoImageUrl(p, "listing-card"),
+          source: p,
+          subtitle: p.developer || p.publisher || category.title || category.name || "",
+          rating: p.metacriticRating ?? null,
+          platform: p.platform,
+        });
+        return { category, products: (byCategory.get(category.id) ?? []).map(mapGame) };
+      })
+      .filter((shelf) => shelf.products.length > 0);
+  }, [adminCategories, adminProducts]);
 
   /*
     The hero is the shop's own two drawn slides (3+1 offer, banana wheel).
@@ -518,57 +590,7 @@ export default function HomeView({
 
         {/* Dynamic / Custom Categories */}
         {isClient &&
-          adminCategories
-            .filter((category) => {
-              if (!category) return false;
-              const catId = String(category.id || category.key || "").toLowerCase();
-              const catTitle = String(category.title || category.name || "").toLowerCase();
-              if (
-                catId === "nintendo-switch-games" ||
-                catId === "cat_nintendo" ||
-                catId === "nintendo_games" ||
-                catId === "cat_1" ||
-                catId === "hardware" ||
-                catId === "cat_hardware" ||
-                catId === "accessories" ||
-                catId === "cat_accessories" ||
-                catId === "amiibo" ||
-                catId === "cat_amiibo" ||
-                catId === "gift-cards" ||
-                catId === "cat_gift_cards" ||
-                catId === "used" ||
-                catId === "cat_used" ||
-                catId === "bundles" ||
-                catTitle.includes("nintendo switch") ||
-                catTitle.includes("هاردوير") ||
-                catTitle.includes("إكسسوار") ||
-                catTitle.includes("amiibo") ||
-                catTitle.includes("تعبئة") ||
-                catTitle.includes("مستخدم")
-              ) {
-                return false;
-              }
-              return true;
-            })
-            .map((category) => {
-              const mapGame = (p: any) => ({
-                id: p.id,
-                slug: p.slug,
-                title: p.titleEn || p.english_name || p.title || "Item",
-                price: p.price ?? 0,
-                image: resolveNintendoImageUrl(p, "listing-card"),
-                source: p,
-                subtitle: p.developer || p.publisher || category.title || category.name || "",
-                rating: p.metacriticRating ?? null,
-                platform: p.platform,
-              });
-
-              const categoryProducts = adminProducts
-                .filter((p) => p.category === category.id || p.categoryId === category.id)
-                .map(mapGame);
-
-              if (categoryProducts.length === 0) return null;
-
+          customShelves.map(({ category, products: categoryProducts }) => {
               return (
                 <SectionErrorBoundary key={category.id} sectionName={`Category_${category.id}`}>
                   <LazySection>

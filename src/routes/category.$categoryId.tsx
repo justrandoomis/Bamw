@@ -588,8 +588,14 @@ function CategoryPage() {
                     growing a screenful at a time, a card mounts just before it
                     is reached, so the reveal still happens where it used to.
                   */}
+                  {/*
+                    No per-card entrance any more: the window above mounts
+                    cards ~1200px before they are reached, so the fade ran
+                    off-screen for nothing — 45 animations at a time on every
+                    growth, on top of the layout of the new cards.
+                  */}
                   {visibleProducts.map((p: any, index: number) => (
-                    <div key={p.id} className="min-w-0 animate-fade-up">
+                    <div key={p.id} className="min-w-0">
                       {isNintendoGames ? (
                         <NintendoGameCard product={p} priority={index < 6} />
                       ) : (
@@ -616,7 +622,7 @@ function CategoryPage() {
                         </p>
                       </div>
                       {catalogue.items.map((item) => (
-                        <div key={`n-${item.slug}`} className="min-w-0 animate-fade-up">
+                        <div key={`n-${item.slug}`} className="min-w-0">
                           <CatalogueTitleCard item={item} />
                         </div>
                       ))}

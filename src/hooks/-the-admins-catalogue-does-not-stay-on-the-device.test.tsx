@@ -167,8 +167,11 @@ describe("the catalogue snapshot in localStorage", () => {
 
     await waitFor(() => expect(result.current.data?.products?.length).toBe(1));
 
-    const snapshot = readCatalogSnapshot<{ products: { id: string }[] }>();
-    expect(snapshot?.products?.[0]?.id).toBe("p-public-1");
+    // Written when the browser is idle, not inside the fetch (a long main-thread task).
+    await waitFor(() => {
+      const snapshot = readCatalogSnapshot<{ products: { id: string }[] }>();
+      expect(snapshot?.products?.[0]?.id).toBe("p-public-1");
+    });
   });
 });
 

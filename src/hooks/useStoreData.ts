@@ -35,6 +35,23 @@ function getCachedStoreData(): StoreData | undefined {
 /** Save fresh snapshot in the background, stamped with the version it came from. */
 function saveCachedStoreData(data: StoreData, version: number) {
   if (data && Array.isArray(data.products) && data.products.length > 0) {
+    /*
+      Serialising 2,000+ products and writing them to localStorage is one
+      long synchronous task (tens of ms on a phone) — and it ran on every
+      revalidation, right when the fresh catalogue is re-rendering the page.
+      It is written when the browser is idle instead.
+    */
+    const write = () => saveSnapshotNow(data, version);
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      window.requestIdleCallback(write, { timeout: 3000 });
+    } else {
+      setTimeout(write, 0);
+    }
+  }
+}
+
+function saveSnapshotNow(data: StoreData, version: number) {
+  {
     // Don't store oversized fields in localStorage
     const compact: StoreData = {
       products: data.products,
