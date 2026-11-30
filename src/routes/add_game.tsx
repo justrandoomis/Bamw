@@ -18,7 +18,7 @@ import {
   Layers,
   X,
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/i18n";
@@ -319,7 +319,7 @@ function AddGamePage() {
             redirect="/add_game"
           />
         ) : done ? (
-          <motion.section
+          <m.section
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="rounded-3xl border border-border bg-card p-8 md:p-10 text-center shadow-sm"
@@ -347,14 +347,14 @@ function AddGamePage() {
                 {lang === "ar" ? "طلب لعبة أخرى" : "Request Another Game"}
               </button>
             </div>
-          </motion.section>
+          </m.section>
         ) : (
           <section className="rounded-3xl border border-border bg-card p-5 md:p-8 shadow-sm">
             <Stepper steps={stepLabels} current={step} onGo={setStep} />
 
             <AnimatePresence mode="wait">
               {step === 0 && (
-                <motion.div
+                <m.div
                   key="step-0"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -579,11 +579,11 @@ function AddGamePage() {
                       </button>
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               )}
 
               {step === 1 && (
-                <motion.div
+                <m.div
                   key="step-1"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -761,11 +761,11 @@ function AddGamePage() {
                       <Next className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {step === 2 && (
-                <motion.div
+                <m.div
                   key="step-2"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -835,7 +835,7 @@ function AddGamePage() {
                         : L("submit_button")}
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </section>

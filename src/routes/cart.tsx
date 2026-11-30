@@ -33,7 +33,7 @@ import {
   Gift,
 } from "lucide-react";
 import { useState, useMemo, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 
 import { validateCoupon } from "@/lib/reviews-coupons.functions";
@@ -216,7 +216,7 @@ function CartItemCard({
   const optionLabel = getOptionLabel();
 
   return (
-    <motion.div
+    <m.div
       id={`cart-item-${line.productId}`}
       layout
       initial={{ opacity: 0, y: 8 }}
@@ -363,7 +363,7 @@ function CartItemCard({
           </span>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -1644,7 +1644,7 @@ function CartPage() {
       <AnimatePresence>
         {itemToDelete && (
           <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -1654,7 +1654,7 @@ function CartPage() {
               }}
               className="absolute inset-0 bg-black/60 backdrop-blur-xs"
             />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -1720,7 +1720,7 @@ function CartPage() {
                   {tr("إلغاء")}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
@@ -1729,14 +1729,14 @@ function CartPage() {
       <AnimatePresence>
         {showConfirmModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => !checkout.isPending && setShowConfirmModal(false)}
               className="absolute inset-0 bg-black/60 backdrop-blur-xs"
             />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -1828,7 +1828,7 @@ function CartPage() {
                   {tr("تراجع")}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
@@ -1837,14 +1837,14 @@ function CartPage() {
       <AnimatePresence>
         {showInsufficientModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowInsufficientModal(false)}
               className="absolute inset-0 bg-black/60 backdrop-blur-xs"
             />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -1899,7 +1899,7 @@ function CartPage() {
                   {tr("إلغاء والعودة للسلة")}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

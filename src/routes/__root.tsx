@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { Suspense, lazy, useEffect, type ReactNode } from "react";
+import { LazyMotion } from "motion/react";
 
 import appCss from "../styles.css?url";
 import { CurrencyProvider } from "../context/CurrencyContext";
@@ -21,6 +22,22 @@ import { ReferralCapture } from "../components/referral/ReferralCapture";
 import { useTelegramNudge } from "../lib/telegramNudge";
 import { isScriptImportError, handleModuleReload } from "../lib/polyfills";
 import { useStoreData } from "../hooks/useStoreData";
+
+/*
+  Every animated element is an `m.*` component; the engine that drives them
+  arrives in its own chunk, so it is not part of the JavaScript every visitor
+  waits on. `strict` makes a stray `motion.*` throw.
+
+  The fetch starts the moment this module runs in the browser — alongside
+  hydration, not after it — because the page wrapper in AppShell starts at
+  opacity 0 and only fades in once the engine is here. A chunk that fails to
+  arrive is an unhandled import error, which the stale-chunk recovery in
+  lib/polyfills turns into a reload.
+*/
+let motionFeatures: Promise<typeof import("../motion-features").default> | undefined;
+const loadMotionFeatures = () =>
+  (motionFeatures ??= import("../motion-features").then((mod) => mod.default));
+if (typeof window !== "undefined") void loadMotionFeatures();
 
 /*
   Both only matter after something happens — an order placed, a category
@@ -423,7 +440,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <RootInner />
+      <LazyMotion features={loadMotionFeatures} strict>
+        <RootInner />
+      </LazyMotion>
     </QueryClientProvider>
   );
 }

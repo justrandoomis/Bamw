@@ -12,7 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { useI18n } from "../i18n";
 import { useCurrency } from "../context/CurrencyContext";
 import { useAuth } from "../hooks/useAuth";
@@ -134,8 +134,14 @@ export default function AppShell({
           !isTelegramMiniApp && currentView !== "home" ? "pt-[var(--header-h)]" : ""
         }`}
       >
-        <AnimatePresence mode="wait">
-          <motion.div
+        {/*
+          `initial={false}`: the first page is painted visible straight from the
+          server HTML. It used to start at opacity 0 and wait for hydration (and
+          now the lazily loaded animation features) before anything showed;
+          route changes after that still fade.
+        */}
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
             key={pathname}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -144,7 +150,7 @@ export default function AppShell({
             className="flex-1"
           >
             {children}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </main>
 

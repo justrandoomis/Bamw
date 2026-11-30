@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useState } from "react";
 import { cdnImage } from "@/lib/img";
 
@@ -35,7 +35,7 @@ export default function Cartridge3D({
       onPointerMove={handleMove}
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
     >
-      <motion.div
+      <m.div
         animate={liteMotion ? { rotateX: 0, rotateY: 0 } : { rotateX: tilt.x, rotateY: tilt.y }}
         transition={{ type: "spring", stiffness: 150, damping: 14 }}
         style={{ transformStyle: "preserve-3d" }}
@@ -109,7 +109,7 @@ export default function Cartridge3D({
           className="absolute inset-x-6 -bottom-6 h-8 rounded-full bg-black/25 blur-xl"
           style={{ transform: "translateZ(-40px)" }}
         />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

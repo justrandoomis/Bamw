@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Heart, ShoppingBag } from "lucide-react";
 import { isAwaitingRelease } from "@/lib/release";
 import { useHub } from "./hubContext";
@@ -121,7 +121,7 @@ export function StickyBuyBar() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           initial={{ y: "130%" }}
           animate={{ y: 0 }}
           exit={{ y: "130%" }}
@@ -174,7 +174,7 @@ export function StickyBuyBar() {
               {isAwaitingRelease(game.rawProduct ?? {}) ? t("hero.preorder") : t("hero.buyNow")}
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

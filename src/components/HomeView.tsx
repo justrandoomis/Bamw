@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import React, { useState, useEffect, useMemo, Suspense, lazy } from "react";
 import { useStoreData } from "../hooks/useStoreData";
@@ -340,8 +340,9 @@ export default function HomeView({
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
+    // Visible from the first paint (it used to fade in from 0 after hydration).
+    <m.div
+      initial={false}
       animate={{ opacity: 1 }}
       className="relative z-10 flex flex-col"
     >
@@ -392,7 +393,7 @@ export default function HomeView({
                   const isImgFailed = failedBanners[banner.id];
 
                   return (
-                    <motion.div
+                    <m.div
                       key={banner.id}
                       className="absolute inset-0 cursor-pointer"
                       initial={{ opacity: 0 }}
@@ -457,7 +458,7 @@ export default function HomeView({
                       ) : (
                         defaultHeroFallback
                       )}
-                    </motion.div>
+                    </m.div>
                   );
                 })()}
               </AnimatePresence>
@@ -824,6 +825,6 @@ export default function HomeView({
           </LazySection>
         </SectionErrorBoundary>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

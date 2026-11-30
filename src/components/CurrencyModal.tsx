@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useCurrency } from "../context/CurrencyContext";
 import { useI18n } from "../i18n";
 import { X, Search, Check, Globe, RefreshCw, DollarSign } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 
 interface CurrencyModalProps {
   isOpen: boolean;
@@ -30,7 +30,7 @@ export default function CurrencyModal({ isOpen, onClose }: CurrencyModalProps) {
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-transparent animate-in fade-in duration-200">
-        <motion.div
+        <m.div
           initial={{ scale: 0.95, opacity: 0, y: 10 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 10 }}
@@ -185,7 +185,7 @@ export default function CurrencyModal({ isOpen, onClose }: CurrencyModalProps) {
               {t("سعر الصرف العراقي الأساسي:")} 1$ = {usdIqdRate.toLocaleString()} {t("د.ع")}
             </span>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </AnimatePresence>
   );

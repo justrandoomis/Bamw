@@ -70,7 +70,7 @@ import { schemaForSection } from "../lib/sectionSchema";
 
 export { resolveCategoryType };
 export type { CategoryType };
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { cn } from "../lib/utils";
 import GlobalPriceTracker from "./GlobalPriceTracker";
 import HubFields from "./admin/HubFields";
@@ -1556,7 +1556,7 @@ export default function AdminProductEditor({
               )}
 
               {categoryType === "hardware" && showLegacyHardwareEditor && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-6"
@@ -1729,14 +1729,14 @@ export default function AdminProductEditor({
                       />
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* ========================================================================= */}
               {/* 3. AMIIBO & COLLECTIBLES SECTION */}
               {/* ========================================================================= */}
               {categoryType === "amiibo" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-6"
@@ -1902,14 +1902,14 @@ export default function AdminProductEditor({
                       />
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* ========================================================================= */}
               {/* 4. ACCESSORIES SECTION */}
               {/* ========================================================================= */}
               {categoryType === "accessory" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-6"
@@ -2041,14 +2041,14 @@ export default function AdminProductEditor({
                       />
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* ========================================================================= */}
               {/* 5. GIFT CARDS & DIGITAL CODE SECTION */}
               {/* ========================================================================= */}
               {categoryType === "gift_card" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-6"
@@ -2227,14 +2227,14 @@ export default function AdminProductEditor({
                       />
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* ========================================================================= */}
               {/* 6. USED & PRE-OWNED SECTION */}
               {/* ========================================================================= */}
               {categoryType === "used" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-6"
@@ -2376,14 +2376,14 @@ export default function AdminProductEditor({
                       />
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* ========================================================================= */}
               {/* 7. ACCOUNT BUNDLES SECTION */}
               {/* ========================================================================= */}
               {categoryType === "bundle" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-6"
@@ -2476,7 +2476,7 @@ export default function AdminProductEditor({
                       />
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </div>
           )}

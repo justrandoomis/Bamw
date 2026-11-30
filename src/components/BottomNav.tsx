@@ -1,7 +1,7 @@
 import { CandlestickChart, MessageCircle, ShoppingCart, User } from "lucide-react";
 import { useCartStore, cartCount } from "../store/useCartStore";
 import { BananaIcon } from "./Icons";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useRef } from "react";
 import { useI18n } from "../i18n";
 import { preloadSound } from "../utils/audio";
@@ -71,7 +71,7 @@ export default function BottomNav({
             suppressHydrationWarning
           >
             {isActive && (
-              <motion.div
+              <m.div
                 layoutId="nav-pill"
                 className="absolute inset-0 rounded-2xl bg-card clay-1"
                 transition={{ type: "spring", bounce: 0, duration: 0.35 }}

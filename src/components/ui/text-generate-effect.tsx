@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ export function TextGenerateEffect({
   return (
     <span className={cn("inline", className)}>
       {list.map((word, i) => (
-        <motion.span
+        <m.span
           key={`${word}-${i}`}
           initial={{ opacity: 0, filter: filter ? "blur(6px)" : "none" }}
           animate={{ opacity: 1, filter: "blur(0px)" }}
@@ -26,7 +26,7 @@ export function TextGenerateEffect({
           className="inline"
         >
           {word}{" "}
-        </motion.span>
+        </m.span>
       ))}
     </span>
   );

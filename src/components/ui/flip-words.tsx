@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -23,7 +23,7 @@ export function FlipWords({
   return (
     <span className="relative inline-flex px-1">
       <AnimatePresence mode="wait">
-        <motion.span
+        <m.span
           key={words[index]}
           initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -32,7 +32,7 @@ export function FlipWords({
           className={cn("inline-block whitespace-nowrap", className)}
         >
           {words[index]}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </span>
   );

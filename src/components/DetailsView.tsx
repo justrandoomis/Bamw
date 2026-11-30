@@ -16,7 +16,7 @@ import {
 
 import { BananaIcon } from "./Icons";
 import { getNintendoMedia, getNintendoMediaUrl } from "@/lib/nintendoImages";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useState, useEffect } from "react";
 import { useI18n, tr } from "../i18n";
 import { useCurrency } from "../context/CurrencyContext";
@@ -94,7 +94,7 @@ export default function DetailsView({ game }: { game: any }) {
       {/* Hero Banner Carousel */}
       <div className="absolute top-0 left-0 right-0 h-[420px] -mt-[88px] z-0 overflow-hidden">
         {bannerImages.map((img: string, idx: number) => (
-          <motion.img
+          <m.img
             key={idx}
             src={cdnImage(img)}
             alt={title}
@@ -110,7 +110,7 @@ export default function DetailsView({ game }: { game: any }) {
       {/* Main Content */}
       <div className="relative z-10 pt-[260px] space-y-6 max-w-4xl mx-auto w-full px-4 sm:px-6">
         {/* Title & Platform Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="bg-[var(--page)] rounded-t-[32px] px-6 pt-6 pb-2 shadow-[0_-15px_30px_rgba(244,241,232,0.95)]"
@@ -131,11 +131,11 @@ export default function DetailsView({ game }: { game: any }) {
           >
             {title}
           </h1>
-        </motion.div>
+        </m.div>
 
         {/* Cover & Description Card */}
         <div className="flex flex-col sm:flex-row gap-5 bg-card p-5 rounded-3xl shadow-sm border border-border/80">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="w-full sm:w-1/3 aspect-[2/3] bg-muted rounded-2xl shadow-md border border-border overflow-hidden shrink-0 relative"
@@ -144,7 +144,7 @@ export default function DetailsView({ game }: { game: any }) {
               <Gamepad className="w-2.5 h-2.5" /> Switch
             </div>
             <img src={cdnImage(coverImg)} className="w-full h-full object-cover pt-3" alt={title} />
-          </motion.div>
+          </m.div>
 
           <div className="flex-1 flex flex-col justify-between space-y-4">
             <div>

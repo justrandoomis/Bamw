@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { PUBLIC_SERVICES_IMAGES } from "@/config/publicAssets";
 import { isUnderMaintenance, type MaintenanceFeature } from "@/lib/maintenance";
@@ -222,21 +222,21 @@ export function StoreServices() {
 
           if (linkTo) {
             return (
-              <motion.div
+              <m.div
                 key={service.id}
                 whileHover={{ y: -6, scale: 1.02 }}
                 className={className}
               >
                 <Link to={linkTo as any} className="absolute inset-0 z-30" />
                 {cardContent}
-              </motion.div>
+              </m.div>
             );
           }
 
           return (
-            <motion.div key={service.id} whileHover={{ y: -6, scale: 1.02 }} className={className}>
+            <m.div key={service.id} whileHover={{ y: -6, scale: 1.02 }} className={className}>
               {cardContent}
-            </motion.div>
+            </m.div>
           );
         })}
       </div>

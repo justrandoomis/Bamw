@@ -1,4 +1,4 @@
-import { motion, useTime, useTransform } from "motion/react";
+import { m, useTime, useTransform } from "motion/react";
 import React, { useId } from "react";
 
 import { cn } from "@/lib/utils";
@@ -40,11 +40,11 @@ export function SquigglyText({
 
   const scaleAt = (i: number) => (Array.isArray(scale) ? scale[i % scale.length] : scale);
 
-  const Wrapper = as === "div" ? motion.div : motion.span;
+  const Wrapper = as === "div" ? m.div : m.span;
 
   return (
     <Wrapper
-      style={{ filter, ...style } as NonNullable<React.ComponentProps<typeof motion.div>["style"]>}
+      style={{ filter, ...style } as NonNullable<React.ComponentProps<typeof m.div>["style"]>}
       className={cn("inline-block", className)}
     >
       <svg

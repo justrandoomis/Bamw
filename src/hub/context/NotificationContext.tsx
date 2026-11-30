@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Bell, Check, Info, TriangleAlert, X } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { cn } from "@/hub/utils/cn";
@@ -168,7 +168,7 @@ function NotificationViewport({
           };
 
           return (
-            <motion.div
+            <m.div
               key={item.id}
               layout
               initial={{ opacity: 0, y: -12, scale: 0.97 }}
@@ -221,7 +221,7 @@ function NotificationViewport({
               >
                 <X className="h-4 w-4" />
               </button>
-            </motion.div>
+            </m.div>
           );
         })}
       </AnimatePresence>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { CheckCircle2, Gift, Loader2 } from "lucide-react";
 
 import { tr } from "@/i18n";
@@ -277,7 +277,7 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
 
       <AnimatePresence>
         {confirming ? (
-          <motion.div
+          <m.div
             role="presentation"
             className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
             initial={{ opacity: 0 }}
@@ -286,7 +286,7 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             onClick={close}
           >
-            <motion.div
+            <m.div
               ref={dialogRef}
               role="dialog"
               aria-modal="true"
@@ -403,8 +403,8 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
                   </div>
                 </>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </section>

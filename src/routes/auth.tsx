@@ -1,7 +1,7 @@
 import { tr } from "@/i18n";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AtSign, Cake, Mail } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 
 import {
@@ -242,7 +242,7 @@ function AuthPage() {
       />
       <div className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden">
         <AnimatePresence custom={direction} mode="wait">
-          <motion.div
+          <m.div
             key={view}
             custom={direction}
             variants={cardMotion}
@@ -253,7 +253,7 @@ function AuthPage() {
             className="flex h-full w-full justify-center overflow-x-hidden overflow-y-auto px-4 pt-[clamp(3rem,10vw,4rem)] pb-8 sm:px-8 sm:py-10"
           >
             {cards[view]}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
       {pendingCode && (

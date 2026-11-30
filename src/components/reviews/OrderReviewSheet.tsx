@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   Camera,
@@ -219,7 +219,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
           A scrim, because this is a modal task: the background is pushed back
           rather than left competing for attention.
         */}
-        <motion.button
+        <m.button
           type="button"
           aria-label="إغلاق"
           initial={{ opacity: 0 }}
@@ -234,7 +234,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
           It arrives from the bottom and it leaves to the bottom — the same
           path, so the sheet keeps its place in the world.
         */}
-        <motion.div
+        <m.div
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.98 }}
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.98 }}
@@ -278,20 +278,20 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
           {!done && (
             <div className="flex shrink-0 gap-1.5 px-5 pt-3">
               {[1, 2].map((index) => (
-                <motion.span
+                <m.span
                   key={index}
                   className="h-1 flex-1 rounded-full bg-muted"
                   animate={{ opacity: index <= step ? 1 : 0.35 }}
                   transition={SETTLE}
                 >
-                  <motion.span
+                  <m.span
                     className="block h-full rounded-full bg-amber-500"
                     initial={false}
                     animate={{ scaleX: index <= step ? 1 : 0 }}
                     style={{ transformOrigin: "right" }}
                     transition={reduceMotion ? { duration: 0.15 } : SETTLE}
                   />
-                </motion.span>
+                </m.span>
               ))}
             </div>
           )}
@@ -309,7 +309,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
               <SubmittedState approved={alreadyApproved && !done} />
             ) : (
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div
+                <m.div
                   key={step}
                   initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: step === 1 ? -24 : 24 }}
                   animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
@@ -465,14 +465,14 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                       )}
 
                       {openedInstagram ? (
-                        <motion.p
+                        <m.p
                           initial={{ opacity: 0, y: -6 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={SETTLE}
                           className="text-[11.5px] leading-relaxed text-muted-foreground"
                         >
                           بعد نشر تعليقك، التقط صورة للشاشة تظهر فيها تعليقك وأرفقها هنا.
-                        </motion.p>
+                        </m.p>
                       ) : null}
 
                       <Attachment
@@ -502,7 +502,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                       </p>
                     </>
                   )}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             )}
           </div>
@@ -531,7 +531,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
               )}
             </footer>
           ) : null}
-        </motion.div>
+        </m.div>
       </div>
     </AnimatePresence>
   );
@@ -607,14 +607,14 @@ function Attachment({
 function SubmittedState({ approved }: { approved: boolean }) {
   return (
     <div className="space-y-3 py-6 text-center">
-      <motion.div
+      <m.div
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={ARRIVE}
         className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
       >
         <CheckCircle2 className="h-9 w-9" />
-      </motion.div>
+      </m.div>
       <h3 className="text-[15px] font-black tracking-[-0.01em] text-foreground">
         {approved ? "تمت الموافقة على تقييمك" : "وصل تقييمك"}
       </h3>

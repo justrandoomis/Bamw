@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { useRef } from "react";
 
 import { playSound } from "../utils/audio";
@@ -92,7 +92,7 @@ export default function Cartridge({
   };
 
   return (
-    <motion.div
+    <m.div
       dir="ltr"
       aria-busy={clicked}
       initial={animate ? { opacity: 0, y: -40 } : false}
@@ -232,6 +232,6 @@ export default function Cartridge({
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

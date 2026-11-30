@@ -20,7 +20,7 @@
  * slide follows the offer's switch, the wheel slide the roulette's
  * maintenance line. Reduced motion shows one still frame.
  */
-import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
+import { AnimatePresence, m, useReducedMotion, type Transition } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 
 import { tr } from "../i18n";
@@ -163,28 +163,28 @@ function Rise({
 }) {
   return (
     <span className="block overflow-hidden pb-[0.08em]">
-      <motion.span
+      <m.span
         className={`block ${className}`}
         initial={still ? false : { y: "110%" }}
         animate={{ y: 0 }}
         transition={{ duration: 0.7, delay, ease: EASE_OUT }}
       >
         {children}
-      </motion.span>
+      </m.span>
     </span>
   );
 }
 
 function Kicker({ children, still, tone }: { children: ReactNode; still: boolean; tone: string }) {
   return (
-    <motion.span
+    <m.span
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-black sm:text-xs ${tone}`}
       initial={still ? false : { opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: EASE_OUT }}
     >
       {children}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -200,7 +200,7 @@ function Cta({
   tone: string;
 }) {
   return (
-    <motion.span
+    <m.span
       className={`relative mt-2.5 inline-flex items-center overflow-hidden rounded-full px-4 py-1.5 text-xs font-black shadow-lg sm:mt-5 sm:px-7 sm:py-3 sm:text-base ${tone}`}
       initial={still ? false : { opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -215,7 +215,7 @@ function Cta({
           style={loop(3.3, delay + 0.6)}
         />
       )}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -227,7 +227,7 @@ function Burst({ delay, still, color }: { delay: number; still: boolean; color: 
       {Array.from({ length: 10 }, (_, i) => {
         const angle = (i / 10) * Math.PI * 2;
         return (
-          <motion.span
+          <m.span
             key={i}
             className="absolute left-1/2 top-1/2 size-1.5 rounded-full sm:size-2"
             style={{ background: color, boxShadow: `0 0 8px ${color}` }}
@@ -327,7 +327,7 @@ function Buy3Get1Slide({
               cross-fade; this way the blur is painted once into the wrapper's
               layer and only that layer's opacity animates.
             */
-            <motion.div
+            <m.div
               key={featured}
               className="absolute inset-0"
               initial={{ opacity: 0 }}
@@ -342,7 +342,7 @@ function Buy3Get1Slide({
                 draggable={false}
                 className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl"
               />
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
         {/* Each gradient blob is 16rem wider than the old 64px-blurred disc (same centre), so the soft edge reaches where the blur's did. */}
@@ -391,14 +391,14 @@ function Buy3Get1Slide({
               {tr("والرابعة مجاناً")}
             </Rise>
           </h2>
-          <motion.p
+          <m.p
             className="mt-1 text-[11px] font-semibold text-white/85 sm:mt-3 sm:text-lg"
             initial={still ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.6 }}
           >
             {repeat ? tr("أرخص لعبة مجاناً · مع كل 4 ألعاب") : tr("أرخص لعبة في السلة مجاناً")}
-          </motion.p>
+          </m.p>
           <Cta delay={0.8} still={still} tone="bg-white text-[#C40010]">
             {tr("تسوّق الألعاب")}
           </Cta>
@@ -411,7 +411,7 @@ function Buy3Get1Slide({
             const rot = (i - 1.5) * 6;
             const src = setOf(i);
             return (
-              <motion.div
+              <m.div
                 key={i}
                 className={`relative -ml-3 h-[86px] w-[60px] first:ml-0 sm:-ml-5 sm:h-[168px] sm:w-[116px] md:h-[180px] md:w-[124px] ${
                   free ? "z-10" : ""
@@ -429,7 +429,7 @@ function Buy3Get1Slide({
                   }`}
                 >
                   <AnimatePresence initial={false} mode="popLayout">
-                    <motion.div
+                    <m.div
                       key={`${round}-${src ?? i}`}
                       className="absolute inset-0 [backface-visibility:hidden]"
                       initial={{ rotateY: -90, opacity: 0.4 }}
@@ -438,7 +438,7 @@ function Buy3Get1Slide({
                       transition={{ duration: 0.45, delay: i * 0.09, ease: EASE_OUT }}
                     >
                       <CoverImg src={src} label={String(i + 1)} />
-                    </motion.div>
+                    </m.div>
                   </AnimatePresence>
                   {!free && (
                     <span className="absolute bottom-1 left-1 z-10 grid size-4 place-items-center rounded-full bg-black/70 text-[9px] font-black sm:size-6 sm:text-xs">
@@ -446,12 +446,12 @@ function Buy3Get1Slide({
                     </span>
                   )}
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
 
           {/* The stamp lands on the fourth card, and lands again on every new free game. */}
-          <motion.span
+          <m.span
             key={still ? "stamp" : `stamp-${round}`}
             className="absolute -bottom-2 right-[-6px] z-20 rounded-md border-2 border-white bg-[#FFE135] px-1.5 py-0.5 text-[11px] font-black text-[#9a000c] shadow-[0_6px_14px_rgba(0,0,0,0.35)] sm:-bottom-3 sm:right-[-10px] sm:px-3 sm:py-1 sm:text-xl"
             initial={still ? false : { scale: 2.6, rotate: -28, opacity: 0 }}
@@ -465,7 +465,7 @@ function Buy3Get1Slide({
           >
             {tr("مجاناً")}
             <Burst delay={round === 0 ? 1.9 : 0.55} still={still} color="#FFE135" />
-          </motion.span>
+          </m.span>
         </div>
       </div>
     </div>
@@ -550,14 +550,14 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
               {tr("إلى لعبة")}
             </Rise>
           </h2>
-          <motion.p
+          <m.p
             className="mt-1 text-[11px] font-semibold text-white/80 sm:mt-3 sm:text-lg"
             initial={still ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.6 }}
           >
             {tr("تذاكر العجلة بالموز · كل دورة فرصة للعبة")}
-          </motion.p>
+          </m.p>
           <Cta delay={0.8} still={still} tone="bg-[#FFE135] text-[#1a0b3d]">
             {tr("دوّر العجلة")}
           </Cta>
@@ -584,7 +584,7 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
           </div>
 
           {/* The pointer ticks while the wheel turns. */}
-          <motion.div
+          <m.div
             key={still ? "pointer" : `pointer-${spin}`}
             className="absolute -top-2 left-1/2 z-20 -translate-x-1/2 origin-top sm:-top-3"
             initial={false}
@@ -592,9 +592,9 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
             transition={{ duration: SPIN_SECONDS, delay: spinDelay, ease: "easeOut" }}
           >
             <div className="h-0 w-0 border-x-[9px] border-t-[16px] border-x-transparent border-t-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)] sm:border-x-[13px] sm:border-t-[24px]" />
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="relative size-[118px] rounded-full border-[3px] border-white shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_60px_rgba(255,225,53,0.25)] sm:size-[200px] sm:border-[6px] md:size-[220px]"
             style={{ background: WHEEL_GRADIENT }}
             initial={still ? false : { rotate: 0 }}
@@ -615,7 +615,7 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
                 >
                   <AnimatePresence initial={false}>
                     {src ? (
-                      <motion.img
+                      <m.img
                         key={src}
                         src={src}
                         alt=""
@@ -638,11 +638,11 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
             <span className="absolute inset-0 m-auto grid size-8 place-items-center rounded-full bg-white text-[#E0A800] shadow-md sm:size-14">
               <BananaIcon className="size-5 sm:size-8" />
             </span>
-          </motion.div>
+          </m.div>
 
           {/* The win: this spin's game pops out with its tag. */}
           <AnimatePresence>
-            <motion.div
+            <m.div
               key={still ? "win" : `win-${spin}`}
               className="absolute -left-1 top-[58%] z-30 -translate-y-1/2 sm:-left-6"
               initial={still ? false : { scale: 0, opacity: 0, rotate: -20 }}
@@ -662,7 +662,7 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
                 {tr("ربحت!")}
               </span>
               <Burst delay={spinDelay + SPIN_SECONDS + 0.05} still={still} color="#FFE135" />
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>

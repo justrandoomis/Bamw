@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 
 import { cdnImage } from "@/lib/img";
 
@@ -133,7 +133,7 @@ export function CategoryBannerSlideshow({
   return (
     <div className="relative w-full h-full">
       <AnimatePresence initial={false}>
-        <motion.img
+        <m.img
           key={index}
           src={cdnImage(current)}
           alt=""

@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import React, { useEffect, useState } from "react";
 
 interface SplitRevealProps {
@@ -43,25 +43,25 @@ export default function SplitReveal({ isTransitioning, onClosed, onFinished }: S
     <AnimatePresence>
       {isVisible && (
         <div className="fixed inset-0 z-[100] pointer-events-none flex flex-col">
-          <motion.div
+          <m.div
             initial={{ y: "-120%" }}
             animate={{ y: isClosed ? "0%" : "-120%" }}
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
             className="w-full h-1/2 bg-[var(--shell-2)] shadow-xl flex items-end justify-center overflow-hidden relative"
           >
             <div className="h-[2px] w-full bg-red-600/30 absolute bottom-0" />
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ y: "120%" }}
             animate={{ y: isClosed ? "0%" : "120%" }}
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
             className="w-full h-1/2 bg-[var(--shell-2)] shadow-xl flex items-start justify-center overflow-hidden relative"
           >
             <div className="h-[2px] w-full bg-red-600/30 absolute top-0" />
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: phase === "closed" ? 1 : 0, scale: phase === "closed" ? 1 : 0.9 }}
             transition={{ duration: 0.15 }}
@@ -77,7 +77,7 @@ export default function SplitReveal({ isTransitioning, onClosed, onFinished }: S
                 style={{ animationDelay: "0.2s" }}
               />
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

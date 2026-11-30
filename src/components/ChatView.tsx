@@ -6,7 +6,7 @@ import { useVoiceRecorder } from "@/hooks/useVoiceRecorder";
 import { microphoneErrorText, voiceFile } from "@/lib/voiceNotes";
 import { VoiceNotePlayer } from "@/components/chat/VoiceNotePlayer";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import {
   Camera,
   Check,
@@ -665,7 +665,7 @@ function WalletView({
           </button>
         </div>
       ) : (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="space-y-5 rounded-2xl border border-[var(--line)] bg-card p-6 shadow-xs"
@@ -696,7 +696,7 @@ function WalletView({
               {tr("إرسال الطلب")}
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
 
       <TopUpModal
@@ -2427,13 +2427,13 @@ export default function ChatView({
             )}
           </div>
           {isPeerTyping && (
-            <motion.span
+            <m.span
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"
             >
               {tr("يكتب الآن...")}
-            </motion.span>
+            </m.span>
           )}
         </div>
 
@@ -2511,7 +2511,7 @@ export default function ChatView({
       {/* In-thread Search Bar */}
       <AnimatePresence>
         {isSearching && (
-          <motion.div
+          <m.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -2571,7 +2571,7 @@ export default function ChatView({
                   {tr("لا توجد نتائج مطابقة")}
                 </p>
               )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -2607,7 +2607,7 @@ export default function ChatView({
         {/* 3. Hero Welcome Greeting (Visible in empty chat when there are no messages, never in order threads) */}
         <AnimatePresence>
           {!isThreadLoading && !isOrderMode && !currentThread?.orderId && messages.length === 0 && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20, height: 0, marginBottom: 0 }}
@@ -2772,7 +2772,7 @@ export default function ChatView({
                   </div>
                 </>
               )}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -2853,7 +2853,7 @@ export default function ChatView({
                       </span>
                     </div>
                   )}
-                  <motion.div
+                  <m.div
                     id={`msg-${msg.id}`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -3154,12 +3154,12 @@ export default function ChatView({
                     ) : msg.type === "location" && msg.payload ? (
                       <div className="group w-72 max-w-[85%] rounded-2xl border border-[var(--surface-4)] bg-card p-1.5 shadow-xs transition-shadow hover:shadow-md">
                         <div className="relative mb-2 flex h-32 w-full items-center justify-center overflow-hidden rounded-[12px] bg-[var(--surface)] transition-colors group-hover:bg-[#F0EBE1]">
-                          <motion.div
+                          <m.div
                             animate={{ y: [0, -5, 0] }}
                             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                           >
                             <MapPin className="relative z-10 h-10 w-10 text-blue-500 drop-shadow-md" />
-                          </motion.div>
+                          </m.div>
                         </div>
                         <div className="px-3 pb-3">
                           <div className="mb-0.5 text-start text-[15px] font-bold text-[var(--ink)]">
@@ -3307,7 +3307,7 @@ export default function ChatView({
                         )}
                       </div>
                     )}
-                  </motion.div>
+                  </m.div>
                 </React.Fragment>
               );
             })
@@ -3315,7 +3315,7 @@ export default function ChatView({
 
           {/* Animated Typing Indicator */}
           {isPeerTyping && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               className="mt-3 flex"
@@ -3330,7 +3330,7 @@ export default function ChatView({
                   {isAutomatedThread ? "المساعد الآلي يفكر" : "الدعم يكتب"}
                 </span>
                 {[0, 0.2, 0.4].map((delay) => (
-                  <motion.div
+                  <m.div
                     key={delay}
                     animate={{ y: [0, -4, 0] }}
                     transition={{ duration: 0.6, repeat: Infinity, delay }}
@@ -3338,7 +3338,7 @@ export default function ChatView({
                   />
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           <div ref={messagesEndRef} className="h-2" />
@@ -3348,7 +3348,7 @@ export default function ChatView({
       {/* Floating "Scroll to bottom / New messages" pill */}
       <AnimatePresence>
         {showScrollBottomPill && (
-          <motion.button
+          <m.button
             initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
@@ -3366,7 +3366,7 @@ export default function ChatView({
                 {unreadCountBelow}
               </span>
             )}
-          </motion.button>
+          </m.button>
         )}
       </AnimatePresence>
 
@@ -3402,7 +3402,7 @@ export default function ChatView({
         {/* 30-second Human Support Request Countdown Banner */}
         <AnimatePresence>
           {supportCountdown?.active && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -3429,14 +3429,14 @@ export default function ChatView({
               >
                 إلغاء الطلب
               </button>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         {/* Dynamic Suggestions or Voice recording */}
         <AnimatePresence mode="wait">
           {recordingState !== "idle" ? (
-            <motion.div
+            <m.div
               key="recording-controls"
               initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
               animate={{ opacity: 1, y: 0, height: "auto", overflow: "visible" }}
@@ -3474,9 +3474,9 @@ export default function ChatView({
                 <span>{tr("إرسال")}</span>
                 <Send className="ms-0.5 h-3.5 w-3.5 rtl:-scale-x-100" />
               </button>
-            </motion.div>
+            </m.div>
           ) : inputText.length === 0 && !isInputFocused ? (
-            <motion.div
+            <m.div
               key="suggestions"
               initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
               animate={{ opacity: 1, y: 0, height: "auto", overflow: "visible" }}
@@ -3508,7 +3508,7 @@ export default function ChatView({
                   </button>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           ) : null}
         </AnimatePresence>
 
@@ -3555,7 +3555,7 @@ export default function ChatView({
                 dir={isRtl ? "rtl" : "ltr"}
               >
                 <div className="z-10 flex items-center gap-2 font-medium text-red-500">
-                  <motion.div
+                  <m.div
                     animate={{ opacity: [1, 0.5, 1] }}
                     transition={{ repeat: Infinity, duration: 1.5 }}
                     className="h-2 w-2 rounded-full bg-red-500"
@@ -3650,7 +3650,7 @@ export default function ChatView({
           >
             <AnimatePresence mode="wait">
               {recordingState !== "idle" ? (
-                <motion.div
+                <m.div
                   key="recording-strands"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -3666,9 +3666,9 @@ export default function ChatView({
                     thickness={1.5}
                     opacity={1}
                   />
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.div
+                <m.div
                   key="nav-icons"
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -3761,7 +3761,7 @@ export default function ChatView({
                       {tr("جديد")}
                     </span>
                   </button>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
@@ -3772,14 +3772,14 @@ export default function ChatView({
       <AnimatePresence>
         {selectedNav && (
           <>
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedNav(null)}
               className="absolute inset-0 z-40 bg-black/40"
             />
-            <motion.div
+            <m.div
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
@@ -3873,7 +3873,7 @@ export default function ChatView({
                   )}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>
@@ -3882,14 +3882,14 @@ export default function ChatView({
       <AnimatePresence>
         {showHistory && (
           <>
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { delay: 0.3 } }}
               onClick={() => setShowHistory(false)}
               className="absolute inset-0 z-40 bg-black/40"
             />
-            <motion.div
+            <m.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{
@@ -3899,7 +3899,7 @@ export default function ChatView({
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="absolute bottom-0 right-0 top-0 z-[45] w-[85%] bg-[var(--peach)] sm:w-[320px]"
             />
-            <motion.div
+            <m.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{
@@ -3909,7 +3909,7 @@ export default function ChatView({
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
               className="absolute bottom-0 right-0 top-0 z-[46] w-[85%] bg-[var(--line)] sm:w-[320px]"
             />
-            <motion.div
+            <m.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{
@@ -3923,7 +3923,7 @@ export default function ChatView({
                 className="flex h-full flex-col space-y-4 overflow-y-auto border-l border-[var(--line)] p-6"
                 dir="rtl"
               >
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10, transition: { duration: 0.2 } }}
@@ -3939,7 +3939,7 @@ export default function ChatView({
                   >
                     <X className="h-4 w-4" />
                   </button>
-                </motion.div>
+                </m.div>
 
                 <div className="space-y-3">
                   {threads.map((thread, idx) => {
@@ -3960,7 +3960,7 @@ export default function ChatView({
                     const isHuman = kind === "human_support";
 
                     return (
-                      <motion.button
+                      <m.button
                         key={thread.id}
                         initial={{ opacity: 0, x: 50 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -4019,7 +4019,7 @@ export default function ChatView({
                                 : "👤 دعم الإدارة"}
                           </span>
                         </span>
-                      </motion.button>
+                      </m.button>
                     );
                   })}
                   {threads.length === 0 && (
@@ -4029,7 +4029,7 @@ export default function ChatView({
                   )}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>
@@ -4048,7 +4048,7 @@ export default function ChatView({
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
             dir={isRtl ? "rtl" : "ltr"}
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -4206,7 +4206,7 @@ export default function ChatView({
                   {isAr ? "إغلاق" : "Close"}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

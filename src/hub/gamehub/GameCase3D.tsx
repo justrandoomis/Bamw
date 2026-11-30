@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { m, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SwitchMark } from "./nintendoMarks";
 import { cn } from "@/hub/utils/cn";
@@ -257,12 +257,12 @@ export function GameCase3D({
         className="pointer-events-none absolute left-1/2 top-[58%] -z-10 h-[62%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(150,170,220,0.16),transparent)] blur-2xl"
       />
       {/* Contact shadow on the ground plane. */}
-      <motion.div
+      <m.div
         aria-hidden
         style={{ x: shadowX, scaleX: shadowScale, bottom: 18 }}
         className="pointer-events-none absolute inset-x-0 mx-auto"
       >
-        <motion.div
+        <m.div
           {...(reduceMotion
             ? {}
             : { animate: { scaleX: [1, 0.93, 1], opacity: [0.85, 0.62, 0.85] } })}
@@ -270,9 +270,9 @@ export function GameCase3D({
           className="mx-auto rounded-[50%] bg-[#05060a] blur-[10px]"
           style={{ width: w * 0.68, height: 14 }}
         />
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         {...(onClick ? { onClick } : {})}
         initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         {...(reduceMotion
@@ -292,7 +292,7 @@ export function GameCase3D({
         role={onClick ? "button" : undefined}
         aria-label={onClick ? title : undefined}
       >
-        <motion.div
+        <m.div
           style={{
             width: w,
             height: h,
@@ -388,7 +388,7 @@ export function GameCase3D({
                   "linear-gradient(103deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 26%, rgba(0,0,0,0.10) 100%)",
               }}
             />
-            <motion.span
+            <m.span
               aria-hidden
               style={{ x: reduceMotion ? "50%" : sheenX }}
               className="pointer-events-none absolute inset-y-0 -left-1/3 z-20 w-1/2 skew-x-[-15deg] bg-gradient-to-r from-transparent via-white/12 to-transparent"
@@ -545,8 +545,8 @@ export function GameCase3D({
               />
             </div>
           ))}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </div>
   );
 }

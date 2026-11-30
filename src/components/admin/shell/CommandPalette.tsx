@@ -1,5 +1,5 @@
 import { CornerDownLeft, Search } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -63,7 +63,7 @@ export function CommandPalette({
   return (
     <AnimatePresence>
       {open ? (
-        <motion.div
+        <m.div
           key="palette"
           className="fixed inset-0 z-[70] flex items-start justify-center bg-black/40 px-4 pt-[12vh] backdrop-blur-[2px]"
           initial={{ opacity: 0 }}
@@ -74,7 +74,7 @@ export function CommandPalette({
             if (event.target === event.currentTarget) onClose();
           }}
         >
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label="البحث في لوحة الإدارة"
@@ -164,8 +164,8 @@ export function CommandPalette({
                 </li>
               )}
             </ul>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

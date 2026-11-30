@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import {
   Sparkles,
   TrendingUp,
@@ -423,7 +423,7 @@ export function StoreAdvisorSection({
         <div className="space-y-4 max-h-[500px] overflow-y-auto pr-1 no-scrollbar rounded-2xl bg-muted/20 p-3 sm:p-4 border border-border/40">
           <AnimatePresence initial={false}>
             {messagesHistory.map((msg) => (
-              <motion.div
+              <m.div
                 key={msg.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -542,13 +542,13 @@ export function StoreAdvisorSection({
                     </div>
                   )}
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </AnimatePresence>
 
           {/* Loading Indicator */}
           {isLoading && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="flex items-center gap-3"
@@ -560,7 +560,7 @@ export function StoreAdvisorSection({
                 <RefreshCw className="w-4 h-4 animate-spin text-amber-500" />
                 <span>المستشار الذكي يحلل بيانات المتجر ويصيغ التوصيات…</span>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           <div ref={chatBottomRef} />

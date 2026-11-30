@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "motion/react";
 import {
   ChevronLeft,
   MessageCircle,
@@ -86,7 +86,7 @@ export default function OrderCard({ order }: { order: Order }) {
   );
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.01 }}
@@ -169,6 +169,6 @@ export default function OrderCard({ order }: { order: Order }) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </m.div>
   );
 }

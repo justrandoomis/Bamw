@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ExternalLink, Menu, PanelRightClose, PanelRightOpen, Search, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 import mascot from "@/assets/bananto_logo.webp.asset.json";
@@ -493,7 +493,7 @@ function Drawer({
   return (
     <AnimatePresence>
       {open ? (
-        <motion.div
+        <m.div
           key="drawer"
           className="fixed inset-0 z-[60] lg:hidden"
           initial={{ opacity: 0 }}
@@ -502,7 +502,7 @@ function Drawer({
           transition={{ duration: reduceMotion ? 0 : 0.18 }}
         >
           <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden="true" />
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label="أقسام الإدارة"
@@ -514,8 +514,8 @@ function Drawer({
             transition={{ type: "spring", bounce: 0, duration: 0.3 }}
           >
             {children}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

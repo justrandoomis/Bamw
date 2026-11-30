@@ -1,7 +1,7 @@
 "use client";
 import { cn } from "../../lib/utils";
 import React, { useState, createContext, useContext } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Menu, X } from "lucide-react";
 
 interface Links {
@@ -72,7 +72,7 @@ export const Sidebar = ({
   );
 };
 
-export const SidebarBody = (props: React.ComponentProps<typeof motion.div>) => {
+export const SidebarBody = (props: React.ComponentProps<typeof m.div>) => {
   return (
     <>
       <DesktopSidebar {...props} />
@@ -85,11 +85,11 @@ export const DesktopSidebar = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof motion.div>) => {
+}: React.ComponentProps<typeof m.div>) => {
   const { open, setOpen, animate } = useSidebar();
   return (
     <>
-      <motion.div
+      <m.div
         className={cn(
           "h-full px-4 py-4 hidden  md:flex md:flex-col bg-neutral-100 dark:bg-neutral-800 w-[300px] shrink-0",
           className,
@@ -102,7 +102,7 @@ export const DesktopSidebar = ({
         {...props}
       >
         {children}
-      </motion.div>
+      </m.div>
     </>
   );
 };
@@ -125,7 +125,7 @@ export const MobileSidebar = ({ className, children, ...props }: React.Component
         </div>
         <AnimatePresence>
           {open && (
-            <motion.div
+            <m.div
               initial={{ x: "100%", opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: "100%", opacity: 0 }}
@@ -145,7 +145,7 @@ export const MobileSidebar = ({ className, children, ...props }: React.Component
                 <X />
               </div>
               {children}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
@@ -183,7 +183,7 @@ export const SidebarLink = ({
     >
       {link.icon}
 
-      <motion.span
+      <m.span
         animate={{
           display: animate ? (open ? "inline-block" : "none") : "inline-block",
           opacity: animate ? (open ? 1 : 0) : 1,
@@ -191,7 +191,7 @@ export const SidebarLink = ({
         className="text-inherit text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0"
       >
         {link.label}
-      </motion.span>
+      </m.span>
     </a>
   );
 };

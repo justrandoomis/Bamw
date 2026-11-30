@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 
@@ -58,7 +58,7 @@ export default function TelegramLinkPrompt({
   const isTerminal = state === "failed" || state === "expired" || state === "unknown";
 
   return (
-    <motion.div
+    <m.div
       initial={{ scale: 0.9, y: 20, opacity: 0 }}
       animate={{ scale: 1, y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
@@ -126,6 +126,6 @@ export default function TelegramLinkPrompt({
                   ? "يرجى الضغط على 'مشاركة رقم هاتفي' في المحادثة مع البوت…"
                   : "سيتم التحقق تلقائياً عند مشاركتك لجهة الاتصال في تلغرام."}
       </p>
-    </motion.div>
+    </m.div>
   );
 }

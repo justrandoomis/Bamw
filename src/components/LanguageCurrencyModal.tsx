@@ -5,7 +5,7 @@ import { useAuth } from "../hooks/useAuth";
 import { type Lang } from "../lib/prefs";
 import { playSound } from "../utils/audio";
 import { X, Check, Globe, Coins } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 
 interface LanguageCurrencyModalProps {
   isOpen: boolean;
@@ -103,7 +103,7 @@ export default function LanguageCurrencyModal({ isOpen, onClose }: LanguageCurre
           }
         }}
       >
-        <motion.div
+        <m.div
           id="language-currency-modal-content"
           initial={{ opacity: 0, y: 100, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -253,7 +253,7 @@ export default function LanguageCurrencyModal({ isOpen, onClose }: LanguageCurre
               </div>
             </section>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </AnimatePresence>
   );

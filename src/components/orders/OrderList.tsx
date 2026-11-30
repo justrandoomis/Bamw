@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "motion/react";
 import type { Order } from "@/lib/types";
 import OrderCard from "./OrderCard";
 import { tr } from "@/i18n";
@@ -36,7 +36,7 @@ export default function OrderList({ orders, isLoading }: { orders: Order[]; isLo
 
   if (orders.length === 0) {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         className="flex flex-col items-center justify-center py-20 px-6 text-center"
@@ -54,7 +54,7 @@ export default function OrderList({ orders, isLoading }: { orders: Order[]; isLo
         >
           {tr("ابدأ التسوق")}
         </Link>
-      </motion.div>
+      </m.div>
     );
   }
 
@@ -81,13 +81,13 @@ export default function OrderList({ orders, isLoading }: { orders: Order[]; isLo
           {filteredOrders.length > 0 ? (
             filteredOrders.map((order) => <OrderCard key={order.id} order={order} />)
           ) : (
-            <motion.p
+            <m.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="text-center py-10 text-sm text-muted-foreground font-bold"
             >
               {tr("لا توجد نتائج لهذا الفلتر")}
-            </motion.p>
+            </m.p>
           )}
         </AnimatePresence>
       </div>

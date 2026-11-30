@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { X } from "lucide-react";
 import { cn } from "@/hub/utils/cn";
 import { useI18n } from "@/hub/i18n";
@@ -88,7 +88,7 @@ export function Modal({ open, onClose, title, children, size = "md", bare }: Mod
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center overflow-x-hidden sm:items-center sm:p-4">
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -96,7 +96,7 @@ export function Modal({ open, onClose, title, children, size = "md", bare }: Mod
             onClick={onClose}
             className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
-          <motion.div
+          <m.div
             ref={panelRef}
             tabIndex={-1}
             role="dialog"
@@ -140,7 +140,7 @@ export function Modal({ open, onClose, title, children, size = "md", bare }: Mod
               </button>
             )}
             {children}
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>,

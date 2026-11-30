@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { ExternalLink, X, RefreshCw, Newspaper, AlertCircle } from "lucide-react";
 import { useI18n } from "../i18n";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { playSound } from "../utils/audio";
 
 interface NewsItem {
@@ -245,7 +245,7 @@ export default function NintendoNews() {
               setSelectedNews(null);
             }}
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -296,7 +296,7 @@ export default function NintendoNews() {
                   {t("قراءة الخبر من المصدر")}
                 </a>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import {
   Bell,
   ChevronDown,
@@ -63,7 +63,7 @@ export function FaqSection() {
                 </button>
                 <AnimatePresence initial={false}>
                   {expanded && (
-                    <motion.div
+                    <m.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -71,7 +71,7 @@ export function FaqSection() {
                       className="overflow-hidden"
                     >
                       <p className="px-5 pb-4 text-sm leading-[1.75] muted">{item.answer}</p>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>

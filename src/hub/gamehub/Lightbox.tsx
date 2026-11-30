@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { createPortal } from "react-dom";
 import type { GameImage } from "@/hub/types";
 import { useI18n } from "@/hub/i18n";
@@ -70,7 +70,7 @@ export function Lightbox({
   return createPortal(
     <AnimatePresence>
       {open && image && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -107,7 +107,7 @@ export function Lightbox({
 
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-2">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.img
+              <m.img
                 key={image.id}
                 src={cdnImage(image.url)}
                 alt={image.alt}
@@ -162,7 +162,7 @@ export function Lightbox({
               ))}
             </div>
           )}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body,

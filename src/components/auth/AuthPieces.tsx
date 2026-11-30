@@ -1,7 +1,7 @@
 /** Banana accents and the clay card that frames the sign-in screens. */
 import type { ReactNode } from "react";
 import { Loader2, AlertCircle, Eye, EyeOff } from "lucide-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useState } from "react";
 
 import mascot from "@/assets/bananto_logo.webp.asset.json";
@@ -266,7 +266,7 @@ export const ErrorMsg = ({
   hint?: string | undefined;
 }) =>
   error ? (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       className="relative mb-4 flex flex-col items-start gap-2 rounded-2xl border border-[var(--danger)]/25 bg-[#fff3f3] p-2.5 text-[var(--danger)] shadow-sm sm:p-3"
@@ -280,7 +280,7 @@ export const ErrorMsg = ({
           {hint}
         </span>
       )}
-    </motion.div>
+    </m.div>
   ) : null;
 
 /** The Google button on its own, for a page that offers it first. */

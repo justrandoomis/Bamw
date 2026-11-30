@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 
 import { tr } from "@/i18n";
@@ -285,7 +285,7 @@ export function SellBananasSheet({
   return (
     <AnimatePresence>
       {open ? (
-        <motion.div
+        <m.div
           role="presentation"
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
@@ -296,7 +296,7 @@ export function SellBananasSheet({
             if (!inFlightRef.current) onClose();
           }}
         >
-          <motion.div
+          <m.div
             ref={sheetRef}
             role="dialog"
             aria-modal="true"
@@ -578,8 +578,8 @@ export function SellBananasSheet({
                 </button>
               </div>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

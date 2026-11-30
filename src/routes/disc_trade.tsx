@@ -24,7 +24,7 @@ import {
   ShieldCheck,
   HelpCircle,
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/i18n";
@@ -495,7 +495,7 @@ function DiscTradePage() {
             redirect="/disc_trade"
           />
         ) : submittedId ? (
-          <motion.section
+          <m.section
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="rounded-3xl border border-border bg-card p-8 md:p-10 text-center shadow-sm"
@@ -522,14 +522,14 @@ function DiscTradePage() {
                 {lang === "ar" ? "طلب مقايضة أخرى" : "Trade Another Game"}
               </button>
             </div>
-          </motion.section>
+          </m.section>
         ) : (
           <section className="rounded-3xl border border-border bg-card p-5 md:p-8 shadow-sm">
             <Stepper steps={stepLabels} current={step} onGo={setStep} />
 
             <AnimatePresence mode="wait">
               {step === 0 && (
-                <motion.div
+                <m.div
                   key="step-0"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -730,11 +730,11 @@ function DiscTradePage() {
                         (lang === "ar" ? "إدخال يدوي مباشر" : "Manual Entry")}
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {step === 1 && game && (
-                <motion.div
+                <m.div
                   key="step-1"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -902,11 +902,11 @@ function DiscTradePage() {
                       {lang === "ar" ? "متابعة" : "Continue"}
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {step === 2 && (
-                <motion.div
+                <m.div
                   key="step-2"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -1000,11 +1000,11 @@ function DiscTradePage() {
                       {lang === "ar" ? "شاهد العرض" : "View Offer"}
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {step === 3 && (
-                <motion.div
+                <m.div
                   key="step-3"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -1149,7 +1149,7 @@ function DiscTradePage() {
                         : L("submit_button")}
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </section>

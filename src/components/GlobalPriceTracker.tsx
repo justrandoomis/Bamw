@@ -11,7 +11,6 @@ import {
   Check,
   Info,
 } from "lucide-react";
-import { motion } from "motion/react";
 import { useCurrency } from "../context/CurrencyContext";
 
 export interface GlobalPriceTrackerProps {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 
 /**
  * Cycles a short list of words in place, used for the market's animated
@@ -24,7 +24,7 @@ export default function TextFlip({
   return (
     <span className={`relative inline-flex h-[1.4em] items-center overflow-hidden ${className}`}>
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
+        <m.span
           key={words[index]}
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -33,7 +33,7 @@ export default function TextFlip({
           className="block"
         >
           {words[index]}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </span>
   );

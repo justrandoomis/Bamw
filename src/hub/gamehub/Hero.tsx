@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 import { useRouter } from "@tanstack/react-router";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
@@ -180,7 +180,7 @@ export function Hero() {
         over it: the page behind is the lit canvas, and a flat band of its base
         colour drew a visible line where the wash ended.
       */}
-      <motion.div
+      <m.div
         aria-hidden
         {...(reduceMotion ? {} : { style: { y: washY } })}
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] overflow-hidden sm:h-[34rem]"
@@ -193,7 +193,7 @@ export function Hero() {
             className="h-full w-full scale-125 object-cover opacity-50 blur-3xl saturate-150 transition-opacity duration-700 dark:opacity-35"
           />
         ) : null}
-      </motion.div>
+      </m.div>
 
       {/* ---- The page's own controls: back, share, keep ---- */}
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-[max(env(safe-area-inset-top),0.75rem)] lg:px-6">
