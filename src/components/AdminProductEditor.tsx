@@ -64,9 +64,9 @@ import { applySchemaImportToForm } from "../lib/productImport/toProductForm";
 import {
   SECTION_CATEGORY_ID,
   resolveCategoryType,
-  schemaForSection,
   type CategoryType,
 } from "../lib/productSection";
+import { schemaForSection } from "../lib/sectionSchema";
 
 export { resolveCategoryType };
 export type { CategoryType };

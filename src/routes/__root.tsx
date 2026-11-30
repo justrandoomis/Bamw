@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { CurrencyProvider } from "../context/CurrencyContext";
@@ -18,10 +18,27 @@ import { ensureLanguageAssets, useI18n, tr } from "../i18n";
 import GlobalMusicPlayer from "../components/GlobalMusicPlayer";
 import { Toaster } from "../components/ui/sonner";
 import { ReferralCapture } from "../components/referral/ReferralCapture";
-import TelegramOrderNudge from "../components/TelegramOrderNudge";
-import { ensureNintendoCategory } from "../lib/nintendo-setup";
+import { useTelegramNudge } from "../lib/telegramNudge";
 import { isScriptImportError, handleModuleReload } from "../lib/polyfills";
 import { useStoreData } from "../hooks/useStoreData";
+
+/*
+  Both only matter after something happens — an order placed, a category
+  missing — so neither ships in the entry chunk every visitor downloads. The
+  nudge brings the Radix dialog with it; the seeding brings every product
+  import schema.
+*/
+const TelegramOrderNudge = lazy(() => import("../components/TelegramOrderNudge"));
+
+function TelegramOrderNudgeWhenAsked() {
+  const pendingFor = useTelegramNudge((state) => state.pendingFor);
+  if (!pendingFor) return null;
+  return (
+    <Suspense fallback={null}>
+      <TelegramOrderNudge />
+    </Suspense>
+  );
+}
 
 function NotFoundComponent() {
   return (
@@ -317,7 +334,10 @@ function RootInner() {
   // Seed any missing storefront sections from the catalogue already in hand.
   useEffect(() => {
     if (!store) return;
-    void ensureNintendoCategory(store.categories);
+    const categories = store.categories;
+    void import("../lib/nintendo-setup")
+      .then(({ ensureNintendoCategory }) => ensureNintendoCategory(categories))
+      .catch((err) => console.error("Failed to ensure store categories", err));
   }, [store]);
 
   useEffect(() => {
@@ -393,7 +413,7 @@ function RootInner() {
           set it up. Here rather than in a page: the cart that asks unmounts as
           the order chat opens, and the chat has no AppShell of its own.
         */}
-        <TelegramOrderNudge />
+        <TelegramOrderNudgeWhenAsked />
       </div>
     </CurrencyProvider>
   );

@@ -74,7 +74,7 @@ vi.mock("@/components/roulette/RouletteStrip", () => ({
   RouletteStrip: () => <div aria-label="شريط الجوائز" role="img" />,
 }));
 
-const { RoulettePage } = await import("./wheel");
+const { RoulettePage } = await import("@/components/roulette/WheelPage");
 const { MarketMaintenance } = await import("@/components/market/MarketMaintenance");
 const { StoreServices } = await import("@/components/StoreServices");
 const { MaintenanceNotice } = await import("@/components/MaintenanceNotice");

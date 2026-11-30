@@ -40,7 +40,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
 vi.mock("@/utils/audio", () => ({ playSound: () => {} }));
 vi.mock("sonner", () => ({ toast: { error: () => {}, success: () => {} } }));
 
-const { ResultDialog } = await import("./wheel");
+const { ResultDialog } = await import("@/components/roulette/WheelPage");
 const { oddsForTickets, oddsRows, resolveOdds, BUCKET_LABELS } = await import(
   "@/lib/roulette-odds"
 );

@@ -84,7 +84,7 @@ vi.mock("@/components/roulette/RouletteStrip", () => ({
   ),
 }));
 
-const { RoulettePage } = await import("./wheel");
+const { RoulettePage } = await import("@/components/roulette/WheelPage");
 
 /** A roulette answer with the fields the screen actually reads. */
 const stateWith = (cards: number) => ({

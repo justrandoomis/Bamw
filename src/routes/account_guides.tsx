@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import PageHeader from "@/components/PageHeader";
 import { GuidesView } from "@/components/account-guides/GuidesView";
 import { loadSiteContent } from "@/lib/content.functions";
-import { applyGuideOverrides, shippedGuides } from "@/lib/siteGuides";
 import { stripAdminNotes, type GuideItem } from "@/lib/content";
 
 export const Route = createFileRoute("/account_guides")({
@@ -33,6 +32,10 @@ export const Route = createFileRoute("/account_guides")({
     delivery card has already been told this is where the answer is.
   */
   loader: async () => {
+    // On demand: the shipped JSON would otherwise ride in the entry chunk,
+    // because whatever a route loader imports statically is not code-split.
+    const { applyGuideOverrides, shippedGuides } = await import("@/lib/siteGuides");
+
     let base: GuideItem[] = [];
     try {
       base = shippedGuides();

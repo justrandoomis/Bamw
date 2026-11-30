@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, useMemo, type ReactNode } from "react";
 import { playSound } from "../utils/audio";
 import {
   Search,
@@ -24,7 +24,6 @@ import FlowerMenu from "./FlowerMenu";
 import { cdnImage } from "@/lib/img";
 import BottomNav from "./BottomNav";
 import Header from "./Header";
-import { LoginCodeReminder } from "./auth/LoginCode";
 import { trackBrowsing, getSessionId } from "@/lib/activity.functions";
 
 const viewToPath: Record<string, string> = {
@@ -38,6 +37,32 @@ const viewToPath: Record<string, string> = {
   wallet: "/wallet",
   admin: "/admin",
 };
+
+/*
+  The reminder (and the Radix dialog it draws) is fetched only for the few
+  accounts it can apply to; everyone else never downloads it. Once due it
+  stays mounted, so its own dialog can finish even after the session refreshes.
+*/
+const LoginCodeReminder = lazy(() =>
+  import("./auth/LoginCode").then((m) => ({ default: m.LoginCodeReminder })),
+);
+
+function LoginCodeReminderWhenDue({ pathname }: { pathname: string }) {
+  const { user } = useAuth();
+  const due =
+    Boolean(user) &&
+    user?.provider === "code" &&
+    user.hasLoginCode === true &&
+    !user.loginCodeSavedAt;
+  const wasDue = useRef(false);
+  if (due) wasDue.current = true;
+  if (!wasDue.current) return null;
+  return (
+    <Suspense fallback={null}>
+      <LoginCodeReminder pathname={pathname} />
+    </Suspense>
+  );
+}
 
 export default function AppShell({
   children,
@@ -134,7 +159,7 @@ export default function AppShell({
         </div>
       )}
       {/* A code account that never confirmed keeping its code is asked once, wherever it lands. */}
-      <LoginCodeReminder pathname={pathname} />
+      <LoginCodeReminderWhenDue pathname={pathname} />
     </div>
   );
 }

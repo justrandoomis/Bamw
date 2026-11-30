@@ -3,11 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import PageHeader from "@/components/PageHeader";
 import { FaqView } from "@/components/faq/FaqView";
 import { loadSiteContent } from "@/lib/content.functions";
-import {
-  mergeFaq,
-  shippedFaqCategories,
-  shippedFaqItems,
-} from "@/lib/siteFaq";
 import { stripAdminNotes, type FaqCategory, type FaqItem } from "@/lib/content";
 
 export const Route = createFileRoute("/faq")({
@@ -63,6 +58,9 @@ export const Route = createFileRoute("/faq")({
       console.error("[faq:store_unreadable]", error);
     }
 
+    // On demand: the shipped JSON would otherwise ride in the entry chunk,
+    // because whatever a route loader imports statically is not code-split.
+    const { mergeFaq, shippedFaqCategories, shippedFaqItems } = await import("@/lib/siteFaq");
     return stripAdminNotes({
       categories: mergeFaq(shippedFaqCategories(), storedCategories),
       items: mergeFaq(shippedFaqItems(), storedItems),

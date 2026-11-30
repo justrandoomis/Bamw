@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import PageHeader from "@/components/PageHeader";
 import { PolicyView } from "@/components/policy/PolicyView";
 import { loadSiteContent } from "@/lib/content.functions";
-import { resolvePolicy } from "@/lib/sitePolicy";
 import { stripAdminNotes, type PolicyData } from "@/lib/content";
 
 export const Route = createFileRoute("/policy")({
@@ -34,6 +33,9 @@ export const Route = createFileRoute("/policy")({
     } catch (error) {
       console.error("[policy:store_unreadable]", error);
     }
+    // On demand: the shipped JSON would otherwise ride in the entry chunk,
+    // because whatever a route loader imports statically is not code-split.
+    const { resolvePolicy } = await import("@/lib/sitePolicy");
     // Admin-only slot notes never enter the hydration payload.
     return { policy: stripAdminNotes(resolvePolicy(stored)) };
   },

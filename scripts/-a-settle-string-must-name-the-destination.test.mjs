@@ -105,7 +105,7 @@ describe("the checker waits for something that means it arrived", () => {
   it("waits, on the wheel, for whichever answer that screen resolves to", () => {
     const wheel = WAITS.filter((w) => w.route === "/wheel");
     expect(wheel.length, "a wait on /wheel").toBeGreaterThan(0);
-    const page = read("src/routes/wheel.tsx");
+    const page = read("src/components/roulette/WheelPage.tsx");
     const strings = wheel.flatMap((w) => w.strings);
     /*
       Three states, all of them settled: signed out, empty pool, ready to spin.
@@ -113,7 +113,7 @@ describe("the checker waits for something that means it arrived", () => {
     */
     expect(strings.length).toBeGreaterThanOrEqual(3);
     for (const string of strings) {
-      expect(page, `«${string}» must be drawn by wheel.tsx`).toContain(string);
+      expect(page, `«${string}» must be drawn by WheelPage.tsx`).toContain(string);
     }
   });
 

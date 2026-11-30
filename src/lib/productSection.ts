@@ -7,8 +7,7 @@
  * section has its own schema-driven details page.
  */
 
-import { getSchema, type ProductSchemaId } from "./productImport/registry";
-import type { ProductSchema } from "./productImport/types";
+import type { ProductSchemaId } from "./productImport/registry";
 
 export type CategoryType =
   "game" | "hardware" | "amiibo" | "accessory" | "gift_card" | "used" | "bundle";
@@ -190,6 +189,5 @@ export const SECTION_SCHEMA_ID: Record<CategoryType, ProductSchemaId | undefined
   bundle: "bundle",
 };
 
-export function schemaForSection(type: CategoryType): ProductSchema | undefined {
-  return getSchema(SECTION_SCHEMA_ID[type]);
-}
+// `schemaForSection` lives in ./sectionSchema so the registry stays out of
+// every bundle that only needs to know a product's section.

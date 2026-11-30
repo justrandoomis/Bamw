@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AppShell from "../components/AppShell";
 import { ProblemSolutionView } from "@/components/problem-solution/problem-solution-view";
-import { getPublishedProblems } from "@/lib/problems/repository";
-import { applyProblemOverrides, countCategories } from "@/lib/problems/merge";
 import { loadSiteContent } from "@/lib/content.functions";
+import { applyProblemOverrides, countCategories } from "@/lib/problems/merge";
 import { stripAdminNotes } from "@/lib/content";
 import type { Problem } from "@/lib/problems/types";
 
@@ -32,6 +31,9 @@ export const Route = createFileRoute("/problem")({
   loader: async () => {
     let base: Problem[] = [];
     try {
+      // On demand: the shipped entries are ~35 KB of JSON, and whatever a route
+      // loader imports statically ships in the entry chunk every page downloads.
+      const { getPublishedProblems } = await import("@/lib/problems/repository");
       base = await getPublishedProblems();
     } catch (error) {
       console.error("[problem:shipped_entries_unreadable]", error);
@@ -57,7 +59,7 @@ export const Route = createFileRoute("/problem")({
   component: ProblemPage,
 });
 
-export function ProblemPage() {
+function ProblemPage() {
   const { problems, counts } = Route.useLoaderData();
 
   return (
