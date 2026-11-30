@@ -1,3 +1,4 @@
+import { buildCommit } from "@/lib/build-commit";
 import { catalogueCacheKey } from "@/lib/catalogueCacheKey";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -498,6 +499,8 @@ export const Route = createFileRoute("/api/data")({
             JSON.stringify(availabilityConfig ?? null),
             // A deal opening or closing changes the answer without a write.
             dealsKey,
+            // A deploy can change the payload's shape without a write.
+            buildCommit().slice(0, 12),
           ].join(":");
           const etag = etagFor(shape);
 
@@ -556,7 +559,12 @@ export const Route = createFileRoute("/api/data")({
               `adminPresence.online`), so the stored copy is keyed on it too —
               without the clock, which `availabilityKeyFor` strips.
             */
-            dealsKey: `${dealsKey}~${etagFor(availabilityKeyFor(availability))}`,
+            /*
+              …and on the build: the stored copy lives as long as the
+              revision, so without this a deploy that changes the payload's
+              shape would keep serving the old shape until the next save.
+            */
+            dealsKey: `${dealsKey}~${etagFor(availabilityKeyFor(availability))}~${buildCommit().slice(0, 12)}`,
           });
           const cacheKey = cacheKeyUrl ? new Request(cacheKeyUrl, { method: "GET" }) : null;
 
