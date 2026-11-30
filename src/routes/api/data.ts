@@ -270,7 +270,12 @@ function publicStore(
   };
 }
 
-function slimStore(store: any, options?: { page?: number; limit?: number; category?: string }) {
+function slimStore(
+  store: any,
+  options?: { page?: number; limit?: number; category?: string },
+  /** Public answers only: an admin's slim payload feeds editors that save back. */
+  trimForShoppers = false,
+) {
   let products = Array.isArray(store?.products) ? store.products : [];
 
   if (options?.category) {
@@ -301,6 +306,37 @@ function slimStore(store: any, options?: { page?: number; limit?: number; catego
       if (p?.switch2?.isSwitch2Edition === true) {
         out.switch2 = { isSwitch2Edition: true };
       }
+      /*
+        Weight the listing does not read (2026-11-30: 3.7 MB for 2,183
+        products, a third of it option text).
+
+        Shoppers only (see `trimForShoppers`).
+
+        - A variant's description text is shown only on the product page,
+          which loads the full record from /api/product; cards read names and
+          prices. Same keys, same order, minus the prose.
+        - The snake_case date is dropped only when it repeats the camelCase
+          one exactly — listingSort reads `createdAt || created_at`, so an
+          identical copy can never decide anything.
+      */
+      if (!trimForShoppers) return out;
+      for (const key of ["types", "options"] as const) {
+        const list = out[key];
+        if (Array.isArray(list)) {
+          out[key] = list.map((entry) => {
+            if (!entry || typeof entry !== "object") return entry;
+            const {
+              description: _d,
+              customerDescription: _c,
+              internalNote: _n,
+              ...rest
+            } = entry as Record<string, unknown>;
+            return rest;
+          });
+        }
+      }
+      if (out.createdAt && out.created_at === out.createdAt) delete out.created_at;
+      if (out.updatedAt && out.updated_at === out.updatedAt) delete out.updated_at;
       return out;
     }),
   };
@@ -352,9 +388,9 @@ function publicPayload(
 
   const cache = publicPayloadCache;
   if (options?.page || options?.category) {
-    return JSON.stringify(slimStore(cache.visible, options));
+    return JSON.stringify(slimStore(cache.visible, options, true));
   }
-  if (slim) return (cache.slim ??= JSON.stringify(slimStore(cache.visible)));
+  if (slim) return (cache.slim ??= JSON.stringify(slimStore(cache.visible, undefined, true)));
   return (cache.full ??= JSON.stringify(cache.visible));
 }
 
