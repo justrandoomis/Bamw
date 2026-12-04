@@ -157,7 +157,7 @@ export function GameplaySection() {
                     <button
                       onClick={() => openVideo(video)}
                       aria-label={video.title}
-                      className="absolute bottom-4 start-4 flex h-11 w-11 items-center justify-center rounded-full bg-nin text-white transition-transform hover:scale-110"
+                      className="absolute bottom-4 start-4 flex h-11 w-11 items-center justify-center rounded-full bg-nin text-primary-foreground transition-transform hover:scale-110"
                     >
                       <Play className="ms-0.5 h-4 w-4 fill-current" />
                     </button>

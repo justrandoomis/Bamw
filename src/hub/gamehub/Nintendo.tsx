@@ -102,13 +102,13 @@ export function NintendoSection() {
               <p className="eyebrow mb-4">{t("nintendo.runsOn")}</p>
               <div className="flex flex-wrap gap-2">
                 {nin.runsOn.includes("switch") && (
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-nin px-3 py-2 text-sm font-bold text-white">
+                  <span className="inline-flex items-center gap-2 rounded-xl bg-nin px-3 py-2 text-sm font-bold text-primary-foreground">
                     <SwitchLogo className="h-4 w-4" />
                     Nintendo Switch
                   </span>
                 )}
                 {nin.runsOn.includes("switch2") && (
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-nin px-3 py-2 text-sm font-bold text-white">
+                  <span className="inline-flex items-center gap-2 rounded-xl bg-nin px-3 py-2 text-sm font-bold text-primary-foreground">
                     <Switch2Logo className="h-4" />
                     Nintendo Switch 2
                   </span>
@@ -394,7 +394,7 @@ export function Switch2Section() {
                 profile={switchPerf}
               />
               <div className="relative border-t border-border/70 sm:border-s sm:border-t-0">
-                <span className="absolute -top-3 start-1/2 hidden -translate-x-1/2 rounded-full bg-nin px-2 py-0.5 text-[10px] font-extrabold text-white sm:block">
+                <span className="absolute -top-3 start-1/2 hidden -translate-x-1/2 rounded-full bg-nin px-2 py-0.5 text-[10px] font-extrabold text-primary-foreground sm:block">
                   <ArrowRight className="inline h-3 w-3" />
                 </span>
                 <GenerationColumn

@@ -107,7 +107,7 @@ export function PlatformBadge({
         "inline-flex items-center gap-1.5 rounded-full font-bold",
         size === "sm" ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]",
         meta.nintendo
-          ? "bg-nin text-white"
+          ? "bg-nin text-primary-foreground"
           : "border border-white/10 bg-white/[0.06] text-[rgb(var(--text))]",
         className,
       )}

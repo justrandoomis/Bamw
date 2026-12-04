@@ -107,7 +107,7 @@ export function PurchaseSection() {
             <ol className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
               {purchase.steps.map((step, index) => (
                 <li key={`${step.title}-${index}`} className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-nin text-xs font-extrabold text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-nin text-xs font-extrabold text-primary-foreground">
                     {index + 1}
                   </span>
                   <span className="min-w-0">

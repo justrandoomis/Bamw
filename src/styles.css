@@ -1091,6 +1091,18 @@ html {
   --clay-fill-shade: rgb(0 0 0 / 0.24);
 }
 
+/*
+  White words on the brand colour. In the dark packs `--brand-red` is the
+  pack's primary — banana yellow on midnight — and white on it reads 1.5:1.
+  There the words take the pack's own ink for its primary, the way every
+  `bg-primary text-primary-foreground` button already does; the light packs
+  keep their white on red untouched.
+*/
+:is(.dark, [data-theme="midnight"], [data-theme="space"], [data-theme="cyber"])
+  .bg-\[var\(--brand-red\)\].text-white {
+  color: var(--primary-foreground);
+}
+
 /* The page the clay sits on: the pack's own colour, lit from above. */
 .clay-canvas {
   background-color: var(--page);

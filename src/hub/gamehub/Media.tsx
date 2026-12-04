@@ -83,7 +83,7 @@ export function VideosSection() {
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-nin/90 text-white transition-transform duration-300 group-hover:scale-110">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-nin/90 text-primary-foreground transition-transform duration-300 group-hover:scale-110">
                   <Play className="ms-0.5 h-6 w-6 fill-current" />
                 </span>
               </span>

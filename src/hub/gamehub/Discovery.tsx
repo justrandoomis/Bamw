@@ -211,7 +211,7 @@ export function SeriesSection() {
                     {formatMonthYear(entry.releaseDate, intlLocale)}
                   </span>
                   {current && (
-                    <span className="mt-1.5 inline-block rounded-full bg-nin px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+                    <span className="mt-1.5 inline-block rounded-full bg-nin px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-primary-foreground">
                       {t("series.current")}
                     </span>
                   )}

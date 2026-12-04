@@ -171,7 +171,7 @@ function EditionTitle({ edition }: { edition: GameEdition }) {
   return (
     <>
       {edition.recommendation && (
-        <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-nin px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+        <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-nin px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-primary-foreground">
           <Sparkles className="h-2.5 w-2.5" />
           {recommendationLabel(edition.recommendation.kind, t)}
         </span>

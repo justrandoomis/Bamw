@@ -672,7 +672,7 @@ export function VideoDialog({ video, onClose }: { video: GameVideo | null; onClo
                 href={video.embedUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl bg-nin px-4 py-2 text-sm font-bold text-white"
+                className="rounded-xl bg-nin px-4 py-2 text-sm font-bold text-primary-foreground"
               >
                 YouTube
               </a>
