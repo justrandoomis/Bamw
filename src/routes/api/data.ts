@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import {
   getCatalogVersion,
+  storeDocRevision,
   getStore,
   getStoreCacheVersion,
   getStoreSettings,
@@ -592,6 +593,21 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
 
     const store = await getStore();
     const duration = Date.now() - startTime;
+    /*
+      The revision this catalogue was actually read at.
+
+      `catalogVersion` was read before `getStore()`, and a save can land in
+      between — or `getStore()` can hand back the snapshot it confirmed a
+      moment ago (its 250 ms grace window), from before that save. Labelled
+      with the newer number, the older catalogue was stored in the Worker cache
+      under the newer revision and given an ETag a browser would revalidate
+      against forever after; anything that trusts the label (the page records
+      kept in R2) kept it too. When the two disagree this answer is still
+      served — it is a real catalogue, a moment old — but nothing keeps it,
+      and the next request reads again.
+    */
+    const builtFrom = storeDocRevision(store);
+    const labelHolds = builtFrom === 0 || builtFrom === catalogVersion;
 
     /*
       The catalogue could not be read and there was nothing left to serve
@@ -653,16 +669,16 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
     const servesProducts = (store.products?.length ?? 0) > 0;
     const headers: Record<string, string> = {
       "content-type": "application/json; charset=utf-8",
-      etag,
+      ...(labelHolds ? { etag } : {}),
       "cache-control": viewer?.isAdmin
         ? "private, no-store"
-        : servesProducts
+        : servesProducts && labelHolds
           ? "public, max-age=0, s-maxage=5, must-revalidate"
           : "no-store",
       "server-timing": `db;dur=${duration}`,
       // Diagnostics: which catalogue this is, and where it came from.
       // No secrets — a version number and the name of a code path.
-      "x-catalog-version": String(catalogVersion),
+      "x-catalog-version": String(builtFrom || catalogVersion),
       /*
         How many products the catalogue this answer was built from held.
         The service worker keeps a response only when this is above zero,
@@ -688,7 +704,10 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
       and nothing else — and inventing a global to reach it would be a
       worse trade than the few milliseconds this costs once per revision.
     */
-    if (cacheKey && servesProducts) {
+    if (!labelHolds) {
+      console.info("[catalog:label_mismatch_not_cached]", { reqId, read: catalogVersion, builtFrom });
+    }
+    if (cacheKey && servesProducts && labelHolds) {
       /*
         Stored with its own long lifetime, not the browser-facing one.
 

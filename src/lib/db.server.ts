@@ -691,6 +691,49 @@ async function readNonProductRows(): Promise<{ key: string; value: string }[]> {
 
 const ALL_ROWS_SQL = `SELECT key, value FROM store_kv WHERE key = 'store' OR key LIKE 'store:%' OR key LIKE 'analytics:%' ORDER BY key ASC`;
 
+const STORE_REV_SQL = `SELECT MAX(rev) as rev FROM store_rev`;
+
+/**
+ * The catalogue's rows and its revision, read as one snapshot.
+ *
+ * They used to be two parallel reads. A save landing between them labelled
+ * the old rows with the new revision, and everything keyed on that label —
+ * the Worker's catalogue cache, the page records kept in R2 — then held the
+ * old catalogue as if it were current until the next save. A D1 batch runs
+ * as one transaction, so the rows and the number come from the same moment.
+ *
+ * Null when there is no batch (local tooling) or the batch fails — a missing
+ * `store_rev` table fails the whole batch — and the caller then reads the two
+ * the old way, as before.
+ */
+async function readRowsWithRevision(
+  skipProducts: boolean,
+): Promise<[{ key: string; value: string }[], number] | null> {
+  type Row = { key: string; value: string };
+  const db = getD1();
+  if (!db || typeof db.batch !== "function") return null;
+  const rowQueries = skipProducts ? NON_PRODUCT_ROW_RANGES : [ALL_ROWS_SQL];
+  try {
+    const results = (await db.batch([
+      ...rowQueries.map((sql) => db.prepare(sql)),
+      db.prepare(STORE_REV_SQL),
+    ])) as { results?: unknown[] }[];
+    if (!Array.isArray(results) || results.length !== rowQueries.length + 1) return null;
+    const revRow = results[rowQueries.length]?.results?.[0] as { rev?: number | null } | undefined;
+    const rev = Number(revRow?.rev ?? 0);
+    let rows = results.slice(0, rowQueries.length).flatMap((r) => (r?.results ?? []) as Row[]);
+    if (skipProducts) {
+      rows = rows
+        .filter((row) => isNonProductRow(row.key))
+        .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+    }
+    return [rows, Number.isFinite(rev) ? rev : 0];
+  } catch (error) {
+    console.warn("[store:rows_with_rev_batch_failed]", error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
 async function loadStore(options?: {
   skipProducts?: boolean;
   onRev?: (rev: number) => void;
@@ -707,18 +750,20 @@ async function loadStore(options?: {
       serve instead (a stale snapshot when it has one) and marks the result
       when it has nothing.
     */
-    const [allStoreRows, rev] = await Promise.all([
-      (skipProducts
-        ? readNonProductRows()
-        : d1RawAll<{ key: string; value: string }>(ALL_ROWS_SQL)
-      ).catch((err) => {
-        throw new Error(
-          `store_rows_unreadable: ${err instanceof Error ? err.message : String(err)}`,
-          { cause: err },
-        );
-      }),
-      readStoreRev(),
-    ]);
+    const [allStoreRows, rev] =
+      (await readRowsWithRevision(skipProducts)) ??
+      (await Promise.all([
+        (skipProducts
+          ? readNonProductRows()
+          : d1RawAll<{ key: string; value: string }>(ALL_ROWS_SQL)
+        ).catch((err) => {
+          throw new Error(
+            `store_rows_unreadable: ${err instanceof Error ? err.message : String(err)}`,
+            { cause: err },
+          );
+        }),
+        readStoreRev(),
+      ]));
     storeRev = rev;
     options?.onRev?.(rev);
     const base = allStoreRows.find((r) => r.key === "store");
