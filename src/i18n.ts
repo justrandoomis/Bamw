@@ -82,7 +82,24 @@ export function ensureLanguageAssets(lang: Language): Promise<void> {
   return pending;
 }
 
-export const useI18n = create<I18nStore>((set, get) => ({
+export const useI18n = create<I18nStore>((set, get, api) => {
+  /*
+    The server snapshot is the store as it is now, not as it was created.
+
+    `useI18n((s) => s.lang)` goes through useSyncExternalStore, whose server
+    snapshot is zustand's `getInitialState()`: on the server that is "ar",
+    whatever the visitor's cookie says, because the root route sets the
+    cookie's language with `setState` after the store was made. Once the
+    product and category pages were drawn on the server, an English reader got
+    Arabic HTML from every component reading the language through the hook (the
+    whole game hub), English from the first browser render, and React threw
+    #418 and redrew the page. Reading the live state on both sides makes the
+    server HTML, the hydration pass and `currentLang()` agree: the root seeds
+    the store from the same cookie on the server and in the browser before any
+    child renders.
+  */
+  api.getInitialState = api.getState;
+  return {
   lang: initialLang(),
   assetsVersion: 0,
   setLang: (lang) => {
@@ -110,7 +127,8 @@ export const useI18n = create<I18nStore>((set, get) => ({
     // correctly rather than showing a blank or a dotted path.
     return legacyTable[key]?.[lang] || legacyTable[key]?.["en"] || key;
   },
-}));
+  };
+});
 
 /**
  * Render-time translation without a hook. The whole tree is remounted when the
