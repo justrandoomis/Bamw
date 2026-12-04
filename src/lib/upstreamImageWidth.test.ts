@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { bucketWidth, withUpstreamWidth } from "./upstreamImageWidth";
+import { bucketWidth, edgeResizeWidth, withUpstreamWidth } from "./upstreamImageWidth";
 
 const u = (s: string) => new URL(s);
 
@@ -41,5 +41,25 @@ describe("withUpstreamWidth", () => {
     expect(bucketWidth(100)).toBe(160);
     expect(bucketWidth(360)).toBe(400);
     expect(bucketWidth(9999)).toBe(2400);
+  });
+});
+
+describe("what /api/img lets the edge resize", () => {
+  it("resizes the catalogue's own picture hosts, at a bucketed width", () => {
+    const cover = new URL("https://www.nintendo.com/eu/media/images/x_image500w.jpg");
+    expect(edgeResizeWidth(cover, 200)).toBe(240);
+    expect(edgeResizeWidth(cover, 480)).toBe(480);
+    expect(edgeResizeWidth(cover, 9000)).toBe(1600);
+    expect(edgeResizeWidth(new URL("https://img-eshop.cdn.nintendo.net/i/a.jpg"), 300)).toBe(480);
+  });
+
+  it("does not transform a host outside the allowlist — anyone could send their own", () => {
+    expect(edgeResizeWidth(new URL("https://attacker.example/huge.png"), 480)).toBeNull();
+    expect(edgeResizeWidth(new URL("https://www.nintendo.com.attacker.example/a.jpg"), 480)).toBeNull();
+  });
+
+  it("leaves width-less requests and GIFs alone", () => {
+    expect(edgeResizeWidth(new URL("https://www.nintendo.com/a.jpg"), 0)).toBeNull();
+    expect(edgeResizeWidth(new URL("https://www.nintendo.com/a.gif"), 480)).toBeNull();
   });
 });

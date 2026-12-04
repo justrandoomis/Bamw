@@ -5,7 +5,7 @@ import { detectTrimCrop } from "@/lib/imageTrim.server";
 import { fetchRemoteImage, readLimitedBody, safeRemoteImageUrl } from "@/lib/security.server";
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
 import { joinShared } from "@/lib/shared-wait.server";
-import { withUpstreamWidth } from "@/lib/upstreamImageWidth";
+import { edgeResizeWidth, withUpstreamWidth } from "@/lib/upstreamImageWidth";
 
 const MAX_BYTES = 12 * 1024 * 1024;
 // SVG is deliberately excluded: it is an active document, so echoing one
@@ -91,19 +91,12 @@ function detectMime(buffer: Uint8Array, fallbackUrl: string, headerMime?: string
   return "image/jpeg";
 }
 
-/*
-  Few widths, because every distinct (picture, width, format) the edge resizes
-  is one billed "unique transformation". Matches the srcset widths the cards
-  ask for (240 / 480 / 800).
-*/
-const EDGE_WIDTHS = [240, 480, 800, 1600];
 /* `cf.image` exists only in the Workers runtime; elsewhere it is ignored. */
 const ON_CLOUDFLARE =
   typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
-function edgeResizeWidth(width: number): number | null {
-  if (!Number.isFinite(width) || width <= 0) return null;
-  return EDGE_WIDTHS.find((w) => width <= w) ?? EDGE_WIDTHS[EDGE_WIDTHS.length - 1]!;
-}
+
+/* A resized picture is kept at the edge, so each URL + width is transformed once. */
+const EDGE_CACHE_TTL = 30 * 24 * 60 * 60;
 
 /**
  * High-performance edge image proxy & dynamic format optimizer.
@@ -193,16 +186,22 @@ export const Route = createFileRoute("/api/img")({
                 240 px came back as the host's 500 px JPEG (Nintendo EU
                 packshots: 40–130 KB each, a dozen on the home page). A fetch
                 with `cf.image` runs the zone's Image Transformations on the
-                way in. Not for a trim (that crop is ours, and the shop has
-                never shown it), not for GIFs, and a refusal falls straight
-                back to the plain fetch — the worst case is today's answer.
+                way in — for the catalogue's own picture hosts only (see
+                EDGE_RESIZE_HOSTS: anything else would be resizing strangers'
+                pictures on the shop's bill). Not for a trim (that crop is
+                ours, and the shop has never shown it), not for GIFs, and a
+                refusal falls straight back to the plain fetch — the worst case
+                is today's answer. The resized answer is cached at the edge
+                (cacheTtl), so each URL and width is transformed once.
               */
-              const edgeWidth = ON_CLOUDFLARE ? edgeResizeWidth(targetWidth) : null;
+              const edgeWidth = ON_CLOUDFLARE ? edgeResizeWidth(safeUrl, targetWidth) : null;
               let res =
-                edgeWidth && !wantsTrim && !/\.gif$/i.test(safeUrl.pathname)
+                edgeWidth && !wantsTrim
                   ? await fetchRemoteImage(upstream, {
                       ...upstreamInit,
                       cf: {
+                        cacheEverything: true,
+                        cacheTtl: EDGE_CACHE_TTL,
                         image: {
                           width: edgeWidth,
                           quality: targetQuality,

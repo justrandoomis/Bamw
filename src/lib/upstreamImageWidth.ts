@@ -43,3 +43,39 @@ export function withUpstreamWidth(url: URL, width: number): URL {
 
   return url;
 }
+
+/*
+  Which pictures /api/img may hand to Cloudflare's Image Transformations.
+
+  Every distinct (picture, width, format) the edge resizes is billed, and
+  /api/img accepts any public image URL — so resizing whatever it was given
+  would let anyone send their own pictures through the shop's allowance. Only
+  the hosts the catalogue actually draws from are resized (counted in
+  /api/data on 2026-12-04: these carry all but a few dozen of its ~3,000
+  picture links); any other host gets the plain fetch, exactly as before.
+*/
+export const EDGE_RESIZE_HOSTS: ReadonlySet<string> = new Set([
+  "www.nintendo.com",
+  "img-eshop.cdn.nintendo.net",
+  "atum-img-lp1.cdn.nintendo.net",
+  "store-jp.nintendo.com",
+  "assets.nintendo.com",
+  "assets.nintendo.eu",
+  "assets.banan.to",
+  "images.launchbox-app.com",
+  "gamesdb-images.launchbox.gg",
+]);
+
+/* Few widths: the srcset widths the cards ask for (240 / 480 / 800), and 1600. */
+const EDGE_WIDTHS = [240, 480, 800, 1600];
+
+/**
+ * The width to have the edge resize `url` to, or null for "fetch it as it is":
+ * no width asked, a host outside {@link EDGE_RESIZE_HOSTS}, or a GIF.
+ */
+export function edgeResizeWidth(url: URL, width: number): number | null {
+  if (!Number.isFinite(width) || width <= 0) return null;
+  if (!EDGE_RESIZE_HOSTS.has(url.hostname.toLowerCase())) return null;
+  if (/\.gif$/i.test(url.pathname)) return null;
+  return EDGE_WIDTHS.find((w) => width <= w) ?? EDGE_WIDTHS[EDGE_WIDTHS.length - 1]!;
+}
