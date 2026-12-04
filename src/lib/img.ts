@@ -50,7 +50,7 @@ function resizedOwnFile(path: string, options?: CdnImageOptions): string | null 
   if (!path.startsWith("/api/files/") || PRIVATE_FILES.test(path)) return null;
   if (!/\.(png|jpe?g|webp|avif)$/i.test(path.split("?")[0]!)) return null;
   const width = RESIZE_BUCKETS.find((b) => options.width! <= b) ?? RESIZE_BUCKETS[RESIZE_BUCKETS.length - 1]!;
-  return `/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down${path.split("?")[0]}`;
+  return `/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down,onerror=redirect${path.split("?")[0]}`;
 }
 
 /*
@@ -70,6 +70,11 @@ function resizedOwnFile(path: string, options?: CdnImageOptions): string | null 
 
   Widths are bucketed, as for /api/files: each distinct URL is one billed
   "unique transformation".
+
+  `onerror=redirect` on both: on the Images free plan, past 5,000 unique
+  transformations a month new ones fail (error 9422); the redirect serves the
+  original picture instead of a broken one. Same-host sources only, which
+  both of these are.
 */
 const ASSETS_HOST = "assets.banan.to";
 const ASSET_BUCKETS = [240, 480, 800, 1600];
@@ -83,7 +88,7 @@ function resizedAssetsHostImage(url: URL, options?: CdnImageOptions): string | n
   const width =
     ASSET_BUCKETS.find((b) => options.width! <= b) ?? ASSET_BUCKETS[ASSET_BUCKETS.length - 1]!;
   const quality = options.quality && options.quality > 0 ? Math.min(90, options.quality) : 80;
-  return `https://${ASSETS_HOST}/cdn-cgi/image/width=${width},quality=${quality},format=auto,fit=scale-down${url.pathname}`;
+  return `https://${ASSETS_HOST}/cdn-cgi/image/width=${width},quality=${quality},format=auto,fit=scale-down,onerror=redirect${url.pathname}`;
 }
 
 /**

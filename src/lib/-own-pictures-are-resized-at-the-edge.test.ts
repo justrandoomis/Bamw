@@ -8,7 +8,7 @@ describe("own pictures go through the edge resizer in production", () => {
   it("buckets the width and drops the ignored ?w", () => {
     vi.stubEnv("PROD", true);
     expect(cdnImage("/api/files/products/p1/cover.png", { width: 360 })).toBe(
-      "/cdn-cgi/image/width=480,quality=82,format=auto,fit=scale-down/api/files/products/p1/cover.png",
+      "/cdn-cgi/image/width=480,quality=82,format=auto,fit=scale-down,onerror=redirect/api/files/products/p1/cover.png",
     );
     // A phone card's 480 candidate stays 480 — it used to round up to 800.
     expect(cdnImage("/api/files/products/p1/cover.png", { width: 480 })).toContain("width=480,");
@@ -35,7 +35,7 @@ describe("own pictures go through the edge resizer in production", () => {
         trim: true,
       }),
     ).toBe(
-      "https://assets.banan.to/cdn-cgi/image/width=800,quality=80,format=auto,fit=scale-down/Images/Pages/20260916_pub_0aeceab2a09d4f98.png",
+      "https://assets.banan.to/cdn-cgi/image/width=800,quality=80,format=auto,fit=scale-down,onerror=redirect/Images/Pages/20260916_pub_0aeceab2a09d4f98.png",
     );
     expect(cdnImage("https://assets.banan.to/Images/Pages/a.jpg", { width: 300 })).toContain(
       "/cdn-cgi/image/width=480,",
