@@ -14,13 +14,14 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { loadSiteContent } from "@/lib/content.functions";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/support")({
   loader: async () => {
     return await loadSiteContent();
   },
   head: () => ({
-    meta: [{ title: "الخدمات والدعم — بنانا ستور" }],
+    meta: [{ title: pageTitle("الخدمات والدعم — بنانا ستور") }],
   }),
   component: SupportComponent,
 });

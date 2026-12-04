@@ -37,11 +37,12 @@ import { useServerFn } from "@tanstack/react-start";
 import { addToCart as addToCartFn } from "@/lib/cart.functions";
 import { showAddToCartToast } from "@/utils/cart-toast";
 import NintendoCover from "@/components/NintendoCover";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/bundles/$bundleId")({
   head: () => ({
     meta: [
-      { title: "تفاصيل البندل — بنانا ستور" },
+      { title: pageTitle("تفاصيل البندل — بنانا ستور") },
       {
         name: "description",
         content:

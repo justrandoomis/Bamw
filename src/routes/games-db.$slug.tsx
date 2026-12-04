@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import GamesDbTitlePage from "@/components/games-db/GamesDbTitlePage";
+import { pageTitle } from "@/lib/pageTitle";
 
 /**
  * One title of the games database. The address is the title in ASCII and
@@ -10,7 +11,7 @@ import GamesDbTitlePage from "@/components/games-db/GamesDbTitlePage";
 export const Route = createFileRoute("/games-db/$slug")({
   head: () => ({
     meta: [
-      { title: "قاعدة بيانات ألعاب نينتندو — بنانا ستور" },
+      { title: pageTitle("قاعدة بيانات ألعاب نينتندو — بنانا ستور") },
       {
         name: "description",
         content: "معلومات اللعبة من فهرس نينتندو الرسمي: الجهاز، تاريخ الإصدار، الناشر، اللغات والحجم.",

@@ -39,6 +39,7 @@ import {
   usernameProblemText,
 } from "@/lib/loginCode";
 import { playSound } from "@/utils/audio";
+import { pageTitle } from "@/lib/pageTitle";
 
 const patternAsset = { url: `${ASSET_BASE_URL}/Images/Ui/Auth%20background%20.webp` };
 const mascotAsset = { url: `${ASSET_BASE_URL}/Images/Ui/Logo.webp` };
@@ -50,7 +51,7 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "تسجيل الدخول — بنانا ستور" },
+      { title: pageTitle("تسجيل الدخول — بنانا ستور") },
       {
         name: "description",
         content:

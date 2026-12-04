@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import AppShell from "@/components/AppShell";
 import { RoulettePage } from "@/components/roulette/WheelPage";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/wheel")({
   head: () => ({
     meta: [
-      { title: "روليت بنانتو" },
+      { title: pageTitle("روليت بنانتو") },
       {
         name: "description",
         content: "اختر عدد التذاكر ودوّر الروليت لتربح لعبة من متجر بنانتو، ثم استوردها متى شئت.",

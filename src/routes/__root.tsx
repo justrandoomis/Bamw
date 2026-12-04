@@ -24,6 +24,7 @@ import { ReferralCapture } from "../components/referral/ReferralCapture";
 import { useTelegramNudge } from "../lib/telegramNudge";
 import { isScriptImportError, handleModuleReload } from "../lib/polyfills";
 import { useStoreData } from "../hooks/useStoreData";
+import { pageTitle } from "@/lib/pageTitle";
 
 /*
   Every animated element is an `m.*` component; the engine that drives them
@@ -205,7 +206,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "width=device-width, initial-scale=1, interactive-widget=resizes-content",
       },
       { name: "format-detection", content: "telephone=no" },
-      { title: "بنانا ستور — ألعاب وحسابات ننتندو سويتش" },
+      { title: pageTitle("بنانا ستور — ألعاب وحسابات ننتندو سويتش") },
       {
         name: "description",
         content:

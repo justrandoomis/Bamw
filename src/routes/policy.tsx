@@ -4,11 +4,12 @@ import PageHeader from "@/components/PageHeader";
 import { PolicyView } from "@/components/policy/PolicyView";
 import { loadSiteContent } from "@/lib/content.functions";
 import { stripAdminNotes, type PolicyData } from "@/lib/content";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/policy")({
   head: () => ({
     meta: [
-      { title: "سياسة المتجر — بنانا ستور" },
+      { title: pageTitle("سياسة المتجر — بنانا ستور") },
       {
         name: "description",
         content: "الشروط والحقوق وضمان الحظر وسياسة الاسترجاع والاستخدام الصحيح لحساب اللعبة.",

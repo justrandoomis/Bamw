@@ -44,6 +44,7 @@ import {
 } from "@/lib/games-db";
 import { cdnImage } from "@/lib/img";
 import GamesDbRequestButton from "./GamesDbRequestButton";
+import { brandName } from "@/lib/pageTitle";
 import {
   ageRatingLabel,
   formatReleaseDate,
@@ -90,7 +91,7 @@ export default function GamesDbTitlePage({ slug }: { slug: string }) {
   }, [title?.slug, slug, navigate]);
 
   useEffect(() => {
-    if (title) document.title = `${title.title} — ${t("ألعاب نينتندو سويتش")} | بنانا ستور`;
+    if (title) document.title = `${title.title} — ${t("ألعاب نينتندو سويتش")} | ${brandName()}`;
   }, [title, t]);
 
   // Back to the games shelf, where every Nintendo game is listed.

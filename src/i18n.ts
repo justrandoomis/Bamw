@@ -131,6 +131,19 @@ export const useI18n = create<I18nStore>((set, get, api) => {
 });
 
 /**
+ * Translate into a given language, whatever the store holds right now.
+ *
+ * For route `head()`: it runs before the root component seeds the store from
+ * the cookie, so `tr()` there would answer in the store's language, not the
+ * reader's. The pack for `lang` must already be loaded — the root loader
+ * (server) and src/client.tsx (browser) both see to that before any head runs.
+ */
+export function translateIn(lang: Language, key: string): string {
+  if (lang === "ar") return key;
+  return legacyTable[key]?.[lang] || legacyTable[key]?.["en"] || key;
+}
+
+/**
  * Render-time translation without a hook. The whole tree is remounted when the
  * language changes (see src/routes/__root.tsx), so reading the store directly
  * stays in sync.

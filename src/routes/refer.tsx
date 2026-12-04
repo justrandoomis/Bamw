@@ -18,6 +18,7 @@ import AppShell from "@/components/AppShell";
 import { useAuth } from "@/hooks/useAuth";
 import { useCurrency } from "@/context/CurrencyContext";
 import { playSound } from "@/utils/audio";
+import { pageTitle } from "@/lib/pageTitle";
 
 /**
  * "دعوة صديق" — the member's own referral page.
@@ -32,7 +33,7 @@ import { playSound } from "@/utils/audio";
 export const Route = createFileRoute("/refer")({
   head: () => ({
     meta: [
-      { title: "دعوة صديق — بنانتو" },
+      { title: pageTitle("دعوة صديق — بنانتو") },
       {
         name: "description",
         content: "شارك رابط دعوتك واحصل على رصيد في محفظتك عن كل صديق يكمل أول عملية شراء.",

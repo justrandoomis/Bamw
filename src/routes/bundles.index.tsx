@@ -19,11 +19,12 @@ import { api } from "@/lib/api";
 import { getAccountTypeInfo } from "@/lib/bundles";
 import type { AccountBundle, Product } from "@/lib/types";
 import { playSound } from "@/utils/audio";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/bundles/")({
   head: () => ({
     meta: [
-      { title: "حزم وبندلات الحسابات — بنانا ستور" },
+      { title: pageTitle("حزم وبندلات الحسابات — بنانا ستور") },
       {
         name: "description",
         content:

@@ -4,11 +4,12 @@ import { useServerFn } from "@tanstack/react-start";
 
 import AppShell from "@/components/AppShell";
 import HomeView from "@/components/HomeView";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "بنانا ستور — ألعاب وحسابات ننتندو سويتش" },
+      { title: pageTitle("بنانا ستور — ألعاب وحسابات ننتندو سويتش") },
       {
         name: "description",
         content:

@@ -12,7 +12,7 @@ import PageHeader from "@/components/PageHeader";
 export const Route = createFileRoute("/orders/")({
   head: () => ({
     meta: [
-      { title: "طلباتي ومحادثات الدعم — بنانا ستور" },
+      { title: pageTitle("طلباتي ومحادثات الدعم — بنانا ستور") },
       {
         name: "description",
         content: "تابع كل طلب في محادثة خاصة مع الدعم لتسليم الحسابات ومتابعة الشحن.",
@@ -83,3 +83,4 @@ function OrdersPage() {
 }
 
 import { Package } from "lucide-react";
+import { pageTitle } from "@/lib/pageTitle";

@@ -4,11 +4,12 @@ import PageHeader from "@/components/PageHeader";
 import { FaqView } from "@/components/faq/FaqView";
 import { loadSiteContent } from "@/lib/content.functions";
 import { stripAdminNotes, type FaqCategory, type FaqItem } from "@/lib/content";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/faq")({
   head: ({ loaderData }) => ({
     meta: [
-      { title: "الأسئلة الشائعة — بنانا ستور" },
+      { title: pageTitle("الأسئلة الشائعة — بنانا ستور") },
       {
         name: "description",
         content:

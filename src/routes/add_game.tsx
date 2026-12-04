@@ -37,12 +37,13 @@ import {
   StatusTimeline,
   Stepper,
 } from "@/components/services/ServiceBits";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/add_game")({
   loader: async () => await loadSiteContent(),
   head: () => ({
     meta: [
-      { title: "طلب إضافة لعبة — بنانتو" },
+      { title: pageTitle("طلب إضافة لعبة — بنانتو") },
       {
         name: "description",
         content: "ابحث عن لعبتك في متجر بنانتو، وإذا لم تكن متوفرة أرسل طلب توفيرها وتابع حالته.",

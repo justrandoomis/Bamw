@@ -65,6 +65,7 @@ import {
   submitUsedListing,
   updateUsedListing,
 } from "@/lib/used-marketplace.functions";
+import { pageTitle } from "@/lib/pageTitle";
 
 /**
  * The used & returned marketplace, from the member's side.
@@ -78,7 +79,7 @@ import {
 export const Route = createFileRoute("/used")({
   head: () => ({
     meta: [
-      { title: "سوق المستعمل والمسترجع — بنانتو" },
+      { title: pageTitle("سوق المستعمل والمسترجع — بنانتو") },
       {
         name: "description",
         content: "اشترِ وبِع الألعاب والأجهزة والملحقات المستعملة والمسترجعة بعد فحص فريق بنانتو.",

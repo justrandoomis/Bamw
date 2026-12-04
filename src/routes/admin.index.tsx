@@ -5,6 +5,7 @@ import { lazyWithRetry } from "@/lib/lazyRetry";
 
 const AdminDashboard = lazyWithRetry(() => import("@/components/AdminDashboard"));
 import { useAuth } from "@/hooks/useAuth";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/admin/")({
   /**
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/admin/")({
   },
   head: () => ({
     meta: [
-      { title: "لوحة الإدارة — بنانتو" },
+      { title: pageTitle("لوحة الإدارة — بنانتو") },
       {
         name: "description",
         content:

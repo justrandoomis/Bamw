@@ -4,11 +4,12 @@ import PageHeader from "@/components/PageHeader";
 import { GuidesView } from "@/components/account-guides/GuidesView";
 import { loadSiteContent } from "@/lib/content.functions";
 import { stripAdminNotes, type GuideItem } from "@/lib/content";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/account_guides")({
   head: () => ({
     meta: [
-      { title: "دليل الحساب والتشغيل — بنانا ستور" },
+      { title: pageTitle("دليل الحساب والتشغيل — بنانا ستور") },
       {
         name: "description",
         content:

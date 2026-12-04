@@ -1,9 +1,10 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/orders/$orderId")({
   head: () => ({
     meta: [
-      { title: "محادثة الطلب — بنانا ستور" },
+      { title: pageTitle("محادثة الطلب — بنانا ستور") },
       {
         name: "description",
         content: "تحدث مع الدعم، ارفع إيصال الدفع، واستلم بيانات الحساب بأمان.",

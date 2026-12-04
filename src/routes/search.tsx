@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import SearchResultsPage from "@/components/SearchResultsPage";
+import { pageTitle } from "@/lib/pageTitle";
 
 /**
  * The page a customer lands on when they press Enter.
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/search")({
   },
   head: () => ({
     meta: [
-      { title: "البحث — بنانا ستور" },
+      { title: pageTitle("البحث — بنانا ستور") },
       {
         name: "description",
         content: "ابحث عن ألعاب ننتندو سويتش وبطاقات الشحن والأجهزة والملحقات في بنانا ستور.",

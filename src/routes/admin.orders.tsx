@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate, redirect } from "@tanstack/react-ro
 import { useAuth } from "@/hooks/useAuth";
 import { OrdersManagerView } from "@/components/admin/OrdersManagerView";
 import { ArrowRight, MessageSquare, LayoutDashboard } from "lucide-react";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/admin/orders")({
   /**
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/admin/orders")({
   },
   head: () => ({
     meta: [
-      { title: "إدارة الطلبات والمبيعات — إدارة بنانا ستور" },
+      { title: pageTitle("إدارة الطلبات والمبيعات — إدارة بنانا ستور") },
       {
         name: "description",
         content: "إدارة طلبات المتجر، تأكيد المدفوعات، ومتابعة تسليم الحسابات والمنتجات الرقمية.",

@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 import ChatView from "@/components/ChatView";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/chat")({
   // Returning the key unconditionally made it a *required* search param, so
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/chat")({
       : {},
   head: () => ({
     meta: [
-      { title: "المحادثة والدعم — بنانا ستور" },
+      { title: pageTitle("المحادثة والدعم — بنانا ستور") },
       {
         name: "description",
         content: "تحدث مع فريق بنانا ستور، أرسل منتجات وطلبات وعناوين، واستلم بيانات حسابك بأمان.",

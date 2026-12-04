@@ -10,11 +10,12 @@ import { api } from "@/lib/api";
 import { HARDWARE_SCHEMA } from "@/lib/productImport/hardwareSchema";
 import { findProductByIdOrSlug } from "@/lib/productRouting";
 import { getProductCategory } from "@/lib/productSection";
+import { pageTitle, titleWithBrand } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/hardware/$slug")({
   head: () => ({
     meta: [
-      { title: "Hardware Details — Banana Store" },
+      { title: pageTitle("تفاصيل الجهاز — بنانا ستور") },
       {
         name: "description",
         content: "Complete device specifications, compatibility and verified game performance.",
@@ -37,7 +38,7 @@ function HardwareDetailsPage() {
 
   useEffect(() => {
     if (!product) return;
-    document.title = `${String(product.title || product.name || "Hardware")} — Banana Store`;
+    document.title = titleWithBrand(String(product.title || product.name || "Hardware"));
     const description = String(
       product.seoDescription || product.description_short || product.description || "",
     );

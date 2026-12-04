@@ -90,11 +90,12 @@ function couponItemFromLine(line: CartLine) {
   };
 }
 import { useServerFn } from "@tanstack/react-start";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "سلة المشتريات — بنانا ستور" },
+      { title: pageTitle("سلة المشتريات — بنانا ستور") },
       {
         name: "description",
         content: "أكمل شراء الحسابات الرقمية والأجهزة بأمان وسرعة فائقة من محفظتك.",

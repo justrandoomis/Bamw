@@ -990,6 +990,34 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
   "تم السحب": { en: "Drawn", ku: "تیروپشک کرا" },
   أُلغيت: { en: "Cancelled", ku: "هەڵوەشێنرایەوە" },
   "الروليت تحت الصيانة": { en: "The roulette is under maintenance", ku: "ڕۆلێت لە چاککردنەوەدایە" },
+
+  /* Page titles (the tab, a share, history): see src/lib/pageTitle.ts. */
+  "إدارة بنانا ستور": { en: "Bananto admin", ku: "بەڕێوەبردنی Bananto" },
+  "محادثة الطلب": { en: "Order chat", ku: "گفتوگۆی داواکاری" },
+  "كل ألعاب ننتندو سويتش": { en: "All Nintendo Switch games", ku: "هەموو یارییەکانی نینتێندۆ سویچ" },
+  "قاعدة بيانات ألعاب نينتندو": { en: "Nintendo games database", ku: "بنکەدراوەی یارییەکانی نینتێندۆ" },
+  "طلباتي ومحادثات الدعم": { en: "My orders & support chats", ku: "داواکارییەکانم و گفتوگۆکانی پشتگیری" },
+  "طلب إضافة لعبة": { en: "Request a game", ku: "داوای زیادکردنی یاری" },
+  "سوق المستعمل والمسترجع": { en: "Pre-owned & returned market", ku: "بازاڕی بەکارهێنراو و گەڕێنراوە" },
+  "روليت بنانتو": { en: "Bananto roulette", ku: "ڕۆلێتی Bananto" },
+  "دعوة صديق": { en: "Invite a friend", ku: "بانگهێشتکردنی هاوڕێ" },
+  "حلول المشاكل": { en: "Troubleshooting", ku: "چارەسەری کێشەکان" },
+  "تفاصيل البندل": { en: "Bundle details", ku: "وردەکاریی بەندڵ" },
+  "ألعاب وحسابات ننتندو سويتش": { en: "Nintendo Switch games & accounts", ku: "یاری و هەژمارەکانی نینتێندۆ سویچ" },
+  "الموز والمسابقات": { en: "Bananas & contests", ku: "مۆز و پێشبڕکێکان" },
+  "المحادثة والدعم": { en: "Chat & support", ku: "گفتوگۆ و پشتگیری" },
+  "الخدمات والدعم": { en: "Services & support", ku: "خزمەتگوزاری و پشتگیری" },
+  "استبدال ومقايضة الأقراص": { en: "Disc trade-in & swap", ku: "گۆڕینەوە و ئاڵوگۆڕی دیسک" },
+  "إدارة الطلبات والمبيعات": { en: "Orders & sales", ku: "بەڕێوەبردنی داواکاری و فرۆشتن" },
+  "تفاصيل المنتج": { en: "Product details", ku: "وردەکاریی بەرهەم" },
+  "تفاصيل الجهاز": { en: "Hardware details", ku: "وردەکاریی ئامێر" },
+  /* Shelf names: the category heading and its tab title. */
+  "ألعاب نينتندو سويتش": { en: "Nintendo Switch games", ku: "یارییەکانی نینتێندۆ سویچ" },
+  "أجهزة الهاردوير وملحقاتها": { en: "Consoles & accessories", ku: "ئامێر و پێداویستییەکانی" },
+  "مجسمات amiibo": { en: "amiibo figures", ku: "پەیکەرەکانی amiibo" },
+  "الإكسسوارات": { en: "Accessories", ku: "پێداویستییەکان" },
+  "كروت التعبئة": { en: "Gift cards", ku: "کارتەکانی بارکردن" },
+  "القطع والألعاب المستخدمة": { en: "Pre-owned games & parts", ku: "یاری و پارچە بەکارهێنراوەکان" },
 };
 
 for (const [source, turkish] of Object.entries(LEGACY_TR)) {

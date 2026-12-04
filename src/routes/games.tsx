@@ -14,11 +14,12 @@ import { picturedFirst, squareCardFirst } from "@/lib/listingOrder";
 import { isGameProduct } from "@/lib/productSection";
 import { playSound } from "@/utils/audio";
 import { preloadGameCovers } from "@/lib/imagePreloader";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/games")({
   head: () => ({
     meta: [
-      { title: "كل ألعاب ننتندو سويتش — بنانا ستور" },
+      { title: pageTitle("كل ألعاب ننتندو سويتش — بنانا ستور") },
       {
         name: "description",
         content:

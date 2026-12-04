@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import AppShell from "@/components/AppShell";
 import ProfileView from "@/components/ProfileView";
 import RequireSignIn from "@/components/RequireSignIn";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "الملف الشخصي — بنانا ستور" },
+      { title: pageTitle("الملف الشخصي — بنانا ستور") },
       { name: "description", content: "إدارة إعدادات حسابك، العناوين، والطلبات في متجر بنانا." },
       { property: "og:title", content: "الملف الشخصي — بنانا ستور" },
       { property: "og:type", content: "website" },

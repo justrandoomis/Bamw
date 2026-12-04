@@ -55,12 +55,13 @@ import {
   Stepper,
   formatIqd,
 } from "@/components/services/ServiceBits";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/disc_trade")({
   loader: async () => await loadSiteContent(),
   head: () => ({
     meta: [
-      { title: "استبدال ومقايضة الأقراص — بنانتو" },
+      { title: pageTitle("استبدال ومقايضة الأقراص — بنانتو") },
       {
         name: "description",
         content: "قيّم لعبتك المستعملة خطوة بخطوة واحصل على قيمة استبدال نقداً أو رصيد متجر.",

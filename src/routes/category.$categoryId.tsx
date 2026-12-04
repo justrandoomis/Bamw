@@ -23,6 +23,7 @@ import {
   type SortOption,
 } from "@/lib/categoryShelf";
 import { loadCategorySeed } from "@/lib/page-seed";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/category/$categoryId")({
   /*
@@ -33,6 +34,19 @@ export const Route = createFileRoute("/category/$categoryId")({
     then loads as it always has. See src/lib/page-seed.server.ts.
   */
   loader: async ({ params }) => ({ seed: await loadCategorySeed(params.categoryId) }),
+  /*
+    The shelf's name in the tab, in the reader's language. Without it every
+    category page carried the root's Arabic shop title.
+  */
+  head: ({ params }) => ({
+    meta: [
+      {
+        title: pageTitle(
+          `${getCategoryInfo(params.categoryId, (key) => key).title} — بنانا ستور`,
+        ),
+      },
+    ],
+  }),
   component: CategoryPage,
 });
 

@@ -5,11 +5,12 @@ import { loadSiteContent } from "@/lib/content.functions";
 import { applyProblemOverrides, countCategories } from "@/lib/problems/merge";
 import { stripAdminNotes } from "@/lib/content";
 import type { Problem } from "@/lib/problems/types";
+import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/problem")({
   head: () => ({
     meta: [
-      { title: "حلول المشاكل — بنانا ستور" },
+      { title: pageTitle("حلول المشاكل — بنانا ستور") },
       {
         name: "description",
         content: "دليل تفاعلي لحل أشهر مشاكل تسجيل الدخول ورمز التحقق والتحميل وتشغيل الألعاب.",

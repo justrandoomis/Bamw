@@ -17,6 +17,7 @@ import { formatPrice } from "@/lib/banana-price";
 import { lazyWithRetry } from "@/lib/lazyRetry";
 import { isUnderMaintenance } from "@/lib/maintenance";
 import { playSound } from "@/utils/audio";
+import { pageTitle } from "@/lib/pageTitle";
 
 const BananaPriceChart = lazyWithRetry(() => import("@/components/BananaPriceChart"));
 
@@ -71,7 +72,7 @@ export const Route = createFileRoute("/banana")({
   }),
   head: () => ({
     meta: [
-      { title: "الموز والمسابقات — بنانتو" },
+      { title: pageTitle("الموز والمسابقات — بنانتو") },
       {
         name: "description",
         content:

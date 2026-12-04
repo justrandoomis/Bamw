@@ -26,6 +26,12 @@ import { isBareListing } from "@/lib/bareListing";
 import { useAuth } from "@/hooks/useAuth";
 import { recordView } from "@/lib/view-history";
 import { loadProductSeed } from "@/lib/page-seed";
+import { pageTitle, titleWithBrand } from "@/lib/pageTitle";
+
+/** The name a product page goes by, in its tab and in the history it records. */
+function productTitleOf(product: Record<string, unknown>): string {
+  return String(product["titleEn"] || product["title"] || product["name"] || "");
+}
 
 export const Route = createFileRoute("/product/$productId")({
   /*
@@ -58,7 +64,16 @@ export const Route = createFileRoute("/product/$productId")({
           },
         ],
     meta: [
-      { title: "تفاصيل المنتج — بنانا ستور" },
+      /*
+        The product's own name when the server drew the page from its record,
+        the same words the page sets once it is running — not a generic
+        "product details" that a share, a tab or a search result then shows.
+      */
+      {
+        title: loaderData?.seed?.product
+          ? titleWithBrand(productTitleOf(loaderData.seed.product as Record<string, unknown>))
+          : pageTitle("تفاصيل المنتج — بنانا ستور"),
+      },
       {
         name: "description",
         content: "كل تفاصيل المنتج: الأسعار والتوفر، المواصفات، الأداء والمراجعات.",
@@ -182,8 +197,8 @@ function ProductPage() {
   // Kept on the user's device; sent with a support message as a hint only.
   useEffect(() => {
     if (product) {
-      const productTitle = String(product["titleEn"] || product["title"] || product["name"] || "");
-      document.title = `${productTitle} — بنانا ستور`;
+      const productTitle = productTitleOf(product as Record<string, unknown>);
+      document.title = titleWithBrand(productTitle);
       recordView(String(product["id"] ?? productId), productTitle);
     }
   }, [product, productId]);
