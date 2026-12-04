@@ -8,6 +8,22 @@ import { isNintendoSwitch2Product } from "@/lib/nintendoListing";
 import { listingPricing } from "@/lib/productPricing";
 import { getProductSlug } from "@/lib/productRouting";
 
+/*
+  How wide the card's art is drawn. On a phone it is a third of the screen:
+  three columns on the category shelf (~114 px at 412 px wide) and a 136 px
+  card in the home strips. Past 640 px it is never wider than ~240 px (four to
+  six columns inside the 1280 px shelf, or the 158 px strip card).
+
+  It used to say 180 px on a phone, so a 3x phone took the 800 px picture
+  (70–140 KB measured on 2026-12-05) for a 120 px card; at 34vw it takes the
+  480 px one (26–54 KB), still more than three device pixels per CSS pixel.
+
+  34 rather than 33: on Lighthouse's 1.75x phone 33vw lands a hair under 240
+  and would ask for the 240 px copies of the Nintendo-hosted squares, a new
+  billed transformation each.
+*/
+const CARD_ART_SIZES = "(max-width: 639px) 34vw, 240px";
+
 export interface NintendoGameCardProps {
   product: Record<string, any>;
   priority?: boolean;
@@ -75,6 +91,7 @@ function NintendoGameCardBase({
           alt=""
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
+          sizes={CARD_ART_SIZES}
           className="h-full w-full"
           imgClassName="transition-transform duration-500 ease-[var(--clay-ease)] group-hover:scale-[1.04]"
         />

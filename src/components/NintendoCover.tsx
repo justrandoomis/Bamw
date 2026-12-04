@@ -58,6 +58,12 @@ export interface NintendoCoverProps {
   loading?: "lazy" | "eager";
   fetchPriority?: "high" | "low" | "auto";
   onClick?: (() => void) | undefined;
+  /**
+   * How wide the frame is drawn, for the srcset (`sizes`). Defaults to a
+   * generous guess per usage; a surface that knows its own width says so, or
+   * a phone downloads a picture sized for a frame larger than the one it has.
+   */
+  sizes?: string;
 }
 
 /**
@@ -169,6 +175,7 @@ export function NintendoCover({
   loading = "lazy",
   fetchPriority,
   onClick,
+  sizes,
 }: NintendoCoverProps) {
   const resolved = resolveCoverFor(product, usage);
   const candidateUrls = [resolved.url, ...(resolved.fallbackUrls || [])].filter(
@@ -241,9 +248,10 @@ export function NintendoCover({
   const webpSrcSet =
     !showPlaceholder && rawUrl ? buildSrcSet(rawUrl, "webp", [240, 480, 800], srcSetOptions) : "";
   const sizesAttr =
-    usage === "square-card"
+    sizes ??
+    (usage === "square-card"
       ? "(max-width: 640px) 180px, 320px"
-      : "(max-width: 640px) 240px, (max-width: 1024px) 480px, 800px";
+      : "(max-width: 640px) 240px, (max-width: 1024px) 480px, 800px");
 
   const imgStyle: React.CSSProperties =
     !showPlaceholder && trim
