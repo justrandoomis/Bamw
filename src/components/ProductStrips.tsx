@@ -74,7 +74,9 @@ export function CartridgeStrip({
             index={i}
             animate={false}
             clicked={clickedId === game.id}
-            onSelect={() => onSelect(game)}
+            /* Passed through as is: the cartridge calls it with its own game,
+               and a stable function lets the memoised card skip re-rendering. */
+            onSelect={onSelect}
             /* The first row is on screen at first paint; the rest is a
                horizontal scroll away and can wait. */
             priority={i < PRIORITY_CARDS}

@@ -1,5 +1,4 @@
-import { seenCatalogVersion } from "@/lib/catalog-cache";
-import { useEffect, useState, useMemo, useRef } from "react";
+import { useDeferredValue, useEffect, useState, useMemo, useRef } from "react";
 import { playSound } from "../utils/audio";
 import {
   Search,
@@ -24,8 +23,7 @@ import FlowerMenu from "./FlowerMenu";
 import { cdnImage } from "@/lib/img";
 import NintendoCover from "@/components/NintendoCover";
 import { useSettingsStore } from "../store/useSettingsStore";
-import { filterPurchasable } from "@/lib/purchasable";
-import { buildProductIndex, searchProducts } from "@/lib/search/products";
+import { catalogueIndex, searchProducts, warmCatalogueIndex } from "@/lib/search/products";
 import { LANG_COOKIE, THEME_COOKIE, langFromPhone, readCookie, writeCookie } from "../lib/prefs";
 
 export default function Header({
@@ -142,42 +140,48 @@ export default function Header({
     And not until the box is touched. That note was written about 150 products;
     the catalogue is now about 1,710, and measured at 56ms to index on a
     desktop — several times that on the phones most of this shop's customers
-    use. Paying it on every page load, for every visitor, including the ones
-    who never search, is the wrong trade now that the box is on every page.
-    Focus comes before the first keystroke, so the index is built by the time
-    there is anything to search for.
+    use. Paying it in one piece on every page load, for every visitor, is the
+    wrong trade now that the box is on every page. It is now built in idle
+    slices of a few milliseconds once the catalogue is in hand (and costs a
+    third of what it did, see relevance.ts), and focus finishes whatever the
+    slices have not reached, before the first keystroke.
   */
   const [searchArmed, setSearchArmed] = useState(false);
   /*
-    Keyed on the catalogue's version, not on the array's identity.
+    Keyed on the catalogue array itself, and shared.
 
-    Every refetch — and there was one per route mount and one per tab-return —
-    handed this a new array object, so the memo was invalidated and seventeen
-    hundred products were re-indexed on the main thread for a catalogue that
-    had not changed. Measured at 56 ms on a desktop and several times that on
-    the phones most of this shop's customers use, paid every time somebody came
-    back to the tab.
-
-    The version moves only when the catalogue really does, so an unchanged
-    catalogue re-uses the index it already built. `products.length` rides along
-    as a cheap guard for the case where the version could not be read at all.
+    It was keyed on the catalogue's version because every refetch used to hand
+    this a new array for an unchanged catalogue. That no longer happens — an
+    unchanged catalogue keeps its very object (see `lastParsed` in
+    useStoreData) — and the version key had a worse problem of its own: the
+    index lived in this component, and this header is mounted afresh with
+    every page, so each new page rebuilt it on the first touch of the box.
+    `catalogueIndex` keeps one per catalogue for the whole visit, and
+    `warmCatalogueIndex` builds it in idle moments, a few milliseconds at a
+    time, so the first tap does not wait for it.
   */
-  const catalogVersion = seenCatalogVersion();
+  useEffect(() => warmCatalogueIndex(products as Record<string, unknown>[]), [products]);
   const searchIndex = useMemo(
-    () =>
-      searchArmed
-        ? buildProductIndex(
-            filterPurchasable<Record<string, unknown>>(products as Record<string, unknown>[]),
-          )
-        : [],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [catalogVersion, products.length, searchArmed],
+    () => (searchArmed ? catalogueIndex(products as Record<string, unknown>[]) : []),
+    [products, searchArmed],
   );
 
+  /*
+    The box shows each letter at once; the list follows a beat behind.
+
+    Scoring the catalogue runs on every keystroke, and on a phone a long
+    query is tens of milliseconds of it. Deferred, React paints the typed
+    letter first and works out the list in a render it can drop as soon as
+    the next letter arrives — so fast typing is never held up by results for a
+    query that is already out of date.
+  */
+  const deferredQuery = useDeferredValue(searchQuery);
   const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    return searchProducts(searchIndex, searchQuery, { limit: 6 }).map((row) => row.product as any);
-  }, [searchQuery, searchIndex]);
+    if (!deferredQuery.trim()) return [];
+    return searchProducts(searchIndex, deferredQuery, { limit: 6 }).map(
+      (row) => row.product as any,
+    );
+  }, [deferredQuery, searchIndex]);
 
   /* A highlight that outlived the list it pointed into would open the wrong game. */
   useEffect(() => setActiveIndex(-1), [searchQuery]);

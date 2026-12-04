@@ -22,6 +22,7 @@
  */
 
 import { hasListingPicture } from "../listingOrder";
+import { filterPurchasable } from "../purchasable";
 import { normalize, squash, SYNONYMS, tokenizeQuery, type QueryToken } from "./normalize";
 import { buildField, matchQuality, type IndexedField } from "./relevance";
 
@@ -178,60 +179,142 @@ const list = (value: unknown): string[] =>
 const field = (values: string[], weight: number) => buildField(values, weight, normalize, squash);
 
 export function buildProductIndex(products: readonly Record<string, unknown>[]): IndexedProduct[] {
-  return products.map((product) => {
-    const names = [
-      text(product["titleEn"]),
-      text(product["titleAr"]),
-      text(product["english_name"]),
-    ].filter(Boolean);
-    /*
-      `title` only when it says something the English name does not. On this
-      catalogue it never does, but a product edited by hand could, and a name
-      the customer can see should be a name they can search.
-    */
-    const title = text(product["title"]);
-    if (title && !names.includes(title)) names.push(title);
+  return products.map(indexProduct);
+}
 
-    return {
-      product,
-      fields: [
-        field(names, WEIGHTS.name),
-        field(
-          [text(product["subtitle"]), text(product["slug"]).replace(/-/g, " ")],
-          WEIGHTS.subtitle,
-        ),
-        field(
-          [
-            ...list(product["seriesName"]),
-            ...list(product["seriesNameEn"]),
-            ...list(product["series"]),
-            ...list(product["franchise"]),
-            ...list(product["tags"]),
-          ],
-          WEIGHTS.franchise,
-        ),
-        field(
-          [text(product["developer"]), text(product["publisher"]), text(product["brand"])],
-          WEIGHTS.people,
-        ),
-        field(
-          [
-            ...list(product["genre"]),
-            ...list(product["genres"]),
-            text(product["categoryTitle"]),
-            text(product["platform"]),
-            text(product["kind"]),
-          ],
-          WEIGHTS.section,
-        ),
-        field([text(product["description"])], WEIGHTS.description),
-      ],
-      nameBlob: names.map(squash).join("|"),
-      sales: Number(product["sales"]) || 0,
-      displayOrder: Number(product["displayOrder"]) || 0,
-      pictured: hasListingPicture(product),
-    };
-  });
+function indexProduct(product: Record<string, unknown>): IndexedProduct {
+  const names = [
+    text(product["titleEn"]),
+    text(product["titleAr"]),
+    text(product["english_name"]),
+  ].filter(Boolean);
+  /*
+    `title` only when it says something the English name does not. On this
+    catalogue it never does, but a product edited by hand could, and a name
+    the customer can see should be a name they can search.
+  */
+  const title = text(product["title"]);
+  if (title && !names.includes(title)) names.push(title);
+
+  return {
+    product,
+    fields: [
+      field(names, WEIGHTS.name),
+      field(
+        [text(product["subtitle"]), text(product["slug"]).replace(/-/g, " ")],
+        WEIGHTS.subtitle,
+      ),
+      field(
+        [
+          ...list(product["seriesName"]),
+          ...list(product["seriesNameEn"]),
+          ...list(product["series"]),
+          ...list(product["franchise"]),
+          ...list(product["tags"]),
+        ],
+        WEIGHTS.franchise,
+      ),
+      field(
+        [text(product["developer"]), text(product["publisher"]), text(product["brand"])],
+        WEIGHTS.people,
+      ),
+      field(
+        [
+          ...list(product["genre"]),
+          ...list(product["genres"]),
+          text(product["categoryTitle"]),
+          text(product["platform"]),
+          text(product["kind"]),
+        ],
+        WEIGHTS.section,
+      ),
+      field([text(product["description"])], WEIGHTS.description),
+    ],
+    nameBlob: names.map(squash).join("|"),
+    sales: Number(product["sales"]) || 0,
+    displayOrder: Number(product["displayOrder"]) || 0,
+    pictured: hasListingPicture(product),
+  };
+}
+
+/*
+  The storefront's index, one per catalogue, shared by every search box.
+
+  The header's box and the results page each built their own index in a
+  `useMemo` — and the header is mounted inside every page's shell, so a new
+  page meant a new header and a new index the first time the member touched
+  the box: about 150 ms on a desktop and several times that on a phone, paid
+  again on every page. Keyed on the catalogue array itself, which React Query
+  keeps identical for as long as the catalogue is unchanged, so an index is
+  built once per catalogue for the whole visit.
+
+  `warmCatalogueIndex` builds it in idle slices before anyone asks, so the
+  first tap on the box does not pay for it either; `catalogueIndex` finishes
+  whatever the slices have not reached yet.
+*/
+interface CatalogueIndexState {
+  source: Record<string, unknown>[];
+  built: IndexedProduct[];
+}
+
+const catalogueIndexes = new WeakMap<object, CatalogueIndexState>();
+
+function catalogueState(products: readonly Record<string, unknown>[]): CatalogueIndexState {
+  let state = catalogueIndexes.get(products);
+  if (!state) {
+    state = { source: filterPurchasable([...products]), built: [] };
+    catalogueIndexes.set(products, state);
+  }
+  return state;
+}
+
+/** The purchasable part of the catalogue, indexed — built at most once per array. */
+export function catalogueIndex(products: readonly Record<string, unknown>[]): IndexedProduct[] {
+  const state = catalogueState(products);
+  while (state.built.length < state.source.length) {
+    state.built.push(indexProduct(state.source[state.built.length]!));
+  }
+  return state.built;
+}
+
+let warming: readonly Record<string, unknown>[] | null = null;
+
+/**
+ * Build the catalogue's index while the browser has nothing else to do, a few
+ * milliseconds at a time, so no slice is long enough to delay a tap. Returns a
+ * cancel function. Only the newest catalogue is warmed.
+ */
+export function warmCatalogueIndex(products: readonly Record<string, unknown>[]): () => void {
+  if (typeof window === "undefined" || products.length === 0) return () => undefined;
+  const state = catalogueState(products);
+  if (state.built.length >= state.source.length) return () => undefined;
+  warming = products;
+
+  const hasIdle = typeof window.requestIdleCallback === "function";
+  const idle = (cb: (deadline?: IdleDeadline) => void): number =>
+    hasIdle ? window.requestIdleCallback(cb, { timeout: 2000 }) : window.setTimeout(() => cb(), 50);
+  const cancelIdle = (id: number) =>
+    hasIdle ? window.cancelIdleCallback(id) : window.clearTimeout(id);
+
+  let handle = 0;
+  const step = (deadline?: IdleDeadline) => {
+    if (warming !== products) return;
+    const started = performance.now();
+    const budget = () =>
+      deadline && !deadline.didTimeout
+        ? deadline.timeRemaining() > 1
+        : performance.now() - started < 6;
+    do {
+      if (state.built.length >= state.source.length) return;
+      state.built.push(indexProduct(state.source[state.built.length]!));
+    } while (budget());
+    handle = idle(step);
+  };
+  handle = idle(step);
+  return () => {
+    cancelIdle(handle);
+    if (warming === products) warming = null;
+  };
 }
 
 /**

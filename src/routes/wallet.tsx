@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { walletApi, api } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
+import { useStoreData } from "@/hooks/useStoreData";
 import { CircleHelp, Clock, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { TransactionList, type Filter } from "@/components/wallet/TransactionList";
@@ -53,10 +54,16 @@ function WalletPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const historyRef = useRef<HTMLDivElement>(null);
 
-  const { data: store } = useQuery({
-    queryKey: ["store"],
-    queryFn: () => api.store(),
-  });
+  /*
+    The shared slim catalogue, through the app's own hook — not a second
+    fetcher on the same `["store"]` key. `api.store()` is the FULL catalogue
+    (several megabytes more), and whichever observer renders last installs its
+    fetcher for every later refetch of that key, so opening this page made the
+    whole storefront re-download and re-parse the full document on its next
+    revalidation. Only `settings` is read here, and the slim payload carries
+    the same settings.
+  */
+  const { data: store } = useStoreData();
 
   const settings = useMemo<Record<string, any>>(() => store?.settings || {}, [store?.settings]);
   const methods = useMemo(() => availableMethods(settings), [settings]);

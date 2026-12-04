@@ -1,5 +1,5 @@
 import { m, AnimatePresence } from "motion/react";
-import { useRef } from "react";
+import { memo, useRef } from "react";
 
 import { playSound } from "../utils/audio";
 import NintendoCover from "./NintendoCover";
@@ -29,8 +29,15 @@ const MOVE_TOLERANCE = 10;
 /**
  * Nintendo Switch cartridge card. Shared between the home strip and the
  * "all games" grid so both always look identical.
+ *
+ * Memoised: tapping one cartridge sets the shelf's `clickedId`, and every
+ * other cartridge on the shelf — hundreds once the games page has been
+ * scrolled — used to re-render with it, each with its motion element and
+ * cover, in the same frame as the tap. Only the tapped one changes now.
  */
-export default function Cartridge({
+export default memo(Cartridge);
+
+function Cartridge({
   game,
   clicked = false,
   onSelect,

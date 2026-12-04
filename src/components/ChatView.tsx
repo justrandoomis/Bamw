@@ -51,6 +51,7 @@ import { useCurrency } from "@/context/CurrencyContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useChatRealtime } from "@/hooks/useChatRealtime";
 import { api, uploadFileWithProgress, walletApi } from "@/lib/api";
+import { useStoreData } from "@/hooks/useStoreData";
 import { bubbleRow, bubbleSide, bubbleTail } from "@/lib/chatSides";
 import { isVideoUrl } from "@/lib/uploads";
 import { supportAnswer, type SupportContext } from "@/lib/support";
@@ -780,7 +781,18 @@ export default function ChatView({
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // --- live data from the store / account -------------------------------
-  const storeQuery = useQuery({ queryKey: ["store"], queryFn: () => api.store() });
+  /*
+    The shared slim catalogue, not `api.store()` on the same `["store"]` key.
+
+    That was the FULL catalogue — several megabytes more to download and parse
+    on the main thread when the chat tab opened — and, since one key keeps one
+    fetcher, the last observer to render installed it for every later
+    revalidation, so the rest of the storefront went on re-reading the full
+    document too (the same fault category.$categoryId.tsx documents). The chat
+    reads ids, names, prices, kinds, images, tags, publisher and genre from
+    products, plus settings and admin presence — all in the slim payload.
+  */
+  const storeQuery = useStoreData();
   const ordersQuery = useQuery({
     queryKey: ["orders"],
     queryFn: () => api.orders(),
