@@ -1,5 +1,6 @@
 import { hasObject, writeBinary } from "./storage.server";
 import { processImageToWebP, isWebP } from "./imageProcessor";
+import { STORED_IMAGE_ACCEPT } from "./avifCopy";
 import { d1Run } from "./d1.server";
 
 export interface RemoteImageIngestOptions {
@@ -252,7 +253,7 @@ export function buildMediaRequestHeaders(
 
   const headers: Record<string, string> = {
     "User-Agent": isWikimedia ? botUA : attempt === 3 ? safariUA : defaultChromeUA,
-    Accept: "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    Accept: STORED_IMAGE_ACCEPT,
     "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
     "Sec-Fetch-Dest": "image",
     "Sec-Fetch-Mode": "no-cors",

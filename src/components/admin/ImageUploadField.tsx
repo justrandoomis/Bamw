@@ -14,6 +14,7 @@ import {
   Globe,
 } from "lucide-react";
 import { cdnImage } from "@/lib/img";
+import { prepareCatalogueImage } from "@/lib/imageForUpload";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -70,13 +71,19 @@ export function ImageUploadField({
   }, [value]);
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const picked = e.target.files?.[0];
+    if (!picked) return;
 
     try {
       setUploading(true);
       setLocalImportError(null);
 
+      /*
+        An AVIF (or HEIC) is converted to WebP here: the server cannot decode
+        one, so it would be stored as it is, and the edge resizer refuses AVIF —
+        every phone would then download the full-size original.
+      */
+      const file = await prepareCatalogueImage(picked);
       const formData = new FormData();
       formData.append("file", file);
       formData.append("folder", folder);

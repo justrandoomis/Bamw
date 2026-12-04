@@ -116,6 +116,7 @@ export function VideosSection() {
                   <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg">
                     <SmartImage
                       src={cdnImage(video.thumbnailUrl)}
+                      sizes="112px"
                       alt={video.title}
                       wrapperClassName="absolute inset-0"
                       className="h-full w-full object-cover"
@@ -149,6 +150,9 @@ export function VideosSection() {
 }
 
 /* -------------------------------------------------------------------------- */
+
+const GALLERY_LEAD_SIZES = "(max-width: 639px) 100vw, (max-width: 1023px) 66vw, 540px";
+const GALLERY_TILE_SIZES = "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 270px";
 
 /** Screenshot gallery with category filtering; clicking opens the lightbox. */
 export function GallerySection() {
@@ -201,6 +205,13 @@ export function GallerySection() {
               <SmartImage
                 src={cdnImage(image.url)}
                 alt={image.alt}
+                /*
+                  How wide the tile really is, so a phone stops taking the
+                  1280 px screenshot for a 190 px tile (two columns, then
+                  three, then four inside the hub's 1152 px column; the first
+                  tile spans two).
+                */
+                sizes={index === 0 ? GALLERY_LEAD_SIZES : GALLERY_TILE_SIZES}
                 wrapperClassName="absolute inset-0"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
               />

@@ -127,6 +127,7 @@ export function FitSection() {
                     >
                       <SmartImage
                         src={cdnImage(pick.coverUrl)}
+                        sizes="44px"
                         alt={pick.title}
                         wrapperClassName="h-14 w-11 shrink-0 rounded-md"
                         className="h-full w-full object-cover"

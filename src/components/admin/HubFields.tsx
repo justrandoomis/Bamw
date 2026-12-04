@@ -9,13 +9,15 @@ import { Image as ImageIcon, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { HUB_GROUPS, type FieldDef } from "@/lib/hub-schema";
+import { prepareCatalogueImage } from "@/lib/imageForUpload";
 import { cn } from "@/lib/utils";
 
 type Form = Record<string, any>;
 
 async function uploadImage(file: File): Promise<string> {
   const body = new FormData();
-  body.append("file", file);
+  // AVIF/HEIC → WebP in the browser: the edge resizer cannot read AVIF.
+  body.append("file", await prepareCatalogueImage(file));
   const res = await fetch("/api/upload", { method: "POST", body });
   const json = (await res.json().catch(() => ({}))) as { url?: string };
   return json.url ?? "";

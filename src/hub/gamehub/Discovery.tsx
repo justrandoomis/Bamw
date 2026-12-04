@@ -90,6 +90,7 @@ export function SimilarGamesSection() {
                   <span className="relative aspect-[3/4] overflow-hidden bg-black/40">
                     <SmartImage
                       src={cdnImage(pick.coverUrl)}
+                      sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 220px"
                       alt={pick.title}
                       wrapperClassName="absolute inset-0"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -201,6 +202,7 @@ export function SeriesSection() {
               <>
                 <SmartImage
                   src={cdnImage(entry.coverUrl)}
+                  sizes="64px"
                   alt={entry.title}
                   wrapperClassName="h-20 w-16 shrink-0 rounded-lg"
                   className="h-full w-full object-cover"
@@ -422,6 +424,7 @@ export function RecommendationStrip({
           >
             <SmartImage
               src={cdnImage(item.coverUrl)}
+              sizes="160px"
               alt={item.title}
               wrapperClassName="aspect-[3/4] w-full"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

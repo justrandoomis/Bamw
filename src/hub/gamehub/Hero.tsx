@@ -304,6 +304,7 @@ export function Hero() {
                   >
                     <SmartImage
                       src={cdnImage(image.thumbUrl ?? image.url, { width: 160 })}
+                      sizes="48px"
                       alt=""
                       wrapperClassName="h-full w-full"
                       className="h-full w-full object-cover"

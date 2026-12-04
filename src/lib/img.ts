@@ -1,3 +1,6 @@
+import { avifWebpCopyPath } from "./avifCopy";
+import { edgeResizeWidth } from "./upstreamImageWidth";
+
 export interface CdnImageOptions {
   width?: number;
   format?: "avif" | "webp" | "auto";
@@ -44,13 +47,29 @@ export interface CdnImageOptions {
 const RESIZE_BUCKETS = [480, 800, 1600];
 const PRIVATE_FILES = /^\/api\/files\/(chat|uploads|wallets|orders|support|receipts|documents)\//i;
 
+/** The width bucket a requested width lands in, for our own files. */
+function ownFileBucket(width: number): number {
+  return RESIZE_BUCKETS.find((b) => width <= b) ?? RESIZE_BUCKETS[RESIZE_BUCKETS.length - 1]!;
+}
+
+function canResizeOwnFile(path: string, options?: CdnImageOptions): boolean {
+  if (!import.meta.env.PROD) return false;
+  if (!options?.width || options.width <= 0) return false;
+  if (!path.startsWith("/api/files/") || PRIVATE_FILES.test(path)) return false;
+  return /\.(png|jpe?g|webp|avif)$/i.test(path.split("?")[0]!);
+}
+
 function resizedOwnFile(path: string, options?: CdnImageOptions): string | null {
-  if (!import.meta.env.PROD) return null;
-  if (!options?.width || options.width <= 0) return null;
-  if (!path.startsWith("/api/files/") || PRIVATE_FILES.test(path)) return null;
-  if (!/\.(png|jpe?g|webp|avif)$/i.test(path.split("?")[0]!)) return null;
-  const width = RESIZE_BUCKETS.find((b) => options.width! <= b) ?? RESIZE_BUCKETS[RESIZE_BUCKETS.length - 1]!;
-  return `/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down,onerror=redirect${path.split("?")[0]}`;
+  if (!canResizeOwnFile(path, options)) return null;
+  const width = ownFileBucket(options!.width!);
+  const clean = path.split("?")[0]!;
+  /*
+    The resizer cannot read AVIF (error 9520), so it is handed the AVIF's WebP
+    copy instead. `/api/files` answers that path with the AVIF itself until the
+    copy is written, so the worst case is today's picture — see avifCopy.ts.
+  */
+  const source = avifWebpCopyPath(clean) ?? clean;
+  return `/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down,onerror=redirect${source}`;
 }
 
 /*
@@ -80,13 +99,16 @@ const ASSETS_HOST = "assets.banan.to";
 const ASSET_BUCKETS = [240, 480, 800, 1600];
 const ASSET_PICTURE = /\.(png|jpe?g|webp|avif|gif)$/i;
 
+function assetsBucket(width: number): number {
+  return ASSET_BUCKETS.find((b) => width <= b) ?? ASSET_BUCKETS[ASSET_BUCKETS.length - 1]!;
+}
+
 function resizedAssetsHostImage(url: URL, options?: CdnImageOptions): string | null {
   if (url.hostname !== ASSETS_HOST) return null;
   if (!ASSET_PICTURE.test(url.pathname)) return null;
   if (url.pathname.startsWith("/cdn-cgi/")) return url.toString();
   if (!options?.width || options.width <= 0) return url.toString();
-  const width =
-    ASSET_BUCKETS.find((b) => options.width! <= b) ?? ASSET_BUCKETS[ASSET_BUCKETS.length - 1]!;
+  const width = assetsBucket(options.width);
   const quality = options.quality && options.quality > 0 ? Math.min(90, options.quality) : 80;
   return `https://${ASSETS_HOST}/cdn-cgi/image/width=${width},quality=${quality},format=auto,fit=scale-down,onerror=redirect${url.pathname}`;
 }
@@ -145,8 +167,69 @@ export function cdnImage(src?: string | null, options?: CdnImageOptions): string
 }
 
 /**
+ * The width, in pixels, of the picture `cdnImage(src, { width })` actually
+ * delivers — or `width` itself when nothing resizes it to a known size.
+ *
+ * Every resizer behind `cdnImage` rounds the request up to a bucket: our own
+ * files to {@link RESIZE_BUCKETS}, the public bucket's host to
+ * {@link ASSET_BUCKETS}, and `/api/img` to its edge widths for the hosts it
+ * resizes. A srcset that labels a candidate by the width it ASKED for rather
+ * than the one it GETS misleads the browser's choice.
+ */
+function deliveredWidth(src: string, width: number): number {
+  if (!(width > 0)) return width;
+  if (/^https?:\/\//i.test(src)) {
+    try {
+      const url = new URL(src);
+      if (typeof window !== "undefined" && url.host === window.location.host) {
+        return canResizeOwnFile(url.pathname, { width }) ? ownFileBucket(width) : width;
+      }
+      if (url.hostname === ASSETS_HOST && ASSET_PICTURE.test(url.pathname)) {
+        return url.pathname.startsWith("/cdn-cgi/") ? width : assetsBucket(width);
+      }
+      return edgeResizeWidth(url, width) ?? width;
+    } catch {
+      return width;
+    }
+  }
+  if (canResizeOwnFile(src, { width })) return ownFileBucket(width);
+  /* An already-proxied remote picture: `/api/img?u=<remote>` (see SmartImage callers). */
+  if (src.startsWith("/api/img?")) {
+    try {
+      const query = new URLSearchParams(src.slice("/api/img?".length));
+      const remote = query.get("u");
+      /*
+        A width already in the URL wins: `cdnImage` appends another `w`, and
+        the route reads the first one.
+      */
+      const fixed = Number(query.get("w") || 0);
+      const asked = fixed > 0 ? fixed : width;
+      if (remote) return edgeResizeWidth(new URL(remote), asked) ?? asked;
+    } catch {
+      return width;
+    }
+  }
+  return width;
+}
+
+/**
  * Build responsive srcSet for `<picture>` `<source>` elements.
- * Generates width descriptors (e.g., 240w, 480w, 800w, 1200w).
+ *
+ * Each candidate is labelled with the width of the picture it really returns
+ * (see {@link deliveredWidth}), and candidates that return the same width are
+ * listed once, smallest request first.
+ *
+ * The labels used to be the requested widths. Two things went wrong with that:
+ *
+ * - A gallery tile asked for 320/640/960/1280. `/api/img` resizes to
+ *   240/480/800/1600, so «960w» was really a 1280 px, 108 KB screenshot and
+ *   «640w» an 800 px, 43 KB one. A phone needing ~720 px took the «960w» one
+ *   (/product/mario-kart-8-deluxe-switch, 2026-12-05: 1280×720 drawn 322×181).
+ * - Our own files list «240w» for a picture that is 480 px wide, so the
+ *   browser could never tell the 240 and 480 candidates apart.
+ *
+ * The URLs are unchanged — only the labels — so this adds no new
+ * transformation to the month's count.
  */
 export function buildSrcSet(
   src: string | undefined | null,
@@ -155,9 +238,17 @@ export function buildSrcSet(
   options?: Pick<CdnImageOptions, "trim">
 ): string {
   if (!src) return "";
-  return widths
+  const seen = new Set<number>();
+  const candidates: string[] = [];
+  for (const w of widths) {
+    const delivered = deliveredWidth(src, w);
+    if (seen.has(delivered)) continue;
+    seen.add(delivered);
     // `trim` has to ride along: a srcSet whose candidates are untrimmed would
     // undo the crop the moment the browser picked a different width.
-    .map((w) => `${cdnImage(src, { width: w, format, ...(options?.trim ? { trim: true } : {}) })} ${w}w`)
-    .join(", ");
+    candidates.push(
+      `${cdnImage(src, { width: w, format, ...(options?.trim ? { trim: true } : {}) })} ${delivered}w`,
+    );
+  }
+  return candidates.join(", ");
 }

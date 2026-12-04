@@ -185,3 +185,64 @@ export async function prepareImageForUpload(file: File): Promise<File> {
     return file;
   }
 }
+
+/** A picture the edge resizer cannot read, by type or, with no type, by name. */
+const UNRESIZABLE_TYPE = /^image\/(avif|hei[cf])$/i;
+const UNRESIZABLE_NAME = /\.(avif|hei[cf])$/i;
+
+/** Long side for a catalogue picture: a full-width banner is 1920 px. */
+const CATALOGUE_MAX_DIMENSION = 2560;
+const CATALOGUE_QUALITY = 0.92;
+
+/**
+ * A product picture the shop's edge resizer can shrink — or the file unchanged.
+ *
+ * Cloudflare's resizer refuses AVIF («ERROR 9520: unsupported format»), and the
+ * Worker has no AVIF decoder to convert one, so an admin who picked an `.avif`
+ * stored a picture every phone then downloaded at full size: 232 of them in the
+ * catalogue on 2026-12-05. The browser decodes AVIF (and Safari HEIC), so the
+ * conversion happens here, to WebP, before the upload.
+ *
+ * Unlike {@link prepareImageForUpload} this keeps the WebP even when it is
+ * larger than the AVIF: the AVIF is the bigger download in practice, because
+ * nobody can resize it. Everything else — JPEG, PNG, WebP, GIF — is returned
+ * untouched, so the server's own conversion decides as it always has. Never
+ * fails: when the browser cannot decode or encode, the original goes up.
+ */
+export async function prepareCatalogueImage(file: File): Promise<File> {
+  try {
+    if (!file) return file;
+    const type = (file.type || "").toLowerCase();
+    const unresizable =
+      UNRESIZABLE_TYPE.test(type) || (type === "" && UNRESIZABLE_NAME.test(file.name || ""));
+    if (!unresizable || typeof document === "undefined") return file;
+
+    const decoded = await decode(file);
+    if (!decoded || !decoded.width || !decoded.height) return file;
+
+    const scale = Math.min(1, CATALOGUE_MAX_DIMENSION / Math.max(decoded.width, decoded.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(decoded.width * scale));
+    canvas.height = Math.max(1, Math.round(decoded.height * scale));
+    const context = canvas.getContext("2d");
+    if (!context) return file;
+    context.drawImage(decoded.source, 0, 0, canvas.width, canvas.height);
+
+    for (const out of OUTPUT_TYPES) {
+      const blob = await new Promise<Blob | null>((resolve) => {
+        try {
+          canvas.toBlob((b) => resolve(b), out, CATALOGUE_QUALITY);
+        } catch {
+          resolve(null);
+        }
+      });
+      if (!blob || blob.type !== out || blob.size === 0) continue;
+      const base = (file.name || "upload").replace(/\.[^./\\]+$/, "");
+      const extension = out === "image/webp" ? "webp" : "jpg";
+      return new File([blob], `${base}.${extension}`, { type: out, lastModified: Date.now() });
+    }
+    return file;
+  } catch {
+    return file;
+  }
+}

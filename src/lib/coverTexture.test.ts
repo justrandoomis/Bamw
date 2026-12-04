@@ -35,9 +35,8 @@ describe("download headers for this field only", () => {
   it("always looks like an ordinary browser image request", () => {
     const headers = coverTextureFetchHeaders("https://example.com/wrap.jpg");
     expect(headers["User-Agent"]).toMatch(/Mozilla\/5\.0/);
-    expect(headers["Accept"]).toBe(
-      "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
-    );
+    // Everything but AVIF: these bytes are stored, and the edge resizer cannot read an AVIF.
+    expect(headers["Accept"]).toBe("image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5");
     expect(headers["Accept-Language"]).toBe("en-US,en;q=0.9");
   });
 

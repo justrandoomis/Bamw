@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { avifOriginalOfCopy, STORED_IMAGE_ACCEPT } from "@/lib/avifCopy";
 import { isServableFilePath } from "@/lib/file-paths";
 import { guard } from "@/lib/http.server";
 import { readBinaryStream, readBinary, readBinaryRange } from "@/lib/storage.server";
@@ -119,6 +120,37 @@ export const Route = createFileRoute("/api/files/$")({
               ? await readBinary(`files/${path}`)
               : await readBinaryStream(`files/${path}`);
           if (!file) {
+            /*
+              The WebP copy of an AVIF, not written yet: answer with the AVIF.
+
+              The page asks the edge resizer for `<name>-avif.webp` because it
+              cannot read `<name>.avif` (src/lib/avifCopy.ts). Until the copy
+              exists, the resizer gets these AVIF bytes, refuses them as it
+              always has, and `onerror=redirect` brings the browser here — to
+              the same picture it was shown before the copy path existed.
+
+              Before the recovery below, never after: recovery would fetch a
+              remote picture and WRITE it under this key, and a banner stored
+              as the copy of a different picture is the one outcome worse than
+              no copy. Short-lived, so the real copy takes over within the hour
+              once it is written.
+            */
+            const avifOriginal = isPrivateFolder ? null : avifOriginalOfCopy(path);
+            if (avifOriginal) {
+              const original: any = await readBinaryStream(`files/${avifOriginal}`);
+              const body = original?.stream ?? original?.bytes;
+              if (!body) return new Response("Not found", { status: 404 });
+              return new Response(body as unknown as BodyInit, {
+                headers: {
+                  "content-type": original.mime,
+                  "cache-control": "public, max-age=3600",
+                  "x-content-type-options": "nosniff",
+                  "x-avif-copy": "pending",
+                  ...(original.size ? { "content-length": String(original.size) } : {}),
+                },
+              });
+            }
+
             // If this is a product cover / cartridge / game image, attempt on-demand recovery
             const isProductMedia =
               path.startsWith("products/") ||
@@ -195,7 +227,7 @@ export const Route = createFileRoute("/api/files/$")({
                   try {
                     const res = await fetchRemoteImage(remoteUrl, {
                       headers: {
-                        accept: "image/avif,image/webp,image/*,*/*;q=0.8",
+                        accept: STORED_IMAGE_ACCEPT,
                         "User-Agent":
                           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                       },
