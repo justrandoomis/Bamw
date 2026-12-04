@@ -24,37 +24,122 @@
  * Neither ever holds the page back for long: past {@link SEED_DEADLINE_MS} the
  * page is sent as it was before (drawn in the browser) and the read finishes
  * for the requests that follow.
+ *
+ * And neither depends on this isolate or this Cloudflare location having done
+ * the work before. Each finished record is also kept in R2, keyed on the
+ * catalogue revision and the build (src/lib/page-seed-store.server.ts), so the
+ * order of reads is:
+ *
+ * 1. what this isolate already holds — its catalogue snapshot for a product,
+ *    its last record for a category — when it is for the current revision;
+ * 2. the record kept in R2 for the current revision, one small read;
+ * 3. the build described above, and the record it makes is kept in R2 once
+ *    the page has gone out, for every cold isolate and location after it.
  */
-import { answerCatalogueRead } from "@/routes/api/data";
-import { categoryBannerPool } from "@/lib/categoryBanners";
+import { categoryBannerPool, BANNER_POOL_LIMIT } from "@/lib/categoryBanners";
 import {
   DEFAULT_SORT,
   categoryShelf,
   firstScreenCount,
   shelfGenreIds,
 } from "@/lib/categoryShelf";
-import { getStore, isStoreDegraded } from "@/lib/db.server";
-import { applyDealToProduct, readDealsConfig } from "@/lib/deals";
+import {
+  getStore,
+  getStoreSettings,
+  hasStoreSnapshot,
+  isStoreDegraded,
+  storeDocRevision,
+} from "@/lib/db.server";
+import { applyDealToProduct, dealsCacheKey, readDealsConfig, type DealsConfig } from "@/lib/deals";
 import { findProductByIdOrSlug } from "@/lib/productRouting";
 import { toPublicProduct } from "@/lib/public-product.server";
 import { isVisibleToPublic } from "@/lib/purchasable";
 import type { CategorySeed, ProductSeed } from "@/lib/page-seed";
+import {
+  SEED_RECORD_SHAPE,
+  dealsMoveWithTheClock,
+  keepAlive,
+  knownBuild,
+  readCurrentRevision,
+  readSeedRecord,
+  seedRecordIsCurrent,
+  writeSeedRecord,
+  type SeedRecord,
+} from "@/lib/page-seed-store.server";
+import { answerCatalogueRead } from "@/routes/api/data";
 
 /**
  * How long a page waits for its record before it is sent without one.
  *
- * A warm isolate answers in a few milliseconds. A cold one may have to read
- * the catalogue — seconds — and a blank screen for that long is worse than
- * the skeleton the page used to start with.
+ * A warm isolate answers in a few milliseconds, and a cold one with a record
+ * kept in R2 in one read of the revision and one of the record. Only a page
+ * whose record nobody has built for this revision yet has to read the
+ * catalogue — seconds — and a blank screen for that long is worse than the
+ * skeleton the page used to start with.
  */
 export const SEED_DEADLINE_MS = 1_200;
 
 function withinDeadline<T>(work: Promise<T>, ms = SEED_DEADLINE_MS): Promise<T | null> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<null>((resolve) => {
-    timer = setTimeout(() => resolve(null), ms);
+    timer = setTimeout(() => resolve(null), Math.max(0, ms));
   });
   return Promise.race([work.catch(() => null), late]).finally(() => clearTimeout(timer));
+}
+
+const timeLeft = (deadline: number) => deadline - Date.now();
+
+/* --------------------------------- product -------------------------------- */
+
+interface BuiltProduct {
+  seed: ProductSeed;
+  /** What a kept record needs, or null when this one must not be kept. */
+  record: SeedRecord<Record<string, unknown>> | null;
+}
+
+/** The product as `/api/product` answers a shopper, from a catalogue snapshot. */
+function productFromStore(
+  store: Awaited<ReturnType<typeof getStore>>,
+  lookup: string,
+): BuiltProduct | null {
+  if (!store || isStoreDegraded(store)) return null;
+
+  const match = findProductByIdOrSlug(store.products || [], lookup);
+  if (!match || !isVisibleToPublic(match)) return null;
+
+  // The same two steps, in the same order, as /api/product's public branch.
+  const builtAt = Date.now();
+  const deals = readDealsConfig(store.settings as Record<string, unknown> | undefined);
+  const product = toPublicProduct(
+    applyDealToProduct(match as unknown as Record<string, unknown>, deals, builtAt),
+  );
+
+  /*
+    Kept only under the product's own id or slug, as written — a typo, a
+    different case or a title that happened to resolve is drawn but not kept,
+    so the number of kept records is bounded by the catalogue and not by
+    whatever URLs the world tries.
+  */
+  const page = lookup.trim();
+  const ownName = page === String(match.id ?? "") || page === String(match.slug ?? "");
+  const build = knownBuild();
+  const rev = storeDocRevision(store);
+  const record =
+    ownName && build && rev > 0 && !dealsMoveWithTheClock(deals)
+      ? {
+          shape: SEED_RECORD_SHAPE,
+          kind: "product" as const,
+          page,
+          rev,
+          build,
+          dealsKey: dealsCacheKey(deals, builtAt),
+          deals,
+          builtAt,
+          seed: product,
+        }
+      : null;
+
+  return { seed: { lookup, product, at: builtAt }, record };
 }
 
 /**
@@ -64,19 +149,43 @@ function withinDeadline<T>(work: Promise<T>, ms = SEED_DEADLINE_MS): Promise<T |
  */
 export async function productSeed(lookup: string): Promise<ProductSeed | null> {
   if (!lookup.trim()) return null;
-  const store = await withinDeadline(getStore());
-  if (!store || isStoreDegraded(store)) return null;
+  const deadline = Date.now() + SEED_DEADLINE_MS;
 
-  const match = findProductByIdOrSlug(store.products || [], lookup);
-  if (!match || !isVisibleToPublic(match)) return null;
+  // 1. This isolate's own snapshot: `getStore()` confirms it against the revision.
+  if (hasStoreSnapshot()) {
+    const store = await withinDeadline(getStore(), timeLeft(deadline));
+    return store ? (productFromStore(store, lookup)?.seed ?? null) : null;
+  }
 
-  // The same two steps, in the same order, as /api/product's public branch.
-  const deals = readDealsConfig(store.settings as Record<string, unknown> | undefined);
-  const product = toPublicProduct(
-    applyDealToProduct(match as unknown as Record<string, unknown>, deals),
+  // 2. A cold isolate: the record kept for this product, if it is current.
+  const page = lookup.trim();
+  const revision = readCurrentRevision();
+  const kept = readSeedRecord<Record<string, unknown>>("product", page);
+  const read = await withinDeadline(Promise.all([revision, kept]), timeLeft(deadline));
+  if (read) {
+    const [rev, record] = read;
+    if (seedRecordIsCurrent(record, { kind: "product", page, rev, build: knownBuild() })) {
+      return { lookup, product: record.seed, at: Date.now() };
+    }
+  }
+
+  // 3. The catalogue, as before — and what it makes is kept for the next cold isolate.
+  const built = getStore().then((store) => productFromStore(store, lookup));
+  keepAlive(
+    built.then(async (result) => {
+      const record = result?.record;
+      if (!record) return;
+      // Written only when nothing was saved since the revision was read, and nothing current is kept.
+      if (record.rev !== (await revision)) return;
+      if (seedRecordIsCurrent(await kept, { kind: "product", page, rev: record.rev, build: record.build })) return;
+      await writeSeedRecord(record);
+    }),
   );
-  return { lookup, product, at: Date.now() };
+  const result = await withinDeadline(built, timeLeft(deadline));
+  return result?.seed ?? null;
 }
+
+/* -------------------------------- category -------------------------------- */
 
 /*
   The public slim catalogue, parsed once per version.
@@ -86,20 +195,45 @@ export async function productSeed(lookup: string): Promise<ProductSeed | null> {
   ETag changes — a new revision, a deal opening, a deploy — and the shelves
   cut from it are kept beside it.
 */
-let parsed: { etag: string; products: any[]; shelves: Map<string, ShelfCut> } | undefined;
+let parsed:
+  | { etag: string; rev: number; products: any[]; shelves: Map<string, CategoryCut> }
+  | undefined;
 
-interface ShelfCut {
+/** What a category page's record holds: the shelf's first screen, and pictures to choose from. */
+interface CategoryCut {
   cards: any[];
   total: number;
   genreIds: string[];
+  /** A larger sample than one page shows, so each view can still draw its own. */
+  bannerPool: string[];
 }
 
 /** A shelf nobody asked for twice need not be kept; a typo'd URL is not a shelf. */
 const SHELF_MEMO_LIMIT = 24;
 
+/** The category records this isolate last drew, checked against the revision on every view. */
+const recentCategories = new Map<string, SeedRecord<CategoryCut>>();
+
+function rememberCategory(record: SeedRecord<CategoryCut>) {
+  if (!recentCategories.has(record.page) && recentCategories.size >= SHELF_MEMO_LIMIT) {
+    recentCategories.clear();
+  }
+  recentCategories.set(record.page, record);
+}
+
+/** For tests: forget what this isolate holds. */
+export function forgetPageSeedsForTests() {
+  parsed = undefined;
+  recentCategories.clear();
+}
+
 const CATALOGUE_URL = "https://banan.to/api/data?slim=1";
 
-async function publicSlimCatalogue(): Promise<{ etag: string; products: any[] } | null> {
+async function publicSlimCatalogue(): Promise<{
+  etag: string;
+  rev: number;
+  products: any[];
+} | null> {
   // No cookie: answered as a shopper, never as an admin, whoever is looking.
   const response = await answerCatalogueRead(new Request(CATALOGUE_URL, { method: "GET" }));
   if (response.status !== 200) {
@@ -107,6 +241,8 @@ async function publicSlimCatalogue(): Promise<{ etag: string; products: any[] } 
     return null;
   }
   const etag = response.headers.get("etag") || "";
+  // The revision the answer was built and cached under.
+  const rev = Number(response.headers.get("x-catalog-version") || 0) || 0;
   if (etag && parsed?.etag === etag) {
     await response.body?.cancel().catch(() => undefined);
     return parsed;
@@ -114,18 +250,20 @@ async function publicSlimCatalogue(): Promise<{ etag: string; products: any[] } 
   const body = (await response.json().catch(() => null)) as { products?: unknown } | null;
   const products = Array.isArray(body?.products) ? (body.products as any[]) : [];
   if (products.length === 0) return null;
-  if (!etag) return { etag, products };
-  parsed = { etag, products, shelves: new Map() };
+  if (!etag) return { etag, rev, products };
+  parsed = { etag, rev, products, shelves: new Map() };
   return parsed;
 }
 
-/**
- * The first screen of a category's shelf, in its default order, with what the
- * header and the genre chips need to say the same thing they will say once
- * the whole catalogue has arrived.
- */
-export async function categorySeed(categoryId: string): Promise<CategorySeed | null> {
-  const catalogue = await withinDeadline(publicSlimCatalogue());
+interface BuiltCategory {
+  cut: CategoryCut;
+  /** What a kept record needs, or null when this one must not be kept. */
+  record: SeedRecord<CategoryCut> | null;
+}
+
+async function buildCategory(categoryId: string): Promise<BuiltCategory | null> {
+  const builtAt = Date.now();
+  const catalogue = await publicSlimCatalogue();
   if (!catalogue) return null;
 
   const memo = parsed && parsed.etag === catalogue.etag ? parsed.shelves : undefined;
@@ -140,6 +278,7 @@ export async function categorySeed(categoryId: string): Promise<CategorySeed | n
       cards: shelf.slice(0, firstScreenCount(categoryId)),
       total: shelf.length,
       genreIds: [...shelfGenreIds(catalogue.products, categoryId)],
+      bannerPool: categoryBannerPool(catalogue.products, categoryId, BANNER_POOL_LIMIT * 3),
     };
     if (memo) {
       if (memo.size >= SHELF_MEMO_LIMIT) memo.clear();
@@ -147,10 +286,95 @@ export async function categorySeed(categoryId: string): Promise<CategorySeed | n
     }
   }
 
+  /*
+    The deals the catalogue was priced with: `/api/data` read them from this
+    isolate's settings snapshot a moment ago, so this is the same snapshot.
+    If they cannot be read, the record is drawn but not kept — a record whose
+    deals are unknown cannot be checked against the clock later.
+  */
+  const settings = await getStoreSettings().catch(() => null);
+  const build = knownBuild();
+  const deals: DealsConfig | null = settings ? readDealsConfig(settings) : null;
+  const record =
+    deals && build && catalogue.rev > 0 && cut.total > 0
+      ? {
+          shape: SEED_RECORD_SHAPE,
+          kind: "category" as const,
+          page: categoryId,
+          rev: catalogue.rev,
+          build,
+          dealsKey: dealsCacheKey(deals, builtAt),
+          deals,
+          builtAt,
+          seed: cut,
+        }
+      : null;
+  return { cut, record };
+}
+
+/** One view's seed from a cut: the pictures are drawn afresh for every page, as the browser draws them. */
+function dress(categoryId: string, cut: CategoryCut): CategorySeed {
+  const pool = [...cut.bannerPool];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = pool[i] as string;
+    pool[i] = pool[j] as string;
+    pool[j] = tmp;
+  }
   return {
     categoryId,
-    ...cut,
-    // Drawn afresh for every page, as the browser draws it: a shuffled pool.
-    banners: categoryBannerPool(catalogue.products, categoryId),
+    cards: cut.cards,
+    total: cut.total,
+    genreIds: cut.genreIds,
+    banners: pool.slice(0, BANNER_POOL_LIMIT),
   };
+}
+
+/**
+ * The first screen of a category's shelf, in its default order, with what the
+ * header and the genre chips need to say the same thing they will say once
+ * the whole catalogue has arrived.
+ */
+export async function categorySeed(categoryId: string): Promise<CategorySeed | null> {
+  const deadline = Date.now() + SEED_DEADLINE_MS;
+  const build = knownBuild();
+  const revision = readCurrentRevision();
+
+  // 1. What this isolate drew last; R2 is asked at the same time only when it holds nothing.
+  const recent = recentCategories.get(categoryId);
+  let kept: Promise<SeedRecord<CategoryCut> | null> | undefined = recent
+    ? undefined
+    : readSeedRecord<CategoryCut>("category", categoryId);
+
+  const rev = (await withinDeadline(revision, timeLeft(deadline))) ?? 0;
+  if (rev > 0) {
+    const expect = { kind: "category" as const, page: categoryId, rev, build };
+    if (seedRecordIsCurrent(recent, expect)) return dress(categoryId, recent.seed);
+
+    // 2. The record kept in R2 for this revision.
+    kept ??= readSeedRecord<CategoryCut>("category", categoryId);
+    const record = await withinDeadline(kept, timeLeft(deadline));
+    if (seedRecordIsCurrent(record, expect)) {
+      rememberCategory(record);
+      return dress(categoryId, record.seed);
+    }
+  }
+
+  // 3. The catalogue, as before — and what it makes is kept for every location after this one.
+  const built = buildCategory(categoryId);
+  const keptBefore = kept;
+  keepAlive(
+    built.then(async (result) => {
+      const record = result?.record;
+      if (!record) return;
+      // Nothing was saved between the revision read and the build.
+      if (record.rev !== (await revision)) return;
+      rememberCategory(record);
+      const expect = { kind: "category" as const, page: categoryId, rev: record.rev, build: record.build };
+      if (seedRecordIsCurrent(await (keptBefore ?? Promise.resolve(null)), expect)) return;
+      await writeSeedRecord(record);
+    }),
+  );
+  const result = await withinDeadline(built, timeLeft(deadline));
+  return result ? dress(categoryId, result.cut) : null;
 }

@@ -232,6 +232,36 @@ export function getStoreCacheVersion(): number {
   return storeCacheVersion;
 }
 
+/**
+ * Does this isolate hold a catalogue snapshot young enough that `getStore()`
+ * answers it after at most one revision check?
+ *
+ * Asked by the server render of a product page (src/lib/page-seed.server.ts),
+ * which on a cold isolate would rather read one small stored record than wait
+ * seconds for the whole catalogue. Reads nothing.
+ */
+export function hasStoreSnapshot(): boolean {
+  const cached = storeCache;
+  return Boolean(cached && Date.now() - cached.at < STORE_TTL_MS);
+}
+
+/*
+  The revision each catalogue document was read at — only for documents built
+  from D1's own rows. A document recovered from somewhere else (the game
+  catalogue, a file) has none, and a caller that keeps a record of it anywhere
+  lasting must not keep that one.
+*/
+const storeDocRevisions = new WeakMap<object, number>();
+
+/**
+ * The `store_rev` read alongside this document's rows, or 0 when it is not
+ * known. See {@link hasStoreSnapshot} for who asks.
+ */
+export function storeDocRevision(doc: StoreDoc | null | undefined): number {
+  if (!doc || typeof doc !== "object") return 0;
+  return storeDocRevisions.get(doc) ?? 0;
+}
+
 export function invalidateStoreCache() {
   storeCache = undefined;
   storeInFlight = undefined;
@@ -931,6 +961,7 @@ async function loadStore(options?: {
 
     // If products is completely empty, attempt recovery from game_catalog table
     const currentProducts = doc.products as Product[];
+    const productsFromRows = currentProducts.length > 0;
     if (currentProducts.length === 0) {
       try {
         const catalogRows = await d1RawAll<any>(
@@ -1001,6 +1032,7 @@ async function loadStore(options?: {
       });
       return asDegraded(doc as unknown as StoreDoc);
     }
+    if (!skipProducts && productsFromRows && rev > 0) storeDocRevisions.set(doc, rev);
     return doc as unknown as StoreDoc;
   }
   return readJson<StoreDoc>(STORE_KEY, emptyStore);

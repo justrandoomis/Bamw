@@ -15,7 +15,11 @@ const catalogue = vi.hoisted(() => ({ body: "" as string, etag: 'W/"1"', status:
 
 vi.mock("@/lib/db.server", () => ({
   getStore: async () => store.doc,
+  getStoreSettings: async () => store.doc.settings,
+  // A warm isolate: the product page reads its own snapshot, as it always has.
+  hasStoreSnapshot: () => true,
   isStoreDegraded: () => false,
+  storeDocRevision: () => 0,
 }));
 vi.mock("@/routes/api/data", () => ({
   answerCatalogueRead: async () =>
