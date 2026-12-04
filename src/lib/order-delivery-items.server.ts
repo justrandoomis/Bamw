@@ -2274,8 +2274,18 @@ export async function maybeAutoCompleteDeliveredOrder(
 export async function processDueDeliveryAutoCompletions(
   now = new Date().toISOString(),
   limit = 100,
+  options: { repairs?: boolean } = {},
 ): Promise<{ completed: number; reconciled: number; prompted: number; errors: number }> {
   await ensureDigitalDeliverySchema();
+  /*
+    The two repair passes (queue visibility, legacy orders missing their
+    awaiting transition) re-read every in-progress order and rewrite its
+    delivery rows with INSERT OR IGNORE. Every minute that was ~24,000 order
+    reads and ~80,000 ignored inserts a day for no change; the minute cron now
+    asks for them every fifteenth minute. The deadline work in between still
+    runs every minute.
+  */
+  const repairs = options.repairs !== false;
   let completed = 0;
   let reconciled = 0;
   let prompted = 0;
@@ -2283,7 +2293,7 @@ export async function processDueDeliveryAutoCompletions(
   // Repair queue visibility independently of the completion deadline. This
   // also covers a Worker retry after the atomic order transition succeeded but
   // the follow-up queue write was interrupted.
-  await d1Run(
+  if (repairs) await d1Run(
     `UPDATE order_queue
      SET status = 'completed', updated_at = ?
      WHERE status != 'completed'
@@ -2354,12 +2364,14 @@ export async function processDueDeliveryAutoCompletions(
 
   // Repair legacy orders that already have a final OTP but never received the
   // explicit awaiting/timer transition. Strict per-slot completion is required.
-  const stuck = await d1All<{ id: string }>(
-    `SELECT id FROM orders
+  const stuck = repairs
+    ? await d1All<{ id: string }>(
+        `SELECT id FROM orders
      WHERE json_extract(doc, '$.status') IN ('waiting_for_user','delivering','processing')
      ORDER BY updated_at ASC LIMIT ?`,
-    limit,
-  );
+        limit,
+      )
+    : [];
   for (const row of stuck) {
     try {
       let order = await getOrder(row.id);

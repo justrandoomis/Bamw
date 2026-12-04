@@ -107,8 +107,20 @@ async function loadRevision(): Promise<string | null> {
   as soon as the load's revision changes, rather than once per cache miss
   (each ask reads every genre row).
 */
-const FACETS_TTL_MS = 15 * 60_000;
+const FACETS_TTL_MS = 6 * 60 * 60_000;
 let facetsMemo: { at: number; revision: string; facets: GamesDbFacet[] } | null = null;
+
+/*
+  The isolate memo alone was not enough: isolates come and go, and each new one
+  counted every genre row again — 57,000 rows a time, 5.6 million row reads a
+  day (D1 metrics, 2026-12-04), the single largest reader in the shop. The
+  counts are now also kept in the edge cache under the load's revision, so a
+  new isolate reads them from there and D1 counts them once per load per
+  location.
+*/
+let facetsOrigin: string | null = null;
+const facetsKey = (origin: string, revision: string) =>
+  new Request(edgeCacheUrl(origin, revision, "facets"), { method: "GET" });
 
 async function genreFacets(): Promise<GamesDbFacet[]> {
   const revision = await loadRevision();
@@ -120,8 +132,31 @@ async function genreFacets(): Promise<GamesDbFacet[]> {
   ) {
     return facetsMemo.facets;
   }
+  const cache = edgeCache();
+  const key = cache && revision !== null && facetsOrigin ? facetsKey(facetsOrigin, revision) : null;
+  if (cache && key) {
+    const hit = await cache.match(key).catch(() => undefined);
+    if (hit) {
+      const stored = (await hit.json().catch(() => null)) as GamesDbFacet[] | null;
+      if (Array.isArray(stored) && stored.length && revision !== null) {
+        facetsMemo = { at: Date.now(), revision, facets: stored };
+        return stored;
+      }
+    }
+  }
   const facets = toFacets(await all(facetsStatement()));
-  if (facets.length && revision !== null) facetsMemo = { at: Date.now(), revision, facets };
+  if (facets.length && revision !== null) {
+    facetsMemo = { at: Date.now(), revision, facets };
+    if (cache && key) {
+      const response = new Response(JSON.stringify(facets), {
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "public, max-age=86400, s-maxage=86400",
+        },
+      });
+      await cache.put(key, response).catch(() => undefined);
+    }
+  }
   return facets;
 }
 
@@ -219,8 +254,8 @@ const edgeCache = (): EdgeCache | undefined =>
 /** Bumped when the shape of an answer changes, so no edge holds the old one. */
 export const GAMES_DB_CACHE_VERSION = "v1";
 
-/** An hour at the edge, five minutes in the browser: the rows change only when the loader runs. */
-export const GAMES_DB_CACHE_CONTROL = "public, max-age=300, s-maxage=3600";
+/** A day at the edge (the key carries the load revision, so a new load is a new entry), five minutes in the browser. */
+export const GAMES_DB_CACHE_CONTROL = "public, max-age=300, s-maxage=86400";
 
 /**
  * Where an answer is kept at the edge: the answers' version, the load's
@@ -244,6 +279,7 @@ export async function cachedJson(
   build: () => Promise<{ body: unknown; status?: number; cacheable: boolean }>,
 ): Promise<Response> {
   const cache = edgeCache();
+  facetsOrigin = new URL(request.url).origin;
   const revision = cache ? await loadRevision() : null;
   const key =
     cache && revision !== null

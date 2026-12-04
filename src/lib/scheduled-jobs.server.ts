@@ -282,8 +282,21 @@ async function executeBotPurchase(bot: BananaBot, offer: BananaMarketOffer, now:
 /**
  * Worker function for automated reviews and delivery confirmations.
  */
-export async function processAutoScheduledTasks() {
+export async function processAutoScheduledTasks(options: { slowSweeps?: boolean } = {}) {
   const now = new Date().toISOString();
+  // Callers other than the minute cron (queue messages, tests) keep the full run.
+  const slowSweeps = options.slowSweeps !== false;
+
+  // 3. Process chat queue & inactivity (5m auto-transfer to AI, 5m/7m/9m reminders, 10m snooze)
+  try {
+    const { processInactivityAndQueue } = await import("./chat-queue.server");
+    await processInactivityAndQueue();
+  } catch (err) {
+    console.error("[scheduled-jobs] processInactivityAndQueue error:", err);
+  }
+
+  // Everything below works to a deadline of hours or days: every 15 minutes is enough.
+  if (!slowSweeps) return;
 
   /*
     Reviews are published synchronously only after the API proves a completed
@@ -323,14 +336,6 @@ export async function processAutoScheduledTasks() {
     now,
     sevenDaysAgo,
   );
-
-  // 3. Process chat queue & inactivity (5m auto-transfer to AI, 5m/7m/9m reminders, 10m snooze)
-  try {
-    const { processInactivityAndQueue } = await import("./chat-queue.server");
-    await processInactivityAndQueue();
-  } catch (err) {
-    console.error("[scheduled-jobs] processInactivityAndQueue error:", err);
-  }
 
   /*
     4. Close used-marketplace listings whose paid window has ended.
@@ -379,10 +384,15 @@ export async function processAutoScheduledTasks() {
  * once per minute. Cloudflare Cron is at-least-once, so the underlying service
  * uses conditional/idempotent writes.
  */
-export async function processDigitalDeliveryMaintenance(now = new Date().toISOString()) {
+export async function processDigitalDeliveryMaintenance(
+  now = new Date().toISOString(),
+  options: { slowSweeps?: boolean } = {},
+) {
   try {
     const { processDueDeliveryAutoCompletions } = await import("./order-delivery-items.server");
-    const result = await processDueDeliveryAutoCompletions(now);
+    const result = await processDueDeliveryAutoCompletions(now, 100, {
+      repairs: options.slowSweeps !== false,
+    });
     if (result.completed || result.reconciled || result.prompted || result.errors) {
       console.log("[scheduled-jobs:digital-delivery]", result);
     }

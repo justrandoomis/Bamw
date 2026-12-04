@@ -199,6 +199,29 @@ export async function processInactivityAndQueue(): Promise<void> {
         thread.chatType === "DELIVERY";
 
       if (isOrderSupport && thread.status === "open") {
+        /*
+          The cheap checks first. The delivery rows used to be read for every
+          open order conversation on every minute's run — 163,000 D1 queries a
+          day (2026-12-04) — although only a conversation that is about to be
+          snoozed needs them. Same rules, same outcome; the rows are read last.
+        */
+        if (
+          thread.needsAdmin ||
+          thread.mode === "WAITING_FOR_ADMIN" ||
+          thread.mode === "ORDER_PREPARATION" ||
+          thread.mode === "ADMIN_ACTIVE"
+        ) {
+          continue;
+        }
+
+        // Only if the thread is purely in WAITING_FOR_USER for a custom inquiry and completely silent for > 20 minutes:
+        const lastAdminTime = thread.lastAdminMessageAt || thread.lastAdminActivityAt;
+        if (!lastAdminTime) continue;
+
+        const diffMs = nowMs - new Date(lastAdminTime).getTime();
+        const diffMinutes = Math.floor(diffMs / 60000);
+        if (diffMinutes < 20 || thread.queueStatus === "snoozed") continue;
+
         // Check if there are active delivery items in D1
         let deliveryItems: Array<{ status: string; sent_at?: string; proof_received_at?: string }> =
           [];
@@ -225,28 +248,14 @@ export async function processInactivityAndQueue(): Promise<void> {
         // NEVER send inactivity warnings or snooze if:
         // - Waiting for customer login proof (awaiting_login_proof)
         // - Waiting for admin OTP (proof_received)
-        // - Waiting for admin action (needsAdmin, WAITING_FOR_ADMIN, ORDER_PREPARATION)
+        // - Waiting for admin action (needsAdmin, WAITING_FOR_ADMIN, ORDER_PREPARATION) — checked above
         // - OTP has been sent and testing (otp_sent)
-        if (
-          hasSentAwaitingProof ||
-          hasProofReceived ||
-          hasActiveOtp ||
-          thread.needsAdmin ||
-          thread.mode === "WAITING_FOR_ADMIN" ||
-          thread.mode === "ORDER_PREPARATION" ||
-          thread.mode === "ADMIN_ACTIVE"
-        ) {
+        if (hasSentAwaitingProof || hasProofReceived || hasActiveOtp) {
           continue;
         }
 
-        // Only if the thread is purely in WAITING_FOR_USER for a custom inquiry and completely silent for > 20 minutes:
-        const lastAdminTime = thread.lastAdminMessageAt || thread.lastAdminActivityAt;
-        if (!lastAdminTime) continue;
-
-        const diffMs = nowMs - new Date(lastAdminTime).getTime();
-        const diffMinutes = Math.floor(diffMs / 60000);
-
-        if (diffMinutes >= 20 && thread.queueStatus !== "snoozed") {
+        // Silent for 20+ minutes and not yet snoozed (both checked above).
+        {
           const nowIso = new Date().toISOString();
           const snoozeMsg = await appendMessage(thread.id, {
             senderRole: "system",

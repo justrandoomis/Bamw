@@ -577,6 +577,12 @@ const COUNTER_KEYS = { visits: "analytics:visits", views: "analytics:views" } as
  */
 let storeRev = 0;
 
+/** Like `readStoreRev`, but a failed read throws instead of reading as 0. */
+async function readStoreRevStrict(): Promise<number> {
+  const row = await d1RawFirst<{ rev: number | null }>(`SELECT MAX(rev) as rev FROM store_rev`);
+  return Number(row?.rev ?? 0);
+}
+
 async function readStoreRev(): Promise<number> {
   try {
     const row = await d1RawFirst<{ rev: number | null }>(`SELECT MAX(rev) as rev FROM store_rev`);
@@ -596,16 +602,37 @@ async function readStoreRev(): Promise<number> {
  * which is why `/api/admin/store`, an endpoint that *deletes* `products` from
  * its own response, was timing out alongside the products endpoint.
  */
-const NON_PRODUCT_ROWS_SQL = `SELECT key, value FROM store_kv
-   WHERE (key = 'store' OR key LIKE 'store:%' OR key LIKE 'analytics:%')
-     AND key NOT LIKE 'store:product:%'
+/*
+  Key ranges, not LIKE.
+
+  The old form (`key LIKE 'store:%' ... AND key NOT LIKE 'store:product:%'`)
+  could not use the primary key, so D1 walked every row of `store_kv` —
+  including the ~1,500 per-product rows it then threw away — and billed each
+  one as a row read: 5.5 million reads a day for this query alone (Cloudflare
+  D1 metrics, 2026-12-04), more than the free plan's whole daily allowance.
+  Each branch below is a primary-key range that skips the product rows
+  (`store:product:*`, `store:products`, `store:products#*`) without reading
+  them. The LIKE filters stay as a guard on what the ranges return.
+*/
+const NON_PRODUCT_ROWS_SQL = `SELECT key, value FROM (
+     SELECT key, value FROM store_kv WHERE key = 'store'
+     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'store:' AND key < 'store:product:'
+     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'store:product;' AND key < 'store:products'
+     UNION ALL SELECT key, value FROM store_kv WHERE key > 'store:products' AND key < 'store:products#'
+     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'store:products$' AND key < 'store;'
+     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'analytics:' AND key < 'analytics;'
+   )
+   WHERE key NOT LIKE 'store:product:%'
      AND key <> 'store:products'
      AND key NOT LIKE 'store:products#%'
    ORDER BY key ASC`;
 
 const ALL_ROWS_SQL = `SELECT key, value FROM store_kv WHERE key = 'store' OR key LIKE 'store:%' OR key LIKE 'analytics:%' ORDER BY key ASC`;
 
-async function loadStore(options?: { skipProducts?: boolean }): Promise<StoreDoc> {
+async function loadStore(options?: {
+  skipProducts?: boolean;
+  onRev?: (rev: number) => void;
+}): Promise<StoreDoc> {
   const skipProducts = options?.skipProducts === true;
   if (await d1Ready()) {
     /*
@@ -630,6 +657,7 @@ async function loadStore(options?: { skipProducts?: boolean }): Promise<StoreDoc
       readStoreRev(),
     ]);
     storeRev = rev;
+    options?.onRev?.(rev);
     const base = allStoreRows.find((r) => r.key === "store");
     const doc = { ...emptyStore, ...parse<Partial<StoreDoc>>(base?.value, {}) } as Record<
       string,
@@ -1200,7 +1228,17 @@ export async function getCatalogVersion(): Promise<number> {
  * products call {@link getStore}; callers that never look at them (the admin
  * store endpoint, settings) call this and skip almost the entire payload.
  */
-let storeMetaCache: { doc: StoreDoc; at: number } | undefined;
+let storeMetaCache: { doc: StoreDoc; at: number; rev: number | null } | undefined;
+
+/*
+  How long a metadata snapshot may be kept while the catalogue revision says
+  nothing has changed. Past `STORE_TTL_MS` it is confirmed with one indexed read
+  of `store_rev` instead of reloaded; past this bound it is reloaded anyway, so
+  the counters and the few rows written without a revision bump (admin
+  availability) are never more than a few minutes old.
+*/
+const STORE_META_MAX_AGE_MS = 10 * 60_000;
+let storeMetaRevCheckedAt = 0;
 let storeMetaInFlight: Promise<StoreDoc> | undefined;
 
 export function invalidateStoreMetaCache() {
@@ -1240,7 +1278,19 @@ export async function bumpCatalogVersion(): Promise<number> {
 
 export async function getStoreMeta(): Promise<StoreDoc> {
   const cached = storeMetaCache;
-  if (cached && Date.now() - cached.at < STORE_TTL_MS) return cached.doc;
+  const age = cached ? Date.now() - cached.at : Infinity;
+  if (cached && age < STORE_TTL_MS) return cached.doc;
+  if (cached && cached.rev !== null && age < STORE_META_MAX_AGE_MS) {
+    // One indexed read of a one-row table instead of reloading every setting row.
+    if (Date.now() - storeMetaRevCheckedAt < STORE_TTL_MS) return cached.doc;
+    try {
+      const durableRev = await readStoreRevStrict();
+      storeMetaRevCheckedAt = Date.now();
+      if (durableRev === cached.rev && storeMetaCache === cached) return cached.doc;
+    } catch {
+      // Unreadable revision: reload below, as before.
+    }
+  }
   if (storeMetaInFlight) {
     // Another request's load: bounded, see shared-wait.server.ts.
     const shared = storeMetaInFlight;
@@ -1254,9 +1304,16 @@ export async function getStoreMeta(): Promise<StoreDoc> {
     });
   }
 
-  storeMetaInFlight = loadStore({ skipProducts: true })
+  let loadedRev: number | null = null;
+  storeMetaInFlight = loadStore({
+    skipProducts: true,
+    onRev: (rev) => {
+      loadedRev = rev;
+    },
+  })
     .then((doc) => {
-      storeMetaCache = { doc, at: Date.now() };
+      storeMetaCache = { doc, at: Date.now(), rev: loadedRev };
+      storeMetaRevCheckedAt = Date.now();
       return doc;
     })
     .finally(() => {
@@ -2350,11 +2407,14 @@ export function orderKey(id: string) {
 export async function getOrder(id: string): Promise<Order | undefined> {
   if (!id) return undefined;
   if (await d1Ready()) {
-    const row = await d1First<{ doc: string }>(
-      `SELECT doc FROM orders WHERE id = ? OR code = ? LIMIT 1`,
-      id,
-      id,
-    );
+    /*
+      Two primary/indexed lookups, not `id = ? OR code = ?`: D1 answered the
+      OR form with a scan of the whole orders table — every row billed as a
+      read — on each of ~24,000 calls a day (3.9M reads, 2026-12-04).
+    */
+    const row =
+      (await d1First<{ doc: string }>(`SELECT doc FROM orders WHERE id = ? LIMIT 1`, id)) ??
+      (await d1First<{ doc: string }>(`SELECT doc FROM orders WHERE code = ? LIMIT 1`, id));
     if (!row) return undefined;
     const parsed = parse<Order | undefined>(row.doc, undefined);
     return parsed && isOrderReadable(parsed) ? parsed : undefined;

@@ -72,7 +72,7 @@ describe("reading the settings must not read the catalogue", () => {
     const body = db.slice(at, at + 400);
     expect(body).toContain("getStoreMeta()");
     // And `getStoreMeta` is the one that passes `skipProducts`.
-    expect(db).toContain("loadStore({ skipProducts: true })");
+    expect(db).toMatch(/loadStore\(\{\s*skipProducts: true/);
   });
 
   it("a write still invalidates the snapshot the settings are read from", () => {
@@ -141,7 +141,8 @@ describe("the two schedules do different work", () => {
       "processHeldReferralRewards",
       "processExpiredBotThreads",
     ]) {
-      expect(code(server), task).toContain(`${task}()`);
+      // Called, with or without the minute trigger's `{ slowSweeps }` option.
+      expect(code(server), task).toMatch(new RegExp(String.raw`${task}\(((undefined, )?\{ slowSweeps \})?\)`));
     }
   });
 

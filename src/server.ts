@@ -134,6 +134,16 @@ export default {
       schedule added later and forgotten here should be too eager, not silent.
     */
     const halfHourly = cron.startsWith("*/30");
+    /*
+      Repairs and slow sweeps on the minute trigger run on every fifteenth
+      minute only. Every minute they re-read the same orders, threads and
+      reviews and changed nothing — about 3 million D1 row reads a day of the
+      ~23 million that pushed the shop past the free plan's 5 million on
+      2026-12-04. What a minute means something to (chat reminders, the
+      delivery deadline, the market bots, contests) still runs every minute.
+    */
+    const firedAt = new Date(Number(event?.scheduledTime) || Date.now());
+    const slowSweeps = firedAt.getUTCMinutes() % 15 === 0;
 
     const tasks = halfHourly
       ? [
@@ -144,8 +154,8 @@ export default {
           processExpiredBotThreads(),
         ]
       : [
-          processAutoScheduledTasks(),
-          processDigitalDeliveryMaintenance(),
+          processAutoScheduledTasks({ slowSweeps }),
+          processDigitalDeliveryMaintenance(undefined, { slowSweeps }),
           processBotTrading(),
           // A contest past its end is drawn within the minute; nothing due is one indexed read.
           processDueContests(),

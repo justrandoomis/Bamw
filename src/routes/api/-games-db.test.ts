@@ -126,7 +126,7 @@ describe("after the load", () => {
     load();
     const { response, body } = await getList();
     expect(response.status).toBe(200);
-    expect(response.headers.get("cache-control")).toBe("public, max-age=300, s-maxage=3600");
+    expect(response.headers.get("cache-control")).toBe("public, max-age=300, s-maxage=86400");
     expect(body.ready).toBe(true);
     expect(body.total).toBe(9);
     expect(body.pages).toBe(1);
@@ -272,7 +272,7 @@ describe("the edge cache across a load", () => {
       expect(during.response.headers.get("x-cache-status")).toBe("edge-hit");
       expect(during.body.total).toBe(9);
       // Five minutes in a browser, whatever max-age the edge handed back.
-      expect(during.response.headers.get("cache-control")).toBe("public, max-age=300, s-maxage=3600");
+      expect(during.response.headers.get("cache-control")).toBe("public, max-age=300, s-maxage=86400");
 
       // The load ends with its stamp; within the minute every isolate has read it.
       stamp("2026-11-05T04:00:30.000Z");
@@ -282,7 +282,8 @@ describe("the edge cache across a load", () => {
       expect(after.body.total).toBe(10);
       // The genre counts are read again too, not kept for their quarter hour.
       expect(after.body.genres.find((g) => g.id === "racing")?.count).toBe(3);
-      expect(stored.size).toBe(2);
+      // Two answers (the genre counts are kept beside them, one entry per revision).
+      expect([...stored.keys()].filter((k) => !k.endsWith("/facets")).length).toBe(2);
     } finally {
       db.raw.exec("DELETE FROM nintendo_titles WHERE eu_id = '9001'");
       db.raw.exec("DELETE FROM nintendo_title_genres WHERE eu_id = '9001'");
@@ -297,7 +298,9 @@ describe("the edge cache across a load", () => {
     try {
       expect((await getList()).response.headers.get("x-cache-status")).toBe("fresh");
       expect((await getList()).response.headers.get("x-cache-status")).toBe("edge-hit");
-      expect([...stored.keys()]).toEqual([edgeCacheUrl("https://banan.to/api/games-db", "", "list?")]);
+      expect([...stored.keys()].filter((k) => !k.endsWith("/facets"))).toEqual([
+        edgeCacheUrl("https://banan.to/api/games-db", "", "list?"),
+      ]);
     } finally {
       db.raw.exec(META_TABLE);
     }
