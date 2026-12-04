@@ -614,18 +614,50 @@ async function readStoreRev(): Promise<number> {
   (`store:product:*`, `store:products`, `store:products#*`) without reading
   them. The LIKE filters stay as a guard on what the ranges return.
 */
-const NON_PRODUCT_ROWS_SQL = `SELECT key, value FROM (
-     SELECT key, value FROM store_kv WHERE key = 'store'
-     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'store:' AND key < 'store:product:'
-     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'store:product;' AND key < 'store:products'
-     UNION ALL SELECT key, value FROM store_kv WHERE key > 'store:products' AND key < 'store:products#'
-     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'store:products$' AND key < 'store;'
-     UNION ALL SELECT key, value FROM store_kv WHERE key >= 'analytics:' AND key < 'analytics;'
-   )
-   WHERE key NOT LIKE 'store:product:%'
-     AND key <> 'store:products'
-     AND key NOT LIKE 'store:products#%'
-   ORDER BY key ASC`;
+/*
+  One statement per range, not one compound SELECT.
+
+  The six ranges used to be `UNION ALL`ed into a single statement, and D1
+  refuses that: «too many terms in compound SELECT: SQLITE_ERROR» — D1 caps
+  compound SELECTs below six terms. Every `getStoreMeta()` threw, so
+  /api/promotions, the banana market's settings and everything else that reads
+  the shop's settings without the catalogue answered 500 (seen on banan.to,
+  2026-12-04). The ranges now go as one D1 batch — still one round trip, still
+  primary-key ranges only — and are merged here.
+*/
+const NON_PRODUCT_ROW_RANGES = [
+  `SELECT key, value FROM store_kv WHERE key = 'store'`,
+  `SELECT key, value FROM store_kv WHERE key >= 'store:' AND key < 'store:product:'`,
+  `SELECT key, value FROM store_kv WHERE key >= 'store:product;' AND key < 'store:products'`,
+  `SELECT key, value FROM store_kv WHERE key > 'store:products' AND key < 'store:products#'`,
+  `SELECT key, value FROM store_kv WHERE key >= 'store:products$' AND key < 'store;'`,
+  `SELECT key, value FROM store_kv WHERE key >= 'analytics:' AND key < 'analytics;'`,
+] as const;
+
+/** The guard the LIKE filters used to be: no catalogue row gets through. */
+function isNonProductRow(key: string): boolean {
+  return (
+    !key.startsWith("store:product:") && key !== "store:products" && !key.startsWith("store:products#")
+  );
+}
+
+async function readNonProductRows(): Promise<{ key: string; value: string }[]> {
+  type Row = { key: string; value: string };
+  let rows: Row[];
+  const db = getD1();
+  if (db && typeof db.batch === "function") {
+    const results = (await db.batch(NON_PRODUCT_ROW_RANGES.map((sql) => db.prepare(sql)))) as {
+      results?: Row[];
+    }[];
+    rows = results.flatMap((result) => result?.results ?? []);
+  } else {
+    // An adapter without `batch` (local tooling): the same reads, one by one.
+    rows = (await Promise.all(NON_PRODUCT_ROW_RANGES.map((sql) => d1RawAll<Row>(sql)))).flat();
+  }
+  return rows
+    .filter((row) => isNonProductRow(row.key))
+    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+}
 
 const ALL_ROWS_SQL = `SELECT key, value FROM store_kv WHERE key = 'store' OR key LIKE 'store:%' OR key LIKE 'analytics:%' ORDER BY key ASC`;
 
@@ -646,8 +678,9 @@ async function loadStore(options?: {
       when it has nothing.
     */
     const [allStoreRows, rev] = await Promise.all([
-      d1RawAll<{ key: string; value: string }>(
-        skipProducts ? NON_PRODUCT_ROWS_SQL : ALL_ROWS_SQL,
+      (skipProducts
+        ? readNonProductRows()
+        : d1RawAll<{ key: string; value: string }>(ALL_ROWS_SQL)
       ).catch((err) => {
         throw new Error(
           `store_rows_unreadable: ${err instanceof Error ? err.message : String(err)}`,
