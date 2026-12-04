@@ -8,6 +8,7 @@ import {
   rememberCatalogVersion,
   writeCatalogSnapshot,
 } from "@/lib/catalog-cache";
+import { useClientReady } from "@/lib/hydration";
 
 export type StoreData = {
   products?: any[];
@@ -124,13 +125,19 @@ async function fetchStoreData(): Promise<StoreData> {
         On a product page the catalogue is for the rows further down; the page
         itself draws from /api/product. Asked for at low priority there, the
         3–4 MB no longer takes the line from the product's own picture.
+
+        The same on a category page whose first screen the server drew
+        (`data-server-shelf`, see the category route): the cards and their
+        pictures are already on it, and they go first.
       */
-      const onProductPage =
-        typeof window !== "undefined" && window.location.pathname.startsWith("/product/");
+      const canWait =
+        typeof window !== "undefined" &&
+        (window.location.pathname.startsWith("/product/") ||
+          document.querySelector("[data-server-shelf]") !== null);
       const res = await fetch("/api/data?slim=1", {
         credentials: "include",
         signal: controller.signal,
-        ...(onProductPage ? ({ priority: "low" } as RequestInit) : {}),
+        ...(canWait ? ({ priority: "low" } as RequestInit) : {}),
       });
       clearTimeout(timeoutId);
 
@@ -237,6 +244,18 @@ let hydrated = false;
 
 export function useStoreData() {
   const queryClient = useQueryClient();
+  /*
+    …and not for a part of the page that hydrates after that commit either.
+
+    The route's own component is loaded on its own and hydrates after the
+    root has committed — by which time the effect below has already handed
+    the snapshot over. A product or category page that the server drew from
+    its own record then hydrated against the device's catalogue instead, drew
+    something else (the «more like this» rows, a longer shelf), and React threw
+    the server's page away. While a component is hydrating it sees what the
+    server saw: no catalogue yet. It is re-rendered with it straight after.
+  */
+  const clientReady = useClientReady();
   useEffect(() => {
     if (hydrated) return;
     hydrated = true;
@@ -244,7 +263,7 @@ export function useStoreData() {
     const snapshot = getCachedStoreData();
     if (snapshot) queryClient.setQueryData(["store"], snapshot, { updatedAt: 0 });
   }, [queryClient]);
-  return useQuery<StoreData>({
+  const query = useQuery<StoreData>({
     queryKey: ["store"],
     queryFn: fetchStoreData,
     initialData: () => (hydrated ? getCachedStoreData() : undefined),
@@ -294,4 +313,14 @@ export function useStoreData() {
     retry: (failureCount) => failureCount < 2,
     retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 4000),
   });
+  if (clientReady || query.data === undefined) return query;
+  // What the server rendered with: nothing yet, and on its way.
+  return {
+    ...query,
+    data: undefined,
+    status: "pending",
+    isPending: true,
+    isSuccess: false,
+    isLoading: true,
+  } as unknown as typeof query;
 }

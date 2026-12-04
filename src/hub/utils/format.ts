@@ -1,5 +1,62 @@
 import type { CurrencyCode, Money } from "@/hub/types";
 
+/*
+  One formatter per locale and option set, not one per call.
+
+  Building an `Intl` formatter resolves locale data, and a game page formats
+  dozens of dates, sizes and counts — dozens of formatters built and thrown
+  away. In the browser that hid behind the network; now that the page is drawn
+  on the server it is time before the first byte. A formatter is immutable, so
+  the cached one formats exactly what a fresh one would.
+*/
+const formatters = new Map<string, Intl.NumberFormat | Intl.DateTimeFormat | Intl.RelativeTimeFormat>();
+
+function cached<T extends Intl.NumberFormat | Intl.DateTimeFormat | Intl.RelativeTimeFormat>(
+  kind: string,
+  locale: string,
+  options: object,
+  make: () => T,
+): T {
+  const key = `${kind}|${locale}|${JSON.stringify(options)}`;
+  let formatter = formatters.get(key) as T | undefined;
+  if (!formatter) {
+    formatter = make();
+    // A bounded set in practice (a few locales × a few shapes); the cap is a backstop.
+    if (formatters.size > 200) formatters.clear();
+    formatters.set(key, formatter);
+  }
+  return formatter;
+}
+
+function numberFormat(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
+  return cached("n", locale, options, () => new Intl.NumberFormat(locale, options));
+}
+
+/*
+  Dates are told in the shop's own time zone, on the server and in every
+  browser alike.
+
+  A date was formatted in whatever zone the formatting machine was in. The
+  browser in Baghdad and the server (UTC) agree on «28 Apr 2017» for a release
+  dated 2017-04-28, but a phone in California read the same string as the
+  27th — and now that the page is drawn on the server, that disagreement is a
+  hydration failure: React throws the server's page away and draws it again.
+  Baghdad is where the shop's customers are, so for them nothing changes.
+*/
+const SHOP_TIME_ZONE = "Asia/Baghdad";
+
+function dateFormat(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const zoned = { timeZone: SHOP_TIME_ZONE, ...options };
+  return cached("d", locale, zoned, () => {
+    try {
+      return new Intl.DateTimeFormat(locale, zoned);
+    } catch {
+      // A runtime without the zone database: the old behaviour, not an error.
+      return new Intl.DateTimeFormat(locale, options);
+    }
+  });
+}
+
 /** Currencies whose smallest unit is the unit itself. */
 const ZERO_DECIMAL: CurrencyCode[] = ["JPY", "IQD"];
 
@@ -10,7 +67,7 @@ export function formatMoney(money: Money | undefined, locale = "en-US"): string 
   }
   const fractionDigits = ZERO_DECIMAL.includes(money.currency) ? 0 : 2;
   try {
-    return new Intl.NumberFormat(locale, {
+    return numberFormat(locale, {
       style: "currency",
       currency: money.currency,
       minimumFractionDigits: fractionDigits,
@@ -32,10 +89,10 @@ export function formatBytes(bytes: number | undefined, locale = "en-US"): string
   if (bytes == null || !Number.isFinite(bytes)) return null;
   if (bytes >= GB) {
     const gb = bytes / GB;
-    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: gb < 10 ? 1 : 1 }).format(gb)} GB`;
+    return `${numberFormat(locale, { maximumFractionDigits: gb < 10 ? 1 : 1 }).format(gb)} GB`;
   }
   const mb = bytes / MB;
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(mb)} MB`;
+  return `${numberFormat(locale, { maximumFractionDigits: 0 }).format(mb)} MB`;
 }
 
 export const gb = (n: number) => Math.round(n * GB);
@@ -44,7 +101,7 @@ export function formatDate(iso: string | undefined, locale = "en-US"): string | 
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return new Intl.DateTimeFormat(locale, {
+  return dateFormat(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -55,7 +112,7 @@ export function formatMonthYear(iso: string | undefined, locale = "en-US"): stri
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return new Intl.DateTimeFormat(locale, { year: "numeric", month: "short" }).format(d);
+  return dateFormat(locale, { year: "numeric", month: "short" }).format(d);
 }
 
 /**
@@ -69,9 +126,20 @@ export function formatRelativeTime(iso: string | undefined, locale = "en-US"): s
 
   const deltaSeconds = Math.round((then - Date.now()) / 1000);
   const abs = Math.abs(deltaSeconds);
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  const rtf = cached(
+    "r",
+    locale,
+    { numeric: "auto" },
+    () => new Intl.RelativeTimeFormat(locale, { numeric: "auto" }),
+  );
 
-  if (abs < 60) return rtf.format(Math.trunc(deltaSeconds), "second");
+  /*
+    Under a minute is «now». Counting the seconds made the server's page and
+    the browser's disagree about a figure stamped while the page was being
+    drawn («now» on one, «2 seconds ago» on the other), which React treats as
+    a page it must throw away and draw again.
+  */
+  if (abs < 60) return rtf.format(0, "second");
   if (abs < 3600) return rtf.format(Math.trunc(deltaSeconds / 60), "minute");
   if (abs < 86400) return rtf.format(Math.trunc(deltaSeconds / 3600), "hour");
   if (abs < 2592000) return rtf.format(Math.trunc(deltaSeconds / 86400), "day");
@@ -96,14 +164,14 @@ export function formatDuration(seconds: number | undefined): string | null {
 }
 
 export function formatPercent(value: number, locale = "en-US", digits = 0): string {
-  return new Intl.NumberFormat(locale, {
+  return numberFormat(locale, {
     style: "percent",
     maximumFractionDigits: digits,
   }).format(value);
 }
 
 export function formatCount(value: number, locale = "en-US"): string {
-  return new Intl.NumberFormat(locale, {
+  return numberFormat(locale, {
     notation: value >= 10000 ? "compact" : "standard",
   }).format(value);
 }

@@ -25,10 +25,11 @@ import {
   isBestSeller,
 } from "./bestSellers";
 
-const category = readFileSync(
-  path.resolve(__dirname, "../routes/category.$categoryId.tsx"),
-  "utf8",
-);
+// The page, and the shelf rules it shares with the server render.
+const category = [
+  readFileSync(path.resolve(__dirname, "../routes/category.$categoryId.tsx"), "utf8"),
+  readFileSync(path.resolve(__dirname, "./categoryShelf.ts"), "utf8"),
+].join("\n");
 
 describe("the ranking is the published order", () => {
   it("puts Mario Kart 8 Deluxe first", () => {

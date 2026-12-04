@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { rememberAfterSignIn } from "@/lib/signInReturn";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
@@ -25,22 +25,38 @@ import { isProductPurchasable } from "@/lib/purchasable";
 import { isBareListing } from "@/lib/bareListing";
 import { useAuth } from "@/hooks/useAuth";
 import { recordView } from "@/lib/view-history";
+import { loadProductSeed } from "@/lib/page-seed";
 
 export const Route = createFileRoute("/product/$productId")({
-  head: ({ params }) => ({
+  /*
+    The product, read on the server for the page it is drawn into — so the
+    HTML arrives with the product on it and its picture in the first bytes,
+    instead of a skeleton waiting on the JavaScript and then on
+    /api/product. Null in the browser (a tap inside the app) and for a product
+    the server will not show a shopper; the page then loads as it always has.
+    See src/lib/page-seed.server.ts.
+  */
+  loader: async ({ params }) => ({ seed: await loadProductSeed(params.productId) }),
+  head: ({ params, loaderData }) => ({
     /*
       The page's own record, requested while the HTML is still parsing rather
       than after the JavaScript has run. Same URL and credentials mode as the
       query below, so the browser hands that fetch this response.
+
+      Not when the server already drew the page from it: the query below
+      starts with that record and never makes the request, and a preload
+      nothing uses is a request and a console warning for nothing.
     */
-    links: [
-      {
-        rel: "preload",
-        as: "fetch",
-        href: `/api/product?id=${encodeURIComponent(params.productId)}`,
-        crossOrigin: "anonymous" as const,
-      },
-    ],
+    links: loaderData?.seed
+      ? []
+      : [
+          {
+            rel: "preload",
+            as: "fetch",
+            href: `/api/product?id=${encodeURIComponent(params.productId)}`,
+            crossOrigin: "anonymous" as const,
+          },
+        ],
     meta: [
       { title: "تفاصيل المنتج — بنانا ستور" },
       {
@@ -71,6 +87,15 @@ function ProductPage() {
     waits instead of guessing.
   */
   const { user, isLoading: sessionLoading } = useAuth();
+  const queryClient = useQueryClient();
+
+  /*
+    The record the server drew this page from, when it did. Exactly what
+    /api/product answers a shopper, so it is that query's first answer rather
+    than a second source the page has to reconcile.
+  */
+  const { seed } = Route.useLoaderData();
+  const seeded = seed && seed.lookup === productId ? seed : null;
 
   // 1. Instant cache access via shared store data
   const { data: storeData } = useStoreData();
@@ -92,9 +117,24 @@ function ProductPage() {
       const body = await res.json();
       return body.product as Record<string, unknown>;
     },
+    ...(seeded
+      ? { initialData: seeded.product, initialDataUpdatedAt: seeded.at }
+      : {}),
     staleTime: 5 * 60_000,
     gcTime: 30 * 60_000,
   });
+
+  /*
+    The server drew the shopper's copy. An admin's own copy — hidden fields,
+    the stored price rather than a deal's — is what this query fetches for
+    them, so once the session says admin it is fetched, exactly as before.
+  */
+  const isAdmin = Boolean((user as { isAdmin?: boolean } | null | undefined)?.isAdmin);
+  useEffect(() => {
+    if (seeded && isAdmin) {
+      void queryClient.invalidateQueries({ queryKey: ["product", productId], exact: true });
+    }
+  }, [seeded, isAdmin, queryClient, productId]);
 
   // Merge: single full product takes precedence, fallback to cached product immediately
   const product = singleProductData || cachedProduct;

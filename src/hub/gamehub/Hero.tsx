@@ -191,11 +191,17 @@ export function Hero() {
             can show. Unsized, it pulled the stored original — 700 KB for
             Mario Kart 8 — and, being the largest thing on the page, was the
             page's LCP at 8 s on a throttled phone.
+
+            High priority, said out loud: blurred or not, it is the largest
+            picture on the page, so it is the one the browser times the page's
+            paint by. Now drawn on the server, it is in the first bytes of the
+            HTML and asked for before the scripts.
           */
           <img
             src={cdnImage(backdropUrl, { width: 400 })}
             alt=""
             decoding="async"
+            fetchPriority="high"
             style={WASH_MASK}
             className="h-full w-full scale-125 object-cover opacity-50 blur-3xl saturate-150 transition-opacity duration-700 dark:opacity-35"
           />

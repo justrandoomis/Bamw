@@ -287,8 +287,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         (preloaded by that route) and reads the 3–4 MB catalogue only for the
         "more like this" rows further down. There the early catalogue was
         300 KB of transfer racing the product's picture for a slow line.
+
+        Nor on a category page the server already drew (its loader carries
+        the first screen of the shelf): there, too, the catalogue is for what
+        comes after the first screen, and the header's picture goes first.
       */
-      ...(matches.some((match) => (match.routeId as string) === "/product/$productId")
+      ...(matches.some(
+        (match) =>
+          (match.routeId as string) === "/product/$productId" ||
+          ((match.routeId as string) === "/category/$categoryId" &&
+            Boolean((match.loaderData as { seed?: unknown } | undefined)?.seed)),
+      )
         ? []
         : [
             {

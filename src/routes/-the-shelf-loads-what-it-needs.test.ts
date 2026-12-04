@@ -20,7 +20,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const SOURCE = readFileSync("src/routes/category.$categoryId.tsx", "utf8")
+/*
+  The page, and the module its shelf rules moved to so the server can cut the
+  first screen with the very same rules (src/lib/categoryShelf.ts).
+*/
+const SOURCE = [
+  readFileSync("src/routes/category.$categoryId.tsx", "utf8"),
+  readFileSync("src/lib/categoryShelf.ts", "utf8"),
+]
+  .join("\n")
   .replace(/\/\*[\s\S]*?\*\//g, " ")
   .replace(/^\s*\/\/.*$/gm, " ");
 

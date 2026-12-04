@@ -37,11 +37,17 @@ export interface CategoryBannerSlideshowProps {
   banners: string[];
   /** ms between flips. */
   interval?: number;
+  /**
+   * The first picture is the page's largest paint and is in the server's
+   * HTML: ask for it ahead of everything else. Later flips are not.
+   */
+  priority?: boolean;
 }
 
 export function CategoryBannerSlideshow({
   banners,
   interval = 2500,
+  priority = false,
 }: CategoryBannerSlideshowProps) {
   const [index, setIndex] = useState(0);
 
@@ -164,6 +170,7 @@ export function CategoryBannerSlideshow({
           exit={reduceMotion ? { opacity: 0 } : { x: "100%" }}
           transition={reduceMotion ? { duration: 0.2 } : { duration: 0.8, ease: "easeInOut" }}
           loading="eager"
+          {...(priority && index === 0 ? { fetchPriority: "high" as const } : {})}
           decoding="async"
           draggable={false}
         />

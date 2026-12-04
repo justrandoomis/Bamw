@@ -412,297 +412,309 @@ function workerCache(): Cache | undefined {
   return store?.default;
 }
 
+/**
+ * The catalogue read behind `GET /api/data`, for whoever `request` is.
+ *
+ * A function of its own so the server render of a category page can ask for
+ * the public catalogue down exactly the road a shopper's browser takes — the
+ * same validator, the same copy in the Worker's cache, the same build on a
+ * miss — instead of a second way of reading the shop that could drift from
+ * this one. See src/lib/page-seed.server.ts.
+ */
+export function answerCatalogueRead(request: Request): Promise<Response> {
+  return guard(async () => {
+    const startTime = Date.now();
+    const reqId = `req_${Math.random().toString(36).slice(2, 8)}`;
+    const url = new URL(request.url);
+    const slim = url.searchParams.has("slim");
+    const page = parseInt(url.searchParams.get("page") || "0", 10);
+    const limit = parseInt(url.searchParams.get("limit") || "0", 10);
+    const category = url.searchParams.get("category") || undefined;
+
+    const viewer = await getSessionUser(request);
+    const availability = await getAdminAvailabilityStatus();
+    const availabilityConfig = viewer?.isAdmin
+      ? await getAdminAvailabilityConfig()
+      : undefined;
+    /*
+      The occasion deals, from settings alone (no catalogue read). An
+      admin's payload is what the editor saves back, so it is NEVER
+      discounted — a deal price must not become the stored price.
+    */
+    const deals = viewer?.isAdmin
+      ? readDealsConfig(undefined)
+      : readDealsConfig(await getStoreSettings().catch(() => ({})));
+    const dealsKey = dealsCacheKey(deals);
+
+    /*
+      The validator first, and the catalogue only if it is needed.
+
+      The ETag used to be computed from the serialised payload — which
+      means a revalidation did every expensive thing a fresh response
+      does (read 3.8 MB of chunks, parse them, normalise 876 products,
+      serialise the lot) and then threw the body away and answered 304.
+      Measured against production: a conditional request took **399 ms to
+      return 0 bytes**, and this route was the Worker's single largest CPU
+      cost — 33 seconds of it over six hours, p50 505 ms, and eight
+      invocations killed with `exceededCpu`.
+
+      Everything the response depends on is cheap to read:
+
+      - `store_rev`, one indexed read of a one-row table, written by
+        `persistStore` inside the same transaction as the catalogue. It
+        moves on every mutation by construction, which is the property the
+        old comment wanted the payload hash for and did not need it to get.
+      - the admin's availability, already read above;
+      - the shape of the query, and whether the viewer is an admin, since
+        those pick which payload is built.
+
+      So the validator is built from those, compared, and a match answers
+      304 before `getStore()` is ever called.
+    */
+    const catalogVersion = await getCatalogVersion();
+    /*
+      Everything except the clock.
+
+      `checkAdminAvailability` builds `currentBaghdadTime` from the hour
+      **and the minute**, so folding the availability object into the
+      validator whole gave the catalogue a new ETag every sixty seconds —
+      and no returning visitor could ever be answered 304 across a minute
+      boundary. That silently undid most of the saving this validator
+      exists for.
+
+      Only the key is stripped; the payload still carries the string.
+      Nothing reads it from here — `AdminAvailabilityBar` has its own
+      query on a fifteen-second refetch and `chat.ts` computes it fresh
+      server-side — so a client holding a cached copy renders nothing
+      stale, while `isAvailable` and the rest still move the validator the
+      moment they change.
+    */
+    const availabilityKeyFor = (value: AdminAvailabilityStatus | undefined) => {
+      if (!value) return "null";
+      const { currentBaghdadTime: _clock, ...rest } = value;
+      return JSON.stringify(rest);
+    };
+    const shape = [
+      catalogVersion,
+      slim ? "slim" : "full",
+      page,
+      limit,
+      category ?? "",
+      viewer?.isAdmin ? "admin" : "public",
+      availabilityKeyFor(availability),
+      JSON.stringify(availabilityConfig ?? null),
+      // A deal opening or closing changes the answer without a write.
+      dealsKey,
+      // A deploy can change the payload's shape without a write.
+      buildCommit().slice(0, 12),
+    ].join(":");
+    const etag = etagFor(shape);
+
+    if (request.headers.get("if-none-match") === etag) {
+      return new Response(null, {
+        status: 304,
+        headers: {
+          etag,
+          "cache-control": viewer?.isAdmin
+            ? "private, no-store"
+            : "public, max-age=0, s-maxage=5, must-revalidate",
+          "x-catalog-version": String(catalogVersion),
+          "x-cache-status": "revalidated",
+          "server-timing": `validator;dur=${Date.now() - startTime}`,
+          vary: "cookie",
+        },
+      });
+    }
+
+    /*
+      The public catalogue, held in the Worker's own cache and keyed on
+      the revision that built it.
+
+      A cold isolate answering a shopper used to call `getStore()`: read
+      fourteen chunks out of D1, concatenate five megabytes of JSON, parse
+      it, normalise seventeen hundred products, then build the slim
+      payload — for a body that is byte-identical to the one the isolate
+      next door just built. The edge cache could not help, because one URL
+      answers admins and shoppers and so the response carries
+      `vary: cookie`.
+
+      This cache is inside the Worker, so `vary` does not apply to it and
+      the admin branch simply never reaches it.
+
+      It is keyed on `store_rev` rather than on a clock, and that is what
+      makes it safe rather than a bet. `persistStore` writes the next
+      revision into the *same* `d1Batch` as the catalogue chunks, so any
+      change to a price, a cost, a stock figure or a visibility flag moves
+      the revision, which moves the key, which means the entry built from
+      the old figures is never asked for again. There is no window in
+      which a cached body quotes a price the shop has changed.
+
+      Revision zero means the revision could not be read, and an answer
+      built without knowing which catalogue it came from is not one to
+      keep.
+    */
+    const cacheKeyUrl = catalogueCacheKey({
+      version: catalogVersion,
+      slim,
+      page,
+      limit,
+      category,
+      isAdmin: Boolean(viewer?.isAdmin),
+      /*
+        The payload carries the admin's availability (ChatView reads
+        `adminPresence.online`), so the stored copy is keyed on it too —
+        without the clock, which `availabilityKeyFor` strips.
+      */
+      /*
+        …and on the build: the stored copy lives as long as the
+        revision, so without this a deploy that changes the payload's
+        shape would keep serving the old shape until the next save.
+      */
+      dealsKey: `${dealsKey}~${etagFor(availabilityKeyFor(availability))}~${buildCommit().slice(0, 12)}`,
+    });
+    const cacheKey = cacheKeyUrl ? new Request(cacheKeyUrl, { method: "GET" }) : null;
+
+    if (cacheKey) {
+      const cached = await workerCache()
+        ?.match(cacheKey)
+        .catch(() => undefined);
+      if (cached) {
+        const headers = new Headers(cached.headers);
+        // The stored copy carries a long internal lifetime; what the
+        // browser and the edge are told stays the public one.
+        headers.set("cache-control", "public, max-age=0, s-maxage=5, must-revalidate");
+        headers.delete("age");
+        headers.set("x-cache-status", "worker-hit");
+        headers.set("server-timing", `worker-cache;dur=${Date.now() - startTime}`);
+        return new Response(cached.body, { status: cached.status, headers });
+      }
+    }
+
+    const store = await getStore();
+    const duration = Date.now() - startTime;
+
+    /*
+      The catalogue could not be read and there was nothing left to serve
+      in its place. Answering 200 with an empty `products` array is what
+      put bare section headings on the storefront: the client cannot tell
+      it from a shop with no stock, so it renders the emptiness, the edge
+      caches it for five seconds and the service worker keeps it for
+      hours. A 503 that is never stored says the true thing — come back
+      in a moment — and every cache along the way declines to keep it.
+    */
+    if (isStoreDegraded(store)) {
+      console.error(
+        `[CATALOG_UNAVAILABLE] reqId=${reqId} duration=${duration}ms — refusing to serve an empty catalogue`,
+      );
+      return new Response(
+        JSON.stringify({ error: "catalog_unavailable", ref: reqId, retryable: true }),
+        {
+          status: 503,
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "no-store",
+            "retry-after": "2",
+            "x-data-source": "degraded",
+            vary: "cookie",
+          },
+        },
+      );
+    }
+
+    if (duration > 2000) {
+      console.warn(
+        `[SLOW_REQUEST] /api/data reqId=${reqId} duration=${duration}ms url=${request.url}`,
+      );
+    } else {
+      console.log(
+        `[PRODUCTS_FETCH_SUCCESS] reqId=${reqId} duration=${duration}ms productsCount=${store?.products?.length ?? 0}`,
+      );
+    }
+
+    const paginationOpts = page > 0 || category ? { page, limit, category } : undefined;
+
+    let payload: string;
+    if (viewer?.isAdmin) {
+      const visibleStore = {
+        ...store,
+        adminAvailability: availability,
+        adminAvailabilityConfig: availabilityConfig,
+      };
+      payload = JSON.stringify(slim ? slimStore(visibleStore, paginationOpts) : visibleStore);
+    } else {
+      payload = publicPayload(store, availability, slim, paginationOpts, deals, dealsKey);
+    }
+    /*
+      Only a catalogue with something in it is worth holding at the edge.
+      A shop with no products has no traffic to protect, and if emptiness
+      ever gets here by a route this file does not know about, five
+      seconds of it must not be handed to everyone who asks.
+    */
+    const servesProducts = (store.products?.length ?? 0) > 0;
+    const headers: Record<string, string> = {
+      "content-type": "application/json; charset=utf-8",
+      etag,
+      "cache-control": viewer?.isAdmin
+        ? "private, no-store"
+        : servesProducts
+          ? "public, max-age=0, s-maxage=5, must-revalidate"
+          : "no-store",
+      "server-timing": `db;dur=${duration}`,
+      // Diagnostics: which catalogue this is, and where it came from.
+      // No secrets — a version number and the name of a code path.
+      "x-catalog-version": String(catalogVersion),
+      /*
+        How many products the catalogue this answer was built from held.
+        The service worker keeps a response only when this is above zero,
+        so a momentary emptiness cannot become hours of an empty shop on
+        somebody's phone. Read from a header because parsing the payload
+        on every request costs more than the check is worth.
+      */
+      "x-catalog-size": String(store.products?.length ?? 0),
+      "x-data-source": viewer?.isAdmin ? "d1:admin" : "d1:public",
+      vary: "cookie",
+    };
+    headers["x-cache-status"] = "fresh";
+    const response = new Response(payload, { headers });
+
+    /*
+      Kept only when there is a catalogue worth keeping. An empty or
+      degraded answer is refused above; this is the second guard, so a
+      momentary emptiness reaching here by some route this file does not
+      know about cannot be pinned to a revision and handed to everyone.
+
+      The put is awaited rather than handed to `ctx.waitUntil`, because
+      `ctx` is not published to this layer — `server.ts` publishes `env`
+      and nothing else — and inventing a global to reach it would be a
+      worse trade than the few milliseconds this costs once per revision.
+    */
+    if (cacheKey && servesProducts) {
+      /*
+        Stored with its own long lifetime, not the browser-facing one.
+
+        `caches.default` honours the `cache-control` of what is put into
+        it, and the response above says `s-maxage=5` — so the entry built
+        for a revision died five seconds later, and nearly every shopper
+        paid the full rebuild (~3 s measured on 2026-11-30, against
+        ~0.2 s for a hit). The key already carries the revision and the
+        deals key, which is what makes a stale answer impossible, so the
+        stored copy may live as long as the revision does. A hit restores
+        the public headers before it is returned (see the match above).
+      */
+      const stored = new Headers(headers);
+      stored.set("cache-control", "public, max-age=86400");
+      await workerCache()
+        ?.put(cacheKey, new Response(payload, { headers: stored }))
+        .catch(() => {});
+    }
+    return response;
+  });
+}
+
 export const Route = createFileRoute("/api/data")({
   server: {
     handlers: {
-      GET: async ({ request }) =>
-        guard(async () => {
-          const startTime = Date.now();
-          const reqId = `req_${Math.random().toString(36).slice(2, 8)}`;
-          const url = new URL(request.url);
-          const slim = url.searchParams.has("slim");
-          const page = parseInt(url.searchParams.get("page") || "0", 10);
-          const limit = parseInt(url.searchParams.get("limit") || "0", 10);
-          const category = url.searchParams.get("category") || undefined;
-
-          const viewer = await getSessionUser(request);
-          const availability = await getAdminAvailabilityStatus();
-          const availabilityConfig = viewer?.isAdmin
-            ? await getAdminAvailabilityConfig()
-            : undefined;
-          /*
-            The occasion deals, from settings alone (no catalogue read). An
-            admin's payload is what the editor saves back, so it is NEVER
-            discounted — a deal price must not become the stored price.
-          */
-          const deals = viewer?.isAdmin
-            ? readDealsConfig(undefined)
-            : readDealsConfig(await getStoreSettings().catch(() => ({})));
-          const dealsKey = dealsCacheKey(deals);
-
-          /*
-            The validator first, and the catalogue only if it is needed.
-
-            The ETag used to be computed from the serialised payload — which
-            means a revalidation did every expensive thing a fresh response
-            does (read 3.8 MB of chunks, parse them, normalise 876 products,
-            serialise the lot) and then threw the body away and answered 304.
-            Measured against production: a conditional request took **399 ms to
-            return 0 bytes**, and this route was the Worker's single largest CPU
-            cost — 33 seconds of it over six hours, p50 505 ms, and eight
-            invocations killed with `exceededCpu`.
-
-            Everything the response depends on is cheap to read:
-
-            - `store_rev`, one indexed read of a one-row table, written by
-              `persistStore` inside the same transaction as the catalogue. It
-              moves on every mutation by construction, which is the property the
-              old comment wanted the payload hash for and did not need it to get.
-            - the admin's availability, already read above;
-            - the shape of the query, and whether the viewer is an admin, since
-              those pick which payload is built.
-
-            So the validator is built from those, compared, and a match answers
-            304 before `getStore()` is ever called.
-          */
-          const catalogVersion = await getCatalogVersion();
-          /*
-            Everything except the clock.
-
-            `checkAdminAvailability` builds `currentBaghdadTime` from the hour
-            **and the minute**, so folding the availability object into the
-            validator whole gave the catalogue a new ETag every sixty seconds —
-            and no returning visitor could ever be answered 304 across a minute
-            boundary. That silently undid most of the saving this validator
-            exists for.
-
-            Only the key is stripped; the payload still carries the string.
-            Nothing reads it from here — `AdminAvailabilityBar` has its own
-            query on a fifteen-second refetch and `chat.ts` computes it fresh
-            server-side — so a client holding a cached copy renders nothing
-            stale, while `isAvailable` and the rest still move the validator the
-            moment they change.
-          */
-          const availabilityKeyFor = (value: AdminAvailabilityStatus | undefined) => {
-            if (!value) return "null";
-            const { currentBaghdadTime: _clock, ...rest } = value;
-            return JSON.stringify(rest);
-          };
-          const shape = [
-            catalogVersion,
-            slim ? "slim" : "full",
-            page,
-            limit,
-            category ?? "",
-            viewer?.isAdmin ? "admin" : "public",
-            availabilityKeyFor(availability),
-            JSON.stringify(availabilityConfig ?? null),
-            // A deal opening or closing changes the answer without a write.
-            dealsKey,
-            // A deploy can change the payload's shape without a write.
-            buildCommit().slice(0, 12),
-          ].join(":");
-          const etag = etagFor(shape);
-
-          if (request.headers.get("if-none-match") === etag) {
-            return new Response(null, {
-              status: 304,
-              headers: {
-                etag,
-                "cache-control": viewer?.isAdmin
-                  ? "private, no-store"
-                  : "public, max-age=0, s-maxage=5, must-revalidate",
-                "x-catalog-version": String(catalogVersion),
-                "x-cache-status": "revalidated",
-                "server-timing": `validator;dur=${Date.now() - startTime}`,
-                vary: "cookie",
-              },
-            });
-          }
-
-          /*
-            The public catalogue, held in the Worker's own cache and keyed on
-            the revision that built it.
-
-            A cold isolate answering a shopper used to call `getStore()`: read
-            fourteen chunks out of D1, concatenate five megabytes of JSON, parse
-            it, normalise seventeen hundred products, then build the slim
-            payload — for a body that is byte-identical to the one the isolate
-            next door just built. The edge cache could not help, because one URL
-            answers admins and shoppers and so the response carries
-            `vary: cookie`.
-
-            This cache is inside the Worker, so `vary` does not apply to it and
-            the admin branch simply never reaches it.
-
-            It is keyed on `store_rev` rather than on a clock, and that is what
-            makes it safe rather than a bet. `persistStore` writes the next
-            revision into the *same* `d1Batch` as the catalogue chunks, so any
-            change to a price, a cost, a stock figure or a visibility flag moves
-            the revision, which moves the key, which means the entry built from
-            the old figures is never asked for again. There is no window in
-            which a cached body quotes a price the shop has changed.
-
-            Revision zero means the revision could not be read, and an answer
-            built without knowing which catalogue it came from is not one to
-            keep.
-          */
-          const cacheKeyUrl = catalogueCacheKey({
-            version: catalogVersion,
-            slim,
-            page,
-            limit,
-            category,
-            isAdmin: Boolean(viewer?.isAdmin),
-            /*
-              The payload carries the admin's availability (ChatView reads
-              `adminPresence.online`), so the stored copy is keyed on it too —
-              without the clock, which `availabilityKeyFor` strips.
-            */
-            /*
-              …and on the build: the stored copy lives as long as the
-              revision, so without this a deploy that changes the payload's
-              shape would keep serving the old shape until the next save.
-            */
-            dealsKey: `${dealsKey}~${etagFor(availabilityKeyFor(availability))}~${buildCommit().slice(0, 12)}`,
-          });
-          const cacheKey = cacheKeyUrl ? new Request(cacheKeyUrl, { method: "GET" }) : null;
-
-          if (cacheKey) {
-            const cached = await workerCache()
-              ?.match(cacheKey)
-              .catch(() => undefined);
-            if (cached) {
-              const headers = new Headers(cached.headers);
-              // The stored copy carries a long internal lifetime; what the
-              // browser and the edge are told stays the public one.
-              headers.set("cache-control", "public, max-age=0, s-maxage=5, must-revalidate");
-              headers.delete("age");
-              headers.set("x-cache-status", "worker-hit");
-              headers.set("server-timing", `worker-cache;dur=${Date.now() - startTime}`);
-              return new Response(cached.body, { status: cached.status, headers });
-            }
-          }
-
-          const store = await getStore();
-          const duration = Date.now() - startTime;
-
-          /*
-            The catalogue could not be read and there was nothing left to serve
-            in its place. Answering 200 with an empty `products` array is what
-            put bare section headings on the storefront: the client cannot tell
-            it from a shop with no stock, so it renders the emptiness, the edge
-            caches it for five seconds and the service worker keeps it for
-            hours. A 503 that is never stored says the true thing — come back
-            in a moment — and every cache along the way declines to keep it.
-          */
-          if (isStoreDegraded(store)) {
-            console.error(
-              `[CATALOG_UNAVAILABLE] reqId=${reqId} duration=${duration}ms — refusing to serve an empty catalogue`,
-            );
-            return new Response(
-              JSON.stringify({ error: "catalog_unavailable", ref: reqId, retryable: true }),
-              {
-                status: 503,
-                headers: {
-                  "content-type": "application/json; charset=utf-8",
-                  "cache-control": "no-store",
-                  "retry-after": "2",
-                  "x-data-source": "degraded",
-                  vary: "cookie",
-                },
-              },
-            );
-          }
-
-          if (duration > 2000) {
-            console.warn(
-              `[SLOW_REQUEST] /api/data reqId=${reqId} duration=${duration}ms url=${request.url}`,
-            );
-          } else {
-            console.log(
-              `[PRODUCTS_FETCH_SUCCESS] reqId=${reqId} duration=${duration}ms productsCount=${store?.products?.length ?? 0}`,
-            );
-          }
-
-          const paginationOpts = page > 0 || category ? { page, limit, category } : undefined;
-
-          let payload: string;
-          if (viewer?.isAdmin) {
-            const visibleStore = {
-              ...store,
-              adminAvailability: availability,
-              adminAvailabilityConfig: availabilityConfig,
-            };
-            payload = JSON.stringify(slim ? slimStore(visibleStore, paginationOpts) : visibleStore);
-          } else {
-            payload = publicPayload(store, availability, slim, paginationOpts, deals, dealsKey);
-          }
-          /*
-            Only a catalogue with something in it is worth holding at the edge.
-            A shop with no products has no traffic to protect, and if emptiness
-            ever gets here by a route this file does not know about, five
-            seconds of it must not be handed to everyone who asks.
-          */
-          const servesProducts = (store.products?.length ?? 0) > 0;
-          const headers: Record<string, string> = {
-            "content-type": "application/json; charset=utf-8",
-            etag,
-            "cache-control": viewer?.isAdmin
-              ? "private, no-store"
-              : servesProducts
-                ? "public, max-age=0, s-maxage=5, must-revalidate"
-                : "no-store",
-            "server-timing": `db;dur=${duration}`,
-            // Diagnostics: which catalogue this is, and where it came from.
-            // No secrets — a version number and the name of a code path.
-            "x-catalog-version": String(catalogVersion),
-            /*
-              How many products the catalogue this answer was built from held.
-              The service worker keeps a response only when this is above zero,
-              so a momentary emptiness cannot become hours of an empty shop on
-              somebody's phone. Read from a header because parsing the payload
-              on every request costs more than the check is worth.
-            */
-            "x-catalog-size": String(store.products?.length ?? 0),
-            "x-data-source": viewer?.isAdmin ? "d1:admin" : "d1:public",
-            vary: "cookie",
-          };
-          headers["x-cache-status"] = "fresh";
-          const response = new Response(payload, { headers });
-
-          /*
-            Kept only when there is a catalogue worth keeping. An empty or
-            degraded answer is refused above; this is the second guard, so a
-            momentary emptiness reaching here by some route this file does not
-            know about cannot be pinned to a revision and handed to everyone.
-
-            The put is awaited rather than handed to `ctx.waitUntil`, because
-            `ctx` is not published to this layer — `server.ts` publishes `env`
-            and nothing else — and inventing a global to reach it would be a
-            worse trade than the few milliseconds this costs once per revision.
-          */
-          if (cacheKey && servesProducts) {
-            /*
-              Stored with its own long lifetime, not the browser-facing one.
-
-              `caches.default` honours the `cache-control` of what is put into
-              it, and the response above says `s-maxage=5` — so the entry built
-              for a revision died five seconds later, and nearly every shopper
-              paid the full rebuild (~3 s measured on 2026-11-30, against
-              ~0.2 s for a hit). The key already carries the revision and the
-              deals key, which is what makes a stale answer impossible, so the
-              stored copy may live as long as the revision does. A hit restores
-              the public headers before it is returned (see the match above).
-            */
-            const stored = new Headers(headers);
-            stored.set("cache-control", "public, max-age=86400");
-            await workerCache()
-              ?.put(cacheKey, new Response(payload, { headers: stored }))
-              .catch(() => {});
-          }
-          return response;
-        }),
+      GET: async ({ request }) => answerCatalogueRead(request),
 
       POST: async ({ request }) =>
         guard(async () => {

@@ -12,6 +12,7 @@ import { formatAmount, formatMoney } from "@/hub/utils/format";
 import { useI18n } from "@/hub/i18n";
 import { useCurrency as useSiteCurrency } from "@/context/CurrencyContext";
 import { fetchExchangeRates, type ExchangeRates } from "@/hub/services/exchangeService";
+import { useClientReady } from "@/lib/hydration";
 
 /**
  * Display currency + FX.
@@ -91,7 +92,16 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     on its card and another on its own page.
   */
   const shopIqdRate = site.usdIqdRate;
-  const [currency, setCurrencyState] = useState<CurrencyCode>(readStored);
+  /*
+    The stored choice is read at once except while the server's page is being
+    taken over: the server drew dinars, and a different first frame here is a
+    page React throws away (src/lib/hydration.ts). The shop's currency below
+    sets the real one a moment later either way, as it always has.
+  */
+  const clientReady = useClientReady();
+  const [currency, setCurrencyState] = useState<CurrencyCode>(() =>
+    clientReady ? readStored() : "IQD",
+  );
 
   useEffect(() => {
     if (SUPPORTED_CURRENCIES.includes(siteCurrency as CurrencyCode)) {

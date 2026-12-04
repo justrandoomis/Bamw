@@ -1,9 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import AppShell from "@/components/AppShell";
-import { picturedFirst } from "@/lib/listingOrder";
-import { UNRANKED, bestSellerRank } from "@/lib/bestSellers";
-import { listingPricing } from "@/lib/productPricing";
-import { freshnessScore, releaseTime } from "@/lib/listingSort";
 import { useStoreData } from "@/hooks/useStoreData";
 import { ProductCard } from "@/components/ProductCard";
 import { NintendoGameCard } from "@/components/NintendoGameCard";
@@ -16,26 +12,29 @@ import { categoryBannerPool } from "@/lib/categoryBanners";
 import { useProgressiveList } from "@/hooks/useProgressiveList";
 import { useNearViewport, useNintendoCatalogue } from "@/hooks/useNintendoCatalogue";
 import { CatalogueTitleCard } from "@/components/games-db/CatalogueTitleCard";
-import { GAME_GENRES, canonicalGenreIds, productGenreIds } from "@/lib/genres";
-import { getProductCategory, isGameProduct } from "@/lib/productSection";
-import { isVisibleToPublic } from "@/lib/purchasable";
-import { matchesNintendoPlatformFilter } from "@/lib/nintendoListing";
+import { GAME_GENRES, canonicalGenreIds } from "@/lib/genres";
+import {
+  DEFAULT_SORT,
+  categoryShelf,
+  firstScreenCount,
+  isNintendoGamesCategory,
+  shelfGenreIds,
+  type PlatformOption,
+  type SortOption,
+} from "@/lib/categoryShelf";
+import { loadCategorySeed } from "@/lib/page-seed";
 
 export const Route = createFileRoute("/category/$categoryId")({
+  /*
+    The first screen of the shelf, cut on the server from the same public
+    catalogue the browser downloads, so the HTML arrives with the cards and
+    their pictures on it instead of a grid of grey boxes waiting on three
+    megabytes of JSON. Null in the browser (a tap inside the app): the page
+    then loads as it always has. See src/lib/page-seed.server.ts.
+  */
+  loader: async ({ params }) => ({ seed: await loadCategorySeed(params.categoryId) }),
   component: CategoryPage,
 });
-
-/*
-  «اجعل الالعاب الاكثر مبيعا عالميا تظهر افتراضيا وليس ترتيب عشوائي»
-
-  `best_sellers` is new and is the default. `newest` is kept, because it is a
-  real thing a customer might want — it simply was not a sensible DEFAULT for a
-  catalogue where 1,530 games were imported in one batch and therefore all share
-  a timestamp to the minute, which reads as no order at all.
-*/
-type SortOption =
-  "best_sellers" | "newest" | "price_asc" | "price_desc" | "rating" | "release_date";
-type PlatformOption = "all" | "switch1" | "switch2";
 
 interface GenreItem {
   id: string;
@@ -82,15 +81,25 @@ function CategoryPage() {
 
     One observer, one fetcher, one payload — and the preload finally lands.
   */
-  const { data: store, isLoading } = useStoreData();
+  const { data: store, isLoading: storeLoading } = useStoreData();
+
+  /*
+    What the server drew, until the catalogue is here.
+
+    The seed is the default shelf — best sellers, every device, every genre —
+    so it stands in only while that is what the member is looking at. Choose
+    another order or filter before the catalogue lands and the page shows its
+    skeleton, as it always did, rather than a first screen in the wrong order.
+    Once the catalogue is here the page is computed from it as before; the
+    same rules cut the seed (src/lib/categoryShelf.ts), so the cards already
+    on screen stay where they are.
+  */
+  const { seed: loadedSeed } = Route.useLoaderData();
+  const seed = loadedSeed && loadedSeed.categoryId === categoryId ? loadedSeed : null;
 
   const categoryInfo = useMemo(() => getCategoryInfo(categoryId, t), [categoryId, t]);
 
-  const isNintendoGames =
-    categoryId === "nintendo-switch-games" ||
-    categoryId === "cat_nintendo" ||
-    categoryId === "nintendo_games" ||
-    categoryId === "cat_1";
+  const isNintendoGames = isNintendoGamesCategory(categoryId);
 
   /*
     «the games shoud be on /category/nintendo_games not sepearted page»
@@ -116,50 +125,19 @@ function CategoryPage() {
 
   // Extract all available genres for this category
   const availableGenres = useMemo<GenreItem[]>(() => {
-    if (!store?.products) return [];
-
-    const targetCat = categoryId.toLowerCase();
-    const categoryProducts = store.products.filter((p: any) => {
-      if (!isVisibleToPublic(p)) return false;
-      const resolved = getProductCategory(p);
-      if (targetCat === "all") return true;
-      if (
-        targetCat === "nintendo_games" ||
-        targetCat === "cat_nintendo" ||
-        targetCat === "nintendo-switch-games"
-      ) {
-        return resolved === "game";
-      }
-      if (targetCat === "hardware" || targetCat === "cat_hardware") return resolved === "hardware";
-      if (targetCat === "amiibo" || targetCat === "cat_amiibo") return resolved === "amiibo";
-      if (targetCat === "accessories" || targetCat === "cat_accessories")
-        return resolved === "accessory";
-      if (
-        targetCat === "gift-cards" ||
-        targetCat === "gift_cards" ||
-        targetCat === "cat_gift_cards"
-      ) {
-        return resolved === "gift_card";
-      }
-      if (targetCat === "used" || targetCat === "cat_used") return resolved === "used";
-      const pCat = String(p.category || p.categoryId || "").toLowerCase();
-      return pCat === targetCat || resolved === targetCat;
-    });
+    const fromShelf = store?.products
+      ? shelfGenreIds(store.products, categoryId)
+      : seed
+        ? new Set(seed.genreIds)
+        : null;
+    if (!fromShelf) return [];
 
     /*
-      Only the shop's own genres, and only those some product here has.
-
-      Every distinct raw genre and tag used to become a chip of its own — over
-      200 on this page, Arabic beside raw English, "football" beside "football
-      / soccer", Nintendo's "Shop Shop" and "Other". Each raw string now folds
-      into the shop's genres (src/lib/genres.ts), so the row is one short,
-      Arabic list in a fixed order.
+      Only the shop's own genres, and only those some product here has (see
+      `shelfGenreIds`) — and the genres of the rest of Nintendo's games below,
+      folded the same way.
     */
-    const present = new Set<string>();
-    categoryProducts.forEach((p: any) => {
-      for (const id of productGenreIds(p)) present.add(id);
-    });
-    // And the genres of the rest of Nintendo's games below, folded the same way.
+    const present = new Set(fromShelf);
     if (isNintendoGames) {
       for (const facet of catalogueGenres) for (const id of canonicalGenreIds(facet.id)) present.add(id);
     }
@@ -171,145 +149,22 @@ function CategoryPage() {
     }
 
     return shelves;
-  }, [store?.products, categoryId, isNintendoGames, catalogueGenres]);
+  }, [store?.products, seed, categoryId, isNintendoGames, catalogueGenres]);
+
+  const seedApplies =
+    !store?.products &&
+    seed !== null &&
+    sortBy === DEFAULT_SORT &&
+    platform === "all" &&
+    selectedGenre === "all";
 
   const products = useMemo(() => {
-    if (!store?.products) return [];
-
-    const filtered = store.products.filter((p: any) => {
-      // Basic visibility & active check
-      if (!isVisibleToPublic(p)) return false;
-
-      // Category check
-      const targetCat = categoryId.toLowerCase();
-      const resolved = getProductCategory(p);
-
-      let isCatMatch = false;
-      if (targetCat === "all") {
-        isCatMatch = true;
-      } else if (
-        targetCat === "nintendo_games" ||
-        targetCat === "cat_nintendo" ||
-        targetCat === "nintendo-switch-games"
-      ) {
-        isCatMatch = resolved === "game";
-      } else if (targetCat === "hardware" || targetCat === "cat_hardware") {
-        isCatMatch = resolved === "hardware";
-      } else if (targetCat === "amiibo" || targetCat === "cat_amiibo") {
-        isCatMatch = resolved === "amiibo";
-      } else if (targetCat === "accessories" || targetCat === "cat_accessories") {
-        isCatMatch = resolved === "accessory";
-      } else if (
-        targetCat === "gift-cards" ||
-        targetCat === "gift_cards" ||
-        targetCat === "cat_gift_cards"
-      ) {
-        isCatMatch = resolved === "gift_card";
-      } else if (targetCat === "used" || targetCat === "cat_used") {
-        isCatMatch = resolved === "used";
-      } else {
-        const pCat = String(p.category || p.categoryId || "").toLowerCase();
-        isCatMatch = pCat === targetCat || resolved === targetCat;
-      }
-
-      if (!isCatMatch) return false;
-
-      // Platform filter
-      if (!matchesNintendoPlatformFilter(p, platform)) return false;
-
-      // Genre filter: the product belongs to the chosen shop genre — exactly,
-      // not by a substring of some unrelated tag.
-      if (selectedGenre !== "all" && !productGenreIds(p).has(selectedGenre)) return false;
-
-      return true;
-    });
-
-    /*
-      Sort keys computed ONCE per product, not inside the comparator.
-
-      Both date sorts built their key in a closure the comparator called on
-      BOTH operands, so a sort of 1,714 games ran that closure about 29,270
-      times — each call constructing up to two `Date`s and running up to two
-      regexes over a string. Measured on this catalogue: 35.2 ms against 2.9 ms
-      for the identical ordering with the key computed once per product.
-
-      This is the ordinary decorate–sort–undecorate, and it is exactly
-      equivalent: the same key function, the same tie-break on id, just not
-      recomputed n log n times.
-    */
-    const keyed =
-      sortBy === "release_date"
-        ? new Map(filtered.map((p: any) => [p, releaseTime(p)]))
-        : sortBy === "newest" ||
-            !["best_sellers", "price_asc", "price_desc", "rating"].includes(sortBy)
-          ? new Map(filtered.map((p: any) => [p, freshnessScore(p)]))
-          : null;
-
-    /*
-      The best-seller rank, computed once per product for the same reason every
-      other sort key here is: the comparator runs about 29,270 times on this
-      shelf, and `bestSellerRank` folds and scans a title.
-
-      Freshness is the tiebreak, so the thousand-odd games the list does not
-      name keep the order they had before — this puts a head on the shelf, it
-      does not reshuffle the tail.
-    */
-    /*
-      «السعر: من الأقل» has to sort by the number ON the card.
-
-      It sorted by `product.price`, which since the card started leading with
-      the ordinary offline account is not what any of these cards print — a
-      product whose offline tier is a row has a `price` no customer sees. A
-      cheapest-first shelf that disagrees with its own visible prices is worse
-      than no sort at all. Computed once per product, like every other key here.
-    */
-    const priced =
-      sortBy === "price_asc" || sortBy === "price_desc"
-        ? new Map(filtered.map((p: any) => [p, listingPricing(p).unitPrice || 0]))
-        : null;
-
-    const ranked =
-      sortBy === "best_sellers"
-        ? new Map(
-            filtered.map((p: any) => [
-              p,
-              [bestSellerRank(p.titleEn || p.english_name || p.title), freshnessScore(p)] as const,
-            ]),
-          )
-        : null;
-
-    filtered.sort((a: any, b: any) => {
-      switch (sortBy) {
-        case "best_sellers": {
-          const [rankA, freshA] = ranked?.get(a) ?? [UNRANKED, 0];
-          const [rankB, freshB] = ranked?.get(b) ?? [UNRANKED, 0];
-          if (rankA !== rankB) return rankA - rankB;
-          if (freshA !== freshB) return freshB - freshA;
-          return String(b.id || "").localeCompare(String(a.id || ""));
-        }
-        case "price_asc":
-          return (priced?.get(a) ?? 0) - (priced?.get(b) ?? 0);
-        case "price_desc":
-          return (priced?.get(b) ?? 0) - (priced?.get(a) ?? 0);
-        case "rating":
-          return (Number(b.metacriticRating) || 0) - (Number(a.metacriticRating) || 0);
-        default: {
-          const valA = keyed?.get(a) ?? 0;
-          const valB = keyed?.get(b) ?? 0;
-          if (valA !== valB) return valB - valA;
-          return String(b.id || "").localeCompare(String(a.id || ""));
-        }
-      }
-    });
-
-    /*
-      Whatever the member chose to sort by, a listing with no artwork comes
-      after the ones that have it. A stable partition, so «الأرخص» is still
-      cheapest-first inside each group rather than being scrambled by a second
-      sort on a boolean.
-    */
-    return picturedFirst(filtered);
-  }, [store?.products, categoryId, sortBy, platform, selectedGenre]);
+    if (!store?.products) return seedApplies && seed ? seed.cards : [];
+    return categoryShelf(store.products, categoryId, { sortBy, platform, selectedGenre });
+  }, [store?.products, seedApplies, seed, categoryId, sortBy, platform, selectedGenre]);
+  /* The seed carries a first screen; the count is the whole shelf's. */
+  const productCount = seedApplies && seed ? seed.total : products.length;
+  const isLoading = storeLoading && !seedApplies;
 
   /*
     The pictures behind the header, bounded to a poolful.
@@ -326,9 +181,14 @@ function CategoryPage() {
     to two dozen, and the slideshow below fetches only the picture it is about
     to show.
   */
+  /*
+    The server's pool when it drew the page, kept for the visit: re-drawing it
+    once the catalogue lands would swap the picture behind the title a second
+    after it appeared — the largest thing on the screen, changing for nothing.
+  */
   const productBanners = useMemo(
-    () => categoryBannerPool(store?.products, categoryId),
-    [store?.products, categoryId],
+    () => seed?.banners ?? categoryBannerPool(store?.products, categoryId),
+    [seed, store?.products, categoryId],
   );
 
   /*
@@ -346,7 +206,7 @@ function CategoryPage() {
     sentinelRef,
     done: allShown,
   } = useProgressiveList(shelfProducts, {
-    initial: isNintendoGames ? 60 : 24,
+    initial: firstScreenCount(categoryId),
     step: isNintendoGames ? 45 : 20,
     /*
       What counts as a DIFFERENT shelf — and nothing else does.
@@ -363,11 +223,16 @@ function CategoryPage() {
   });
 
   /* The rest of Nintendo's games come after the shop's own, once those are all on screen. */
-  const showCatalogue = isNintendoGames && allShown && source !== "shop";
+  /*
+    `allShown` judges the list it was given, and while the seed stands in that
+    list is the first screen only — the rest of the shelf is still to come.
+  */
+  const shelfComplete = allShown && !(seedApplies && seed && seed.total > seed.cards.length);
+  const showCatalogue = isNintendoGames && shelfComplete && source !== "shop";
   const catalogueSentinelRef = useNearViewport(catalogue.fetchNextPage);
   const catalogueTotal = isNintendoGames ? catalogue.total : 0;
   const shownTotal =
-    source === "shop" ? products.length : source === "catalogue" ? catalogueTotal : products.length + catalogueTotal;
+    source === "shop" ? productCount : source === "catalogue" ? catalogueTotal : productCount + catalogueTotal;
   const hasGames = shelfProducts.length > 0 || (source !== "shop" && catalogueTotal > 0);
 
   const unit = isNintendoGames ? t("لعبة") : t("منتج");
@@ -387,7 +252,7 @@ function CategoryPage() {
   };
   const sourcePills = isNintendoGames
     ? ([
-        { id: "shop", label: t("في المتجر"), count: products.length },
+        { id: "shop", label: t("في المتجر"), count: productCount },
         { id: "catalogue", label: t("للطلب"), count: catalogueTotal },
       ] as const)
     : [];
@@ -406,7 +271,7 @@ function CategoryPage() {
             className={`relative mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[var(--clay-rim)] shadow-lg ${categoryInfo.bgColor}`}
           >
             <div className="absolute inset-0 select-none" aria-hidden="true">
-              <CategoryBannerSlideshow banners={productBanners} />
+              <CategoryBannerSlideshow banners={productBanners} priority={Boolean(seed)} />
             </div>
             <div
               aria-hidden="true"
@@ -578,6 +443,8 @@ function CategoryPage() {
             ) : hasGames ? (
               <div className="flex flex-col gap-6">
                 <div
+                  /* Read by useStoreData: the catalogue can wait behind these cards. */
+                  data-server-shelf={seedApplies ? "" : undefined}
                   className={
                     isNintendoGames
                       ? "grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3.5 lg:grid-cols-5 xl:grid-cols-6"
@@ -636,7 +503,7 @@ function CategoryPage() {
                   ) : null}
                 </div>
 
-                {!allShown ? (
+                {!shelfComplete ? (
                   <div ref={sentinelRef} className="flex justify-center py-6">
                     <span className="sr-only">{t("جاري تحميل المزيد")}</span>
                     <div

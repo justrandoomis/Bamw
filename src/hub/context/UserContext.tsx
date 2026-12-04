@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { CurrencyCode } from "@/hub/types";
+import { useClientReady } from "@/lib/hydration";
 
 /**
  * Signed-in user state: wishlist, price alerts, follow preferences and the
@@ -91,15 +92,32 @@ function load(): UserState {
 }
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<UserState>(load);
+  /*
+    Read from the device at once — except while the server's page is being
+    taken over. The server cannot see this device's wishlist, so it drew none,
+    and a first frame that differs is one React either throws away (text) or
+    silently keeps wrong (a heart drawn empty that is really full). There the
+    state starts empty like the server's and is read straight after.
+  */
+  const clientReady = useClientReady();
+  const [loaded, setLoaded] = useState(clientReady);
+  const [state, setState] = useState<UserState>(() => (clientReady ? load() : EMPTY));
 
   useEffect(() => {
+    if (loaded) return;
+    setState(load());
+    setLoaded(true);
+  }, [loaded]);
+
+  useEffect(() => {
+    // Never write the placeholder over what is stored before it has been read.
+    if (!loaded) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       /* quota or private mode — state stays in memory */
     }
-  }, [state]);
+  }, [state, loaded]);
 
   const toggleWishlist = useCallback((slug: string) => {
     let added = false;

@@ -42,10 +42,11 @@ import {
 const dialogs = readFileSync(path.resolve(__dirname, "../hub/gamehub/Dialogs.tsx"), "utf8");
 const gameCard = readFileSync(path.resolve(__dirname, "../components/cards/GameCard.tsx"), "utf8");
 const hub = readFileSync(path.resolve(__dirname, "hub.ts"), "utf8");
-const category = readFileSync(
-  path.resolve(__dirname, "../routes/category.$categoryId.tsx"),
-  "utf8",
-);
+// The page, and the shelf rules it shares with the server render.
+const category = [
+  readFileSync(path.resolve(__dirname, "../routes/category.$categoryId.tsx"), "utf8"),
+  readFileSync(path.resolve(__dirname, "./categoryShelf.ts"), "utf8"),
+].join("\n");
 
 /** The shape the 65 actually have: one online row, the account in `price`. */
 const onlineOnly = {
