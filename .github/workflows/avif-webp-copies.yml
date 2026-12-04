@@ -1,0 +1,84 @@
+# Writes a WebP copy beside every AVIF picture the catalogue points at, so the
+# edge resizer — which cannot read AVIF — can shrink them for phones.
+#
+# Additive only: each copy is a NEW key (`<name>.avif` → `<name>-avif.webp`).
+# Nothing is overwritten or deleted, and no catalogue field is written; the
+# page finds a copy by its name and falls back to the AVIF while it is missing
+# (src/lib/avifCopy.ts, src/routes/api/files/$.ts).
+#
+# Dry run unless `apply` is ticked. Started by hand only.
+name: AVIF WebP copies
+
+run-name: AVIF WebP copies — ${{ inputs.apply && 'APPLY' || (inputs.measure && 'dry run, measuring' || 'dry run') }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Write the copies. Leave off for a dry run."
+        type: boolean
+        default: false
+      measure:
+        description: "Dry run that also reads and converts each AVIF in memory (no writes)"
+        type: boolean
+        default: false
+      limit:
+        description: "At most this many (blank = all)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avif-webp-copies
+  cancel-in-progress: false
+
+jobs:
+  copies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install -g npm@11.19.1
+      - run: npm ci --no-audit --no-fund
+
+      - name: The copy path rules must pass their tests first
+        run: npx vitest run "src/lib/-an-avif-is-resized-through-its-copy.test.ts"
+
+      - name: Mask identifiers
+        env:
+          ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+        run: |
+          echo "::add-mask::$ACCOUNT_ID"
+          echo "::add-mask::$DATABASE_ID"
+
+      - name: Copies
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+          APPLY: ${{ inputs.apply && '--apply' || '' }}
+          MEASURE: ${{ inputs.measure && '--measure' || '' }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          node scripts/avif-webp-copies.mjs $APPLY $MEASURE \
+            ${LIMIT:+--limit "$LIMIT"} \
+            --json avif-webp-copies.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avif-webp-copies
+          path: avif-webp-copies.json
+
+      - name: The numbers, last in the log
+        if: always()
+        run: cat avif-webp-copies.md || true

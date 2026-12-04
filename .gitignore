@@ -117,3 +117,8 @@ square-card-relocate.json
 .games-db-load-bundle.mjs
 games-db-load.md
 games-db-load.json
+
+# scripts/avif-webp-copies.mjs: its report and its bundled helpers.
+avif-webp-copies.md
+avif-webp-copies.json
+.avif-copies-*.mjs
