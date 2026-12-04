@@ -97,6 +97,7 @@ const ON_CLOUDFLARE =
 
 /* A resized picture is kept at the edge, so each URL + width is transformed once. */
 const EDGE_CACHE_TTL = 30 * 24 * 60 * 60;
+const EDGE_QUALITY = 80;
 
 /**
  * High-performance edge image proxy & dynamic format optimizer.
@@ -204,7 +205,9 @@ export const Route = createFileRoute("/api/img")({
                         cacheTtl: EDGE_CACHE_TTL,
                         image: {
                           width: edgeWidth,
-                          quality: targetQuality,
+                          // Fixed, not the caller's `q`: every distinct quality
+                          // would be another billed transformation.
+                          quality: EDGE_QUALITY,
                           fit: "scale-down",
                           ...(prefersAvif ? { format: "avif" } : prefersWebp ? { format: "webp" } : {}),
                         },

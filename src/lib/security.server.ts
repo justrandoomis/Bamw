@@ -231,13 +231,21 @@ export async function fetchRemoteImage(
     headers.set("Referer", current.origin + "/");
   }
 
+  // Cloudflare options (`cf`, e.g. an image resize billed to the shop) are
+  // meant for the host the caller checked; a redirect elsewhere drops them.
+  const firstHost = current.hostname;
+  let hopInit: RequestInit = init;
   for (let redirects = 0; redirects <= 3; redirects += 1) {
-    const response = await fetch(current, { ...init, headers, redirect: "manual" });
+    const response = await fetch(current, { ...hopInit, headers, redirect: "manual" });
     if (response.status < 300 || response.status >= 400) return response;
     const location = response.headers.get("location");
     if (!location) return undefined;
     current = safeRemoteImageUrl(new URL(location, current).toString());
     if (!current) return undefined;
+    if (current.hostname !== firstHost && "cf" in hopInit) {
+      const { cf: _dropped, ...rest } = hopInit as RequestInit & { cf?: unknown };
+      hopInit = rest;
+    }
   }
   return undefined;
 }
