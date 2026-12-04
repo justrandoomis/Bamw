@@ -189,15 +189,17 @@ export const Route = createFileRoute("/api/img")({
                 with `cf.image` runs the zone's Image Transformations on the
                 way in — for the catalogue's own picture hosts only (see
                 EDGE_RESIZE_HOSTS: anything else would be resizing strangers'
-                pictures on the shop's bill). Not for a trim (that crop is
-                ours, and the shop has never shown it), not for GIFs, and a
+                pictures on the shop's bill). A `trim=1` request is resized
+                too, untrimmed: the crop needs sharp, which never loaded here,
+                so the shop has never shown it and the look does not change.
+                Not for GIFs, and a
                 refusal falls straight back to the plain fetch — the worst case
                 is today's answer. The resized answer is cached at the edge
                 (cacheTtl), so each URL and width is transformed once.
               */
               const edgeWidth = ON_CLOUDFLARE ? edgeResizeWidth(safeUrl, targetWidth) : null;
               let res =
-                edgeWidth && !wantsTrim
+                edgeWidth
                   ? await fetchRemoteImage(upstream, {
                       ...upstreamInit,
                       cf: {
