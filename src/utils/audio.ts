@@ -298,10 +298,42 @@ async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null>
   return promise;
 }
 
+/*
+  Background sound downloads wait until the page has loaded and gone quiet.
+
+  Twenty UI sounds (~170 KB) used to be requested at DOMContentLoaded, at the
+  same priority as the page's own pictures and its catalogue — on a slow phone
+  they were part of what the first screen waited for. Nothing needs them before
+  the visitor touches the page, and the first touch still fetches and decodes
+  every one of them at once (`performUserGestureWarmup`), so the only change a
+  visitor can notice is the page arriving sooner.
+*/
+let pageSettled: Promise<void> | undefined;
+function afterPageSettles(): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  return (pageSettled ??= new Promise<void>((resolve) => {
+    const idle = () =>
+      setTimeout(() => {
+        if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout: 3000 });
+        else resolve();
+      }, 3000);
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  }));
+}
+
 /**
- * Preload a single sound (fetch + decode).
+ * Preload a single sound (fetch + decode), once the page has settled.
  */
 export async function preloadSound(soundName: string): Promise<AudioBuffer | null> {
+  if (typeof window === "undefined") return null;
+  if (audioBufferCache.has(soundName)) return audioBufferCache.get(soundName)!;
+  await afterPageSettles();
+  return loadSound(soundName);
+}
+
+/** Fetch + decode now: a sound somebody just asked to hear. */
+async function loadSound(soundName: string): Promise<AudioBuffer | null> {
   if (typeof window === "undefined") return null;
   if (audioBufferCache.has(soundName)) return audioBufferCache.get(soundName)!;
 
@@ -397,12 +429,8 @@ let detachFirstGestureListeners: () => void = () => {};
 
 // Bootstrap lifecycle: Kick off background fetch immediately upon script evaluation
 if (typeof window !== "undefined") {
-  // Start preloading immediately (never blocking page render)
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => void preloadAllSounds(), { once: true });
-  } else {
-    void preloadAllSounds();
-  }
+  // Start preloading once the page has loaded and gone quiet (see afterPageSettles).
+  void afterPageSettles().then(() => preloadAllSounds());
 
   // Warm up on first user gesture across all modern input types
   const gestureEvents = ["pointerdown", "touchstart", "keydown", "click", "mousedown"];
@@ -587,7 +615,7 @@ export function playSound(
   }
 
   // Not yet in RAM -> trigger background load without blocking
-  void preloadSound(soundName).then((buf) => {
+  void loadSound(soundName).then((buf) => {
     // If the sound was requested but wasn't ready, it will now be in RAM for the very next time.
     if (buf && !isHover && performance.now() - now < 30) {
       // If loaded extremely fast (e.g. was already in decode queue <30ms), play it once

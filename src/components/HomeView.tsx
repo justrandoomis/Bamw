@@ -25,7 +25,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { cdnImage } from "@/lib/img";
 import { getNintendoMediaUrl, resolveNintendoImageUrl } from "@/lib/nintendoImages";
 import { sortNintendoGamesForHome } from "@/lib/nintendoListing";
-import { preloadGameCovers, preloadImage, preload3DBoxAssets } from "@/lib/imagePreloader";
+import { preloadImage } from "@/lib/imagePreloader";
 import { LazySection } from "./LazySection";
 import NintendoNews from "./NintendoNews";
 import { HomeBananaMarket } from "./HomeBananaMarket";
@@ -33,7 +33,7 @@ import { HomeGameZone } from "./HomeGameZone";
 import { StoreServices } from "./StoreServices";
 import { SectionErrorBoundary } from "./SectionErrorBoundary";
 import { isUnderMaintenance } from "@/lib/maintenance";
-import { usePromotions } from "@/hooks/usePromotions";
+import { usePromotionsState } from "@/hooks/usePromotions";
 import { PROMO_SLIDE_MS, PromoSlideView, isPromoSlide, promoSlides } from "./HomePromoSlides";
 
 preloadSound("hover");
@@ -282,7 +282,7 @@ export default function HomeView({
     longer show beside them. They come back only if both drawn slides are
     switched off, so the hero is never empty.
   */
-  const promotions = usePromotions();
+  const { promotions, settled: promotionsSettled } = usePromotionsState();
   const navigate = useNavigate();
   const activeBanners = useMemo(() => {
     const drawn = promoSlides({
@@ -292,19 +292,24 @@ export default function HomeView({
     return drawn.length > 0 ? drawn : banners.filter((b) => b && b.isActive !== false);
   }, [banners, promotions.buy3get1.enabled]);
 
+  /*
+    No speculative downloads from the home page.
+
+    It used to warm 35 game covers (at a width no card on this page asks for,
+    so none of them was ever drawn from that copy) and the 3D case texture
+    (130 KB, for a viewer that lives on the product page and loads it itself)
+    the moment the catalogue landed — on a slow phone, a megabyte competing
+    with the shelves the visitor is actually looking at. Only the picture
+    banners, which this hero does show, are warmed.
+  */
   useEffect(() => {
-    // Preload top game covers & 3D box assets on home load
-    if (adminProducts.length > 0) {
-      preloadGameCovers(adminProducts, 35);
-    }
-    preload3DBoxAssets();
     // Preload active banners
     activeBanners.slice(0, 3).forEach((b) => {
       // The same width the hero <img> asks for, so the preload is the image it shows
       // (1200 here and 1400 there were two different URLs: two downloads, no warm-up).
       if (b?.imageUrl) preloadImage(b.imageUrl, { width: 1400 });
     });
-  }, [adminProducts, activeBanners]);
+  }, [activeBanners]);
 
   /*
     Real covers for the drawn slides, which keep changing them: a pool of
@@ -408,7 +413,19 @@ export default function HomeView({
       <SectionErrorBoundary sectionName="HeroBanner" fallback={defaultHeroFallback}>
         <HomeHero
           banners={activeBanners}
-          showSkeleton={!isClient || (isPending && !hasProducts)}
+          /*
+            The drawn slides need only the offer switches, not the catalogue:
+            their covers fill in when it lands («May be empty», see
+            HomePromoSlides). Waiting on 3–4 MB of products kept a grey box
+            where the hero is for seconds on a slow phone. Picture banners —
+            used only when both drawn slides are off — still come from the
+            catalogue, so they still wait for it.
+          */
+          showSkeleton={
+            !isClient ||
+            !promotionsSettled ||
+            (isPending && !hasProducts && !activeBanners.some(isPromoSlide))
+          }
           fallback={defaultHeroFallback}
           promoRepeat={promotions.buy3get1.repeat}
           promoCovers={promoCovers}

@@ -91,6 +91,20 @@ function detectMime(buffer: Uint8Array, fallbackUrl: string, headerMime?: string
   return "image/jpeg";
 }
 
+/*
+  Few widths, because every distinct (picture, width, format) the edge resizes
+  is one billed "unique transformation". Matches the srcset widths the cards
+  ask for (240 / 480 / 800).
+*/
+const EDGE_WIDTHS = [240, 480, 800, 1600];
+/* `cf.image` exists only in the Workers runtime; elsewhere it is ignored. */
+const ON_CLOUDFLARE =
+  typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+function edgeResizeWidth(width: number): number | null {
+  if (!Number.isFinite(width) || width <= 0) return null;
+  return EDGE_WIDTHS.find((w) => width <= w) ?? EDGE_WIDTHS[EDGE_WIDTHS.length - 1]!;
+}
+
 /**
  * High-performance edge image proxy & dynamic format optimizer.
  * Handles AVIF (preferred), WebP (fallback), width constraints, and immutable caching.
@@ -164,13 +178,44 @@ export const Route = createFileRoute("/api/img")({
             const own: Promise<{ buffer: Uint8Array; mime: string } | null> = (holder.promise = (async () => {
               // Hosts that resize through the URL are asked for the width
               // here — sharp, below, does not load in the Worker.
-              const res = await fetchRemoteImage(withUpstreamWidth(safeUrl, targetWidth).toString(), {
+              const upstream = withUpstreamWidth(safeUrl, targetWidth).toString();
+              const upstreamInit = {
                 headers: {
                   accept: "image/avif,image/webp,image/*,*/*;q=0.8",
                   "User-Agent":
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                 },
-              });
+              };
+              /*
+                The resize this route promises, done by Cloudflare.
+
+                sharp never loads in the Worker, so every cover asked for at
+                240 px came back as the host's 500 px JPEG (Nintendo EU
+                packshots: 40–130 KB each, a dozen on the home page). A fetch
+                with `cf.image` runs the zone's Image Transformations on the
+                way in. Not for a trim (that crop is ours, and the shop has
+                never shown it), not for GIFs, and a refusal falls straight
+                back to the plain fetch — the worst case is today's answer.
+              */
+              const edgeWidth = ON_CLOUDFLARE ? edgeResizeWidth(targetWidth) : null;
+              let res =
+                edgeWidth && !wantsTrim && !/\.gif$/i.test(safeUrl.pathname)
+                  ? await fetchRemoteImage(upstream, {
+                      ...upstreamInit,
+                      cf: {
+                        image: {
+                          width: edgeWidth,
+                          quality: targetQuality,
+                          fit: "scale-down",
+                          ...(prefersAvif ? { format: "avif" } : prefersWebp ? { format: "webp" } : {}),
+                        },
+                      },
+                    } as RequestInit).catch(() => undefined)
+                  : undefined;
+              const resized = Boolean(
+                res?.ok && ALLOWED.test(res.headers.get("content-type") || ""),
+              );
+              if (!resized) res = await fetchRemoteImage(upstream, upstreamInit);
               if (!res?.ok) return null;
               const rawBuffer = await readLimitedBody(res, MAX_BYTES);
               if (!rawBuffer) return null;
@@ -178,8 +223,8 @@ export const Route = createFileRoute("/api/img")({
               let finalBuffer: Uint8Array = rawBuffer;
               let mime = detectMime(rawBuffer, safeUrl.toString(), res.headers.get("content-type"));
 
-              // Perform fast Sharp dynamic optimization
-              try {
+              // Perform fast Sharp dynamic optimization (skipped when the edge already did)
+              if (!resized) try {
                 const sharpModule = await import("sharp");
                 const sharp = sharpModule.default || sharpModule;
                 if (typeof sharp === "function" && mime !== "image/gif") {

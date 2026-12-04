@@ -12,11 +12,25 @@ import { DEFAULT_PROMOTIONS, normalizePromotions, type PromotionsData } from "@/
  * own copy either way.
  */
 export function usePromotions(): PromotionsData {
+  return usePromotionsState().promotions;
+}
+
+/**
+ * The same, plus whether the first answer is in (or has failed once).
+ *
+ * The home hero waits on this — a few bytes — instead of the whole catalogue,
+ * so its drawn slides no longer sit behind a skeleton until 3–4 MB of products
+ * have arrived and been parsed.
+ */
+export function usePromotionsState(): { promotions: PromotionsData; settled: boolean } {
   const query = useQuery({
     queryKey: ["promotions"],
     queryFn: async () => normalizePromotions(await api.promotions()),
     staleTime: 15_000,
     refetchOnWindowFocus: true,
   });
-  return query.data ?? DEFAULT_PROMOTIONS;
+  return {
+    promotions: query.data ?? DEFAULT_PROMOTIONS,
+    settled: !query.isPending || query.failureCount > 0,
+  };
 }

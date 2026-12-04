@@ -21,6 +21,19 @@ export const Route = createFileRoute("/")({
           "متجر بنانا لألعاب وحسابات ننتندو سويتش والأجهزة والملحقات، مع تسليم فوري للحسابات ودعم مباشر عبر المحادثة.",
       },
     ],
+    links: [
+      /*
+        The store-services sign is the home page's largest paint on a phone.
+        Same URL as PUBLIC_SERVICES_IMAGES.hangBanner — the edge-resized copy
+        (13 KB AVIF instead of the 40 KB original).
+      */
+      {
+        rel: "preload",
+        as: "image",
+        href: "https://assets.banan.to/cdn-cgi/image/width=650,quality=85,format=auto/Images/Services/Hang_Banner.webp",
+        fetchPriority: "high",
+      },
+    ],
   }),
   component: HomePage,
 });

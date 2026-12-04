@@ -186,9 +186,16 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] overflow-hidden sm:h-[34rem]"
       >
         {backdropUrl ? (
+          /*
+            Blurred by 64 px and stretched: 400 px of source is all the wash
+            can show. Unsized, it pulled the stored original — 700 KB for
+            Mario Kart 8 — and, being the largest thing on the page, was the
+            page's LCP at 8 s on a throttled phone.
+          */
           <img
-            src={cdnImage(backdropUrl)}
+            src={cdnImage(backdropUrl, { width: 400 })}
             alt=""
+            decoding="async"
             style={WASH_MASK}
             className="h-full w-full scale-125 object-cover opacity-50 blur-3xl saturate-150 transition-opacity duration-700 dark:opacity-35"
           />
@@ -290,7 +297,7 @@ export function Hero() {
                     )}
                   >
                     <SmartImage
-                      src={cdnImage(image.thumbUrl ?? image.url)}
+                      src={cdnImage(image.thumbUrl ?? image.url, { width: 160 })}
                       alt=""
                       wrapperClassName="h-full w-full"
                       className="h-full w-full object-cover"

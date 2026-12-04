@@ -18,6 +18,21 @@ export { ChatRealtimeDO };
 
 const fetchHandler = createStartHandler(defaultStreamHandler);
 
+/*
+  Build output under /assets/ is named by its content hash, so a given URL's
+  bytes never change: a returning visitor (or the next page) can keep it for a
+  year without asking. The assets binding answers `max-age=0, must-revalidate`
+  for everything, which cost a revalidation round trip per script, stylesheet
+  and font — 50-odd on the home page — on every visit. Other static files keep
+  their names across deploys and keep the binding's header.
+*/
+function withAssetCaching(pathname: string, response: Response): Response {
+  if (!pathname.startsWith("/assets/") || response.status !== 200) return response;
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", "public, max-age=31536000, immutable");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request: Request, env: any, ctx: any): Promise<Response> {
     publishEnv(env);
@@ -52,7 +67,7 @@ export default {
 
         if (isStaticAsset) {
           const assetResponse = await env.ASSETS.fetch(request);
-          if (assetResponse.status < 400) return assetResponse;
+          if (assetResponse.status < 400) return withAssetCaching(pathname, assetResponse);
         }
       } catch (error) {
         console.warn("[worker:assets_fetch_error]", error);

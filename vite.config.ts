@@ -58,4 +58,46 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 3000,
   },
+  environments: {
+    client: {
+      build: {
+        rollupOptions: {
+          output: {
+            /*
+              Fewer, larger shared chunks for the browser.
+
+              Left alone, the bundler cuts one chunk per distinct set of
+              importers, so every icon and small helper shared by a different
+              handful of routes became its own file: the home page asked for
+              ~80 scripts, most under 1 KB, and on a slow phone each one is a
+              request the page waits behind. Subgroups smaller than the
+              threshold are merged into their nearest neighbour; a page may
+              load a little code it does not run, in exchange for far fewer
+              round trips.
+            */
+            // The merged chunks are named after every route that shares them;
+            // a short name keeps the HTML's modulepreload list short too.
+            chunkFileNames: (chunk) =>
+              chunk.name.startsWith("shared")
+                ? "assets/shared-[hash].js"
+                : "assets/[name]-[hash].js",
+            assetFileNames: (asset) =>
+              asset.names.some((name) => name.startsWith("shared"))
+                ? "assets/shared-[hash][extname]"
+                : "assets/[name]-[hash][extname]",
+            codeSplitting: {
+              groups: [
+                {
+                  name: "shared",
+                  minShareCount: 2,
+                  entriesAware: true,
+                  entriesAwareMergeThreshold: 24 * 1024,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
 });

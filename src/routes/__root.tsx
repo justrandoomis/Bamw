@@ -191,7 +191,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   loader: async () => {
     await ensureLanguageAssets(readPrefs().lang);
   },
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       {
@@ -239,21 +239,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      // Warm the TLS handshake for the image hosts before the first <img> renders.
-      { rel: "preconnect", href: "https://assets.banan.to", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://assets.nintendo.com", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://img-eshop.cdn.nintendo.net", crossOrigin: "anonymous" },
+      /*
+        Warm the TLS handshake for the picture host before the first <img>
+        renders. Without `crossorigin`: an <img> is a no-CORS request, and the
+        browser keeps those on a different connection from CORS ones, so the
+        `anonymous` preconnect this used to be warmed a connection no picture
+        ever used. Nintendo's hosts are only DNS-warmed — their pictures come
+        through /api/img on this origin, so a full preconnect sat idle.
+      */
+      { rel: "preconnect", href: "https://assets.banan.to" },
       { rel: "dns-prefetch", href: "https://assets.banan.to" },
       { rel: "dns-prefetch", href: "https://assets.nintendo.com" },
       { rel: "dns-prefetch", href: "https://img-eshop.cdn.nintendo.net" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      // The store-services sign is above the fold on the home page.
-      {
-        rel: "preload",
-        as: "image",
-        href: "https://assets.banan.to/Images/Services/Hang_Banner.webp",
-        type: "image/webp",
-      },
+      /*
+        The store-services sign is preloaded by the home route (routes/index.tsx),
+        the only page that draws it. From here it was downloaded on every page —
+        on a product page, 40 KB fighting the product's own picture.
+      */
       /*
         THE LOGO IS NOT PRELOADED FROM `assets.banan.to`, and there used to be a
         line here that did.
@@ -278,8 +281,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         this preload warmed nothing, could not have been used if it had loaded,
         and printed a console error on every page view.
       */
-      // Start the catalogue request while the HTML is still parsing.
-      { rel: "preload", as: "fetch", href: "/api/data?slim=1", crossOrigin: "use-credentials" },
+      /*
+        Start the catalogue request while the HTML is still parsing — except on
+        a product page, which draws from its own small /api/product answer
+        (preloaded by that route) and reads the 3–4 MB catalogue only for the
+        "more like this" rows further down. There the early catalogue was
+        300 KB of transfer racing the product's picture for a slow line.
+      */
+      ...(matches.some((match) => (match.routeId as string) === "/product/$productId")
+        ? []
+        : [
+            {
+              rel: "preload",
+              as: "fetch",
+              href: "/api/data?slim=1",
+              crossOrigin: "use-credentials" as const,
+            },
+          ]),
     ],
   }),
 
@@ -335,6 +353,22 @@ function RootInner() {
       const img = event.target as HTMLImageElement | null;
       if (!img || img.tagName !== "IMG" || img.dataset["imgFallback"] === "1") return;
       const src = img.getAttribute("src") || "";
+      /*
+        An edge-resized picture (`/cdn-cgi/image/<options>/<path>`) that the
+        resizer refused — over the month's allowance, say — falls back to the
+        stored original at the same path.
+      */
+      const resized = /^(https:\/\/assets\.banan\.to)?\/cdn-cgi\/image\/[^/]+(\/.+)$/.exec(src);
+      if (resized) {
+        img.dataset["imgFallback"] = "1";
+        img.removeAttribute("srcset");
+        // Attributes only: the <source> nodes belong to React.
+        img.parentElement
+          ?.querySelectorAll("source")
+          .forEach((source) => source.removeAttribute("srcset"));
+        img.src = `${resized[1] ?? ""}${resized[2]}`;
+        return;
+      }
       const match = /\/api\/img\?u=([^&]+)/.exec(src);
       if (!match) return;
       img.dataset["imgFallback"] = "1";

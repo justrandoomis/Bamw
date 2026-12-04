@@ -75,11 +75,21 @@ export function preloadGameCovers(
     }
   };
 
-  if ("requestIdleCallback" in window) {
-    (window as any).requestIdleCallback(run, { timeout: 1500 });
-  } else {
-    setTimeout(run, 150);
-  }
+  /*
+    Warming is a guess, so it waits for the page to finish loading what it does
+    show, and is skipped outright where the visitor asked to save data.
+  */
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (connection?.saveData) return;
+  const whenIdle = () => {
+    if ("requestIdleCallback" in window) {
+      (window as any).requestIdleCallback(run, { timeout: 3000 });
+    } else {
+      setTimeout(run, 150);
+    }
+  };
+  if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true });
 }
 
 /**

@@ -29,11 +29,18 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const root = readFileSync(path.resolve(__dirname, "__root.tsx"), "utf8");
+/* The home route preloads the services sign it alone draws. */
+const heads = ["__root.tsx", "index.tsx"].map((name) => {
+  const file = path.resolve(__dirname, name);
+  return { file, text: readFileSync(file, "utf8") };
+});
 
-/** Every `href` the head preloads as an image. */
-const preloadedImages = [
-  ...root.matchAll(/rel:\s*"preload",\s*as:\s*"image",\s*href:\s*"([^"]+)"/g),
-].map((m) => m[1]!);
+/** Every `href` a head preloads as an image. */
+const preloadedImages = heads.flatMap(({ text }) =>
+  [...text.matchAll(/rel:\s*"preload",\s*as:\s*"image",\s*href:\s*"([^"]+)"/g)].map(
+    (m) => m[1]!,
+  ),
+);
 
 /** Every source file, so "does anything render this?" can actually be asked. */
 function allSources(dir: string, found: string[] = []): string[] {
@@ -72,7 +79,8 @@ describe("the head preloads nothing the app does not draw", () => {
     */
     const assetPath = href.replace(/^https?:\/\/[^/]+/, "");
     const renderers = sources.filter(
-      ({ file, text }) => !file.endsWith("__root.tsx") && text.includes(assetPath),
+      ({ file, text }) =>
+        !heads.some((head) => head.file === file) && text.includes(assetPath),
     );
     expect(
       renderers.length,

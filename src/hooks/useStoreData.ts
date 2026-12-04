@@ -120,9 +120,17 @@ async function fetchStoreData(): Promise<StoreData> {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 8500);
 
+      /*
+        On a product page the catalogue is for the rows further down; the page
+        itself draws from /api/product. Asked for at low priority there, the
+        3–4 MB no longer takes the line from the product's own picture.
+      */
+      const onProductPage =
+        typeof window !== "undefined" && window.location.pathname.startsWith("/product/");
       const res = await fetch("/api/data?slim=1", {
         credentials: "include",
         signal: controller.signal,
+        ...(onProductPage ? ({ priority: "low" } as RequestInit) : {}),
       });
       clearTimeout(timeoutId);
 
@@ -215,11 +223,31 @@ async function fetchStoreData(): Promise<StoreData> {
  * - Validates in background with an 8.5s timeout & automatic fallback
  * - Deduplicates concurrent calls
  */
+/*
+  Not during hydration.
+
+  The server renders without the device's snapshot, so a first client render
+  that already had it drew different HTML (shelves where the server sent
+  skeletons) and React threw the server's page away and rendered the whole tree
+  again on the phone — the slowest possible start, and only for returning
+  visitors, the ones with a snapshot. The snapshot is now handed over in the
+  commit right after hydration instead: still before the network answers.
+*/
+let hydrated = false;
+
 export function useStoreData() {
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (hydrated) return;
+    hydrated = true;
+    if (queryClient.getQueryData(["store"]) !== undefined) return;
+    const snapshot = getCachedStoreData();
+    if (snapshot) queryClient.setQueryData(["store"], snapshot, { updatedAt: 0 });
+  }, [queryClient]);
   return useQuery<StoreData>({
     queryKey: ["store"],
     queryFn: fetchStoreData,
-    initialData: () => getCachedStoreData(),
+    initialData: () => (hydrated ? getCachedStoreData() : undefined),
     /*
       The snapshot from the device is for first paint and nothing else, so it
       is stale the moment it is handed over. Without this, `staleTime` below

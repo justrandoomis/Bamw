@@ -3,6 +3,15 @@ import { AnimatePresence, m, useReducedMotion } from "motion/react";
 
 import { cdnImage } from "@/lib/img";
 
+/*
+  Full-bleed and under a 40% tint: a phone needs ~800 px of it, not the stored
+  original (230 KB JPEG for one Nintendo banner, the category page's largest
+  paint). Wider screens get the 1600 px copy.
+*/
+const BANNER_SIZES = "100vw";
+const bannerSrcSet = (url: string) =>
+  `${cdnImage(url, { width: 800 })} 800w, ${cdnImage(url, { width: 1600 })} 1600w`;
+
 /**
  * The rotating artwork behind a category header.
  *
@@ -72,7 +81,10 @@ export function CategoryBannerSlideshow({
     if (!next) return;
     const img = new Image();
     img.decoding = "async";
-    img.src = cdnImage(next);
+    // The same candidates as the slide itself, so the browser picks the same file.
+    img.sizes = BANNER_SIZES;
+    img.srcset = bannerSrcSet(next);
+    img.src = cdnImage(next, { width: 800 });
   }, [banners, index]);
 
   useEffect(() => {
@@ -135,7 +147,9 @@ export function CategoryBannerSlideshow({
       <AnimatePresence initial={false}>
         <m.img
           key={index}
-          src={cdnImage(current)}
+          src={cdnImage(current, { width: 800 })}
+          srcSet={bannerSrcSet(current)}
+          sizes={BANNER_SIZES}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover"

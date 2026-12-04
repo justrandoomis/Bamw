@@ -32,11 +32,16 @@ export interface CdnImageOptions {
   one "unique transformation", and the account's free allowance is 5,000 a
   month for ~1,300 stored product pictures.
 
+  The smallest bucket is 480, not 400: cards offer a 240/480/800 srcset, and a
+  phone card (~180 CSS px at 1.75x) picks the 480 candidate — which the 400
+  bucket rounded UP to 800, so every card on a phone downloaded an 800 px
+  picture (150–200 KB) to draw 315 px of it. Still three buckets.
+
   Production builds only (same answer on the server and in the browser, so no
   hydration mismatch); the dev server has no `/cdn-cgi`. Private folders are
   never routed through it — the edge would cache a member's file.
 */
-const RESIZE_BUCKETS = [400, 800, 1600];
+const RESIZE_BUCKETS = [480, 800, 1600];
 const PRIVATE_FILES = /^\/api\/files\/(chat|uploads|wallets|orders|support|receipts|documents)\//i;
 
 function resizedOwnFile(path: string, options?: CdnImageOptions): string | null {
@@ -46,6 +51,39 @@ function resizedOwnFile(path: string, options?: CdnImageOptions): string | null 
   if (!/\.(png|jpe?g|webp|avif)$/i.test(path.split("?")[0]!)) return null;
   const width = RESIZE_BUCKETS.find((b) => options.width! <= b) ?? RESIZE_BUCKETS[RESIZE_BUCKETS.length - 1]!;
   return `/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down${path.split("?")[0]}`;
+}
+
+/*
+  Pictures in the shop's public bucket, resized by Cloudflare on their own host.
+
+  `assets.banan.to` is the R2 bucket's domain on the banan.to zone, so
+  `/cdn-cgi/image/` works there directly. These used to go through `/api/img`,
+  whose resize runs on sharp — which does not load in the Worker — so every one
+  came back as the stored original: the bundle and banner art under
+  `Images/Pages/` is 3–4 MB of PNG/JPEG apiece, drawn ~240 px wide (Google
+  PageSpeed, banan.to home, 2026-12-04: 13 MB of avoidable image bytes).
+  `format=auto` picks AVIF/WebP from the browser's Accept, so the AVIF and WebP
+  `<source>`s of a srcset share one URL per width and one cached copy.
+
+  No `trim` here: the Worker never managed to apply it (same sharp), so the
+  pictures the shop shows today are untrimmed, and the look stays as it is.
+
+  Widths are bucketed, as for /api/files: each distinct URL is one billed
+  "unique transformation".
+*/
+const ASSETS_HOST = "assets.banan.to";
+const ASSET_BUCKETS = [240, 480, 800, 1600];
+const ASSET_PICTURE = /\.(png|jpe?g|webp|avif|gif)$/i;
+
+function resizedAssetsHostImage(url: URL, options?: CdnImageOptions): string | null {
+  if (url.hostname !== ASSETS_HOST) return null;
+  if (!ASSET_PICTURE.test(url.pathname)) return null;
+  if (url.pathname.startsWith("/cdn-cgi/")) return url.toString();
+  if (!options?.width || options.width <= 0) return url.toString();
+  const width =
+    ASSET_BUCKETS.find((b) => options.width! <= b) ?? ASSET_BUCKETS[ASSET_BUCKETS.length - 1]!;
+  const quality = options.quality && options.quality > 0 ? Math.min(90, options.quality) : 80;
+  return `https://${ASSETS_HOST}/cdn-cgi/image/width=${width},quality=${quality},format=auto,fit=scale-down${url.pathname}`;
 }
 
 /**
@@ -81,6 +119,8 @@ export function cdnImage(src?: string | null, options?: CdnImageOptions): string
         if (resized) return resized;
         return queryString ? `${url.pathname}?${params.toString()}` : src;
       }
+      const ownAsset = resizedAssetsHostImage(url, options);
+      if (ownAsset) return ownAsset;
       return `/api/img?u=${encodeURIComponent(src)}${queryString}`;
     } catch {
       return src;

@@ -27,7 +27,20 @@ import { useAuth } from "@/hooks/useAuth";
 import { recordView } from "@/lib/view-history";
 
 export const Route = createFileRoute("/product/$productId")({
-  head: () => ({
+  head: ({ params }) => ({
+    /*
+      The page's own record, requested while the HTML is still parsing rather
+      than after the JavaScript has run. Same URL and credentials mode as the
+      query below, so the browser hands that fetch this response.
+    */
+    links: [
+      {
+        rel: "preload",
+        as: "fetch",
+        href: `/api/product?id=${encodeURIComponent(params.productId)}`,
+        crossOrigin: "anonymous" as const,
+      },
+    ],
     meta: [
       { title: "تفاصيل المنتج — بنانا ستور" },
       {

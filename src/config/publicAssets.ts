@@ -5,15 +5,37 @@
 
 export const ASSET_BASE_URL = "https://assets.banan.to";
 
+/*
+  The store-services artwork, resized at the edge.
+
+  The originals are drawn at 140-210 CSS px but stored at full size — 75 to
+  300 KB of WebP apiece, about 1 MB for the row, all of it downloading beside
+  the sign that is the home page's largest paint. Image Transformations is on
+  for the zone, so `/cdn-cgi/image/` on the assets host resizes them once,
+  serves AVIF/WebP by the browser's Accept, and keeps the result at the edge
+  (Support.webp: 300 KB -> 18 KB). One fixed width per picture: each distinct
+  URL is one billed "unique transformation", and eight of them is nothing.
+*/
+const servicesArt = (file: string, width: number) =>
+  `${ASSET_BASE_URL}/cdn-cgi/image/width=${width},quality=80,format=auto/Images/Services/${file}`;
+
+/** 320 px: a phone tile (140 CSS px) at 2x, and a desktop tile (210) at 1.5x. */
+const TILE_WIDTH = 320;
+
 export const PUBLIC_SERVICES_IMAGES = {
-  addGame: `${ASSET_BASE_URL}/Images/Services/Add_game.webp`,
-  discTrade: `${ASSET_BASE_URL}/Images/Services/Disc_Trade.webp`,
-  problem: `${ASSET_BASE_URL}/Images/Services/Problem.webp`,
-  accountGuides: `${ASSET_BASE_URL}/Images/Services/Account_guides.webp`,
-  faq: `${ASSET_BASE_URL}/Images/Services/Faq.webp`,
-  policy: `${ASSET_BASE_URL}/Images/Services/Policy.webp`,
-  support: `${ASSET_BASE_URL}/Images/Services/Support.webp`,
-  hangBanner: `${ASSET_BASE_URL}/Images/Services/Hang_Banner.webp`,
+  addGame: servicesArt("Add_game.webp", TILE_WIDTH),
+  discTrade: servicesArt("Disc_Trade.webp", TILE_WIDTH),
+  problem: servicesArt("Problem.webp", TILE_WIDTH),
+  accountGuides: servicesArt("Account_guides.webp", TILE_WIDTH),
+  faq: servicesArt("Faq.webp", TILE_WIDTH),
+  policy: servicesArt("Policy.webp", TILE_WIDTH),
+  support: servicesArt("Support.webp", TILE_WIDTH),
+  /*
+    Written out in full, not built: the home route preloads this exact URL and
+    a test checks that whatever the head preloads is something a screen draws.
+  */
+  hangBanner:
+    "https://assets.banan.to/cdn-cgi/image/width=650,quality=85,format=auto/Images/Services/Hang_Banner.webp",
 } as const;
 
 export const UI_SOUND_MAP: Record<string, string> = {
