@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
 import { DEFAULT_USD_IQD_RATE, isValidUsdIqdRate } from "@/lib/exchange-rate";
 
 export interface CurrencyInfo {
@@ -342,27 +342,36 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return formatIQDPrice(numeric > 0 ? numeric : 0, targetCurrency);
   };
 
-  return (
-    <CurrencyContext.Provider
-      value={{
-        currency,
-        setCurrency,
-        usdIqdRate,
-        rates,
-        currencies: KNOWN_CURRENCIES,
-        convertFromIQD,
-        convertFromUSD,
-        formatIQDPrice,
-        formatUSDPrice,
-        formatGenericPrice,
-        getCurrencyInfo,
-        loading,
-        refreshRates: fetchExchangeRates,
-      }}
-    >
-      {children}
-    </CurrencyContext.Provider>
+  /*
+    One value object per change of currency or rates, not per render.
+
+    Every price on every card reads this context, and a fresh object on each
+    render of the provider — which sits at the root and re-renders whenever
+    the catalogue query answers — re-rendered every mounted card, memoised or
+    not. The functions inside read only the state listed here (and setters),
+    so the value made when those last changed is the right one.
+  */
+  const value = useMemo<CurrencyContextType>(
+    () => ({
+      currency,
+      setCurrency,
+      usdIqdRate,
+      rates,
+      currencies: KNOWN_CURRENCIES,
+      convertFromIQD,
+      convertFromUSD,
+      formatIQDPrice,
+      formatUSDPrice,
+      formatGenericPrice,
+      getCurrencyInfo,
+      loading,
+      refreshRates: fetchExchangeRates,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currency, usdIqdRate, rates, loading],
   );
+
+  return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
 };
 
 export const useCurrency = () => {

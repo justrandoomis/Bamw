@@ -1,6 +1,6 @@
 import { tr } from "@/i18n";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import AppShell from "@/components/AppShell";
 import Cartridge, { type CartridgeGame } from "@/components/Cartridge";
@@ -140,12 +140,16 @@ function GamesPage() {
     return out;
   }, [visible, columns]);
 
-  const openGame = (game: CartridgeGame) => {
-    setClickedId(game.id);
-    setTimeout(() => {
-      void navigate({ to: "/product/$productId", params: { productId: String(game.id) } });
-    }, 400);
-  };
+  /* Stable, so a tap re-renders the tapped cartridge and not the whole shelf. */
+  const openGame = useCallback(
+    (game: CartridgeGame) => {
+      setClickedId(game.id);
+      setTimeout(() => {
+        void navigate({ to: "/product/$productId", params: { productId: String(game.id) } });
+      }, 400);
+    },
+    [navigate],
+  );
 
   return (
     <AppShell currentView="store">

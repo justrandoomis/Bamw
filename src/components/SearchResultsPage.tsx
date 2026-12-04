@@ -24,7 +24,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { useI18n } from "@/i18n";
 import { getProductCategory, type CategoryType } from "@/lib/productSection";
 import { filterPurchasable } from "@/lib/purchasable";
-import { buildProductIndex, searchProducts } from "@/lib/search/products";
+import { catalogueIndex, searchProducts } from "@/lib/search/products";
 import { useStoreData } from "@/hooks/useStoreData";
 import { playSound } from "@/utils/audio";
 
@@ -77,8 +77,13 @@ export default function SearchResultsPage({ q = "" }: { q?: string }) {
   );
 
   /* Indexing the catalogue costs about twice what answering a query does, so
-     it happens once per catalogue rather than once per keystroke. */
-  const index = useMemo(() => buildProductIndex(products), [products]);
+     it happens once per catalogue rather than once per keystroke — and once
+     per visit rather than once per page: the header's box shares the same
+     index (see `catalogueIndex`). */
+  const index = useMemo(
+    () => catalogueIndex((store?.products ?? []) as Record<string, unknown>[]),
+    [store?.products],
+  );
 
   const results = useMemo(
     () => (q.trim() ? searchProducts(index, q, { limit: 60 }) : []),

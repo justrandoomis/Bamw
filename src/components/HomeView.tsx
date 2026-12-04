@@ -1,6 +1,6 @@
 import { m, AnimatePresence } from "motion/react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import React, { useState, useEffect, useMemo, Suspense, lazy } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef, Suspense, lazy } from "react";
 import { useStoreData } from "../hooks/useStoreData";
 import { tr, useTranslation } from "../i18n";
 import { useCurrency } from "../context/CurrencyContext";
@@ -72,8 +72,6 @@ export default function HomeView({
   onGameClick: (game: any, withTransition?: boolean) => void;
 }) {
   const [clickedCartridgeId, setClickedCartridgeId] = useState<number | string | null>(null);
-  const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
-  const [failedBanners, setFailedBanners] = useState<Record<string | number, boolean>>({});
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -165,6 +163,49 @@ export default function HomeView({
     [adminProducts],
   );
   const shows = (items: unknown[]) => shelvesLoading || items.length > 0;
+
+  /*
+    The cartridge shelf's cards, built once per catalogue.
+
+    This mapping was inline in the JSX, so every render of the home page —
+    each tap on a cartridge, each catalogue answer — rebuilt two thousand
+    card objects with an artwork lookup each, and handed the strip a new
+    list, so none of its (memoised) cartridges could skip re-rendering.
+  */
+  const cartridgeCards = useMemo(
+    () =>
+      cartridgeGames.map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        title: p.titleEn || p.english_name || p.title || "Game",
+        price: p.price ?? 0,
+        image: getNintendoMediaUrl(p, "square-card"),
+        source: p,
+        subtitle: p.developer || p.publisher || "Nintendo Switch",
+        rating: p.metacriticRating ?? null,
+        platform: p.platform,
+      })),
+    [cartridgeGames],
+  );
+
+  /*
+    Stable for the same reason: a new function on every render made every
+    cartridge on the shelf re-render on every tap. The latest click state and
+    navigation callback are read through refs, so behaviour is unchanged.
+  */
+  const clickedCartridgeRef = useRef(clickedCartridgeId);
+  clickedCartridgeRef.current = clickedCartridgeId;
+  const onGameClickRef = useRef(onGameClick);
+  onGameClickRef.current = onGameClick;
+  const selectCartridge = useCallback((game: any) => {
+    if (clickedCartridgeRef.current != null) return;
+    clickedCartridgeRef.current = game.id;
+    setClickedCartridgeId(game.id);
+    setTimeout(() => {
+      onGameClickRef.current(game, true);
+    }, 400);
+    setTimeout(() => setClickedCartridgeId(null), 6000);
+  }, []);
 
   /*
     The admin's own category shelves, built once per catalogue.
@@ -264,17 +305,6 @@ export default function HomeView({
       if (b?.imageUrl) preloadImage(b.imageUrl, { width: 1400 });
     });
   }, [adminProducts, activeBanners]);
-
-  /* A drawn slide stays up long enough for its animation to land. */
-  const currentIsPromo = isPromoSlide(activeBanners[currentBannerIndex]);
-  useEffect(() => {
-    if (activeBanners.length <= 1) return;
-    const timer = setTimeout(
-      () => setCurrentBannerIndex((prev) => (prev + 1) % activeBanners.length),
-      currentIsPromo ? PROMO_SLIDE_MS : 5000,
-    );
-    return () => clearTimeout(timer);
-  }, [activeBanners.length, currentBannerIndex, currentIsPromo]);
 
   /*
     Real covers for the drawn slides, which keep changing them: a pool of
@@ -376,112 +406,14 @@ export default function HomeView({
 
       {/* Hero Banner Section */}
       <SectionErrorBoundary sectionName="HeroBanner" fallback={defaultHeroFallback}>
-        <div className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[270px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
-          {!isClient || (isPending && !hasProducts) ? (
-            <div className="w-full h-full bg-[var(--surface)] animate-pulse animate-skeleton-shimmer" />
-          ) : activeBanners.length > 0 ? (
-            <div
-              className="w-full h-full relative"
-              style={{
-                backgroundColor: activeBanners[currentBannerIndex]?.bgColor || "transparent",
-              }}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {(() => {
-                  const banner = activeBanners[currentBannerIndex];
-                  if (!banner) return defaultHeroFallback;
-                  const isImgFailed = failedBanners[banner.id];
-
-                  return (
-                    <m.div
-                      key={banner.id}
-                      className="absolute inset-0 cursor-pointer"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.4, ease: "easeInOut" }}
-                      onClick={() => {
-                        if (isPromoSlide(banner)) {
-                          void navigate({ to: banner.to });
-                          return;
-                        }
-                        if (banner.targetUrl) {
-                          try {
-                            const opened = window.open(
-                              banner.targetUrl,
-                              "_blank",
-                              "noopener,noreferrer",
-                            );
-                            if (!opened) {
-                              window.location.href = banner.targetUrl;
-                            }
-                          } catch (err) {
-                            console.warn("Frame blocked window.open:", err);
-                          }
-                        } else {
-                          onGameClick({ title: "Banner", id: banner.id }, false);
-                        }
-                      }}
-                    >
-                      {isPromoSlide(banner) ? (
-                        <PromoSlideView
-                          slide={banner}
-                          repeat={promotions.buy3get1.repeat}
-                          covers={promoCovers}
-                        />
-                      ) : banner.imageUrl && !isImgFailed ? (
-                        <img
-                          src={cdnImage(banner.imageUrl, { width: 1400 })}
-                          alt="Hero"
-                          className="w-full h-full object-cover"
-                          decoding="async"
-                          loading="eager"
-                          fetchPriority={currentBannerIndex === 0 ? "high" : "auto"}
-                          onError={() => {
-                            setFailedBanners((prev) => ({ ...prev, [banner.id]: true }));
-                          }}
-                          style={{
-                            transform: `translate(${banner.posX || 0}px, ${banner.posY || 0}px) scale(${banner.scale || 1})`,
-                          }}
-                        />
-                      ) : banner.title || banner.subtitle ? (
-                        <div className="w-full h-full flex flex-col justify-center items-center text-center p-6 bg-gradient-to-br from-[#E60012] to-[#80000A] text-white">
-                          {banner.title && (
-                            <h2 className="text-white text-2xl sm:text-3xl font-black mb-2">
-                              {banner.title}
-                            </h2>
-                          )}
-                          {banner.subtitle && (
-                            <p className="text-white/80 text-base sm:text-lg">{banner.subtitle}</p>
-                          )}
-                        </div>
-                      ) : (
-                        defaultHeroFallback
-                      )}
-                    </m.div>
-                  );
-                })()}
-              </AnimatePresence>
-
-              {activeBanners.length > 1 && (
-                <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 flex gap-1.5 flex-row-reverse z-10">
-                  {activeBanners.map((_, idx) => (
-                    <button
-                      key={idx}
-                      className={`h-1.5 rounded-full transition-all ${currentBannerIndex === idx ? "w-5 bg-white shadow" : "w-1.5 bg-white/40"}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentBannerIndex(idx);
-                      }}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-          ) : (
-            defaultHeroFallback
-          )}
-        </div>
+        <HomeHero
+          banners={activeBanners}
+          showSkeleton={!isClient || (isPending && !hasProducts)}
+          fallback={defaultHeroFallback}
+          promoRepeat={promotions.buy3get1.repeat}
+          promoCovers={promoCovers}
+          onGameClick={onGameClick}
+        />
       </SectionErrorBoundary>
 
       {/* Main Content Area */}
@@ -557,26 +489,9 @@ export default function HomeView({
                     placeholder in this square window, and it belongs behind
                     the ones that fill it.
                   */
-                    games={cartridgeGames.map((p) => ({
-                      id: p.id,
-                      slug: p.slug,
-                      title: p.titleEn || p.english_name || p.title || "Game",
-                      price: p.price ?? 0,
-                      image: getNintendoMediaUrl(p, "square-card"),
-                      source: p,
-                      subtitle: p.developer || p.publisher || "Nintendo Switch",
-                      rating: p.metacriticRating ?? null,
-                      platform: p.platform,
-                    }))}
+                    games={cartridgeCards}
                     clickedId={clickedCartridgeId}
-                    onSelect={(game: any) => {
-                      if (clickedCartridgeId != null) return;
-                      setClickedCartridgeId(game.id);
-                      setTimeout(() => {
-                        onGameClick(game, true);
-                      }, 400);
-                      setTimeout(() => setClickedCartridgeId(null), 6000);
-                    }}
+                    onSelect={selectCartridge}
                   />
                 </LazySection>
 
@@ -826,5 +741,154 @@ export default function HomeView({
         </SectionErrorBoundary>
       </div>
     </m.div>
+  );
+}
+
+/**
+ * The hero slideshow, in a component of its own.
+ *
+ * Its slide index used to be HomeView state, so every slide change — every
+ * few seconds, for as long as the home page is open — re-rendered the whole
+ * home page: every shelf, every strip, and the inline remapping of the
+ * cartridge shelf's two thousand games. Here a slide change re-renders the
+ * slide and nothing else. Markup and timings are unchanged.
+ */
+function HomeHero({
+  banners,
+  showSkeleton,
+  fallback,
+  promoRepeat,
+  promoCovers,
+  onGameClick,
+}: {
+  banners: any[];
+  showSkeleton: boolean;
+  fallback: React.ReactNode;
+  promoRepeat: boolean;
+  promoCovers: string[];
+  onGameClick: (game: any, withTransition?: boolean) => void;
+}) {
+  const navigate = useNavigate();
+  const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
+  const [failedBanners, setFailedBanners] = useState<Record<string | number, boolean>>({});
+
+  /* A drawn slide stays up long enough for its animation to land. */
+  const currentIsPromo = isPromoSlide(banners[currentBannerIndex]);
+  useEffect(() => {
+    if (banners.length <= 1) return;
+    const timer = setTimeout(
+      () => setCurrentBannerIndex((prev) => (prev + 1) % banners.length),
+      currentIsPromo ? PROMO_SLIDE_MS : 5000,
+    );
+    return () => clearTimeout(timer);
+  }, [banners.length, currentBannerIndex, currentIsPromo]);
+
+  return (
+    <div className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[270px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
+      {showSkeleton ? (
+        <div className="w-full h-full bg-[var(--surface)] animate-pulse animate-skeleton-shimmer" />
+      ) : banners.length > 0 ? (
+        <div
+          className="w-full h-full relative"
+          style={{
+            backgroundColor: banners[currentBannerIndex]?.bgColor || "transparent",
+          }}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {(() => {
+              const banner = banners[currentBannerIndex];
+              if (!banner) return fallback;
+              const isImgFailed = failedBanners[banner.id];
+
+              return (
+                <m.div
+                  key={banner.id}
+                  className="absolute inset-0 cursor-pointer"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, ease: "easeInOut" }}
+                  onClick={() => {
+                    if (isPromoSlide(banner)) {
+                      void navigate({ to: banner.to });
+                      return;
+                    }
+                    if (banner.targetUrl) {
+                      try {
+                        const opened = window.open(
+                          banner.targetUrl,
+                          "_blank",
+                          "noopener,noreferrer",
+                        );
+                        if (!opened) {
+                          window.location.href = banner.targetUrl;
+                        }
+                      } catch (err) {
+                        console.warn("Frame blocked window.open:", err);
+                      }
+                    } else {
+                      onGameClick({ title: "Banner", id: banner.id }, false);
+                    }
+                  }}
+                >
+                  {isPromoSlide(banner) ? (
+                    <PromoSlideView
+                      slide={banner}
+                      repeat={promoRepeat}
+                      covers={promoCovers}
+                    />
+                  ) : banner.imageUrl && !isImgFailed ? (
+                    <img
+                      src={cdnImage(banner.imageUrl, { width: 1400 })}
+                      alt="Hero"
+                      className="w-full h-full object-cover"
+                      decoding="async"
+                      loading="eager"
+                      fetchPriority={currentBannerIndex === 0 ? "high" : "auto"}
+                      onError={() => {
+                        setFailedBanners((prev) => ({ ...prev, [banner.id]: true }));
+                      }}
+                      style={{
+                        transform: `translate(${banner.posX || 0}px, ${banner.posY || 0}px) scale(${banner.scale || 1})`,
+                      }}
+                    />
+                  ) : banner.title || banner.subtitle ? (
+                    <div className="w-full h-full flex flex-col justify-center items-center text-center p-6 bg-gradient-to-br from-[#E60012] to-[#80000A] text-white">
+                      {banner.title && (
+                        <h2 className="text-white text-2xl sm:text-3xl font-black mb-2">
+                          {banner.title}
+                        </h2>
+                      )}
+                      {banner.subtitle && (
+                        <p className="text-white/80 text-base sm:text-lg">{banner.subtitle}</p>
+                      )}
+                    </div>
+                  ) : (
+                    fallback
+                  )}
+                </m.div>
+              );
+            })()}
+          </AnimatePresence>
+
+          {banners.length > 1 && (
+            <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 flex gap-1.5 flex-row-reverse z-10">
+              {banners.map((_, idx) => (
+                <button
+                  key={idx}
+                  className={`h-1.5 rounded-full transition-all ${currentBannerIndex === idx ? "w-5 bg-white shadow" : "w-1.5 bg-white/40"}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentBannerIndex(idx);
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        fallback
+      )}
+    </div>
   );
 }

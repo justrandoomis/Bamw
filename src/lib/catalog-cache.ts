@@ -106,8 +106,23 @@ export function writeCatalogSnapshot<T = unknown>(data: T, version: number): voi
   }
 }
 
+/*
+  How many times the snapshot has been dropped in this page's life.
+
+  The catalogue hook skips re-writing a snapshot for a response it has already
+  parsed and saved (same ETag). A clear in between — signing out — would leave
+  nothing on the device until the catalogue next changed, so the hook compares
+  this count too.
+*/
+let snapshotClears = 0;
+
+export function catalogSnapshotClears(): number {
+  return snapshotClears;
+}
+
 /** Drops the snapshot without touching anything else in storage. */
 export function clearCatalogSnapshot(): void {
+  snapshotClears += 1;
   const store = safeLocal();
   if (!store) return;
   try {

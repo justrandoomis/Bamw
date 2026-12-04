@@ -460,8 +460,14 @@ function CategoryPage() {
           chosen segment raised out of it), the order, and the genres.
         */}
         {showToolbar ? (
+          /*
+            No blur on phones. A sticky bar that blurs what scrolls beneath it
+            re-blurs a grid of game covers on every scroll frame — the same
+            cost the bottom dock dropped on phones. Phones get the bar a shade
+            more opaque instead; wider screens keep the frosted glass.
+          */
           <div className="sticky top-[var(--header-h)] z-30 px-3 pt-3 sm:px-4">
-            <div className="mx-auto max-w-7xl rounded-[22px] border border-[var(--clay-rim)] bg-[var(--page)]/85 p-2 shadow-md backdrop-blur-xl">
+            <div className="mx-auto max-w-7xl rounded-[22px] border border-[var(--clay-rim)] bg-[var(--page)]/95 p-2 shadow-md md:bg-[var(--page)]/85 md:backdrop-blur-xl">
               <div className="flex items-center gap-2">
                 {isNintendoGames ? (
                   <div

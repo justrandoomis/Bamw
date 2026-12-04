@@ -199,6 +199,44 @@ export function matchQuality(token: QueryToken, field: IndexedField): number {
   return 0;
 }
 
+/*
+  Remembered answers for the pure text functions an index is built from.
+
+  A catalogue repeats itself: the same developer, publisher, genre, platform
+  and section words sit on hundreds of products, and titles share «the»,
+  «of», «mario», «deluxe», «edition». Folding, stemming and transliterating
+  each occurrence again was most of the ~150 ms (desktop; several times that
+  on a phone) it took to index the 2,183-product catalogue — paid the first
+  time anybody focused the search box. Every function cached here is pure, so
+  a remembered answer is the same answer.
+
+  Bounded so a long session of admin edits cannot grow it without limit.
+*/
+const MEMO_LIMIT = 50_000;
+const memoTables = new WeakMap<(value: string) => string, Map<string, string>>();
+
+function memoised(fn: (value: string) => string): (value: string) => string {
+  let table = memoTables.get(fn);
+  if (!table) {
+    table = new Map();
+    memoTables.set(fn, table);
+  }
+  const cache = table;
+  return (value: string) => {
+    let out = cache.get(value);
+    if (out === undefined) {
+      if (cache.size >= MEMO_LIMIT) cache.clear();
+      out = fn(value);
+      cache.set(value, out);
+    }
+    return out;
+  };
+}
+
+const stemOf = memoised(stem);
+const phoneticOf = memoised(phoneticKey);
+const skeletonOf = memoised(consonantSkeleton);
+
 /** Index one field's values, folded and pre-stemmed so scoring stays cheap. */
 export function buildField(
   values: readonly string[],
@@ -206,9 +244,11 @@ export function buildField(
   fold: (value: string) => string,
   squashOne: (value: string) => string,
 ): IndexedField {
+  const foldOne = memoised(fold);
+  const squashOneMemo = memoised(squashOne);
   const tokens: string[] = [];
   for (const value of values) {
-    const normalized = fold(value);
+    const normalized = foldOne(value);
     if (!normalized) continue;
     tokens.push(...normalized.split(" "));
   }
@@ -223,10 +263,10 @@ export function buildField(
   const unique = [...new Set(tokens)];
   return {
     tokens,
-    stems: tokens.map(stem),
-    squashed: values.map(squashOne).join(" "),
-    phonetics: unique.map(phoneticKey).filter(Boolean),
-    skeletons: [...new Set(unique.map(consonantSkeleton).filter(Boolean))],
+    stems: tokens.map(stemOf),
+    squashed: values.map(squashOneMemo).join(" "),
+    phonetics: unique.map(phoneticOf).filter(Boolean),
+    skeletons: [...new Set(unique.map(skeletonOf).filter(Boolean))],
     weight,
   };
 }

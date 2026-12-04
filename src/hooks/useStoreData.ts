@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 import {
+  catalogSnapshotClears,
   clearCatalogSnapshot,
   readCatalogSnapshot,
   rememberCatalogVersion,
@@ -87,6 +88,27 @@ function mayKeepOnDevice(response: Response): boolean {
 // In-flight fetch deduplicator
 let inFlightFetch: Promise<StoreData> | null = null;
 
+/*
+  The last catalogue this page parsed, and the ETag it was served under.
+
+  Every revalidation — a route mount after fifteen seconds, a return to the
+  tab — re-read the whole catalogue (about 3–4 MB for 2,183 products) even
+  when the server, or the browser's own HTTP cache, answered 304: `fetch`
+  hands a revalidated response back as a 200 with the cached body, and
+  `res.json()` parsed it again on the main thread. Then React Query walked
+  the new tree against the old one to discover nothing had changed, and
+  `saveCachedStoreData` serialised it all into `localStorage` once more.
+  Measured on a desktop: ~9 ms to parse, ~20 ms to compare, ~9 ms to
+  serialise — several times that on the phones this shop sells to, and
+  landing right as a tapped page was mounting.
+
+  The ETag is built from everything the body depends on (catalogue revision,
+  payload shape, viewer role, deals, build), so an identical ETag means the
+  identical catalogue. Handing back the very object already in the cache makes
+  the comparison free and leaves every memo keyed on it intact.
+*/
+let lastParsed: { etag: string; data: StoreData; clears: number } | null = null;
+
 async function fetchStoreData(): Promise<StoreData> {
   if (inFlightFetch) return inFlightFetch;
 
@@ -118,11 +140,24 @@ async function fetchStoreData(): Promise<StoreData> {
       const catalogVersion = Number(res.headers.get("x-catalog-version") || 0) || 0;
       rememberCatalogVersion(catalogVersion);
 
+      const etag = res.headers.get("etag") || "";
+      if (etag && lastParsed && lastParsed.etag === etag) {
+        // The same catalogue we already hold: do not read the body at all.
+        void res.body?.cancel().catch(() => undefined);
+        if (mayKeepOnDevice(res) && lastParsed.clears !== catalogSnapshotClears()) {
+          // The device snapshot was dropped since (sign-out): put it back.
+          saveCachedStoreData(lastParsed.data, catalogVersion);
+          lastParsed = { ...lastParsed, clears: catalogSnapshotClears() };
+        }
+        return lastParsed.data;
+      }
+
       const json = (await res.json()) as StoreData;
       if (json && Array.isArray(json.products) && json.products.length > 0) {
         console.log(
           `[HOME_REFRESH_SUCCESS] reqId=${reqId} duration=${elapsed}ms count=${json.products.length} catalog=${catalogVersion}`,
         );
+        lastParsed = etag ? { etag, data: json, clears: catalogSnapshotClears() } : null;
         if (mayKeepOnDevice(res)) {
           saveCachedStoreData(json, catalogVersion);
         } else {
