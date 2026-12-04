@@ -229,6 +229,7 @@ function GamesPage() {
                         animate={false}
                         clicked={clickedId === game.id}
                         onSelect={openGame}
+                        titleAs="h2"
                       />
                     </StaggerItem>
                   ))}

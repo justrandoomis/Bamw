@@ -48,7 +48,9 @@ function PolicyPage() {
   return (
     <div className="min-h-screen bg-background">
       <PageHeader />
-      <PolicyView policy={policy} />
+      <main>
+        <PolicyView policy={policy} />
+      </main>
     </div>
   );
 }

@@ -26,6 +26,8 @@ interface BundleCardProps {
   products: Product[];
   layout?: "compact" | "grid" | "featured";
   onSelect?: () => void;
+  /** The title's heading level: `h3` under a shelf heading, `h2` right under a page's `h1`. */
+  titleAs?: "h2" | "h3";
 }
 
 /*
@@ -53,12 +55,18 @@ const ART_CHIP =
 
 /* The saving, in the shop's green, shaded like a filled button. */
 const SAVING_CHIP =
-  "clay-btn inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-emerald-600 px-2.5 text-[11.5px] font-black text-white";
+  "clay-btn inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-emerald-700 px-2.5 text-[11.5px] font-black text-white";
 
 const gameName = (game: Product) =>
   String(game.titleEn || (game as any).english_name || game.title || "");
 
-export function BundleCard({ bundle, products, layout = "grid", onSelect }: BundleCardProps) {
+export function BundleCard({
+  bundle,
+  products,
+  layout = "grid",
+  onSelect,
+  titleAs: Title = "h3",
+}: BundleCardProps) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -268,9 +276,9 @@ export function BundleCard({ bundle, products, layout = "grid", onSelect }: Bund
               {bundle.badge}
             </p>
           ) : null}
-          <h3 className="text-[14px] font-black leading-snug tracking-[-0.01em] text-foreground">
+          <Title className="text-[14px] font-black leading-snug tracking-[-0.01em] text-foreground">
             {openButton("block truncate")}
-          </h3>
+          </Title>
           {gameNames.length > 0 || bundle.description ? (
             <p
               dir="auto"
@@ -381,9 +389,9 @@ export function BundleCard({ bundle, products, layout = "grid", onSelect }: Bund
             <span className="truncate">{bundle.badge}</span>
           </p>
         ) : null}
-        <h3 className="text-[18px] font-black leading-snug tracking-[-0.02em] text-foreground">
+        <Title className="text-[18px] font-black leading-snug tracking-[-0.02em] text-foreground">
           {openButton("line-clamp-2")}
-        </h3>
+        </Title>
         {bundle.description ? (
           <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
             {bundle.description}

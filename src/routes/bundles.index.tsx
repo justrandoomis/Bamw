@@ -299,6 +299,7 @@ function BundlesIndexPage() {
                     bundle={bundle}
                     products={products}
                     layout="grid"
+                    titleAs="h2"
                     onSelect={() =>
                       void navigate({ to: "/bundles/$bundleId", params: { bundleId: bundle.id } })
                     }

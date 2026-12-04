@@ -75,7 +75,9 @@ function FaqPage() {
   return (
     <div className="min-h-screen bg-background">
       <PageHeader />
-      <FaqView categories={categories} items={items} />
+      <main>
+        <FaqView categories={categories} items={items} />
+      </main>
     </div>
   );
 }

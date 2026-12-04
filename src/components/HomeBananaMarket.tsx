@@ -90,7 +90,9 @@ export function HomeBananaMarket() {
                 <span
                   dir="ltr"
                   className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-black tabular-nums ${
-                    down ? "bg-rind/15 text-rind" : "bg-leaf/15 text-leaf"
+                    down
+                      ? "bg-rind/15 text-[#a3432f] dark:text-rind"
+                      : "bg-leaf/15 text-[#356c4c] dark:text-leaf"
                   }`}
                 >
                   {down ? (
@@ -172,6 +174,7 @@ export function HomeBananaMarket() {
               className="flex shrink-0 items-center gap-1 rounded-full border border-leaf/30 bg-leaf/10 px-3 py-1.5 text-[11px] font-black text-foreground transition-colors hover:bg-leaf/20"
             >
               {t("عرض الكل")}
+              <span className="sr-only"> — {t("جوائز الاستبدال")}</span>
               <ArrowLeft className="h-3 w-3" aria-hidden="true" />
             </Link>
           </div>

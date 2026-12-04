@@ -44,6 +44,7 @@ function Cartridge({
   index = 0,
   animate = true,
   priority = false,
+  titleAs: Title = "h4",
 }: {
   game: CartridgeGame;
   clicked?: boolean;
@@ -58,6 +59,8 @@ function Cartridge({
    * image, its LCP candidate, was explicitly queued behind everything else.
    */
   priority?: boolean;
+  /** The title's heading level: `h4` on the home shelf, `h2` in the games page grid. */
+  titleAs?: "h2" | "h4";
 }) {
   const isSwitch2 = game.platform === "switch2";
   const rating =
@@ -98,6 +101,16 @@ function Cartridge({
     onSelect(game);
   };
 
+  /*
+    The card opens the game, so a keyboard has to be able to reach it and open
+    it too: Tab lands on it and Enter opens it, the way a link does.
+  */
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter" || clicked) return;
+    e.preventDefault();
+    onSelect(game);
+  };
+
   return (
     <m.div
       dir="ltr"
@@ -120,6 +133,9 @@ function Cartridge({
         if (start.current) start.current.moved = true;
       }}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role="link"
+      tabIndex={0}
       className={`w-[115px] min-w-[115px] h-[196px] rounded-[14px] p-[5px] pb-[18px] shadow-xl snap-start group flex flex-col relative shrink-0 border-[1.5px] ${
         clicked ? "cursor-wait" : "cursor-pointer"
       } ${
@@ -216,20 +232,20 @@ function Cartridge({
           />
         </div>
         <div className="px-2 py-1.5 shrink-0 h-[64px] flex flex-col justify-between bg-[var(--cart-shell)]">
-          <h4
+          <Title
             className="text-white text-[9px] font-semibold leading-[1.2] line-clamp-3 break-words"
             dir="ltr"
             title={game.titleEn || game.english_name || game.title}
           >
             {game.titleEn || game.english_name || game.title}
-          </h4>
+          </Title>
           <div className="flex justify-between items-end gap-1">
             <p className="text-[#a0a0a0] text-[8px] truncate min-w-0" dir="ltr">
               {game.subtitle}
             </p>
             {rating && (
               <span
-                className="shrink-0 text-[8px] font-bold bg-[#f5c518] text-foreground rounded-[3px] px-[3px] leading-[13px]"
+                className="shrink-0 text-[8px] font-bold bg-[#f5c518] text-[var(--banana-ink)] rounded-[3px] px-[3px] leading-[13px]"
                 dir="ltr"
                 title="Metacritic"
               >

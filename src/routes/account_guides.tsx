@@ -72,7 +72,9 @@ function GuidesPage() {
   return (
     <div className="min-h-screen bg-background">
       <PageHeader />
-      <GuidesView guides={guides} />
+      <main>
+        <GuidesView guides={guides} />
+      </main>
     </div>
   );
 }

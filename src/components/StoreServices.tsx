@@ -158,7 +158,7 @@ export function StoreServices() {
                 <img
                   src={service.image}
                   alt={service.title}
-                  className="w-full h-full object-fill transition-transform duration-300"
+                  className="w-full h-full object-contain transition-transform duration-300"
                   loading="lazy"
                   decoding="async"
                   width={320}
@@ -227,7 +227,7 @@ export function StoreServices() {
                 whileHover={{ y: -6, scale: 1.02 }}
                 className={className}
               >
-                <Link to={linkTo as any} className="absolute inset-0 z-30" />
+                <Link to={linkTo as any} aria-label={service.title} className="absolute inset-0 z-30" />
                 {cardContent}
               </m.div>
             );

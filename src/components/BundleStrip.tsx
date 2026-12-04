@@ -36,9 +36,9 @@ export function BundleStrip({ bundles, products, onSelectBundle }: BundleStripPr
         <Link
           to="/bundles"
           onClick={() => playSound("switch_click", 0.7)}
-          className="-my-2 inline-flex min-h-11 shrink-0 items-center px-2 py-1 text-sm font-bold text-orange-500 transition-colors hover:text-orange-600"
+          className="-my-2 inline-flex min-h-11 shrink-0 items-center px-2 py-1 text-sm font-bold text-orange-700 transition-colors hover:text-orange-800 dark:text-orange-500 dark:hover:text-orange-400"
         >
-          عرض الكل
+          عرض الكل<span className="sr-only"> — حزم الحسابات</span>
         </Link>
       </div>
 

@@ -40,11 +40,12 @@ function SupportComponent() {
   return (
     <div className="min-h-screen bg-background pb-24" dir={dir}>
       <PageHeader />
+      <main>
       {/* Hero Section */}
       <div className="relative pt-12 pb-20 px-4">
         <div className="absolute top-0 left-0 w-full h-full bg-primary/5 -skew-y-3 origin-top-left -z-10" />
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-bold mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-[var(--brand-red-deep)] text-sm font-bold mb-6">
             <LifeBuoy className="w-4 h-4" />
             {getLocalized(support, "hero_title")}
           </div>
@@ -65,7 +66,7 @@ function SupportComponent() {
             className="group bg-primary text-primary-foreground rounded-3xl p-8 shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all"
           >
             <MessageCircle className="w-10 h-10 mb-4 opacity-80" />
-            <h3 className="text-xl font-bold mb-2">{t("المحادثة المباشرة")}</h3>
+            <h2 className="text-xl font-bold mb-2">{t("المحادثة المباشرة")}</h2>
             <p className="text-primary-foreground/80 text-sm mb-4">
               {t("تحدث مع أحد وكلائنا الآن للحصول على مساعدة سريعة.")}
             </p>
@@ -76,14 +77,14 @@ function SupportComponent() {
           </a>
           <div className="bg-card border border-border rounded-3xl p-8">
             <Clock className="w-10 h-10 mb-4 text-primary" />
-            <h3 className="text-xl font-bold mb-2">{t("ساعات العمل")}</h3>
+            <h2 className="text-xl font-bold mb-2">{t("ساعات العمل")}</h2>
             <p className="text-muted-foreground text-sm">
               {getLocalized(support, "working_hours")}
             </p>
           </div>
           <div className="bg-card border border-border rounded-3xl p-8">
             <Mail className="w-10 h-10 mb-4 text-primary" />
-            <h3 className="text-xl font-bold mb-2">{t("البريد الإلكتروني")}</h3>
+            <h2 className="text-xl font-bold mb-2">{t("البريد الإلكتروني")}</h2>
             <p className="text-muted-foreground text-sm">{support.email || "support@banan.to"}</p>
           </div>
         </div>
@@ -129,6 +130,7 @@ function SupportComponent() {
           </div>
         </div>
       </div>
+      </main>
     </div>
   );
 }

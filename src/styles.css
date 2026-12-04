@@ -68,7 +68,7 @@
   --color-nin: var(--primary);
   --color-nin-soft: color-mix(in oklab, var(--primary) 82%, white);
   --color-nin-deep: color-mix(in oklab, var(--primary) 82%, black);
-  --color-good: oklch(0.72 0.15 162);
+  --color-good: var(--good);
   --color-warn: oklch(0.82 0.16 85);
   --color-ink-950: color-mix(in oklab, var(--background) 92%, black);
   --color-ink-900: var(--background);
@@ -326,7 +326,8 @@
   --ink: #3e241f;
   --ink-strong: #2c1a15;
   --ink-soft: #4a3b2c;
-  --ink-mute: #8a7b6c;
+  /* Secondary text: #8a7b6c read 3.6:1 on the page; this shade reads 4.8:1 there, 5.3:1 on cards. */
+  --ink-mute: #766758;
   --surface: #f8f5f1;
   --surface-2: #fcfbf9;
   --surface-3: #eae0d5;
@@ -374,6 +375,10 @@
   --gray-2: #d8dbde;
   --gray-3: #9ba4ab;
   --gray-4: #88929a;
+  /* The hub's «good» green. As text it sits on light cream, so it is a shade
+     deep enough to read there (4.9:1 on its own 15% tint); dark packs lift it
+     back to the bright original below. */
+  --good: oklch(0.48 0.12 162);
 }
 
 /* The same four hues on a dark surface: lifted until they carry, never
@@ -387,6 +392,7 @@
   --peel: #f2b53f;
   --leaf: #6dbd8c;
   --rind: #e28a74;
+  --good: oklch(0.72 0.15 162);
 }
 
 /* Dark packs share one recipe: surfaces/ink follow the pack's own palette. */

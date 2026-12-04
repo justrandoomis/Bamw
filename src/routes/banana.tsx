@@ -330,7 +330,9 @@ function BananaMarketPage() {
               <span
                 dir="ltr"
                 className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-black tabular-nums ${
-                  down ? "bg-rind/15 text-rind" : "bg-leaf/15 text-leaf"
+                  down
+                    ? "bg-rind/15 text-[#a3432f] dark:text-rind"
+                    : "bg-leaf/15 text-[#356c4c] dark:text-leaf"
                 }`}
               >
                 {down ? (

@@ -29,8 +29,8 @@ function ChatPage() {
   const navigate = useNavigate();
   const search = Route.useSearch();
   return (
-    <div className="h-screen-dynamic w-full overflow-hidden">
+    <main className="h-screen-dynamic w-full overflow-hidden">
       <ChatView onBack={() => void navigate({ to: "/" })} initialOrderId={search.initialOrderId} />
-    </div>
+    </main>
   );
 }

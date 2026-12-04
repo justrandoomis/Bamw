@@ -330,7 +330,7 @@ export default function GamesDbTitlePage({ slug }: { slug: string }) {
           </div>
         </header>
 
-        <main className="mx-auto max-w-5xl space-y-4 px-4 pt-4">
+        <div className="mx-auto max-w-5xl space-y-4 px-4 pt-4">
           {facts.length > 0 ? (
             <Section title={t("معلومات اللعبة")}>
               {/* Facts as pressed tiles, two to a row even on a phone. */}
@@ -403,7 +403,7 @@ export default function GamesDbTitlePage({ slug }: { slug: string }) {
               </span>
             ) : null}
           </p>
-        </main>
+        </div>
       </div>
     </AppShell>
   );

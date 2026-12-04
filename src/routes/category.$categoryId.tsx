@@ -603,7 +603,7 @@ function CategoryPage() {
                   {visibleProducts.map((p: any, index: number) => (
                     <div key={p.id} className="min-w-0">
                       {isNintendoGames ? (
-                        <NintendoGameCard product={p} priority={index < 6} />
+                        <NintendoGameCard product={p} priority={index < 6} titleAs="h2" />
                       ) : (
                         <ProductCard product={p} imageRole="front-box" />
                       )}

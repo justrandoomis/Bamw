@@ -130,7 +130,7 @@ export function LoginGate({
       <div className="mx-auto mb-3 grid place-items-center w-12 h-12 rounded-2xl bg-primary/10 text-primary">
         <LogIn className="w-6 h-6" aria-hidden="true" />
       </div>
-      <h3 className="font-black text-lg text-foreground">{title}</h3>
+      <h2 className="font-black text-lg text-foreground">{title}</h2>
       <p className="text-sm text-muted-foreground mt-1 mb-4">{description}</p>
       <a
         href={`/auth?redirect=${encodeURIComponent(redirect)}`}

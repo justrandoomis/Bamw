@@ -60,6 +60,7 @@ export function CartridgeStrip({
         heading — «ألعاب نينتندو سويتش» — and a reader that cannot tell them
         apart cannot report on either. The other one is `Nintendo Switch games`.
       */
+      role="group"
       aria-label="Nintendo Switch cartridges"
     >
       {visible.map((game, i) => (
@@ -135,6 +136,7 @@ export function NintendoGameStrip({
     <div
       className="flex w-full max-w-full touch-pan-x snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-4 pb-3 pt-1 no-scrollbar sm:gap-3 sm:px-8"
       dir={direction}
+      role="group"
       aria-label="Nintendo Switch games"
     >
       {visible.map((product, index) => (

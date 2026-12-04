@@ -169,7 +169,8 @@ function ProductPage() {
         <CurrencyProvider>
           <UserProvider>
             <NotificationProvider>
-              <div className="clay-canvas relative min-h-screen text-foreground">
+              {/* The page's one main landmark: this view has no AppShell around it. */}
+              <main className="clay-canvas relative min-h-screen text-foreground">
                 <GameHub
                   game={game}
                   onNavigateGuide={(slug) => {
@@ -216,7 +217,7 @@ function ProductPage() {
                     />
                   </div>
                 )}
-              </div>
+              </main>
             </NotificationProvider>
           </UserProvider>
         </CurrencyProvider>

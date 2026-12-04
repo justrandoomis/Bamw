@@ -443,9 +443,10 @@ export default function HomeView({
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "nintendo_games" }}
-                    className="shrink-0 px-2 py-1 text-sm font-bold text-orange-500 transition-colors hover:text-orange-600"
+                    className="shrink-0 px-2 py-1 text-sm font-bold text-orange-700 transition-colors hover:text-orange-800 dark:text-orange-500 dark:hover:text-orange-400"
                   >
                     {t("common.viewAll")}
+                    <span className="sr-only"> — {t("home.nintendoSwitchGames")}</span>
                   </Link>
                 </div>
 
@@ -518,9 +519,13 @@ export default function HomeView({
                         <Link
                           to="/category/$categoryId"
                           params={{ categoryId: category.id }}
-                          className="text-orange-500 hover:text-orange-600 px-2 py-1 text-sm font-bold transition-colors"
+                          className="text-orange-700 hover:text-orange-800 dark:text-orange-500 dark:hover:text-orange-400 px-2 py-1 text-sm font-bold transition-colors"
                         >
                           {t("common.viewAll")}
+                          <span className="sr-only">
+                            {" — "}
+                            {t(category.title || category.name || "Category")}
+                          </span>
                         </Link>
                       </div>
                       <ProductStrip
@@ -547,9 +552,9 @@ export default function HomeView({
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "hardware" }}
-                    className="text-[#EA8918] text-sm font-bold hover:underline"
+                    className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل
+                    عرض الكل<span className="sr-only"> — أجهزة الهاردوير وملحقاتها</span>
                   </Link>
                 </div>
                 <ProductStrip
@@ -584,9 +589,9 @@ export default function HomeView({
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "amiibo" }}
-                    className="text-[#EA8918] text-sm font-bold hover:underline"
+                    className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل
+                    عرض الكل<span className="sr-only"> — مجسمات amiibo</span>
                   </Link>
                 </div>
                 <ProductStrip
@@ -623,9 +628,9 @@ export default function HomeView({
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "gift-cards" }}
-                    className="text-[#EA8918] text-sm font-bold hover:underline"
+                    className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل
+                    عرض الكل<span className="sr-only"> — كروت التعبئة Nintendo Gift Cards</span>
                   </Link>
                 </div>
                 <ProductStrip
@@ -663,9 +668,9 @@ export default function HomeView({
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "used" }}
-                    className="text-[#EA8918] text-sm font-bold hover:underline"
+                    className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل
+                    عرض الكل<span className="sr-only"> — القطع والألعاب المستخدمة</span>
                   </Link>
                 </div>
                 <ProductStrip
@@ -872,16 +877,23 @@ function HomeHero({
           </AnimatePresence>
 
           {banners.length > 1 && (
-            <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 flex gap-1.5 flex-row-reverse z-10">
+            <div className="absolute bottom-[23px] sm:bottom-[39px] left-1/2 -translate-x-1/2 flex flex-row-reverse z-10">
               {banners.map((_, idx) => (
                 <button
                   key={idx}
-                  className={`h-1.5 rounded-full transition-all ${currentBannerIndex === idx ? "w-5 bg-white shadow" : "w-1.5 bg-white/40"}`}
+                  type="button"
+                  aria-label={`${idx + 1} / ${banners.length}`}
+                  aria-current={currentBannerIndex === idx ? "true" : undefined}
+                  className="flex h-6 items-center px-[9px]"
                   onClick={(e) => {
                     e.stopPropagation();
                     setCurrentBannerIndex(idx);
                   }}
-                />
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all ${currentBannerIndex === idx ? "w-5 bg-white shadow" : "w-1.5 bg-white/40"}`}
+                  />
+                </button>
               ))}
             </div>
           )}

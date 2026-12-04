@@ -441,7 +441,7 @@ function DiscTradePage() {
 
       {/* Hero */}
       {visible("hero") && (
-        <header className="relative overflow-hidden border-b border-border bg-gradient-to-b from-card to-background">
+        <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-card to-background">
           <div
             className="absolute inset-0 opacity-40 pointer-events-none"
             style={{
@@ -474,7 +474,7 @@ function DiscTradePage() {
               {lang === "ar" ? "شروط وسياسة المقايضة المعتمدة" : "Trade-in Terms & Policy"}
             </a>
           </div>
-        </header>
+        </section>
       )}
 
       <main className="max-w-3xl mx-auto px-4 mt-8 space-y-10">

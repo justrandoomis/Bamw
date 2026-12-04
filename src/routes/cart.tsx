@@ -967,7 +967,7 @@ function CartPage() {
           <div className="w-10 h-10"></div>
         </header>
 
-        <main className="flex-1 flex flex-col items-center justify-center px-6 pb-24 text-center">
+        <div className="flex-1 flex flex-col items-center justify-center px-6 pb-24 text-center">
           <div className="w-24 h-24 rounded-3xl bg-muted/60 border border-border/70 flex items-center justify-center text-muted-foreground mb-6 shadow-sm">
             <Package className="w-12 h-12 stroke-[1.5] text-primary/70" />
           </div>
@@ -983,7 +983,7 @@ function CartPage() {
             <Gamepad2 className="w-4 h-4" />
             <span>{tr("ابدأ التسوق وتصفح الألعاب")}</span>
           </button>
-        </main>
+        </div>
       </AppShell>
     );
   }
@@ -1016,7 +1016,7 @@ function CartPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-4 py-4 pb-48 max-w-2xl mx-auto w-full space-y-4" dir="rtl">
+      <div className="flex-1 px-4 py-4 pb-48 max-w-2xl mx-auto w-full space-y-4" dir="rtl">
         {/* Products List Section */}
         <section className="bg-[var(--card)] border border-border rounded-3xl overflow-hidden shadow-xs">
           <div className="px-4 py-3 border-b border-border/60 bg-muted/20 flex items-center justify-between">
@@ -1510,7 +1510,7 @@ function CartPage() {
             <span>{error}</span>
           </div>
         )}
-      </main>
+      </div>
 
       {/* Fixed Checkout Bar — a floating piece of clay, just above the dock. */}
       <footer

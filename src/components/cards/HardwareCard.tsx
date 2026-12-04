@@ -65,12 +65,12 @@ export function HardwareCard({ product }: { product: any }) {
               {model}
             </span>
           ) : null}
-          <h4
+          <h2
             className="line-clamp-2 text-base font-extrabold text-foreground transition-colors group-hover:text-primary"
             title={title} dir="auto"
           >
             {title}
-          </h4>
+          </h2>
 
           {/* Quick Specs Snippet */}
           <div className="mt-2 flex flex-wrap gap-1.5">

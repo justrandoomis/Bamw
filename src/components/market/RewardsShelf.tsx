@@ -233,7 +233,7 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
                     <p className="mt-0.5 text-[11px] font-bold text-muted-foreground">
                       {tr("المخزون")}:{" "}
                       {unlimited(reward.stock) ? (
-                        <span aria-label={tr("غير محدود")}>∞</span>
+                        <span role="img" aria-label={tr("غير محدود")}>∞</span>
                       ) : (
                         <span dir="ltr" className="tabular-nums">
                           {reward.stock.toLocaleString("en-US")}

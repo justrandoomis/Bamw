@@ -14,6 +14,12 @@ export interface NintendoGameCardProps {
   /** Home keeps its existing generic formatter; catalogue cards default to IQD. */
   formatPrice?: (value: number | string) => string;
   className?: string;
+  /**
+   * The title's heading level. A shelf under a section heading keeps `h3`; a
+   * page whose grid sits right under its `h1` passes `h2`, so the outline
+   * never skips a level.
+   */
+  titleAs?: "h2" | "h3";
 }
 
 /**
@@ -26,6 +32,7 @@ function NintendoGameCardBase({
   priority = false,
   formatPrice,
   className = "",
+  titleAs: Title = "h3",
 }: NintendoGameCardProps) {
   const { formatIQDPrice } = useCurrency();
   const slug = getProductSlug(product) || String(product.id || "");
@@ -51,7 +58,6 @@ function NintendoGameCardBase({
     <Link
       to="/product/$productId"
       params={{ productId: slug }}
-      aria-label={`${title} — ${priceText}`}
       className={`group relative flex min-w-0 flex-col rounded-[20px] border border-[var(--clay-rim)] bg-card p-1 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/50 sm:rounded-[22px] sm:p-1.5 ${className}`}
     >
       <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-muted/40 sm:rounded-[17px]">
@@ -60,7 +66,13 @@ function NintendoGameCardBase({
           usage="square-card"
           ratio={null}
           fit="cover"
-          alt={title}
+          /*
+            The link is named by what it shows — the title and price below — so
+            the artwork adds nothing a screen reader should say twice. An
+            aria-label here would replace the visible words with others, which
+            voice control cannot match (WCAG 2.5.3).
+          */
+          alt=""
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           className="h-full w-full"
@@ -86,13 +98,13 @@ function NintendoGameCardBase({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1 px-1.5 pb-1.5 pt-2 sm:gap-1.5 sm:px-2 sm:pb-2">
-        <h3
+        <Title
           className="line-clamp-2 min-h-[2.3em] text-[11.5px] font-bold leading-[1.15] text-foreground sm:text-[13px]"
           dir="auto"
           title={title}
         >
           {title}
-        </h3>
+        </Title>
         <p
           className="mt-auto flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 break-words text-[12px] font-black leading-tight tabular-nums text-foreground sm:text-[13.5px]"
           dir="ltr"

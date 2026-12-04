@@ -105,13 +105,13 @@ export function GameCard({
 
       <div className="flex flex-1 flex-col justify-between gap-2" dir="ltr">
         <div>
-          <h4
+          <h2
             className="line-clamp-2 text-sm font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-base"
             title={title}
             dir="auto"
           >
             {title}
-          </h4>
+          </h2>
           {subtitle ? (
             <p className="mt-0.5 truncate text-xs text-muted-foreground" dir="auto">
               {subtitle}
