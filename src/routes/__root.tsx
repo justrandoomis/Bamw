@@ -11,6 +11,8 @@ import { Suspense, lazy, useEffect, type ReactNode } from "react";
 import { LazyMotion } from "motion/react";
 
 import appCss from "../styles.css?url";
+import cairoArabicFont from "@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url";
+import cairoLatinFont from "@fontsource-variable/cairo/files/cairo-latin-wght-normal.woff2?url";
 import { CurrencyProvider } from "../context/CurrencyContext";
 import ThemeApplier from "../components/ThemeApplier";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -238,6 +240,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      /*
+        The shop's typeface, asked for with the stylesheet rather than after it.
+
+        Product and category pages are drawn on the server now, so their
+        headings paint before the browser has read the stylesheet's
+        @font-face rules and found Cairo. They painted in the fallback face and
+        jumped when Cairo landed (`font-display: swap`): Google PageSpeed
+        measured a 0.19 layout shift on the category heading alone. Arabic
+        and Latin (prices, counts, titles in English) are both on every page;
+        together about 64 KB, cached a year.
+      */
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: cairoArabicFont,
+        crossOrigin: "anonymous" as const,
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: cairoLatinFont,
+        crossOrigin: "anonymous" as const,
       },
       /*
         Warm the TLS handshake for the picture host before the first <img>
