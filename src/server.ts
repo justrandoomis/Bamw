@@ -1,5 +1,6 @@
 import { createStartHandler, defaultStreamHandler } from "@tanstack/react-start/server";
 import { ChatRealtimeDO } from "./lib/chat-realtime.server";
+import { withCriticalCss } from "./lib/critical-css.server";
 import { publishEnv } from "./lib/env.server";
 import { handleQueueBatch, type CloudflareMessageBatch } from "./lib/queue-consumer.server";
 import { withSecurityHeaders } from "./lib/security.server";
@@ -83,9 +84,25 @@ export default {
         only. The value is right and the runtime contract is real; the cast
         says so rather than pretending the bindings are optional.
       */
-      const response = await fetchHandler(request, {
+      let response = await fetchHandler(request, {
         context: { env, ctx } as unknown as { nonce?: string },
       });
+      /*
+        A server-drawn page carries the CSS its first screen needs, and the
+        full stylesheet loads without holding the paint (critical-css.ts). The
+        page is read whole for that: the render has finished before its first
+        byte leaves (measured: first byte and last byte within a millisecond),
+        so nothing that used to stream early is held back. Any fault sends
+        the page as it was drawn, and the variable CRITICAL_CSS=off (set in
+        the dashboard, no deploy) turns it off.
+      */
+      if (env?.CRITICAL_CSS !== "off") {
+        try {
+          response = await withCriticalCss(request, response, env?.ASSETS);
+        } catch (error) {
+          console.warn("critical css: page sent unchanged", error);
+        }
+      }
       /*
         Every page and every API answer leaves with the shop's security
         headers. `withSecurityHeaders` was written for exactly this and never
