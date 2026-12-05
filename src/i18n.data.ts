@@ -26,6 +26,7 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
   },
   "عرض كل النتائج": { en: "See all results", ku: "هەموو ئەنجامەکان ببینە" },
   "لا توجد نتائج": { en: "No results", ku: "هیچ ئەنجامێک نییە" },
+  "هل تقصد": { en: "Did you mean", ku: "مەبەستت ئەمەیە", tr: "Bunu mu demek istediniz" },
   البحث: { en: "Search", ku: "گەڕان" },
   "مسح البحث": { en: "Clear search", ku: "سڕینەوەی گەڕان" },
   "اكتب اسم اللعبة التي تبحث عنها": {

@@ -24,7 +24,12 @@ import { ProductCard } from "@/components/ProductCard";
 import { useI18n } from "@/i18n";
 import { getProductCategory, type CategoryType } from "@/lib/productSection";
 import { filterPurchasable } from "@/lib/purchasable";
-import { catalogueIndex, searchProducts } from "@/lib/search/products";
+import {
+  catalogueIndex,
+  catalogueQuery,
+  searchProducts,
+  suggestSearch,
+} from "@/lib/search/products";
 import { useStoreData } from "@/hooks/useStoreData";
 import { playSound } from "@/utils/audio";
 
@@ -43,7 +48,7 @@ const SUGGESTIONS = ["زيلدا", "ماريو كارت", "بوكيمون", "ب�
 
 export default function SearchResultsPage({ q = "" }: { q?: string }) {
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const [draft, setDraft] = useState(q);
   const [section, setSection] = useState<CategoryType | "all">("all");
@@ -90,6 +95,15 @@ export default function SearchResultsPage({ q = "" }: { q?: string }) {
     [index, q],
   );
 
+  /* «هل تقصد…»: when the shop has nothing for the query, the nearest one it has something for. */
+  const suggestion = useMemo(
+    () =>
+      q.trim() && results.length === 0 && index.length > 0
+        ? suggestSearch(index, q, { limit: 8 })
+        : null,
+    [index, q, results.length],
+  );
+
   const sections = useMemo(() => {
     const counts = new Map<CategoryType, number>();
     for (const row of results) {
@@ -130,7 +144,16 @@ export default function SearchResultsPage({ q = "" }: { q?: string }) {
     same query right here, below the shop's own results, where any of them can
     be asked for. Games only: a filter to gift cards or consoles leaves them out.
   */
-  const catalogue = useNintendoCatalogue({ q: q.trim(), sort: "new" }, { enabled: Boolean(q.trim()) });
+  /*
+    Nintendo's index matches every word exactly, so a typo there finds
+    nothing: the shop's own words correct it first («zelad» → «zelda»). Asked
+    once the catalogue is in hand, so a corrected query is not fetched twice.
+  */
+  const catalogueQ = useMemo(() => (q.trim() ? catalogueQuery(index, q.trim()) : ""), [index, q]);
+  const catalogue = useNintendoCatalogue(
+    { q: catalogueQ, sort: "new" },
+    { enabled: Boolean(q.trim()) && (!isPending || products.length > 0) },
+  );
   const showCatalogue = Boolean(q.trim()) && (section === "all" || section === "game");
   const catalogueFound = showCatalogue && catalogue.total > 0;
   const catalogueWaiting = showCatalogue && catalogue.isPending;
@@ -221,11 +244,36 @@ export default function SearchResultsPage({ q = "" }: { q?: string }) {
             </div>
           )}
 
+          {suggestion && results.length === 0 ? (
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => askFor(suggestion.query)}
+                className="text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("هل تقصد")}{" "}
+                <span className="text-foreground underline underline-offset-4" dir="auto">
+                  «{suggestion.query}»
+                </span>
+                {lang === "ar" || lang === "ku" ? "؟" : "?"}
+              </button>
+              <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
+                {suggestion.results.map((row) => (
+                  <ProductCard
+                    key={String(row.product["id"])}
+                    product={row.product}
+                    imageRole="front-box"
+                  />
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           {isPending && products.length === 0 ? (
             <div className="flex justify-center py-24">
               <div className="h-10 w-10 animate-spin rounded-full border-4 border-border border-t-red-500" />
             </div>
-          ) : shown.length > 0 || catalogueFound || catalogueWaiting ? (
+          ) : shown.length > 0 || catalogueFound || catalogueWaiting || suggestion ? (
             <>
               {shown.length > 0 ? (
                 <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
