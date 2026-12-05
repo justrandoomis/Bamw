@@ -305,6 +305,12 @@ export function Hero() {
                     <SmartImage
                       src={cdnImage(image.thumbUrl ?? image.url, { width: 160 })}
                       sizes="48px"
+                      /*
+                        48 px stills beside the art: on the first screen, so
+                        the browser raised them to «high» next to the header
+                        wash, the page's largest paint.
+                      */
+                      fetchPriority="low"
                       alt=""
                       wrapperClassName="h-full w-full"
                       className="h-full w-full object-cover"

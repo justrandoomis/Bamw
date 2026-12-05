@@ -30,6 +30,12 @@ export interface NintendoGameCardProps {
   priority?: boolean;
   /** Asked for from the HTML rather than when scrolled near; defaults to `priority`. */
   eager?: boolean;
+  /**
+   * Asked for at low priority even on the first screen: something else on the
+   * page (the category header's picture) is its largest paint, and a card
+   * the browser raised to «high» only shared the line with it.
+   */
+  quiet?: boolean;
   /** Home keeps its existing generic formatter; catalogue cards default to IQD. */
   formatPrice?: (value: number | string) => string;
   className?: string;
@@ -50,6 +56,7 @@ function NintendoGameCardBase({
   product,
   priority = false,
   eager = priority,
+  quiet = false,
   formatPrice,
   className = "",
   titleAs: Title = "h3",
@@ -94,7 +101,7 @@ function NintendoGameCardBase({
           */
           alt=""
           loading={priority || eager ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : "auto"}
+          fetchPriority={priority ? "high" : quiet ? "low" : "auto"}
           sizes={CARD_ART_SIZES}
           className="h-full w-full"
           imgClassName="transition-transform duration-500 ease-[var(--clay-ease)] group-hover:scale-[1.04]"
