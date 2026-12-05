@@ -44,6 +44,8 @@ function withoutComments(source: string): string {
 /** A plain string argument, `"…"` or a template with nothing interpolated, alone in the call. */
 const LITERAL = /("(?:[^"\\\n]|\\.)*"|`(?:[^`\\$]|\\.)*`)\s*,?\s*\)/.source;
 const TR_CALL = new RegExp(/\btr\(\s*/.source + LITERAL, "g");
+/** `trCount(n, "…")`: the unit after a number. */
+const TR_COUNT_CALL = new RegExp(/\btrCount\([^"`\n]*?,\s*/.source + LITERAL, "g");
 const T_CALL = new RegExp(/(?<![\w.$])t\(\s*/.source + LITERAL, "g");
 
 /** `useI18n` imported from `src/i18n` — the game hub has a store of the same name. */
@@ -75,7 +77,7 @@ function literalKeys(): { file: string; key: string; via: "tr" | "t" }[] {
     const raw = readFileSync(file, "utf8");
     const source = withoutComments(raw);
     const name = relative(SRC, file).replace(/\\/g, "/");
-    const viaTr = [...source.matchAll(TR_CALL)].map((m) => ({
+    const viaTr = [...source.matchAll(TR_CALL), ...source.matchAll(TR_COUNT_CALL)].map((m) => ({
       file: name,
       key: decode(m[1]!),
       via: "tr" as const,

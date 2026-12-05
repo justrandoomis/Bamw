@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Gift, Ticket } from "lucide-react";
 
 import { api } from "@/lib/api";
-import { tr } from "@/i18n";
+import { tr, trCount } from "@/i18n";
 
 /**
  * «قسم الألعاب» — win a game, and the tickets that let you try.
@@ -71,7 +71,7 @@ export function HomeGameZone() {
             </p>
             {poolSize > 0 ? (
               <p className="text-[11.5px] font-bold text-muted-foreground">
-                {poolSize.toLocaleString()} {tr("لعبة في العجلة الآن")}
+                {poolSize.toLocaleString()} {trCount(poolSize, "لعبة في العجلة الآن")}
               </p>
             ) : null}
           </div>
@@ -80,7 +80,7 @@ export function HomeGameZone() {
             <div className="flex items-center gap-1.5 rounded-2xl border border-border bg-background px-3 py-2">
               <Ticket className="h-4 w-4 text-amber-500" />
               <span className="text-sm font-black text-foreground">{tickets}</span>
-              <span className="text-[11px] font-bold text-muted-foreground">{tr("تذكرة")}</span>
+              <span className="text-[11px] font-bold text-muted-foreground">{trCount(tickets, "تذكرة")}</span>
             </div>
             <Link
               to="/wheel"

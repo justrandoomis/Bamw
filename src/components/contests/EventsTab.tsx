@@ -3,7 +3,7 @@ import { ChevronLeft, Gift, KeyRound, Loader2, Ticket, Trophy, Users } from "luc
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { tr, useI18n } from "@/i18n";
+import { tr, trCount, useI18n } from "@/i18n";
 import { useAuth } from "@/hooks/useAuth";
 import { useContests } from "@/hooks/useContests";
 import { useRoulette, type RoulettePrizeData } from "@/hooks/useRoulette";
@@ -163,14 +163,14 @@ function WalletStrip({
           <span dir="ltr" className="font-black tabular-nums text-foreground">
             {money(bananas)}
           </span>
-          {tr("موزة")}
+          {trCount(bananas, "موزة")}
         </span>
         <span className="inline-flex items-center gap-1">
           <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
           <span dir="ltr" className="font-black tabular-nums text-foreground">
             {money(tickets)}
           </span>
-          {tr("تذكرة")}
+          {trCount(tickets, "تذكرة")}
         </span>
       </p>
       <button

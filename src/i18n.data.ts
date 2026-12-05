@@ -1,3 +1,4 @@
+import type { LegacyEntry } from "./i18n";
 import { LEGACY_TR } from "./i18n.tr";
 
 /**
@@ -10,7 +11,7 @@ import { LEGACY_TR } from "./i18n.tr";
  * see. `ensureLanguageAssets()` loads it before the first render for everyone
  * else, so no one sees a flash of untranslated text.
  */
-export const translations: Record<string, { en: string; ku: string; tr?: string }> = {
+export const translations: Record<string, LegacyEntry> = {
   /* Search: the header box, and the results page it opens. */
   الألعاب: { en: "Games", ku: "یارییەکان" },
   الأجهزة: { en: "Consoles", ku: "ئامێرەکان" },
@@ -454,7 +455,7 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
   "تم الاستبدال": { en: "Redeemed", ku: "Hat guhertin" },
   التكلفة: { en: "Cost", ku: "Berdel" },
   موز: { en: "bananas", ku: "mûz" },
-  موزة: { en: "banana", ku: "mûz" },
+  موزة: { en: "banana", en_other: "bananas", ku: "mûz" },
   "موزة واحدة": { en: "one banana", ku: "yek mûz" },
   "موزة إلى رصيدك.": { en: "bananas added to your balance.", ku: "mûz li balansê hat zêdekirin." },
   "اجمع الموز من عمليات الشراء والسوق ثم استبدله بما يعجبك.": {
@@ -827,7 +828,7 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
   فائز: { en: "winner", ku: "براوە" },
   فائزين: { en: "winners", ku: "براوە" },
   "أنت مشارك بـ": { en: "You're in with", ku: "تۆ بەشداریت بە" },
-  تذكرة: { en: "ticket", ku: "بلیت" },
+  تذكرة: { en: "ticket", en_other: "tickets", ku: "بلیت" },
   تذاكر: { en: "tickets", ku: "بلیت" },
   الشروط: { en: "Conditions", ku: "مەرجەکان" },
   "افتح المنشور على إنستغرام": {
@@ -1460,7 +1461,11 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
     ku: "ئێستا هیچ پاداشتێک نییە.",
   },
   "يمنحك": { en: "Gives you", ku: "پێت دەدات" },
-  "تذكرة في عجلة الحظ": { en: "prize wheel tickets", ku: "بلیتی چەرخی بەخت" },
+  "تذكرة في عجلة الحظ": {
+    en: "prize wheel ticket",
+    en_other: "prize wheel tickets",
+    ku: "بلیتی چەرخی بەخت",
+  },
   "المخزون": { en: "Stock", ku: "ماوە" },
   "غير محدود": { en: "Unlimited", ku: "بێسنوور" },
   "موقوفة": { en: "Paused", ku: "ڕاگیراوە" },
@@ -1547,7 +1552,11 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
     ku: "مۆزەکەت بەس نییە — کەمتە:",
   },
   "تمت إضافة": { en: "Added", ku: "زیادکرا:" },
-  "تذكرة. رصيد تذاكرك الآن": { en: "tickets. You now have", ku: "بلیت. ئێستا ژمارەی بلیتەکانت" },
+  "تذكرة. رصيد تذاكرك الآن": {
+    en: "ticket. You now have",
+    en_other: "tickets. You now have",
+    ku: "بلیت. ئێستا ژمارەی بلیتەکانت",
+  },
   "اشترِ التذاكر": { en: "Buy tickets", ku: "بلیتەکان بکڕە" },
   /* Home: the promo slides and the games & prizes card. */
   "عرض الألعاب": { en: "Games deal", ku: "ئۆفەری یارییەکان" },
@@ -1578,7 +1587,11 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
     en: "Swap bananas for a ticket and spin the wheel to win a random game from the shop.",
     ku: "مۆز بە بلیت بگۆڕەوە و چەرخەکە بسوڕێنە بۆ بردنەوەی یارییەکی هەڕەمەکی لە فرۆشگا.",
   },
-  "لعبة في العجلة الآن": { en: "games on the wheel now", ku: "یاری ئێستا لەسەر چەرخەکەن" },
+  "لعبة في العجلة الآن": {
+    en: "game on the wheel now",
+    en_other: "games on the wheel now",
+    ku: "یاری ئێستا لەسەر چەرخەکەن",
+  },
   "احصل على تذكرة": { en: "Get a ticket", ku: "بلیتێک وەربگرە" },
   "تعذر تحميل قائمة المنتجات": {
     en: "Couldn't load the products",
@@ -1864,8 +1877,8 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
   "تم الإرسال بنجاح": { en: "Sent!", ku: "بە سەرکەوتوویی نێردرا" },
   "إرسال الرسالة": { en: "Send message", ku: "ناردنی نامە" },
   /* Category shelf and search results: counts, sorting, the Nintendo catalogue rows. */
-  "لعبة": { en: "games", ku: "یاری" },
-  "منتج": { en: "products", ku: "بەرهەم" },
+  "لعبة": { en: "game", en_other: "games", ku: "یاری" },
+  "منتج": { en: "product", en_other: "products", ku: "بەرهەم" },
   "للطلب": { en: "To request", ku: "بۆ داواکردن" },
   "مصدر الألعاب": { en: "Where the games come from", ku: "سەرچاوەی یارییەکان" },
   "الفترة والترتيب": { en: "Sort by", ku: "ڕیزکردن" },

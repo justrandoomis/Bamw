@@ -4,7 +4,7 @@ import { useStoreData } from "@/hooks/useStoreData";
 import { ProductCard } from "@/components/ProductCard";
 import { NintendoGameCard } from "@/components/NintendoGameCard";
 import { useState, useMemo } from "react";
-import { useI18n } from "@/i18n";
+import { trCount, useI18n } from "@/i18n";
 import { dirOf } from "@/lib/prefs";
 import { Tag, ChevronDown, Gamepad2 } from "lucide-react";
 import { CategoryBannerSlideshow } from "@/components/CategoryBannerSlideshow";
@@ -249,7 +249,7 @@ function CategoryPage() {
     source === "shop" ? productCount : source === "catalogue" ? catalogueTotal : productCount + catalogueTotal;
   const hasGames = shelfProducts.length > 0 || (source !== "shop" && catalogueTotal > 0);
 
-  const unit = isNintendoGames ? t("لعبة") : t("منتج");
+  const unit = isNintendoGames ? trCount(shownTotal, "لعبة") : trCount(shownTotal, "منتج");
   const platformOptions: { id: PlatformOption; label: string }[] = [
     { id: "all", label: t("الكل") },
     { id: "switch1", label: "Switch 1" },

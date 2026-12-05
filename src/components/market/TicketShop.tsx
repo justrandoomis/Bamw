@@ -1,7 +1,7 @@
 import { useCallback, useId, useRef, useState } from "react";
 import { Loader2, Minus, Plus, Ticket } from "lucide-react";
 
-import { tr } from "@/i18n";
+import { tr, trCount } from "@/i18n";
 
 /**
  * Buying wheel tickets with bananas, as many as the member wants.
@@ -81,7 +81,7 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
     else if (!Number.isInteger(quantity)) problem = tr("عدد التذاكر يجب أن يكون صحيحاً.");
     else if (quantity <= 0) problem = tr("اشترِ تذكرة واحدة على الأقل.");
     else if (quantity > MAX_PER_PURCHASE)
-      problem = `${tr("أكبر عدد في الشراء الواحد")} ${MAX_PER_PURCHASE} ${tr("تذكرة")}.`;
+      problem = `${tr("أكبر عدد في الشراء الواحد")} ${MAX_PER_PURCHASE} ${trCount(MAX_PER_PURCHASE, "تذكرة")}.`;
   }
 
   const valid = quantity !== null && problem === "";
@@ -161,7 +161,7 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
           <span dir="ltr" className="tabular-nums">
             {tickets.toLocaleString("en-US")}
           </span>
-          <span className="font-bold text-muted-foreground">{tr("تذكرة")}</span>
+          <span className="font-bold text-muted-foreground">{trCount(tickets, "تذكرة")}</span>
         </p>
       </header>
 
@@ -178,13 +178,13 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
             <span dir="ltr" className="tabular-nums text-[13px] font-black text-foreground">
               {ticketPriceBananas.toLocaleString("en-US")}
             </span>
-            {tr("موزة")}
+            {trCount(ticketPriceBananas, "موزة")}
             <span aria-hidden="true">·</span>
             {tr("رصيدك")}
             <span dir="ltr" className="tabular-nums text-[13px] font-black text-foreground">
               {bananas.toLocaleString("en-US")}
             </span>
-            {tr("موزة")}
+            {trCount(bananas, "موزة")}
           </p>
 
           <div>
@@ -269,7 +269,7 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
                   <span dir="ltr" className="tabular-nums">
                     {quantity.toLocaleString("en-US")}
                   </span>
-                  <span>{tr("تذكرة")}</span>
+                  <span>{trCount(quantity, "تذكرة")}</span>
                   <span aria-hidden="true">×</span>
                   <span dir="ltr" className="tabular-nums">
                     {ticketPriceBananas.toLocaleString("en-US")}
@@ -278,7 +278,7 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
                   <span dir="ltr" className="tabular-nums text-[15px] font-black">
                     {cost.toLocaleString("en-US")}
                   </span>
-                  <span>{tr("موزة")}</span>
+                  <span>{trCount(cost, "موزة")}</span>
                 </span>
               </p>
               <p className="mt-1.5 text-[12px] font-bold text-muted-foreground">
@@ -288,7 +288,7 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
                     <span dir="ltr" className="tabular-nums font-black text-foreground">
                       {(bananas - cost).toLocaleString("en-US")}
                     </span>{" "}
-                    {tr("موزة")}
+                    {trCount(bananas - cost, "موزة")}
                   </>
                 ) : (
                   <span className="font-bold text-rind">
@@ -296,7 +296,7 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
                     <span dir="ltr" className="tabular-nums font-black">
                       {short.toLocaleString("en-US")}
                     </span>{" "}
-                    {tr("موزة")}
+                    {trCount(short, "موزة")}
                   </span>
                 )}
               </p>
@@ -309,7 +309,7 @@ export function TicketShop({ tickets, bananas, ticketPriceBananas, onBuy }: Tick
               <span dir="ltr" className="tabular-nums">
                 {bought.quantity.toLocaleString("en-US")}
               </span>{" "}
-              {tr("تذكرة. رصيد تذاكرك الآن")}{" "}
+              {trCount(bought.quantity, "تذكرة. رصيد تذاكرك الآن")}{" "}
               <span dir="ltr" className="tabular-nums">
                 {bought.tickets.toLocaleString("en-US")}
               </span>

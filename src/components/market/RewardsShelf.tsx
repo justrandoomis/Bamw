@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { CheckCircle2, Gift, Loader2 } from "lucide-react";
 
-import { tr } from "@/i18n";
+import { tr, trCount } from "@/i18n";
 
 /**
  * The redemption shelf: what the bananas are actually for.
@@ -72,7 +72,7 @@ function blockedReason(reward: Reward, bananas: number): string {
   if (!unlimited(reward.stock) && reward.stock <= 0) return tr("نفد المخزون.");
   if (bananas < reward.cost) {
     const short = reward.cost - bananas;
-    return `${tr("ينقصك")} ${short.toLocaleString("en-US")} ${tr("موزة")}.`;
+    return `${tr("ينقصك")} ${short.toLocaleString("en-US")} ${trCount(short, "موزة")}.`;
   }
   return "";
 }
@@ -156,7 +156,7 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
           <span dir="ltr" className="tabular-nums">
             {bananas.toLocaleString("en-US")}
           </span>
-          <span className="font-bold text-muted-foreground">{tr("موزة")}</span>
+          <span className="font-bold text-muted-foreground">{trCount(bananas, "موزة")}</span>
         </p>
       </header>
 
@@ -217,7 +217,7 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
                       <span dir="ltr" className="tabular-nums">
                         {reward.ticketQuantity.toLocaleString("en-US")}
                       </span>{" "}
-                      {tr("تذكرة في عجلة الحظ")}
+                      {trCount(reward.ticketQuantity, "تذكرة في عجلة الحظ")}
                     </p>
                   ) : null}
                 </div>
@@ -341,13 +341,13 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
                       <dt className="font-bold text-muted-foreground">{tr("السعر")}</dt>
                       <dd className="font-black tabular-nums text-foreground">
                         <span dir="ltr">{confirming.cost.toLocaleString("en-US")}</span>{" "}
-                        {tr("موزة")}
+                        {trCount(confirming.cost, "موزة")}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3">
                       <dt className="font-bold text-muted-foreground">{tr("رصيدك الآن")}</dt>
                       <dd className="font-black tabular-nums text-foreground">
-                        <span dir="ltr">{bananas.toLocaleString("en-US")}</span> {tr("موزة")}
+                        <span dir="ltr">{bananas.toLocaleString("en-US")}</span> {trCount(bananas, "موزة")}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 border-t border-border pt-2">
@@ -360,7 +360,7 @@ export function RewardsShelf({ rewards, bananas, onRedeem }: RewardsShelfProps) 
                         ) : (
                           <>
                             <span dir="ltr">{remainingAfter.toLocaleString("en-US")}</span>{" "}
-                            {tr("موزة")}
+                            {trCount(remainingAfter, "موزة")}
                           </>
                         )}
                       </dd>

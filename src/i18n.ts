@@ -47,7 +47,20 @@ function toLocale(lang: Language): Locale {
 
 /* ------------------------- on-demand language assets ------------------------ */
 
-type LegacyTable = Record<string, { en: string; ku: string; tr?: string }>;
+/**
+ * A row of the legacy table. `en_other` (and `ku_other`, `tr_other` if a
+ * language ever needs one) is the form a count other than one takes — see
+ * {@link trCount}. Arabic needs none: the key itself is what a count reads.
+ */
+export type LegacyEntry = {
+  en: string;
+  ku: string;
+  tr?: string;
+  en_other?: string;
+  ku_other?: string;
+  tr_other?: string;
+};
+type LegacyTable = Record<string, LegacyEntry>;
 
 /**
  * Non-Arabic copy is fetched on demand.
@@ -150,6 +163,27 @@ export function translateIn(lang: Language, key: string): string {
  */
 export function tr(key: string) {
   return useI18n.getState().t(key);
+}
+
+/**
+ * The unit after a number: `trCount(50, "موزة")` → "bananas", `trCount(1, "موزة")`
+ * → "banana".
+ *
+ * The number is drawn by the caller (it sits in its own left-to-right span),
+ * so this returns the word only. Arabic is the key, unchanged — «50 موزة» is
+ * already right. Another language takes its `<lang>_other` form for any count
+ * but one when the row has it, and its plain form otherwise: Kurdish and
+ * Turkish nouns stay singular after a number, so their rows carry none.
+ */
+export function trCount(count: number, key: string): string {
+  const lang = useI18n.getState().lang;
+  if (lang === "ar") return key;
+  const entry = legacyTable[key];
+  if (count !== 1) {
+    const other = entry?.[`${lang}_other` as const];
+    if (other) return other;
+  }
+  return tr(key);
 }
 
 /**

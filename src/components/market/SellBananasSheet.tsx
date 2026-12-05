@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 
-import { tr } from "@/i18n";
+import { tr, trCount } from "@/i18n";
 import { useCurrency } from "@/context/CurrencyContext";
 import { dinars } from "@/lib/banana-price";
 
@@ -202,9 +202,9 @@ export function SellBananasSheet({
     else if (!Number.isInteger(quantity)) problem = tr("الموزة لا تتجزأ — اكتب عدداً صحيحاً.");
     else if (quantity <= 0) problem = tr("اكتب كمية أكبر من صفر.");
     else if (quantity < minQuantity)
-      problem = `${tr("أقل كمية للبيع")} ${minQuantity.toLocaleString("en-US")} ${tr("موزة")}.`;
+      problem = `${tr("أقل كمية للبيع")} ${minQuantity.toLocaleString("en-US")} ${trCount(minQuantity, "موزة")}.`;
     else if (quantity > balance)
-      problem = `${tr("رصيدك")} ${balance.toLocaleString("en-US")} ${tr("موزة")} — ${tr("لا يمكنك بيع أكثر من رصيدك")}.`;
+      problem = `${tr("رصيدك")} ${balance.toLocaleString("en-US")} ${trCount(balance, "موزة")} — ${tr("لا يمكنك بيع أكثر من رصيدك")}.`;
   }
 
   const valid = quantity !== null && problem === "";
@@ -348,7 +348,7 @@ export function SellBananasSheet({
                   <span dir="ltr" className="tabular-nums">
                     {balance.toLocaleString("en-US")}
                   </span>{" "}
-                  <span className="text-[11px] font-bold text-muted-foreground">{tr("موزة")}</span>
+                  <span className="text-[11px] font-bold text-muted-foreground">{trCount(balance, "موزة")}</span>
                 </dd>
               </div>
               <div className="min-w-0 border-s border-border ps-4">
@@ -397,7 +397,7 @@ export function SellBananasSheet({
                     <span dir="ltr" className="tabular-nums">
                       {receipt.quantity.toLocaleString("en-US")}
                     </span>{" "}
-                    {tr("موزة")}
+                    {trCount(receipt.quantity, "موزة")}
                   </Line>
                   <Line label={tr("السعر المنفَّذ به")}>
                     <span dir="ltr" className="tabular-nums">
@@ -524,7 +524,7 @@ export function SellBananasSheet({
                       <span dir="ltr" className="tabular-nums">
                         {previewQuantity.toLocaleString("en-US")}
                       </span>
-                      <span>{tr("موزة")}</span>
+                      <span>{trCount(previewQuantity, "موزة")}</span>
                       <span>×</span>
                       <span dir="ltr" className="tabular-nums">
                         {dinars(pricePerBanana)}

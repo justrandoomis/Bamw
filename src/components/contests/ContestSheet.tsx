@@ -17,7 +17,7 @@ import {
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
-import { tr, useI18n } from "@/i18n";
+import { tr, trCount, useI18n } from "@/i18n";
 import { useAuth } from "@/hooks/useAuth";
 import { useContests } from "@/hooks/useContests";
 import { pressId } from "@/hooks/useRoulette";
@@ -404,7 +404,7 @@ function MethodRow({ contest, method }: { contest: ContestView; method: ContestE
             <span dir="ltr" className="tabular-nums">
               {contest.bananaCost.toLocaleString("en-US")}
             </span>{" "}
-            {tr("موزة")}
+            {trCount(contest.bananaCost, "موزة")}
           </span>
           <span className="text-muted-foreground">
             {tr("رصيدك:")}{" "}
