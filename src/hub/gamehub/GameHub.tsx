@@ -91,17 +91,11 @@ export function GameHub({
         <HubNav items={navItems} />
 
         {/*
-          The sections come in groups, and each group is laid out and painted
-          only when it nears the screen (`content-visibility: auto`). The page
-          is drawn on the server in full — thirty sections, most of its 150 KB
-          of markup — and every full layout of it (when the HTML lands, again
-          when the stylesheet and the Cairo font arrive) cost 50–65 ms on a
-          desktop, several times that on a phone, all before the first screen
-          could paint or answer a tap. The first screen is the hero above; the
-          groups below wait their turn. Each group keeps its own side padding
-          so a rail that bleeds to the screen edge is not clipped, and the
-          sections are spaced by padding, so nothing moves. `auto` in the
-          intrinsic size remembers a group's real height once it has been seen.
+          The sections come in groups. They are NOT deferred with
+          `content-visibility: auto`: tried on 2026-12-05 (4290149), it moved
+          the phone score by about a point, and Lighthouse's colour-contrast
+          check cannot read the colours of a group it has not laid out, so
+          Accessibility fell from 100 to 97 on every product page.
         */}
         <div className={DEFERRED_GROUP}>
           {/* 1 — What the game is: about, pictures, how it plays. */}
@@ -174,9 +168,8 @@ export function GameHub({
   );
 }
 
-/** A group of sections laid out only when it nears the screen (see the page above). */
-const DEFERRED_GROUP =
-  "mx-auto max-w-6xl px-4 lg:px-6 [content-visibility:auto] [contain-intrinsic-size:auto_900px]";
+/** A group of sections (see the page above). */
+const DEFERRED_GROUP = "mx-auto max-w-6xl px-4 lg:px-6";
 
 /**
  * Nav entries for sections that will actually render.
