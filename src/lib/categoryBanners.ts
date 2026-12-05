@@ -144,3 +144,54 @@ export function categoryBannerPool(
 
   return reservoir;
 }
+
+/**
+ * Whether the edge can hand a phone a small copy of this picture.
+ *
+ * The first header picture is the category page's largest paint, and the
+ * pool mixes three kinds of file: the shop's own JPEG/PNG/WebP pictures,
+ * which Cloudflare resizes to the 800 px the header asks for (20–55 KB);
+ * AVIF originals, which it cannot resize and sends whole (150 KB and up);
+ * and pictures on other sites, which go through `/api/img` unresized
+ * (640 KB measured for one). Which one opened the page was a coin toss, and
+ * so was the page's paint: 1.2 s or 10 s on the same shelf.
+ */
+export function isEdgeResizablePicture(url: string): boolean {
+  let path = url;
+  let host = "";
+  if (/^https?:\/\//i.test(url)) {
+    try {
+      const parsed = new URL(url);
+      host = parsed.hostname;
+      path = parsed.pathname;
+    } catch {
+      return false;
+    }
+  }
+  path = path.split("?")[0] ?? "";
+  if (host === "" || host === "banan.to" || host === "www.banan.to") {
+    return (
+      path.startsWith("/api/files/") &&
+      !/^\/api\/files\/(chat|uploads|wallets|orders|support|receipts|documents)\//i.test(path) &&
+      /\.(png|jpe?g|webp)$/i.test(path)
+    );
+  }
+  if (host === "assets.banan.to") return /\.(png|jpe?g|webp|gif)$/i.test(path);
+  return false;
+}
+
+/**
+ * The same pool, opened by a picture the edge can resize when there is one.
+ *
+ * Only the first place changes — the picture on screen when the page arrives;
+ * every eligible picture stays in the pool, in its shuffled order, and the
+ * slideshow reaches the rest a few seconds later as before.
+ */
+export function leadWithLightPicture(pool: string[]): string[] {
+  const light = pool.findIndex(isEdgeResizablePicture);
+  if (light <= 0) return pool;
+  const out = [...pool];
+  const [first] = out.splice(light, 1);
+  out.unshift(first as string);
+  return out;
+}

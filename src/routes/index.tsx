@@ -5,8 +5,15 @@ import { useServerFn } from "@tanstack/react-start";
 import AppShell from "@/components/AppShell";
 import HomeView from "@/components/HomeView";
 import { pageTitle } from "@/lib/pageTitle";
+import { loadPromotionsSeed } from "@/lib/page-seed";
 
 export const Route = createFileRoute("/")({
+  /*
+    The offer switches the hero's first slide depends on, read on the server
+    so the slide is in the HTML. Null in the browser and when the read is slow;
+    see loadPromotionsSeed.
+  */
+  loader: async () => ({ promotions: await loadPromotionsSeed() }),
   head: () => ({
     meta: [
       { title: pageTitle("بنانا ستور — ألعاب وحسابات ننتندو سويتش") },
@@ -41,6 +48,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const navigate = useNavigate();
+  const { promotions } = Route.useLoaderData();
 
   useEffect(() => {
     // We removed the auto-trigger on every home page visit to focus on
@@ -51,6 +59,7 @@ function HomePage() {
   return (
     <AppShell currentView="home">
       <HomeView
+        promotionsSeed={promotions}
         onGameClick={(game: { id?: string | number }) => {
           if (game?.id !== undefined) {
             void navigate({ to: "/product/$productId", params: { productId: String(game.id) } });

@@ -90,7 +90,20 @@ export function GameHub({
         <Hero />
         <HubNav items={navItems} />
 
-        <div className="mx-auto max-w-6xl px-4 lg:px-6">
+        {/*
+          The sections come in groups, and each group is laid out and painted
+          only when it nears the screen (`content-visibility: auto`). The page
+          is drawn on the server in full — thirty sections, most of its 150 KB
+          of markup — and every full layout of it (when the HTML lands, again
+          when the stylesheet and the Cairo font arrive) cost 50–65 ms on a
+          desktop, several times that on a phone, all before the first screen
+          could paint or answer a tap. The first screen is the hero above; the
+          groups below wait their turn. Each group keeps its own side padding
+          so a rail that bleeds to the screen edge is not clipped, and the
+          sections are spaced by padding, so nothing moves. `auto` in the
+          intrinsic size remembers a group's real height once it has been seen.
+        */}
+        <div className={DEFERRED_GROUP}>
           {/* 1 — What the game is: about, pictures, how it plays. */}
           <GlanceSection />
           <VideosSection />
@@ -98,7 +111,9 @@ export function GameHub({
           <GameplaySection />
           <StorySection />
           <FeaturesSection />
+        </div>
 
+        <div className={DEFERRED_GROUP}>
           {/* 2 — On your Switch: compatibility, performance and the facts. */}
           <NintendoSection />
           <Switch2Section />
@@ -106,18 +121,24 @@ export function GameHub({
           <StorageSection />
           <LanguagesSection />
           <MultiplayerSection />
+        </div>
 
+        <div className={DEFERRED_GROUP}>
           {/* 3 — Editions, add-ons and help. */}
           <EditionsSection />
           <DlcSection />
           <GuidesSection />
           <CompletionSection />
+        </div>
 
+        <div className={DEFERRED_GROUP}>
           {/* 4 — What we and the players think. */}
           <VerdictSection />
           <ReviewsSection />
           <CommunitySection />
+        </div>
 
+        <div className={DEFERRED_GROUP}>
           {/*
             5 — Before you buy. The shop's own ways to buy are in the hero
             now; the comparison table only earns a place when there is a price
@@ -126,12 +147,16 @@ export function GameHub({
           {hasPriceIntelligence(game) ? <PricesSection /> : null}
           <FaqSection />
           <PurchaseSection />
+        </div>
 
+        <div className={DEFERRED_GROUP}>
           {/* 6 — After launch. */}
           <TimelineSection />
           <PatchNotesSection />
           <SoundtrackSection />
+        </div>
 
+        <div className={DEFERRED_GROUP}>
           {/* 7 — What to play next. */}
           <FitSection />
           <SimilarGamesSection />
@@ -148,6 +173,10 @@ export function GameHub({
     </HubShell>
   );
 }
+
+/** A group of sections laid out only when it nears the screen (see the page above). */
+const DEFERRED_GROUP =
+  "mx-auto max-w-6xl px-4 lg:px-6 [content-visibility:auto] [contain-intrinsic-size:auto_900px]";
 
 /**
  * Nav entries for sections that will actually render.
