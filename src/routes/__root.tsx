@@ -333,6 +333,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               as: "fetch",
               href: "/api/data?slim=1",
               crossOrigin: "use-credentials" as const,
+              /*
+                On the home page the catalogue is for the rails below the
+                fold and the covers inside the hero, not for anything the
+                first paint needs — and at «high» it was 250 KB racing the
+                store-services sign, the page's largest paint, and the
+                scripts. «low» lets the browser hold it until those are on
+                their way; it still starts long before the scripts that read
+                it have run.
+              */
+              ...(matches.some((match) => (match.routeId as string) === "/")
+                ? { fetchPriority: "low" as const }
+                : {}),
             },
           ]),
     ],

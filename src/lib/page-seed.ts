@@ -11,6 +11,8 @@
  */
 import { createIsomorphicFn } from "@tanstack/react-start";
 
+import type { PromotionsData } from "@/lib/promotions";
+
 export interface ProductSeed {
   /** The id or slug the page was asked for, as it appeared in the URL. */
   lookup: string;
@@ -45,3 +47,20 @@ export const loadCategorySeed = createIsomorphicFn()
     return categorySeed(categoryId).catch(() => null);
   })
   .client(async (_categoryId: string): Promise<CategorySeed | null> => null);
+
+/**
+ * The shop's offer switches, read on the server for the home page's hero.
+ *
+ * The hero's first slide depends on one of them (the 3+1 offer), so without
+ * it the server could only send a grey box where the hero goes, and the
+ * browser drew the slide after its JavaScript had run and `/api/promotions`
+ * had answered — the largest block above the fold, changing last. Null in the
+ * browser (a tap inside the app), or when the read is not quick; the hero then
+ * waits for `/api/promotions` as it always has.
+ */
+export const loadPromotionsSeed = createIsomorphicFn()
+  .server(async (): Promise<PromotionsData | null> => {
+    const { promotionsSeed } = await import("./page-seed.server");
+    return promotionsSeed().catch(() => null);
+  })
+  .client(async (): Promise<PromotionsData | null> => null);

@@ -22,12 +22,20 @@ export function usePromotions(): PromotionsData {
  * so its drawn slides no longer sit behind a skeleton until 3–4 MB of products
  * have arrived and been parsed.
  */
-export function usePromotionsState(): { promotions: PromotionsData; settled: boolean } {
+export function usePromotionsState(
+  /**
+   * The answer the server already read for this page (the home route's
+   * loader), so the server and the browser draw the hero from the same
+   * switches and the browser does not ask again while it is fresh.
+   */
+  seed?: PromotionsData | null,
+): { promotions: PromotionsData; settled: boolean } {
   const query = useQuery({
     queryKey: ["promotions"],
     queryFn: async () => normalizePromotions(await api.promotions()),
     staleTime: 15_000,
     refetchOnWindowFocus: true,
+    ...(seed ? { initialData: seed, initialDataUpdatedAt: Date.now() } : {}),
   });
   return {
     promotions: query.data ?? DEFAULT_PROMOTIONS,

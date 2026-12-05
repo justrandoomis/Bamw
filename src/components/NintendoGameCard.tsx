@@ -10,7 +10,10 @@ import { getProductSlug } from "@/lib/productRouting";
 
 export interface NintendoGameCardProps {
   product: Record<string, any>;
+  /** Asked for ahead of everything else (and, with it, not lazily). */
   priority?: boolean;
+  /** Asked for from the HTML rather than when scrolled near; defaults to `priority`. */
+  eager?: boolean;
   /** Home keeps its existing generic formatter; catalogue cards default to IQD. */
   formatPrice?: (value: number | string) => string;
   className?: string;
@@ -30,6 +33,7 @@ export interface NintendoGameCardProps {
 function NintendoGameCardBase({
   product,
   priority = false,
+  eager = priority,
   formatPrice,
   className = "",
   titleAs: Title = "h3",
@@ -73,7 +77,7 @@ function NintendoGameCardBase({
             voice control cannot match (WCAG 2.5.3).
           */
           alt=""
-          loading={priority ? "eager" : "lazy"}
+          loading={priority || eager ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           className="h-full w-full"
           imgClassName="transition-transform duration-500 ease-[var(--clay-ease)] group-hover:scale-[1.04]"

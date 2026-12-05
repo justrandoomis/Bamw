@@ -35,6 +35,8 @@ import { SectionErrorBoundary } from "./SectionErrorBoundary";
 import { isUnderMaintenance } from "@/lib/maintenance";
 import { usePromotionsState } from "@/hooks/usePromotions";
 import { PROMO_SLIDE_MS, PromoSlideView, isPromoSlide, promoSlides } from "./HomePromoSlides";
+import { pageHasSettled, usePageSettled } from "@/hooks/usePageSettled";
+import type { PromotionsData } from "@/lib/promotions";
 
 preloadSound("hover");
 preloadSound("hover_s");
@@ -68,8 +70,11 @@ export function getNintendoCardImage(product: Record<string, any>): string {
 
 export default function HomeView({
   onGameClick,
+  promotionsSeed = null,
 }: {
   onGameClick: (game: any, withTransition?: boolean) => void;
+  /** The offer switches the server read for this page, when it did. */
+  promotionsSeed?: PromotionsData | null;
 }) {
   const [clickedCartridgeId, setClickedCartridgeId] = useState<number | string | null>(null);
   const [isClient, setIsClient] = useState(false);
@@ -282,7 +287,7 @@ export default function HomeView({
     longer show beside them. They come back only if both drawn slides are
     switched off, so the hero is never empty.
   */
-  const { promotions, settled: promotionsSettled } = usePromotionsState();
+  const { promotions, settled: promotionsSettled } = usePromotionsState(promotionsSeed);
   const navigate = useNavigate();
   const activeBanners = useMemo(() => {
     const drawn = promoSlides({
@@ -421,8 +426,13 @@ export default function HomeView({
             used only when both drawn slides are off — still come from the
             catalogue, so they still wait for it.
           */
+          /*
+            Drawn on the server when it read the offer switches (the route's
+            loader): the slide is in the HTML, so the largest block above the
+            fold no longer swaps from a grey box to the slide once the
+            JavaScript has run. Without them both sides wait, as before.
+          */
           showSkeleton={
-            !isClient ||
             !promotionsSettled ||
             (isPending && !hasProducts && !activeBanners.some(isPromoSlide))
           }
@@ -794,16 +804,32 @@ function HomeHero({
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
   const [failedBanners, setFailedBanners] = useState<Record<string | number, boolean>>({});
 
+  /*
+    The slide on screen when the page arrives is drawn in its final pose, and
+    nothing in the hero moves — no flip, no drift, no next slide — until the
+    page has settled (see usePageSettled). Every slide after it plays its
+    entrance as before, and so does the first one when the home page is
+    opened from inside the app, where there is nothing left to load.
+  */
+  const pageSettled = usePageSettled();
+  const [arrivedSettled] = useState(pageHasSettled);
+  const [advanced, setAdvanced] = useState(false);
+  // The index test covers the render in which the hero first moves on (the effect below runs after it).
+  const enter = arrivedSettled || advanced || currentBannerIndex !== 0;
+
   /* A drawn slide stays up long enough for its animation to land. */
   const currentIsPromo = isPromoSlide(banners[currentBannerIndex]);
   useEffect(() => {
-    if (banners.length <= 1) return;
+    if (currentBannerIndex !== 0) setAdvanced(true);
+  }, [currentBannerIndex]);
+  useEffect(() => {
+    if (banners.length <= 1 || !pageSettled) return;
     const timer = setTimeout(
       () => setCurrentBannerIndex((prev) => (prev + 1) % banners.length),
       currentIsPromo ? PROMO_SLIDE_MS : 5000,
     );
     return () => clearTimeout(timer);
-  }, [banners.length, currentBannerIndex, currentIsPromo]);
+  }, [banners.length, currentBannerIndex, currentIsPromo, pageSettled]);
 
   return (
     <div className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[270px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
@@ -858,6 +884,7 @@ function HomeHero({
                       slide={banner}
                       repeat={promoRepeat}
                       covers={promoCovers}
+                      enter={enter}
                     />
                   ) : banner.imageUrl && !isImgFailed ? (
                     <img

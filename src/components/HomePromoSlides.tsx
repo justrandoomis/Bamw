@@ -23,6 +23,9 @@
 import { AnimatePresence, m, useReducedMotion, type Transition } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 
+import { usePageSettled } from "@/hooks/usePageSettled";
+import { useClientReady } from "@/lib/hydration";
+
 import { tr } from "../i18n";
 import { BananaIcon } from "./Icons";
 
@@ -57,14 +60,27 @@ export function PromoSlideView({
   slide,
   repeat,
   covers,
+  enter = true,
 }: {
   slide: PromoSlide;
   repeat: boolean;
   /** Cover pictures of real games, already shuffled. May be empty. */
   covers: string[];
+  /**
+   * Play the slide's entrance. False for the slide that is on screen when the
+   * page arrives: it is drawn (on the server, too) in its final pose, so the
+   * first screen does not keep changing while the page loads.
+   */
+  enter?: boolean;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const paused = usePaused(ref);
+  /*
+    Nothing loops before the page has settled (usePageSettled): the CSS loops
+    hold their first frame and the card / wheel tickers wait, then everything
+    runs exactly as before.
+  */
+  const settled = usePageSettled();
+  const paused = usePaused(ref) || !settled;
   return (
     /*
       Performance: the looping layers below are CSS animations (transform /
@@ -74,9 +90,9 @@ export function PromoSlideView({
     */
     <div ref={ref} className="h-full w-full" data-promo-paused={paused ? "" : undefined}>
       {slide.id === "promo-buy3get1" ? (
-        <Buy3Get1Slide repeat={repeat} covers={covers} paused={paused} />
+        <Buy3Get1Slide repeat={repeat} covers={covers} paused={paused} enter={enter} />
       ) : (
-        <BananaWheelSlide covers={covers} paused={paused} />
+        <BananaWheelSlide covers={covers} paused={paused} enter={enter} />
       )}
     </div>
   );
@@ -115,6 +131,18 @@ function loop(seconds: number, delay = 0): CSSProperties {
 
 const EASE_OUT: Transition["ease"] = [0.16, 1, 0.3, 1];
 
+/**
+ * The visitor asked for less motion — answered only once hydration is over.
+ *
+ * The slide is drawn on the server, which cannot know; reading the preference
+ * while hydrating would draw a different slide (no shine, no bursts) from the
+ * server's HTML. It is the server's answer for that one render, then theirs.
+ */
+function useStill(): boolean {
+  const reduced = Boolean(useReducedMotion());
+  return useClientReady() && reduced;
+}
+
 /*
   The header floats over the top of the hero and the page's rounded panel
   (with the slide dots) over the bottom, at every width. The content sits in
@@ -142,6 +170,23 @@ function useTicker(ms: number, still: boolean, firstAfter = ms): number {
     };
   }, [ms, still, firstAfter]);
   return tick;
+}
+
+/*
+  The slide on screen when the page arrives is in the server's HTML, so it can
+  paint before the Cairo font has arrived — and its headline wraps differently
+  in the fallback font (two lines where Cairo takes four on a phone). When the
+  font landed, the whole row re-centred: a layout shift of ~0.1 on its own.
+  This keeps the row hidden — `visibility`, so nothing around it reflows — until
+  the font is in (or 2.5 s have passed), then shows it where it will stay. It
+  runs once, from the server's HTML, before the scripts; a slide drawn in the
+  browser does not need it (React does not run it) and is never hidden.
+*/
+const FONT_GATE = `(function(s){var r=s&&s.previousElementSibling,f=document.fonts;if(!r||!f||!f.load)return;var q='900 30px "Cairo Variable"',t=r.textContent||"";try{if(f.check(q,t))return}catch(e){return}r.style.visibility="hidden";var d=0,o=function(){if(!d){d=1;r.style.visibility=""}};f.load(q,t).then(o,o);setTimeout(o,2500)})(document.currentScript)`;
+
+/** Placed right after the row it guards; see FONT_GATE. */
+function FontGate() {
+  return <script dangerouslySetInnerHTML={{ __html: FONT_GATE }} />;
 }
 
 /** Cover `n` of the pool, wrapping; undefined when there is no pool. */
@@ -273,6 +318,13 @@ const CARD_ROUND_MS = 2600;
  * 300–400px layer that moves every frame was re-filtered on the GPU each frame,
  * the costliest thing on the home page on a phone. The drift is a CSS
  * transform loop (`promo-blob-a/b/c` in styles.css), paused off-screen.
+ *
+ * While the slide is paused (the page still arriving, or the slide off
+ * screen) the blob carries no loop at all, not merely a paused one: a layer
+ * with a transform animation, even a paused one, is its own composited
+ * texture, and three 34–40rem ones made the page's FIRST frame cost about
+ * 200 ms more to draw on a phone. Painted flat they cost nothing. The loop's
+ * first keyframe is the resting position, so it starts without a jump.
  */
 function Blob({
   className,
@@ -303,14 +355,24 @@ function Buy3Get1Slide({
   repeat,
   covers,
   paused,
+  enter,
 }: {
   repeat: boolean;
   covers: string[];
   paused: boolean;
+  enter: boolean;
 }) {
-  const still = Boolean(useReducedMotion());
+  const reduced = useStill();
   // The first set lands with the entrance; later sets flip in every round.
-  const round = useTicker(CARD_ROUND_MS, still || paused, 2400);
+  const round = useTicker(CARD_ROUND_MS, reduced || paused, 2400);
+  /*
+    `still` is for what plays once, on arrival. With no entrance the headline,
+    the fan and the stamp are drawn where they land, and the first covers
+    appear in place when the catalogue brings them, without a flip or a fade.
+    The loops follow only the visitor's preference (they are held by `paused`).
+  */
+  const quiet = !enter && round === 0;
+  const still = reduced || quiet;
   const setOf = (i: number) => pick(covers, round * 4 + i);
   const featured = setOf(3);
 
@@ -330,9 +392,9 @@ function Buy3Get1Slide({
             <m.div
               key={featured}
               className="absolute inset-0"
-              initial={{ opacity: 0 }}
+              initial={quiet ? false : { opacity: 0 }}
               animate={{ opacity: 0.45 }}
-              exit={{ opacity: 0 }}
+              exit={quiet ? undefined : { opacity: 0 }}
               transition={{ duration: 1.2 }}
             >
               <img
@@ -347,21 +409,21 @@ function Buy3Get1Slide({
         </AnimatePresence>
         {/* Each gradient blob is 16rem wider than the old 64px-blurred disc (same centre), so the soft edge reaches where the blur's did. */}
         <Blob
-          still={still}
+          still={reduced || paused}
           seconds={11}
           color="rgb(230 0 18 / 0.7)"
           className="-start-[13rem] -top-[14rem] size-[36rem]"
           path="a"
         />
         <Blob
-          still={still}
+          still={reduced || paused}
           seconds={13}
           color="rgb(255 45 111 / 0.55)"
           className="-bottom-[16rem] end-[calc(25%-8rem)] size-[40rem]"
           path="b"
         />
         <Blob
-          still={still}
+          still={reduced || paused}
           seconds={9}
           color="rgb(255 138 0 / 0.45)"
           className="end-[-14rem] top-[calc(25%-8rem)] size-[34rem]"
@@ -432,9 +494,9 @@ function Buy3Get1Slide({
                     <m.div
                       key={`${round}-${src ?? i}`}
                       className="absolute inset-0 [backface-visibility:hidden]"
-                      initial={{ rotateY: -90, opacity: 0.4 }}
+                      initial={quiet ? false : { rotateY: -90, opacity: 0.4 }}
                       animate={{ rotateY: 0, opacity: 1 }}
-                      exit={{ rotateY: 90, opacity: 0.4 }}
+                      exit={quiet ? undefined : { rotateY: 90, opacity: 0.4 }}
                       transition={{ duration: 0.45, delay: i * 0.09, ease: EASE_OUT }}
                     >
                       <CoverImg src={src} label={String(i + 1)} />
@@ -468,6 +530,7 @@ function Buy3Get1Slide({
           </m.span>
         </div>
       </div>
+      {enter ? null : <FontGate />}
     </div>
   );
 }
@@ -494,14 +557,26 @@ function wheelAngle(n: number): number {
   return -(1080 * (n + 1) + centre);
 }
 
-function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolean }) {
-  const still = Boolean(useReducedMotion());
+function BananaWheelSlide({
+  covers,
+  paused,
+  enter,
+}: {
+  covers: string[];
+  paused: boolean;
+  enter: boolean;
+}) {
+  const reduced = useStill();
   // Spin 0 starts with the slide; each later spin follows the last one's win.
   const spin = useTicker(
     (SPIN_SECONDS + HOLD_SECONDS) * 1000,
-    still || paused,
-    (FIRST_SPIN_DELAY + SPIN_SECONDS + HOLD_SECONDS) * 1000,
+    reduced || paused,
+    /* With no entrance there is no first spin to wait for: the next follows the hold. */
+    (enter ? FIRST_SPIN_DELAY + SPIN_SECONDS + HOLD_SECONDS : HOLD_SECONDS) * 1000,
   );
+  /* As on the 3+1 slide: with no entrance, the first spin is drawn landed, its prize out. */
+  const quiet = !enter && spin === 0;
+  const still = reduced || quiet;
   // New games on the wedges for every spin.
   const wedgeCover = (i: number) => pick(covers, spin * WEDGES + i);
   const prize = wedgeCover(LANDINGS[spin % LANDINGS.length]!);
@@ -514,17 +589,17 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
         <div className="absolute inset-0 bg-[radial-gradient(90%_120%_at_18%_50%,#3b1d7a_0%,#1a0b3d_45%,#0b0620_100%)]" />
         {/* CSS loops (transform / opacity), paused with the slide — see `.promo-loop`. */}
         <div
-          className={`absolute left-[18%] top-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30 [background:repeating-conic-gradient(from_0deg,rgba(255,225,53,0.55)_0deg_6deg,transparent_6deg_22deg)] [mask-image:radial-gradient(closest-side,black,transparent)] ${still ? "" : "promo-loop promo-rays"}`}
-          style={still ? undefined : loop(40)}
+          className={`absolute left-[18%] top-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30 [background:repeating-conic-gradient(from_0deg,rgba(255,225,53,0.55)_0deg_6deg,transparent_6deg_22deg)] [mask-image:radial-gradient(closest-side,black,transparent)] ${reduced ? "" : "promo-loop promo-rays"}`}
+          style={reduced ? undefined : loop(40)}
         />
         {Array.from({ length: 18 }, (_, i) => (
           <span
             key={i}
-            className={`absolute size-1 rounded-full bg-[#FFE9A0] shadow-[0_0_6px_#FFE135] ${still ? "" : "promo-loop promo-twinkle"}`}
+            className={`absolute size-1 rounded-full bg-[#FFE9A0] shadow-[0_0_6px_#FFE135] ${reduced ? "" : "promo-loop promo-twinkle"}`}
             style={{
               left: `${(i * 53) % 100}%`,
               top: `${(i * 37 + 11) % 100}%`,
-              ...(still ? null : loop(2 + (i % 4) * 0.6, (i % 6) * 0.4)),
+              ...(reduced ? null : loop(2 + (i % 4) * 0.6, (i % 6) * 0.4)),
             }}
           />
         ))}
@@ -571,12 +646,12 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
               return (
                 <span
                   key={i}
-                  className={`absolute size-1.5 rounded-full bg-[#FFE135] shadow-[0_0_8px_#FFE135] sm:size-2.5 ${still ? "" : "promo-loop promo-blink"}`}
+                  className={`absolute size-1.5 rounded-full bg-[#FFE135] shadow-[0_0_8px_#FFE135] sm:size-2.5 ${reduced ? "" : "promo-loop promo-blink"}`}
                   style={{
                     left: `${50 + 50 * Math.sin((a * Math.PI) / 180)}%`,
                     top: `${50 - 50 * Math.cos((a * Math.PI) / 180)}%`,
                     transform: "translate(-50%, -50%)",
-                    ...(still ? null : loop(0.9, (i % 4) * 0.22)),
+                    ...(reduced ? null : loop(0.9, (i % 4) * 0.22)),
                   }}
                 />
               );
@@ -621,9 +696,9 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover"
                         draggable={false}
-                        initial={{ opacity: 0 }}
+                        initial={quiet ? false : { opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                        exit={quiet ? undefined : { opacity: 0 }}
                         transition={{ duration: 0.35 }}
                       />
                     ) : (
@@ -666,6 +741,7 @@ function BananaWheelSlide({ covers, paused }: { covers: string[]; paused: boolea
           </AnimatePresence>
         </div>
       </div>
+      {enter ? null : <FontGate />}
     </div>
   );
 }

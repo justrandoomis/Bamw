@@ -36,7 +36,7 @@
  * 3. the build described above, and the record it makes is kept in R2 once
  *    the page has gone out, for every cold isolate and location after it.
  */
-import { categoryBannerPool, BANNER_POOL_LIMIT } from "@/lib/categoryBanners";
+import { categoryBannerPool, BANNER_POOL_LIMIT, leadWithLightPicture } from "@/lib/categoryBanners";
 import {
   DEFAULT_SORT,
   categoryShelf,
@@ -45,6 +45,7 @@ import {
 } from "@/lib/categoryShelf";
 import {
   getStore,
+  getStoreMeta,
   getStoreSettings,
   hasStoreSnapshot,
   isStoreDegraded,
@@ -55,6 +56,7 @@ import { findProductByIdOrSlug } from "@/lib/productRouting";
 import { toPublicProduct } from "@/lib/public-product.server";
 import { isVisibleToPublic } from "@/lib/purchasable";
 import type { CategorySeed, ProductSeed } from "@/lib/page-seed";
+import { normalizePromotions, type PromotionsData } from "@/lib/promotions";
 import {
   SEED_RECORD_SHAPE,
   dealsMoveWithTheClock,
@@ -326,7 +328,8 @@ function dress(categoryId: string, cut: CategoryCut): CategorySeed {
     cards: cut.cards,
     total: cut.total,
     genreIds: cut.genreIds,
-    banners: pool.slice(0, BANNER_POOL_LIMIT),
+    // Opened by a picture the edge resizes: it is the page's largest paint.
+    banners: leadWithLightPicture(pool.slice(0, BANNER_POOL_LIMIT)),
   };
 }
 
@@ -377,4 +380,26 @@ export async function categorySeed(categoryId: string): Promise<CategorySeed | n
   );
   const result = await withinDeadline(built, timeLeft(deadline));
   return result ? dress(categoryId, result.cut) : null;
+}
+
+/* ------------------------------- promotions ------------------------------- */
+
+/**
+ * How long the home page waits for the offer switches.
+ *
+ * They come from the same settings read `/api/promotions` makes, which an
+ * isolate holds in memory for a minute at a time (and then confirms with one
+ * small read). A cold isolate reads them from the database; past this the page
+ * goes out as before — the hero drawn in the browser — and the read finishes
+ * for the requests that follow. Short on purpose: the whole page waits on it.
+ */
+export const PROMOTIONS_SEED_DEADLINE_MS = 150;
+
+/** The offer switches exactly as `/api/promotions` answers them, or null. */
+export async function promotionsSeed(): Promise<PromotionsData | null> {
+  const read = getStoreMeta().then((store) =>
+    normalizePromotions((store as { content?: { promotions?: unknown } }).content?.promotions),
+  );
+  keepAlive(read);
+  return withinDeadline(read, PROMOTIONS_SEED_DEADLINE_MS);
 }

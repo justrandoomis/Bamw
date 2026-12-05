@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n";
 import { dirOf } from "@/lib/prefs";
 import { Tag, ChevronDown, Gamepad2 } from "lucide-react";
 import { CategoryBannerSlideshow } from "@/components/CategoryBannerSlideshow";
-import { categoryBannerPool } from "@/lib/categoryBanners";
+import { categoryBannerPool, leadWithLightPicture } from "@/lib/categoryBanners";
 import { useProgressiveList } from "@/hooks/useProgressiveList";
 import { useNearViewport, useNintendoCatalogue } from "@/hooks/useNintendoCatalogue";
 import { CatalogueTitleCard } from "@/components/games-db/CatalogueTitleCard";
@@ -201,7 +201,7 @@ function CategoryPage() {
     after it appeared — the largest thing on the screen, changing for nothing.
   */
   const productBanners = useMemo(
-    () => seed?.banners ?? categoryBannerPool(store?.products, categoryId),
+    () => seed?.banners ?? leadWithLightPicture(categoryBannerPool(store?.products, categoryId)),
     [seed, store?.products, categoryId],
   );
 
@@ -484,7 +484,18 @@ function CategoryPage() {
                   {visibleProducts.map((p: any, index: number) => (
                     <div key={p.id} className="min-w-0">
                       {isNintendoGames ? (
-                        <NintendoGameCard product={p} priority={index < 6} titleAs="h2" />
+                        <NintendoGameCard
+                          product={p}
+                          /*
+                            The first screen's cards are asked for from the
+                            HTML, but only the first row ahead of everything:
+                            six «high» pictures shared the line with the
+                            header picture, the page's largest paint.
+                          */
+                          priority={index < 2}
+                          eager={index < 6}
+                          titleAs="h2"
+                        />
                       ) : (
                         <ProductCard product={p} imageRole="front-box" />
                       )}

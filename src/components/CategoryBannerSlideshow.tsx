@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 
+import { usePageSettled } from "@/hooks/usePageSettled";
 import { cdnImage } from "@/lib/img";
 
 /*
@@ -69,6 +70,14 @@ export function CategoryBannerSlideshow({
   */
   const reduceMotion = useReducedMotion();
 
+  /*
+    The first picture holds until the page has settled (usePageSettled): no
+    flip and no download of the next picture while the page is still
+    arriving — the next one competed with the first screen's pictures, and a
+    full-width slide every 2.5 s kept the first screen changing.
+  */
+  const settled = usePageSettled();
+
   // A new pool (new category) starts again at its first picture.
   const poolRef = useRef(banners);
   if (poolRef.current !== banners) {
@@ -82,7 +91,7 @@ export function CategoryBannerSlideshow({
     and the swap costs nothing.
   */
   useEffect(() => {
-    if (banners.length <= 1) return;
+    if (banners.length <= 1 || !settled) return;
     const next = banners[(index + 1) % banners.length];
     if (!next) return;
     const img = new Image();
@@ -91,10 +100,10 @@ export function CategoryBannerSlideshow({
     img.sizes = BANNER_SIZES;
     img.srcset = bannerSrcSet(next);
     img.src = cdnImage(next, { width: 800 });
-  }, [banners, index]);
+  }, [banners, index, settled]);
 
   useEffect(() => {
-    if (banners.length <= 1) return;
+    if (banners.length <= 1 || !settled) return;
 
     /*
       Someone who asked for less motion gets the first picture, held still —
@@ -136,7 +145,7 @@ export function CategoryBannerSlideshow({
       stop();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [banners, interval, reduceMotion]);
+  }, [banners, interval, reduceMotion, settled]);
 
   if (banners.length === 0) {
     return (
