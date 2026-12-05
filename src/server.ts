@@ -98,7 +98,14 @@ export default {
       */
       if (env?.CRITICAL_CSS !== "off") {
         try {
-          response = await withCriticalCss(request, response, env?.ASSETS);
+          response = await withCriticalCss(request, response, env?.ASSETS, {
+            /*
+              The app's scripts wait until the page's main picture is drawn
+              (hero-first.ts); HERO_FIRST=off (dashboard, no deploy) sends
+              them from the HTML at once, as before.
+            */
+            holdScriptsForHero: env?.HERO_FIRST !== "off",
+          });
         } catch (error) {
           console.warn("critical css: page sent unchanged", error);
         }

@@ -295,6 +295,8 @@ export function CountUp({
 /* Media                                                                      */
 /* -------------------------------------------------------------------------- */
 
+const SMART_IMAGE_WIDTHS = [360, 640, 800, 960, 1280];
+
 /** Lazy image that fades in with AVIF/WebP picture support and never leaves a raw broken-image icon behind. */
 export function SmartImage({
   src,
@@ -336,8 +338,16 @@ export function SmartImage({
     );
   }
 
-  const avifSrcSet = buildSrcSet(src, "avif", [320, 640, 960, 1280]);
-  const webpSrcSet = buildSrcSet(src, "webp", [320, 640, 960, 1280]);
+  /*
+    Nintendo's Cloudinary screenshots now come at exactly the width asked for
+    (see withUpstreamWidth), so the steps are the ones a phone needs: 400 for a
+    half-width tile on Google's 1.75x test phone (184 px drawn, 322 device px),
+    800 for the full-width lead (662 device px). Our own files and the
+    edge-resized hosts round these to the same 480 / 800 / 1600 pictures as
+    before — same URLs at the edge, no new transformation.
+  */
+  const avifSrcSet = buildSrcSet(src, "avif", SMART_IMAGE_WIDTHS);
+  const webpSrcSet = buildSrcSet(src, "webp", SMART_IMAGE_WIDTHS);
 
   return (
     <span className={cn("relative block overflow-hidden bg-ink-850", wrapperClassName)}>

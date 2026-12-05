@@ -1,7 +1,11 @@
 import React from "react";
 import { m } from "motion/react";
 import { Link } from "@tanstack/react-router";
-import { PUBLIC_SERVICES_IMAGES } from "@/config/publicAssets";
+import {
+  PUBLIC_SERVICES_IMAGES,
+  SERVICES_TILE_SIZES,
+  SERVICES_TILE_WIDTH,
+} from "@/config/publicAssets";
 import { isUnderMaintenance, type MaintenanceFeature } from "@/lib/maintenance";
 import { tr } from "@/i18n";
 
@@ -158,6 +162,13 @@ export function StoreServices() {
               {service.isFullImage ? (
                 <img
                   src={service.image}
+                  /*
+                    One candidate, labelled with its real width: the browser
+                    (and PageSpeed) then know this is a 320 px picture for a
+                    140–210 px tile on purpose, not an unsized one.
+                  */
+                  srcSet={`${service.image} ${SERVICES_TILE_WIDTH}w`}
+                  sizes={SERVICES_TILE_SIZES}
                   alt={tr(service.title)}
                   className="w-full h-full object-contain transition-transform duration-300"
                   loading="lazy"

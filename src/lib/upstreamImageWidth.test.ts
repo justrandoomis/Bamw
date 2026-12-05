@@ -13,7 +13,7 @@ describe("withUpstreamWidth", () => {
       360,
     );
     expect(out.pathname).toBe(
-      "/image/upload/ar_1%3A1%2Cc_fill%2Cg_auto/f_auto/q_auto/dpr_1.5/c_limit,w_400/store/software/switch/70070000014574/bbd1",
+      "/image/upload/ar_1%3A1%2Cc_fill%2Cg_auto/f_auto/q_auto/dpr_1.5/dpr_1.0,c_limit,w_400,q_auto:eco/store/software/switch/70070000014574/bbd1",
     );
   });
 
@@ -22,12 +22,14 @@ describe("withUpstreamWidth", () => {
       u("https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/glwu7gmarcjnuwvxvlut"),
       240,
     );
-    expect(out.pathname).toBe("/image/private/f_auto,q_auto,w_500/c_limit,w_240/glwu7gmarcjnuwvxvlut");
+    expect(out.pathname).toBe(
+      "/image/private/f_auto,q_auto,w_500/dpr_1.0,c_limit,w_240,q_auto:eco/glwu7gmarcjnuwvxvlut",
+    );
   });
 
   it("never treats the public id as a transformation", () => {
     const out = withUpstreamWidth(u("https://assets.nintendo.eu/image/upload/abc_def"), 320);
-    expect(out.pathname).toBe("/image/upload/c_limit,w_320/abc_def");
+    expect(out.pathname).toBe("/image/upload/dpr_1.0,c_limit,w_320,q_auto:eco/abc_def");
   });
 
   it("leaves other hosts and a zero width alone", () => {

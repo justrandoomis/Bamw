@@ -59,8 +59,8 @@ export const loadCategorySeed = createIsomorphicFn()
  * waits for `/api/promotions` as it always has.
  */
 export const loadPromotionsSeed = createIsomorphicFn()
-  .server(async (): Promise<PromotionsData | null> => {
+  .server(async (): Promise<{ promotions: PromotionsData; fresh: boolean } | null> => {
     const { promotionsSeed } = await import("./page-seed.server");
     return promotionsSeed().catch(() => null);
   })
-  .client(async (): Promise<PromotionsData | null> => null);
+  .client(async (): Promise<{ promotions: PromotionsData; fresh: boolean } | null> => null);

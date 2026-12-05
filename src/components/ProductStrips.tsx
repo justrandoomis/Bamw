@@ -22,6 +22,12 @@ const PRIORITY_CARDS = 3;
  * horizontal scroller. The first few — the ones actually in view — still rise.
  */
 const ANIMATED_PER_BATCH = 4;
+/*
+  The strip card's art: the 136 / 158 px card less its padding and rim. Said
+  exactly so a 1.75x phone (Google's test phone) asks for 221 device px and
+  takes the 240 px picture where one exists, not the 480.
+*/
+const STRIP_CARD_ART_SIZES = "(min-width: 640px) 144px, 126px";
 
 /**
  * The spinner at the end of a shelf turns only while a batch is actually on
@@ -151,6 +157,7 @@ export function NintendoGameStrip({
             priority={index < PRIORITY_CARDS}
             formatPrice={formatPrice}
             className="w-[136px] sm:w-[158px]"
+            artSizes={STRIP_CARD_ART_SIZES}
           />
         </StaggerItem>
       ))}

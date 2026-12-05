@@ -25,23 +25,41 @@ export function bucketWidth(width: number): number {
   return WIDTH_BUCKETS[WIDTH_BUCKETS.length - 1]!;
 }
 
-export function withUpstreamWidth(url: URL, width: number): URL {
+/** A Cloudinary delivery URL whose transformations we can append to. */
+export function resizesUpstream(url: URL): boolean {
+  if (!CLOUDINARY_HOSTS.has(url.hostname.toLowerCase())) return false;
+  const parts = url.pathname.split("/");
+  // ["", "image", "upload"|"private", ...transforms, ...publicId]
+  return parts[1] === "image" && (parts[2] === "upload" || parts[2] === "private");
+}
+
+/**
+ * The same picture, asked of its own host at `width` (bucketed).
+ *
+ * `dpr_1.0` because some of Nintendo's URLs carry `dpr_1.5` in an earlier
+ * component, and Cloudinary multiplies every later width by it: «w_320» came
+ * back 480 px wide (/product/mario-kart-8-deluxe-switch gallery, 2026-12-05).
+ *
+ * `format` names the encoding in the URL (`f_avif` / `f_webp`) instead of
+ * leaving it to the `Accept` header: the Worker's fetch is cached by URL, so a
+ * URL whose answer depended on `Accept` could hand an AVIF to a browser that
+ * asked for WebP. Without a format the URL's own `f_auto` decides, as before.
+ *
+ * `q_auto:eco`: Cloudinary's own "smaller file, same look" setting. A 240 px
+ * square went from 16.5 KB (`q_auto`) to 13.1 KB, under what Google's
+ * PageSpeed counts as well compressed for its size (checked 2026-12-05).
+ */
+export function withUpstreamWidth(url: URL, width: number, format?: "avif" | "webp"): URL {
   if (!Number.isFinite(width) || width <= 0) return url;
+  if (!resizesUpstream(url)) return url;
   const w = bucketWidth(width);
-  const host = url.hostname.toLowerCase();
-
-  if (CLOUDINARY_HOSTS.has(host)) {
-    const parts = url.pathname.split("/");
-    // ["", "image", "upload"|"private", ...transforms, ...publicId]
-    if (parts[1] !== "image" || (parts[2] !== "upload" && parts[2] !== "private")) return url;
-    let end = 3;
-    while (end < parts.length - 1 && TRANSFORM_SEGMENT.test(decodeURIComponent(parts[end]!))) end++;
-    const next = new URL(url.toString());
-    next.pathname = [...parts.slice(0, end), `c_limit,w_${w}`, ...parts.slice(end)].join("/");
-    return next;
-  }
-
-  return url;
+  const parts = url.pathname.split("/");
+  let end = 3;
+  while (end < parts.length - 1 && TRANSFORM_SEGMENT.test(decodeURIComponent(parts[end]!))) end++;
+  const segment = `dpr_1.0,c_limit,w_${w}${format ? `,f_${format}` : ""},q_auto:eco`;
+  const next = new URL(url.toString());
+  next.pathname = [...parts.slice(0, end), segment, ...parts.slice(end)].join("/");
+  return next;
 }
 
 /*
@@ -71,11 +89,25 @@ const EDGE_WIDTHS = [240, 480, 800, 1600];
 
 /**
  * The width to have the edge resize `url` to, or null for "fetch it as it is":
- * no width asked, a host outside {@link EDGE_RESIZE_HOSTS}, or a GIF.
+ * no width asked, a host outside {@link EDGE_RESIZE_HOSTS}, a GIF — or a
+ * Cloudinary picture, which its own host already sends at the width asked
+ * ({@link withUpstreamWidth}). Resizing that one again only spent one of the
+ * month's 5,000 transformations per picture and width, for no smaller file.
  */
 export function edgeResizeWidth(url: URL, width: number): number | null {
   if (!Number.isFinite(width) || width <= 0) return null;
   if (!EDGE_RESIZE_HOSTS.has(url.hostname.toLowerCase())) return null;
+  if (resizesUpstream(url)) return null;
   if (/\.gif$/i.test(url.pathname)) return null;
   return EDGE_WIDTHS.find((w) => width <= w) ?? EDGE_WIDTHS[EDGE_WIDTHS.length - 1]!;
+}
+
+/**
+ * The width of the picture `/api/img` returns for `url` asked at `width`, or
+ * null when it is passed through at whatever size its host stores.
+ */
+export function proxiedImageWidth(url: URL, width: number): number | null {
+  if (!Number.isFinite(width) || width <= 0) return null;
+  if (resizesUpstream(url)) return bucketWidth(width);
+  return edgeResizeWidth(url, width);
 }

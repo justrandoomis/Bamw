@@ -16,6 +16,7 @@ import {
   withFontFallback,
   type ParsedSheet,
 } from "./critical-css";
+import { holdScriptsForHero } from "./hero-first";
 
 interface AssetsBinding {
   fetch(request: Request): Promise<Response>;
@@ -122,6 +123,7 @@ export async function withCriticalCss(
   request: Request,
   response: Response,
   assets: AssetsBinding | undefined,
+  options: { holdScriptsForHero?: boolean } = {},
 ): Promise<Response> {
   if (!assets || typeof assets.fetch !== "function" || !isCandidate(request, response)) {
     return response;
@@ -131,10 +133,13 @@ export async function withCriticalCss(
   const headers = new Headers(response.headers);
   headers.delete("content-length");
   const init = { status: response.status, statusText: response.statusText, headers };
+  /* The page's scripts wait for its main picture (hero-first.ts), when asked. */
+  const finish = (page: string) =>
+    new Response((options.holdScriptsForHero && holdScriptsForHero(page)) || page, init);
   try {
     if (html.length > MAX_HTML_BYTES) return new Response(html, init);
     const links = findStylesheetLinks(html);
-    if (!links.length) return new Response(html, init);
+    if (!links.length) return finish(html);
     const inlineCss = await inlineCssFor(
       html,
       [...new Set(links.map((link) => link.href))],
@@ -142,7 +147,7 @@ export async function withCriticalCss(
       request.url,
     );
     const rewritten = inlineCss ? inlineCriticalCss(html, links, inlineCss) : null;
-    return new Response(rewritten ?? html, init);
+    return finish(rewritten ?? html);
   } catch (error) {
     console.warn("critical css: page sent unchanged", error);
     return new Response(html, init);

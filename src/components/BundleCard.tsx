@@ -221,11 +221,21 @@ export function BundleCard({
         {/* Admin-selected cover, with the existing game collage as fallback */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-muted/40">
           {hasBundleArtwork ? (
+            /*
+              The art is square and the window 16:10, so the edge cuts it to
+              the window (`crop`) and sends only what shows: 400×250 at
+              quality 50 on Google's test phone, 31 KB where the 480×480 at
+              quality 80 was 104 KB. `sizes` is the window itself — 210 px on
+              a phone, 242 past 640 (the card less its padding).
+            */
             <NintendoCover
               product={bundle as unknown as Record<string, unknown>}
               usage="bundle-card"
               ratio={null}
               fit="cover"
+              crop={16 / 10}
+              quality={50}
+              sizes="(min-width: 640px) 242px, 210px"
               alt={String(title || "")}
               className="h-full w-full"
               imgClassName={ART_HOVER}

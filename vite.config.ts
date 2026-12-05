@@ -87,6 +87,23 @@ export default defineConfig({
                 : "assets/[name]-[hash][extname]",
             codeSplitting: {
               groups: [
+                /*
+                  zustand on its own, ahead of the merging below. Every store
+                  in the shop calls it the moment its file runs (`create`,
+                  `persist`), so its code must be defined before any store's.
+                  Merged into a shared chunk, it sat in a circle of chunks
+                  that import one another, and on 2026-12-05 a few lines'
+                  change elsewhere let the cart's store run first: «ie is not
+                  a function» on the first script, and no page in the shop
+                  came to life, with every test and the type check green.
+                  zustand imports nothing of ours, so a chunk of its own can
+                  never be part of such a circle. About 3 KB.
+                */
+                {
+                  name: "shared-zustand",
+                  test: /node_modules[\/]zustand[\/]/,
+                  priority: 2,
+                },
                 {
                   name: "shared",
                   minShareCount: 2,
