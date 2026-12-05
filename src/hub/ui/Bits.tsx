@@ -303,6 +303,7 @@ export function SmartImage({
   wrapperClassName,
   eager,
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 800px",
+  fetchPriority,
 }: {
   src?: string | undefined;
   alt: string;
@@ -310,6 +311,8 @@ export function SmartImage({
   wrapperClassName?: string;
   eager?: boolean;
   sizes?: string;
+  /** «low» for a picture on the first screen that is not what the page is timed by. */
+  fetchPriority?: "low";
 }) {
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
 
@@ -346,6 +349,7 @@ export function SmartImage({
           alt={alt}
           sizes={sizes}
           loading={eager ? "eager" : "lazy"}
+          {...(fetchPriority ? { fetchPriority } : {})}
           decoding="async"
           onLoad={() => setState("ready")}
           onError={() => setState("failed")}

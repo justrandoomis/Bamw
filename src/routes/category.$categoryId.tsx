@@ -204,6 +204,8 @@ function CategoryPage() {
     () => seed?.banners ?? leadWithLightPicture(categoryBannerPool(store?.products, categoryId)),
     [seed, store?.products, categoryId],
   );
+  /* The header's first picture is in the server's HTML and is the page's largest paint. */
+  const headerLeads = Boolean(seed) && productBanners.length > 0;
 
   /*
     A screenful at a time, growing as the member scrolls, never shrinking.
@@ -285,7 +287,7 @@ function CategoryPage() {
             className={`relative mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[var(--clay-rim)] shadow-lg ${categoryInfo.bgColor}`}
           >
             <div className="absolute inset-0 select-none" aria-hidden="true">
-              <CategoryBannerSlideshow banners={productBanners} priority={Boolean(seed)} />
+              <CategoryBannerSlideshow banners={productBanners} priority={headerLeads} />
             </div>
             <div
               aria-hidden="true"
@@ -488,12 +490,17 @@ function CategoryPage() {
                           product={p}
                           /*
                             The first screen's cards are asked for from the
-                            HTML, but only the first row ahead of everything:
-                            six «high» pictures shared the line with the
-                            header picture, the page's largest paint.
+                            HTML. When the server drew the header's picture,
+                            that picture is the page's largest paint and the
+                            cards ask at low priority: the browser raised the
+                            ones on the first screen to «high», and Google's
+                            phone estimate waited for all of them (about
+                            600 KB) before it counted the header. Without that
+                            picture the first row leads, as before.
                           */
-                          priority={index < 2}
+                          priority={!headerLeads && index < 2}
                           eager={index < 6}
+                          quiet={headerLeads}
                           titleAs="h2"
                         />
                       ) : (

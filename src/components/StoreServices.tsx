@@ -161,6 +161,14 @@ export function StoreServices() {
                   alt={tr(service.title)}
                   className="w-full h-full object-contain transition-transform duration-300"
                   loading="lazy"
+                  /*
+                    Low, said out loud. The first row sits on the phone's
+                    first screen, so the browser raised these to «high» and
+                    they shared the line with the sign above them, the
+                    page's largest paint; Google's phone estimate then waited
+                    for all of them before it counted that paint.
+                  */
+                  fetchPriority="low"
                   decoding="async"
                   width={320}
                   height={200}
