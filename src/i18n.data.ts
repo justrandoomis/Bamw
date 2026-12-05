@@ -1018,6 +1018,697 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
   "الإكسسوارات": { en: "Accessories", ku: "پێداویستییەکان" },
   "كروت التعبئة": { en: "Gift cards", ku: "کارتەکانی بارکردن" },
   "القطع والألعاب المستخدمة": { en: "Pre-owned games & parts", ku: "یاری و پارچە بەکارهێنراوەکان" },
+  /* The cart and checkout (src/routes/cart.tsx). */
+  "حصلت على لعبتك المجانية في هذا الطلب 🎉": {
+    en: "You've got your free game in this order 🎉",
+    ku: "یارییە بەخۆڕاییەکەت لەم داواکارییەدا وەرگرت 🎉",
+  },
+  "الأرخص بين ألعابك صار مجاناً 🎉 — أضف 4 ألعاب أخرى لتحصل على مجانية ثانية.": {
+    en: "The cheapest of your games is now free 🎉 — add 4 more games for a second free one.",
+    ku: "هەرزانترینی یارییەکانت بوو بە بەخۆڕایی 🎉 — 4 یاری تر زیاد بکە بۆ ئەوەی دووەم یاریی بەخۆڕایی وەربگریت.",
+  },
+  "أضف لعبة واحدة أخرى، وتصير أرخص لعبة في سلتك مجاناً.": {
+    en: "Add one more game and the cheapest game in your cart is free.",
+    ku: "یارییەکی تر زیاد بکە، هەرزانترین یاریی سەبەتەکەت دەبێتە بەخۆڕایی.",
+  },
+  "أضف لعبتين أخريين، وتصير أرخص لعبة في سلتك مجاناً.": {
+    en: "Add two more games and the cheapest game in your cart is free.",
+    ku: "دوو یاری تر زیاد بکە، هەرزانترین یاریی سەبەتەکەت دەبێتە بەخۆڕایی.",
+  },
+  "اشترِ 3 ألعاب واحصل على الرابعة مجاناً — الأرخص بينها.": {
+    en: "Buy 3 games, get the 4th free — the cheapest of them.",
+    ku: "3 یاری بکڕە و چوارەمیان بەخۆڕایی وەربگرە — هەرزانترینیان.",
+  },
+  "عرض اشترِ 3 واحصل على الرابعة مجاناً": {
+    en: "Buy 3, get the 4th free offer",
+    ku: "ئۆفەری 3 بکڕە و چوارەمیان بەخۆڕایی",
+  },
+  "وفّرت": { en: "You saved", ku: "پاشەکەوتت کرد" },
+  "شحن وتوصيل": { en: "Shipping & delivery", ku: "ناردن و گەیاندن" },
+  "باقة ألعاب": { en: "Game bundle", ku: "پاکێجی یاری" },
+  "حذف المنتج من السلة": { en: "Remove item from cart", ku: "لابردنی بەرهەم لە سەبەتە" },
+  "حذف المنتج": { en: "Remove item", ku: "لابردنی بەرهەم" },
+  "مجاناً": { en: "Free", ku: "بەخۆڕایی" },
+  "مجاناً — عرض": { en: "Free with", ku: "بەخۆڕایی — ئۆفەری" },
+  "سعر الوحدة": { en: "Unit price", ku: "نرخی یەک دانە" },
+  "السلة فارغة": { en: "Your cart is empty", ku: "سەبەتەکەت بەتاڵە" },
+  "عندما تضيف منتجات إلى سلتك، ستظهر هنا لتتمكن من مراجعتها وإتمام شرائها فوراً.": {
+    en: "Items you add to your cart show up here, ready to review and check out right away.",
+    ku: "کاتێک بەرهەم بۆ سەبەتەکەت زیاد دەکەیت، لێرە دەردەکەون بۆ ئەوەی پێیاندا بچیتەوە و یەکسەر بیانکڕیت.",
+  },
+  "ابدأ التسوق وتصفح الألعاب": {
+    en: "Start shopping — browse games",
+    ku: "دەست بە بازاڕکردن بکە و یارییەکان ببینە",
+  },
+  "عنصر": { en: "item", ku: "دانە" },
+  "عناصر": { en: "items", ku: "دانە" },
+  "المنتجات في السلة": { en: "Items in your cart", ku: "بەرهەمەکانی ناو سەبەتە" },
+  "منتج مختلف": { en: "product", ku: "بەرهەم" },
+  "منتجات": { en: "products", ku: "بەرهەم" },
+  "هل تبحث عن ألعاب أو بطاقات أخرى؟": {
+    en: "Looking for more games or cards?",
+    ku: "بەدوای یاری یان کارتی تردا دەگەڕێیت؟",
+  },
+  "تصفح المزيد": { en: "Browse more", ku: "زیاتر ببینە" },
+  "عنوان التوصيل (للأجهزة والملحقات)": {
+    en: "Delivery address (for consoles & accessories)",
+    ku: "ناونیشانی گەیاندن (بۆ ئامێر و پێداویستییەکان)",
+  },
+  "مطلوب لتوصيل الطلبات الملموسة إلى باب منزلك": {
+    en: "Needed to bring physical items to your door",
+    ku: "پێویستە بۆ گەیاندنی کاڵا ماددییەکان تا بەردەم ماڵەکەت",
+  },
+  "تسليم فوري لجميع الحسابات الرقمية والأكواد مباشرة في محادثة الطلب بعد الدفع.": {
+    en: "All digital accounts and codes are delivered instantly in the order chat after payment.",
+    ku: "هەموو هەژمار و کۆدە دیجیتاڵییەکان دوای پارەدان یەکسەر لە گفتوگۆی داواکارییەکەدا ڕادەست دەکرێن.",
+  },
+  "تغيّر السعر منذ أن أضفت المنتج للسلة": {
+    en: "The price changed since you added this to your cart",
+    ku: "نرخەکە گۆڕاوە لەو کاتەوەی بەرهەمەکەت خستە سەبەتەوە",
+  },
+  "المبلغ أدناه هو السعر الحالي، وهو ما سيُخصم من محفظتك.": {
+    en: "The amount below is the current price — that's what your wallet will be charged.",
+    ku: "بڕی خوارەوە نرخی ئێستایە، و ئەوەیە کە لە جزدانەکەت دەبڕدرێت.",
+  },
+  "كوبون الخصم": { en: "Discount coupon", ku: "کوپۆنی داشکاندن" },
+  "إلغاء الكوبون": { en: "Remove coupon", ku: "لابردنی کوپۆن" },
+  "أدخل كود الخصم (مثال: GAME50)": {
+    en: "Enter a discount code (e.g. GAME50)",
+    ku: "کۆدی داشکاندن بنووسە (نموونە: GAME50)",
+  },
+  "تطبيق": { en: "Apply", ku: "جێبەجێکردن" },
+  "اللعبة المستفيدة من الخصم (نسخة 1 فقط):": {
+    en: "Game the discount applies to (1 copy only):",
+    ku: "ئەو یارییەی داشکاندنەکەی دەکەوێتە سەر (تەنها 1 دانە):",
+  },
+  "تفاصيل وملخص السلة": { en: "Cart summary", ku: "پوختەی سەبەتە" },
+  "عدد العناصر الإجمالي": { en: "Total items", ku: "کۆی دانەکان" },
+  "المجموع الفرعي": { en: "Subtotal", ku: "کۆی لاوەکی" },
+  "عرض": { en: "Offer", ku: "ئۆفەری" },
+  "الأرخص مجاناً": { en: "cheapest free", ku: "هەرزانترین بەخۆڕایی" },
+  "خصم الإحالة": { en: "Referral discount", ku: "داشکاندنی ئاماژەپێکردن" },
+  "الخصم المطبق": { en: "Discount applied", ku: "داشکاندنی جێبەجێکراو" },
+  "تم اختيار خصم الإحالة لأنه أفضل لك — لا يُجمع مع الكوبون.": {
+    en: "We picked the referral discount because it saves you more — it can't be combined with the coupon.",
+    ku: "داشکاندنی ئاماژەپێکردن هەڵبژێردرا چونکە بۆ تۆ باشترە — لەگەڵ کوپۆن کۆ ناکرێتەوە.",
+  },
+  "رسوم التوصيل": { en: "Delivery fee", ku: "کرێی گەیاندن" },
+  "رصيد محفظتك الحالي": { en: "Your current wallet balance", ku: "باڵانسی ئێستای جزدانەکەت" },
+  "المبلغ المطلوب دفعه من المحفظة": {
+    en: "Amount to pay from your wallet",
+    ku: "ئەو بڕەی لە جزدانەوە دەدرێت",
+  },
+  "المبلغ الذي تدفعه للمندوب عند الاستلام": {
+    en: "Amount you pay the courier on delivery",
+    ku: "ئەو بڕەی لە کاتی وەرگرتندا دەیدەیت بە گەیەنەر",
+  },
+  "الرصيد غير كافٍ لإتمام الدفع": {
+    en: "Not enough balance to pay",
+    ku: "باڵانس بەس نییە بۆ تەواوکردنی پارەدان",
+  },
+  "المبلغ الناقص": { en: "Amount short", ku: "بڕی کەم" },
+  "شحن المحفظة الآن": { en: "Top up wallet now", ku: "ئێستا جزدانەکەت پڕبکەرەوە" },
+  "أوافق على ": { en: "I agree to the ", ku: "ڕازیم بە " },
+  "سياسة الشراء والشروط والأحكام": {
+    en: "purchase policy and terms & conditions",
+    ku: "سیاسەتی کڕین و مەرج و ڕێساکان",
+  },
+  "بالنقر على إتمام الدفع، يتم خصم قيمة الطلب فوراً من محفظتك وبدء تجهيز الحسابات عبر الدعم.": {
+    en: "When you complete payment, the order total is taken from your wallet right away and support starts preparing your accounts.",
+    ku: "کاتێک پارەدان تەواو دەکەیت، نرخی داواکارییەکە یەکسەر لە جزدانەکەت دەبڕدرێت و پشتگیری دەست بە ئامادەکردنی هەژمارەکان دەکات.",
+  },
+  "أهم بندين: ": { en: "The two key rules: ", ku: "دوو گرنگترین خاڵ: " },
+  "لا تحذف مستخدم حساب اللعبة": {
+    en: "Don't delete the game account's user",
+    ku: "بەکارهێنەری هەژماری یارییەکە مەسڕەوە",
+  },
+  "لا استرجاع بعد تسليم الحساب": {
+    en: "No refunds once the account is delivered",
+    ku: "دوای ڕادەستکردنی هەژمار پارە ناگەڕێندرێتەوە",
+  },
+  "إجمالي الطلب المطلوب": { en: "Order total due", ku: "کۆی داواکاری کە دەبێت بدرێت" },
+  "رصيد المحفظة": { en: "Wallet balance", ku: "باڵانسی جزدان" },
+  "الدفع من المحفظة": { en: "Pay from wallet", ku: "پارەدان لە جزدان" },
+  "يُخصم الآن": { en: "Charged now", ku: "ئێستا دەبڕدرێت" },
+  "الدفع عند الاستلام": { en: "Cash on delivery", ku: "پارەدان لە کاتی وەرگرتن" },
+  "تدفع للمندوب": { en: "Pay the courier", ku: "دەیدەیت بە گەیەنەر" },
+  "جاري الدفع وتجهيز الطلب...": {
+    en: "Paying and preparing your order...",
+    ku: "پارەدان و ئامادەکردنی داواکاری...",
+  },
+  "إتمام الدفع عبر المحفظة": { en: "Pay with wallet", ku: "تەواوکردنی پارەدان بە جزدان" },
+  "تأكيد الطلب — الدفع عند الاستلام": {
+    en: "Place order — cash on delivery",
+    ku: "پشتڕاستکردنەوەی داواکاری — پارەدان لە کاتی وەرگرتن",
+  },
+  "الرصيد غير كافٍ — شحن المحفظة (ناقص ": {
+    en: "Not enough balance — top up (short ",
+    ku: "باڵانس بەس نییە — جزدان پڕبکەرەوە (کەمە ",
+  },
+  "حذف المنتج من السلة؟": {
+    en: "Remove this item from your cart?",
+    ku: "بەرهەمەکە لە سەبەتە لاببرێت؟",
+  },
+  "هل تريد إزالة هذا المنتج من سلة المشتريات؟": {
+    en: "Do you want to remove this item from your shopping cart?",
+    ku: "دەتەوێت ئەم بەرهەمە لە سەبەتەی کڕین لاببەیت؟",
+  },
+  "تأكيد الدفع عبر المحفظة": {
+    en: "Confirm wallet payment",
+    ku: "پشتڕاستکردنەوەی پارەدان بە جزدان",
+  },
+  "هل ترغب بتأكيد الطلب واستقطاع المبلغ فوراً من محفظتك؟": {
+    en: "Confirm the order and take the amount from your wallet now?",
+    ku: "دەتەوێت داواکارییەکە پشتڕاست بکەیتەوە و بڕەکە یەکسەر لە جزدانەکەت ببڕدرێت؟",
+  },
+  "عدد العناصر": { en: "Items", ku: "ژمارەی دانەکان" },
+  "إجمالي المبلغ": { en: "Total amount", ku: "کۆی بڕ" },
+  "رصيدك الحالي": { en: "Your current balance", ku: "باڵانسی ئێستات" },
+  "الرصيد المتبقي بعد الدفع": { en: "Balance left after paying", ku: "باڵانسی ماوە دوای پارەدان" },
+  "تدفع المبلغ للمندوب عند الاستلام. لن يُخصم من محفظتك شيء الآن.": {
+    en: "You pay the courier on delivery. Nothing is taken from your wallet now.",
+    ku: "بڕەکە لە کاتی وەرگرتندا دەدەیت بە گەیەنەر. ئێستا هیچ لە جزدانەکەت نابڕدرێت.",
+  },
+  "جاري تأكيد واستقطاع المبلغ...": {
+    en: "Confirming and charging...",
+    ku: "پشتڕاستکردنەوە و بڕینی بڕەکە...",
+  },
+  "تأكيد واستقطاع المبلغ": { en: "Confirm and pay", ku: "پشتڕاستی بکەرەوە و بیبڕە" },
+  "تراجع": { en: "Go back", ku: "گەڕانەوە" },
+  "رصيد المحفظة غير كافٍ": { en: "Not enough in your wallet", ku: "باڵانسی جزدان بەس نییە" },
+  "رصيدك الحالي لا يغطي قيمة هذا الطلب. يمكنك شحن محفظتك لإتمام الشراء فوراً.": {
+    en: "Your current balance doesn't cover this order. Top up your wallet to complete the purchase right away.",
+    ku: "باڵانسی ئێستات نرخی ئەم داواکارییە داناپۆشێت. دەتوانیت جزدانەکەت پڕبکەیتەوە بۆ ئەوەی یەکسەر کڕینەکە تەواو بکەیت.",
+  },
+  "إجمالي الطلب": { en: "Order total", ku: "کۆی داواکاری" },
+  "المبلغ المطلوب شحنه": { en: "Amount to top up", ku: "ئەو بڕەی پێویستە پڕبکرێتەوە" },
+  "إلغاء والعودة للسلة": {
+    en: "Cancel and back to cart",
+    ku: "هەڵوەشاندنەوە و گەڕانەوە بۆ سەبەتە",
+  },
+  /* Chat: the wallet panel, delivery actions, voice notes and states (src/components/ChatView.tsx). */
+  "تم إرسال طلب الشحن للمراجعة": {
+    en: "Top-up request sent for review",
+    ku: "داواکاریی پڕکردنەوە بۆ پێداچوونەوە نێردرا",
+  },
+  "تعذر إرسال طلب الشحن": {
+    en: "Couldn't send the top-up request",
+    ku: "ناردنی داواکاریی پڕکردنەوە سەرکەوتوو نەبوو",
+  },
+  "تم تفعيل الكود وإضافة": { en: "Code redeemed —", ku: "کۆدەکە چالاک کرا و" },
+  "د.ع لرصيدك": { en: "IQD added to your balance", ku: "دینار خرایە سەر باڵانسەکەت" },
+  "كود غير صالح": { en: "Invalid code", ku: "کۆدەکە دروست نییە" },
+  "آخر الحركات": { en: "Recent activity", ku: "دوایین جووڵەکان" },
+  "حركة على المحفظة": { en: "Wallet transaction", ku: "جووڵەی جزدان" },
+  "اطلب تحويل مبلغ عبر الدعم": {
+    en: "Ask support to transfer an amount",
+    ku: "داوای گواستنەوەی بڕێک پارە لە پشتگیری بکە",
+  },
+  "يصل الطلب للدعم في هذه المحادثة، ولا يُخصم أي مبلغ إلا بعد موافقتك مع الفريق.": {
+    en: "Your request reaches support in this chat, and nothing is deducted until you've agreed it with the team.",
+    ku: "داواکارییەکە لەم گفتوگۆیەدا دەگاتە پشتگیری، و هیچ بڕێک نابڕدرێت تا لەگەڵ تیمەکە ڕێک نەکەویت.",
+  },
+  "المبلغ أكبر من رصيدك الحالي": {
+    en: "The amount is more than your current balance",
+    ku: "بڕەکە لە باڵانسی ئێستات زیاترە",
+  },
+  "تأكيد الطلب": { en: "Confirm request", ku: "پشتڕاستکردنەوەی داواکاری" },
+  "سنرسل للدعم طلب تحويل بقيمة": {
+    en: "We'll send support a transfer request for",
+    ku: "داواکارییەکی گواستنەوە بۆ پشتگیری دەنێرین بە بڕی",
+  },
+  "إرسال الطلب": { en: "Send request", ku: "ناردنی داواکاری" },
+  "تعذر تحديد الطلب لإرسال الإثبات": {
+    en: "Couldn't tell which order the proof is for",
+    ku: "نەزانرا بەڵگەکە بۆ کام داواکارییە",
+  },
+  "تم إرسال صورة إثبات تسجيل الدخول بنجاح! المشرف سيرسل لك كود OTP.": {
+    en: "Sign-in proof sent! An admin will send you the OTP code.",
+    ku: "وێنەی بەڵگەی چوونەژوورەوە بە سەرکەوتوویی نێردرا! سەرپەرشتیار کۆدی OTP بۆت دەنێرێت.",
+  },
+  "لا يوجد حساب بانتظار إثبات في هذا الطلب حاليًا": {
+    en: "No account in this order is waiting for proof right now",
+    ku: "ئێستا هیچ هەژمارێک لەم داواکارییەدا چاوەڕێی بەڵگە نییە",
+  },
+  "تعذر إرسال صورة الإثبات، حاول مرة أخرى": {
+    en: "Couldn't send the proof picture — try again",
+    ku: "ناردنی وێنەی بەڵگە سەرکەوتوو نەبوو، دووبارە هەوڵ بدەرەوە",
+  },
+  "تم إرسال الحساب التالي": { en: "Next account sent", ku: "هەژماری داهاتوو نێردرا" },
+  "لا يوجد حساب جاهز بعد — سيصلك فور تجهيزه": {
+    en: "No account is ready yet — you'll get it as soon as it is",
+    ku: "هێشتا هیچ هەژمارێک ئامادە نییە — هەر کە ئامادە بوو پێت دەگات",
+  },
+  "تعذر طلب الحساب التالي": {
+    en: "Couldn't request the next account",
+    ku: "داواکردنی هەژماری داهاتوو سەرکەوتوو نەبوو",
+  },
+  "✅ تم استلام الطلب وتأكيده بنجاح!": {
+    en: "✅ Order received and confirmed!",
+    ku: "✅ داواکارییەکە بە سەرکەوتوویی وەرگیرا و پشتڕاستکرایەوە!",
+  },
+  "فشل تأكيد استلام الطلب": {
+    en: "Couldn't confirm you received the order",
+    ku: "پشتڕاستکردنەوەی وەرگرتنی داواکاری سەرکەوتوو نەبوو",
+  },
+  "صف مشكلة التسليم باختصار ليتم تحويلها للإدارة:": {
+    en: "Briefly describe the delivery problem so we can pass it to the team:",
+    ku: "بە کورتی کێشەی ڕادەستکردنەکە باس بکە بۆ ئەوەی بنێردرێت بۆ بەڕێوەبەرایەتی:",
+  },
+  "تم إيقاف الإكمال التلقائي وتحويل الطلب للمراجعة": {
+    en: "Auto-complete stopped and the order sent for review",
+    ku: "تەواوکردنی خۆکار ڕاگیرا و داواکارییەکە بۆ پێداچوونەوە نێردرا",
+  },
+  "تعذر فتح بلاغ التسليم": {
+    en: "Couldn't open a delivery report",
+    ku: "کردنەوەی ڕاپۆرتی ڕادەستکردن سەرکەوتوو نەبوو",
+  },
+  "سجّل الدخول أولاً لإرسال رسالة صوتية.": {
+    en: "Sign in first to send a voice message.",
+    ku: "سەرەتا بچۆ ژوورەوە بۆ ناردنی نامەی دەنگی.",
+  },
+  "التسجيل قصير جدًا. اضغط الميكروفون وتحدّث ثم أرسل.": {
+    en: "That recording is too short. Tap the mic, speak, then send.",
+    ku: "تۆمارەکە زۆر کورتە. مایکەکە دابگرە، قسە بکە، پاشان بینێرە.",
+  },
+  "تعذر بدء المحادثة.": {
+    en: "Couldn't start the chat.",
+    ku: "دەستپێکردنی گفتوگۆ سەرکەوتوو نەبوو.",
+  },
+  "تعذر إرسال الرسالة الصوتية. حاول مرة أخرى.": {
+    en: "Couldn't send the voice message. Try again.",
+    ku: "ناردنی نامەی دەنگی سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە.",
+  },
+  "شرح الحسابات وطرق تسجيل الدخول": {
+    en: "Accounts and how to sign in, explained",
+    ku: "ڕوونکردنەوەی هەژمارەکان و ڕێگاکانی چوونەژوورەوە",
+  },
+  "تعذر تحميل المحادثة": { en: "Couldn't load the chat", ku: "بارکردنی گفتوگۆ سەرکەوتوو نەبوو" },
+  "لم نتمكن من جلب الرسائل من الخادم. تحقق من الاتصال ثم أعد المحاولة.": {
+    en: "We couldn't get the messages from the server. Check your connection and try again.",
+    ku: "نەمانتوانی نامەکان لە ڕاژەکارەوە بهێنین. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.",
+  },
+  "جاري تحميل المحادثة...": { en: "Loading the chat...", ku: "گفتوگۆ بار دەکرێت..." },
+  "جاري الإرسال…": { en: "Sending…", ku: "دەنێردرێت…" },
+  "تعذر الإرسال": { en: "Couldn't send", ku: "نەنێردرا" },
+  "حذف التسجيل": { en: "Delete recording", ku: "سڕینەوەی تۆمار" },
+  "متابعة التسجيل": { en: "Resume recording", ku: "درێژەدان بە تۆمارکردن" },
+  "إيقاف مؤقت": { en: "Pause", ku: "وەستاندنی کاتی" },
+  "إلغاء التسجيل": { en: "Cancel recording", ku: "هەڵوەشاندنەوەی تۆمار" },
+  "تسجيل رسالة صوتية": { en: "Record a voice message", ku: "تۆمارکردنی نامەی دەنگی" },
+  "خدمة الدعم البشري": { en: "Talk to a person", ku: "پشتگیریی مرۆیی" },
+  "بدء محادثة جديدة": { en: "New chat started", ku: "گفتوگۆیەکی نوێ دەستی پێکرد" },
+  "تحويل الرصيد متاح فقط في محادثة الدعم البشري مع الإدارة": {
+    en: "Balance transfers are only available in a live support chat with the team",
+    ku: "گواستنەوەی باڵانس تەنها لە گفتوگۆی پشتگیریی مرۆیی لەگەڵ بەڕێوەبەرایەتی بەردەستە",
+  },
+  /* Chat: why the microphone would not start (src/lib/voiceNotes.ts, shown through tr()). */
+  "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، ثم حاول مرة أخرى.": {
+    en: "Allow this site to use the microphone in your browser settings, then try again.",
+    ku: "لە ڕێکخستنەکانی وێبگەڕەکەت ڕێگە بە ماڵپەڕەکە بدە مایکرۆفۆن بەکاربهێنێت، پاشان دووبارە هەوڵ بدەرەوە.",
+  },
+  "لم نجد ميكروفونًا في هذا الجهاز.": {
+    en: "We couldn't find a microphone on this device.",
+    ku: "هیچ مایکرۆفۆنێک لەم ئامێرەدا نەدۆزرایەوە.",
+  },
+  "الميكروفون مستخدم في تطبيق آخر. أغلقه ثم حاول مرة أخرى.": {
+    en: "Another app is using the microphone. Close it and try again.",
+    ku: "مایکرۆفۆنەکە لە بەرنامەیەکی تردا بەکاردێت. دایبخە و دووبارە هەوڵ بدەرەوە.",
+  },
+  "هذا المتصفح لا يدعم تسجيل الرسائل الصوتية. حدّثه أو جرّب متصفحًا آخر.": {
+    en: "This browser can't record voice messages. Update it or try another browser.",
+    ku: "ئەم وێبگەڕە پشتگیریی تۆمارکردنی نامەی دەنگی ناکات. نوێی بکەرەوە یان وێبگەڕێکی تر تاقی بکەرەوە.",
+  },
+  "تعذّر بدء التسجيل. حاول مرة أخرى.": {
+    en: "Couldn't start recording. Try again.",
+    ku: "دەستپێکردنی تۆمار سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە.",
+  },
+  /* Chat: the quick-reply chips (src/lib/support/contextual-suggestions.ts). A tapped chip is sent as the reader's own message, in their language. */
+  "⭐ تقييم التجربة": { en: "⭐ Rate the experience", ku: "⭐ هەڵسەنگاندنی ئەزموونەکە" },
+  "🎮 طريقة تشغيل اللعبة أوفلاين": {
+    en: "🎮 How to play offline",
+    ku: "🎮 چۆن یارییەکە ئۆفلاین بکەم",
+  },
+  "📦 طلب لعبة أخرى": { en: "📦 Order another game", ku: "📦 داواکردنی یارییەکی تر" },
+  "👋 إنهاء المحادثة": { en: "👋 End the chat", ku: "👋 کۆتاییهێنان بە گفتوگۆ" },
+  "💳 أرسلت إيصال التحويل": {
+    en: "💳 I've sent the transfer receipt",
+    ku: "💳 پسوولەی گواستنەوەم نارد",
+  },
+  "⏳ استعجال تأكيد الدفع": {
+    en: "⏳ Speed up payment confirmation",
+    ku: "⏳ پەلەکردن لە پشتڕاستکردنەوەی پارەدان",
+  },
+  "❌ تعديل أو إلغاء الطلب": {
+    en: "❌ Change or cancel the order",
+    ku: "❌ گۆڕین یان هەڵوەشاندنەوەی داواکاری",
+  },
+  "👤 التحدث مع الإدارة": { en: "👤 Talk to the team", ku: "👤 قسەکردن لەگەڵ بەڕێوەبەرایەتی" },
+  "📸 أرسلت إثبات الدخول": {
+    en: "📸 I've sent the sign-in proof",
+    ku: "📸 بەڵگەی چوونەژوورەوەم نارد",
+  },
+  "🔑 أحتاج كود التحقق OTP": {
+    en: "🔑 I need the OTP code",
+    ku: "🔑 کۆدی پشتڕاستکردنەوەی OTPم پێویستە",
+  },
+  "⚠️ واجهت مشكلة في الحساب": {
+    en: "⚠️ I have a problem with the account",
+    ku: "⚠️ کێشەم لە هەژمارەکەدا هەیە",
+  },
+  "✅ تم تسجيل الدخول بنجاح": {
+    en: "✅ Signed in successfully",
+    ku: "✅ بە سەرکەوتوویی چوومە ژوورەوە",
+  },
+  "🔄 إعادة إرسال كود التحقق": {
+    en: "🔄 Resend the verification code",
+    ku: "🔄 دووبارە ناردنەوەی کۆدی پشتڕاستکردنەوە",
+  },
+  "❓ اللعبة تطلب اتصالاً بالإنترنت": {
+    en: "❓ The game asks for an internet connection",
+    ku: "❓ یارییەکە داوای ئینتەرنێت دەکات",
+  },
+  "👤 التحدث مع المشرف": { en: "👤 Talk to an admin", ku: "👤 قسەکردن لەگەڵ سەرپەرشتیار" },
+  "⚠️ كلمة المرور خاطئة": { en: "⚠️ Wrong password", ku: "⚠️ وشەی نهێنی هەڵەیە" },
+  "🎮 خطوات تسجيل الدخول خطوة بخطوة": {
+    en: "🎮 Sign-in, step by step",
+    ku: "🎮 هەنگاوەکانی چوونەژوورەوە یەک بە یەک",
+  },
+  "🔑 كود التحقق لم يصل": {
+    en: "🔑 The verification code didn't arrive",
+    ku: "🔑 کۆدی پشتڕاستکردنەوە نەگەیشت",
+  },
+  "❌ تظهر رسالة كلمة مرور خاطئة": {
+    en: "❌ It says the password is wrong",
+    ku: "❌ نامەی وشەی نهێنیی هەڵە دەردەکەوێت",
+  },
+  "💳 ما هي طرق شحن المحفظة؟": {
+    en: "💳 How can I top up my wallet?",
+    ku: "💳 ڕێگاکانی پڕکردنەوەی جزدان چین؟",
+  },
+  "🎮 كيف أشتري لعبة رقمية؟": {
+    en: "🎮 How do I buy a digital game?",
+    ku: "🎮 چۆن یارییەکی دیجیتاڵ بکڕم؟",
+  },
+  "⚡ كم يستغرق تسليم الطلب؟": {
+    en: "⚡ How long does delivery take?",
+    ku: "⚡ ڕادەستکردنی داواکاری چەند دەخایەنێت؟",
+  },
+  "👤 التحدث مع موظف": { en: "👤 Talk to a person", ku: "👤 قسەکردن لەگەڵ کارمەندێک" },
+  "🎮 طريقة تسجيل الدخول": { en: "🎮 How to sign in", ku: "🎮 چۆنیەتی چوونەژوورەوە" },
+  "🔒 مشكلة في كلمة المرور": { en: "🔒 Password problem", ku: "🔒 کێشەی وشەی نهێنی" },
+  "🛒 طريقة شراء لعبة": { en: "🛒 How to buy a game", ku: "🛒 چۆنیەتی کڕینی یاری" },
+  "🔑 أحتاج كود التحقق": {
+    en: "🔑 I need the verification code",
+    ku: "🔑 کۆدی پشتڕاستکردنەوەم پێویستە",
+  },
+  "❌ كلمة المرور غير صحيحة": { en: "❌ The password is incorrect", ku: "❌ وشەی نهێنی دروست نییە" },
+  "🔄 إعادة تعيين الحساب": { en: "🔄 Reset the account", ku: "🔄 ڕێکخستنەوەی هەژمار" },
+  "💳 استفسار عن عملية دفع": {
+    en: "💳 Question about a payment",
+    ku: "💳 پرسیار دەربارەی پارەدانێک",
+  },
+  "⚡ استعجال شحن المحفظة": {
+    en: "⚡ Speed up my wallet top-up",
+    ku: "⚡ پەلەکردن لە پڕکردنەوەی جزدان",
+  },
+  "🧾 أرسلت إشعار التحويل": {
+    en: "🧾 I've sent the transfer notice",
+    ku: "🧾 ئاگاداریی گواستنەوەم نارد",
+  },
+  "👤 التواصل مع المشرف": { en: "👤 Contact an admin", ku: "👤 پەیوەندیکردن بە سەرپەرشتیار" },
+  /* Banana market: rewards, selling bananas, wheel tickets (src/components/market/). */
+  "تذكرة عجلة": { en: "Wheel ticket", ku: "بلیتی چەرخ" },
+  "قسيمة خصم": { en: "Discount voucher", ku: "کوپۆنی داشکاندن" },
+  "بطاقة رقمية": { en: "Digital card", ku: "کارتی دیجیتاڵ" },
+  "منتج حقيقي": { en: "Physical item", ku: "بەرهەمی ڕاستەقینە" },
+  "مكافأة": { en: "Reward", ku: "پاداشت" },
+  "موقوفة مؤقتاً من الإدارة.": {
+    en: "Paused by the team for now.",
+    ku: "بەڕێوەبەرایەتی بۆ ماوەیەک ڕایگرتووە.",
+  },
+  "نفد المخزون.": { en: "Sold out.", ku: "نەماوە." },
+  "ينقصك": { en: "You need", ku: "کەمتە:" },
+  "تعذّر الاستبدال.": { en: "Couldn't redeem.", ku: "گۆڕینەوە سەرکەوتوو نەبوو." },
+  "استبدل موزك": { en: "Redeem your bananas", ku: "مۆزەکانت بگۆڕەوە" },
+  "مكافآت حقيقية مقابل رصيدك من الموز.": {
+    en: "Real rewards for your banana balance.",
+    ku: "پاداشتی ڕاستەقینە لە بەرامبەر باڵانسی مۆزەکەت.",
+  },
+  "لا توجد مكافآت معروضة حالياً.": {
+    en: "No rewards on offer right now.",
+    ku: "ئێستا هیچ پاداشتێک نییە.",
+  },
+  "يمنحك": { en: "Gives you", ku: "پێت دەدات" },
+  "تذكرة في عجلة الحظ": { en: "prize wheel tickets", ku: "بلیتی چەرخی بەخت" },
+  "المخزون": { en: "Stock", ku: "ماوە" },
+  "غير محدود": { en: "Unlimited", ku: "بێسنوور" },
+  "موقوفة": { en: "Paused", ku: "ڕاگیراوە" },
+  "نفد المخزون": { en: "Sold out", ku: "نەماوە" },
+  "ستصلك المكافأة حسب نوعها، وستجد تفاصيلها في طلباتك.": {
+    en: "Your reward reaches you according to its type — you'll find the details in your orders.",
+    ku: "پاداشتەکە بەپێی جۆرەکەی پێت دەگات، و وردەکارییەکانی لە داواکارییەکانتدا دەبینیت.",
+  },
+  "تأكيد الاستبدال": { en: "Confirm redemption", ku: "پشتڕاستکردنەوەی گۆڕینەوە" },
+  "رصيدك الآن": { en: "Your balance now", ku: "باڵانسی ئێستات" },
+  "الرصيد بعد الاستبدال": { en: "Balance after redeeming", ku: "باڵانس دوای گۆڕینەوە" },
+  "اكتب رقماً.": { en: "Enter a number.", ku: "ژمارەیەک بنووسە." },
+  "الموزة لا تتجزأ — اكتب عدداً صحيحاً.": {
+    en: "Bananas don't split — enter a whole number.",
+    ku: "مۆز دابەش ناکرێت — ژمارەیەکی تەواو بنووسە.",
+  },
+  "اكتب كمية أكبر من صفر.": { en: "Enter an amount above zero.", ku: "بڕێکی سەرووی سفر بنووسە." },
+  "أقل كمية للبيع": { en: "The least you can sell is", ku: "کەمترین بڕ بۆ فرۆشتن" },
+  "لا يمكنك بيع أكثر من رصيدك": {
+    en: "you can't sell more than you have",
+    ku: "ناتوانیت لە باڵانسەکەت زیاتر بفرۆشیت",
+  },
+  "تعذّر إتمام البيع.": { en: "Couldn't complete the sale.", ku: "فرۆشتنەکە تەواو نەبوو." },
+  "بيع الموز": { en: "Sell bananas", ku: "فرۆشتنی مۆز" },
+  "تبيع للمتجر مباشرة بسعر السوق لحظة التنفيذ.": {
+    en: "You sell straight to the shop at the market price at the moment of sale.",
+    ku: "ڕاستەوخۆ بە فرۆشگا دەفرۆشیت، بە نرخی بازاڕ لە ساتی جێبەجێکردندا.",
+  },
+  "البيع المباشر متوقف مؤقتاً من الإدارة. رصيدك من الموز كما هو، وسيعود البيع فور إعادة تفعيله.": {
+    en: "Direct selling is paused by the team for now. Your bananas are untouched, and selling comes back as soon as it's switched on again.",
+    ku: "فرۆشتنی ڕاستەوخۆ لەلایەن بەڕێوەبەرایەتییەوە بۆ ماوەیەک ڕاگیراوە. باڵانسی مۆزەکەت وەک خۆیەتی، و هەر کە دووبارە چالاک کرایەوە فرۆشتن دەگەڕێتەوە.",
+  },
+  "تم تنفيذ البيع": { en: "Sale complete", ku: "فرۆشتنەکە ئەنجام درا" },
+  "الكمية المنفَّذة": { en: "Quantity sold", ku: "بڕی فرۆشراو" },
+  "السعر المنفَّذ به": { en: "Sale price", ku: "نرخی فرۆشتن" },
+  "المبلغ المستلم": { en: "Amount received", ku: "بڕی وەرگیراو" },
+  "تغيّر السعر بين العرض والتنفيذ: المعروض كان": {
+    en: "The price moved between the quote and the sale: it showed",
+    ku: "نرخەکە لە نێوان پیشاندان و جێبەجێکردندا گۆڕا: نرخی پیشاندراو",
+  },
+  "ونُفّذ بـ": { en: "and the sale went through at", ku: "بوو، جێبەجێکرا بە" },
+  "المعتمد هو سعر السيرفر لحظة التنفيذ.": {
+    en: "The server's price at the moment of sale is the one that counts.",
+    ku: "ئەوەی پشتی پێدەبەسترێت نرخی ڕاژەکارە لە ساتی جێبەجێکردندا.",
+  },
+  "بيع كمية أخرى": { en: "Sell more", ku: "بڕێکی تر بفرۆشە" },
+  "كم موزة تريد بيعها؟": { en: "How many bananas do you want to sell?", ku: "چەند مۆز دەفرۆشیت؟" },
+  "يُدفع لك": { en: "You get", ku: "پێت دەدرێت" },
+  "يُدفع بالدينار الصحيح — الكسر يُقرَّب للأسفل.": {
+    en: "Paid in whole dinars — fractions are rounded down.",
+    ku: "بە دیناری تەواو دەدرێت — کەرتەکە بۆ خوارەوە خڕ دەکرێتەوە.",
+  },
+  "بهذه الكمية لا يبلغ العائد ديناراً واحداً بالسعر الحالي.": {
+    en: "At the current price, this many isn't worth a single dinar.",
+    ku: "بەم بڕە و بە نرخی ئێستا، داهاتەکە ناگاتە یەک دینار.",
+  },
+  "بيع الآن": { en: "Sell now", ku: "ئێستا بفرۆشە" },
+  "عدد التذاكر يجب أن يكون صحيحاً.": {
+    en: "The number of tickets must be a whole number.",
+    ku: "ژمارەی بلیتەکان دەبێت ژمارەیەکی تەواو بێت.",
+  },
+  "اشترِ تذكرة واحدة على الأقل.": { en: "Buy at least one ticket.", ku: "لانیکەم یەک بلیت بکڕە." },
+  "أكبر عدد في الشراء الواحد": {
+    en: "The most you can buy at once is",
+    ku: "زۆرترین ژمارە لە یەک کڕیندا",
+  },
+  "تعذّر شراء التذاكر.": { en: "Couldn't buy the tickets.", ku: "کڕینی بلیتەکان سەرکەوتوو نەبوو." },
+  "تذاكر عجلة الحظ": { en: "Prize wheel tickets", ku: "بلیتەکانی چەرخی بەخت" },
+  "اشترِ ما تشاء من التذاكر — لا يوجد حد بتذكرة واحدة.": {
+    en: "Buy as many tickets as you like — you're not limited to one.",
+    ku: "هەرچەندت دەوێت بلیت بکڕە — سنووری یەک بلیت نییە.",
+  },
+  "لم يحدّد المتجر سعر التذكرة بعد، فالشراء مغلق حالياً. تابع الصفحة — سيظهر السعر هنا فور تحديده.": {
+    en: "The shop hasn't set a ticket price yet, so buying is closed for now. Keep an eye on this page — the price shows up here as soon as it's set.",
+    ku: "فرۆشگا هێشتا نرخی بلیتی دیاری نەکردووە، بۆیە کڕین ئێستا داخراوە. چاوت لەم پەڕەیە بێت — هەر کە دیاری کرا نرخەکە لێرە دەردەکەوێت.",
+  },
+  "سعر التذكرة": { en: "Ticket price", ku: "نرخی بلیت" },
+  "كم تذكرة تريد؟": { en: "How many tickets?", ku: "چەند بلیتت دەوێت؟" },
+  "إنقاص": { en: "Decrease", ku: "کەمکردنەوە" },
+  "زيادة": { en: "Increase", ku: "زیادکردن" },
+  "رصيدك بعد الشراء": { en: "Your balance after buying", ku: "باڵانسەکەت دوای کڕین" },
+  "رصيد الموز لا يكفي — ينقصك": {
+    en: "Not enough bananas — you're short",
+    ku: "مۆزەکەت بەس نییە — کەمتە:",
+  },
+  "تمت إضافة": { en: "Added", ku: "زیادکرا:" },
+  "تذكرة. رصيد تذاكرك الآن": { en: "tickets. You now have", ku: "بلیت. ئێستا ژمارەی بلیتەکانت" },
+  "اشترِ التذاكر": { en: "Buy tickets", ku: "بلیتەکان بکڕە" },
+  /* Home: the promo slides and the games & prizes card. */
+  "عرض الألعاب": { en: "Games deal", ku: "ئۆفەری یارییەکان" },
+  "اشترِ": { en: "Buy", ku: "بکڕە" },
+  "ألعاب": { en: "games", ku: "یاری" },
+  "والرابعة مجاناً": { en: "get the 4th free", ku: "چوارەمیان بەخۆڕایی" },
+  "أرخص لعبة مجاناً · مع كل 4 ألعاب": {
+    en: "Cheapest game free · with every 4 games",
+    ku: "هەرزانترین یاری بەخۆڕایی · لەگەڵ هەر 4 یارییەک",
+  },
+  "أرخص لعبة في السلة مجاناً": {
+    en: "Cheapest game in your cart is free",
+    ku: "هەرزانترین یاریی ناو سەبەتە بەخۆڕایی",
+  },
+  "تسوّق الألعاب": { en: "Shop games", ku: "یاری بکڕە" },
+  "نقاط الموز": { en: "Banana points", ku: "خاڵەکانی مۆز" },
+  "حوّل موزك": { en: "Turn your bananas", ku: "مۆزەکانت بکە بە" },
+  "إلى لعبة": { en: "into a game", ku: "یارییەک" },
+  "تذاكر العجلة بالموز · كل دورة فرصة للعبة": {
+    en: "Wheel tickets for bananas · every spin a shot at a game",
+    ku: "بلیتی چەرخ بە مۆز · هەر سوڕانێک دەرفەتێکە بۆ یارییەک",
+  },
+  "دوّر العجلة": { en: "Spin the wheel", ku: "چەرخەکە بسوڕێنە" },
+  "ربحت!": { en: "You won!", ku: "بردتەوە!" },
+  "الألعاب والجوائز": { en: "Games & prizes", ku: "یاری و خەڵاتەکان" },
+  "اربح لعبة من المتجر": { en: "Win a game from the shop", ku: "یارییەک لە فرۆشگا ببەرەوە" },
+  "استبدل الموز بتذكرة، ودوّر العجلة لتربح لعبة عشوائية من المتجر.": {
+    en: "Swap bananas for a ticket and spin the wheel to win a random game from the shop.",
+    ku: "مۆز بە بلیت بگۆڕەوە و چەرخەکە بسوڕێنە بۆ بردنەوەی یارییەکی هەڕەمەکی لە فرۆشگا.",
+  },
+  "لعبة في العجلة الآن": { en: "games on the wheel now", ku: "یاری ئێستا لەسەر چەرخەکەن" },
+  "احصل على تذكرة": { en: "Get a ticket", ku: "بلیتێک وەربگرە" },
+  "تعذر تحميل قائمة المنتجات": {
+    en: "Couldn't load the products",
+    ku: "بارکردنی لیستی بەرهەمەکان سەرکەوتوو نەبوو",
+  },
+  "جارٍ إعادة المحاولة...": { en: "Retrying...", ku: "دووبارە هەوڵ دەدرێتەوە..." },
+  "شريط الجوائز": { en: "Prize strip", ku: "شریتی خەڵاتەکان" },
+  /* Contests tab (src/components/contests/EventsTab.tsx). */
+  "مسابقات أخرى": { en: "More contests", ku: "پێشبڕکێی تر" },
+  "لا مسابقات أخرى مفتوحة الآن.": {
+    en: "No other contests are open right now.",
+    ku: "ئێستا هیچ پێشبڕکێیەکی تری کراوە نییە.",
+  },
+  "فزت! افتح التفاصيل": { en: "You won! Open the details", ku: "بردتەوە! وردەکارییەکان بکەرەوە" },
+  "أنت مشارك — زد فرصتك": {
+    en: "You're in — boost your chances",
+    ku: "بەشداریت — دەرفەتەکەت زیاد بکە",
+  },
+  "لديك تذاكر — دوّر واربح لعبة من المتجر.": {
+    en: "You have tickets — spin and win a game from the shop.",
+    ku: "بلیتت هەیە — بیسوڕێنە و یارییەک لە فرۆشگا ببەرەوە.",
+  },
+  "اشترِ تذاكر بالموز، ثم دوّر واربح لعبة من المتجر.": {
+    en: "Buy tickets with bananas, then spin and win a game from the shop.",
+    ku: "بە مۆز بلیت بکڕە، پاشان بیسوڕێنە و یارییەک لە فرۆشگا ببەرەوە.",
+  },
+  "دوّر بتذاكرك واربح لعبة من المتجر.": {
+    en: "Spin with your tickets and win a game from the shop.",
+    ku: "بە بلیتەکانت بیسوڕێنە و یارییەک لە فرۆشگا ببەرەوە.",
+  },
+  "دوّر الآن": { en: "Spin now", ku: "ئێستا بیسوڕێنە" },
+  "اشترِ تذاكر": { en: "Buy tickets", ku: "بلیت بکڕە" },
+  "عرض كل المسابقات المنتهية": {
+    en: "Show all past contests",
+    ku: "هەموو پێشبڕکێ کۆتاییهاتووەکان پیشان بدە",
+  },
+  "كيف تربح الموز؟": { en: "How do you earn bananas?", ku: "چۆن مۆز بەدەست دەهێنیت؟" },
+  "كل طلب مدفوع من المتجر يضيف موزاً إلى رصيدك تلقائياً. استخدمه لتذاكر الروليت ودخول المسابقات، أو بِعه للمتجر بسعر السوق.": {
+    en: "Every paid order from the shop adds bananas to your balance automatically. Use them for roulette tickets and contest entries, or sell them back to the shop at the market price.",
+    ku: "هەر داواکارییەکی پارەدراو لە فرۆشگا خۆکارانە مۆز دەخاتە سەر باڵانسەکەت. بۆ بلیتی ڕۆلێت و بەشداریکردن لە پێشبڕکێکان بەکاری بهێنە، یان بە نرخی بازاڕ بیفرۆشەوە بە فرۆشگا.",
+  },
+  "افتح سوق الموز": { en: "Open the Banana Market", ku: "بازاڕی مۆز بکەرەوە" },
+  /* Product page details (src/components/DetailsView.tsx). */
+  "حجز مسبق": { en: "Pre-order", ku: "پێشوەختە داواکردن" },
+  "نوع المنتج": { en: "Product type", ku: "جۆری بەرهەم" },
+  "مميزات إضافية": { en: "Extra features", ku: "تایبەتمەندیی زیادە" },
+  "الأداء والرسوميات": { en: "Performance & graphics", ku: "ئەدا و گرافیک" },
+  "دقة التلفاز": { en: "TV resolution", ku: "ڕوونیی تەلەفزیۆن" },
+  "معدل الإطارات": { en: "Frame rate", ku: "ڕێژەی فرەیم" },
+  "دعم HDR": { en: "HDR support", ku: "پشتگیریی HDR" },
+  "نعم": { en: "Yes", ku: "بەڵێ" },
+  "تحسينات الجيل القادم": { en: "Next-gen enhancements", ku: "باشترکردنەکانی نەوەی نوێ" },
+  /* Orders: the list and its cards. */
+  "قيد الانتظار": { en: "Pending", ku: "چاوەڕوان" },
+  "قيد المعالجة": { en: "Processing", ku: "لە پرۆسەدایە" },
+  "قيد التسليم": { en: "Being delivered", ku: "لە ڕادەستکردندایە" },
+  "بانتظار تأكيدك": { en: "Awaiting your confirmation", ku: "چاوەڕێی پشتڕاستکردنەوەی تۆیە" },
+  "ملغي": { en: "Cancelled", ku: "هەڵوەشێنراوە" },
+  "توصيل": { en: "Delivery", ku: "گەیاندن" },
+  "عناصر أخرى": { en: "more items", ku: "دانەی تر" },
+  "محادثة الطلب والدعم": { en: "Order & support chat", ku: "گفتوگۆی داواکاری و پشتگیری" },
+  "لا توجد طلبات": { en: "No orders", ku: "هیچ داواکارییەک نییە" },
+  "عندما تقوم بشراء ألعاب أو حسابات، ستظهر طلباتك هنا لتتمكن من متابعتها.": {
+    en: "When you buy games or accounts, your orders show up here so you can follow them.",
+    ku: "کاتێک یاری یان هەژمار دەکڕیت، داواکارییەکانت لێرە دەردەکەون بۆ ئەوەی بەدواداچوونیان بۆ بکەیت.",
+  },
+  "ابدأ التسوق": { en: "Start shopping", ku: "دەست بە بازاڕکردن بکە" },
+  "الكل": { en: "All", ku: "هەموو" },
+  "قيد التنفيذ": { en: "In progress", ku: "لە جێبەجێکردندایە" },
+  "المكتملة": { en: "Completed", ku: "تەواوبووەکان" },
+  "لا توجد نتائج لهذا الفلتر": {
+    en: "Nothing matches this filter",
+    ku: "هیچ ئەنجامێک بۆ ئەم فلتەرە نییە",
+  },
+  "سجل الدخول": { en: "Sign in", ku: "چوونەژوورەوە" },
+  "سجّل الدخول لعرض طلباتك ومحادثاتك مع الدعم.": {
+    en: "Sign in to see your orders and support chats.",
+    ku: "بچۆ ژوورەوە بۆ بینینی داواکارییەکانت و گفتوگۆکانت لەگەڵ پشتگیری.",
+  },
+  "إدارة طلباتك ومتابعة تسليم الحسابات": {
+    en: "Manage your orders and follow account delivery",
+    ku: "داواکارییەکانت بەڕێوەببە و بەدواداچوون بۆ ڕادەستکردنی هەژمارەکان بکە",
+  },
+  /* Wallet page and balance card. */
+  "المساعدة": { en: "Help", ku: "یارمەتی" },
+  "رصيدك المتاح": { en: "Your available balance", ku: "باڵانسی بەردەستت" },
+  "طلب شحن واحد قيد المراجعة": {
+    en: "One top-up request under review",
+    ku: "یەک داواکاریی پڕکردنەوە لە پێداچوونەوەدایە",
+  },
+  "طلبات شحن قيد المراجعة": {
+    en: "top-up requests under review",
+    ku: "داواکاریی پڕکردنەوە لە پێداچوونەوەدان",
+  },
+  "شحن الرصيد": { en: "Top up balance", ku: "پڕکردنەوەی باڵانس" },
+  "اشحن عبر": { en: "Top up with", ku: "پڕکردنەوە لە ڕێگەی" },
+  "الرصيد المحجوز": { en: "Reserved balance", ku: "باڵانسی گلدراوە" },
+  /* Sign-in and sign-up (src/routes/auth.tsx). */
+  "جارٍ تحميل الملف الشخصي…": { en: "Loading your profile…", ku: "پرۆفایلەکەت بار دەکرێت…" },
+  "سيتم إرسال رمز التحقق عبر القناة المختارة.": {
+    en: "The verification code will be sent through the channel you choose.",
+    ku: "کۆدی پشتڕاستکردنەوە لە ڕێگەی ئەو کەناڵەی هەڵتبژاردووە دەنێردرێت.",
+  },
+  "تراجع لتعديل البيانات": {
+    en: "Go back to edit your details",
+    ku: "بگەڕێوە بۆ دەستکاریکردنی زانیارییەکان",
+  },
+  "رقم العضوية": { en: "Member number", ku: "ژمارەی ئەندامێتی" },
+  "سيصلك الرمز عبر تلغرام المرتبط بحسابك، أو عبر واتساب إن لم يكن مرتبطاً.": {
+    en: "The code comes through the Telegram linked to your account, or WhatsApp if none is linked.",
+    ku: "کۆدەکە لە ڕێگەی ئەو تێلێگرامەی بە هەژمارەکەتەوە بەستراوە پێت دەگات، یان لە ڕێگەی واتسئاپ ئەگەر نەبەسترابێت.",
+  },
+  "إعادة إرسال الرمز": { en: "Resend code", ku: "دووبارە ناردنەوەی کۆد" },
+  "لإتمام التسجيل، يرجى إدخال رقم هاتفك للتحقق عبر القناة المختارة": {
+    en: "To finish signing up, enter your phone number to verify it through the chosen channel",
+    ku: "بۆ تەواوکردنی خۆتۆمارکردن، تکایە ژمارەی مۆبایلەکەت بنووسە بۆ پشتڕاستکردنەوە لە ڕێگەی کەناڵی هەڵبژێردراو",
+  },
+  /* The page that shows when a route fails or does not exist (src/routes/__root.tsx). */
+  "الصفحة غير موجودة": { en: "Page not found", ku: "پەڕەکە نەدۆزرایەوە" },
+  "تعذّر تحميل هذه الصفحة": { en: "This page didn't load", ku: "ئەم پەڕەیە بار نەبوو" },
+  "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.": {
+    en: "The page you are looking for doesn't exist or has been moved.",
+    ku: "ئەو پەڕەیەی بەدوایدا دەگەڕێیت بوونی نییە یان گوازراوەتەوە.",
+  },
+  "حدث خطأ من جهتنا. يمكنك تحديث الصفحة أو العودة إلى الرئيسية.": {
+    en: "Something went wrong on our end. You can try refreshing or head back home.",
+    ku: "هەڵەیەک لەلای ئێمە ڕوویدا. دەتوانیت پەڕەکە نوێ بکەیتەوە یان بگەڕێیتەوە بۆ سەرەکی.",
+  },
+  "حاول مرة أخرى": { en: "Try again", ku: "دووبارە هەوڵ بدەرەوە" },
+  "العودة للرئيسية": { en: "Go home", ku: "گەڕانەوە بۆ سەرەکی" },
 };
 
 for (const [source, turkish] of Object.entries(LEGACY_TR)) {

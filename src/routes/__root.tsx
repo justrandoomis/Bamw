@@ -151,12 +151,12 @@ function ErrorComponent({ error: rootError, reset }: { error: any; reset: () => 
       </div>
 
       <h1 className="text-2xl font-black text-slate-900 mb-3">
-        {is404 ? tr("Page not found") : tr("This page didn't load")}
+        {is404 ? tr("الصفحة غير موجودة") : tr("تعذّر تحميل هذه الصفحة")}
       </h1>
       <p className="text-slate-500 text-sm max-w-xs mb-8 leading-relaxed">
         {is404
-          ? tr("The page you are looking for doesn't exist or has been moved.")
-          : tr("Something went wrong on our end. You can try refreshing or head back home.")}
+          ? tr("الصفحة التي تبحث عنها غير موجودة أو تم نقلها.")
+          : tr("حدث خطأ من جهتنا. يمكنك تحديث الصفحة أو العودة إلى الرئيسية.")}
         {message && (
           <span className="block mt-4 text-[10px] font-mono text-slate-400 opacity-50 overflow-hidden text-ellipsis whitespace-nowrap">
             Error: {message}
@@ -169,13 +169,13 @@ function ErrorComponent({ error: rootError, reset }: { error: any; reset: () => 
           onClick={handleRetry}
           className="w-full bg-[var(--brand-red)] text-white font-black py-4 px-6 rounded-2xl shadow-lg shadow-rose-500/20 active:scale-[0.98] transition-all text-sm"
         >
-          {tr("Try again")}
+          {tr("حاول مرة أخرى")}
         </button>
         <a
           href="/"
           className="w-full bg-slate-100 text-slate-900 font-bold py-3.5 px-6 rounded-2xl active:scale-[0.98] transition-all text-sm"
         >
-          {tr("Go home")}
+          {tr("العودة للرئيسية")}
         </a>
       </div>
     </div>

@@ -15,7 +15,7 @@ export function BalanceCard({ balance, reserved = 0 }: BalanceCardProps) {
       <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
         <Coins className="w-32 h-32" />
       </div>
-      <p className="text-zinc-400 font-bold text-sm mb-2">{tr("Available balance")}</p>
+      <p className="text-zinc-400 font-bold text-sm mb-2">{tr("الرصيد المتاح")}</p>
       <div
         className="text-3xl sm:text-4xl font-black tracking-tight mb-4 flex items-center gap-2"
         dir="ltr"
