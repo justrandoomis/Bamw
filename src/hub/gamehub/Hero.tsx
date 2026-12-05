@@ -259,13 +259,6 @@ export function Hero() {
                   usage="square-card"
                   ratio={null}
                   fit="cover"
-                  /*
-                    The frame's real width (`w-[min(66vw,272px)] lg:w-[296px]`
-                    above). The card default says 180 px on a phone, which since
-                    the 320 px bucket would hand this 272 px frame a 320 px
-                    picture; at its own width it gets the 480 one, as before.
-                  */
-                  sizes="(min-width: 1024px) 296px, (min-width: 412px) 272px, 66vw"
                   alt={game.title}
                   loading="eager"
                   fetchPriority="high"

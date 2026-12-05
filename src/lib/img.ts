@@ -31,7 +31,7 @@ export interface CdnImageOptions {
   this origin, resizes it, picks AVIF/WebP from the browser's Accept, and keeps
   the result at the edge.
 
-  Widths are bucketed to a few sizes: every distinct (picture, options) pair is
+  Widths are bucketed to three sizes: every distinct (picture, options) pair is
   one "unique transformation", and the account's free allowance is 5,000 a
   month for ~1,300 stored product pictures.
 
@@ -40,18 +40,11 @@ export interface CdnImageOptions {
   bucket rounded UP to 800, so every card on a phone downloaded an 800 px
   picture (150–200 KB) to draw 315 px of it. Still three buckets.
 
-  A 320 bucket below it (2026-12-05): a card's art is a third of a phone's
-  width, about 140 CSS px, so Lighthouse's 1.75x phone needs ~245 px and was
-  sent 480 (26–54 KB) where 320 is 15–26 KB. A 3x phone still needs ~420 px and
-  still gets 480. The card's sizes stopped asking for 800 the same day, so in a
-  steady month the squares use the 320 and 480 copies instead of the 480 and
-  800 ones: the bucket count rises, the transformations a month do not.
-
   Production builds only (same answer on the server and in the browser, so no
   hydration mismatch); the dev server has no `/cdn-cgi`. Private folders are
   never routed through it — the edge would cache a member's file.
 */
-const RESIZE_BUCKETS = [320, 480, 800, 1600];
+const RESIZE_BUCKETS = [480, 800, 1600];
 const PRIVATE_FILES = /^\/api\/files\/(chat|uploads|wallets|orders|support|receipts|documents)\//i;
 
 /** The width bucket a requested width lands in, for our own files. */
