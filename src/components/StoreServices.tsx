@@ -3,6 +3,7 @@ import { m } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { PUBLIC_SERVICES_IMAGES } from "@/config/publicAssets";
 import { isUnderMaintenance, type MaintenanceFeature } from "@/lib/maintenance";
+import { tr } from "@/i18n";
 
 const services: {
   id: string;
@@ -111,7 +112,7 @@ export function StoreServices() {
         <div className="relative w-[85%] max-w-[320px] sm:max-w-[420px] md:max-w-[540px] lg:max-w-[650px] flex justify-center shrink-0">
           <img
             src={PUBLIC_SERVICES_IMAGES.hangBanner}
-            alt="خدمات وإرشادات المتجر"
+            alt={tr("خدمات وإرشادات المتجر")}
             width={650}
             height={220}
             decoding="async"
@@ -128,7 +129,7 @@ export function StoreServices() {
                   "0 1px 0 #5E3117, 0 2px 0 #5E3117, 0 3px 0 #5E3117, 0 4px 4px rgba(0,0,0,0.4)",
               }}
             >
-              خدمات وإرشادات المتجر
+              {tr("خدمات وإرشادات المتجر")}
             </h3>
           </div>
         </div>
@@ -151,13 +152,13 @@ export function StoreServices() {
                   data-maintenance={service.maintenance}
                   className="absolute top-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-black text-white shadow-md md:text-[12px]"
                 >
-                  تحت الصيانة
+                  {tr("تحت الصيانة")}
                 </span>
               )}
               {service.isFullImage ? (
                 <img
                   src={service.image}
-                  alt={service.title}
+                  alt={tr(service.title)}
                   className="w-full h-full object-contain transition-transform duration-300"
                   loading="lazy"
                   decoding="async"
@@ -175,7 +176,7 @@ export function StoreServices() {
                       className="bg-white/95 px-2.5 md:px-3 py-1 md:py-1.5 rounded-full text-[10px] md:text-[12px] font-black shadow-sm whitespace-nowrap"
                       style={{ color: service.badgeColor }}
                     >
-                      {service.badge}
+                      {tr(service.badge)}
                     </div>
                   </div>
 
@@ -183,7 +184,7 @@ export function StoreServices() {
                   <div className="absolute inset-0 z-0 pointer-events-none">
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={tr(service.title)}
                       className="w-full h-full object-cover transition-transform duration-300"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
@@ -194,10 +195,10 @@ export function StoreServices() {
                   {/* Bottom Content */}
                   <div className="relative z-20 text-center mt-auto pb-1 md:pb-2">
                     <h4 className="text-white font-black text-[13px] sm:text-[15px] md:text-[18px] mb-0.5 md:mb-1 tracking-tight whitespace-nowrap">
-                      {service.title}
+                      {tr(service.title)}
                     </h4>
                     <p className="text-white/95 text-[10px] sm:text-[11px] md:text-[13px] font-bold truncate px-1">
-                      {service.subtitle}
+                      {tr(service.subtitle)}
                     </p>
                   </div>
                 </>
@@ -227,7 +228,7 @@ export function StoreServices() {
                 whileHover={{ y: -6, scale: 1.02 }}
                 className={className}
               >
-                <Link to={linkTo as any} aria-label={service.title} className="absolute inset-0 z-30" />
+                <Link to={linkTo as any} aria-label={tr(service.title)} className="absolute inset-0 z-30" />
                 {cardContent}
               </m.div>
             );

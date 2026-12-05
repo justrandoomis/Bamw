@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import { ShoppingCart } from "lucide-react";
 import { playSound } from "./audio";
+import { tr } from "@/i18n";
 
 export interface CartToastOptions {
   title?: string;
@@ -37,11 +38,11 @@ export function showAddToCartToast(options: CartToastOptions): void {
         <ShoppingCart className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold text-neutral-300">{title}</p>
+        <p className="text-xs font-bold text-neutral-300">{tr(title)}</p>
         {message && <p className="text-sm font-semibold truncate text-white">{message}</p>}
       </div>
       <div className="text-xs text-blue-400 font-medium px-2 py-1 bg-blue-500/10 rounded-md shrink-0">
-        عرض السلة
+        {tr("عرض السلة")}
       </div>
     </div>
   ), {

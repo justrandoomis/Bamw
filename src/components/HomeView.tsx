@@ -374,7 +374,7 @@ export default function HomeView({
         Nintendo Switch Games & Accounts
       </h2>
       <p className="text-white/90 text-sm sm:text-lg max-w-lg font-medium drop-shadow-sm">
-        ألعاب وحسابات نينتندو سويتش مع تسليم فوري ودعم مباشر
+        {tr("ألعاب وحسابات نينتندو سويتش مع تسليم فوري ودعم مباشر")}
       </p>
     </div>
   );
@@ -575,13 +575,13 @@ export default function HomeView({
             <LazySection>
               <section className="mt-8 w-full max-w-full">
                 <div className="flex items-center justify-between gap-2 mb-4 px-4 sm:px-8">
-                  <h3 className="text-xl font-bold text-foreground">أجهزة الهاردوير وملحقاتها</h3>
+                  <h3 className="text-xl font-bold text-foreground">{tr("أجهزة الهاردوير وملحقاتها")}</h3>
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "hardware" }}
                     className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل<span className="sr-only"> — أجهزة الهاردوير وملحقاتها</span>
+                    {tr("عرض الكل")}<span className="sr-only"> — {tr("أجهزة الهاردوير وملحقاتها")}</span>
                   </Link>
                 </div>
                 <ProductStrip
@@ -612,13 +612,13 @@ export default function HomeView({
             <LazySection>
               <section className="mt-8 w-full max-w-full">
                 <div className="flex items-center justify-between gap-2 mb-4 px-4 sm:px-8">
-                  <h3 className="text-xl font-bold text-foreground">مجسمات amiibo</h3>
+                  <h3 className="text-xl font-bold text-foreground">{tr("مجسمات amiibo")}</h3>
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "amiibo" }}
                     className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل<span className="sr-only"> — مجسمات amiibo</span>
+                    {tr("عرض الكل")}<span className="sr-only"> — {tr("مجسمات amiibo")}</span>
                   </Link>
                 </div>
                 <ProductStrip
@@ -650,14 +650,14 @@ export default function HomeView({
               <section className="mt-8 w-full max-w-full">
                 <div className="flex items-center justify-between gap-2 mb-4 px-4 sm:px-8">
                   <h3 className="text-xl font-bold text-foreground">
-                    كروت التعبئة Nintendo Gift Cards
+                    {tr("كروت التعبئة Nintendo Gift Cards")}
                   </h3>
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "gift-cards" }}
                     className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل<span className="sr-only"> — كروت التعبئة Nintendo Gift Cards</span>
+                    {tr("عرض الكل")}<span className="sr-only"> — {tr("كروت التعبئة Nintendo Gift Cards")}</span>
                   </Link>
                 </div>
                 <ProductStrip
@@ -691,13 +691,13 @@ export default function HomeView({
             <LazySection>
               <section className="mt-8 w-full max-w-full">
                 <div className="flex items-center justify-between gap-2 mb-4 px-4 sm:px-8">
-                  <h3 className="text-xl font-bold text-foreground">القطع والألعاب المستخدمة</h3>
+                  <h3 className="text-xl font-bold text-foreground">{tr("القطع والألعاب المستخدمة")}</h3>
                   <Link
                     to="/category/$categoryId"
                     params={{ categoryId: "used" }}
                     className="text-[#a65809] dark:text-[#EA8918] text-sm font-bold hover:underline"
                   >
-                    عرض الكل<span className="sr-only"> — القطع والألعاب المستخدمة</span>
+                    {tr("عرض الكل")}<span className="sr-only"> — {tr("القطع والألعاب المستخدمة")}</span>
                   </Link>
                 </div>
                 <ProductStrip

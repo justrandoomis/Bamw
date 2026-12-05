@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import type { AccountBundle, Product } from "@/lib/types";
 import { BundleCard } from "./BundleCard";
 import { playSound } from "@/utils/audio";
+import { tr } from "@/i18n";
 
 interface BundleStripProps {
   bundles: AccountBundle[];
@@ -31,14 +32,14 @@ export function BundleStrip({ bundles, products, onSelectBundle }: BundleStripPr
     <section className="mt-2 w-full max-w-full" aria-labelledby="home-bundles-title">
       <div className="mb-3 flex items-center justify-between gap-2 px-4 sm:px-8">
         <h3 id="home-bundles-title" className="truncate text-xl font-bold text-foreground">
-          حزم الحسابات
+          {tr("حزم الحسابات")}
         </h3>
         <Link
           to="/bundles"
           onClick={() => playSound("switch_click", 0.7)}
           className="-my-2 inline-flex min-h-11 shrink-0 items-center px-2 py-1 text-sm font-bold text-orange-700 transition-colors hover:text-orange-800 dark:text-orange-500 dark:hover:text-orange-400"
         >
-          عرض الكل<span className="sr-only"> — حزم الحسابات</span>
+          {tr("عرض الكل")}<span className="sr-only"> — {tr("حزم الحسابات")}</span>
         </Link>
       </div>
 

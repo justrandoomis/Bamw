@@ -17,6 +17,7 @@ import { addToCart as addToCartFn } from "@/lib/cart.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 import { showAddToCartToast } from "@/utils/cart-toast";
 import NintendoCover from "@/components/NintendoCover";
 import { resolvePurchaseImage } from "@/lib/nintendoImages";
@@ -156,7 +157,7 @@ export function BundleCard({
 
       setAdded(true);
       showAddToCartToast({
-        title: "أُضيف إلى السلة",
+        title: tr("أُضيف إلى السلة"),
         message: bundle.titleEn || bundle.title,
         product: (bundle.image ? bundle : games[0]) as unknown as Record<string, unknown>,
         navigate,
@@ -164,7 +165,7 @@ export function BundleCard({
       });
       setTimeout(() => setAdded(false), 2000);
     } catch (err) {
-      toast.error("حدث خطأ أثناء الإضافة للسلة");
+      toast.error(tr("حدث خطأ أثناء الإضافة للسلة"));
     } finally {
       setIsAdding(false);
     }
@@ -261,10 +262,10 @@ export function BundleCard({
           <div className="absolute inset-x-1.5 top-1.5 flex items-start justify-between gap-1.5">
             <span className={ART_CHIP}>
               <Layers className="h-3 w-3 shrink-0" aria-hidden="true" />
-              {gameCount} ألعاب
+              {gameCount} {tr("ألعاب")}
             </span>
             {savingsPercent > 0 ? (
-              <span className={SAVING_CHIP}>توفير {savingsPercent}%</span>
+              <span className={SAVING_CHIP}>{tr("توفير")} {savingsPercent}%</span>
             ) : null}
           </div>
         </div>
@@ -375,9 +376,9 @@ export function BundleCard({
         <div className="absolute inset-x-2 top-2 flex items-start justify-between gap-2">
           <span className={ART_CHIP}>
             <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            {gameCount} ألعاب في حساب واحد
+            {gameCount} {tr("ألعاب في حساب واحد")}
           </span>
-          {savingsPercent > 0 ? <span className={SAVING_CHIP}>توفير {savingsPercent}%</span> : null}
+          {savingsPercent > 0 ? <span className={SAVING_CHIP}>{tr("توفير")} {savingsPercent}%</span> : null}
         </div>
       </div>
 
@@ -403,7 +404,7 @@ export function BundleCard({
         </p>
 
         {gameNames.length > 0 ? (
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="الألعاب في الحزمة">
+          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={tr("الألعاب في الحزمة")}>
             {games.map((g, idx) => (
               <li
                 key={g.id || idx}
@@ -438,7 +439,7 @@ export function BundleCard({
           </p>
           {savingsAmount > 0 ? (
             <p className="mt-1 text-[12px] font-bold text-emerald-700 dark:text-emerald-300">
-              توفير{" "}
+              {tr("توفير")}{" "}
               <span dir="ltr" className="tabular-nums">
                 {formatGenericPrice(savingsAmount)}
               </span>
@@ -458,12 +459,12 @@ export function BundleCard({
           {added ? (
             <>
               <Check className="h-4 w-4" aria-hidden="true" />
-              تمت الإضافة
+              {tr("تمت الإضافة")}
             </>
           ) : (
             <>
               <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-              أضف للسلة
+              {tr("أضف للسلة")}
             </>
           )}
         </button>

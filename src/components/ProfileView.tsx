@@ -197,7 +197,7 @@ export default function ProfileView() {
                 onChange={(e) => setLocalUsername(e.target.value)}
                 onBlur={() => optimisticUpdate({ username: localUsername })}
                 className="w-full bg-muted/50 border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all"
-                placeholder={t("username")}
+                placeholder={t("اسم المستخدم")}
               />
             </div>
 
@@ -292,7 +292,7 @@ export default function ProfileView() {
 
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-muted-foreground px-1 flex items-center gap-2">
-                <Gamepad2 className="w-3 h-3 text-red-500" /> {t("Nintendo Friend ID")}
+                <Gamepad2 className="w-3 h-3 text-red-500" /> {t("رمز الصديق في Nintendo")}
               </label>
               <input
                 type="text"

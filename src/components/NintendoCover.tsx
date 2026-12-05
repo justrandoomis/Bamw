@@ -27,6 +27,7 @@ import { resolveProductImage } from "@/lib/productImages";
 import { getProductCategory } from "@/lib/productSection";
 import { cdnImage, buildSrcSet } from "@/lib/img";
 import { trimToImageStyle } from "@/lib/imageTrim";
+import { tr } from "@/i18n";
 import {
   COVER_ASPECT_RATIO,
   NINTENDO_IMAGE_PLACEHOLDER,
@@ -294,7 +295,7 @@ export function NintendoCover({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden bg-black/55 px-1.5 py-1 text-center text-[10px] font-bold leading-tight text-white/90 @[6rem]:block"
         >
-          لم يتم إضافة الصورة بعد
+          {tr("لم يتم إضافة الصورة بعد")}
         </span>
       )}
       <div className="relative overflow-hidden" style={windowStyle}>
