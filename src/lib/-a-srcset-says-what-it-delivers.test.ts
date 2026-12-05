@@ -41,8 +41,13 @@ describe("buildSrcSet", () => {
   it("labels our own files by their bucket, and lists a bucket once", () => {
     vi.stubEnv("PROD", true);
     const set = buildSrcSet("/api/files/products/p1/square-card-1.webp", "avif", [240, 480, 800]);
-    expect(labels(set)).toEqual(["480w", "800w"]);
-    expect(urls(set)[0]).toContain("/cdn-cgi/image/width=480,");
+    expect(labels(set)).toEqual(["240w", "480w", "800w"]);
+    expect(urls(set)[0]).toContain("/cdn-cgi/image/width=240,");
+    // 360 and 480 are the same 480 px picture: listed once.
+    expect(labels(buildSrcSet("/api/files/products/p1/a.webp", "avif", [360, 480, 800]))).toEqual([
+      "480w",
+      "800w",
+    ]);
   });
 
   it("labels the public bucket's pictures by its buckets", () => {

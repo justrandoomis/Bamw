@@ -26,7 +26,7 @@ import { getProductSlug } from "@/lib/productRouting";
   copy (a 2x phone still needs 247 px and takes the 480), so the new 240 px
   copies the edge makes — one billed transformation per picture — come from
   the test phone and the few low-density phones, not from most visitors. Our
-  own files have no 240 px size yet, so they stay at 480 (and cost nothing).
+  own files have had a 240 px size too since 2026-12-05 (see img.ts).
 */
 const CARD_ART_SIZES = "(max-width: 639px) 30vw, 240px";
 

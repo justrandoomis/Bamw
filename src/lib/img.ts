@@ -50,11 +50,21 @@ export interface CdnImageOptions {
   bucket rounded UP to 800, so every card on a phone downloaded an 800 px
   picture (150–200 KB) to draw 315 px of it. Still three buckets.
 
+  A 240 bucket and quality 60 (2026-12-05), once the shop moved to the paid
+  Images plan (past 5,000 a month it bills instead of failing). A card's art is
+  113–126 CSS px on a phone, 197–221 device px on Google's 1.75x test phone,
+  and was sent the 480 px copy: PageSpeed's "larger than it needs to be" on
+  every card. Quality 82 → 60 takes a further third off (Mario Party
+  Superstars at 240 px: 30.5 → 19.9 KB; Mario Kart 8 at 480: 74 → 49 KB) with
+  no difference to the eye at the drawn size, even at twice it. A 2x–3x phone
+  still asks for 480 for a card, as before.
+
   Production builds only (same answer on the server and in the browser, so no
   hydration mismatch); the dev server has no `/cdn-cgi`. Private folders are
   never routed through it — the edge would cache a member's file.
 */
-const RESIZE_BUCKETS = [480, 800, 1600];
+const RESIZE_BUCKETS = [240, 480, 800, 1600];
+const OWN_FILE_QUALITY = 60;
 const PRIVATE_FILES = /^\/api\/files\/(chat|uploads|wallets|orders|support|receipts|documents)\//i;
 
 /** The width bucket a requested width lands in, for our own files. */
@@ -79,7 +89,7 @@ function resizedOwnFile(path: string, options?: CdnImageOptions): string | null 
     copy is written, so the worst case is today's picture — see avifCopy.ts.
   */
   const source = avifWebpCopyPath(clean) ?? clean;
-  return `/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down,onerror=redirect${source}`;
+  return `/cdn-cgi/image/width=${width},quality=${OWN_FILE_QUALITY},format=auto,fit=scale-down,onerror=redirect${source}`;
 }
 
 /*

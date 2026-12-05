@@ -8,7 +8,11 @@ describe("own pictures go through the edge resizer in production", () => {
   it("buckets the width and drops the ignored ?w", () => {
     vi.stubEnv("PROD", true);
     expect(cdnImage("/api/files/products/p1/cover.png", { width: 360 })).toBe(
-      "/cdn-cgi/image/width=480,quality=82,format=auto,fit=scale-down,onerror=redirect/api/files/products/p1/cover.png",
+      "/cdn-cgi/image/width=480,quality=60,format=auto,fit=scale-down,onerror=redirect/api/files/products/p1/cover.png",
+    );
+    // A phone card on a 1.75x screen (197–221 device px) gets the 240 px copy.
+    expect(cdnImage("/api/files/products/p1/cover.png", { width: 240 })).toBe(
+      "/cdn-cgi/image/width=240,quality=60,format=auto,fit=scale-down,onerror=redirect/api/files/products/p1/cover.png",
     );
     // A phone card's 480 candidate stays 480 — it used to round up to 800.
     expect(cdnImage("/api/files/products/p1/cover.png", { width: 480 })).toContain("width=480,");

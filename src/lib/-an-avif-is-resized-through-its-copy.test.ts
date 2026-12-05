@@ -99,7 +99,7 @@ describe("the page", () => {
   it("hands the resizer the copy, never the AVIF", () => {
     vi.stubEnv("PROD", true);
     expect(cdnImage("/api/files/products/p1/banner-0-ab953b6d3344cd5a.avif", { width: 800 })).toBe(
-      "/cdn-cgi/image/width=800,quality=82,format=auto,fit=scale-down,onerror=redirect/api/files/avif-webp/products/p1/banner-0-ab953b6d3344cd5a.webp",
+      "/cdn-cgi/image/width=800,quality=60,format=auto,fit=scale-down,onerror=redirect/api/files/avif-webp/products/p1/banner-0-ab953b6d3344cd5a.webp",
     );
   });
 

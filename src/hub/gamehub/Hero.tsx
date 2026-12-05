@@ -189,8 +189,9 @@ export function Hero() {
       >
         {backdropUrl ? (
           /*
-            Blurred by 64 px and stretched: 400 px of source is all the wash
-            can show. Unsized, it pulled the stored original — 700 KB for
+            Blurred by 64 px and stretched: 240 px of source is all the wash
+            can show (it asked for 400, which our own files rounded up to a
+            480 px, 49 KB picture; at 240 it is a quarter of the pixels). Unsized, it pulled the stored original — 700 KB for
             Mario Kart 8 — and, being the largest thing on the page, was the
             page's LCP at 8 s on a throttled phone.
 
@@ -200,7 +201,7 @@ export function Hero() {
             HTML and asked for before the scripts.
           */
           <img
-            src={cdnImage(backdropUrl, { width: 400 })}
+            src={cdnImage(backdropUrl, { width: 240 })}
             alt=""
             decoding="async"
             fetchPriority="high"
@@ -262,6 +263,12 @@ export function Hero() {
                   ratio={null}
                   fit="cover"
                   squareFrame
+                  /*
+                    The frame's real width: `w-[min(66vw,272px)] lg:w-[296px]`
+                    above, less the 6 px padding and rim. The card default
+                    (180 px on a phone) would hand it the 240 px copy.
+                  */
+                  sizes="(min-width: 1024px) 282px, (min-width: 412px) 258px, calc(66vw - 14px)"
                   alt={game.title}
                   loading="eager"
                   fetchPriority="high"
