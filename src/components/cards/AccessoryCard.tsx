@@ -4,12 +4,13 @@ import { Headphones, CheckCircle2 } from "lucide-react";
 import { useCurrency } from "@/context/CurrencyContext";
 import { productImageUrl } from "@/lib/productImages";
 import { getProductSlug } from "@/lib/productRouting";
+import { tr } from "@/i18n";
 
 export function AccessoryCard({ product }: { product: any }) {
   const { formatIQDPrice } = useCurrency();
   const slug = getProductSlug(product) || String(product.id || "");
   const title = product.titleEn || product.english_name || product.title || "";
-  const subtitle = product.categoryTitle || product.category || "إكسسوار نينتندو";
+  const subtitle = product.categoryTitle || product.category || tr("إكسسوار نينتندو");
   const price = Number(product.price) || 0;
   /*
     The listing chain, not the purchase chain: a card wants
@@ -59,7 +60,7 @@ export function AccessoryCard({ product }: { product: any }) {
         </div>
 
         <div className="flex items-baseline justify-between border-t border-border/50 pt-2">
-          <span className="text-xs text-muted-foreground">السعر</span>
+          <span className="text-xs text-muted-foreground">{tr("السعر")}</span>
           <span className="text-sm font-extrabold text-foreground sm:text-base">
             {formatIQDPrice(price)}
           </span>

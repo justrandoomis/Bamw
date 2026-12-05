@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { tr } from "@/i18n";
 import {
   Globe,
   TrendingDown,
@@ -68,7 +69,7 @@ export default function GlobalPriceTracker({
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
         throw new Error(
-          errJson.error || errJson.message || "تعذر جلب أسعار المتاجر العالمية حالياً",
+          errJson.error || errJson.message || tr("تعذر جلب أسعار المتاجر العالمية حالياً"),
         );
       }
 
@@ -76,11 +77,11 @@ export default function GlobalPriceTracker({
       if (data && typeof data === "object") {
         setPricesData(data);
       } else {
-        throw new Error("استجابة غير صالحة من خادم الأسعار");
+        throw new Error(tr("استجابة غير صالحة من خادم الأسعار"));
       }
     } catch (err: any) {
       console.warn("Price Tracker info:", err?.message || err);
-      setError(typeof err === "string" ? err : err?.message || "فشل الاتصال بـ PricesAPI");
+      setError(typeof err === "string" ? err : err?.message || tr("فشل الاتصال بـ PricesAPI"));
     } finally {
       setLoading(false);
     }
@@ -104,14 +105,14 @@ export default function GlobalPriceTracker({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base font-bold text-foreground">مقارنة الأسعار العالمية</h3>
+              <h3 className="text-base font-bold text-foreground">{tr("مقارنة الأسعار العالمية")}</h3>
               <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-emerald-600" />
                 PricesAPI.io
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              متابعة أسعار eShop والمتاجر العالمية المباشرة
+              {tr("متابعة أسعار eShop والمتاجر العالمية المباشرة")}
             </p>
           </div>
         </div>
@@ -123,7 +124,7 @@ export default function GlobalPriceTracker({
               onClick={() => setCurrency("SAR")}
               className={`px-3 py-1 rounded-lg transition-all ${currency === "SAR" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
             >
-              ر.س (SAR)
+              {tr("ر.س (SAR)")}
             </button>
             <button
               onClick={() => setCurrency("USD")}
@@ -137,7 +138,7 @@ export default function GlobalPriceTracker({
             onClick={fetchPrices}
             disabled={loading}
             className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-colors disabled:opacity-50"
-            title="تحديث الأسعار"
+            title={tr("تحديث الأسعار")}
           >
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-emerald-600" : ""}`} />
           </button>
@@ -149,9 +150,9 @@ export default function GlobalPriceTracker({
         <div className="py-12 flex flex-col items-center justify-center text-center">
           <RefreshCw className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
           <p className="text-sm font-semibold text-foreground">
-            جاري البحث في المتاجر العالمية ومزامنة الأسعار...
+            {tr("جاري البحث في المتاجر العالمية ومزامنة الأسعار...")}
           </p>
-          <span className="text-xs text-muted-foreground mt-1">الاستعلام عبر PricesAPI.io</span>
+          <span className="text-xs text-muted-foreground mt-1">{tr("الاستعلام عبر PricesAPI.io")}</span>
         </div>
       )}
 
@@ -175,7 +176,7 @@ export default function GlobalPriceTracker({
                 </div>
                 <div>
                   <span className="text-[11px] font-extrabold uppercase text-emerald-700 tracking-wider block">
-                    أقل سعر عالمي مكتشف حالياً
+                    {tr("أقل سعر عالمي مكتشف حالياً")}
                   </span>
                   <div className="flex items-center gap-2 mt-0.5">
                     <span className="text-lg font-black text-foreground">
@@ -187,7 +188,7 @@ export default function GlobalPriceTracker({
 
               <div className="text-left sm:text-right w-full sm:w-auto flex sm:flex-col justify-between items-center sm:items-end border-t sm:border-t-0 pt-2 sm:pt-0 border-emerald-200">
                 <span className="text-xs text-muted-foreground font-medium">
-                  السعر المعادل ({activeCurrencyInfo.code})
+                  {tr("السعر المعادل")} ({activeCurrencyInfo.code})
                 </span>
                 <span className="text-xl font-black text-emerald-700">
                   {formatUSDPrice(Number(pricesData.lowestPriceUsd) || 0)}
@@ -201,12 +202,12 @@ export default function GlobalPriceTracker({
             <table className="w-full text-right text-xs">
               <thead className="bg-muted text-muted-foreground font-bold border-b border-border">
                 <tr>
-                  <th className="py-3 px-4">المتجر والدولة</th>
-                  <th className="py-3 px-4">نوع المنتج</th>
-                  <th className="py-3 px-4">السعر الأصلي</th>
-                  <th className="py-3 px-4">السعر بالسوق المحلي</th>
-                  <th className="py-3 px-4 text-center">التوفر والتحديث</th>
-                  <th className="py-3 px-4 text-center">الرابط</th>
+                  <th className="py-3 px-4">{tr("المتجر والدولة")}</th>
+                  <th className="py-3 px-4">{tr("نوع المنتج")}</th>
+                  <th className="py-3 px-4">{tr("السعر الأصلي")}</th>
+                  <th className="py-3 px-4">{tr("السعر بالسوق المحلي")}</th>
+                  <th className="py-3 px-4 text-center">{tr("التوفر والتحديث")}</th>
+                  <th className="py-3 px-4 text-center">{tr("الرابط")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border font-medium text-foreground">
@@ -226,7 +227,7 @@ export default function GlobalPriceTracker({
                         </div>
                         {item.isLowest && (
                           <span className="mr-1 bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">
-                            أقل سعر
+                            {tr("أقل سعر")}
                           </span>
                         )}
                       </div>
@@ -243,10 +244,10 @@ export default function GlobalPriceTracker({
                         }`}
                       >
                         {item.type === "digital"
-                          ? "رقمي eShop"
+                          ? tr("رقمي eShop")
                           : item.type === "cartridge"
-                            ? "شريط فزيائي"
-                            : "كود تفعيل"}
+                            ? tr("شريط فزيائي")
+                            : tr("كود تفعيل")}
                       </span>
                     </td>
 
@@ -270,7 +271,7 @@ export default function GlobalPriceTracker({
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${item.inStock ? "bg-emerald-500" : "bg-muted"}`}
                         ></span>
-                        {item.inStock ? "متوفر" : "غير متوفر"}
+                        {item.inStock ? tr("متوفر") : tr("غير متوفر")}
                       </span>
                       <span className="block text-[9px] text-muted-foreground mt-0.5">
                         {item.lastUpdated}
@@ -283,7 +284,7 @@ export default function GlobalPriceTracker({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center p-2 rounded-xl bg-muted hover:bg-foreground hover:text-white text-foreground transition-colors"
-                        title="فتح صفحة اللعبة"
+                        title={tr("فتح صفحة اللعبة")}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -299,10 +300,10 @@ export default function GlobalPriceTracker({
             <span className="flex items-center gap-1">
               <Info className="w-3.5 h-3.5 text-muted-foreground" />
               {pricesData.hasLiveKey
-                ? "مُتصل بـ API PricesAPI.io المباشر (بيانات أسعار فورية)"
-                : "يتم استعلام أسعار eShop والمتاجر عبر مؤشر PricesAPI.io"}
+                ? tr("مُتصل بـ API PricesAPI.io المباشر (بيانات أسعار فورية)")
+                : tr("يتم استعلام أسعار eShop والمتاجر عبر مؤشر PricesAPI.io")}
             </span>
-            <span className="font-mono text-[10px]">المصدر: pricesapi.io</span>
+            <span className="font-mono text-[10px]">{tr("المصدر: pricesapi.io")}</span>
           </div>
         </div>
       )}

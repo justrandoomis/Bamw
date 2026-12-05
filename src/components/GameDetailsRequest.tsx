@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 import { CheckCircle2, Loader2, MessageSquarePlus } from "lucide-react";
 
 import {
@@ -75,15 +76,15 @@ export default function GameDetailsRequest({
       });
       const payload = (await response.json()) as { error?: string };
       if (!response.ok) {
-        toast.error(payload?.error || "تعذّر إرسال الطلب");
+        toast.error(payload?.error || tr("تعذّر إرسال الطلب"));
         return;
       }
       setSent((prev) => [...prev, kind]);
       setOpen(null);
       setNote("");
-      toast.success("وصل طلبك للفريق — سنحدّث صفحة اللعبة ونعلمك");
+      toast.success(tr("وصل طلبك للفريق — سنحدّث صفحة اللعبة ونعلمك"));
     } catch {
-      toast.error("تعذّر إرسال الطلب");
+      toast.error(tr("تعذّر إرسال الطلب"));
     } finally {
       setSending(false);
     }
@@ -96,11 +97,10 @@ export default function GameDetailsRequest({
     >
       <h2 className="flex items-center gap-2 text-base font-black">
         <MessageSquarePlus className="h-5 w-5 text-[rgb(var(--accent))]" />
-        هذه اللعبة معروضة باسمها وسعرها فقط
+        {tr("هذه اللعبة معروضة باسمها وسعرها فقط")}
       </h2>
       <p className="mt-2 text-sm leading-relaxed opacity-80">
-        يمكنك طلبها الآن بسعر حساب الأوفلاين المعروض. الصور والوصف وبقية التفاصيل تُضاف تباعاً —
-        واطلب ما تحتاجه وسنبدأ بهذه اللعبة.
+        {tr("يمكنك طلبها الآن بسعر حساب الأوفلاين المعروض. الصور والوصف وبقية التفاصيل تُضاف تباعاً — واطلب ما تحتاجه وسنبدأ بهذه اللعبة.")}
       </p>
 
       <div className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -113,11 +113,11 @@ export default function GameDetailsRequest({
               disabled={done}
               onClick={() => {
                 if (isSignedIn === undefined) {
-                  toast.message("لحظة — نتحقق من حسابك");
+                  toast.message(tr("لحظة — نتحقق من حسابك"));
                   return;
                 }
                 if (!isSignedIn) {
-                  toast.error("سجّل الدخول لإرسال الطلب");
+                  toast.error(tr("سجّل الدخول لإرسال الطلب"));
                   onSignIn();
                   return;
                 }
@@ -131,9 +131,9 @@ export default function GameDetailsRequest({
             >
               <span className="flex items-center gap-1.5 text-sm font-bold">
                 {done && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
-                {done ? "أُرسل طلبك" : option.label}
+                {done ? tr("أُرسل طلبك") : tr(option.label)}
               </span>
-              <span className="mt-1 block text-xs leading-relaxed opacity-70">{option.detail}</span>
+              <span className="mt-1 block text-xs leading-relaxed opacity-70">{tr(option.detail)}</span>
             </button>
           );
         })}
@@ -149,13 +149,13 @@ export default function GameDetailsRequest({
             className="w-full max-w-md space-y-3 rounded-2xl border border-[rgb(var(--line))] bg-[rgb(var(--surface))] p-5"
             onClick={(event) => event.stopPropagation()}
           >
-            <h3 className="text-sm font-bold">{gameRequestLabel(open)}</h3>
+            <h3 className="text-sm font-bold">{tr(gameRequestLabel(open))}</h3>
             <p className="text-xs opacity-70">{productTitle}</p>
             <textarea
               rows={3}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              placeholder="أضف ملاحظة إن أردت (اختياري)"
+              placeholder={tr("أضف ملاحظة إن أردت (اختياري)")}
               className="w-full rounded-lg border border-[rgb(var(--line))] bg-transparent px-3 py-2 text-sm"
             />
             <div className="flex justify-end gap-2">
@@ -165,7 +165,7 @@ export default function GameDetailsRequest({
                 onClick={() => setOpen(null)}
                 className="rounded-lg border border-[rgb(var(--line))] px-4 py-2 text-xs font-bold disabled:opacity-40"
               >
-                إلغاء
+                {tr("إلغاء")}
               </button>
               <button
                 type="button"
@@ -176,10 +176,10 @@ export default function GameDetailsRequest({
                 {sending ? (
                   <>
                     <Loader2 className="ms-1 inline h-3.5 w-3.5 animate-spin" />
-                    جارٍ الإرسال…
+                    {tr("جارٍ الإرسال…")}
                   </>
                 ) : (
-                  "إرسال الطلب"
+                  tr("إرسال الطلب")
                 )}
               </button>
             </div>

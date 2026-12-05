@@ -63,7 +63,7 @@ import { toast } from "sonner";
 
 import { useCurrency } from "@/context/CurrencyContext";
 import { useActiveSection } from "@/hub/hooks/useActiveSection";
-import { useTranslation } from "@/i18n";
+import { tr, useTranslation } from "@/i18n";
 import { slugifyDevice } from "@/lib/devicePerformance";
 import type { DeviceModePerformance, DevicePerformance } from "@/lib/devicePerformance";
 import { formatDate } from "@/lib/i18n";
@@ -91,8 +91,8 @@ const ARABIC = /[\u0600-\u06FF]/;
 
 /** A field as one line of copy — empty when the record has nothing to say. */
 const value = (input: unknown): string => {
-  if (input === true) return "نعم";
-  if (input === false) return "لا";
+  if (input === true) return tr("نعم");
+  if (input === false) return tr("لا");
   if (Array.isArray(input)) {
     const parts = input.map(value).filter(Boolean);
     // Arabic words take the Arabic comma; a list of Latin tokens keeps its own.
@@ -110,7 +110,7 @@ const value = (input: unknown): string => {
 const rows = (product: Record_, definitions: readonly RowDef[]): Row[] =>
   definitions
     .map(([key, label, fallback, icon]) => ({
-      label,
+      label: tr(label),
       icon,
       value: value(product[key]) || (fallback ? value(product[fallback]) : ""),
     }))
@@ -232,7 +232,7 @@ function SectionRail({ items }: { items: { id: string; label: string }[] }) {
   if (items.length < 2) return null;
 
   return (
-    <nav aria-label="أقسام الصفحة" className="sticky top-[var(--header-h)] z-20 pt-2">
+    <nav aria-label={tr("أقسام الصفحة")} className="sticky top-[var(--header-h)] z-20 pt-2">
       <div className="w-full min-w-0 overflow-x-auto rounded-full border border-[var(--clay-rim)] bg-[var(--page,var(--background))]/85 p-1 shadow-md backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <ul className="flex w-max gap-0.5">
           {items.map((item) => {
@@ -377,7 +377,7 @@ function ModeRow({ label, mode }: { label: string; mode?: DeviceModePerformance 
     <div>
       <p className="mb-1 text-[12px] font-bold text-muted-foreground">{label}</p>
       {unsupported ? (
-        <p className="text-[12px] font-bold text-muted-foreground">غير مدعوم</p>
+        <p className="text-[12px] font-bold text-muted-foreground">{tr("غير مدعوم")}</p>
       ) : (
         <div className="flex flex-wrap gap-1.5">
           {badges.map((badge) => (
@@ -399,7 +399,7 @@ function GameCard({ game }: { game: LinkedGame }) {
   const modes = (game.performance.modes ?? [])
     .map((mode) => value(mode.name))
     .filter(Boolean)
-    .map((name) => MODE_NAMES[name.toLowerCase()] ?? name);
+    .map((name) => (MODE_NAMES[name.toLowerCase()] ? tr(MODE_NAMES[name.toLowerCase()]!) : name));
   return (
     <a
       href={`/product/${game.id}`}
@@ -417,11 +417,11 @@ function GameCard({ game }: { game: LinkedGame }) {
         <h3 className="text-[14px] font-bold leading-snug [overflow-wrap:anywhere]">
           {game.title}
         </h3>
-        <ModeRow label="الوضع المحمول" mode={game.performance.handheld} />
-        <ModeRow label="وضع التلفاز" mode={game.performance.tv} />
+        <ModeRow label={tr("الوضع المحمول")} mode={game.performance.handheld} />
+        <ModeRow label={tr("وضع التلفاز")} mode={game.performance.tv} />
         {modes.length ? (
           <p className="text-[12px] leading-relaxed text-muted-foreground">
-            <span className="font-bold">الأوضاع:</span> <span dir="auto">{modes.join(" · ")}</span>
+            <span className="font-bold">{tr("الأوضاع:")}</span> <span dir="auto">{modes.join(" · ")}</span>
           </p>
         ) : null}
       </div>
@@ -471,7 +471,7 @@ function GamePerformanceExplorer({ deviceSlug }: { deviceSlug: string }) {
   return (
     <div className="space-y-4">
       <p className="text-[14px] leading-relaxed text-muted-foreground">
-        الأداء الفعلي كما هو مسجّل في بيانات كل لعبة، وليس مستنتجاً من أقصى قدرات الجهاز.
+        {tr("الأداء الفعلي كما هو مسجّل في بيانات كل لعبة، وليس مستنتجاً من أقصى قدرات الجهاز.")}
       </p>
 
       <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -484,8 +484,8 @@ function GamePerformanceExplorer({ deviceSlug }: { deviceSlug: string }) {
               setSearch(event.target.value);
               setPage(1);
             }}
-            placeholder="ابحث عن لعبة"
-            aria-label="ابحث عن لعبة"
+            placeholder={tr("ابحث عن لعبة")}
+            aria-label={tr("ابحث عن لعبة")}
             enterKeyHint="search"
             className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-foreground outline-none placeholder:text-muted-foreground"
           />
@@ -496,12 +496,12 @@ function GamePerformanceExplorer({ deviceSlug }: { deviceSlug: string }) {
             setSort(event.target.value);
             setPage(1);
           }}
-          aria-label="ترتيب الألعاب"
+          aria-label={tr("ترتيب الألعاب")}
           className={`h-11 rounded-[16px] bg-muted/50 px-3.5 text-[13px] font-bold text-foreground ${FOCUS_RING}`}
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
-              {option.label}
+              {tr(option.label)}
             </option>
           ))}
         </select>
@@ -509,7 +509,7 @@ function GamePerformanceExplorer({ deviceSlug }: { deviceSlug: string }) {
 
       <div
         role="group"
-        aria-label="تصفية الألعاب حسب الأداء"
+        aria-label={tr("تصفية الألعاب حسب الأداء")}
         className="flex flex-wrap gap-1 rounded-[22px] bg-muted/70 p-1"
       >
         {PERFORMANCE_FILTERS.map((filter) => {
@@ -526,7 +526,7 @@ function GamePerformanceExplorer({ deviceSlug }: { deviceSlug: string }) {
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span dir="auto">{filter.label}</span>
+              <span dir="auto">{tr(filter.label)}</span>
             </button>
           );
         })}
@@ -549,24 +549,24 @@ function GamePerformanceExplorer({ deviceSlug }: { deviceSlug: string }) {
           them. Said once, with the way back.
         */
         <div className="flex flex-col items-center gap-3 rounded-[18px] bg-muted/50 px-4 py-6 text-center">
-          <p className="text-[14px] text-muted-foreground">لا توجد ألعاب تطابق هذا البحث.</p>
+          <p className="text-[14px] text-muted-foreground">{tr("لا توجد ألعاب تطابق هذا البحث.")}</p>
           <button
             type="button"
             onClick={clearAll}
             className={`h-11 rounded-[16px] border border-[var(--clay-rim)] bg-card px-4 text-[13px] font-bold text-foreground shadow-sm ${FOCUS_RING}`}
           >
-            مسح البحث والفلاتر
+            {tr("مسح البحث والفلاتر")}
           </button>
         </div>
       ) : null}
 
       {result && result.totalPages > 1 ? (
-        <nav aria-label="صفحات الألعاب" className="flex items-center justify-center gap-3">
+        <nav aria-label={tr("صفحات الألعاب")} className="flex items-center justify-center gap-3">
           <button
             type="button"
             disabled={page <= 1}
             onClick={() => setPage((current) => Math.max(1, current - 1))}
-            aria-label="الصفحة السابقة"
+            aria-label={tr("الصفحة السابقة")}
             className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--clay-rim)] bg-card text-foreground shadow-sm disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS_RING}`}
           >
             <PrevIcon className="h-4 w-4" aria-hidden="true" />
@@ -578,7 +578,7 @@ function GamePerformanceExplorer({ deviceSlug }: { deviceSlug: string }) {
             type="button"
             disabled={page >= result.totalPages}
             onClick={() => setPage((current) => Math.min(result.totalPages, current + 1))}
-            aria-label="الصفحة التالية"
+            aria-label={tr("الصفحة التالية")}
             className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--clay-rim)] bg-card text-foreground shadow-sm disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS_RING}`}
           >
             <NextIcon className="h-4 w-4" aria-hidden="true" />
@@ -667,7 +667,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     ...(releaseDate
       ? [
           {
-            label: "تاريخ الإصدار",
+            label: tr("تاريخ الإصدار"),
             value: formatDate(locale, releaseDate) || releaseDate,
             icon: CalendarDays,
           },
@@ -793,41 +793,41 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
   ]);
   const capabilityRows: Row[] = [
     {
-      label: "أعلى دقة في الوضع المحمول",
+      label: tr("أعلى دقة في الوضع المحمول"),
       value: value(handheldCapability.maxResolution) || value(product.handheldMaxResolution),
     },
     {
-      label: "أعلى معدل تحديث في الوضع المحمول",
+      label: tr("أعلى معدل تحديث في الوضع المحمول"),
       value: value(handheldCapability.maxRefreshRate) || value(product.handheldMaxRefreshRate),
     },
     {
-      label: "أعلى معدل إطارات في الوضع المحمول",
+      label: tr("أعلى معدل إطارات في الوضع المحمول"),
       value: value(handheldCapability.maxFps) || value(product.handheldMaxFps),
     },
     {
-      label: "دعم HDR في الوضع المحمول",
+      label: tr("دعم HDR في الوضع المحمول"),
       value: value(handheldCapability.hdr ?? product.handheldHdr),
     },
     {
-      label: "دعم VRR في الوضع المحمول",
+      label: tr("دعم VRR في الوضع المحمول"),
       value: value(handheldCapability.vrr ?? product.handheldVrr),
     },
     {
-      label: "أعلى دقة على التلفاز",
+      label: tr("أعلى دقة على التلفاز"),
       value: value(tvCapability.maxResolution || product.tvMaxResolution),
     },
     {
-      label: "أعلى معدل تحديث على التلفاز",
+      label: tr("أعلى معدل تحديث على التلفاز"),
       value: value(tvCapability.maxRefreshRate || product.tvMaxRefreshRate),
     },
     {
-      label: "أعلى معدل إطارات على التلفاز",
+      label: tr("أعلى معدل إطارات على التلفاز"),
       value: value(tvCapability.maxFps || product.tvMaxFps),
     },
-    { label: "دعم HDR على التلفاز", value: value(tvCapability.hdr ?? product.tvHdr) },
-    { label: "دعم VRR على التلفاز", value: value(tvCapability.vrr ?? product.tvVrr) },
-    { label: "دعم تتبّع الأشعة (Ray Tracing)", value: value(gaming.rayTracing) },
-    { label: "تقنيات رفع الدقة", value: value(list<string>(gaming.upscaling)) },
+    { label: tr("دعم HDR على التلفاز"), value: value(tvCapability.hdr ?? product.tvHdr) },
+    { label: tr("دعم VRR على التلفاز"), value: value(tvCapability.vrr ?? product.tvVrr) },
+    { label: tr("دعم تتبّع الأشعة (Ray Tracing)"), value: value(gaming.rayTracing) },
+    { label: tr("تقنيات رفع الدقة"), value: value(list<string>(gaming.upscaling)) },
   ]
     .map((row) => ({ ...row, icon: Gauge }))
     .filter((row) => row.value);
@@ -838,7 +838,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
   );
   const componentRows: Row[] = list<Record_>(product.componentDimensions)
     .map((component, index) => ({
-      label: value(component.name) || `القطعة ${index + 1}`,
+      label: value(component.name) || `${tr("القطعة")} ${index + 1}`,
       value: [value(component.dimensions), value(component.weight)].filter(Boolean).join(" · "),
       note: value(component.notes),
       icon: Package,
@@ -855,7 +855,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
       detail: enumLabel("documentType", doc.type),
       url: doc.url,
     })),
-    ...(supportUrl ? [{ title: "الدعم الرسمي", detail: hostOf(supportUrl), url: supportUrl }] : []),
+    ...(supportUrl ? [{ title: tr("الدعم الرسمي"), detail: hostOf(supportUrl), url: supportUrl }] : []),
   ];
   const updates = view.updates
     .filter((update) => update.title || update.version || update.changes)
@@ -870,8 +870,8 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
   const sections: PageSection[] = [
     {
       id: "overview",
-      title: "نظرة عامة على الجهاز",
-      nav: "نظرة عامة",
+      title: tr("نظرة عامة على الجهاز"),
+      nav: tr("نظرة عامة"),
       show: Boolean(view.overview || description || overview.length),
       body: () => (
         <div className="space-y-5">
@@ -887,8 +887,8 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "performance",
-      title: "قدرات الجهاز في الألعاب",
-      nav: "قدرات الجهاز",
+      title: tr("قدرات الجهاز في الألعاب"),
+      nav: tr("قدرات الجهاز"),
       show: capabilityRows.length > 0,
       body: () => (
         <div className="space-y-4">
@@ -896,14 +896,14 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {hasGames ? (
               <span>
-                هذه أقصى ما يدعمه الجهاز. أداء كل لعبة مذكور في قسم{" "}
+                {tr("هذه أقصى ما يدعمه الجهاز. أداء كل لعبة مذكور في قسم")}{" "}
                 <a href="#games" className="font-bold text-foreground underline underline-offset-2">
-                  أداء الألعاب
+                  {tr("أداء الألعاب")}
                 </a>{" "}
-                كما سُجّل لها، ولا يُستنتج من هذه القيم.
+                {tr("كما سُجّل لها، ولا يُستنتج من هذه القيم.")}
               </span>
             ) : (
-              <span>هذه أقصى ما يدعمه الجهاز، والأداء الفعلي يختلف من لعبة إلى أخرى.</span>
+              <span>{tr("هذه أقصى ما يدعمه الجهاز، والأداء الفعلي يختلف من لعبة إلى أخرى.")}</span>
             )}
           </p>
           <InfoCards items={capabilityRows} />
@@ -912,18 +912,18 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "display",
-      title: "الشاشة والرسوميات",
-      nav: "الشاشة",
+      title: tr("الشاشة والرسوميات"),
+      nav: tr("الشاشة"),
       show: displayRows.length + tvRows.length > 0,
       body: () => (
         <div className="grid gap-5 xl:grid-cols-2">
           {displayRows.length ? (
-            <SubSection title="الشاشة في الوضع المحمول">
+            <SubSection title={tr("الشاشة في الوضع المحمول")}>
               <SpecTable rows={displayRows} />
             </SubSection>
           ) : null}
           {tvRows.length ? (
-            <SubSection title="الإخراج إلى التلفاز (وضع القاعدة)">
+            <SubSection title={tr("الإخراج إلى التلفاز (وضع القاعدة)")}>
               <SpecTable rows={tvRows} />
             </SubSection>
           ) : null}
@@ -932,22 +932,22 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "hardware",
-      title: "المعالج والأداء",
-      nav: "المعالج",
+      title: tr("المعالج والأداء"),
+      nav: tr("المعالج"),
       show: processorRows.length > 0,
       body: () => <SpecTable rows={processorRows} />,
     },
     {
       id: "storage",
-      title: "التخزين",
-      nav: "التخزين",
+      title: tr("التخزين"),
+      nav: tr("التخزين"),
       show: storageRows.length > 0,
       body: () => <SpecTable rows={storageRows} />,
     },
     {
       id: "connectivity",
-      title: "الاتصال والمنافذ",
-      nav: "الاتصال",
+      title: tr("الاتصال والمنافذ"),
+      nav: tr("الاتصال"),
       show: connectivityRows.length + ports.length > 0,
       body: () => (
         <div className="space-y-4">
@@ -961,7 +961,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <strong className="text-[14px] font-bold">
-                      <span dir="auto">{value(port.type) || "منفذ"}</span>
+                      <span dir="auto">{value(port.type) || tr("منفذ")}</span>
                     </strong>
                     {value(port.count) ? (
                       <span
@@ -974,7 +974,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
                   </div>
                   {value(port.version) ? (
                     <p className="mt-1.5 text-[13px] text-foreground/80">
-                      الإصدار: <span dir="auto">{value(port.version)}</span>
+                      {tr("الإصدار")}: <span dir="auto">{value(port.version)}</span>
                     </p>
                   ) : null}
                   {value(port.notes) ? (
@@ -991,14 +991,14 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "battery",
-      title: "البطارية والطاقة",
-      nav: "البطارية",
+      title: tr("البطارية والطاقة"),
+      nav: tr("البطارية"),
       show: powerRows.length > 0,
       body: () => <SpecTable rows={powerRows} />,
     },
     {
       id: "dimensions",
-      title: "الأبعاد والوزن",
+      title: tr("الأبعاد والوزن"),
       show: physicalRows.length + componentRows.length > 0,
       body: () => (
         <div className="space-y-4">
@@ -1009,8 +1009,8 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "box",
-      title: "محتويات العلبة",
-      nav: "محتويات العلبة",
+      title: tr("محتويات العلبة"),
+      nav: tr("محتويات العلبة"),
       show: view.boxContents.length > 0,
       body: () => (
         <ul className="grid gap-2.5 sm:grid-cols-2">
@@ -1050,8 +1050,8 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "compatibility",
-      title: "التوافق",
-      nav: "التوافق",
+      title: tr("التوافق"),
+      nav: tr("التوافق"),
       show: view.compatibility.length > 0,
       body: () => (
         <ul className="grid gap-2.5 sm:grid-cols-2">
@@ -1088,18 +1088,18 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "software",
-      title: "البرمجيات والنظام",
+      title: tr("البرمجيات والنظام"),
       show: softwareRows.length + requirementRows.length + view.usageSteps.length > 0,
       body: () => (
         <div className="space-y-5">
           {softwareRows.length ? <SpecTable rows={softwareRows} /> : null}
           {requirementRows.length ? (
-            <SubSection title="المتطلبات">
+            <SubSection title={tr("المتطلبات")}>
               <SpecTable rows={requirementRows} />
             </SubSection>
           ) : null}
           {view.usageSteps.length ? (
-            <SubSection title="خطوات الإعداد">
+            <SubSection title={tr("خطوات الإعداد")}>
               <ol className="grid gap-2.5 sm:grid-cols-2">
                 {view.usageSteps.map((step, index) => (
                   <li
@@ -1123,15 +1123,15 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "games",
-      title: "أداء الألعاب",
-      nav: "الألعاب",
+      title: tr("أداء الألعاب"),
+      nav: tr("الألعاب"),
       show: hasGames,
       body: () => <GamePerformanceExplorer key={deviceSlug} deviceSlug={deviceSlug} />,
     },
     {
       id: "gallery",
-      title: "معرض الصور",
-      nav: "الصور",
+      title: tr("معرض الصور"),
+      nav: tr("الصور"),
       show: view.gallery.length > 0,
       body: () => (
         <div className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -1165,7 +1165,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "videos",
-      title: "الفيديوهات",
+      title: tr("الفيديوهات"),
       show: view.videos.length > 0,
       body: () => (
         <ul className="grid gap-2.5 sm:grid-cols-2">
@@ -1206,8 +1206,8 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "specifications",
-      title: "المواصفات الكاملة",
-      nav: "المواصفات",
+      title: tr("المواصفات الكاملة"),
+      nav: tr("المواصفات"),
       show: specGroups.length > 0,
       body: () => (
         <div className="grid gap-5 xl:grid-cols-2">
@@ -1225,18 +1225,18 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "support",
-      title: "الدعم والمستندات",
-      nav: "الدعم",
+      title: tr("الدعم والمستندات"),
+      nav: tr("الدعم"),
       show: supportLinks.length + updates.length + warrantyRows.length > 0,
       body: () => (
         <div className="space-y-6">
           <LinkCards items={supportLinks} />
           {updates.length ? (
-            <SubSection title="تحديثات النظام">
+            <SubSection title={tr("تحديثات النظام")}>
               <ol className="space-y-2.5">
                 {updates.map((update, index) => {
                   const heading =
-                    update.title || (update.version ? `الإصدار ${update.version}` : "");
+                    update.title || (update.version ? `${tr("الإصدار")} ${update.version}` : "");
                   return (
                     <li
                       key={`${update.version}-${index}`}
@@ -1268,7 +1268,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
                           rel="noreferrer noopener"
                           className="mt-2 inline-flex items-center gap-1 rounded-[8px] text-[12px] font-bold text-[var(--brand-red)] hover:underline"
                         >
-                          المصدر
+                          {tr("المصدر")}
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         </a>
                       ) : null}
@@ -1279,7 +1279,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
             </SubSection>
           ) : null}
           {warrantyRows.length ? (
-            <SubSection title="الضمان والإصلاح">
+            <SubSection title={tr("الضمان والإصلاح")}>
               <SpecTable rows={warrantyRows} />
             </SubSection>
           ) : null}
@@ -1288,7 +1288,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "reviews",
-      title: "المراجعات والتقييم",
+      title: tr("المراجعات والتقييم"),
       show:
         view.externalReviews.length + view.pros.length + view.cons.length + (rating ? 1 : 0) > 0,
       body: () => (
@@ -1296,7 +1296,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
           {rating ? (
             <p className="inline-flex items-center gap-2 rounded-[18px] bg-muted/50 px-4 py-2.5 text-[20px] font-black text-foreground">
               <Star className="h-5 w-5 fill-amber-400 text-amber-400" aria-hidden="true" />
-              <span className="sr-only">التقييم</span>
+              <span className="sr-only">{tr("التقييم")}</span>
               <span dir="ltr">{rating}</span>
             </p>
           ) : null}
@@ -1331,12 +1331,12 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
           {view.pros.length || view.cons.length ? (
             <div className="grid gap-5 sm:grid-cols-2">
               {view.pros.length ? (
-                <SubSection title="الإيجابيات">
+                <SubSection title={tr("الإيجابيات")}>
                   <BulletList items={view.pros} tone="good" />
                 </SubSection>
               ) : null}
               {view.cons.length ? (
-                <SubSection title="السلبيات">
+                <SubSection title={tr("السلبيات")}>
                   <BulletList items={view.cons} tone="bad" />
                 </SubSection>
               ) : null}
@@ -1347,8 +1347,8 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "faq",
-      title: "الأسئلة الشائعة",
-      nav: "الأسئلة الشائعة",
+      title: tr("الأسئلة الشائعة"),
+      nav: tr("الأسئلة الشائعة"),
       show: view.faq.length > 0,
       body: () => (
         <div className="space-y-2">
@@ -1372,7 +1372,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
     },
     {
       id: "sources",
-      title: "المصادر",
+      title: tr("المصادر"),
       show: sourceLinks.length > 0,
       body: () => <LinkCards items={sourceLinks} />,
     },
@@ -1403,7 +1403,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
       return;
     }
     if (awaitingRelease) {
-      toast.error("هذا المنتج لم يصدر بعد — فعّل التنبيه وسنخبرك فور توفره");
+      toast.error(tr("هذا المنتج لم يصدر بعد — فعّل التنبيه وسنخبرك فور توفره"));
       return;
     }
     addToCart({
@@ -1442,7 +1442,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
             {rating ? (
               <p className="flex items-center gap-1.5 pt-1 text-[14px] font-bold text-foreground">
                 <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
-                <span className="sr-only">التقييم</span>
+                <span className="sr-only">{tr("التقييم")}</span>
                 <span dir="ltr">{rating}</span>
               </p>
             ) : null}
@@ -1531,7 +1531,7 @@ function HardwareDetailsBody({ product, view }: { product: Record_; view: Produc
                 className={`mt-2.5 flex h-11 w-full items-center justify-center gap-2 rounded-[16px] border border-[var(--clay-rim)] bg-card px-4 text-[14px] font-bold text-foreground shadow-sm ${FOCUS_RING}`}
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
-                عرض المواصفات الكاملة
+                {tr("عرض المواصفات الكاملة")}
               </a>
             ) : null}
           </div>

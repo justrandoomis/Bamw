@@ -68,9 +68,9 @@ export default function ProductReviews({ productId }: { productId: string }) {
       const dataUrl = await fileToDataUrl(file);
       const uploaded = await api.upload(dataUrl, "reviews");
       setImageUrl(uploaded.url);
-      toast.success("تم رفع صورة التقييم");
+      toast.success(t("تم رفع صورة التقييم"));
     } catch {
-      toast.error("فشل رفع صورة التقييم");
+      toast.error(t("فشل رفع صورة التقييم"));
     } finally {
       setIsUploading(false);
     }
@@ -92,10 +92,10 @@ export default function ProductReviews({ productId }: { productId: string }) {
       });
       setIsEditing(false);
       setReward(result.reward ?? null);
-      setSuccessMsg("تم نشر تقييمك الموثق بنجاح.");
+      setSuccessMsg(t("تم نشر تقييمك الموثق بنجاح."));
       await load();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "فشل حفظ التقييم");
+      toast.error(error instanceof Error ? error.message : t("فشل حفظ التقييم"));
     } finally {
       setSaving(false);
     }
@@ -104,11 +104,11 @@ export default function ProductReviews({ productId }: { productId: string }) {
   return (
     <section className="mx-auto max-w-6xl space-y-4 p-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-foreground">تقييمات وتجارب اللاعبين</h2>
+        <h2 className="text-lg font-bold text-foreground">{t("تقييمات وتجارب اللاعبين")}</h2>
         <span className="text-sm text-muted-foreground">
           {summary.count
-            ? `${summary.average} ★ من ${summary.count} تقييم معتمد`
-            : "لا توجد تقييمات معتمدة بعد"}
+            ? `${summary.average} ${t("★ من")} ${summary.count} ${t("تقييم معتمد")}`
+            : t("لا توجد تقييمات معتمدة بعد")}
         </span>
       </div>
 
@@ -118,7 +118,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-foreground">تقييمك:</span>
+                  <span className="font-bold text-foreground">{t("تقييمك:")}</span>
                   <div className="flex text-amber-400">
                     {[1, 2, 3, 4, 5].map((val) => (
                       <Star
@@ -130,7 +130,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
                   {myReview.is_buyer && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-600 border border-emerald-500/20">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      مشتري موثق
+                      {t("مشتري موثق")}
                     </span>
                   )}
                 </div>
@@ -139,7 +139,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
                   className="flex items-center gap-1 text-xs font-bold text-[var(--brand-red)] hover:underline"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
-                  تعديل التقييم
+                  {t("تعديل التقييم")}
                 </button>
               </div>
 
@@ -166,7 +166,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
                   ) : (
                     <img
                       src={myReview.screenshot_url}
-                      alt="صورة تقييمك"
+                      alt={t("صورة تقييمك")}
                       loading="lazy"
                       className="h-24 w-24 object-cover"
                     />
@@ -178,11 +178,11 @@ export default function ProductReviews({ productId }: { productId: string }) {
                 {myReview.status === "approved" ? (
                   <span className="flex items-center gap-1 text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-lg font-bold border border-emerald-500/20">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    منشور ومعتمد
+                    {t("منشور ومعتمد")}
                   </span>
                 ) : myReview.status === "pending" ? (
                   <span className="text-xs font-bold text-muted-foreground">
-                    تقييم قديم قيد المراجعة
+                    {t("تقييم قديم قيد المراجعة")}
                   </span>
                 ) : null}
               </div>
@@ -191,14 +191,14 @@ export default function ProductReviews({ productId }: { productId: string }) {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-bold text-foreground">
-                  {myReview ? "تعديل تقييمك" : "أضف تقييمك وتجربتك"}
+                  {myReview ? t("تعديل تقييمك") : t("أضف تقييمك وتجربتك")}
                 </span>
                 {isEditing && (
                   <button
                     onClick={() => setIsEditing(false)}
                     className="text-xs text-muted-foreground hover:underline"
                   >
-                    إلغاء
+                    {t("إلغاء")}
                   </button>
                 )}
               </div>
@@ -212,7 +212,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
                       setRating(value);
                       playSound("hover_s", 0.5);
                     }}
-                    aria-label={`تقييم ${value}`}
+                    aria-label={`${t("تقييم")} ${value}`}
                     className="p-1"
                   >
                     <Star
@@ -230,19 +230,19 @@ export default function ProductReviews({ productId }: { productId: string }) {
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 rows={3}
-                placeholder="شاركنا رأيك وتجربتك بالتفصيل عن هذه اللعبة..."
+                placeholder={t("شاركنا رأيك وتجربتك بالتفصيل عن هذه اللعبة...")}
                 className="w-full rounded-xl border border-border bg-[var(--page-2)] p-3 text-sm outline-none focus:border-[var(--brand-red)] transition-colors"
               />
 
               <div>
                 {imageUrl ? (
                   <div className="relative h-24 w-24 overflow-hidden rounded-xl border border-border">
-                    <img src={imageUrl} alt="صورة التقييم" className="h-full w-full object-cover" />
+                    <img src={imageUrl} alt={t("صورة التقييم")} className="h-full w-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setImageUrl("")}
                       className="absolute right-1 top-1 rounded-full bg-black/70 p-1 text-white"
-                      aria-label="حذف صورة التقييم"
+                      aria-label={t("حذف صورة التقييم")}
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -254,7 +254,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
                     ) : (
                       <Upload className="h-4 w-4" />
                     )}
-                    <span>إرفاق صورة (اختياري)</span>
+                    <span>{t("إرفاق صورة (اختياري)")}</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -268,14 +268,14 @@ export default function ProductReviews({ productId }: { productId: string }) {
 
               <div className="flex items-center justify-between">
                 <p className="text-[11px] text-muted-foreground">
-                  * يُنشر تقييم المشتري الموثق تلقائياً بعد اكتمال الطلب.
+                  {t("* يُنشر تقييم المشتري الموثق تلقائياً بعد اكتمال الطلب.")}
                 </p>
                 <button
                   onClick={() => void submit()}
                   disabled={saving || isUploading}
                   className="rounded-xl bg-[var(--brand-red)] px-5 py-2 text-sm font-bold text-white shadow-md active:scale-95 disabled:opacity-60 transition-all"
                 >
-                  {saving ? "جاري الحفظ..." : myReview ? "تحديث التقييم" : "إرسال التقييم"}
+                  {saving ? t("جاري الحفظ...") : myReview ? t("تحديث التقييم") : t("إرسال التقييم")}
                 </button>
               </div>
             </div>
@@ -292,29 +292,29 @@ export default function ProductReviews({ productId }: { productId: string }) {
         </div>
       ) : (
         <div className="rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground flex items-center justify-between">
-          <span>سجّل الدخول إلى حسابك لتتمكن من تقييم اللعبة ومشاركة رأيك.</span>
+          <span>{t("سجّل الدخول إلى حسابك لتتمكن من تقييم اللعبة ومشاركة رأيك.")}</span>
         </div>
       )}
 
       <div className="space-y-3">
         {reviews.length === 0 ? (
           <p className="text-sm text-muted-foreground py-4 text-center">
-            كن أول من يقيّم هذه اللعبة بعد تجربتها!
+            {t("كن أول من يقيّم هذه اللعبة بعد تجربتها!")}
           </p>
         ) : (
           reviews.map((r) => (
             <article key={r.id} className="rounded-2xl border border-border bg-card p-4 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-foreground">{r.user_name || "عضو بنانا"}</span>
+                  <span className="font-bold text-foreground">{r.user_name || t("عضو بنانا")}</span>
                   {r.is_buyer ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-extrabold text-emerald-600 border border-emerald-500/20">
                       <ShieldCheck className="w-3 h-3" />
-                      مشتري موثق
+                      {t("مشتري موثق")}
                     </span>
                   ) : (
                     <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-[10px] font-bold text-slate-500">
-                      عضو
+                      {t("عضو")}
                     </span>
                   )}
                 </div>
@@ -363,7 +363,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
                   ) : (
                     <img
                       src={r.screenshot_url}
-                      alt="صورة مرفقة بالتقييم"
+                      alt={t("صورة مرفقة بالتقييم")}
                       loading="lazy"
                       className="max-h-56 w-auto max-w-full object-cover"
                     />

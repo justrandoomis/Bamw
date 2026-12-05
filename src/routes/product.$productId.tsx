@@ -266,7 +266,7 @@ function ProductPage() {
                   <div className="px-4 pb-4">
                     <p className="mx-auto flex max-w-5xl items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm font-bold text-amber-700 dark:text-amber-300">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                      هذه اللعبة لا تدعم اللغة الإنجليزية — واجهتها ونصوصها يابانية أو صينية.
+                      {tr("هذه اللعبة لا تدعم اللغة الإنجليزية — واجهتها ونصوصها يابانية أو صينية.")}
                     </p>
                   </div>
                 )}

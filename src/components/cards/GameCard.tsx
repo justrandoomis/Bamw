@@ -8,6 +8,7 @@ import { listingPricing } from "@/lib/productPricing";
 import { getProductSlug } from "@/lib/productRouting";
 import { preloadImage } from "@/lib/imagePreloader";
 import { getNintendoMedia, type NintendoMediaRole } from "@/lib/nintendoImages";
+import { tr } from "@/i18n";
 
 /**
  * A game tile.
@@ -120,7 +121,7 @@ export function GameCard({
         </div>
 
         <div className="mt-2 flex items-baseline justify-between border-t border-border/50 pt-2">
-          <span className="text-xs text-muted-foreground">السعر</span>
+          <span className="text-xs text-muted-foreground">{tr("السعر")}</span>
           <span className="flex flex-wrap items-baseline justify-end gap-x-1.5">
             {onDeal ? (
               <span className="text-[11px] font-semibold text-muted-foreground line-through">

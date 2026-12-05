@@ -5,6 +5,7 @@ import { useCurrency } from "@/context/CurrencyContext";
 import { productImageUrl } from "@/lib/productImages";
 import { listingPrice } from "@/lib/productPricing";
 import { getProductSlug } from "@/lib/productRouting";
+import { tr } from "@/i18n";
 
 /**
  * A gift / top-up card tile.
@@ -72,7 +73,7 @@ export function GiftCardCard({ product }: { product: any }) {
         </div>
 
         <div className="flex items-baseline justify-between border-t border-border/50 pt-2">
-          <span className="text-xs text-muted-foreground">السعر</span>
+          <span className="text-xs text-muted-foreground">{tr("السعر")}</span>
           <span className="text-sm font-extrabold text-foreground sm:text-base">
             {formatIQDPrice(price)}
           </span>

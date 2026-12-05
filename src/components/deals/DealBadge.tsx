@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { tr } from "@/i18n";
 
 import { liveDealOf, occasionTheme, timeLeftLabel, type AppliedDeal } from "@/lib/deals";
 
@@ -100,7 +101,7 @@ export function DealBanner({
       className={`relative overflow-hidden rounded-2xl px-3.5 py-2.5 shadow-md ${className}`}
       style={{ background: theme.background, color: theme.foreground }}
       role="note"
-      aria-label={`${deal.label} — خصم ${deal.percent}%`}
+      aria-label={`${deal.label} — ${tr("خصم")} ${deal.percent}%`}
     >
       {/* A soft sheen so every occasion reads as a sale, not a warning. */}
       <span
@@ -117,7 +118,7 @@ export function DealBanner({
             <p className="truncate text-sm font-black leading-tight">{deal.label}</p>
             {saving ? (
               <p className="text-[11px] font-bold opacity-90">
-                وفّر <span dir="ltr">{saving}</span>
+                {tr("وفّر")} <span dir="ltr">{saving}</span>
               </p>
             ) : null}
           </div>
@@ -125,7 +126,7 @@ export function DealBanner({
         <div className="flex items-center gap-2">
           {left ? (
             <span className="rounded-full bg-black/25 px-2 py-1 text-[10.5px] font-bold tabular-nums">
-              ⏳ ينتهي خلال {left}
+              {tr("⏳ ينتهي خلال")} {left}
             </span>
           ) : null}
           <span

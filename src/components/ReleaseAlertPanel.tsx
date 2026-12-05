@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { BellRing, BellOff, CalendarClock, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 
 import { useAuth } from "@/hooks/useAuth";
 import { releaseDayISO } from "@/lib/release";
@@ -78,11 +79,11 @@ export function ReleaseAlertPanel({
       void queryClient.invalidateQueries({ queryKey: ["release_alerts"] });
       toast.success(
         next
-          ? "تم تسجيلك — سنخبرك فور صدور اللعبة"
-          : "تم إلغاء التنبيه",
+          ? tr("تم تسجيلك — سنخبرك فور صدور اللعبة")
+          : tr("تم إلغاء التنبيه"),
       );
     },
-    onError: () => toast.error("تعذر حفظ التنبيه، حاول مرة أخرى"),
+    onError: () => toast.error(tr("تعذر حفظ التنبيه، حاول مرة أخرى")),
   });
 
   return (
@@ -91,13 +92,12 @@ export function ReleaseAlertPanel({
         <CalendarClock className="h-4 w-4 shrink-0" />
         <span className="text-sm font-bold">
           {releaseDate
-            ? `تصدر في ${formatReleaseDay(releaseDate, lang)}`
-            : "لم تصدر بعد"}
+            ? `${tr("تصدر في")} ${formatReleaseDay(releaseDate, lang)}`
+            : tr("لم تصدر بعد")}
         </span>
       </div>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-        هذه اللعبة لم تصدر بعد، لذلك لا يمكن شراؤها الآن. سجّل اهتمامك وسنرسل لك
-        تنبيهاً فور صدورها، ويصبح الشراء متاحاً تلقائياً في نفس اللحظة.
+        {tr("هذه اللعبة لم تصدر بعد، لذلك لا يمكن شراؤها الآن. سجّل اهتمامك وسنرسل لك تنبيهاً فور صدورها، ويصبح الشراء متاحاً تلقائياً في نفس اللحظة.")}
       </p>
 
       {user ? (
@@ -118,7 +118,7 @@ export function ReleaseAlertPanel({
           ) : (
             <BellRing className="h-4 w-4" />
           )}
-          {registered ? "أنت مسجّل — إلغاء التنبيه" : "سجّل مسبقاً وفعّل التنبيه"}
+          {registered ? tr("أنت مسجّل — إلغاء التنبيه") : tr("سجّل مسبقاً وفعّل التنبيه")}
         </button>
       ) : (
         <a
@@ -126,7 +126,7 @@ export function ReleaseAlertPanel({
           className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3 font-bold text-white shadow-sm transition hover:opacity-90"
         >
           <BellRing className="h-4 w-4" />
-          سجّل الدخول لتفعيل التنبيه
+          {tr("سجّل الدخول لتفعيل التنبيه")}
         </a>
       )}
     </div>

@@ -4,6 +4,7 @@ import { Cpu, CheckCircle2, ShieldCheck } from "lucide-react";
 import { useCurrency } from "@/context/CurrencyContext";
 import { productImageUrl } from "@/lib/productImages";
 import { getProductSlug } from "@/lib/productRouting";
+import { tr } from "@/i18n";
 
 export function HardwareCard({ product }: { product: any }) {
   const { formatIQDPrice } = useCurrency();
@@ -53,7 +54,7 @@ export function HardwareCard({ product }: { product: any }) {
         <div className="absolute bottom-3 end-3 z-10">
           <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
             <CheckCircle2 className="h-3 w-3" />
-            متوفر
+            {tr("متوفر")}
           </span>
         </div>
       </div>
@@ -88,7 +89,7 @@ export function HardwareCard({ product }: { product: any }) {
         </div>
 
         <div className="flex items-baseline justify-between border-t border-border/50 pt-3">
-          <span className="text-xs text-muted-foreground">السعر الرسمي</span>
+          <span className="text-xs text-muted-foreground">{tr("السعر الرسمي")}</span>
           <span className="text-base font-black text-foreground sm:text-lg">
             {formatIQDPrice(price)}
           </span>

@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { useTranslation } from "@/i18n";
+import { tr, useTranslation } from "@/i18n";
 import { playSound } from "@/utils/audio";
 
 /**
@@ -98,7 +98,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
           <button
             type="button"
             onClick={() => setFullscreen(true)}
-            aria-label="عرض الصورة بملء الشاشة"
+            aria-label={tr("عرض الصورة بملء الشاشة")}
             className="absolute top-2.5 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--clay-rim)] bg-card/85 text-foreground shadow-sm backdrop-blur"
             style={{ insetInlineEnd: "0.5rem" }}
           >
@@ -149,7 +149,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${alt} — عرض بملء الشاشة`}
+          aria-label={`${alt} — ${tr("عرض بملء الشاشة")}`}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
           onClick={() => setFullscreen(false)}
         >
@@ -158,7 +158,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
             onClick={() => setFullscreen(false)}
             className="absolute top-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20"
             style={{ insetInlineEnd: "1rem" }}
-            aria-label="إغلاق العرض"
+            aria-label={tr("إغلاق العرض")}
           >
             <X className="h-5 w-5" />
           </button>
