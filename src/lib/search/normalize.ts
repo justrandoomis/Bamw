@@ -60,6 +60,20 @@ function foldDigit(char: string): string {
 /** Anything that is not a letter or a number becomes a separator. */
 const NON_WORD = /[^\p{L}\p{N}]+/gu;
 
+/*
+  Trademark signs go before NFKD, which spells «™» out as "TM": «Super Mario
+  Bros.™ Wonder» was indexed with a token "TM" — upper case, since the
+  lowercasing had already run — that no customer types.
+*/
+const TRADEMARKS = /[™®©℠]/g;
+
+/*
+  An apostrophe joins rather than splits. «Luigi's Mansion» was «luigi s
+  mansion», a stray one-letter token; as «luigis» it stems to «luigi», and
+  «don't» becomes the «dont» the filler list already expects.
+*/
+const APOSTROPHES = /['’ʼ‘`´]/g;
+
 /**
  * Canonical comparable form: lowercase, undiacritised, letter-folded,
  * punctuation-free, single-spaced.
@@ -67,6 +81,8 @@ const NON_WORD = /[^\p{L}\p{N}]+/gu;
 export function normalize(input: string): string {
   if (!input) return "";
   return input
+    .replace(TRADEMARKS, " ")
+    .replace(APOSTROPHES, "")
     .toLowerCase()
     .normalize("NFKD")
     .replace(DIACRITICS, "")

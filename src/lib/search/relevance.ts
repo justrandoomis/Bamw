@@ -14,6 +14,11 @@
  * typo — lives here and is used by both. What each does with the answer (which
  * fields it weights, whether every word must match, how it breaks ties) stays
  * with the catalogue that knows.
+ *
+ * The product search now runs the same ladder over a pooled vocabulary rather
+ * than field by field (products.ts, `termQualities`) — two thousand products
+ * on every keystroke on a phone needed it — so this file serves the
+ * troubleshooting search. A rung changed in one belongs in the other.
  */
 
 import {

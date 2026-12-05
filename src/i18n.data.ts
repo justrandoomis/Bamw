@@ -27,6 +27,7 @@ export const translations: Record<string, LegacyEntry> = {
   },
   "عرض كل النتائج": { en: "See all results", ku: "هەموو ئەنجامەکان ببینە" },
   "لا توجد نتائج": { en: "No results", ku: "هیچ ئەنجامێک نییە" },
+  "هل تقصد": { en: "Did you mean", ku: "مەبەستت ئەمەیە", tr: "Bunu mu demek istediniz" },
   البحث: { en: "Search", ku: "گەڕان" },
   "مسح البحث": { en: "Clear search", ku: "سڕینەوەی گەڕان" },
   "اكتب اسم اللعبة التي تبحث عنها": {
@@ -4119,6 +4120,8 @@ export const translations: Record<string, LegacyEntry> = {
   },
   "تسليم عبر المحادثة": { en: "Delivered in chat", ku: "گەیاندن لە ڕێگەی چاتەوە" },
   "توصيل داخل العراق": { en: "Delivery within Iraq", ku: "گەیاندن لەناو عێراق" },
+  /* Admin: a game card picture that is not square (src/components/SquareCover.tsx). */
+  "الصورة ليست مربعة": { en: "Picture is not square", ku: "وێنەکە چوارگۆشە نییە" },
 };
 
 for (const [source, turkish] of Object.entries(LEGACY_TR)) {

@@ -22,7 +22,9 @@
  */
 import { useCallback, useEffect, useState } from "react";
 
+import { SquareBackdrop } from "@/components/SquareCover";
 import { useImageTrim } from "@/hooks/useImageTrim";
+import { useSquareFraming } from "@/hooks/useSquareFraming";
 import { resolveProductImage } from "@/lib/productImages";
 import { getProductCategory } from "@/lib/productSection";
 import { cdnImage, buildSrcSet } from "@/lib/img";
@@ -65,6 +67,13 @@ export interface NintendoCoverProps {
    * a phone downloads a picture sized for a frame larger than the one it has.
    */
   sizes?: string;
+  /**
+   * The frame is square (by `ratio={1}` or by a square parent) and holds a game
+   * picture: a square picture fills it, any other shape is shown whole over a
+   * blurred copy of itself — whatever `fit` says. Measured from the decoded
+   * file; see `src/lib/squareCover.ts`.
+   */
+  squareFrame?: boolean;
   /**
    * The frame's shape (width / height), for a frame that crops (`fit="cover"`)
    * a picture of another shape: the public bucket's pictures are then cut to
@@ -190,6 +199,7 @@ export function NintendoCover({
   fetchPriority,
   onClick,
   sizes,
+  squareFrame = false,
   crop,
   quality,
 }: NintendoCoverProps) {
@@ -219,13 +229,25 @@ export function NintendoCover({
     setLoadedAspect(null);
   }, [resolved.url, product]);
 
-  const onLoad = useCallback((event: React.SyntheticEvent<HTMLImageElement>) => {
-    setLoaded(true);
-    const img = event.currentTarget;
-    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-      setLoadedAspect(img.naturalWidth / img.naturalHeight);
-    }
-  }, []);
+  /*
+    Keyed by the picture actually being drawn, so a fallback URL after a 404 is
+    measured afresh. Called unconditionally (hooks), used only for a square
+    frame.
+  */
+  const square = useSquareFraming(squareFrame ? `${rawUrl}#${candidateIndex}` : "");
+  const measureSquare = square.ref;
+
+  const onLoad = useCallback(
+    (event: React.SyntheticEvent<HTMLImageElement>) => {
+      setLoaded(true);
+      const img = event.currentTarget;
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        setLoadedAspect(img.naturalWidth / img.naturalHeight);
+      }
+      if (squareFrame) measureSquare(img);
+    },
+    [squareFrame, measureSquare],
+  );
 
   const onError = useCallback(() => {
     if (candidateIndex < candidateUrls.length - 1) {
@@ -244,12 +266,20 @@ export function NintendoCover({
   const showPlaceholder = resolved.isPlaceholder || failed || candidateUrls.length === 0;
   const finalSrc = showPlaceholder ? NINTENDO_IMAGE_PLACEHOLDER : src;
 
+  /*
+    The square frame owns the fit: `cover` for a square picture, `contain` (the
+    answer until it is measured, and identical for a square one) for any other
+    shape, over its own blur. Not applied on top of a CSS trim crop, which
+    positions the picture itself.
+  */
+  const squareMode = squareFrame && !showPlaceholder && !trim;
+
   const sourceAspect = naturalAspect ?? loadedAspect;
   const artworkAspect =
     trim && sourceAspect ? (sourceAspect * trim.width) / trim.height : sourceAspect;
 
   const windowStyle: React.CSSProperties = (() => {
-    if (!artworkAspect || !frameRatio || showPlaceholder) {
+    if (squareMode || !artworkAspect || !frameRatio || showPlaceholder) {
       return { width: "100%", height: "100%" };
     }
     const artworkIsWider = artworkAspect >= frameRatio;
@@ -286,7 +316,13 @@ export function NintendoCover({
           inset: 0,
           width: "100%",
           height: "100%",
-          objectFit: showPlaceholder ? "cover" : fit,
+          objectFit: showPlaceholder
+            ? "cover"
+            : squareMode
+              ? square.framing === "fill"
+                ? "cover"
+                : "contain"
+              : fit,
         };
 
   return (
@@ -298,6 +334,7 @@ export function NintendoCover({
       */
       className={`@container relative flex items-center justify-center overflow-hidden bg-muted/20 ${className}`}
       style={frameRatio ? { aspectRatio: String(frameRatio) } : undefined}
+      {...(squareMode ? { "data-square-frame": square.framing ?? "pending" } : {})}
       {...(onClick ? { onClick } : {})}
     >
       {/*
@@ -322,6 +359,7 @@ export function NintendoCover({
           {tr("لم يتم إضافة الصورة بعد")}
         </span>
       )}
+      {squareMode ? <SquareBackdrop src={square.backdropSrc} /> : null}
       <div className="relative overflow-hidden" style={windowStyle}>
         {!showPlaceholder && (avifSrcSet || webpSrcSet) ? (
           <picture className="contents">
@@ -334,6 +372,7 @@ export function NintendoCover({
               loading={loading}
               decoding="async"
               {...(fetchPriority ? { fetchPriority } : {})}
+              ref={squareMode ? measureSquare : undefined}
               onError={onError}
               onLoad={onLoad}
               className={`${imgClassName} ${loaded ? "opacity-100" : "opacity-90 transition-opacity duration-200"}`}
@@ -348,6 +387,7 @@ export function NintendoCover({
             loading={loading}
             decoding="async"
             {...(fetchPriority ? { fetchPriority } : {})}
+            ref={squareMode ? measureSquare : undefined}
             onError={onError}
             onLoad={onLoad}
             className={`${imgClassName} ${loaded ? "opacity-100" : "opacity-90 transition-opacity duration-200"}`}

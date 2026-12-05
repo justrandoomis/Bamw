@@ -104,6 +104,21 @@ export default defineConfig({
                   test: /node_modules[\/]zustand[\/]/,
                   priority: 2,
                 },
+                /*
+                  The icons on their own too, for the same reason. A file that
+                  lists its icons when it runs (the bottom bar's
+                  `{ icon: User }` items) reads them at that moment; on
+                  2026-12-05 the square-picture change put \`User\` in a chunk
+                  that the bottom bar's chunk imported in a circle, the bar's
+                  list held \`undefined\`, and the home page, catalogue, search
+                  and bundles crashed (React #130). lucide-react imports only
+                  React, so its chunk can never be in such a circle.
+                */
+                {
+                  name: "shared-icons",
+                  test: /node_modules[\\/]lucide-react[\\/]/,
+                  priority: 2,
+                },
                 {
                   name: "shared",
                   minShareCount: 2,
