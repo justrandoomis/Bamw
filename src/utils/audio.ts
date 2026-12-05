@@ -299,26 +299,40 @@ async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null>
 }
 
 /*
-  Background sound downloads wait until the page has loaded and gone quiet.
+  Background sound downloads wait until the visitor does something.
 
   Twenty UI sounds (~170 KB) used to be requested at DOMContentLoaded, at the
   same priority as the page's own pictures and its catalogue — on a slow phone
-  they were part of what the first screen waited for. Nothing needs them before
-  the visitor touches the page, and the first touch still fetches and decodes
-  every one of them at once (`performUserGestureWarmup`), so the only change a
-  visitor can notice is the page arriving sooner.
+  they were part of what the first screen waited for. Then they waited for the
+  page to load and go quiet, and still arrived on every visit: 23 requests,
+  145 KB, in Google's phone test of the home page (2026-12-05), for a visitor
+  who had not touched anything. Nothing plays before a touch, a key, a turn
+  of the mouse wheel or (on a computer) a move of the mouse, so they are asked
+  for at the first of those; the first touch also fetches and decodes every one
+  of them at once (`performUserGestureWarmup`). Not `scroll`: the page scrolls
+  itself as it opens (the router restoring the position), which fetched them
+  all two seconds into the same test.
 */
-let pageSettled: Promise<void> | undefined;
+export const SOUND_FETCH_EVENTS = [
+  "pointerdown",
+  "pointermove",
+  "touchstart",
+  "keydown",
+  "wheel",
+] as const;
+let visitorActed: Promise<void> | undefined;
 function afterPageSettles(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
-  return (pageSettled ??= new Promise<void>((resolve) => {
-    const idle = () =>
-      setTimeout(() => {
-        if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout: 3000 });
-        else resolve();
-      }, 3000);
-    if (document.readyState === "complete") idle();
-    else window.addEventListener("load", idle, { once: true });
+  return (visitorActed ??= new Promise<void>((resolve) => {
+    const go = () => {
+      for (const type of SOUND_FETCH_EVENTS) {
+        window.removeEventListener(type, go, { capture: true });
+      }
+      resolve();
+    };
+    for (const type of SOUND_FETCH_EVENTS) {
+      window.addEventListener(type, go, { capture: true, passive: true });
+    }
   }));
 }
 
@@ -429,7 +443,7 @@ let detachFirstGestureListeners: () => void = () => {};
 
 // Bootstrap lifecycle: Kick off background fetch immediately upon script evaluation
 if (typeof window !== "undefined") {
-  // Start preloading once the page has loaded and gone quiet (see afterPageSettles).
+  // Start preloading once the visitor does something (see afterPageSettles).
   void afterPageSettles().then(() => preloadAllSounds());
 
   // Warm up on first user gesture across all modern input types

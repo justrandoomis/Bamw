@@ -11,9 +11,13 @@ export const Route = createFileRoute("/")({
   /*
     The offer switches the hero's first slide depends on, read on the server
     so the slide is in the HTML. Null in the browser and when the read is slow;
-    see loadPromotionsSeed.
+    see loadPromotionsSeed. Not fresh when it is the edge's last answer: the
+    browser then checks it once as the page starts.
   */
-  loader: async () => ({ promotions: await loadPromotionsSeed() }),
+  loader: async () => {
+    const seed = await loadPromotionsSeed();
+    return { promotions: seed?.promotions ?? null, promotionsFresh: seed?.fresh ?? true };
+  },
   head: () => ({
     meta: [
       { title: pageTitle("بنانا ستور — ألعاب وحسابات ننتندو سويتش") },
@@ -48,7 +52,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const navigate = useNavigate();
-  const { promotions } = Route.useLoaderData();
+  const { promotions, promotionsFresh } = Route.useLoaderData();
 
   useEffect(() => {
     // We removed the auto-trigger on every home page visit to focus on
@@ -60,6 +64,7 @@ function HomePage() {
     <AppShell currentView="home">
       <HomeView
         promotionsSeed={promotions}
+        promotionsSeedFresh={promotionsFresh}
         onGameClick={(game: { id?: string | number }) => {
           if (game?.id !== undefined) {
             void navigate({ to: "/product/$productId", params: { productId: String(game.id) } });

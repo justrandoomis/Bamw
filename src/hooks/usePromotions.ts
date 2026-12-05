@@ -29,13 +29,19 @@ export function usePromotionsState(
    * switches and the browser does not ask again while it is fresh.
    */
   seed?: PromotionsData | null,
+  /**
+   * False when the seed is the server's last kept answer rather than one read
+   * for this page: the browser then asks once as the page starts. An answer
+   * that has not changed leaves the hero exactly as drawn.
+   */
+  seedFresh = true,
 ): { promotions: PromotionsData; settled: boolean } {
   const query = useQuery({
     queryKey: ["promotions"],
     queryFn: async () => normalizePromotions(await api.promotions()),
     staleTime: 15_000,
     refetchOnWindowFocus: true,
-    ...(seed ? { initialData: seed, initialDataUpdatedAt: Date.now() } : {}),
+    ...(seed ? { initialData: seed, initialDataUpdatedAt: seedFresh ? Date.now() : 0 } : {}),
   });
   return {
     promotions: query.data ?? DEFAULT_PROMOTIONS,

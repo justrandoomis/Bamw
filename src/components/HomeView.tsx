@@ -71,10 +71,13 @@ export function getNintendoCardImage(product: Record<string, any>): string {
 export default function HomeView({
   onGameClick,
   promotionsSeed = null,
+  promotionsSeedFresh = true,
 }: {
   onGameClick: (game: any, withTransition?: boolean) => void;
   /** The offer switches the server read for this page, when it did. */
   promotionsSeed?: PromotionsData | null;
+  /** False when the server drew from its location's last answer: checked once on arrival. */
+  promotionsSeedFresh?: boolean;
 }) {
   const [clickedCartridgeId, setClickedCartridgeId] = useState<number | string | null>(null);
   const [isClient, setIsClient] = useState(false);
@@ -287,7 +290,10 @@ export default function HomeView({
     longer show beside them. They come back only if both drawn slides are
     switched off, so the hero is never empty.
   */
-  const { promotions, settled: promotionsSettled } = usePromotionsState(promotionsSeed);
+  const { promotions, settled: promotionsSettled } = usePromotionsState(
+    promotionsSeed,
+    promotionsSeedFresh,
+  );
   const navigate = useNavigate();
   const activeBanners = useMemo(() => {
     const drawn = promoSlides({

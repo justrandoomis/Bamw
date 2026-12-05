@@ -2,7 +2,7 @@ import { CandlestickChart, MessageCircle, ShoppingCart, User } from "lucide-reac
 import { useCartStore, cartCount } from "../store/useCartStore";
 import { BananaIcon } from "./Icons";
 import { m } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { preloadSound } from "../utils/audio";
 
@@ -26,6 +26,35 @@ const navItems = [
  * button), so they are ignored. */
 const SETTLE_MS = 350;
 
+/*
+  The raised piece slides from tab to tab (`layoutId`), and that slide is what
+  makes motion measure the page: on the first paint of every page, with the
+  page's scripts still starting up, it forced a layout of the whole document
+  (33-42 ms in Google's phone test, flagged as «forced reflow» on the home
+  and game pages). The piece only ever slides after a tap, so until the
+  visitor first touches or types it is drawn in place, the same piece without
+  the sliding; the first touch arms it for this tab and every page after.
+*/
+const ARM_EVENTS = ["pointerdown", "touchstart", "keydown"] as const;
+let pillArmed = false;
+function usePillArmed(): boolean {
+  const [armed, setArmed] = useState(pillArmed);
+  useEffect(() => {
+    if (armed) return;
+    const arm = () => {
+      pillArmed = true;
+      setArmed(true);
+    };
+    for (const type of ARM_EVENTS) {
+      window.addEventListener(type, arm, { capture: true, passive: true, once: true });
+    }
+    return () => {
+      for (const type of ARM_EVENTS) window.removeEventListener(type, arm, { capture: true });
+    };
+  }, [armed]);
+  return armed;
+}
+
 export default function BottomNav({
   currentView,
   onNavigate,
@@ -36,6 +65,7 @@ export default function BottomNav({
   const settledAt = useRef(0);
   const { t } = useI18n();
   const count = useCartStore((s) => cartCount(s.lines));
+  const pillSlides = usePillArmed();
 
   useEffect(() => {
     settledAt.current = Date.now() + SETTLE_MS;
@@ -70,13 +100,16 @@ export default function BottomNav({
             title={label}
             suppressHydrationWarning
           >
-            {isActive && (
-              <m.div
-                layoutId="nav-pill"
-                className="absolute inset-0 rounded-2xl bg-card clay-1"
-                transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-              />
-            )}
+            {isActive &&
+              (pillSlides ? (
+                <m.div
+                  layoutId="nav-pill"
+                  className="absolute inset-0 rounded-2xl bg-card clay-1"
+                  transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+                />
+              ) : (
+                <div className="absolute inset-0 rounded-2xl bg-card clay-1" />
+              ))}
             {item.id === "cart" && count > 0 && (
               <div className="absolute -top-1 right-0 z-20 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[var(--brand-red)] px-1 text-[10px] font-bold text-white clay-btn">
                 {count}
