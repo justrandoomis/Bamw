@@ -4095,6 +4095,30 @@ export const translations: Record<string, LegacyEntry> = {
   "المنطقة": { en: "Region", ku: "ناوچە" },
   "طريقة التواصل": { en: "Contact", ku: "ڕێگەی پەیوەندی" },
   "ملاحظات": { en: "Notes", ku: "تێبینییەکان" },
+  /* Option and type names the shop writes (src/lib/optionNameDisplay.ts). Display only: the stored name stays Arabic. */
+  "أوفلاين": { en: "Offline", ku: "ئۆفلاین" },
+  "أونلاين": { en: "Online", ku: "ئۆنلاین" },
+  "إقراض كارتلج": { en: "Cartridge Loan", ku: "بەقەرزدانی کارتریج" },
+  "قرص": { en: "Disc", ku: "دیسک" },
+  "قرص جديد": { en: "New Disc", ku: "دیسکی نوێ" },
+  "قرص مستعمل": { en: "Used Disc", ku: "دیسکی بەکارهاتوو" },
+  "عادي": { en: "Standard", ku: "ئاسایی" },
+  "مع الإضافات": { en: "With Add-ons", ku: "لەگەڵ زیادکراوەکان" },
+  "اللعبة الأساسية": { en: "Base game", ku: "یاری بنەڕەتی" },
+  "اللعبة مع الإضافات": { en: "Game with add-ons", ku: "یاری لەگەڵ زیادکراوەکان" },
+  "حساب مشترك": { en: "Shared account", ku: "ئەکاونتی هاوبەش" },
+  "حساب خاص بك": { en: "Your own account", ku: "ئەکاونتی تایبەت بە خۆت" },
+  "يُستخدم للعب دون اتصال بعد الإعداد.": {
+    en: "Plays offline after setup.",
+    ku: "دوای ڕێکخستن بەبێ ئینتەرنێت یاری دەکرێت.",
+  },
+  "يدعم اللعب عبر الإنترنت.": { en: "Supports online play.", ku: "یاری ئۆنلاین پشتگیری دەکات." },
+  "تسليم فوري عبر المحادثة": {
+    en: "Instant delivery in chat",
+    ku: "گەیاندنی دەستبەجێ لە ڕێگەی چاتەوە",
+  },
+  "تسليم عبر المحادثة": { en: "Delivered in chat", ku: "گەیاندن لە ڕێگەی چاتەوە" },
+  "توصيل داخل العراق": { en: "Delivery within Iraq", ku: "گەیاندن لەناو عێراق" },
 };
 
 for (const [source, turkish] of Object.entries(LEGACY_TR)) {

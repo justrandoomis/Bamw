@@ -678,6 +678,8 @@ export interface Game {
   options?: Array<{
     id: string;
     name: string;
+    /** `name` read in the page's language, for display only; the cart carries `name`. */
+    label?: string;
     /** Compare-at price; `price` is still the amount charged. */
     originalPrice?: number;
     price?: number;
@@ -689,6 +691,8 @@ export interface Game {
   types?: Array<{
     id: string;
     name: string;
+    /** `name` read in the page's language, for display only; the cart carries `name`. */
+    label?: string;
     optionId?: string;
     /** Compare-at price; `price` is still the amount charged. */
     originalPrice?: number;

@@ -34,6 +34,7 @@ import NintendoCover from "@/components/NintendoCover";
 import { DealBanner, useLiveDeal } from "@/components/deals/DealBadge";
 import { isAwaitingRelease } from "@/lib/release";
 import { readOffers } from "@/lib/hub";
+import { hubOptionName } from "@/hub/optionNames";
 import { playSound } from "@/hub/utils/audio";
 import { cdnImage } from "@/lib/img";
 
@@ -53,7 +54,7 @@ import { cdnImage } from "@/lib/img";
  * the choices and opens it.
  */
 export function Hero() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { formatConverted } = useCurrency();
   const { addNotification } = useNotifications();
   const router = useRouter();
@@ -133,15 +134,16 @@ export function Hero() {
         const source = Number.isInteger(index) ? local[index] : undefined;
         return {
           id: entry.offer.id,
-          label: source?.label ?? entry.offer.storeName,
-          meta: source?.meta,
+          // Read in the page's language; the stored offer keeps its own words.
+          label: source?.label ? hubOptionName(source.label, locale) : entry.offer.storeName,
+          meta: source?.meta ? hubOptionName(source.meta, locale) : undefined,
           price: entry.offer.price,
           listPrice: entry.offer.listPrice,
           available:
             entry.offer.availability !== "out-of-stock" && entry.offer.availability !== "delisted",
         };
       });
-  }, [raw, ranked]);
+  }, [raw, ranked, locale]);
 
   const stats = buildQuickStats(game, t);
   const platforms = game.platforms

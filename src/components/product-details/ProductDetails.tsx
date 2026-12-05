@@ -32,7 +32,7 @@ import { toast } from "sonner";
 import { useNavigate } from "@tanstack/react-router";
 
 import { useCurrency } from "@/context/CurrencyContext";
-import { useTranslation } from "@/i18n";
+import { trOptionName, useTranslation } from "@/i18n";
 import { formatDate } from "@/lib/i18n";
 import { buildProductView, type ProductView } from "@/lib/productImport/productView";
 import { navSections, resolveSections, type SectionDef } from "@/lib/productImport/sectionRegistry";
@@ -356,11 +356,11 @@ function DetailsBody({
                           </span>
                           <span className="min-w-0">
                             <span className="block text-[14px] font-bold text-foreground">
-                              {option.name}
+                              {trOptionName(option.name)}
                             </span>
                             {option.description ? (
                               <span className="block text-[12px] text-muted-foreground">
-                                {option.description}
+                                {trOptionName(option.description)}
                               </span>
                             ) : null}
                           </span>
@@ -408,7 +408,7 @@ function DetailsBody({
                         }`}
                       >
                         <span className="flex items-center gap-1.5">
-                          <span>{variant.name}</span>
+                          <span>{trOptionName(variant.name)}</span>
                           {variant.price != null && variant.price > 0 ? (
                             <span
                               className="flex items-baseline gap-1 text-[11.5px] tabular-nums"

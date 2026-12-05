@@ -1,4 +1,4 @@
-import { tr, useI18n } from "@/i18n";
+import { tr, trOptionName, useI18n } from "@/i18n";
 import { rememberAfterSignIn } from "@/lib/signInReturn";
 import { askAboutTelegramAfterOrder } from "@/lib/telegramNudge";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -205,11 +205,25 @@ function CartItemCard({
     );
   };
 
+  /*
+    The line keeps the names it was added with — Arabic, as stored on the
+    product — and checkout re-reads them from the catalogue. Here they are only
+    read out in the shopper's language; a name the shop does not know (free
+    text an admin typed) is shown as it is.
+
+    `offerLabel` is usually "option / type" already, so the option and type are
+    not repeated after it.
+  */
   const getOptionLabel = () => {
+    const inOffer = new Set(
+      String(line.offerLabel ?? "")
+        .split(" / ")
+        .map((part) => part.trim()),
+    );
     const parts: string[] = [];
-    if (line.offerLabel) parts.push(line.offerLabel);
-    if (line.optionName) parts.push(line.optionName);
-    if (line.typeName) parts.push(line.typeName);
+    if (line.offerLabel) parts.push(trOptionName(line.offerLabel));
+    if (line.optionName && !inOffer.has(line.optionName.trim())) parts.push(trOptionName(line.optionName));
+    if (line.typeName && !inOffer.has(line.typeName.trim())) parts.push(trOptionName(line.typeName));
     if (line.meta?.editionId) parts.push(tr("إصدار خاص"));
     return parts.join(" • ");
   };

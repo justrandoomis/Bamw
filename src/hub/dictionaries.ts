@@ -6,6 +6,8 @@
  * missing English key is a type error rather than a runtime blank.
  */
 
+import { OPTION_NAMES_AR } from "@/lib/optionNameDisplay";
+
 export const ar = {
   home: {
     nintendoSwitchGames: "nintendo games",
@@ -161,6 +163,9 @@ export const ar = {
   },
 
   performance: {
+    testedOn: "جُرّبت على",
+    lastVerified: "آخر تحقّق من الأداء:",
+    notPublished: "لم تُنشر معلومات الأداء على هذا الجهاز بعد.",
     title: "الأداء",
     subtitle: "الدقة ومعدل الإطارات",
     resolution: "الدقة (تلفاز)",
@@ -399,6 +404,7 @@ export const ar = {
   },
 
   community: {
+    you: "أنت",
     title: "المراجعات",
     subtitle: "اسأل، شارك، وساعد اللاعبين الآخرين",
     questions: "الأسئلة",
@@ -417,6 +423,7 @@ export const ar = {
   },
 
   similar: {
+    none: "لا توجد ألعاب مشابهة مسجلة لهذه اللعبة حالياً",
     title: "ألعاب قد تعجبك",
     subtitle: "مبنية على أسلوب اللعب والقصة والجمهور — لا على النوع وحده",
     because: "لأنك تبحث عن",
@@ -443,6 +450,7 @@ export const ar = {
   },
 
   timeline: {
+    none: "لا توجد أحداث مسجلة لهذه اللعبة بعد",
     title: "الخط الزمني الأحدات",
     announcement: "الإعلان",
     trailer: "تريلر",
@@ -538,6 +546,12 @@ export const ar = {
       "تُجمع بيانات هذه الصفحة من مصادر رسمية ومن قياسات فريق المنصة. ما لا يتوفر لدينا لا نعرضه.",
     sectionHidden: "لا تتوفر بيانات كافية لعرض هذا القسم.",
   },
+  /*
+    The shop's own option and type names, for display only — the stored name
+    stays as it is in the cart and on the order. See src/lib/optionNameDisplay.ts.
+  */
+  optionNames: { ...OPTION_NAMES_AR },
+
   sources: {
     title: "مصادر البيانات",
   },
@@ -705,6 +719,9 @@ export const en: Mirror<Dictionary> = {
   },
 
   performance: {
+    testedOn: "Tested on",
+    lastVerified: "Performance last checked:",
+    notPublished: "Performance details for this device have not been published yet.",
     title: "Performance",
     subtitle: "Resolution and frame rate per system and play mode",
     resolution: "Resolution",
@@ -943,6 +960,7 @@ export const en: Mirror<Dictionary> = {
   },
 
   community: {
+    you: "You",
     title: "Community",
     subtitle: "Ask, share and help other players",
     questions: "Questions",
@@ -961,6 +979,7 @@ export const en: Mirror<Dictionary> = {
   },
 
   similar: {
+    none: "No similar games available for this title right now",
     title: "Games you may like",
     subtitle: "Matched on gameplay, story and audience — not genre alone",
     because: "Because you want",
@@ -987,6 +1006,7 @@ export const en: Mirror<Dictionary> = {
   },
 
   timeline: {
+    none: "No events recorded for this game yet",
     title: "Game timeline",
     announcement: "Announcement",
     trailer: "Trailer",
@@ -1081,6 +1101,28 @@ export const en: Mirror<Dictionary> = {
     transparencyNote:
       "This page combines official sources with measurements by our team. What we do not have, we do not show.",
     sectionHidden: "Not enough data to show this section.",
+  },
+
+  optionNames: {
+    offlineAccount: "Offline Account",
+    onlineAccount: "Online Account",
+    offline: "Offline",
+    online: "Online",
+    cartridgeLend: "Cartridge Loan",
+    disc: "Disc",
+    newDisc: "New Disc",
+    usedDisc: "Used Disc",
+    standard: "Standard",
+    withExtras: "With Add-ons",
+    baseGame: "Base game",
+    gameWithExtras: "Game with add-ons",
+    sharedAccount: "Shared account",
+    ownAccount: "Your own account",
+    playsOfflineAfterSetup: "Plays offline after setup.",
+    supportsOnlinePlay: "Supports online play.",
+    instantChatDelivery: "Instant delivery in chat",
+    chatDelivery: "Delivered in chat",
+    deliveryInIraq: "Delivery within Iraq",
   },
 
   sources: {

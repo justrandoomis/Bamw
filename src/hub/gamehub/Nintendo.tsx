@@ -494,7 +494,7 @@ export function PerformanceSection() {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="flex items-center gap-2 text-sm font-extrabold">
                   <Gauge className="h-4 w-4 text-nin-soft" />
-                  جُرّبت على
+                  {t("performance.testedOn")}
                   {profile.deviceSlug ? (
                     <a
                       href={`/hardware/${profile.deviceSlug}`}
@@ -512,7 +512,7 @@ export function PerformanceSection() {
                 </p>
                 {profile.verifiedAt ? (
                   <span className="rounded-full bg-muted/50 px-3 py-1 text-[10px] font-bold muted">
-                    آخر تحقّق من الأداء: {profile.verifiedAt.slice(0, 7)}
+                    {t("performance.lastVerified")} {profile.verifiedAt.slice(0, 7)}
                   </span>
                 ) : null}
               </div>
@@ -520,7 +520,7 @@ export function PerformanceSection() {
               {profile.informationStatus === "not_published" ||
               profile.informationStatus === "not_tested" ? (
                 <div className="inset p-4 text-sm muted">
-                  لم تُنشر معلومات الأداء على هذا الجهاز بعد.
+                  {t("performance.notPublished")}
                   {profile.unavailableReason ? (
                     <p className="mt-2 text-xs leading-relaxed">{profile.unavailableReason}</p>
                   ) : null}

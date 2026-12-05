@@ -4,7 +4,8 @@
  * A line typed into JSX as «تحت الصيانة» never reaches the translation table:
  * English, Kurdish and Turkish readers get it in Arabic, and nothing says so.
  * The services signboard on the home page, the shelf headings and the bundle
- * cards all did. Displayed copy goes through `tr("…")` (or the store's `t`),
+ * cards all did. Displayed copy goes through `tr("…")` (or the store's `t`, or
+ * the game hub's own `t` in src/hub),
  * whose keys `-every-shopper-line-has-english` then holds to the table.
  *
  * This reads JSX text, `{"…"}` children and the attributes a reader meets —
@@ -32,8 +33,6 @@ const OUT_OF_SCOPE = [
   // The Telegram mini-app is not translated yet: a page of its own to do.
   /^routes\/telegram\//,
   /^components\/telegram\//,
-  // The game hub has its own dictionary (src/hub/i18n).
-  /^hub\//,
 ];
 
 /** Arabic that is meant to stay Arabic whatever the reader's language. */

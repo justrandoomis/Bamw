@@ -31,7 +31,7 @@ const REASON_KEY: Record<SimilarityKind, string> = {
  * shortlist than someone who loved the traversal. Every card states its reason.
  */
 export function SimilarGamesSection() {
-  const { t, intlLocale } = useI18n();
+  const { t } = useI18n();
   const { game } = useHub();
   const { formatConverted } = useCurrency();
   const similar = game.similar ?? [];
@@ -70,11 +70,7 @@ export function SimilarGamesSection() {
             <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-muted/50 text-muted">
               <Sparkles className="h-5 w-5 opacity-40" />
             </span>
-            <p className="text-sm font-bold text-muted">
-              {intlLocale === "ar"
-                ? "لا توجد ألعاب مشابهة مسجلة لهذه اللعبة حالياً"
-                : "No similar games available for this title right now"}
-            </p>
+            <p className="text-sm font-bold text-muted">{t("similar.none")}</p>
           </Panel>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

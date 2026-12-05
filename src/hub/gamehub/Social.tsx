@@ -424,7 +424,7 @@ export function CommunitySection() {
       kind: "question",
       title: body.length > 80 ? `${body.slice(0, 77)}…` : body,
       body,
-      author: { id: "me", name: t("common.yes") === "نعم" ? "أنت" : "You" },
+      author: { id: "me", name: t("community.you") },
       createdAt: new Date().toISOString(),
       upvotes: 0,
       downvotes: 0,

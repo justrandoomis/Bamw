@@ -61,11 +61,7 @@ export function TimelineSection() {
               <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-muted/50 text-muted">
                 <Rocket className="h-5 w-5 opacity-40" />
               </span>
-              <p className="text-sm font-bold text-muted">
-                {intlLocale === "ar"
-                  ? "لا توجد أحداث مسجلة لهذه اللعبة بعد"
-                  : "No events recorded for this game yet"}
-              </p>
+              <p className="text-sm font-bold text-muted">{t("timeline.none")}</p>
             </div>
           ) : (
             <ol className="relative space-y-0">
@@ -140,7 +136,7 @@ export function TimelineSection() {
                             className="inline-flex items-center gap-1 text-[11px] font-bold text-muted hover:text-foreground"
                           >
                             <ExternalLink className="h-3 w-3" />
-                            <span>{intlLocale === "ar" ? "المصدر" : "Source"}</span>
+                            <span>{t("common.source")}</span>
                           </a>
                         )}
                       </div>

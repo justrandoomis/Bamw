@@ -24,6 +24,7 @@ import { liveDealOf } from "@/lib/deals";
 import { gb } from "@/hub/utils/format";
 import { getDevicePerformanceList } from "@/lib/devicePerformance";
 import { getProductSlug } from "@/lib/productRouting";
+import { hubOptionName } from "@/hub/optionNames";
 import { resolveCategoryType } from "@/lib/productSection";
 import { slugifyTitle, normalizeName } from "@/lib/gameData/identity";
 import {
@@ -536,21 +537,26 @@ function buildEditions(p: Record<string, unknown>, locale: "ar" | "en"): GameEdi
     const desc =
       locale === "ar"
         ? resolveTypeStandardDescription(row["name"] || row["id"], rawDesc) || rawDesc
-        : rawDesc;
+        : hubOptionName(rawDesc, locale);
 
     const contentsList =
       rawContents.length > 0
         ? rawContents.map((item, j) => ({
             id: `content-${i}-${j}`,
-            label: localizedValue(item, "label", "labelEn", locale) || str(item),
+            label: hubOptionName(
+              localizedValue(item, "label", "labelEn", locale) || str(item),
+              locale,
+            ),
             included: true,
           }))
         : desc
           ? [{ id: `content-${i}-0`, label: desc, included: true }]
           : [];
 
+    /* An edition is shown, never sent — the buy sheet sends its id — so its
+       name is read in the page's language here. */
     const name =
-      localizedValue(row, "name", "nameEn", locale) ||
+      hubOptionName(localizedValue(row, "name", "nameEn", locale), locale) ||
       (locale === "en" ? `Edition ${i + 1}` : `نسخة ${i + 1}`);
 
     return {
@@ -1290,11 +1296,14 @@ function buildCatalogOptions(p: Record<string, unknown>, locale: "ar" | "en") {
         const desc =
           locale === "ar"
             ? resolveOptionStandardDescription(opt["name"] || opt["id"] || name, rawDesc) || rawDesc
-            : rawDesc;
+            : hubOptionName(rawDesc, locale);
 
         return {
           id: str(opt["id"]) || `opt-${i}`,
+          /* `name` is the stored name, and it is what the cart line carries;
+             `label` is the same name read in the page's language. */
           name,
+          label: hubOptionName(name, locale),
           originalPrice: num(opt["originalPrice"]) || undefined,
           price: num(opt["price"]) || undefined,
           cost: num(opt["cost"]) || undefined,
@@ -1327,7 +1336,7 @@ function buildCatalogOptions(p: Record<string, unknown>, locale: "ar" | "en") {
         const desc =
           locale === "ar"
             ? resolveOptionStandardDescription(offer.kind, offer.note) || offer.note
-            : offer.note;
+            : hubOptionName(offer.note, locale);
         return {
           id: offer.kind,
           name: OFFER_NAMES[offer.kind] ?? offer.kind,
@@ -1355,11 +1364,12 @@ function buildCatalogTypes(p: Record<string, unknown>, locale: "ar" | "en") {
       const desc =
         locale === "ar"
           ? resolveTypeStandardDescription(t["name"] || t["id"] || name, rawDesc) || rawDesc
-          : rawDesc;
+          : hubOptionName(rawDesc, locale);
 
       return {
         id: str(t["id"]) || `type-${i}`,
         name,
+        label: hubOptionName(name, locale),
         optionId: str(t["optionId"]) || undefined,
         originalPrice: num(t["originalPrice"]) || undefined,
         price: num(t["price"]) || undefined,

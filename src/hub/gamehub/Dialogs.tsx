@@ -14,6 +14,7 @@ import { cn } from "@/hub/utils/cn";
 import type { CurrencyCode, GameVideo } from "@/hub/types";
 import { useCartStore } from "@/store/useCartStore";
 import { useHub } from "./hubContext";
+import { hubOptionName } from "@/hub/optionNames";
 import { showAddToCartToast } from "@/utils/cart-toast";
 import { resolvePurchaseImage } from "@/lib/nintendoImages";
 import { initialTypeId, resolveUnitPrice } from "@/lib/productPricing";
@@ -52,7 +53,7 @@ export function BuySheet({
   editionId?: string | undefined;
   onClose: () => void;
 }) {
-  const { t } = useI18n();
+  const { t, locale, intlLocale } = useI18n();
   const { formatNative, formatConverted, convert, currency } = useCurrency();
   const { addNotification } = useNotifications();
   const { game, ranked } = useHub();
@@ -222,7 +223,7 @@ export function BuySheet({
                         dir="auto"
                         className="block truncate text-xs sm:text-sm font-bold text-foreground"
                       >
-                        {opt.name}
+                        {opt.label ?? opt.name}
                       </span>
                       {opt.description && (
                         <span
@@ -285,7 +286,7 @@ export function BuySheet({
                         dir="auto"
                         className="block truncate text-xs sm:text-sm font-bold text-foreground"
                       >
-                        {typ.name}
+                        {typ.label ?? typ.name}
                       </span>
                       {typ.description && (
                         <span
@@ -433,11 +434,11 @@ export function BuySheet({
           <span className="flex flex-wrap items-baseline justify-end gap-2">
             {originalTotal > total ? (
               <span className="num text-xs font-semibold text-muted-foreground line-through">
-                {formatAmount(originalTotal, currency)}
+                {formatAmount(originalTotal, currency, intlLocale)}
               </span>
             ) : null}
             <span className="num text-2xl font-extrabold text-good">
-              {formatAmount(total, currency)}
+              {formatAmount(total, currency, intlLocale)}
             </span>
           </span>
         </div>
@@ -453,6 +454,9 @@ export function BuySheet({
             const offerLabel = offerLabelParts.length
               ? offerLabelParts.join(" / ")
               : (OFFER_LABELS[offerKind] ?? offerKind);
+            /* The cart keeps the stored names above; the toast is read now, in
+               the page's language. */
+            const shownLabel = hubOptionName(offerLabel, locale);
 
             // One source for the picture the cart line and the toast will show.
             const purchaseArt = resolvePurchaseImage(game.rawProduct ?? { image: game.coverUrl });
@@ -484,7 +488,7 @@ export function BuySheet({
             );
             showAddToCartToast({
               title: "أُضيف إلى السلة",
-              message: `${quantity > 1 ? `${quantity} × ` : ""}${game.title}${offerLabel ? ` (${offerLabel})` : ""}`,
+              message: `${quantity > 1 ? `${quantity} × ` : ""}${game.title}${shownLabel ? ` (${shownLabel})` : ""}`,
               product: game.rawProduct ?? (image ? { image } : undefined),
               quantity,
               navigate,

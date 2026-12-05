@@ -10,6 +10,7 @@ import {
   type TranslationKey,
 } from "./lib/i18n";
 import { dirOf, isLang, writeManualLanguage, type Lang } from "./lib/prefs";
+import { displayOptionName, OPTION_NAMES_AR } from "./lib/optionNameDisplay";
 
 type Language = Lang;
 
@@ -184,6 +185,21 @@ export function trCount(count: number, key: string): string {
     if (other) return other;
   }
   return tr(key);
+}
+
+/**
+ * A product option or type name, read in the shopper's language.
+ *
+ * Display only: the cart, the order and staff messages keep the stored name.
+ * Only the names the shop itself writes are known (see
+ * `src/lib/optionNameDisplay.ts`); free text an admin typed comes back as is.
+ * On the Arabic page an Arabic name stays exactly as written, and a name saved
+ * in English is read back in Arabic.
+ */
+export function trOptionName(name: string | null | undefined): string {
+  if (!name) return name ?? "";
+  if (useI18n.getState().lang === "ar" && /[؀-ۿ]/.test(name)) return name;
+  return displayOptionName(name, (key) => tr(OPTION_NAMES_AR[key]));
 }
 
 /**
