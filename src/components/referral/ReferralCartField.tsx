@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Gift, Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 
 import { useCurrency } from "@/context/CurrencyContext";
 import { playSound } from "@/utils/audio";
@@ -166,7 +167,7 @@ export function ReferralCartField({
         message?: string;
         quote?: ReferralCartState | null;
       } | null;
-      if (!res.ok || !data?.ok) throw new Error(data?.message || "تعذر تطبيق كود الإحالة");
+      if (!res.ok || !data?.ok) throw new Error(data?.message || tr("تعذر تطبيق كود الإحالة"));
       return data;
     },
     onSuccess: async (data) => {
@@ -183,7 +184,7 @@ export function ReferralCartField({
         sound like the same action, because they are.
       */
       playSound("turn_on", 0.5);
-      toast.success(data.message || "تم تطبيق كود الإحالة");
+      toast.success(data.message || tr("تم تطبيق كود الإحالة"));
     },
     onError: (err: Error) => {
       publish(null);
@@ -202,7 +203,7 @@ export function ReferralCartField({
       setError("");
       await queryClient.invalidateQueries({ queryKey: ["referral-state"] });
       playSound("turn_off", 0.6);
-      toast.info("تمت إزالة كود الإحالة");
+      toast.info(tr("تمت إزالة كود الإحالة"));
     },
   });
 
@@ -233,7 +234,7 @@ export function ReferralCartField({
           <span className="chip max-w-full border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
             <Check className="h-3 w-3 shrink-0" aria-hidden />
             <span className="truncate">
-              يدعم <span dir="ltr">@{supporting}</span>
+              {tr("يدعم")} <span dir="ltr">@{supporting}</span>
             </span>
           </span>
           {state?.applicable && state.buyerDiscountIqd > 0 ? (
@@ -257,7 +258,7 @@ export function ReferralCartField({
           }}
           className="focusable px-1 text-start text-[12px] font-bold text-muted-foreground underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground"
         >
-          لديك كود إحالة؟
+          {tr("لديك كود إحالة؟")}
         </button>
       )}
 
@@ -283,12 +284,12 @@ export function ReferralCartField({
                 className="flex min-w-0 items-center gap-2 text-sm font-black text-foreground"
               >
                 <Gift className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span className="truncate">كود الإحالة</span>
+                <span className="truncate">{tr("كود الإحالة")}</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="إغلاق"
+                aria-label={tr("إغلاق")}
                 className="focusable shrink-0 rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted"
               >
                 <X className="h-4 w-4" />
@@ -302,7 +303,7 @@ export function ReferralCartField({
               onKeyDown={(event) => {
                 if (event.key === "Enter" && code.trim()) apply.mutate(code.trim());
               }}
-              placeholder="اسم المستخدم أو كود الإحالة"
+              placeholder={tr("اسم المستخدم أو كود الإحالة")}
               autoComplete="off"
               spellCheck={false}
               autoFocus
@@ -313,7 +314,7 @@ export function ReferralCartField({
               <p className="mt-2 text-[12px] font-bold text-destructive">{error}</p>
             ) : (
               <p className="mt-2 text-[11px] text-muted-foreground">
-                خصم {referralState?.terms?.buyerPercent ?? 10}% على أول طلب مؤهل.
+                {tr("خصم")} {referralState?.terms?.buyerPercent ?? 10}% {tr("على أول طلب مؤهل.")}
               </p>
             )}
 
@@ -328,7 +329,7 @@ export function ReferralCartField({
                 {apply.isPending ? (
                   <Loader2 className="mx-auto h-4 w-4 animate-spin" />
                 ) : (
-                  "تطبيق"
+                  tr("تطبيق")
                 )}
               </button>
               <button
@@ -336,7 +337,7 @@ export function ReferralCartField({
                 onClick={() => setOpen(false)}
                 className="focusable rounded-xl border border-border px-4 py-2.5 text-sm font-bold text-muted-foreground transition hover:bg-muted"
               >
-                إغلاق
+                {tr("إغلاق")}
               </button>
             </div>
           </div>

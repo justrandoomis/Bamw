@@ -171,7 +171,7 @@ describe("one review covers the whole order", () => {
 
 describe("the surfaces", () => {
   it("the sheet has two steps and issues nothing", () => {
-    expect(sheet).toContain("خطوة ${step} من 2");
+    expect(sheet).toContain('${tr("خطوة")} ${step} ${tr("من")} 2');
     expect(sheet).toContain("إرسال للموافقة");
     expect(sheet).not.toMatch(/REV-|couponCode/);
   });

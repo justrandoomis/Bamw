@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Suspense, useCallback, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Loader2, TrendingDown, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
+import { tr, trCount } from "@/i18n";
 
 import AppShell from "@/components/AppShell";
 import EventsTab from "@/components/contests/EventsTab";
@@ -170,7 +171,7 @@ function PriceTooltip({ active, payload }: { active?: boolean; payload?: { value
       <span dir="ltr" className="font-black tabular-nums tracking-tight text-foreground">
         {formatPrice(Number(payload[0]?.value ?? 0))}
       </span>
-      <span className="text-muted-foreground"> د.ع</span>
+      <span className="text-muted-foreground"> {tr("د.ع")}</span>
     </div>
   );
 }
@@ -216,7 +217,7 @@ function BananaMarketPage() {
           sale?: { quantity: number; pricePerBanana: number; proceeds: number };
         };
         const sale = answer?.sale;
-        if (!sale) return { ok: false as const, error: "تعذّر قراءة نتيجة البيع" };
+        if (!sale) return { ok: false as const, error: tr("تعذّر قراءة نتيجة البيع") };
         return {
           ok: true as const,
           quantity: sale.quantity,
@@ -226,7 +227,7 @@ function BananaMarketPage() {
       } catch (error) {
         return {
           ok: false as const,
-          error: error instanceof Error ? error.message : "تعذّر إتمام البيع",
+          error: error instanceof Error ? error.message : tr("تعذّر إتمام البيع"),
         };
       }
     },
@@ -249,7 +250,7 @@ function BananaMarketPage() {
         };
         if (!res.ok) {
           playSound("error", 0.5);
-          return { ok: false as const, error: data.error || "تعذّر شراء التذاكر" };
+          return { ok: false as const, error: data.error || tr("تعذّر شراء التذاكر") };
         }
         /*
           Both balances move on a ticket purchase — bananas out, tickets in —
@@ -265,7 +266,7 @@ function BananaMarketPage() {
         playSound("error", 0.5);
         return {
           ok: false as const,
-          error: error instanceof Error ? error.message : "تعذّر شراء التذاكر",
+          error: error instanceof Error ? error.message : tr("تعذّر شراء التذاكر"),
         };
       }
     },
@@ -283,7 +284,7 @@ function BananaMarketPage() {
         playSound("error", 0.5);
         return {
           ok: false as const,
-          error: error instanceof Error ? error.message : "تعذّر الاستبدال",
+          error: error instanceof Error ? error.message : tr("تعذّر الاستبدال"),
         };
       }
     },
@@ -295,9 +296,9 @@ function BananaMarketPage() {
       {/* ───────────────────────────── Header ───────────────────────────── */}
       <header className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[19px] font-black tracking-[-0.02em] text-foreground">سوق الموز</h1>
+          <h1 className="text-[19px] font-black tracking-[-0.02em] text-foreground">{tr("سوق الموز")}</h1>
           <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
-            بِع موزك للمتجر مباشرة، أو بدّله بتذاكر وهدايا.
+            {tr("بِع موزك للمتجر مباشرة، أو بدّله بتذاكر وهدايا.")}
           </p>
         </div>
         <p className="flex shrink-0 items-center gap-1.5 rounded-full border border-banana/30 bg-banana/15 px-3 py-1.5 text-[13px] font-black text-foreground">
@@ -318,7 +319,7 @@ function BananaMarketPage() {
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 id="market-price-title" className="text-[12px] font-bold text-muted-foreground">
-              سعر موزة واحدة
+              {tr("سعر موزة واحدة")}
             </h2>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span
@@ -327,7 +328,7 @@ function BananaMarketPage() {
               >
                 {formatPrice(price)}
               </span>
-              <span className="text-[12px] font-bold text-muted-foreground">د.ع</span>
+              <span className="text-[12px] font-bold text-muted-foreground">{tr("د.ع")}</span>
               <span
                 dir="ltr"
                 className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-black tabular-nums ${
@@ -351,7 +352,7 @@ function BananaMarketPage() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-leaf" />
             </span>
-            السوق مباشر
+            {tr("السوق مباشر")}
           </span>
         </div>
 
@@ -371,7 +372,7 @@ function BananaMarketPage() {
         {/* One control with five segments, not five pills that drift apart. */}
         <div
           role="group"
-          aria-label="مدة الرسم البياني"
+          aria-label={tr("مدة الرسم البياني")}
           className="mt-3 flex gap-0.5 rounded-2xl bg-muted/70 p-1"
         >
           {RANGES.map((option) => (
@@ -400,7 +401,7 @@ function BananaMarketPage() {
           nothing and earns dinars is filled rather than shaped differently. */}
       <div
         role="group"
-        aria-label="إجراءات السوق"
+        aria-label={tr("إجراءات السوق")}
         className="mt-4 grid grid-cols-3 gap-1 rounded-2xl border border-border bg-card p-1"
       >
         <button
@@ -411,7 +412,7 @@ function BananaMarketPage() {
           }}
           className="min-h-12 rounded-xl bg-banana text-[13px] font-black text-banana-ink transition-colors active:bg-peel"
         >
-          بيع الموز
+          {tr("بيع الموز")}
         </button>
         <button
           type="button"
@@ -421,7 +422,7 @@ function BananaMarketPage() {
           }}
           className="min-h-12 rounded-xl text-[13px] font-black text-foreground transition-colors hover:bg-muted/70"
         >
-          التذاكر
+          {tr("التذاكر")}
         </button>
         <button
           type="button"
@@ -431,7 +432,7 @@ function BananaMarketPage() {
           }}
           className="min-h-12 rounded-xl text-[13px] font-black text-foreground transition-colors hover:bg-muted/70"
         >
-          الاستبدال
+          {tr("الاستبدال")}
         </button>
       </div>
 
@@ -449,14 +450,14 @@ function BananaMarketPage() {
           data-ui-sound="klick"
           className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-2xl text-[13px] font-black text-foreground transition-colors hover:bg-muted/60"
         >
-          🎰 افتح الروليت
+          🎰 {tr("افتح الروليت")}
           {roulette?.tickets ? (
             /* The count reads LTR; the word it counts stays in the sentence. */
             <span className="rounded-lg bg-muted px-2 py-0.5 text-[12px] font-bold">
               <span dir="ltr" className="tabular-nums">
                 {roulette.tickets}
               </span>{" "}
-              تذكرة
+              {trCount(roulette.tickets, "تذكرة")}
             </span>
           ) : null}
           <ArrowLeft className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
@@ -470,7 +471,7 @@ function BananaMarketPage() {
 
       {!user ? (
         <p className="mt-6 text-center text-[12px] font-bold text-muted-foreground">
-          سجّل الدخول لتتمكن من البيع والاستبدال.
+          {tr("سجّل الدخول لتتمكن من البيع والاستبدال.")}
         </p>
       ) : null}
 
@@ -491,7 +492,7 @@ function BananaMarketPage() {
           const answer = await onSell(quantity, requestId);
           if (answer.ok) {
             playSound("bumper_end", 0.6);
-            toast.success("تم البيع ✅");
+            toast.success(tr("تم البيع ✅"));
           } else {
             playSound("error", 0.5);
           }

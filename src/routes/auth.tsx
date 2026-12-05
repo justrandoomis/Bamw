@@ -82,7 +82,7 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
 
 export function authErrorMessage(code?: string): string | undefined {
   if (!code) return undefined;
-  return AUTH_ERROR_MESSAGES[code] ?? "تعذر إكمال تسجيل الدخول الخارجي. حاول مجدداً.";
+  return tr(AUTH_ERROR_MESSAGES[code] ?? "تعذر إكمال تسجيل الدخول الخارجي. حاول مجدداً.");
 }
 
 type View =
@@ -332,11 +332,11 @@ function SignInCard({ onNavigate, externalError }: CardProps) {
     event.preventDefault();
     setError(undefined);
     if (!identifier.trim()) {
-      setError("أدخل اسم المستخدم أو رقم الهاتف أو البريد أو رقم العضوية");
+      setError(tr("أدخل اسم المستخدم أو رقم الهاتف أو البريد أو رقم العضوية"));
       return;
     }
     if (!password.trim()) {
-      setError("يرجى إدخال كلمة المرور");
+      setError(tr("يرجى إدخال كلمة المرور"));
       return;
     }
     playSound("bumper_end", 0.6);
@@ -388,14 +388,14 @@ function SignInCard({ onNavigate, externalError }: CardProps) {
           <CodeInput value={code} onChange={setCode} label={tr("كود الدخول")} />
           <SubmitButton
             isLoading={codeLogin.isPending}
-            text="دخول"
+            text={tr("دخول")}
             progress={Math.min(1, code.replace(/-/g, "").length / LOGIN_CODE_LENGTH)}
           />
         </form>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
           <InputField
-            label="معرّف الحساب"
+            label={tr("معرّف الحساب")}
             icon={<BoyFaceIcon />}
             type="text"
             value={identifier}
@@ -404,7 +404,7 @@ function SignInCard({ onNavigate, externalError }: CardProps) {
             autoComplete="username"
           />
           <PasswordField
-            label="كلمة المرور"
+            label={tr("كلمة المرور")}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder={tr("كلمة المرور")}
@@ -413,7 +413,7 @@ function SignInCard({ onNavigate, externalError }: CardProps) {
 
           <SubmitButton
             isLoading={login.isPending}
-            text="دخول"
+            text={tr("دخول")}
             progress={calculateProgress({ text: identifier, password })}
           />
         </form>
@@ -430,7 +430,7 @@ function SignInCard({ onNavigate, externalError }: CardProps) {
           </button>
         )}
         <p className="pt-2 text-[14px] font-[800] text-[var(--ink-soft)] sm:text-[18px]">
-          ليس لديك حساب؟{" "}
+          {tr("ليس لديك حساب؟")}{" "}
           <button
             type="button"
             onClick={() => onNavigate("signup")}
@@ -519,11 +519,11 @@ function SignUpCard({ onNavigate, externalError, onCodeIssued }: CardProps) {
     event.preventDefault();
     setError(undefined);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
-      setError("اكتب بريداً إلكترونياً صحيحاً");
+      setError(tr("اكتب بريداً إلكترونياً صحيحاً"));
       return;
     }
     if (password.length < 8 || password.length > 128) {
-      setError("كلمة المرور يجب أن تكون من ٨ إلى ١٢٨ حرفاً");
+      setError(tr("كلمة المرور يجب أن تكون من ٨ إلى ١٢٨ حرفاً"));
       return;
     }
     playSound("bumper_end", 0.6);
@@ -575,7 +575,7 @@ function SignUpCard({ onNavigate, externalError, onCodeIssued }: CardProps) {
           </p>
           <SubmitButton
             isLoading={codeRegister.isPending}
-            text="إنشاء الحساب"
+            text={tr("إنشاء الحساب")}
             progress={usernameReady ? 1 : username.trim() ? 0.5 : 0}
           />
         </form>
@@ -602,7 +602,7 @@ function SignUpCard({ onNavigate, externalError, onCodeIssued }: CardProps) {
             autoComplete="email"
           />
           <PasswordField
-            label="كلمة المرور"
+            label={tr("كلمة المرور")}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder={tr("٨ أحرف على الأقل")}
@@ -610,7 +610,7 @@ function SignUpCard({ onNavigate, externalError, onCodeIssued }: CardProps) {
           />
           <SubmitButton
             isLoading={register.isPending}
-            text="إنشاء الحساب"
+            text={tr("إنشاء الحساب")}
             progress={calculateProgress({ email, password })}
           />
         </form>
@@ -618,7 +618,7 @@ function SignUpCard({ onNavigate, externalError, onCodeIssued }: CardProps) {
 
       <div className="mt-6 text-center sm:mt-6">
         <p className="pt-2 text-[14px] font-[800] text-[var(--ink-soft)] sm:text-[18px]">
-          لديك حساب بالفعل؟{" "}
+          {tr("لديك حساب بالفعل؟")}{" "}
           <button
             type="button"
             onClick={() => onNavigate("signin")}
@@ -675,7 +675,7 @@ function ForgotPasswordCard({
     if (mode === "member") {
       const digits = memberId.replace(/\D/g, "");
       if (digits.length < 4) {
-        setError("أدخل رقم العضوية الظاهر في بوت تلغرام");
+        setError(tr("أدخل رقم العضوية الظاهر في بوت تلغرام"));
         return;
       }
       playSound("bumper_end", 0.6);
@@ -714,7 +714,7 @@ function ForgotPasswordCard({
 
     const normalized = normalizePhone(identifier, dial);
     if (!normalized) {
-      setError("أدخل رقم الهاتف الموثّق لاستلام الرمز");
+      setError(tr("أدخل رقم الهاتف الموثّق لاستلام الرمز"));
       return;
     }
     playSound("bumper_end", 0.6);
@@ -813,7 +813,7 @@ function ForgotPasswordCard({
         <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
           {mode === "phone" ? (
             <PhoneField
-              label="رقم الهاتف"
+              label={tr("رقم الهاتف")}
               dial={dial}
               onDialChange={setDial}
               value={identifier}
@@ -822,7 +822,7 @@ function ForgotPasswordCard({
           ) : (
             <div className="space-y-2">
               <InputField
-                label="رقم العضوية"
+                label={tr("رقم العضوية")}
                 icon={
                   <div className="flex h-[20px] w-[20px] items-center justify-center rounded-full bg-[var(--ink-base)] text-[10px] font-black text-[var(--paper)] sm:h-[26px] sm:w-[26px] sm:text-[13px]">
                     ID
@@ -882,7 +882,7 @@ function ForgotPasswordCard({
 
           <SubmitButton
             isLoading={sendOtp.isPending}
-            text="إرسال الرمز"
+            text={tr("إرسال الرمز")}
             progress={
               mode === "phone"
                 ? calculateProgress({ phone: identifier, dial })
@@ -954,7 +954,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
     setError(undefined);
     setHint(undefined);
     if (code.length < 6) {
-      setError("يرجى إدخال رمز التحقق المكون من 6 أرقام بشكل صحيح");
+      setError(tr("يرجى إدخال رمز التحقق المكون من 6 أرقام بشكل صحيح"));
       return;
     }
     if (!authData.phone) {
@@ -1000,19 +1000,19 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
       ) : null}
       <div className="mb-2 text-center text-[14px] font-[600] text-[var(--ink-soft)] sm:text-[16px]">
         {authData.delivered === false
-          ? "أدخل رمز التحقق إن وصلك، أو أعد الإرسال إذا لم يصل."
-          : `الرجاء إدخال رمز التحقق الذي أُرسل عبر ${channel === "telegram" ? "تلغرام" : "واتساب"} إلى `}
+          ? tr("أدخل رمز التحقق إن وصلك، أو أعد الإرسال إذا لم يصل.")
+          : `${channel === "telegram" ? tr("الرجاء إدخال رمز التحقق الذي أُرسل عبر تلغرام إلى") : tr("الرجاء إدخال رمز التحقق الذي أُرسل عبر واتساب إلى")} `}
         {authData.delivered === false ? null : (
           <span className="font-[900]" dir="ltr">
-            {authData.phone ?? "هاتفك"}
+            {authData.phone ?? tr("هاتفك")}
           </span>
         )}
       </div>
       <div className="mb-6 text-center text-[12px] font-[500] text-emerald-600 flex flex-col items-center gap-2">
         <span className="text-[var(--ink-soft)]/70">
           {channel === "telegram"
-            ? "تم إرسال رمز التحقق عبر تلغرام."
-            : "تم إرسال رمز التحقق عبر واتساب."}
+            ? tr("تم إرسال رمز التحقق عبر تلغرام.")
+            : tr("تم إرسال رمز التحقق عبر واتساب.")}
         </span>
         <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
           <button
@@ -1021,7 +1021,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
             onClick={resendViaWhatsapp}
             className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#25D366] text-white rounded-xl text-[13px] font-bold shadow-sm hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100"
           >
-            إعادة الإرسال عبر WhatsApp
+            {tr("إعادة الإرسال عبر WhatsApp")}
           </button>
           <button
             type="button"
@@ -1029,7 +1029,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
             onClick={resendViaTelegram}
             className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#229ED9] text-white rounded-xl text-[13px] font-bold shadow-sm hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100"
           >
-            إرسال عبر Telegram
+            {tr("إرسال عبر Telegram")}
           </button>
         </div>
       </div>
@@ -1040,7 +1040,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
         <div className="mb-4 text-center">
           {countdown > 0 ? (
             <p className="text-[14px] font-[700] text-[var(--ink-soft)]/70 sm:text-[16px]">
-              إعادة إرسال الرمز بعد{" "}
+              {tr("إعادة إرسال الرمز بعد")}{" "}
               <span className="font-[900] text-[var(--ink-soft)]">{countdown}</span> {tr("ثانية")}
             </p>
           ) : (
@@ -1056,7 +1056,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
 
         <SubmitButton
           isLoading={verifyOtp.isPending}
-          text="تحقق"
+          text={tr("تحقق")}
           progress={calculateProgress({ otp: code })}
         />
       </form>
@@ -1094,7 +1094,7 @@ function ResetPasswordCard({
     setError(undefined);
     setHint(undefined);
     if (password.length < 8 || password.length > 128) {
-      setError("يرجى إدخال كلمة مرور من 8 إلى 128 حرفاً");
+      setError(tr("يرجى إدخال كلمة مرور من 8 إلى 128 حرفاً"));
       return;
     }
     if (!authData.phone || !authData.name) {
@@ -1118,7 +1118,7 @@ function ResetPasswordCard({
       <ErrorMsg error={error} hint={hint} />
       <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
         <PasswordField
-          label="كلمة المرور الجديدة"
+          label={tr("كلمة المرور الجديدة")}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder={tr("إنشاء كلمة المرور")}
@@ -1127,7 +1127,7 @@ function ResetPasswordCard({
 
         <SubmitButton
           isLoading={verifyOtp.isPending}
-          text="حفظ وتسجيل الدخول"
+          text={tr("حفظ وتسجيل الدخول")}
           progress={calculateProgress({ password })}
         />
       </form>
@@ -1165,7 +1165,7 @@ function PhoneRequiredCard({
     const targetChannel = forceChannel || channel;
     const normalized = normalizePhone(phone, dial);
     if (!normalized) {
-      setError("يرجى إدخال رقم هاتف صحيح للمتابعة");
+      setError(tr("يرجى إدخال رقم هاتف صحيح للمتابعة"));
       return;
     }
     playSound("bumper_end", 0.6);
@@ -1217,7 +1217,7 @@ function PhoneRequiredCard({
       </div>
       <form onSubmit={(e) => handleSubmit(e)} className="space-y-3 sm:space-y-6">
         <PhoneField
-          label="رقم الهاتف"
+          label={tr("رقم الهاتف")}
           dial={dial}
           onDialChange={setDial}
           value={phone}
@@ -1266,7 +1266,7 @@ function PhoneRequiredCard({
 
         <SubmitButton
           isLoading={sendOtp.isPending}
-          text="إرسال الرمز"
+          text={tr("إرسال الرمز")}
           progress={calculateProgress({ phone, dial })}
         />
       </form>
@@ -1325,7 +1325,7 @@ function ProfileSetupCard({ onNavigate }: CardProps) {
     const dataUrl = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result));
-      reader.onerror = () => reject(new Error("تعذّر قراءة الصورة"));
+      reader.onerror = () => reject(new Error(tr("تعذّر قراءة الصورة")));
       reader.readAsDataURL(file);
     });
     try {
@@ -1344,7 +1344,7 @@ function ProfileSetupCard({ onNavigate }: CardProps) {
       </div>
       <form onSubmit={submit} className="space-y-3 sm:space-y-5">
         <InputField
-          label="الاسم"
+          label={tr("الاسم")}
           icon={<BoyFaceIcon />}
           type="text"
           value={name}
@@ -1352,7 +1352,7 @@ function ProfileSetupCard({ onNavigate }: CardProps) {
           placeholder={tr("اسمك الظاهر")}
         />
         <InputField
-          label="معرّف الحساب"
+          label={tr("معرّف الحساب")}
           icon={
             <AtSign className="h-[20px] w-[20px] text-[var(--gold-deep)] sm:h-[26px] sm:w-[26px]" />
           }
@@ -1379,7 +1379,7 @@ function ProfileSetupCard({ onNavigate }: CardProps) {
                     : "border-[var(--ink-soft)]"
                 }`}
               >
-                <img src={src} alt="أفتار" className="h-full w-full object-cover" loading="lazy" />
+                <img src={src} alt={tr("أفتار")} className="h-full w-full object-cover" loading="lazy" />
               </button>
             ))}
           </div>
@@ -1409,14 +1409,14 @@ function ProfileSetupCard({ onNavigate }: CardProps) {
                   gender === value ? "bg-[var(--gold)]" : "bg-[var(--page-3)]"
                 }`}
               >
-                {label}
+                {tr(label)}
               </button>
             ))}
           </div>
         </div>
 
         <InputField
-          label="تاريخ الميلاد"
+          label={tr("تاريخ الميلاد")}
           icon={
             <Cake className="h-[20px] w-[20px] text-[var(--gold-deep)] sm:h-[26px] sm:w-[26px]" />
           }
@@ -1427,7 +1427,7 @@ function ProfileSetupCard({ onNavigate }: CardProps) {
           dir="ltr"
         />
 
-        <SubmitButton isLoading={updateProfile.isPending} text="متابعة" />
+        <SubmitButton isLoading={updateProfile.isPending} text={tr("متابعة")} />
       </form>
       <SkipButton onClick={() => onNavigate("genres_setup")} />
     </CardWrapper>
@@ -1486,9 +1486,9 @@ function GenresSetupCard(_props: CardProps) {
           finish(selected);
         }}
       >
-        <SubmitButton isLoading={updateProfile.isPending} text="حفظ والبدء" />
+        <SubmitButton isLoading={updateProfile.isPending} text={tr("حفظ والبدء")} />
       </form>
-      <SkipButton onClick={() => finish([])} text="تخطي والإعداد لاحقاً" />
+      <SkipButton onClick={() => finish([])} text={tr("تخطي والإعداد لاحقاً")} />
     </CardWrapper>
   );
 }

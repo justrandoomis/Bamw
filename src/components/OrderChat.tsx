@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 
 import { api, fileToDataUrl } from "@/lib/api";
 import { bubbleSide } from "@/lib/chatSides";
@@ -79,10 +80,10 @@ function DigitalOrderCard({ body }: { body: Record<string, any> }) {
       <div className="flex items-center justify-between border-b border-amber-300/40 dark:border-amber-700/40 pb-2">
         <div className="flex items-center gap-1.5 font-black text-xs text-amber-700 dark:text-amber-400">
           <Gamepad2 className="h-4 w-4" />
-          <span>طلب ألعاب رقمية</span>
+          <span>{tr("طلب ألعاب رقمية")}</span>
         </div>
         <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-black text-emerald-600 dark:text-emerald-400">
-          مدفوع من المحفظة ✅
+          {tr("مدفوع من المحفظة ✅")}
         </span>
       </div>
 
@@ -115,13 +116,13 @@ function DigitalOrderCard({ body }: { body: Record<string, any> }) {
 
       <div className="border-t border-amber-300/40 dark:border-amber-700/40 pt-2 space-y-1">
         <div className="flex justify-between items-center text-xs font-bold">
-          <span className="text-muted-foreground">إجمالي المبلغ:</span>
+          <span className="text-muted-foreground">{tr("إجمالي المبلغ")}:</span>
           <span className="text-foreground font-black">
             {total.toLocaleString()} {currency}
           </span>
         </div>
         <p className="text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed font-medium">
-          ⏳ سيتم إرسال بيانات الدخول والتعليمات في هذه المحادثة مباشرة من قبل فريق الدعم.
+          {tr("⏳ سيتم إرسال بيانات الدخول والتعليمات في هذه المحادثة مباشرة من قبل فريق الدعم.")}
         </p>
       </div>
     </div>
@@ -148,7 +149,7 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
     <div className="space-y-2.5 min-w-[220px]">
       <p className="flex items-center gap-2 font-bold text-xs sm:text-sm">
         <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-        <span>بيانات الحساب {title ? `— ${title}` : ""}</span>
+        <span>{tr("بيانات الحساب")} {title ? `— ${title}` : ""}</span>
       </p>
 
       <div className="space-y-2 rounded-xl bg-black/10 p-2.5 font-mono text-xs">
@@ -159,7 +160,7 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
               type="button"
               onClick={() => copyText(email, "email")}
               className="p-1 hover:bg-black/10 rounded transition-colors shrink-0"
-              title="نسخ البريد"
+              title={tr("نسخ البريد")}
             >
               {copiedKey === "email" ? (
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -177,7 +178,7 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
               type="button"
               onClick={() => copyText(password, "password")}
               className="p-1 hover:bg-black/10 rounded transition-colors shrink-0"
-              title="نسخ كلمة المرور"
+              title={tr("نسخ كلمة المرور")}
             >
               {copiedKey === "password" ? (
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -195,7 +196,7 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
               type="button"
               onClick={() => copyText(code, "code")}
               className="p-1 hover:bg-black/10 rounded transition-colors shrink-0"
-              title="نسخ الكود"
+              title={tr("نسخ الكود")}
             >
               {copiedKey === "code" ? (
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -213,7 +214,7 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
               type="button"
               onClick={() => copyText(pin, "pin")}
               className="p-1 hover:bg-black/10 rounded transition-colors shrink-0"
-              title="نسخ PIN"
+              title={tr("نسخ PIN")}
             >
               {copiedKey === "pin" ? (
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -234,7 +235,7 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
       <div className="pt-1">
         <label className="flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground py-2.5 px-3 text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-98">
           <ImagePlus className="h-4 w-4" />
-          <span>📷 إرفاق إثبات تسجيل الدخول</span>
+          <span>{tr("📷 إرفاق إثبات تسجيل الدخول")}</span>
           <input
             type="file"
             accept="image/*"
@@ -243,7 +244,7 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
               const file = e.target.files?.[0];
               if (!file) return;
               try {
-                const toastId = toast.loading("جارٍ رفع صورة الإثبات...");
+                const toastId = toast.loading(tr("جارٍ رفع صورة الإثبات..."));
                 const { uploadFileWithProgress } = await import("@/lib/api");
                 const { url } = await uploadFileWithProgress(file, "orders");
                 const itemId = String(message.body["itemId"] || order.items[0]?.id || "");
@@ -258,9 +259,9 @@ function CredentialsCard({ message, order }: { message: ChatMessage; order: Orde
                   imageUrl: url,
                 });
                 toast.dismiss(toastId);
-                toast.success("تم إرسال صورة إثبات تسجيل الدخول بنجاح! المشرف سيرسل لك كود OTP.");
+                toast.success(tr("تم إرسال صورة إثبات تسجيل الدخول بنجاح! المشرف سيرسل لك كود OTP."));
               } catch (err: any) {
-                toast.error(err?.message || "تعذر إرسال صورة الإثبات");
+                toast.error(err?.message || tr("تعذر إرسال صورة الإثبات"));
               }
             }}
           />
@@ -291,12 +292,12 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
         <div className="space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
             <ShieldCheck className="h-4 w-4" />
-            <span>إثبات تسجيل الدخول</span>
+            <span>{tr("إثبات تسجيل الدخول")}</span>
           </div>
           {mediaUrl && (
             <img
               src={mediaUrl}
-              alt="إثبات تسجيل الدخول"
+              alt={tr("إثبات تسجيل الدخول")}
               className="max-h-64 rounded-xl object-contain border border-border/50 bg-black/5"
             />
           )}
@@ -319,7 +320,7 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
               className="max-h-64 rounded-xl bg-black"
             />
           ) : (
-            <img src={mediaUrl} alt="مرفق" className="max-h-64 rounded-xl object-cover" />
+            <img src={mediaUrl} alt={tr("مرفق")} className="max-h-64 rounded-xl object-cover" />
           )}
           {message.body["text"] ? <p>{String(message.body["text"])}</p> : null}
         </div>
@@ -331,7 +332,7 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
       return (
         <div className="space-y-2">
           <p className="font-bold">
-            المبلغ المطلوب: {Number(message.body["total"] ?? 0).toLocaleString()}{" "}
+            {tr("المبلغ المطلوب")}: {Number(message.body["total"] ?? 0).toLocaleString()}{" "}
             {String(message.body["currency"] ?? "")}
           </p>
           <ul className="space-y-1 text-xs">
@@ -351,7 +352,7 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
       const code = String(message.body["code"] ?? "");
       return (
         <div className="space-y-1.5 text-center">
-          <p className="text-[11px] font-bold opacity-80">كود التحقق الخاص بك</p>
+          <p className="text-[11px] font-bold opacity-80">{tr("كود التحقق الخاص بك")}</p>
           <div className="flex items-center justify-center gap-2 rounded-xl bg-black/10 py-1.5 px-3">
             <span className="font-mono text-lg font-bold tracking-widest" dir="ltr">
               {code}
@@ -360,7 +361,7 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
               type="button"
               onClick={() => copyCodeText(code)}
               className="p-1 hover:bg-black/10 rounded transition-colors"
-              title="نسخ كود التحقق"
+              title={tr("نسخ كود التحقق")}
             >
               {copiedCode ? (
                 <Check className="h-4 w-4 text-emerald-400" />
@@ -388,7 +389,7 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
               type="button"
               onClick={() => copyCodeText(code)}
               className="p-1 hover:bg-black/10 rounded transition-colors"
-              title="نسخ كود الخصم"
+              title={tr("نسخ كود الخصم")}
             >
               {copiedCode ? (
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -403,7 +404,7 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
     case "order_completed":
       return (
         <div className="space-y-1 text-center font-bold">
-          <p>✅ تم إكمال الطلب {String(message.body["code"] ?? "")} بنجاح!</p>
+          <p>✅ {tr("تم إكمال الطلب")} {String(message.body["code"] ?? "")} {tr("بنجاح!")}</p>
         </div>
       );
     case "instructions": {
@@ -596,12 +597,12 @@ export default function OrderChat({
         body: JSON.stringify({ orderId, action: "confirm_received" }),
       }),
     onSuccess: () => {
-      toast.success("تم تأكيد استلام الطلب والحساب بنجاح! 🎉");
+      toast.success(tr("تم تأكيد استلام الطلب والحساب بنجاح! 🎉"));
       refresh();
       setShowReviewModal(true);
     },
     onError: () => {
-      toast.error("فشل تأكيد الاستلام");
+      toast.error(tr("فشل تأكيد الاستلام"));
     },
   });
 
@@ -619,7 +620,7 @@ export default function OrderChat({
 
   if (isLoading || !data) {
     return (
-      <div className="p-8 text-center text-sm text-muted-foreground">جاري تحميل المحادثة...</div>
+      <div className="p-8 text-center text-sm text-muted-foreground">{tr("جاري تحميل المحادثة...")}</div>
     );
   }
 
@@ -631,13 +632,13 @@ export default function OrderChat({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border bg-card px-4 py-3">
         <div>
-          <p className="text-sm font-bold text-foreground">طلب {order.code}</p>
+          <p className="text-sm font-bold text-foreground">{tr("طلب")} {order.code}</p>
           <p className="text-xs text-muted-foreground">
             {(order as any)?.status === "completed"
-              ? "مكتمل ✅"
+              ? `${tr("مكتمل")} ✅`
               : (order as any)?.status === "delivering"
-                ? "قيد التسليم 📦"
-                : "قيد المعالجة ⏳"}{" "}
+                ? `${tr("قيد التسليم")} 📦`
+                : `${tr("قيد المعالجة")} ⏳`}{" "}
             ·{" "}
             {/*
               «بانتظار الدفع» is true of an order awaiting a receipt and
@@ -646,10 +647,10 @@ export default function OrderChat({
               the only thing on the screen telling them otherwise.
             */}
             {order.paymentStatus === "paid"
-              ? "مدفوع من المحفظة"
+              ? tr("مدفوع من المحفظة")
               : order.paymentMethod === "cash_on_delivery"
-                ? "الدفع عند الاستلام"
-                : "بانتظار الدفع"}
+                ? tr("الدفع عند الاستلام")
+                : tr("بانتظار الدفع")}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -661,7 +662,7 @@ export default function OrderChat({
           {(order as any)?.isGift ? (
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-black text-amber-700 dark:text-amber-300">
               <Gift className="h-3 w-3" aria-hidden="true" />
-              هدية
+              {tr("هدية")}
             </span>
           ) : null}
           {/*
@@ -678,8 +679,8 @@ export default function OrderChat({
               href="/account_guides"
               target="_blank"
               rel="noopener noreferrer"
-              title="شرح الحسابات وطرق تسجيل الدخول"
-              aria-label="شرح الحسابات وطرق تسجيل الدخول"
+              title={tr("شرح الحسابات وطرق تسجيل الدخول")}
+              aria-label={tr("شرح الحسابات وطرق تسجيل الدخول")}
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border/70 bg-muted/40 text-muted-foreground transition-colors hover:border-[var(--brand-red)]/40 hover:bg-[var(--brand-red)]/10 hover:text-[var(--brand-red)]"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
@@ -695,7 +696,7 @@ export default function OrderChat({
                 className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline"
               >
                 <Star className="h-3 w-3 fill-current" />
-                <span>تقييم الطلب</span>
+                <span>{tr("تقييم الطلب")}</span>
               </button>
             )}
           </div>
@@ -718,7 +719,7 @@ export default function OrderChat({
           {!isCompleted ? (
             <div className="flex items-center justify-between w-full gap-2">
               <span className="text-xs text-muted-foreground font-medium">
-                هل استلمت الحساب وبيانات اللعبة؟
+                {tr("هل استلمت الحساب وبيانات اللعبة؟")}
               </span>
               <button
                 onClick={() => confirmReceived.mutate()}
@@ -726,21 +727,21 @@ export default function OrderChat({
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs active:scale-95 transition-all disabled:opacity-50"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>{confirmReceived.isPending ? "جاري التأكيد..." : "تم استلام الطلب"}</span>
+                <span>{confirmReceived.isPending ? tr("جاري التأكيد...") : tr("تم استلام الطلب")}</span>
               </button>
             </div>
           ) : (
             <div className="flex items-center justify-between w-full">
               <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                تم استلام الطلب وتأكيده بنجاح
+                {tr("تم استلام الطلب وتأكيده بنجاح")}
               </span>
               <button
                 onClick={() => setShowReviewModal(true)}
                 className="inline-flex items-center gap-1 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 px-3 py-1 text-xs font-bold transition-colors"
               >
                 <Sparkles className="h-3 w-3" />
-                <span>{isUnderMaintenance("reviewReward") ? "تقييم الطلب" : "تقييم وكود الخصم"}</span>
+                <span>{isUnderMaintenance("reviewReward") ? tr("تقييم الطلب") : tr("تقييم وكود الخصم")}</span>
               </button>
             </div>
           )}
@@ -769,7 +770,7 @@ export default function OrderChat({
           onKeyDown={(event) => {
             if (event.key === "Enter" && text.trim()) send.mutate({ text: text.trim() });
           }}
-          placeholder="اكتب رسالتك للدعم..."
+          placeholder={tr("اكتب رسالتك للدعم...")}
           className="flex-1 rounded-xl border border-border bg-muted px-4 py-2.5 text-sm outline-hidden focus:border-[var(--brand-red)]"
         />
         <button

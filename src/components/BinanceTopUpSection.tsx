@@ -15,6 +15,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 
 interface BinanceTopUpSectionProps {
   onBalanceUpdated?: () => void;
@@ -61,7 +62,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
       const diff = activeIntent.expires_at - now;
 
       if (diff <= 0) {
-        setTimeRemaining("انتهت الصلاحية");
+        setTimeRemaining(tr("انتهت الصلاحية"));
         refetch();
       } else {
         const mins = Math.floor(diff / 60000);
@@ -95,7 +96,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
     mutationFn: (amount: string | number) => walletApi.createBinanceIntent(amount),
     onSuccess: (res) => {
       if (res.success) {
-        toast.success("تم إنشاء طلب التعبئة بنجاح");
+        toast.success(tr("تم إنشاء طلب التعبئة بنجاح"));
         setErrorMessage(null);
         setSuccessResult(null);
         setTxIdInput("");
@@ -103,7 +104,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
       }
     },
     onError: (err: any) => {
-      const msg = err?.message || "فشل إنشاء طلب التعبئة";
+      const msg = err?.message || tr("فشل إنشاء طلب التعبئة");
       setErrorMessage(msg);
       toast.error(msg);
     },
@@ -115,7 +116,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
       walletApi.verifyBinanceTopUp(intentId, transactionId),
     onSuccess: (res) => {
       if (res.success) {
-        toast.success(res.message || "تم استلام التحويل وإضافة الرصيد بنجاح!");
+        toast.success(res.message || tr("تم استلام التحويل وإضافة الرصيد بنجاح!"));
         setSuccessResult(res);
         setErrorMessage(null);
         setTxIdInput("");
@@ -126,7 +127,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
       } else {
         setErrorMessage(
           res.message ||
-            "لم نتمكن من التحقق من هذه المعاملة حتى الآن. تأكد من رقم المعاملة وحاول مرة أخرى.",
+            tr("لم نتمكن من التحقق من هذه المعاملة حتى الآن. تأكد من رقم المعاملة وحاول مرة أخرى."),
         );
         if (res.retryAfter) {
           setCooldownRemaining(res.retryAfter);
@@ -137,7 +138,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
     onError: (err: any) => {
       const msg =
         err?.message ||
-        "تعذر الاتصال بخدمة التحقق حاليًا. لم يتم إضافة أي رصيد. حاول مرة أخرى بعد قليل.";
+        tr("تعذر الاتصال بخدمة التحقق حاليًا. لم يتم إضافة أي رصيد. حاول مرة أخرى بعد قليل.");
       setErrorMessage(msg);
       if (err?.retryAfter) {
         setCooldownRemaining(err.retryAfter);
@@ -151,7 +152,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
   const cancelIntent = useMutation({
     mutationFn: (intentId: string) => walletApi.cancelBinanceIntent(intentId),
     onSuccess: () => {
-      toast.info("تم إلغاء الطلب");
+      toast.info(tr("تم إلغاء الطلب"));
       setErrorMessage(null);
       refetch();
     },
@@ -161,7 +162,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
     if (!text) return;
     navigator.clipboard.writeText(text);
     setCopied(true);
-    toast.success("تم نسخ Binance ID");
+    toast.success(tr("تم نسخ Binance ID"));
     setTimeout(() => setCopied(false), 2500);
   };
 
@@ -171,7 +172,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
         const text = await navigator.clipboard.readText();
         if (text) {
           setTxIdInput(text.trim());
-          toast.success("تم لصق رقم العملية");
+          toast.success(tr("تم لصق رقم العملية"));
         }
       }
     } catch {
@@ -191,7 +192,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
     return (
       <div className="py-10 text-center">
         <RefreshCw className="w-6 h-6 animate-spin mx-auto text-amber-500 mb-2" />
-        <p className="text-xs text-muted-foreground font-medium">جاري فحص خدمة التعبئة...</p>
+        <p className="text-xs text-muted-foreground font-medium">{tr("جاري فحص خدمة التعبئة...")}</p>
       </div>
     );
   }
@@ -203,7 +204,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
         <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800/60 p-4 rounded-2xl flex items-center gap-3 text-amber-900 dark:text-amber-200">
           <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
           <div className="text-xs font-bold leading-relaxed">
-            التعبئة عبر Binance متوقفة مؤقتًا.
+            {tr("التعبئة عبر Binance متوقفة مؤقتًا.")}
           </div>
         </div>
       )}
@@ -211,7 +212,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
       {/* What this method is, in one line — the sheet's title already names it. */}
       <p className="flex items-start gap-2 text-sm text-muted-foreground">
         <Zap className="mt-0.5 size-4 shrink-0 fill-amber-400 text-amber-500" />
-        <span>حوّل USDT عبر Binance Pay ويُضاف الرصيد تلقائيًا فور التحقق، بلا انتظار مراجعة.</span>
+        <span>{tr("حوّل USDT عبر Binance Pay ويُضاف الرصيد تلقائيًا فور التحقق، بلا انتظار مراجعة.")}</span>
       </p>
 
       {/* Success Notification Card */}
@@ -219,22 +220,22 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
         <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800/60 rounded-2xl p-5 text-emerald-950 dark:text-emerald-100 space-y-2 animate-in fade-in zoom-in duration-300">
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-black">
             <CheckCircle2 className="w-5 h-5" />
-            <span>تم استلام التحويل وإضافة الرصيد بنجاح!</span>
+            <span>{tr("تم استلام التحويل وإضافة الرصيد بنجاح!")}</span>
           </div>
           <p className="text-xs text-emerald-800 dark:text-emerald-200 font-medium">
-            تم قيد{" "}
+            {tr("تم قيد")}{" "}
             <span className="font-black text-sm">
               {successResult.creditedIqd != null
-                ? `${successResult.creditedIqd.toLocaleString("en-US")} د.ع`
+                ? `${successResult.creditedIqd.toLocaleString("en-US")} ${tr("د.ع")}`
                 : `${successResult.amount} USDT`}
             </span>{" "}
-            في محفظتك
+            {tr("في محفظتك")}
             {successResult.creditedIqd != null && successResult.amount
-              ? ` (بقيمة ${successResult.amount}$).`
+              ? ` (${tr("بقيمة")} ${successResult.amount}$).`
               : "."}
             {successResult.transactionId && (
               <span className="block mt-1 font-mono text-[11px] opacity-80">
-                رقم المعاملة: {successResult.transactionId}
+                {tr("رقم المعاملة:")} {successResult.transactionId}
               </span>
             )}
           </p>
@@ -257,7 +258,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
           <div className="flex items-center justify-between border-b border-border pb-4">
             <div>
               <span className="text-[11px] font-bold text-muted-foreground uppercase">
-                طلب التعبئة النشط
+                {tr("طلب التعبئة النشط")}
               </span>
               <div className="flex items-baseline gap-1">
                 <span className="text-3xl font-black text-foreground">{expectedUsdt}</span>
@@ -266,7 +267,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
             </div>
             <div className="text-left">
               <span className="text-[11px] font-bold text-muted-foreground flex items-center gap-1 justify-end">
-                <Clock className="w-3.5 h-3.5" /> الوقت المتبقي
+                <Clock className="w-3.5 h-3.5" /> {tr("الوقت المتبقي")}
               </span>
               <span className="font-mono font-bold text-base text-rose-600 dark:text-rose-400">
                 {timeRemaining}
@@ -278,7 +279,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
           <div className="bg-amber-50/70 dark:bg-amber-950/30 rounded-2xl p-4 border border-amber-200 dark:border-amber-800/50 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-amber-900 dark:text-amber-200">
-                1. حوّل المبلغ إلى معرف Binance الخاص بنا:
+                {tr("1. حوّل المبلغ إلى معرف Binance الخاص بنا:")}
               </span>
               <span className="text-[10px] font-black text-amber-800 dark:text-amber-300 bg-amber-200/60 dark:bg-amber-900/60 px-2 py-0.5 rounded-md">
                 Binance Pay ID
@@ -288,7 +289,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
             <div className="flex items-center justify-between bg-card p-3.5 rounded-xl border border-amber-200 dark:border-amber-800/60 shadow-xs">
               <div className="flex flex-col">
                 <span className="text-[10px] font-bold text-muted-foreground">
-                  معرف المستلم (Pay ID)
+                  {tr("معرف المستلم (Pay ID)")}
                 </span>
                 <span className="font-mono font-black text-lg text-foreground tracking-wider">
                   {config?.receiverId || "—"}
@@ -304,23 +305,22 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
                 ) : (
                   <Copy className="w-4 h-4" />
                 )}
-                {copied ? "تم النسخ" : "نسخ المعرف"}
+                {copied ? tr("تم النسخ") : tr("نسخ المعرف")}
               </button>
             </div>
 
             <p className="text-[11px] text-amber-900/80 dark:text-amber-200/80 font-medium leading-relaxed">
-              ⚠️ <strong>تنبيه هام:</strong> يرجى تحويل مبلغ{" "}
-              <span className="font-black underline">{expectedUsdt} USDT</span> بالضبط من حساب
-              Binance الخاص بك لضمان مطابقة العملية تلقائيًا.
+              ⚠️ <strong>{tr("تنبيه هام:")}</strong> {tr("يرجى تحويل مبلغ")}{" "}
+              <span className="font-black underline">{expectedUsdt} USDT</span> {tr("بالضبط من حساب Binance الخاص بك لضمان مطابقة العملية تلقائيًا.")}
             </p>
           </div>
 
           {/* Step 2: Verification Input */}
           <div className="space-y-3">
             <label className="text-xs font-bold text-foreground flex items-center justify-between">
-              <span>2. أدخل رقم العملية (Transaction ID / Order ID):</span>
+              <span>{tr("2. أدخل رقم العملية (Transaction ID / Order ID):")}</span>
               <span className="text-[10px] text-muted-foreground">
-                المحاولات المتبقية: {Math.max(0, 5 - activeIntent.verify_attempts)}
+                {tr("المحاولات المتبقية:")} {Math.max(0, 5 - activeIntent.verify_attempts)}
               </span>
             </label>
 
@@ -329,7 +329,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
                 type="text"
                 value={txIdInput}
                 onChange={(e) => setTxIdInput(e.target.value.trim())}
-                placeholder="مثال: 123456789012 أو M1234567"
+                placeholder={tr("مثال: 123456789012 أو M1234567")}
                 disabled={verifyTopUp.isPending || cooldownRemaining > 0}
                 className="w-full p-4 pl-20 rounded-2xl bg-muted/40 border border-border outline-none focus:ring-2 ring-amber-500/20 font-mono font-bold text-base transition-all"
               />
@@ -339,14 +339,14 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
                 className="absolute left-2.5 px-3 py-1.5 bg-muted hover:bg-muted/80 text-foreground text-xs font-bold rounded-xl border border-border flex items-center gap-1"
               >
                 <Clipboard className="w-3.5 h-3.5" />
-                <span>لصق</span>
+                <span>{tr("لصق")}</span>
               </button>
             </div>
 
             <p className="text-[10px] text-muted-foreground">
-              * تجد رقم العملية في تطبيق Binance تحت:{" "}
+              {tr("* تجد رقم العملية في تطبيق Binance تحت:")}{" "}
               <strong>
-                Pay &gt; السجل (History) &gt; تفاصيل المعاملة &gt; رقم المعاملة (Transaction ID)
+                {tr("Pay > السجل (History) > تفاصيل المعاملة > رقم المعاملة (Transaction ID)")}
               </strong>
               .
             </p>
@@ -373,17 +373,17 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
               {verifyTopUp.isPending ? (
                 <>
                   <RefreshCw className="w-5 h-5 animate-spin" />
-                  <span>جاري التحقق من التحويل...</span>
+                  <span>{tr("جاري التحقق من التحويل...")}</span>
                 </>
               ) : cooldownRemaining > 0 ? (
                 <>
                   <Clock className="w-5 h-5" />
-                  <span>يرجى الانتظار {cooldownRemaining} ثانية قبل محاولة التحقق مرة أخرى...</span>
+                  <span>{tr("يرجى الانتظار")} {cooldownRemaining} {tr("ثانية قبل محاولة التحقق مرة أخرى...")}</span>
                 </>
               ) : (
                 <>
                   <ShieldCheck className="w-5 h-5" />
-                  <span>تحقق وأضف الرصيد</span>
+                  <span>{tr("تحقق وأضف الرصيد")}</span>
                 </>
               )}
             </button>
@@ -394,7 +394,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
               disabled={cancelIntent.isPending || verifyTopUp.isPending}
               className="w-full py-2.5 text-xs text-muted-foreground hover:text-rose-600 font-bold transition-colors"
             >
-              إلغاء هذا الطلب والبدء بمبلغ آخر
+              {tr("إلغاء هذا الطلب والبدء بمبلغ آخر")}
             </button>
           </div>
         </div>
@@ -403,7 +403,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
         <div className="space-y-5">
           <div className="space-y-2">
             <label className="text-xs font-bold text-foreground">
-              حدد المبلغ المراد شحنه (USDT)
+              {tr("حدد المبلغ المراد شحنه (USDT)")}
             </label>
             <div className="relative">
               <input
@@ -427,12 +427,12 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
             </div>
             {usdIqdRate > 0 && Number(amountInput) > 0 && (
               <p className="text-[11px] font-bold text-muted-foreground px-1">
-                سيُضاف إلى رصيدك:{" "}
+                {tr("سيُضاف إلى رصيدك:")}{" "}
                 <span className="text-foreground font-black">
-                  {Math.floor(Number(amountInput) * usdIqdRate).toLocaleString("en-US")} د.ع
+                  {Math.floor(Number(amountInput) * usdIqdRate).toLocaleString("en-US")} {tr("د.ع")}
                 </span>{" "}
                 <span className="opacity-70">
-                  (سعر الصرف: 1$ = {usdIqdRate.toLocaleString("en-US")} د.ع)
+                  ({tr("سعر الصرف")}: 1$ = {usdIqdRate.toLocaleString("en-US")} {tr("د.ع")})
                 </span>
               </p>
             )}
@@ -440,7 +440,7 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
 
           {/* Preset Buttons */}
           <div className="space-y-2">
-            <span className="text-[11px] font-bold text-muted-foreground">اقتراحات سريعة:</span>
+            <span className="text-[11px] font-bold text-muted-foreground">{tr("اقتراحات سريعة:")}</span>
             <div className="grid grid-cols-5 gap-2">
               {PRESET_SUGGESTIONS.map((preset) => (
                 <button
@@ -464,12 +464,12 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
           <div className="bg-muted/30 rounded-2xl p-4 border border-border space-y-2">
             <h4 className="text-xs font-bold text-foreground flex items-center gap-1.5">
               <HelpCircle className="w-3.5 h-3.5 text-muted-foreground" />
-              كيف تعمل التعبئة الفورية؟
+              {tr("كيف تعمل التعبئة الفورية؟")}
             </h4>
             <ol className="text-[11px] text-muted-foreground space-y-1 list-decimal list-inside font-medium leading-relaxed">
-              <li>أدخل أي مبلغ ترغب به واضغط على "متابعة التعبئة".</li>
-              <li>حوّل المبلغ إلى معرف Binance Pay الخاص بالمتجر.</li>
-              <li>انسخ رقم العملية من Binance Pay وضعه للتحقق الفوري وإضافة الرصيد.</li>
+              <li>{tr("أدخل أي مبلغ ترغب به واضغط على \"متابعة التعبئة\".")}</li>
+              <li>{tr("حوّل المبلغ إلى معرف Binance Pay الخاص بالمتجر.")}</li>
+              <li>{tr("انسخ رقم العملية من Binance Pay وضعه للتحقق الفوري وإضافة الرصيد.")}</li>
             </ol>
           </div>
 
@@ -487,11 +487,11 @@ export default function BinanceTopUpSection({ onBalanceUpdated }: BinanceTopUpSe
             {createIntent.isPending ? (
               <>
                 <RefreshCw className="w-5 h-5 animate-spin" />
-                <span>جاري إنشاء طلب التعبئة...</span>
+                <span>{tr("جاري إنشاء طلب التعبئة...")}</span>
               </>
             ) : (
               <>
-                <span>متابعة التعبئة عبر Binance</span>
+                <span>{tr("متابعة التعبئة عبر Binance")}</span>
                 <ArrowRight className="w-4 h-4 rotate-180" />
               </>
             )}

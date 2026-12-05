@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 
 import { api, uploadFileWithProgress } from "@/lib/api";
 import { prepareServableImage } from "@/lib/imageForUpload";
@@ -92,7 +93,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
         if (!cancelled) setData(result);
       } catch (error) {
         if (!cancelled) {
-          setLoadError(error instanceof Error ? error.message : "تعذر فتح التقييم");
+          setLoadError(error instanceof Error ? error.message : tr("تعذر فتح التقييم"));
         }
       }
     })();
@@ -132,7 +133,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
       */
     const isVideo = (file.type || "").toLowerCase().startsWith("video/");
     if (slot === "proof" && isVideo) {
-      toast.error("إثبات التعليق يجب أن يكون صورة (لقطة شاشة).");
+      toast.error(tr("إثبات التعليق يجب أن يكون صورة (لقطة شاشة)."));
       return;
     }
 
@@ -141,7 +142,9 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
       const prepared = await prepareServableImage(file);
       if (!prepared.servable) {
         toast.error(
-          "تعذر تحويل هذه الصورة على جهازك. أرسلها بصيغة JPG أو PNG، أو اخترها من الاستوديو بدل «الملفات».",
+          tr(
+            "تعذر تحويل هذه الصورة على جهازك. أرسلها بصيغة JPG أو PNG، أو اخترها من الاستوديو بدل «الملفات».",
+          ),
         );
         return;
       }
@@ -149,11 +152,11 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
     }
 
     if (!isVideo && toUpload.size > 10 * MB) {
-      toast.error("الصورة كبيرة جداً. حاول إرسالها من الاستوديو لتصغيرها.");
+      toast.error(tr("الصورة كبيرة جداً. حاول إرسالها من الاستوديو لتصغيرها."));
       return;
     }
     if (isVideo && toUpload.size > 50 * MB) {
-      toast.error("المقطع كبير جداً (أكثر من ٥٠ ميغابايت). أرسل مقطعاً أقصر.");
+      toast.error(tr("المقطع كبير جداً (أكثر من ٥٠ ميغابايت). أرسل مقطعاً أقصر."));
       return;
     }
 
@@ -164,7 +167,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
       if (slot === "media") setMediaUrl(url);
       else setProofUrl(url);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "فشل رفع الملف");
+      toast.error(error instanceof Error ? error.message : tr("فشل رفع الملف"));
     } finally {
       setBusy(null);
       setProgress(0);
@@ -194,7 +197,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
       setDone(true);
       onSubmitted?.();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "تعذر إرسال التقييم");
+      toast.error(error instanceof Error ? error.message : tr("تعذر إرسال التقييم"));
     } finally {
       setBusy(null);
     }
@@ -213,7 +216,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
         dir="rtl"
         role="dialog"
         aria-modal="true"
-        aria-label="تقييم الطلب"
+        aria-label={tr("تقييم الطلب")}
       >
         {/*
           A scrim, because this is a modal task: the background is pushed back
@@ -221,7 +224,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
         */}
         <m.button
           type="button"
-          aria-label="إغلاق"
+          aria-label={tr("إغلاق")}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -248,19 +251,19 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                   type="button"
                   onClick={() => setStep(1)}
                   className="-ms-1 rounded-full p-1.5 text-muted-foreground transition-transform active:scale-95 hover:bg-muted hover:text-foreground"
-                  aria-label="رجوع"
+                  aria-label={tr("رجوع")}
                 >
                   <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
                 </button>
               ) : null}
               <div className="min-w-0">
                 <h2 className="text-[17px] font-black leading-tight tracking-[-0.02em] text-foreground">
-                  {done ? "وصل تقييمك" : "قيّم تسليم طلبك"}
+                  {done ? tr("وصل تقييمك") : tr("قيّم تسليم طلبك")}
                 </h2>
                 <p className="mt-0.5 truncate text-[11.5px] leading-relaxed text-muted-foreground">
                   {done
-                    ? "بانتظار موافقة الإدارة"
-                    : `#${data?.orderCode || ""} — خطوة ${step} من 2`}
+                    ? tr("بانتظار موافقة الإدارة")
+                    : `#${data?.orderCode || ""} — ${tr("خطوة")} ${step} ${tr("من")} 2`}
                 </p>
               </div>
             </div>
@@ -268,7 +271,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
               type="button"
               onClick={() => !busy && onClose()}
               className="rounded-full p-1.5 text-muted-foreground transition-transform active:scale-95 hover:bg-muted hover:text-foreground"
-              aria-label="إغلاق"
+              aria-label={tr("إغلاق")}
             >
               <X className="h-4.5 w-4.5" />
             </button>
@@ -321,7 +324,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                     <>
                       {wasRejected && data.submission?.rejectionReason ? (
                         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-[12px] leading-relaxed text-amber-900 dark:text-amber-200">
-                          <span className="font-bold">لم تُقبل محاولتك السابقة:</span>{" "}
+                          <span className="font-bold">{tr("لم تُقبل محاولتك السابقة:")}</span>{" "}
                           {data.submission.rejectionReason}
                         </p>
                       ) : null}
@@ -332,7 +335,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                       */}
                       <section className="space-y-2">
                         <h3 className="text-[12.5px] font-bold text-foreground">
-                          المنتجات التي تقيّمها
+                          {tr("المنتجات التي تقيّمها")}
                         </h3>
                         <ul className="space-y-1.5">
                           {data.products.map((product) => (
@@ -360,7 +363,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
 
                       <section className="space-y-2">
                         <h3 className="text-[12.5px] font-bold text-foreground">
-                          كيف كان التسليم؟
+                          {tr("كيف كان التسليم؟")}
                         </h3>
                         <div className="flex items-center gap-1.5">
                           {[1, 2, 3, 4, 5].map((star) => (
@@ -371,7 +374,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                               onPointerEnter={() => setHoverRating(star)}
                               onPointerLeave={() => setHoverRating(0)}
                               className="rounded-full p-0.5 transition-transform active:scale-90"
-                              aria-label={`${star} من 5`}
+                              aria-label={`${star} ${tr("من")} 5`}
                             >
                               <Star
                                 className={`h-7 w-7 transition-colors ${
@@ -383,7 +386,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                             </button>
                           ))}
                           <span className="ms-1.5 text-[12px] font-bold text-muted-foreground">
-                            {STAR_LABELS[hoverRating || rating]}
+                            {tr(STAR_LABELS[hoverRating || rating] ?? "")}
                           </span>
                         </div>
                       </section>
@@ -391,7 +394,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                       <section className="space-y-2">
                         <label className="block space-y-2">
                           <span className="text-[12.5px] font-bold text-foreground">
-                            {data.stepOneNote || "اكتب رأيك بتسليم المنتجات."}
+                            {data.stepOneNote || tr("اكتب رأيك بتسليم المنتجات.")}
                           </span>
                           <textarea
                             value={comment}
@@ -399,7 +402,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                               setComment(event.target.value.slice(0, commentMax))
                             }
                             rows={4}
-                            placeholder="مثال: وصلني الحساب خلال دقائق والدعم جاوبني فوراً."
+                            placeholder={tr("مثال: وصلني الحساب خلال دقائق والدعم جاوبني فوراً.")}
                             className="w-full resize-none rounded-2xl border border-border bg-background px-3.5 py-3 text-[13px] leading-relaxed text-start outline-none transition-colors focus:border-amber-500/60"
                           />
                         </label>
@@ -410,12 +413,12 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                               : "text-amber-600 dark:text-amber-400"
                           }`}
                         >
-                          {trimmed.length}/{commentMax} — {commentMin} أحرف على الأقل
+                          {trimmed.length}/{commentMax} — {commentMin} {tr("أحرف على الأقل")}
                         </p>
                       </section>
 
                       <Attachment
-                        label="أرفق صورة أو مقطعاً للتسليم"
+                        label={tr("أرفق صورة أو مقطعاً للتسليم")}
                         url={mediaUrl}
                         busy={busy === "media"}
                         progress={progress}
@@ -438,7 +441,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                     <>
                       <p className="rounded-2xl border border-border/60 bg-muted/30 p-3.5 text-[12.5px] leading-relaxed text-foreground">
                         {data.stepTwoNote ||
-                          "علّق على منشور الإنستغرام المثبّت، ثم أرفق صورة تعليقك."}
+                          tr("علّق على منشور الإنستغرام المثبّت، ثم أرفق صورة تعليقك.")}
                       </p>
 
                       {data.instagramPostUrl ? (
@@ -450,7 +453,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                           className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-3.5 text-[13px] font-bold text-white shadow-sm transition-transform active:scale-[0.98]"
                         >
                           <Instagram className="h-4 w-4" />
-                          <span>افتح المنشور وعلّق عليه</span>
+                          <span>{tr("افتح المنشور وعلّق عليه")}</span>
                           <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                         </a>
                       ) : (
@@ -460,7 +463,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                           proof impossible to check.
                         */
                         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-[12px] leading-relaxed text-amber-900 dark:text-amber-200">
-                          لم تُحدَّد بعد رابط المنشور المثبّت. راسل الدعم ليزوّدك به.
+                          {tr("لم تُحدَّد بعد رابط المنشور المثبّت. راسل الدعم ليزوّدك به.")}
                         </p>
                       )}
 
@@ -471,12 +474,12 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                           transition={SETTLE}
                           className="text-[11.5px] leading-relaxed text-muted-foreground"
                         >
-                          بعد نشر تعليقك، التقط صورة للشاشة تظهر فيها تعليقك وأرفقها هنا.
+                          {tr("بعد نشر تعليقك، التقط صورة للشاشة تظهر فيها تعليقك وأرفقها هنا.")}
                         </m.p>
                       ) : null}
 
                       <Attachment
-                        label="أرفق صورة تعليقك على المنشور"
+                        label={tr("أرفق صورة تعليقك على المنشور")}
                         url={proofUrl}
                         busy={busy === "proof"}
                         progress={progress}
@@ -497,8 +500,8 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
 
                       <p className="text-[11.5px] leading-relaxed text-muted-foreground">
                         {isUnderMaintenance("reviewReward")
-                          ? "كود خصم التقييم متوقف مؤقتاً للصيانة. يُنشر تقييمك بعد موافقة الإدارة."
-                          : "بعد موافقة الإدارة يصلك كود خصم ١٠٠٠ دينار صالح ٧ أيام. الكود مرة واحدة كل أسبوع لكل عميل."}
+                          ? tr("كود خصم التقييم متوقف مؤقتاً للصيانة. يُنشر تقييمك بعد موافقة الإدارة.")
+                          : tr("بعد موافقة الإدارة يصلك كود خصم ١٠٠٠ دينار صالح ٧ أيام. الكود مرة واحدة كل أسبوع لكل عميل.")}
                       </p>
                     </>
                   )}
@@ -516,7 +519,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                   disabled={!stepOneReady || Boolean(busy)}
                   className="w-full rounded-2xl bg-foreground px-5 py-3.5 text-[13px] font-bold text-background transition-transform active:scale-[0.98] disabled:opacity-40"
                 >
-                  التالي
+                  {tr("التالي")}
                 </button>
               ) : (
                 <button
@@ -526,7 +529,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                   className="flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 px-5 py-3.5 text-[13px] font-bold text-amber-950 transition-transform active:scale-[0.98] disabled:opacity-40"
                 >
                   {busy === "submit" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                  إرسال للموافقة
+                  {tr("إرسال للموافقة")}
                 </button>
               )}
             </footer>
@@ -567,13 +570,13 @@ function Attachment({
           <img src={url} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
         )}
         <span className="min-w-0 flex-1 text-[12px] font-bold text-emerald-800 dark:text-emerald-300">
-          تم الإرفاق
+          {tr("تم الإرفاق")}
         </span>
         <button
           type="button"
           onClick={onClear}
           className="rounded-full p-1.5 text-muted-foreground transition-transform active:scale-90 hover:bg-muted hover:text-foreground"
-          aria-label="إزالة المرفق"
+          aria-label={tr("إزالة المرفق")}
         >
           <X className="h-4 w-4" />
         </button>
@@ -592,7 +595,7 @@ function Attachment({
         <>
           <Loader2 className="h-4 w-4 animate-spin" />
           {/* A real percentage, because a spinner alone says nothing on a slow phone. */}
-          <span>{progress > 0 ? `${progress}%` : "جارٍ الرفع..."}</span>
+          <span>{progress > 0 ? `${progress}%` : tr("جارٍ الرفع...")}</span>
         </>
       ) : (
         <>
@@ -616,16 +619,16 @@ function SubmittedState({ approved }: { approved: boolean }) {
         <CheckCircle2 className="h-9 w-9" />
       </m.div>
       <h3 className="text-[15px] font-black tracking-[-0.01em] text-foreground">
-        {approved ? "تمت الموافقة على تقييمك" : "وصل تقييمك"}
+        {approved ? tr("تمت الموافقة على تقييمك") : tr("وصل تقييمك")}
       </h3>
       <p className="mx-auto max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
         {isUnderMaintenance("reviewReward")
           ? approved
-            ? "شكراً لك على تقييمك."
-            : "بانتظار موافقة الإدارة لنشر تقييمك. كود خصم التقييم متوقف مؤقتاً للصيانة."
+            ? tr("شكراً لك على تقييمك.")
+            : tr("بانتظار موافقة الإدارة لنشر تقييمك. كود خصم التقييم متوقف مؤقتاً للصيانة.")
           : approved
-            ? "شكراً لك. إن كنت مؤهلاً هذا الأسبوع فقد وصلك كود الخصم في محادثتك."
-            : "بانتظار موافقة الإدارة. بعدها يصلك كود خصم ١٠٠٠ دينار صالح ٧ أيام — مرة واحدة كل أسبوع لكل عميل."}
+            ? tr("شكراً لك. إن كنت مؤهلاً هذا الأسبوع فقد وصلك كود الخصم في محادثتك.")
+            : tr("بانتظار موافقة الإدارة. بعدها يصلك كود خصم ١٠٠٠ دينار صالح ٧ أيام — مرة واحدة كل أسبوع لكل عميل.")}
       </p>
     </div>
   );

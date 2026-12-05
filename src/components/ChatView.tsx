@@ -210,7 +210,7 @@ function OrderSelectionView({
                     : "bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400"
                 }`}
               >
-                {order.status === "completed" ? "تم التسليم" : "قيد التجهيز"}
+                {order.status === "completed" ? tr("تم التسليم") : tr("قيد التجهيز")}
               </span>
             </div>
             <p className="text-sm text-[var(--ink)]/70">
@@ -643,7 +643,7 @@ function WalletView({
               className="h-[56px] w-full rounded-xl border border-[var(--line)] bg-card px-4 text-right text-lg font-bold focus:border-[var(--ink)] focus:outline-none"
             />
             <span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-[var(--muted-ink)]">
-              {activeCurrencyInfo?.symbol || "د.ع"}
+              {activeCurrencyInfo?.symbol || tr("د.ع")}
             </span>
           </div>
           {overBalance && (
@@ -679,7 +679,7 @@ function WalletView({
             <p className="mt-2 text-[var(--ink)]/70">
               {tr("سنرسل للدعم طلب تحويل بقيمة")}{" "}
               <span className="text-lg font-bold text-[var(--ink)]">
-                {amount} {activeCurrencyInfo?.symbol || "د.ع"}
+                {amount} {activeCurrencyInfo?.symbol || tr("د.ع")}
               </span>
             </p>
           </div>
@@ -1950,7 +1950,7 @@ export default function ChatView({
     */
     const pendingImage = msg.payload?.["imageUrl"];
     if (typeof pendingImage === "string" && pendingImage.startsWith("blob:")) {
-      toast.error("لم يكتمل رفع الصورة. أعد إرفاقها من جديد.");
+      toast.error(tr("لم يكتمل رفع الصورة. أعد إرفاقها من جديد."));
       return;
     }
     setServerMessages((prev) =>
@@ -1968,7 +1968,7 @@ export default function ChatView({
       );
     } catch (err) {
       const reason =
-        err instanceof Error && err.message ? err.message : "تعذر الإرسال. حاول مرة أخرى.";
+        err instanceof Error && err.message ? err.message : tr("تعذر الإرسال. حاول مرة أخرى.");
       toast.error(reason);
       setServerMessages((prev) =>
         prev.map((m) => (m.id === msg.id ? { ...m, status: "failed", failureReason: reason } : m)),
@@ -2000,7 +2000,9 @@ export default function ChatView({
     */
     if (!servable) {
       toast.error(
-        "تعذر تحويل هذه الصورة على جهازك. أرسلها بصيغة JPG أو PNG، أو اخترها من الاستوديو بدل «الملفات».",
+        tr(
+          "تعذر تحويل هذه الصورة على جهازك. أرسلها بصيغة JPG أو PNG، أو اخترها من الاستوديو بدل «الملفات».",
+        ),
       );
       return;
     }
@@ -2013,11 +2015,11 @@ export default function ChatView({
     const isVideoFile = (file.type || "").toLowerCase().startsWith("video/");
     const MB = 1024 * 1024;
     if (!isVideoFile && file.size > 10 * MB) {
-      toast.error("الصورة كبيرة جداً. حاول إرسالها من الاستوديو لتصغيرها.");
+      toast.error(tr("الصورة كبيرة جداً. حاول إرسالها من الاستوديو لتصغيرها."));
       return;
     }
     if (isVideoFile && file.size > 50 * MB) {
-      toast.error("المقطع كبير جداً (أكثر من ٥٠ ميغابايت). أرسل مقطعاً أقصر.");
+      toast.error(tr("المقطع كبير جداً (أكثر من ٥٠ ميغابايت). أرسل مقطعاً أقصر."));
       return;
     }
 
@@ -2078,7 +2080,7 @@ export default function ChatView({
           the same unactionable report.
         */
         const reason =
-          err instanceof Error && err.message ? err.message : "تعذر إرسال الصورة. حاول مرة أخرى.";
+          err instanceof Error && err.message ? err.message : tr("تعذر إرسال الصورة. حاول مرة أخرى.");
         toast.error(reason);
         setServerMessages((prev) =>
           prev.map((m) =>
@@ -2098,7 +2100,7 @@ export default function ChatView({
         disagreed.
       */
       if (!user) {
-        toast.error("سجّل الدخول أولاً لإرسال صورة.");
+        toast.error(tr("سجّل الدخول أولاً لإرسال صورة."));
         return;
       }
       try {
@@ -2107,13 +2109,13 @@ export default function ChatView({
           chatType: "AUTOMATED_SUPPORT",
         });
         const newThreadId = created?.thread?.id;
-        if (!newThreadId) throw new Error("تعذر بدء المحادثة.");
+        if (!newThreadId) throw new Error(tr("تعذر بدء المحادثة."));
         setThreadId(newThreadId);
         const { url } = await uploadFileWithProgress(file, "chat");
         await api.sendMessage({ threadId: newThreadId, imageUrl: url, text: "مرفق" });
       } catch (err) {
         const reason =
-          err instanceof Error && err.message ? err.message : "تعذر إرسال الصورة. حاول مرة أخرى.";
+          err instanceof Error && err.message ? err.message : tr("تعذر إرسال الصورة. حاول مرة أخرى.");
         toast.error(reason);
       }
     }
@@ -2149,13 +2151,13 @@ export default function ChatView({
         if (res.thread) {
           setThreadId(res.thread.id);
           void queryClient.invalidateQueries({ queryKey: ["threads"] });
-          toast.success("تم إرسال طلبك للإدارة بنجاح — بانتظار المشرف");
+          toast.success(tr("تم إرسال طلبك للإدارة بنجاح — بانتظار المشرف"));
         }
       } else {
         const stamp = Date.now();
         const offlineMsg =
           res.offlineMessage ||
-          `فريق الدعم غير متاح حاليًا. ساعات العمل: ${res.workingHoursText || "09:00 ص - 11:00 م"} بتوقيت بغداد. يمكنك استخدام المساعد الآلي الآن، أو العودة خلال ساعات العمل.`;
+          `${tr("فريق الدعم غير متاح حاليًا. ساعات العمل:")} ${res.workingHoursText || "09:00 – 23:00"} ${tr("بتوقيت بغداد. يمكنك استخدام المساعد الآلي الآن، أو العودة خلال ساعات العمل.")}`;
 
         if (!isHumanChat) {
           pushLocal({
@@ -2167,7 +2169,7 @@ export default function ChatView({
         }
       }
     } catch {
-      toast.error("تعذر إرسال طلب الدعم");
+      toast.error(tr("تعذر إرسال طلب الدعم"));
     } finally {
       setIsPeerTyping(false);
     }
@@ -2179,12 +2181,12 @@ export default function ChatView({
       supportCountdownTimerRef.current = null;
     }
     setSupportCountdown(null);
-    toast.info("تم إلغاء طلب التحدث مع المشرف");
+    toast.info(tr("تم إلغاء طلب التحدث مع المشرف"));
     if (!isHumanChat) {
       pushLocal({
         id: `${Date.now()}-cancelled`,
         sender: "ai",
-        text: "تم إلغاء طلب التحدث مع المشرف. يمكنك الاستمرار في المحادثة معي هنا.",
+        text: tr("تم إلغاء طلب التحدث مع المشرف. يمكنك الاستمرار في المحادثة معي هنا."),
         createdAt: new Date().toISOString(),
         status: "sent",
       });
@@ -2196,7 +2198,7 @@ export default function ChatView({
       pushLocal({
         id: Date.now().toString(),
         sender: "ai",
-        text: "يرجى تسجيل الدخول أولاً للتحدث مع فريق الدعم والإدارة.",
+        text: tr("يرجى تسجيل الدخول أولاً للتحدث مع فريق الدعم والإدارة."),
       });
       return;
     }
@@ -2918,12 +2920,12 @@ export default function ChatView({
                           msg.payload["currency"] ??
                             currentOrder?.currency ??
                             activeCurrencyInfo?.symbol ??
-                            "د.ع",
+                            tr("د.ع"),
                         )}
                         paymentStatus={String(
                           msg.payload["paymentStatus"] ?? currentOrder?.paymentStatus ?? "paid",
                         )}
-                        paymentMethod="محفظة بنانا"
+                        paymentMethod={tr("محفظة بنانا")}
                         status={currentOrder?.status ?? "processing"}
                         createdAt={currentOrder?.createdAt ?? msg.createdAt}
                         text={
@@ -2976,7 +2978,7 @@ export default function ChatView({
                             {msg.text ||
                               (lang === "en"
                                 ? "Order has been completed successfully ✅"
-                                : "تم اكتمال الطلب بنجاح ✅")}
+                                : tr("تم اكتمال الطلب بنجاح ✅"))}
                           </span>
                         </div>
                         {typeof msg.payload?.["code"] === "string" && (
@@ -3067,7 +3069,7 @@ export default function ChatView({
                           >
                             <img
                               src={String(msg.payload["imageUrl"] ?? "")}
-                              alt="مرفق"
+                              alt={tr("مرفق")}
                               className={`max-h-64 w-full rounded-[12px] object-cover ${
                                 msg.status === "sending" ? "blur-[2px]" : ""
                               }`}
@@ -3106,7 +3108,7 @@ export default function ChatView({
                                 {msg.uploadProgress}%
                               </span>
                             </div>
-                            <span className="mt-1 text-[10px] font-bold">جاري الرفع...</span>
+                            <span className="mt-1 text-[10px] font-bold">{tr("جاري الرفع...")}</span>
                           </div>
                         )}
                         {msg.status === "failed" && (
@@ -3207,7 +3209,7 @@ export default function ChatView({
                               {String(msg.payload["amount"] ?? "")}
                             </span>
                             <span className="text-sm font-bold tracking-wide text-[var(--peach)]">
-                              {activeCurrencyInfo?.symbol || "د.ع"}
+                              {activeCurrencyInfo?.symbol || tr("د.ع")}
                             </span>
                           </div>
                         </div>
@@ -3236,7 +3238,7 @@ export default function ChatView({
                           className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--ink)] text-[var(--page)] font-bold text-xs hover:bg-[var(--ink-strong)] transition-all shadow-xs cursor-pointer"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                          <span>الانتقال إلى الرد الآلي</span>
+                          <span>{tr("الانتقال إلى الرد الآلي")}</span>
                         </button>
                       </div>
                     ) : (
@@ -3339,7 +3341,7 @@ export default function ChatView({
                 )} ${bubbleSide(false)} border border-[var(--line)] bg-card px-4 py-3 text-[var(--ink)] shadow-xs`}
               >
                 <span className="text-[12px] font-medium text-[var(--muted-ink)]">
-                  {isAutomatedThread ? "المساعد الآلي يفكر" : "الدعم يكتب"}
+                  {isAutomatedThread ? tr("المساعد الآلي يفكر") : tr("الدعم يكتب")}
                 </span>
                 {[0, 0.2, 0.4].map((delay) => (
                   <m.div
@@ -3427,11 +3429,11 @@ export default function ChatView({
                 </div>
                 <div>
                   <p className="text-xs font-black text-amber-950 dark:text-amber-200">
-                    طلب التحدث مع المشرف قيد التجهيز...
+                    {tr("طلب التحدث مع المشرف قيد التجهيز...")}
                   </p>
                   <p className="text-[11px] text-amber-800/80 dark:text-amber-300/80">
-                    سيتم فتح تذكرة مع الإدارة خلال {supportCountdown.secondsRemaining} ثانية، يمكنك
-                    الإلغاء إذا كنت تريد المتابعة هنا.
+                    {tr("سيتم فتح تذكرة مع الإدارة خلال")} {supportCountdown.secondsRemaining}{" "}
+                    {tr("ثانية، يمكنك الإلغاء إذا كنت تريد المتابعة هنا.")}
                   </p>
                 </div>
               </div>
@@ -3439,7 +3441,7 @@ export default function ChatView({
                 onClick={handleCancelHumanSupportRequest}
                 className="shrink-0 rounded-xl bg-card border border-amber-500/30 px-3 py-1.5 text-xs font-black text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors shadow-xs cursor-pointer"
               >
-                إلغاء الطلب
+                {tr("إلغاء الطلب")}
               </button>
             </m.div>
           )}
@@ -3943,7 +3945,7 @@ export default function ChatView({
                   className="mb-6 flex items-center justify-between"
                 >
                   <h2 className="text-xl font-bold text-[var(--ink)]">
-                    {isAdmin ? "كل المحادثات" : "المحادثات السابقة"}
+                    {isAdmin ? tr("كل المحادثات") : tr("المحادثات السابقة")}
                   </h2>
                   <button
                     onClick={() => setShowHistory(false)}
@@ -3996,7 +3998,7 @@ export default function ChatView({
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 mb-0.5">
                             <h3 className="truncate text-[15px] font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--ink-strong)]">
-                              {thread.subject || (isAi ? "المساعد الآلي" : "محادثة الدعم")}
+                              {thread.subject ? tr(thread.subject) : isAi ? tr("المساعد الآلي") : tr("محادثة الدعم")}
                             </h3>
                           </div>
                           <p className="truncate text-[12px] text-[var(--muted-ink)]">
@@ -4008,7 +4010,7 @@ export default function ChatView({
                         <span className="flex shrink-0 items-center gap-1.5">
                           {isAdmin && thread.needsAdmin ? (
                             <span className="rounded-md bg-[var(--danger,#dc2626)] px-2 py-1 text-[10px] font-bold text-white">
-                              يحتاج ردك
+                              {tr("يحتاج ردك")}
                             </span>
                           ) : null}
                           <span
@@ -4024,11 +4026,11 @@ export default function ChatView({
                           >
                             {isOrder
                               ? isDelivery
-                                ? "⚡ تسليم"
-                                : "📦 طلب"
+                                ? `⚡ ${tr("تسليم")}`
+                                : `📦 ${tr("طلب")}`
                               : isAi
-                                ? "🤖 مساعد آلي"
-                                : "👤 دعم الإدارة"}
+                                ? `🤖 ${tr("مساعد آلي")}`
+                                : `👤 ${tr("دعم الإدارة")}`}
                           </span>
                         </span>
                       </m.button>
@@ -4074,7 +4076,7 @@ export default function ChatView({
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-[var(--ink)]">
-                      {isAr ? "فاتورة الطلب الرقمي" : "Digital Order Invoice"}
+                      {tr("فاتورة الطلب الرقمي")}
                     </h3>
                     <p className="text-[11px] font-mono text-[var(--muted-ink)]">
                       {selectedInvoiceOrder.code}
@@ -4096,11 +4098,11 @@ export default function ChatView({
                 <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
                   <div>
                     <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {isAr ? "تاريخ الطلب" : "Order Date"}
+                      {tr("تاريخ الطلب")}
                     </span>
                     <span className="font-bold text-[var(--ink)] text-[11px]">
                       {new Date(selectedInvoiceOrder.createdAt).toLocaleDateString(
-                        isAr ? "ar-IQ" : "en-US",
+                        isAr ? "ar-IQ" : lang === "tr" ? "tr-TR" : "en-US",
                         {
                           year: "numeric",
                           month: "short",
@@ -4113,33 +4115,29 @@ export default function ChatView({
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {isAr ? "حالة الدفع" : "Payment Status"}
+                      {tr("حالة الدفع")}
                     </span>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400 text-[11px] flex items-center gap-1">
                       <Check className="h-3 w-3" />
-                      {isAr ? "مدفوع من المحفظة" : "Paid via Wallet"}
+                      {tr("مدفوع من المحفظة")}
                     </span>
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {isAr ? "طريقة التسليم" : "Delivery Method"}
+                      {tr("طريقة التسليم")}
                     </span>
                     <span className="font-bold text-[var(--ink)] text-[11px]">
-                      {isAr ? "تسليم رقمي في المحادثة" : "Digital Chat Delivery"}
+                      {tr("تسليم رقمي في المحادثة")}
                     </span>
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {isAr ? "حالة الطلب" : "Order Status"}
+                      {tr("حالة الطلب")}
                     </span>
                     <span className="font-bold text-amber-600 dark:text-amber-400 text-[11px]">
                       {selectedInvoiceOrder.status === "completed"
-                        ? isAr
-                          ? "مكتمل"
-                          : "Completed"
-                        : isAr
-                          ? "قيد التجهيز"
-                          : "Processing"}
+                        ? tr("مكتمل")
+                        : tr("قيد التجهيز")}
                     </span>
                   </div>
                 </div>
@@ -4147,7 +4145,7 @@ export default function ChatView({
                 {/* Items */}
                 <div>
                   <div className="text-[11px] font-bold text-[var(--muted-ink)] mb-2 uppercase tracking-wider">
-                    {isAr ? "تفاصيل المنتجات" : "Items Summary"}
+                    {tr("تفاصيل المنتجات")}
                   </div>
                   <div className="border border-[var(--line)] rounded-xl overflow-hidden divide-y divide-[var(--line)]">
                     {selectedInvoiceOrder.items.map((item, i) => (
@@ -4176,20 +4174,20 @@ export default function ChatView({
                 {/* Totals */}
                 <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] space-y-1.5">
                   <div className="flex justify-between text-[var(--muted-ink)] text-[11px]">
-                    <span>{isAr ? "المجموع الفرعي:" : "Subtotal:"}</span>
+                    <span>{tr("المجموع الفرعي:")}</span>
                     <span className="font-mono font-medium">
                       {selectedInvoiceOrder.total.toLocaleString()}{" "}
                       {selectedInvoiceOrder.currency || "IQD"}
                     </span>
                   </div>
                   <div className="flex justify-between text-[var(--muted-ink)] text-[11px]">
-                    <span>{isAr ? "رسوم التجهيز والتسليم:" : "Fulfillment Fee:"}</span>
+                    <span>{tr("رسوم التجهيز والتسليم:")}</span>
                     <span className="font-mono text-emerald-600 font-bold">
-                      {isAr ? "مجاناً" : "Free"}
+                      {tr("مجاناً")}
                     </span>
                   </div>
                   <div className="pt-2 border-t border-[var(--line)] flex justify-between items-baseline font-bold text-[var(--ink)] text-sm">
-                    <span>{isAr ? "المجموع النهائي المدفوع:" : "Total Paid:"}</span>
+                    <span>{tr("المجموع النهائي المدفوع:")}</span>
                     <span className="text-base font-black font-mono text-amber-600 dark:text-amber-400">
                       {selectedInvoiceOrder.total.toLocaleString()}{" "}
                       {selectedInvoiceOrder.currency || "IQD"}
@@ -4208,14 +4206,14 @@ export default function ChatView({
                   className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[var(--surface-3)] hover:bg-[var(--line)] text-xs font-bold text-[var(--ink)] transition-colors cursor-pointer"
                 >
                   <Printer className="h-3.5 w-3.5" />
-                  <span>{isAr ? "طباعة الفاتورة" : "Print Invoice"}</span>
+                  <span>{tr("طباعة الفاتورة")}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedInvoiceOrder(null)}
                   className="flex-1 py-2.5 rounded-xl bg-[var(--ink)] text-[var(--page)] text-xs font-bold hover:bg-[var(--ink-strong)] transition-colors cursor-pointer"
                 >
-                  {isAr ? "إغلاق" : "Close"}
+                  {tr("إغلاق")}
                 </button>
               </div>
             </m.div>

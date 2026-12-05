@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 import BinanceTopUpSection from "@/components/BinanceTopUpSection";
 import { uploadFileWithProgress } from "@/lib/api";
 import { prepareImageForUpload } from "@/lib/imageForUpload";
@@ -191,7 +192,7 @@ export function TopUpModal({
       const prepared = await prepareImageForUpload(file);
       const res = await uploadFileWithProgress(prepared, "wallets");
       setProofUrl(res.url);
-      toast.success("تم رفع الصورة");
+      toast.success(tr("تم رفع الصورة"));
     } catch (err) {
       /*
         The server's own reason. It says whether the format cannot be read, the
@@ -202,7 +203,7 @@ export function TopUpModal({
       const reason =
         err instanceof Error && err.message
           ? err.message
-          : "فشل رفع الصورة، يرجى المحاولة مرة أخرى";
+          : tr("فشل رفع الصورة، يرجى المحاولة مرة أخرى");
       toast.error(reason);
     } finally {
       setIsUploading(false);
@@ -221,10 +222,10 @@ export function TopUpModal({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedText(true);
-      toast.success("تم النسخ");
+      toast.success(tr("تم النسخ"));
       setTimeout(() => setCopiedText(false), 2000);
     } catch {
-      toast.error("تعذّر النسخ — اضغط مطولًا على الرقم لنسخه");
+      toast.error(tr("تعذّر النسخ — اضغط مطولًا على الرقم لنسخه"));
     }
   };
 
@@ -309,7 +310,7 @@ export function TopUpModal({
                 type="button"
                 onClick={() => pickMethod(null)}
                 className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-muted"
-                aria-label="رجوع إلى طرق الشحن"
+                aria-label={tr("رجوع إلى طرق الشحن")}
               >
                 <ChevronRight className="size-5" />
               </button>
@@ -317,11 +318,11 @@ export function TopUpModal({
               <span className="size-10 shrink-0" aria-hidden />
             )}
             <DialogPrimitive.Title className="min-w-0 flex-1 truncate text-center text-base font-black">
-              {current ? current.label : "شحن الرصيد"}
+              {current ? tr(current.label) : tr("شحن الرصيد")}
             </DialogPrimitive.Title>
             <DialogPrimitive.Close
               className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              aria-label="إغلاق"
+              aria-label={tr("إغلاق")}
             >
               <X className="size-5" />
             </DialogPrimitive.Close>
@@ -344,7 +345,7 @@ export function TopUpModal({
             ) : method === "banan_code" ? (
               <div className="space-y-3 pt-1">
                 <p className="text-sm text-muted-foreground">
-                  أدخل كود بنانتو كما وصلك، ويُضاف رصيده إلى محفظتك فورًا.
+                  {tr("أدخل كود بنانتو كما وصلك، ويُضاف رصيده إلى محفظتك فورًا.")}
                 </p>
                 <input
                   value={bananCode}
@@ -353,7 +354,7 @@ export function TopUpModal({
                   onKeyDown={(e) => {
                     if (e.key === "Enter") void handleConsumeBananSubmit();
                   }}
-                  placeholder="مثال: BANAN-XXXX-XXXX"
+                  placeholder={tr("مثال: BANAN-XXXX-XXXX")}
                   dir="ltr"
                   autoCapitalize="characters"
                   autoComplete="off"
@@ -378,10 +379,10 @@ export function TopUpModal({
                   n={isTransfer ? 2 : 1}
                   title={
                     method === "eshop_card"
-                      ? "قيمة البطاقة"
+                      ? tr("قيمة البطاقة")
                       : current.dollars
-                        ? "المبلغ المحوَّل بالدولار"
-                        : "المبلغ المحوَّل"
+                        ? tr("المبلغ المحوَّل بالدولار")
+                        : tr("المبلغ المحوَّل")
                   }
                 >
                   <AmountField
@@ -418,10 +419,10 @@ export function TopUpModal({
                       <Sparkles className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <div className="min-w-0 flex-1 text-xs leading-relaxed">
                         <p className="font-bold text-emerald-700 dark:text-emerald-300">
-                          بونص نينتندو +{nintendoBonusPercent}%
+                          {tr("بونص نينتندو")} +{nintendoBonusPercent}%
                         </p>
                         <p className="text-muted-foreground">
-                          يُضاف إلى رصيدك{" "}
+                          {tr("يُضاف إلى رصيدك")}{" "}
                           <span className="font-black text-foreground" dir="ltr">
                             ${(amountValue + bonusOf(amountValue)).toFixed(2)}
                           </span>{" "}
@@ -430,7 +431,7 @@ export function TopUpModal({
                             {usdToIqd(amountValue + bonusOf(amountValue), usdIqdRate).toLocaleString(
                               "en-US",
                             )}{" "}
-                            د.ع
+                            {tr("د.ع")}
                           </span>
                         </p>
                       </div>
@@ -439,17 +440,17 @@ export function TopUpModal({
                   {(method === "crypto" || (method === "eshop_card" && !nintendoBonusEnabled)) &&
                     amountValue > 0 && (
                     <p className="text-xs text-muted-foreground">
-                      يُضاف إلى رصيدك ≈{" "}
+                      {tr("يُضاف إلى رصيدك")} ≈{" "}
                       <span className="font-bold text-foreground" dir="ltr">
-                        {usdToIqd(amountValue, usdIqdRate).toLocaleString("en-US")} د.ع
+                        {usdToIqd(amountValue, usdIqdRate).toLocaleString("en-US")} {tr("د.ع")}
                       </span>{" "}
-                      (سعر الصرف {usdIqdRate.toLocaleString("en-US")} د.ع للدولار)
+                      ({tr("سعر الصرف")} {usdIqdRate.toLocaleString("en-US")} {tr("د.ع للدولار")})
                     </p>
                   )}
                 </Step>
 
                 {method === "eshop_card" && (
-                  <Step n={2} title="كود البطاقة">
+                  <Step n={2} title={tr("كود البطاقة")}>
                     <input
                       value={eshopCode}
                       onChange={(e) => setEshopCode(latinDigits(e.target.value).toUpperCase())}
@@ -466,7 +467,7 @@ export function TopUpModal({
 
                 <Step
                   n={3}
-                  title={method === "eshop_card" ? "صورة البطاقة (اختياري)" : "صورة إيصال التحويل"}
+                  title={method === "eshop_card" ? tr("صورة البطاقة (اختياري)") : tr("صورة إيصال التحويل")}
                 >
                   <ProofPicker
                     proofUrl={proofUrl}
@@ -492,8 +493,8 @@ export function TopUpModal({
                 <SubmitButton
                   disabled={isPending || !bananCode.trim()}
                   busy={isPending}
-                  busyLabel="جاري التفعيل…"
-                  label="تفعيل الكود"
+                  busyLabel={tr("جاري التفعيل…")}
+                  label={tr("تفعيل الكود")}
                   onClick={handleConsumeBananSubmit}
                 />
               ) : (
@@ -501,14 +502,14 @@ export function TopUpModal({
                   <SubmitButton
                     disabled={!canSubmitRecharge}
                     busy={isPending}
-                    busyLabel="جاري الإرسال…"
-                    label="إرسال للمراجعة"
+                    busyLabel={tr("جاري الإرسال…")}
+                    label={tr("إرسال للمراجعة")}
                     onClick={handleRechargeSubmit}
                   />
                   <p className="mt-2 text-center text-[11px] leading-relaxed text-muted-foreground">
                     {method === "eshop_card"
-                      ? "نراجع البطاقة ثم يُضاف الرصيد، وتتابع الطلب في سجل المحفظة."
-                      : "نراجع الإيصال ثم يُضاف الرصيد، وتتابع الطلب في سجل المحفظة."}
+                      ? tr("نراجع البطاقة ثم يُضاف الرصيد، وتتابع الطلب في سجل المحفظة.")
+                      : tr("نراجع الإيصال ثم يُضاف الرصيد، وتتابع الطلب في سجل المحفظة.")}
                   </p>
                 </>
               )}
@@ -533,7 +534,7 @@ function MethodList({
 }) {
   return (
     <div className="space-y-3 pt-1">
-      <p className="px-1 text-sm text-muted-foreground">اختر طريقة الشحن</p>
+      <p className="px-1 text-sm text-muted-foreground">{tr("اختر طريقة الشحن")}</p>
       <ul className="overflow-hidden rounded-2xl border border-border bg-background/60">
         {methods.map((m, index) => (
           <li key={m.key} className={cn(index > 0 && "border-t border-border")}>
@@ -547,15 +548,15 @@ function MethodList({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-1.5 text-[15px] font-bold text-foreground">
-                  {m.label}
+                  {tr(m.label)}
                   {m.instant && (
                     <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-black text-emerald-700 dark:text-emerald-300">
-                      فوري
+                      {tr("فوري")}
                     </span>
                   )}
                   {m.key === "eshop_card" && bonusPercent > 0 && (
                     <span className="rounded-full bg-primary/12 px-2 py-0.5 text-[10px] font-black text-primary">
-                      +{bonusPercent}% بونص
+                      +{bonusPercent}% {tr("بونص")}
                     </span>
                   )}
                 </span>
@@ -601,12 +602,12 @@ function TransferStep({
 }) {
   const what =
     method.key === "zain_cash"
-      ? "رقم زين كاش"
+      ? tr("رقم زين كاش")
       : method.key === "rafidain"
-        ? "رقم بطاقة الرافدين"
-        : "عنوان المحفظة";
+        ? tr("رقم بطاقة الرافدين")
+        : tr("عنوان المحفظة");
   return (
-    <Step n={1} title={`حوّل المبلغ إلى ${what}`}>
+    <Step n={1} title={`${tr("حوّل المبلغ إلى")} ${what}`}>
       <div className="flex items-center gap-2 rounded-2xl border border-border bg-muted/40 p-2 ps-4">
         <span
           dir="ltr"
@@ -625,7 +626,7 @@ function TransferStep({
           ) : (
             <Copy className="size-4" />
           )}
-          {copied ? "تم" : "نسخ"}
+          {copied ? tr("تم") : tr("نسخ")}
         </button>
       </div>
       {target.qr && (
@@ -637,12 +638,12 @@ function TransferStep({
             aria-expanded={showQr}
           >
             <QrCode className="size-4" />
-            {showQr ? "إخفاء رمز QR" : "عرض رمز QR"}
+            {showQr ? tr("إخفاء رمز QR") : tr("عرض رمز QR")}
           </button>
           {showQr && (
             <img
               src={target.qr}
-              alt={`رمز QR — ${method.label}`}
+              alt={`${tr("رمز QR")} — ${tr(method.label)}`}
               className="mx-auto size-48 rounded-2xl border border-border bg-white object-contain p-2"
             />
           )}
@@ -673,11 +674,11 @@ function AmountField({
         inputMode={dollars ? "decimal" : "numeric"}
         placeholder={dollars ? "0.00" : "25,000"}
         dir="ltr"
-        aria-label={dollars ? "المبلغ بالدولار" : "المبلغ بالدينار"}
+        aria-label={dollars ? tr("المبلغ بالدولار") : tr("المبلغ بالدينار")}
         className="min-w-0 flex-1 bg-transparent text-right text-2xl font-black tabular-nums text-foreground outline-none placeholder:text-muted-foreground/40"
       />
       <span className="shrink-0 text-sm font-bold text-muted-foreground">
-        {dollars ? "$" : "د.ع"}
+        {dollars ? "$" : tr("د.ع")}
       </span>
     </div>
   );
@@ -699,24 +700,24 @@ function ProofPicker({
       <div className="flex items-center gap-3 rounded-2xl border border-border bg-background p-2 pe-3">
         <img
           src={proofUrl}
-          alt="صورة الإثبات"
+          alt={tr("صورة الإثبات")}
           className="size-16 shrink-0 rounded-xl object-cover"
         />
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-sm font-bold text-foreground">
             <Check className="size-4 text-emerald-600 dark:text-emerald-400" />
-            تم رفع الصورة
+            {tr("تم رفع الصورة")}
           </p>
           <div className="mt-1 flex gap-3 text-xs font-bold">
             <button type="button" onClick={onPick} className="cursor-pointer text-primary">
-              تغيير
+              {tr("تغيير")}
             </button>
             <button
               type="button"
               onClick={onRemove}
               className="cursor-pointer text-rose-600 dark:text-rose-400"
             >
-              حذف
+              {tr("حذف")}
             </button>
           </div>
         </div>
@@ -733,13 +734,13 @@ function ProofPicker({
       {isUploading ? (
         <>
           <RefreshCw className="size-5 animate-spin text-muted-foreground" />
-          <span className="text-xs font-bold text-muted-foreground">جاري رفع الصورة…</span>
+          <span className="text-xs font-bold text-muted-foreground">{tr("جاري رفع الصورة…")}</span>
         </>
       ) : (
         <>
           <ImagePlus className="size-6 text-muted-foreground" />
-          <span className="text-sm font-bold text-foreground">اضغط لاختيار صورة</span>
-          <span className="text-[11px] text-muted-foreground">لقطة شاشة أو صورة واضحة</span>
+          <span className="text-sm font-bold text-foreground">{tr("اضغط لاختيار صورة")}</span>
+          <span className="text-[11px] text-muted-foreground">{tr("لقطة شاشة أو صورة واضحة")}</span>
         </>
       )}
     </button>

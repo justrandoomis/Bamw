@@ -210,7 +210,7 @@ function CartItemCard({
     if (line.offerLabel) parts.push(line.offerLabel);
     if (line.optionName) parts.push(line.optionName);
     if (line.typeName) parts.push(line.typeName);
-    if (line.meta?.editionId) parts.push(`إصدار خاص`);
+    if (line.meta?.editionId) parts.push(tr("إصدار خاص"));
     return parts.join(" • ");
   };
 
@@ -322,7 +322,7 @@ function CartItemCard({
               }
             }}
             className="w-8 h-8 rounded-xl border border-border bg-background hover:bg-muted active:scale-90 text-foreground flex items-center justify-center transition-all shadow-xs"
-            aria-label="إنقاص الكمية"
+            aria-label={tr("إنقاص الكمية")}
           >
             {line.quantity <= 1 ? (
               <Trash2 className="w-3.5 h-3.5 text-destructive" />
@@ -345,7 +345,7 @@ function CartItemCard({
               onUpdateQuantity(line.productId, line.quantity + 1);
             }}
             className="w-8 h-8 rounded-xl border border-border bg-background hover:bg-muted active:scale-90 text-foreground flex items-center justify-center transition-all shadow-xs"
-            aria-label="زيادة الكمية"
+            aria-label={tr("زيادة الكمية")}
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
@@ -462,7 +462,7 @@ function CartPage() {
           product || (bundles.find((b) => String(b.id) === String(l.productId)) as any);
         return {
           ...l,
-          title: l.title || entity?.titleEn || entity?.english_name || entity?.title || "منتج",
+          title: l.title || entity?.titleEn || entity?.english_name || entity?.title || tr("منتج"),
           // The catalogue wins over the persisted line. A cart line is stored
           // in localStorage, so a picture chosen by an older build (or from a
           // field that has since been corrected) would otherwise be pinned
@@ -519,7 +519,7 @@ function CartPage() {
         id: String(item.id ?? `${item.product_id}_${kind}`),
         productId: item.product_id,
         title:
-          entity?.titleEn || (entity as any)?.english_name || entity?.title || "منتج غير معروف",
+          entity?.titleEn || (entity as any)?.english_name || entity?.title || tr("منتج غير معروف"),
         image: resolvePurchaseImage(entity).url,
         source: entity,
         // Same rule as above: the catalogue, priced through the selection.
@@ -647,14 +647,14 @@ function CartPage() {
           setSelectedTargetProductId(String(res.coupon.targetProductId));
         }
         playSound("turn_on", 0.5);
-        toast.success("تم تطبيق كود الخصم بنجاح!");
+        toast.success(tr("تم تطبيق كود الخصم بنجاح!"));
       } else {
         setAppliedCoupon(null);
-        setCouponError(res.message || "كود الخصم غير صالح أو منتهي الصلاحية");
+        setCouponError(res.message || tr("كود الخصم غير صالح أو منتهي الصلاحية"));
         playSound("Error", 0.5);
       }
     } catch (e) {
-      setCouponError("حدث خطأ أثناء التحقق من كود الخصم");
+      setCouponError(tr("حدث خطأ أثناء التحقق من كود الخصم"));
       playSound("Error", 0.5);
     } finally {
       setIsApplyingCoupon(false);
@@ -666,7 +666,7 @@ function CartPage() {
     setCouponCode("");
     setSelectedTargetProductId(undefined);
     setCouponError("");
-    toast.info("تم إلغاء كود الخصم");
+    toast.info(tr("تم إلغاء كود الخصم"));
   };
 
   // Revalidate coupon when cart contents change
@@ -689,7 +689,7 @@ function CartPage() {
             }
           } else {
             setAppliedCoupon(null);
-            setCouponError(res.message || "لم يعد الكوبون صالحاً لمحتويات السلة الحالية");
+            setCouponError(res.message || tr("لم يعد الكوبون صالحاً لمحتويات السلة الحالية"));
           }
         } catch {
           // ignore background reval failure
@@ -773,7 +773,7 @@ function CartPage() {
   const executeRemove = async (line: CartLine) => {
     removeLocal(line.productId, line.offerKind, line.optionId, line.typeId, line.editionId);
     playSound("turn_off", 0.6);
-    toast.success("تم حذف المنتج من السلة");
+    toast.success(tr("تم حذف المنتج من السلة"));
 
     const item = dbItems.find((i: any) => String(i.product_id) === String(line.productId)) as any;
     if (item && user) {
@@ -842,7 +842,7 @@ function CartPage() {
       */
       void refreshMe();
       playSound("bumper_end", 0.7);
-      toast.success("تم تأكيد الطلب والدفع بنجاح!");
+      toast.success(tr("تم تأكيد الطلب والدفع بنجاح!"));
       // Its updates go out on Telegram: a member it cannot reach is asked, once, over the order chat.
       askAboutTelegramAfterOrder(order.id);
       void navigate({ to: "/chat", search: { initialOrderId: order.id } });
@@ -852,10 +852,10 @@ function CartPage() {
       setError(err.message);
       playSound("Error", 0.6);
       if (err.message === "terms_required") {
-        toast.error("يرجى الموافقة على سياسة الشراء قبل إتمام الطلب.");
+        toast.error(tr("يرجى الموافقة على سياسة الشراء قبل إتمام الطلب."));
         setHighlightTerms(true);
       } else if (err.message === "insufficient_balance") {
-        toast.error("رصيد المحفظة غير كافٍ لإتمام الدفع.");
+        toast.error(tr("رصيد المحفظة غير كافٍ لإتمام الدفع."));
         setShowInsufficientModal(true);
       } else if (err.message === "cash_on_delivery_not_available") {
         /*
@@ -865,7 +865,7 @@ function CartPage() {
           raw identifier in a toast is not an answer.
         */
         toast.error(
-          "الدفع عند الاستلام متاح للأجهزة والإكسسوارات فقط. أعد المحاولة بالدفع من المحفظة.",
+          tr("الدفع عند الاستلام متاح للأجهزة والإكسسوارات فقط. أعد المحاولة بالدفع من المحفظة."),
         );
         setPayAtDoor(false);
       } else if (err.message === "product_not_released") {
@@ -880,21 +880,21 @@ function CartPage() {
           releaseDate?: string | null;
           productId?: string;
         };
-        const name = details.productTitle || "إحدى الألعاب";
-        const when = details.releaseDate ? ` (تصدر في ${details.releaseDate})` : "";
-        toast.error(`${name} لم تصدر بعد${when} — أزلها من السلة وفعّل التنبيه من صفحتها.`, {
+        const name = details.productTitle || tr("إحدى الألعاب");
+        const when = details.releaseDate ? ` (${tr("تصدر في")} ${details.releaseDate})` : "";
+        toast.error(`${name} ${tr("لم تصدر بعد")}${when} — ${tr("أزلها من السلة وفعّل التنبيه من صفحتها.")}`, {
           duration: 10000,
           ...(details.productId
             ? {
                 action: {
-                  label: "إزالة من السلة",
+                  label: tr("إزالة من السلة"),
                   onClick: () => removeLocal(String(details.productId)),
                 },
               }
             : {}),
         });
       } else {
-        toast.error(err.message || "فشلت عملية الدفع، يرجى المحاولة مرة أخرى.");
+        toast.error(err.message || tr("فشلت عملية الدفع، يرجى المحاولة مرة أخرى."));
       }
     },
   });
@@ -903,7 +903,7 @@ function CartPage() {
     setError(undefined);
 
     if (!user) {
-      toast.info("يرجى تسجيل الدخول أولاً لإتمام الشراء");
+      toast.info(tr("يرجى تسجيل الدخول أولاً لإتمام الشراء"));
       /*
         Back to this cart afterwards, not to the profile: a buyer who signs in
         halfway through a purchase came to finish the purchase.
@@ -916,14 +916,14 @@ function CartPage() {
     if (!acceptedTerms) {
       setHighlightTerms(true);
       playSound("Error", 0.6);
-      toast.error("يرجى الموافقة على سياسة الشراء قبل إتمام الطلب.");
+      toast.error(tr("يرجى الموافقة على سياسة الشراء قبل إتمام الطلب."));
       setTimeout(() => setHighlightTerms(false), 2000);
       return;
     }
 
     if (needsAddress && (!address.fullName || !address.phone || !address.city)) {
-      setError("الأجهزة تحتاج عنوان توصيل: الاسم، الهاتف، والمدينة مطلوبة.");
-      toast.error("يرجى إكمال بيانات عنوان التوصيل للأجهزة");
+      setError(tr("الأجهزة تحتاج عنوان توصيل: الاسم، الهاتف، والمدينة مطلوبة."));
+      toast.error(tr("يرجى إكمال بيانات عنوان التوصيل للأجهزة"));
       playSound("Error", 0.5);
       return;
     }
@@ -960,7 +960,7 @@ function CartPage() {
             id="cart-back-empty-btn"
             onClick={() => void navigate({ to: "/" })}
             className="w-10 h-10 bg-muted flex items-center justify-center rounded-2xl hover:bg-muted/80 text-foreground transition-colors"
-            aria-label="العودة"
+            aria-label={tr("العودة")}
           >
             <ChevronDown className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -998,7 +998,7 @@ function CartPage() {
             id="cart-header-back-btn"
             onClick={() => void navigate({ to: "/" })}
             className="w-9 h-9 bg-muted flex items-center justify-center rounded-xl hover:bg-muted/80 text-foreground transition-colors active:scale-95"
-            aria-label="العودة"
+            aria-label={tr("العودة")}
           >
             <ChevronDown className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -1101,7 +1101,7 @@ function CartPage() {
                   onChange={(event) =>
                     setAddress((prev) => ({ ...prev, [field]: event.target.value }))
                   }
-                  placeholder={label}
+                  placeholder={tr(label)}
                   className="rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground"
                 />
               ))}
@@ -1217,10 +1217,10 @@ function CartPage() {
                   </span>
                   <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                     {appliedCoupon.discountType === "single_item_percent"
-                      ? `خصم ${appliedCoupon.discountValue}% على لعبة واحدة (1x)`
+                      ? `${tr("خصم")} ${appliedCoupon.discountValue}% ${tr("على لعبة واحدة")} (1x)`
                       : appliedCoupon.discountType === "percentage"
-                        ? `خصم ${appliedCoupon.discountValue}% على الطلب`
-                        : `خصم ${formatIQDPrice(appliedCoupon.discountValue)}`}
+                        ? `${tr("خصم")} ${appliedCoupon.discountValue}% ${tr("على الطلب")}`
+                        : `${tr("خصم")} ${formatIQDPrice(appliedCoupon.discountValue)}`}
                   </span>
                 </div>
                 <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 font-mono">
@@ -1438,7 +1438,7 @@ function CartPage() {
                 if (highlightTerms) setHighlightTerms(false);
               }}
               className="mt-0.5 shrink-0 text-primary focus:outline-none"
-              aria-label="الموافقة على سياسة الشراء"
+              aria-label={tr("الموافقة على سياسة الشراء")}
             >
               {acceptedTerms ? (
                 <CheckSquare className="w-5 h-5 text-primary" />

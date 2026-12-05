@@ -12,6 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
+import { tr } from "@/i18n";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useCurrency } from "@/context/CurrencyContext";
 import { methodInfo } from "@/components/wallet/methods";
@@ -132,8 +133,8 @@ export function TransactionList({
         return {
           id: req.id,
           at: toMillis(req.createdAt),
-          title: req.status === "pending" ? "طلب شحن قيد المراجعة" : "طلب شحن مرفوض",
-          method: info?.label ?? req.method,
+          title: req.status === "pending" ? tr("طلب شحن قيد المراجعة") : tr("طلب شحن مرفوض"),
+          method: info?.label ? tr(info.label) : req.method,
           amount: `+${dollars ? `$${Number(req.amount).toFixed(2)}` : formatIQDPrice(Number(req.amount))}`,
           incoming: true,
           status: req.status === "pending" ? "pending" : "rejected",
@@ -160,7 +161,7 @@ export function TransactionList({
                 at: toMillis(tx.createdAt),
                 title:
                   tx.description ||
-                  (tx.kind === "refund" ? "استرجاع" : incoming ? "إيداع رصيد" : "شراء"),
+                  (tx.kind === "refund" ? tr("استرجاع") : incoming ? tr("إيداع رصيد") : tr("شراء")),
                 amount: `${incoming ? "+" : "−"}${formatIQDPrice(Math.abs(tx.amount))}`,
                 incoming,
                 icon: tx.kind === "refund" ? RotateCcw : incoming ? ArrowDownToLine : ShoppingBag,
@@ -175,23 +176,23 @@ export function TransactionList({
     try {
       await navigator.clipboard.writeText(id);
       setCopiedId(id);
-      toast.success("تم نسخ رقم العملية");
+      toast.success(tr("تم نسخ رقم العملية"));
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
-      toast.error("تعذّر النسخ");
+      toast.error(tr("تعذّر النسخ"));
     }
   };
 
   return (
     <section className="space-y-3" aria-labelledby="wallet-history-title">
       <h2 id="wallet-history-title" className="px-1 text-base font-black text-foreground">
-        سجل المحفظة
+        {tr("سجل المحفظة")}
       </h2>
 
       {/* One row of choices; the active one is filled. */}
       <div
         role="tablist"
-        aria-label="تصفية السجل"
+        aria-label={tr("تصفية السجل")}
         className="flex gap-1 rounded-2xl bg-muted/70 p-1"
       >
         {FILTERS.map((f) => (
@@ -208,7 +209,7 @@ export function TransactionList({
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <span>{f.label}</span>
+            <span>{tr(f.label)}</span>
             {f.key === "pending" && pendingCount > 0 && (
               <span className="grid min-w-5 place-items-center rounded-full bg-amber-500 px-1 text-[10px] font-black leading-5 text-white">
                 {pendingCount}
@@ -223,12 +224,12 @@ export function TransactionList({
           <Receipt className="size-9 text-muted-foreground/50" />
           <p className="text-sm font-bold text-muted-foreground">
             {filter === "pending"
-              ? "لا توجد طلبات شحن قيد المراجعة"
+              ? tr("لا توجد طلبات شحن قيد المراجعة")
               : filter === "deposit"
-                ? "لا توجد عمليات إيداع بعد"
+                ? tr("لا توجد عمليات إيداع بعد")
                 : filter === "purchase"
-                  ? "لا توجد مشتريات بعد"
-                  : "لا توجد حركات في محفظتك بعد"}
+                  ? tr("لا توجد مشتريات بعد")
+                  : tr("لا توجد حركات في محفظتك بعد")}
           </p>
         </div>
       ) : (
@@ -298,7 +299,7 @@ export function TransactionList({
                   <div className="space-y-2.5 px-4 pb-4 ps-[4.25rem] text-xs">
                     {item.status === "rejected" && item.notes && (
                       <p className="rounded-xl bg-rose-500/10 p-2.5 font-medium leading-relaxed text-rose-700 dark:text-rose-300">
-                        <span className="font-bold">سبب الرفض: </span>
+                        <span className="font-bold">{tr("سبب الرفض:")} </span>
                         {item.notes}
                       </p>
                     )}
@@ -307,7 +308,7 @@ export function TransactionList({
                         type="button"
                         onClick={() => void handleCopy(item.id)}
                         className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1.5 font-mono text-[11px] text-foreground/80 hover:text-foreground"
-                        title="نسخ رقم العملية"
+                        title={tr("نسخ رقم العملية")}
                       >
                         {copiedId === item.id ? (
                           <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -323,12 +324,12 @@ export function TransactionList({
                           className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1.5 font-bold text-foreground hover:bg-muted/70"
                         >
                           <ImageIcon className="size-3.5" />
-                          صورة الإثبات
+                          {tr("صورة الإثبات")}
                         </button>
                       )}
                       {item.orderId && (
                         <span className="rounded-lg bg-muted px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground">
-                          طلب #{item.orderId.slice(-6)}
+                          {tr("طلب #")}{item.orderId.slice(-6)}
                         </span>
                       )}
                     </div>
@@ -342,11 +343,11 @@ export function TransactionList({
 
       <Dialog open={Boolean(selectedProof)} onOpenChange={(o) => !o && setSelectedProof(null)}>
         <DialogContent className="max-w-lg rounded-3xl p-3" aria-describedby={undefined}>
-          <DialogTitle className="sr-only">صورة الإثبات</DialogTitle>
+          <DialogTitle className="sr-only">{tr("صورة الإثبات")}</DialogTitle>
           {selectedProof && (
             <img
               src={selectedProof}
-              alt="صورة الإثبات"
+              alt={tr("صورة الإثبات")}
               className="max-h-[80vh] w-full rounded-2xl object-contain"
             />
           )}
