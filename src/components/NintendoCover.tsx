@@ -74,6 +74,7 @@ export interface NintendoCoverProps {
    * file; see `src/lib/squareCover.ts`.
    */
   squareFrame?: boolean;
+  /**
    * The frame's shape (width / height), for a frame that crops (`fit="cover"`)
    * a picture of another shape: the public bucket's pictures are then cut to
    * it at the edge, at 400 / 640 px, so the hidden part is never sent. See
