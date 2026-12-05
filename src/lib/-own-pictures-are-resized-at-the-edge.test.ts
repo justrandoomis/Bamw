@@ -48,3 +48,11 @@ describe("own pictures go through the edge resizer in production", () => {
     expect(cdnImage("https://www.nintendo.com/x.jpg", { width: 240 })).toContain("/api/img?u=");
   });
 });
+
+describe("a card on a phone", () => {
+  it("gets the 320 px copy where 320 is enough, and 480 above it", () => {
+    vi.stubEnv("PROD", true);
+    expect(cdnImage("/api/files/products/p1/square-card.webp", { width: 240 })).toContain("width=320,");
+    expect(cdnImage("/api/files/products/p1/square-card.webp", { width: 321 })).toContain("width=480,");
+  });
+});
