@@ -33,9 +33,14 @@ export const PUBLIC_SERVICES_IMAGES = {
   /*
     Written out in full, not built: the home route preloads this exact URL and
     a test checks that whatever the head preloads is something a screen draws.
+
+    Resized by banan.to's own edge, not assets.banan.to's: it is the home
+    page's largest paint on a phone, and from the page's own host it rides the
+    connection the HTML came on instead of waiting for a second one to open.
+    Same picture, same width and quality, same 13 KB.
   */
   hangBanner:
-    "https://assets.banan.to/cdn-cgi/image/width=650,quality=85,format=auto/Images/Services/Hang_Banner.webp",
+    "/cdn-cgi/image/width=650,quality=85,format=auto/https://assets.banan.to/Images/Services/Hang_Banner.webp",
 } as const;
 
 export const UI_SOUND_MAP: Record<string, string> = {

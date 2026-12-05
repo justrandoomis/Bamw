@@ -33,12 +33,12 @@ export const Route = createFileRoute("/")({
       /*
         The store-services sign is the home page's largest paint on a phone.
         Same URL as PUBLIC_SERVICES_IMAGES.hangBanner — the edge-resized copy
-        (13 KB AVIF instead of the 40 KB original).
+        (13 KB AVIF instead of the 40 KB original), from banan.to's own host.
       */
       {
         rel: "preload",
         as: "image",
-        href: "https://assets.banan.to/cdn-cgi/image/width=650,quality=85,format=auto/Images/Services/Hang_Banner.webp",
+        href: "/cdn-cgi/image/width=650,quality=85,format=auto/https://assets.banan.to/Images/Services/Hang_Banner.webp",
         fetchPriority: "high",
       },
     ],
