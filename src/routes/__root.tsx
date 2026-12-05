@@ -3,12 +3,14 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useLocation,
   useRouter,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { Suspense, lazy, useEffect, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { LazyMotion } from "motion/react";
+import { useLayoutMotionFeatures } from "../lib/motionLayout";
 
 import appCss from "../styles.css?url";
 import cairoArabicFont from "@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url";
@@ -20,7 +22,6 @@ import { readPrefs } from "../lib/prefs";
 import { ensureLanguageAssets, useI18n, tr } from "../i18n";
 import GlobalMusicPlayer from "../components/GlobalMusicPlayer";
 import { Toaster } from "../components/ui/sonner";
-import { ReferralCapture } from "../components/referral/ReferralCapture";
 import { useTelegramNudge } from "../lib/telegramNudge";
 import { isScriptImportError, handleModuleReload } from "../lib/polyfills";
 import { useStoreData } from "../hooks/useStoreData";
@@ -49,6 +50,30 @@ if (typeof window !== "undefined") void loadMotionFeatures();
   import schema.
 */
 const TelegramOrderNudge = lazy(() => import("../components/TelegramOrderNudge"));
+
+/*
+  The referral capture only has work when the address carries `?ref=`, so its
+  code (and the toast it may show) loads then, not in the entry chunk every
+  visitor downloads.
+*/
+const ReferralCapture = lazy(() =>
+  import("../components/referral/ReferralCapture").then((mod) => ({ default: mod.ReferralCapture })),
+);
+
+function ReferralCaptureWhenLinked() {
+  const linked = useLocation({ select: (location) => /[?&]ref=/.test(location.searchStr) });
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (linked) setSeen(true);
+  }, [linked]);
+  // Once mounted it stays, so it can notice the `ref` leaving the address.
+  if (!linked && !seen) return null;
+  return (
+    <Suspense fallback={null}>
+      <ReferralCapture />
+    </Suspense>
+  );
+}
 
 function TelegramOrderNudgeWhenAsked() {
   const pendingFor = useTelegramNudge((state) => state.pendingFor);
@@ -503,7 +528,7 @@ function RootInner() {
         *server*, which answers with the signed cookie that actually carries
         the attribution.
       */}
-      <ReferralCapture />
+      <ReferralCaptureWhenLinked />
       {/* key={lang} remounts the tree so every tr() call re-reads the dictionary. */}
       <div key={`${lang}:${assetsVersion}`} className="contents">
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
@@ -519,13 +544,28 @@ function RootInner() {
   );
 }
 
+/*
+  The small engine at startup; the whole one (layout animations) once
+  something has asked for it — see lib/motionLayout. LazyMotion loads a
+  features object on every render, so handing it the whole engine later
+  upgrades every `m.*` element in place.
+*/
+function MotionEngine({ children }: { children: ReactNode }) {
+  const whole = useLayoutMotionFeatures();
+  return (
+    <LazyMotion features={whole ?? loadMotionFeatures} strict>
+      {children}
+    </LazyMotion>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <LazyMotion features={loadMotionFeatures} strict>
+      <MotionEngine>
         <RootInner />
-      </LazyMotion>
+      </MotionEngine>
     </QueryClientProvider>
   );
 }

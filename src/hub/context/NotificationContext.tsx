@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { AnimatePresence, m } from "motion/react";
+import { useLayoutMotion } from "@/lib/motionLayout";
 import { Bell, Check, Info, TriangleAlert, X } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { cn } from "@/hub/utils/cn";
@@ -140,6 +141,8 @@ function NotificationViewport({
   onDismiss: (id: string) => void;
 }) {
   const navigate = useNavigate();
+  // The cards glide into place (`layout`): the layout engine comes with the first one.
+  useLayoutMotion(items.length > 0);
 
   return (
     <div

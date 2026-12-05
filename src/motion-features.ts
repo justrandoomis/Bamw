@@ -1,7 +1,8 @@
 /*
   The animation engine for every `m.*` element, loaded after the page instead
-  of inside the startup JavaScript. `domMax` rather than `domAnimation`
-  because the bottom bar's pill moves with `layoutId` and a few lists use
-  `layout`.
+  of inside the startup JavaScript. `domAnimation`: animations, exits, hover,
+  tap, focus and in-view. The layout half of the engine (`layoutId`, `layout`,
+  drag) is two thirds of the code and nothing on a first screen uses it, so it
+  comes later, when something asks for it: see lib/motionLayout.
 */
-export { domMax as default } from "motion/react";
+export { domAnimation as default } from "motion/react";

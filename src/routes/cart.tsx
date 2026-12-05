@@ -1,5 +1,6 @@
 import { tr, trOptionName, useI18n } from "@/i18n";
 import { rememberAfterSignIn } from "@/lib/signInReturn";
+import { useLayoutMotion } from "@/lib/motionLayout";
 import { askAboutTelegramAfterOrder } from "@/lib/telegramNudge";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
@@ -384,6 +385,8 @@ function CartItemCard({
 }
 
 function CartPage() {
+  // The lines glide together when one is removed (`layout`).
+  useLayoutMotion();
   const navigate = useNavigate();
   const { user, refetch: refreshMe } = useAuth();
   const queryClient = useQueryClient();

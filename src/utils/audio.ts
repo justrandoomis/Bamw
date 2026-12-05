@@ -60,7 +60,17 @@ export type SoundName =
   | "send_message"
   | (string & {});
 
-const soundMap: Record<string, string> = UI_SOUND_MAP;
+/*
+  Read through the import every time, never copied when this file runs.
+
+  The browser build splits code into chunks that import one another in
+  circles, and which file runs first inside a circle moves with unrelated
+  changes. When config/publicAssets ran after this file, a copy taken here
+  was `undefined` for good: on the live site (e10f4b8) the first touch threw
+  «Cannot convert undefined or null to object» and no UI sound ever loaded.
+  An import read at call time is always the finished value.
+*/
+const soundMap = (): Record<string, string> => UI_SOUND_MAP;
 
 // Priority classification
 export const CRITICAL_SOUNDS = [
@@ -219,7 +229,7 @@ async function fetchRawAudio(soundName: string): Promise<ArrayBuffer | null> {
     return fetchPromises.get(soundName)!;
   }
 
-  const url = soundMap[soundName];
+  const url = soundMap()[soundName];
   if (!url) return null;
 
   const promise = (async () => {
@@ -381,7 +391,7 @@ export async function preloadAllSounds(onlyCritical = false): Promise<void> {
   try {
     // Stage 1: Critical UI sounds in parallel
     await Promise.all(
-      CRITICAL_SOUNDS.map((name) => (soundMap[name] ? fetchRawAudio(name) : Promise.resolve(null))),
+      CRITICAL_SOUNDS.map((name) => (soundMap()[name] ? fetchRawAudio(name) : Promise.resolve(null))),
     );
 
     // If context is already unblocked, decode Stage 1 immediately
@@ -395,7 +405,7 @@ export async function preloadAllSounds(onlyCritical = false): Promise<void> {
     // Stage 2: Secondary UI sounds immediately after
     await Promise.all(
       SECONDARY_SOUNDS.map((name) =>
-        soundMap[name] ? fetchRawAudio(name) : Promise.resolve(null),
+        soundMap()[name] ? fetchRawAudio(name) : Promise.resolve(null),
       ),
     );
 
@@ -418,7 +428,7 @@ function performUserGestureWarmup(): void {
   if (isWarmupComplete || typeof window === "undefined") return;
 
   // Decoding is idempotent and worth doing on the first gesture either way.
-  const allSoundNames = Object.keys(soundMap);
+  const allSoundNames = Object.keys(soundMap());
   for (const name of allSoundNames) {
     if (!audioBufferCache.has(name)) {
       void decodeAudioBuffer(name);

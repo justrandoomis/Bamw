@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import AppShell from "../components/AppShell";
 import { ProblemSolutionView } from "@/components/problem-solution/problem-solution-view";
 import { loadSiteContent } from "@/lib/content.functions";
-import { applyProblemOverrides, countCategories } from "@/lib/problems/merge";
 import { stripAdminNotes } from "@/lib/content";
 import type { Problem } from "@/lib/problems/types";
 import { pageTitle } from "@/lib/pageTitle";
@@ -47,6 +46,8 @@ export const Route = createFileRoute("/problem")({
       console.error("[problem:overrides_unreadable]", error);
     }
 
+    // On demand too, for the same reason (1.7 KB the home page never ran).
+    const { applyProblemOverrides, countCategories } = await import("@/lib/problems/merge");
     let problems = base;
     try {
       problems = applyProblemOverrides(base, overrides ?? []);
