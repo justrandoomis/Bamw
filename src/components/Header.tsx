@@ -442,6 +442,7 @@ export default function Header({
                           product={p as Record<string, unknown>}
                           usage="listing-card"
                           ratio={1}
+                          squareFrame
                           className="w-10 h-10 rounded-lg bg-muted shrink-0"
                         />
                         <div className="flex-1 min-w-0">

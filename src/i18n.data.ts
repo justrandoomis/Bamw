@@ -2027,6 +2027,8 @@ export const translations: Record<string, { en: string; ku: string; tr?: string 
     en: "Games and parts in great condition at lower prices",
     ku: "یاری و پارچە بە دۆخێکی نایاب و نرخی هەرزانتر",
   },
+  /* Admin: a game card picture that is not square (src/components/SquareCover.tsx). */
+  "الصورة ليست مربعة": { en: "Picture is not square", ku: "وێنەکە چوارگۆشە نییە" },
 };
 
 for (const [source, turkish] of Object.entries(LEGACY_TR)) {

@@ -13,7 +13,9 @@ import {
   CloudCheck,
   Globe,
 } from "lucide-react";
+import { NotSquareBadge, SquareImage } from "@/components/SquareCover";
 import { cdnImage } from "@/lib/img";
+import type { SquareFraming } from "@/lib/squareCover";
 import { prepareCatalogueImage } from "@/lib/imageForUpload";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -32,6 +34,12 @@ interface ImageUploadFieldProps {
   className?: string;
   error?: string;
   errorDetail?: string;
+  /**
+   * Say «الصورة ليست مربعة» when the picture is not square. For the game card
+   * picture, which the shop draws in a square frame on every card and on the
+   * game page.
+   */
+  warnIfNotSquare?: boolean;
 }
 
 export function ImageUploadField({
@@ -48,6 +56,7 @@ export function ImageUploadField({
   className,
   error: externalError,
   errorDetail: externalErrorDetail,
+  warnIfNotSquare = false,
 }: ImageUploadFieldProps) {
   const [uploading, setUploading] = useState(false);
   const [importingRemote, setImportingRemote] = useState(false);
@@ -56,6 +65,7 @@ export function ImageUploadField({
   const [localImportError, setLocalImportError] = useState<string | null>(null);
   const [lastImportedUrl, setLastImportedUrl] = useState<string | null>(null);
   const [justImported, setJustImported] = useState(false);
+  const [framing, setFraming] = useState<SquareFraming | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const cleanVal = (value || "").trim();
@@ -65,6 +75,7 @@ export function ImageUploadField({
 
   // Reset browser image error state when value changes
   useEffect(() => {
+    setFraming(null);
     setBrowserImgError(false);
     setLocalImportError(null);
     setJustImported(false);
@@ -196,6 +207,20 @@ export function ImageUploadField({
     }
   };
 
+  const onPreviewError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    if (img.getAttribute("data-retried") !== "1" && img.src !== cleanVal) {
+      img.setAttribute("data-retried", "1");
+      img.src = cleanVal;
+      return;
+    }
+    // External CDN may block direct hotlinking in browser iframe; do not break field value!
+    setBrowserImgError(true);
+  };
+
+  const showNotSquare =
+    warnIfNotSquare && hasValue && !browserImgError && framing === "fit";
+
   const displayError = localImportError || externalError;
   const displayErrorDetail = externalErrorDetail;
 
@@ -233,23 +258,31 @@ export function ImageUploadField({
                 getAspectClass(),
               )}
             >
-              {!browserImgError ? (
+              {!browserImgError && aspect === "square" ? (
+                /*
+                  The same square frame the shop draws the card in: a square
+                  picture fills it, any other shape sits whole over its blur —
+                  so what is seen here is what a customer will see.
+                */
+                <SquareImage
+                  src={cdnImage(cleanVal)}
+                  alt={label}
+                  loading="eager"
+                  className="h-full w-full"
+                  imgClassName={cn(importingRemote && "opacity-50")}
+                  referrerPolicy="no-referrer"
+                  crossOrigin="anonymous"
+                  onFramingChange={setFraming}
+                  onError={onPreviewError}
+                />
+              ) : !browserImgError ? (
                 <img
                   src={cdnImage(cleanVal)}
                   alt={label}
                   className={cn("w-full h-full object-contain", importingRemote && "opacity-50")}
                   referrerPolicy="no-referrer"
                   crossOrigin="anonymous"
-                  onError={(e) => {
-                    const img = e.target as HTMLImageElement;
-                    if (img.getAttribute("data-retried") !== "1" && img.src !== cleanVal) {
-                      img.setAttribute("data-retried", "1");
-                      img.src = cleanVal;
-                      return;
-                    }
-                    // External CDN may block direct hotlinking in browser iframe; do not break field value!
-                    setBrowserImgError(true);
-                  }}
+                  onError={onPreviewError}
                 />
               ) : importingRemote ? (
                 <div className="p-3 text-center flex flex-col items-center justify-center gap-1 text-muted-foreground h-full">
@@ -382,6 +415,8 @@ export function ImageUploadField({
                 رابط خارجي
               </span>
             )}
+
+            {showNotSquare && <NotSquareBadge className="px-2 py-1 text-[11px]" />}
           </div>
 
           {/* Diagnostic Error Box (shown only when import/upload actually fails) */}

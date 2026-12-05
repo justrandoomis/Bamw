@@ -235,6 +235,7 @@ function CartItemCard({
               product={(line.source as Record<string, unknown>) ?? { image: line.image }}
               usage="cart"
               ratio={1}
+              squareFrame
               alt={line.title}
               className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl border border-border/70 bg-muted shadow-sm"
             />
@@ -1684,6 +1685,7 @@ function CartPage() {
                     }
                     usage="cart"
                     ratio={1}
+                    squareFrame
                     className="w-12 h-12 rounded-xl border border-border shrink-0"
                   />
                 ) : (

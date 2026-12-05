@@ -659,6 +659,7 @@ function BundleDetailPage() {
                               usage="square-card"
                               ratio={null}
                               fit="cover"
+                              squareFrame
                               alt=""
                               className="h-full w-full"
                             />

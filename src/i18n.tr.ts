@@ -833,4 +833,5 @@ export const LEGACY_TR: Record<string, string> = {
   "حقائب، حافظات، وكل ما يحتاجه جهازك": "Çantalar, kılıflar ve konsolunuzun ihtiyacı olan her şey",
   "بطاقات هدايا لمختلف المتاجر العالمية": "Dünyanın dört bir yanındaki mağazalar için hediye kartları",
   "ألعاب وقطع بحالة ممتازة وبأسعار توفيرية": "Mükemmel durumda oyunlar ve parçalar, uygun fiyatlarla",
+  "الصورة ليست مربعة": "Görsel kare değil",
 };
