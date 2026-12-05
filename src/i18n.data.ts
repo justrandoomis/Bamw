@@ -4119,6 +4119,8 @@ export const translations: Record<string, LegacyEntry> = {
   },
   "تسليم عبر المحادثة": { en: "Delivered in chat", ku: "گەیاندن لە ڕێگەی چاتەوە" },
   "توصيل داخل العراق": { en: "Delivery within Iraq", ku: "گەیاندن لەناو عێراق" },
+  /* Admin: a game card picture that is not square (src/components/SquareCover.tsx). */
+  "الصورة ليست مربعة": { en: "Picture is not square", ku: "وێنەکە چوارگۆشە نییە" },
 };
 
 for (const [source, turkish] of Object.entries(LEGACY_TR)) {

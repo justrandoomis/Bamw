@@ -261,6 +261,7 @@ export function Hero() {
                   usage="square-card"
                   ratio={null}
                   fit="cover"
+                  squareFrame
                   alt={game.title}
                   loading="eager"
                   fetchPriority="high"
