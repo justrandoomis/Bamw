@@ -21,21 +21,24 @@ const source = (file: string) => readFileSync(resolve(process.cwd(), file), "utf
 afterEach(() => vi.unstubAllEnvs());
 
 describe("the copy path", () => {
-  it("sits beside the AVIF under a name no stored file has", () => {
+  it("is a new key in a folder of its own, in whatever form it was asked", () => {
     expect(avifWebpCopyPath("products/prd_1/banner-0-ab953b6d3344cd5a.avif")).toBe(
-      "products/prd_1/banner-0-ab953b6d3344cd5a-avif.webp",
+      "avif-webp/products/prd_1/banner-0-ab953b6d3344cd5a.webp",
     );
     expect(avifWebpCopyPath("/api/files/products/prd_1/cover-1f0e907a5fa65770.avif")).toBe(
-      "/api/files/products/prd_1/cover-1f0e907a5fa65770-avif.webp",
+      "/api/files/avif-webp/products/prd_1/cover-1f0e907a5fa65770.webp",
+    );
+    expect(avifWebpCopyPath("files/products/prd_1/cover-1f0e907a5fa65770.avif")).toBe(
+      "files/avif-webp/products/prd_1/cover-1f0e907a5fa65770.webp",
     );
     expect(avifWebpCopyPath("products/prd_1/cover-1f0e907a5fa65770.webp")).toBeNull();
+    expect(avifWebpCopyPath("products/../x.avif")).toBeNull();
   });
 
   it("leads back to the AVIF it stands for, and only from a copy path", () => {
-    expect(avifOriginalOfCopy("products/prd_1/banner-0-ab953b6d3344cd5a-avif.webp")).toBe(
+    expect(avifOriginalOfCopy("avif-webp/products/prd_1/banner-0-ab953b6d3344cd5a.webp")).toBe(
       "products/prd_1/banner-0-ab953b6d3344cd5a.avif",
     );
-    // Stored names end in a hex hash, so an ordinary WebP is never taken for a copy.
     expect(avifOriginalOfCopy("products/prd_1/banner-0-ab953b6d3344cd5a.webp")).toBeNull();
   });
 
@@ -43,13 +46,27 @@ describe("the copy path", () => {
     const copy = avifWebpCopyPath("products/prd_10cbebda7dbd4c45/bannerImages-12-6e4e94333ead112c.avif")!;
     expect(isServableFilePath(copy)).toBe(true);
   });
+
+  it("is outside every folder the file route recovers into or uploads write to", () => {
+    /*
+      A Worker without the fallback (mid-deploy) recovers a missing
+      `products/…` picture by writing the product's remote one under its key.
+      The copy folder is not one of those, so the worst an old Worker can do
+      there is answer 404.
+    */
+    const route = source("src/routes/api/files/$.ts");
+    const recovery = route.slice(route.indexOf("const isProductMedia"), route.indexOf("if (isProductMedia"));
+    expect(recovery).not.toContain("avif-webp");
+    expect(recovery).toContain('path.startsWith("products/")');
+    expect(source("src/routes/api/upload.ts")).not.toContain("avif-webp");
+  });
 });
 
 describe("the page", () => {
   it("hands the resizer the copy, never the AVIF", () => {
     vi.stubEnv("PROD", true);
     expect(cdnImage("/api/files/products/p1/banner-0-ab953b6d3344cd5a.avif", { width: 800 })).toBe(
-      "/cdn-cgi/image/width=800,quality=82,format=auto,fit=scale-down,onerror=redirect/api/files/products/p1/banner-0-ab953b6d3344cd5a-avif.webp",
+      "/cdn-cgi/image/width=800,quality=82,format=auto,fit=scale-down,onerror=redirect/api/files/avif-webp/products/p1/banner-0-ab953b6d3344cd5a.webp",
     );
   });
 

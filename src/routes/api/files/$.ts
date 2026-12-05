@@ -123,8 +123,8 @@ export const Route = createFileRoute("/api/files/$")({
             /*
               The WebP copy of an AVIF, not written yet: answer with the AVIF.
 
-              The page asks the edge resizer for `<name>-avif.webp` because it
-              cannot read `<name>.avif` (src/lib/avifCopy.ts). Until the copy
+              The page asks the edge resizer for `avif-webp/<path>.webp` because
+              it cannot read `<path>.avif` (src/lib/avifCopy.ts). Until the copy
               exists, the resizer gets these AVIF bytes, refuses them as it
               always has, and `onerror=redirect` brings the browser here — to
               the same picture it was shown before the copy path existed.

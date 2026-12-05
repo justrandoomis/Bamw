@@ -14,8 +14,9 @@
  *
  * ## The copy, and why the page can always point at it
  *
- * `scripts/avif-webp-copies.mjs` writes a WebP of each AVIF beside it, under a
- * NEW key: `<name>.avif` → `<name>-avif.webp`. It never overwrites or deletes.
+ * `scripts/avif-webp-copies.mjs` writes a WebP of each AVIF under a NEW key in
+ * a folder of its own: `products/<id>/<name>.avif` →
+ * `avif-webp/products/<id>/<name>.webp`. It never overwrites or deletes.
  *
  * The page asks the resizer for the copy's path, never for the AVIF. Whether
  * the copy exists yet is decided by `/api/files`, not by the page:
@@ -29,26 +30,50 @@
  * No product field records that a copy exists, so there is nothing to keep in
  * step and nothing a failed run can leave half-true.
  *
- * Stored names end in a 16-hex-digit content hash (`/api/upload`,
- * `mediaIngest.server.ts`), so no existing file ends in `-avif.webp`: «v» and
- * «i» are not hex digits. The suffix is unambiguous.
+ * ## Why a folder of its own
+ *
+ * `/api/files` has an on-demand recovery for a missing picture under
+ * `products/`, `covers/`, `cartridges/` or `images/`: it fetches the product's
+ * remote picture and WRITES it under the missing key. A copy path inside
+ * `products/` reaching a Worker that predates this file — mid-deploy, or a local
+ * build whose `/cdn-cgi` is forwarded to the live site — would have the
+ * product's remote banner stored as the "copy" of a different picture, for
+ * good. Nothing recovers or uploads into `avif-webp/`, so that cannot happen;
+ * the worst an old Worker does there is answer 404.
  */
 
-const AVIF_NAME = /^(.*\/)?([a-z0-9_-]{1,91})\.avif$/i;
-const COPY_NAME = /^(.*\/)?([a-z0-9_-]{1,91})-avif\.webp$/i;
+const COPY_FOLDER = "avif-webp/";
+const PREFIXES = ["/api/files/", "files/", ""] as const;
+const AVIF_NAME = /^((?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.avif$/i;
+const COPY_PATH = /^avif-webp\/((?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.webp$/i;
 
-/** `…/banner-0-<hash>.avif` → `…/banner-0-<hash>-avif.webp`; anything else → null. */
+/**
+ * Where the WebP copy of an AVIF lives, in the same form as `path`:
+ * `/api/files/products/p/b.avif` → `/api/files/avif-webp/products/p/b.webp`,
+ * `files/products/p/b.avif` (an R2 key) → `files/avif-webp/products/p/b.webp`,
+ * `products/p/b.avif` (the file route's path) → `avif-webp/products/p/b.webp`.
+ * Anything that is not an AVIF, or is already a copy, → null.
+ */
 export function avifWebpCopyPath(path: string): string | null {
-  const match = AVIF_NAME.exec(path);
-  if (!match) return null;
-  return `${match[1] ?? ""}${match[2]}-avif.webp`;
+  for (const prefix of PREFIXES) {
+    if (!path.startsWith(prefix)) continue;
+    const rest = path.slice(prefix.length);
+    if (rest.startsWith(COPY_FOLDER) || rest.startsWith("/")) return null;
+    const match = AVIF_NAME.exec(rest);
+    if (!match) return null;
+    return `${prefix}${COPY_FOLDER}${match[1]}${match[2]}.webp`;
+  }
+  return null;
 }
 
-/** The reverse: the AVIF a copy path stands for, or null when `path` is not a copy path. */
+/**
+ * The reverse, for the file route's own path form: `avif-webp/products/p/b.webp`
+ * → `products/p/b.avif`; null when `path` is not a copy path.
+ */
 export function avifOriginalOfCopy(path: string): string | null {
-  const match = COPY_NAME.exec(path);
+  const match = COPY_PATH.exec(path);
   if (!match) return null;
-  return `${match[1] ?? ""}${match[2]}.avif`;
+  return `${match[1]}${match[2]}.avif`;
 }
 
 /**

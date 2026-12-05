@@ -7,15 +7,16 @@
  * Cloudflare's edge resizer cannot read AVIF («ERROR 9520: Original image has
  * unsupported format»), so every phone downloads a stored AVIF at full size —
  * the category page's header was a 1920×931, 179 KB original (PageSpeed,
- * 2026-12-05). The page now asks the resizer for `<name>-avif.webp` instead of
- * `<name>.avif`, and `/api/files` answers that path with the AVIF until the
+ * 2026-12-05). The page now asks the resizer for `avif-webp/<path>.webp`
+ * instead of `<path>.avif`, and `/api/files` answers that path with the AVIF until the
  * copy exists (src/lib/avifCopy.ts). This script makes the copies exist.
  *
  * ## What it does, and what it never does
  *
  * For each `/api/files/…/<name>.avif` the catalogue references, it reads the
  * AVIF from the bucket the shop serves from, converts it with sharp to WebP at
- * the same pixel size, and PUTs it under the NEW key `…/<name>-avif.webp`.
+ * the same pixel size, and PUTs it under the NEW key `files/avif-webp/<path>.webp`
+ * — a folder nothing else writes to.
  *
  *   - IT NEVER OVERWRITES. A copy key already in the bucket is skipped, and
  *     each key is asked for again immediately before its PUT.
@@ -291,13 +292,18 @@ let toMake = rows;
 let haveCopy = 0;
 let sourceMissing = 0;
 if (R2_ACCOUNT && R2_TOKEN) {
-  const root = commonPrefix([...rows.map((r) => r.key), ...rows.map((r) => r.copyKey)]);
-  const listing = await listPrefix(SERVING_BUCKET, root, r2);
-  if (!listing) fail(`could not list \`${root}\` in \`${SERVING_BUCKET}\` — nothing decided from half a listing`);
+  /* Two listings, one per folder: the AVIFs, and the copies beside them. */
+  const sourceRoot = commonPrefix(rows.map((r) => r.key));
+  const copyRoot = commonPrefix(rows.map((r) => r.copyKey));
+  const sources = await listPrefix(SERVING_BUCKET, sourceRoot, r2);
+  const copies = await listPrefix(SERVING_BUCKET, copyRoot, r2);
+  if (!sources || !copies) {
+    fail(`could not list \`${sourceRoot}\` and \`${copyRoot}\` in \`${SERVING_BUCKET}\` — nothing decided from half a listing`);
+  }
   toMake = [];
   for (const row of rows) {
-    if (listing.has(row.copyKey)) haveCopy += 1;
-    else if (!listing.has(row.key)) sourceMissing += 1;
+    if (copies.has(row.copyKey)) haveCopy += 1;
+    else if (!sources.has(row.key)) sourceMissing += 1;
     else toMake.push(row);
   }
   say(`| In \`${SERVING_BUCKET}\` | Pictures |`);

@@ -1,7 +1,8 @@
 # Writes a WebP copy beside every AVIF picture the catalogue points at, so the
 # edge resizer — which cannot read AVIF — can shrink them for phones.
 #
-# Additive only: each copy is a NEW key (`<name>.avif` → `<name>-avif.webp`).
+# Additive only: each copy is a NEW key in a folder of its own
+# (`files/<path>.avif` → `files/avif-webp/<path>.webp`).
 # Nothing is overwritten or deleted, and no catalogue field is written; the
 # page finds a copy by its name and falls back to the AVIF while it is missing
 # (src/lib/avifCopy.ts, src/routes/api/files/$.ts).
