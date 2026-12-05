@@ -65,6 +65,15 @@ export interface NintendoCoverProps {
    * a phone downloads a picture sized for a frame larger than the one it has.
    */
   sizes?: string;
+  /**
+   * The frame's shape (width / height), for a frame that crops (`fit="cover"`)
+   * a picture of another shape: the public bucket's pictures are then cut to
+   * it at the edge, at 400 / 640 px, so the hidden part is never sent. See
+   * `crop` in `@/lib/img`.
+   */
+  crop?: number;
+  /** Edge quality for that cropped picture (the public bucket's default is 80). */
+  quality?: number;
 }
 
 /**
@@ -130,11 +139,13 @@ export function useNintendoCover(
   product: Record<string, unknown> | null | undefined,
   usage: NintendoImageUsage,
   activeRawUrlOverride?: string,
+  edge?: { crop?: number; quality?: number },
 ) {
   const resolved = resolveCoverFor(product, usage);
   const rawUrl = activeRawUrlOverride || resolved.url;
-  const targetWidth =
-    usage === "square-card"
+  const targetWidth = edge?.crop
+    ? 640
+    : usage === "square-card"
       ? 360
       : usage === "front-box" ||
           usage === "listing-card" ||
@@ -156,6 +167,8 @@ export function useNintendoCover(
   const proxied = cdnImage(rawUrl, {
     width: targetWidth,
     ...(serverTrimmed ? { trim: true } : {}),
+    ...(edge?.crop ? { crop: edge.crop } : {}),
+    ...(edge?.quality ? { quality: edge.quality } : {}),
   });
   const { trim, naturalAspect } = useImageTrim(
     proxied,
@@ -177,6 +190,8 @@ export function NintendoCover({
   fetchPriority,
   onClick,
   sizes,
+  crop,
+  quality,
 }: NintendoCoverProps) {
   const resolved = resolveCoverFor(product, usage);
   const candidateUrls = [resolved.url, ...(resolved.fallbackUrls || [])].filter(
@@ -190,6 +205,7 @@ export function NintendoCover({
     product,
     usage,
     activeRawUrl,
+    crop ? { crop, ...(quality ? { quality } : {}) } : undefined,
   );
 
   const [failed, setFailed] = useState(false);
@@ -243,11 +259,19 @@ export function NintendoCover({
       : { height: "100%", aspectRatio: String(artworkAspect) };
   })();
 
-  const srcSetOptions = serverTrimmed ? { trim: true } : undefined;
+  const srcSetOptions =
+    serverTrimmed || crop
+      ? {
+          ...(serverTrimmed ? { trim: true } : {}),
+          ...(crop ? { crop, ...(quality ? { quality } : {}) } : {}),
+        }
+      : undefined;
+  // A cropped frame has widths of its own (see CROP_BUCKETS in `@/lib/img`).
+  const srcSetWidths = crop ? [400, 640] : [240, 480, 800];
   const avifSrcSet =
-    !showPlaceholder && rawUrl ? buildSrcSet(rawUrl, "avif", [240, 480, 800], srcSetOptions) : "";
+    !showPlaceholder && rawUrl ? buildSrcSet(rawUrl, "avif", srcSetWidths, srcSetOptions) : "";
   const webpSrcSet =
-    !showPlaceholder && rawUrl ? buildSrcSet(rawUrl, "webp", [240, 480, 800], srcSetOptions) : "";
+    !showPlaceholder && rawUrl ? buildSrcSet(rawUrl, "webp", srcSetWidths, srcSetOptions) : "";
   const sizesAttr =
     sizes ??
     (usage === "square-card"

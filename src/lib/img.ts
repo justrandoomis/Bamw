@@ -1,5 +1,5 @@
 import { avifWebpCopyPath } from "./avifCopy";
-import { edgeResizeWidth } from "./upstreamImageWidth";
+import { proxiedImageWidth } from "./upstreamImageWidth";
 
 export interface CdnImageOptions {
   width?: number;
@@ -19,6 +19,16 @@ export interface CdnImageOptions {
    * exactly as it is today.
    */
   trim?: boolean;
+  /**
+   * The frame's shape (width / height) for a picture drawn with
+   * `object-fit: cover`: the edge cuts it to that shape, centred — the part
+   * the frame shows — instead of sending the parts the frame hides.
+   *
+   * The public bucket's pictures only (`assets.banan.to`), at
+   * {@link CROP_BUCKETS} widths; anywhere else it is ignored and the picture
+   * comes as it always has.
+   */
+  crop?: number;
 }
 
 /*
@@ -103,13 +113,42 @@ function assetsBucket(width: number): number {
   return ASSET_BUCKETS.find((b) => width <= b) ?? ASSET_BUCKETS[ASSET_BUCKETS.length - 1]!;
 }
 
+/*
+  A cropped picture: a frame of a fixed shape that draws its picture with
+  `object-fit: cover` — the home page's bundle cards (16:10) show a square
+  piece of art, so 37% of every pixel sent was hidden. Cropped at the edge
+  the card gets exactly the pixels it shows: the bundle art went from
+  104 KB (480×480, quality 80) to 31 KB (400×250, quality 50) with no change
+  a phone can see (Google PageSpeed, banan.to home, 2026-12-05).
+
+  Two widths serve a phone card: 400 for Google's 1.75x test phone and
+  1x/1.5x screens, 640 for 2x–3x phones. A width set of its own, not
+  ASSET_BUCKETS: each crop is a new transformation anyway, and 400 is the
+  size the card needs on the test phone (368 px), where 480 would be cut down
+  again by the browser.
+*/
+const CROP_BUCKETS = [400, 640, 960];
+
+function cropBucket(width: number): number {
+  return CROP_BUCKETS.find((b) => width <= b) ?? CROP_BUCKETS[CROP_BUCKETS.length - 1]!;
+}
+
+function wantsCrop(options?: CdnImageOptions): options is CdnImageOptions & { crop: number } {
+  return Boolean(options?.crop && Number.isFinite(options.crop) && options.crop > 0);
+}
+
 function resizedAssetsHostImage(url: URL, options?: CdnImageOptions): string | null {
   if (url.hostname !== ASSETS_HOST) return null;
   if (!ASSET_PICTURE.test(url.pathname)) return null;
   if (url.pathname.startsWith("/cdn-cgi/")) return url.toString();
   if (!options?.width || options.width <= 0) return url.toString();
-  const width = assetsBucket(options.width);
   const quality = options.quality && options.quality > 0 ? Math.min(90, options.quality) : 80;
+  if (wantsCrop(options)) {
+    const width = cropBucket(options.width);
+    const height = Math.round(width / options.crop);
+    return `https://${ASSETS_HOST}/cdn-cgi/image/width=${width},height=${height},fit=cover,quality=${quality},format=auto,onerror=redirect${url.pathname}`;
+  }
+  const width = assetsBucket(options.width);
   return `https://${ASSETS_HOST}/cdn-cgi/image/width=${width},quality=${quality},format=auto,fit=scale-down,onerror=redirect${url.pathname}`;
 }
 
@@ -176,7 +215,7 @@ export function cdnImage(src?: string | null, options?: CdnImageOptions): string
  * resizes. A srcset that labels a candidate by the width it ASKED for rather
  * than the one it GETS misleads the browser's choice.
  */
-function deliveredWidth(src: string, width: number): number {
+function deliveredWidth(src: string, width: number, crop?: number): number {
   if (!(width > 0)) return width;
   if (/^https?:\/\//i.test(src)) {
     try {
@@ -185,9 +224,10 @@ function deliveredWidth(src: string, width: number): number {
         return canResizeOwnFile(url.pathname, { width }) ? ownFileBucket(width) : width;
       }
       if (url.hostname === ASSETS_HOST && ASSET_PICTURE.test(url.pathname)) {
-        return url.pathname.startsWith("/cdn-cgi/") ? width : assetsBucket(width);
+        if (url.pathname.startsWith("/cdn-cgi/")) return width;
+        return wantsCrop({ crop }) ? cropBucket(width) : assetsBucket(width);
       }
-      return edgeResizeWidth(url, width) ?? width;
+      return proxiedImageWidth(url, width) ?? width;
     } catch {
       return width;
     }
@@ -204,7 +244,7 @@ function deliveredWidth(src: string, width: number): number {
       */
       const fixed = Number(query.get("w") || 0);
       const asked = fixed > 0 ? fixed : width;
-      if (remote) return edgeResizeWidth(new URL(remote), asked) ?? asked;
+      if (remote) return proxiedImageWidth(new URL(remote), asked) ?? asked;
     } catch {
       return width;
     }
@@ -235,19 +275,25 @@ export function buildSrcSet(
   src: string | undefined | null,
   format: "avif" | "webp",
   widths: number[] = [240, 480, 800],
-  options?: Pick<CdnImageOptions, "trim">
+  options?: Pick<CdnImageOptions, "trim" | "crop" | "quality">
 ): string {
   if (!src) return "";
   const seen = new Set<number>();
   const candidates: string[] = [];
   for (const w of widths) {
-    const delivered = deliveredWidth(src, w);
+    const delivered = deliveredWidth(src, w, options?.crop);
     if (seen.has(delivered)) continue;
     seen.add(delivered);
-    // `trim` has to ride along: a srcSet whose candidates are untrimmed would
-    // undo the crop the moment the browser picked a different width.
+    // `trim` (and a crop) have to ride along: a srcSet whose candidates are
+    // untrimmed would undo the crop the moment the browser picked another width.
     candidates.push(
-      `${cdnImage(src, { width: w, format, ...(options?.trim ? { trim: true } : {}) })} ${delivered}w`,
+      `${cdnImage(src, {
+        width: w,
+        format,
+        ...(options?.trim ? { trim: true } : {}),
+        ...(wantsCrop(options) ? { crop: options.crop } : {}),
+        ...(options?.quality ? { quality: options.quality } : {}),
+      })} ${delivered}w`,
     );
   }
   return candidates.join(", ");

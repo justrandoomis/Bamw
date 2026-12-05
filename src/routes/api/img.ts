@@ -131,7 +131,16 @@ export const Route = createFileRoute("/api/img")({
           const safeUrl = safeRemoteImageUrl(remote);
           if (!safeUrl) return new Response("Bad request", { status: 400 });
 
-          const cacheKey = `${safeUrl.toString()}_w${targetWidth}_f${formatParam}_q${targetQuality}_t${wantsTrim ? 1 : 0}`;
+          const acceptHeader = request.headers.get("accept") || "";
+          const prefersAvif = formatParam === "avif" || (!formatParam && acceptHeader.includes("image/avif"));
+          const prefersWebp = formatParam === "webp" || (!formatParam && acceptHeader.includes("image/webp"));
+          /*
+            What the browser can draw is part of the key: a picture asked for
+            without `format` is answered by its Accept, and the copy kept for an
+            AVIF browser must not be handed to one that only reads WebP.
+          */
+          const encoding = prefersAvif ? "avif" : prefersWebp ? "webp" : "any";
+          const cacheKey = `${safeUrl.toString()}_w${targetWidth}_f${formatParam}_q${targetQuality}_t${wantsTrim ? 1 : 0}_a${encoding}`;
           const cached = getCached(cacheKey);
           if (cached) {
             return new Response(cached.buffer as unknown as BodyInit, {
@@ -155,10 +164,6 @@ export const Route = createFileRoute("/api/img")({
           );
           if (!throttle.allowed) return rateLimitResponse(throttle.retryAfter);
 
-          const acceptHeader = request.headers.get("accept") || "";
-          const prefersAvif = formatParam === "avif" || (!formatParam && acceptHeader.includes("image/avif"));
-          const prefersWebp = formatParam === "webp" || (!formatParam && acceptHeader.includes("image/webp"));
-
           /*
             De-duplicate concurrent upstream fetches — but never trust another
             request's fetch to finish. If the visitor who started it left, the
@@ -171,11 +176,25 @@ export const Route = createFileRoute("/api/img")({
             const holder: { promise?: Promise<{ buffer: Uint8Array; mime: string } | null> } = {};
             const own: Promise<{ buffer: Uint8Array; mime: string } | null> = (holder.promise = (async () => {
               // Hosts that resize through the URL are asked for the width
-              // here — sharp, below, does not load in the Worker.
-              const upstream = withUpstreamWidth(safeUrl, targetWidth).toString();
+              // (and the encoding the browser reads) here — sharp, below, does
+              // not load in the Worker.
+              const upstream = withUpstreamWidth(
+                safeUrl,
+                targetWidth,
+                prefersAvif ? "avif" : prefersWebp ? "webp" : undefined,
+              ).toString();
               const upstreamInit = {
                 headers: {
-                  accept: "image/avif,image/webp,image/*,*/*;q=0.8",
+                  /*
+                    Only what the browser itself reads: a host that picks the
+                    encoding from Accept (Cloudinary's `f_auto`) would otherwise
+                    send AVIF to a browser that asked for WebP.
+                  */
+                  accept: prefersAvif
+                    ? "image/avif,image/webp,image/*,*/*;q=0.8"
+                    : prefersWebp
+                      ? "image/webp,image/*,*/*;q=0.8"
+                      : "image/jpeg,image/png,image/*;q=0.8,*/*;q=0.5",
                   "User-Agent":
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                 },
@@ -192,7 +211,8 @@ export const Route = createFileRoute("/api/img")({
                 pictures on the shop's bill). A `trim=1` request is resized
                 too, untrimmed: the crop needs sharp, which never loaded here,
                 so the shop has never shown it and the look does not change.
-                Not for GIFs, and a
+                Not for GIFs, nor for Nintendo's Cloudinary hosts, which
+                already sent the width asked for (see edgeResizeWidth). A
                 refusal falls straight back to the plain fetch — the worst case
                 is today's answer. The resized answer is cached at the edge
                 (cacheTtl), so each URL and width is transformed once.

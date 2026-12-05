@@ -18,17 +18,24 @@ const urls = (srcset: string) => srcset.split(", ").map((c) => c.split(" ")[0]);
 
 const SCREENSHOT =
   "https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_1.5/ncom/en_US/games/switch/m/mario-kart-8-deluxe-switch/screenshot-gallery/screenshot01";
+const EDGE_SCREENSHOT = "https://www.nintendo.com/eu/media/images/10_share_images/x/screenshot01.jpg";
 
 describe("buildSrcSet", () => {
   it("labels a proxied screenshot by the edge width, once per width", () => {
-    const set = buildSrcSet(cdnImage(SCREENSHOT), "avif", [320, 640, 960, 1280]);
+    const set = buildSrcSet(cdnImage(EDGE_SCREENSHOT), "avif", [320, 640, 960, 1280]);
     expect(labels(set)).toEqual(["480w", "800w", "1600w"]);
-    // The same URLs as before: w=960 is kept, w=1280 (the same 1600 px) dropped.
+    // w=960 is kept, w=1280 (the same 1600 px) dropped.
     expect(urls(set).map((u) => new URLSearchParams(u.split("?")[1]).getAll("w").pop())).toEqual([
       "320",
       "640",
       "960",
     ]);
+  });
+
+  it("labels a Cloudinary screenshot by the width Cloudinary sends", () => {
+    // Its own host resizes it to the asked width's bucket (see withUpstreamWidth).
+    const set = buildSrcSet(cdnImage(SCREENSHOT), "avif", [320, 640, 960, 1280]);
+    expect(labels(set)).toEqual(["320w", "640w", "1200w", "1600w"]);
   });
 
   it("labels our own files by their bucket, and lists a bucket once", () => {
@@ -49,8 +56,10 @@ describe("buildSrcSet", () => {
   });
 
   it("honours a width the proxied URL already carries", () => {
-    const thumb = cdnImage(SCREENSHOT, { width: 160 });
+    const thumb = cdnImage(EDGE_SCREENSHOT, { width: 160 });
     expect(labels(buildSrcSet(thumb, "avif", [320, 640, 960, 1280]))).toEqual(["240w"]);
+    const cloudinaryThumb = cdnImage(SCREENSHOT, { width: 160 });
+    expect(labels(buildSrcSet(cloudinaryThumb, "avif", [320, 640, 960, 1280]))).toEqual(["160w"]);
   });
 
   it("still carries the trim through every candidate", () => {

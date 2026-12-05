@@ -10,19 +10,25 @@ import { getProductSlug } from "@/lib/productRouting";
 
 /*
   How wide the card's art is drawn. On a phone it is a third of the screen:
-  three columns on the category shelf (~114 px at 412 px wide) and a 136 px
-  card in the home strips. Past 640 px it is never wider than ~240 px (four to
-  six columns inside the 1280 px shelf, or the 158 px strip card).
+  three columns on the category shelf (113 px at 412 px wide, 27vw). Past
+  640 px it is never wider than ~240 px (four to six columns inside the
+  1280 px shelf). A strip that knows its own width passes `artSizes` (the home
+  strips' cards are a fixed 136 / 158 px).
 
   It used to say 180 px on a phone, so a 3x phone took the 800 px picture
-  (70–140 KB measured on 2026-12-05) for a 120 px card; at 34vw it takes the
-  480 px one (26–54 KB), still more than three device pixels per CSS pixel.
+  (70–140 KB measured on 2026-12-05) for a 120 px card. Then 34vw, which on
+  Google's 1.75x test phone asked for 245 device px and so took the 480 px
+  picture for a 197 px square — PageSpeed's "image larger than it needs to be"
+  on every card.
 
-  34 rather than 33: on Lighthouse's 1.75x phone 33vw lands a hair under 240
-  and would ask for the 240 px copies of the Nintendo-hosted squares, a new
-  billed transformation each.
+  30vw says 216 device px on that phone, so the Nintendo-hosted squares come at
+  240 px (from 56 KB to ~15 KB). Only screens under ~1.9x pick the smaller
+  copy (a 2x phone still needs 247 px and takes the 480), so the new 240 px
+  copies the edge makes — one billed transformation per picture — come from
+  the test phone and the few low-density phones, not from most visitors. Our
+  own files have no 240 px size yet, so they stay at 480 (and cost nothing).
 */
-const CARD_ART_SIZES = "(max-width: 639px) 34vw, 240px";
+const CARD_ART_SIZES = "(max-width: 639px) 30vw, 240px";
 
 export interface NintendoGameCardProps {
   product: Record<string, any>;
@@ -45,6 +51,8 @@ export interface NintendoGameCardProps {
    * never skips a level.
    */
   titleAs?: "h2" | "h3";
+  /** The art's `sizes`, for a surface that knows its card's width. */
+  artSizes?: string;
 }
 
 /**
@@ -60,6 +68,7 @@ function NintendoGameCardBase({
   formatPrice,
   className = "",
   titleAs: Title = "h3",
+  artSizes = CARD_ART_SIZES,
 }: NintendoGameCardProps) {
   const { formatIQDPrice } = useCurrency();
   const slug = getProductSlug(product) || String(product.id || "");
@@ -102,7 +111,7 @@ function NintendoGameCardBase({
           alt=""
           loading={priority || eager ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : quiet ? "low" : "auto"}
-          sizes={CARD_ART_SIZES}
+          sizes={artSizes}
           className="h-full w-full"
           imgClassName="transition-transform duration-500 ease-[var(--clay-ease)] group-hover:scale-[1.04]"
         />

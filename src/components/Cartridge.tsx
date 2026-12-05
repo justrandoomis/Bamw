@@ -229,6 +229,13 @@ function Cartridge({
             imgClassName="transition-transform duration-500 group-hover:scale-105"
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "low"}
+            /*
+              The label window is a fixed 104 px wide on every screen (the
+              115 px cartridge less its shell). The default said 180 px on a
+              phone, so a 3x phone took an 800 px picture and Google's 1.75x
+              test phone a 480 px one for 182 device px.
+            */
+            sizes="104px"
           />
         </div>
         <div className="px-2 py-1.5 shrink-0 h-[64px] flex flex-col justify-between bg-[var(--cart-shell)]">

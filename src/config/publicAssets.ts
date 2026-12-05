@@ -15,21 +15,30 @@ export const ASSET_BASE_URL = "https://assets.banan.to";
   serves AVIF/WebP by the browser's Accept, and keeps the result at the edge
   (Support.webp: 300 KB -> 18 KB). One fixed width per picture: each distinct
   URL is one billed "unique transformation", and eight of them is nothing.
+
+  Quality 65, not 80: the painted tiles came back at 19–27 KB, which Google's
+  PageSpeed listed as poorly compressed for a 320 px picture; at 65 the
+  largest (Disc_Trade) is 21 KB, under its line, and looks the same at
+  140 px (2026-12-05). Seven new transformations, once.
 */
 const servicesArt = (file: string, width: number) =>
-  `${ASSET_BASE_URL}/cdn-cgi/image/width=${width},quality=80,format=auto/Images/Services/${file}`;
+  `${ASSET_BASE_URL}/cdn-cgi/image/width=${width},quality=65,format=auto/Images/Services/${file}`;
+
+/** The services tiles' drawn width at each breakpoint (StoreServices). */
+export const SERVICES_TILE_SIZES =
+  "(min-width: 1024px) 210px, (min-width: 768px) 190px, (min-width: 640px) 160px, 140px";
 
 /** 320 px: a phone tile (140 CSS px) at 2x, and a desktop tile (210) at 1.5x. */
-const TILE_WIDTH = 320;
+export const SERVICES_TILE_WIDTH = 320;
 
 export const PUBLIC_SERVICES_IMAGES = {
-  addGame: servicesArt("Add_game.webp", TILE_WIDTH),
-  discTrade: servicesArt("Disc_Trade.webp", TILE_WIDTH),
-  problem: servicesArt("Problem.webp", TILE_WIDTH),
-  accountGuides: servicesArt("Account_guides.webp", TILE_WIDTH),
-  faq: servicesArt("Faq.webp", TILE_WIDTH),
-  policy: servicesArt("Policy.webp", TILE_WIDTH),
-  support: servicesArt("Support.webp", TILE_WIDTH),
+  addGame: servicesArt("Add_game.webp", SERVICES_TILE_WIDTH),
+  discTrade: servicesArt("Disc_Trade.webp", SERVICES_TILE_WIDTH),
+  problem: servicesArt("Problem.webp", SERVICES_TILE_WIDTH),
+  accountGuides: servicesArt("Account_guides.webp", SERVICES_TILE_WIDTH),
+  faq: servicesArt("Faq.webp", SERVICES_TILE_WIDTH),
+  policy: servicesArt("Policy.webp", SERVICES_TILE_WIDTH),
+  support: servicesArt("Support.webp", SERVICES_TILE_WIDTH),
   /*
     Written out in full, not built: the home route preloads this exact URL and
     a test checks that whatever the head preloads is something a screen draws.
