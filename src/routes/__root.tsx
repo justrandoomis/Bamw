@@ -279,7 +279,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "dns-prefetch", href: "https://assets.banan.to" },
       { rel: "dns-prefetch", href: "https://assets.nintendo.com" },
       { rel: "dns-prefetch", href: "https://img-eshop.cdn.nintendo.net" },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      /*
+        The shop's banana, drawn as code in public/favicon.svg; the PNG, ICO
+        and Apple copies are rendered from it. The old favicon.png had been
+        saved through a text encoder (every byte over 0x7F became U+FFFD), so
+        no browser could show it — see -the-site-icon-is-a-real-picture.test.ts.
+      */
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "48x48" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       /*
         The store-services sign is preloaded by the home route (routes/index.tsx),
         the only page that draws it. From here it was downloaded on every page —
