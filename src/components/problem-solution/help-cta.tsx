@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { Reveal } from "@/components/motion/reveal";
 import { api } from "@/lib/api";
+import { tr } from "@/i18n";
 
 /**
  * Closing call to action for anyone whose problem was not covered.
@@ -41,7 +42,7 @@ export function HelpCta() {
     .sort((a, b) => String(b?.createdAt ?? "").localeCompare(String(a?.createdAt ?? "")))[0];
 
   const href = openOrder?.id ? `/orders/${openOrder.id}` : "/support";
-  const label = openOrder?.id ? "افتح محادثة طلبك" : "تواصل مع الدعم";
+  const label = openOrder?.id ? tr("افتح محادثة طلبك") : tr("تواصل مع الدعم");
 
   return (
     <Reveal className="py-10">
@@ -54,12 +55,12 @@ export function HelpCta() {
 
         <div className="relative">
           <h2 className="text-2xl font-extrabold text-balance text-foreground sm:text-3xl">
-            ما لگيت حل مشكلتك؟
+            {tr("ما لگيت حل مشكلتك؟")}
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             {openOrder?.id
-              ? "اكتب لنا داخل محادثة طلبك مع صورة كاملة للشاشة، وفريق الدعم راح يرجع لك بأسرع وقت."
-              : "اكتب لنا وصف المشكلة ورقم الطلب إن وُجد، وفريق الدعم راح يرجع لك بأسرع وقت."}
+              ? tr("اكتب لنا داخل محادثة طلبك مع صورة كاملة للشاشة، وفريق الدعم راح يرجع لك بأسرع وقت.")
+              : tr("اكتب لنا وصف المشكلة ورقم الطلب إن وُجد، وفريق الدعم راح يرجع لك بأسرع وقت.")}
           </p>
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -69,7 +70,7 @@ export function HelpCta() {
             </a>
             <a href="#featured-title" className="bn-btn bn-btn-ghost">
               <span aria-hidden>🔝</span>
-              ارجع للمشاكل الشائعة
+              {tr("ارجع للمشاكل الشائعة")}
             </a>
           </div>
         </div>

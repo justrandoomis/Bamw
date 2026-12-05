@@ -230,7 +230,7 @@ export default function ProfileView() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="USD">USD ($) - {t("دولار أمريكي")}</SelectItem>
-                    <SelectItem value="IQD">IQD (د.ع) - {t("دينار عراقي")}</SelectItem>
+                    <SelectItem value="IQD">IQD ({t("د.ع")}) - {t("دينار عراقي")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

@@ -2,6 +2,7 @@
 
 import { Reveal } from "@/components/motion/reveal";
 import { CATEGORY_MAP, type Problem } from "@/lib/problems/types";
+import { tr } from "@/i18n";
 
 /**
  * "المشاكل الأكثر شيوعًا" — quick jumps straight to a solution, for the large
@@ -10,7 +11,7 @@ import { CATEGORY_MAP, type Problem } from "@/lib/problems/types";
 export function FeaturedProblems({
   problems,
   onJump,
-  title = "المشاكل الأكثر شيوعًا",
+  title = tr("المشاكل الأكثر شيوعًا"),
   subtitle,
 }: {
   problems: Problem[];
@@ -53,7 +54,7 @@ export function FeaturedProblems({
                   {problem.title}
                 </span>
                 <span className="block text-xs text-muted-foreground">
-                  {CATEGORY_MAP[problem.category].label}
+                  {tr(CATEGORY_MAP[problem.category].label)}
                 </span>
               </span>
 

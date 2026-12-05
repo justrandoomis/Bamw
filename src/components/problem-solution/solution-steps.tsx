@@ -3,6 +3,7 @@
 import { Reveal } from "@/components/motion/reveal";
 import type { SolutionStep } from "@/lib/problems/types";
 import { ContentGallery } from "@/components/content/ContentGallery";
+import { tr } from "@/i18n";
 
 /**
  * The numbered solution. Each step reveals as it enters the viewport, with a
@@ -55,7 +56,7 @@ export function SolutionSteps({
                   🍌
                 </span>
                 <span>
-                  <span className="font-bold">ملاحظة: </span>
+                  <span className="font-bold">{tr("ملاحظة:")} </span>
                   {step.hint}
                 </span>
               </p>

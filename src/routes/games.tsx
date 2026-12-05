@@ -158,7 +158,7 @@ function GamesPage() {
         <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 mb-4 sm:flex sm:justify-between">
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-black text-foreground">{tr("كل الأشرطة")}</h1>
-            <p className="text-xs text-muted-foreground mt-0.5">{all.length} لعبة على المنصة</p>
+            <p className="text-xs text-muted-foreground mt-0.5">{all.length} {tr("لعبة على المنصة")}</p>
           </div>
           <div className="shrink-0 flex items-center gap-2 text-xs font-bold text-muted-foreground bg-muted/70 px-3 py-1 rounded-full border border-border/50">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -169,7 +169,7 @@ function GamesPage() {
         {/* Platform filter */}
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 w-full max-w-full">
           {[
-            { id: "all", label: "كل الأجهزة" },
+            { id: "all", label: tr("كل الأجهزة") },
             { id: "switch1", label: "Nintendo Switch 1" },
             { id: "switch2", label: "Nintendo Switch 2" },
           ].map((p) => (
@@ -190,7 +190,7 @@ function GamesPage() {
 
         {/* Genre filter */}
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-4 w-full max-w-full">
-          {[{ id: "all", label: "كل التصنيفات" }, ...availableGenres].map((g) => (
+          {[{ id: "all", label: tr("كل التصنيفات") }, ...availableGenres].map((g) => (
             <button
               key={g.id}
               onPointerDown={() => playSound("bumper_end", 0.5)}
@@ -201,7 +201,7 @@ function GamesPage() {
                   : "bg-card text-muted-foreground border-border"
               }`}
             >
-              {g.label}
+              {tr(g.label)}
             </button>
           ))}
         </div>

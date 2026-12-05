@@ -66,6 +66,7 @@ import {
   updateUsedListing,
 } from "@/lib/used-marketplace.functions";
 import { pageTitle } from "@/lib/pageTitle";
+import { tr } from "@/i18n";
 
 /**
  * The used & returned marketplace, from the member's side.
@@ -101,17 +102,17 @@ function UsedMarketPage() {
 
       <main className="mx-auto w-full max-w-5xl px-4 pt-6">
         <header className="mb-6">
-          <h1 className="text-2xl font-black">سوق المستعمل والمسترجع</h1>
+          <h1 className="text-2xl font-black">{tr("سوق المستعمل والمسترجع")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            قطع مستعملة ومسترجعة — كل عرض يمر على فريق بنانتو قبل النشر.
+            {tr("قطع مستعملة ومسترجعة — كل عرض يمر على فريق بنانتو قبل النشر.")}
           </p>
         </header>
 
         <div className="mb-6 flex gap-2">
           {(
             [
-              ["browse", "المعروض للبيع"],
-              ["mine", "عروضي"],
+              ["browse", tr("المعروض للبيع")],
+              ["mine", tr("عروضي")],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -136,8 +137,8 @@ function UsedMarketPage() {
 function SellerGate() {
   return (
     <LoginGate
-      title="سجّل الدخول لعرض قطعك"
-      description="تحتاج حساباً لعرض قطعة مستعملة، لأن رسوم العرض تُخصم من محفظتك ونحتاج طريقة للتواصل معك."
+      title={tr("سجّل الدخول لعرض قطعك")}
+      description={tr("تحتاج حساباً لعرض قطعة مستعملة، لأن رسوم العرض تُخصم من محفظتك ونحتاج طريقة للتواصل معك.")}
       redirect="/used"
     />
   );
@@ -162,12 +163,12 @@ function Browse() {
   }
 
   if (!data?.enabled) {
-    return <Empty icon={Store} text="سوق المستعمل متوقف مؤقتاً." />;
+    return <Empty icon={Store} text={tr("سوق المستعمل متوقف مؤقتاً.")} />;
   }
 
   const listings = data.listings ?? [];
   if (listings.length === 0) {
-    return <Empty icon={Store} text="لا توجد قطع معروضة حالياً. عُد قريباً." />;
+    return <Empty icon={Store} text={tr("لا توجد قطع معروضة حالياً. عُد قريباً.")} />;
   }
 
   return (
@@ -203,12 +204,12 @@ function ListingCard({ listing }: { listing: any }) {
         <div className="absolute top-2 start-2 flex flex-wrap gap-1.5">
           {listing.isReturned && (
             <span className="rounded-full bg-sky-600 px-2 py-0.5 text-[11px] font-black text-white">
-              {RETURNED_BADGE_AR}
+              {tr(RETURNED_BADGE_AR)}
             </span>
           )}
           {listing.conditionGrade && (
             <span className="rounded-full bg-background/90 px-2 py-0.5 text-[11px] font-bold">
-              {CONDITION_LABEL_AR[listing.conditionGrade as keyof typeof CONDITION_LABEL_AR]}
+              {tr(CONDITION_LABEL_AR[listing.conditionGrade as keyof typeof CONDITION_LABEL_AR])}
             </span>
           )}
         </div>
@@ -217,9 +218,9 @@ function ListingCard({ listing }: { listing: any }) {
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="text-sm font-bold leading-snug">{listing.title}</h3>
         <p className="text-xs text-muted-foreground">
-          {USED_TYPE_LABEL_AR[listing.usedType as keyof typeof USED_TYPE_LABEL_AR] ?? ""}
+          {tr(USED_TYPE_LABEL_AR[listing.usedType as keyof typeof USED_TYPE_LABEL_AR] ?? "")}
           {listing.packaging
-            ? ` · ${PACKAGING_LABEL_AR[listing.packaging as keyof typeof PACKAGING_LABEL_AR]}`
+            ? ` · ${tr(PACKAGING_LABEL_AR[listing.packaging as keyof typeof PACKAGING_LABEL_AR])}`
             : ""}
         </p>
         {listing.conditionNotes && (
@@ -230,7 +231,7 @@ function ListingCard({ listing }: { listing: any }) {
         {listing.guarantee && (
           <p className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600">
             <ShieldCheck className="h-3.5 w-3.5" />
-            {GUARANTEE_LABEL_AR[listing.guarantee as keyof typeof GUARANTEE_LABEL_AR]}
+            {tr(GUARANTEE_LABEL_AR[listing.guarantee as keyof typeof GUARANTEE_LABEL_AR])}
           </p>
         )}
 
@@ -239,10 +240,10 @@ function ListingCard({ listing }: { listing: any }) {
           {(listing.usagePeriodMonths != null || listing.warrantyMonths != null) && (
             <p className="text-[11px] text-muted-foreground">
               {listing.usagePeriodMonths != null
-                ? `استُخدمت ${listing.usagePeriodMonths} شهراً`
+                ? `${tr("استُخدمت")} ${listing.usagePeriodMonths} ${tr("شهراً")}`
                 : ""}
               {listing.usagePeriodMonths != null && listing.warrantyMonths != null ? " · " : ""}
-              {listing.warrantyMonths != null ? `ضمان متبقٍ ${listing.warrantyMonths} شهراً` : ""}
+              {listing.warrantyMonths != null ? `${tr("ضمان متبقٍ")} ${listing.warrantyMonths} ${tr("شهراً")}` : ""}
             </p>
           )}
           {/*
@@ -260,11 +261,11 @@ function ListingCard({ listing }: { listing: any }) {
               className="mt-0.5"
             />
             <span>
-              قرأت{" "}
+              {tr("قرأت")}{" "}
               <a href="/policy" className="font-bold text-primary underline">
-                سياسة القطع المستعملة
+                {tr("سياسة القطع المستعملة")}
               </a>{" "}
-              وأفهم أن القطعة تُباع بحالتها الموصوفة، والتواصل مع البائع مباشرة.
+              {tr("وأفهم أن القطعة تُباع بحالتها الموصوفة، والتواصل مع البائع مباشرة.")}
             </span>
           </label>
 
@@ -273,10 +274,10 @@ function ListingCard({ listing }: { listing: any }) {
           ) : (
             <button
               type="button"
-              onClick={() => toast.error("وافق على سياسة القطع المستعملة أولاً")}
+              onClick={() => toast.error(tr("وافق على سياسة القطع المستعملة أولاً"))}
               className="w-full cursor-not-allowed rounded-lg bg-muted px-4 py-2 text-center text-xs font-bold text-muted-foreground"
             >
-              تواصل مع البائع
+              {tr("تواصل مع البائع")}
             </button>
           )}
 
@@ -286,7 +287,7 @@ function ListingCard({ listing }: { listing: any }) {
               // One report per member per listing is the rule that makes the
               // admin's queue bearable, and it needs a member to count.
               if (!user) {
-                toast.error("سجّل الدخول لتتمكن من الإبلاغ");
+                toast.error(tr("سجّل الدخول لتتمكن من الإبلاغ"));
                 return;
               }
               setReporting(true);
@@ -294,7 +295,7 @@ function ListingCard({ listing }: { listing: any }) {
             className="flex w-full items-center justify-center gap-1 py-1 text-[11px] text-muted-foreground hover:text-destructive"
           >
             <Flag className="h-3 w-3" />
-            أبلغ عن هذا العرض
+            {tr("أبلغ عن هذا العرض")}
           </button>
         </div>
       </div>
@@ -321,7 +322,7 @@ function ContactButtons({ listing }: { listing: any }) {
   if (links.length === 0) {
     return (
       <p className="rounded-lg bg-muted/50 px-3 py-2 text-center text-[11px] text-muted-foreground">
-        لا توجد وسيلة تواصل على هذا العرض.
+        {tr("لا توجد وسيلة تواصل على هذا العرض.")}
       </p>
     );
   }
@@ -344,7 +345,7 @@ function ContactButtons({ listing }: { listing: any }) {
             className="flex items-center justify-center gap-1.5 rounded-lg border border-border px-2 py-2 text-[11px] font-bold hover:bg-muted"
           >
             <Icon className="h-3.5 w-3.5" />
-            {link.label}
+            {tr(link.label)}
           </a>
         );
       })}
@@ -379,10 +380,10 @@ function ReportDialog({ listingId, onClose }: { listingId: string; onClose: () =
         return;
       }
       // `recorded` is false when this member already reported this listing.
-      toast.success(result.recorded ? "وصل بلاغك للفريق، شكراً" : "سبق أن أبلغت عن هذا العرض");
+      toast.success(result.recorded ? tr("وصل بلاغك للفريق، شكراً") : tr("سبق أن أبلغت عن هذا العرض"));
       onClose();
     },
-    onError: () => toast.error("تعذّر إرسال البلاغ"),
+    onError: () => toast.error(tr("تعذّر إرسال البلاغ")),
   });
 
   return (
@@ -395,7 +396,7 @@ function ReportDialog({ listingId, onClose }: { listingId: string; onClose: () =
         className="w-full max-w-sm space-y-3 rounded-2xl border border-border bg-card p-5"
         onClick={(event) => event.stopPropagation()}
       >
-        <h3 className="text-sm font-bold">أبلغ عن العرض</h3>
+        <h3 className="text-sm font-bold">{tr("أبلغ عن العرض")}</h3>
         <div className="space-y-1.5">
           {REPORT_REASONS.map((value) => (
             <label key={value} className="flex items-center gap-2 text-xs">
@@ -405,7 +406,7 @@ function ReportDialog({ listingId, onClose }: { listingId: string; onClose: () =
                 checked={reason === value}
                 onChange={() => setReason(value)}
               />
-              {REPORT_REASON_LABEL_AR[value]}
+              {tr(REPORT_REASON_LABEL_AR[value])}
             </label>
           ))}
         </div>
@@ -413,7 +414,7 @@ function ReportDialog({ listingId, onClose }: { listingId: string; onClose: () =
           rows={2}
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          placeholder="تفاصيل (اختياري)"
+          placeholder={tr("تفاصيل (اختياري)")}
           className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
         />
         <div className="flex justify-end gap-2">
@@ -422,7 +423,7 @@ function ReportDialog({ listingId, onClose }: { listingId: string; onClose: () =
             onClick={onClose}
             className="rounded-lg border border-border px-4 py-2 text-xs font-bold hover:bg-muted"
           >
-            إلغاء
+            {tr("إلغاء")}
           </button>
           <button
             type="button"
@@ -430,7 +431,7 @@ function ReportDialog({ listingId, onClose }: { listingId: string; onClose: () =
             onClick={() => send.mutate()}
             className="rounded-lg bg-destructive px-4 py-2 text-xs font-bold text-destructive-foreground disabled:opacity-40"
           >
-            {send.isPending ? "جارٍ الإرسال…" : "إرسال البلاغ"}
+            {send.isPending ? tr("جارٍ الإرسال…") : tr("إرسال البلاغ")}
           </button>
         </div>
       </div>
@@ -499,13 +500,13 @@ function MyListings() {
         toast.error(errorText(result?.error));
         return;
       }
-      toast.success("تم التحديث");
+      toast.success(tr("تم التحديث"));
       void queryClient.invalidateQueries({ queryKey: ["used-my-listings"] });
     },
   });
 
   if (isLoading) return <Skeleton className="h-64" />;
-  if (!data?.enabled) return <Empty icon={Store} text="سوق المستعمل متوقف مؤقتاً." />;
+  if (!data?.enabled) return <Empty icon={Store} text={tr("سوق المستعمل متوقف مؤقتاً.")} />;
 
   const config = data.config;
   const listings = data.listings ?? [];
@@ -517,11 +518,11 @@ function MyListings() {
         <div className="space-y-1 text-xs">
           <p className="flex items-center gap-1.5 font-bold">
             <Wallet className="h-4 w-4 text-primary" />
-            رصيدك: {formatIqd(data.walletBalance)}
+            {tr("رصيدك:")} {formatIqd(data.walletBalance)}
           </p>
           <p className="text-muted-foreground">
-            رسوم العرض {formatIqd(config.listingFeeIqd)} لكل {config.listingDurationDays} يوماً،
-            تُخصم عند الإرسال للمراجعة. لا تُخصم مرة ثانية إذا طُلب منك تعديل.
+            {tr("رسوم العرض")} {formatIqd(config.listingFeeIqd)} {tr("لكل")} {config.listingDurationDays}{" "}
+            {tr("يوماً، تُخصم عند الإرسال للمراجعة. لا تُخصم مرة ثانية إذا طُلب منك تعديل.")}
           </p>
         </div>
         <button
@@ -533,7 +534,7 @@ function MyListings() {
           className="rounded-lg bg-foreground px-4 py-2 text-xs font-bold text-background"
         >
           <Plus className="inline h-3.5 w-3.5 ms-1" />
-          اعرض قطعة
+          {tr("اعرض قطعة")}
         </button>
       </div>
 
@@ -553,7 +554,7 @@ function MyListings() {
         />
       )}
 
-      {listings.length === 0 && !creating && <Empty icon={Store} text="لم تعرض أي قطعة بعد." />}
+      {listings.length === 0 && !creating && <Empty icon={Store} text={tr("لم تعرض أي قطعة بعد.")} />}
 
       <div className="space-y-3">
         {listings.map((listing: any) => (
@@ -562,12 +563,12 @@ function MyListings() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusPill status={listing.status} />
-                  <h3 className="truncate text-sm font-bold">{listing.title || "بدون عنوان"}</h3>
+                  <h3 className="truncate text-sm font-bold">{listing.title || tr("بدون عنوان")}</h3>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {formatIqd(listing.priceIqd)}
-                  {listing.expiresAt ? ` · ينتهي ${listing.expiresAt.slice(0, 10)}` : ""}
-                  {listing.feeAmount ? ` · دُفع ${formatIqd(listing.feeAmount)}` : ""}
+                  {listing.expiresAt ? ` · ${tr("ينتهي")} ${listing.expiresAt.slice(0, 10)}` : ""}
+                  {listing.feeAmount ? ` · ${tr("دُفع")} ${formatIqd(listing.feeAmount)}` : ""}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -580,7 +581,7 @@ function MyListings() {
                     }}
                     className="rounded-lg border border-border px-3 py-1.5 text-xs font-bold hover:bg-muted"
                   >
-                    تعديل وإرسال
+                    {tr("تعديل وإرسال")}
                   </button>
                 )}
                 {listing.status === "APPROVED" && (
@@ -590,7 +591,7 @@ function MyListings() {
                     className="rounded-lg border border-border px-3 py-1.5 text-xs font-bold hover:bg-muted"
                   >
                     <PauseCircle className="inline h-3.5 w-3.5 ms-1" />
-                    إيقاف مؤقت
+                    {tr("إيقاف مؤقت")}
                   </button>
                 )}
                 {listing.status === "PAUSED" && (
@@ -599,7 +600,7 @@ function MyListings() {
                     onClick={() => move.mutate({ listingId: listing.id, to: "APPROVED" })}
                     className="rounded-lg border border-border px-3 py-1.5 text-xs font-bold hover:bg-muted"
                   >
-                    استئناف
+                    {tr("استئناف")}
                   </button>
                 )}
                 {listing.status === "EXPIRED" && (
@@ -609,7 +610,7 @@ function MyListings() {
                     className="rounded-lg border border-border px-3 py-1.5 text-xs font-bold hover:bg-muted"
                   >
                     <RefreshCw className="inline h-3.5 w-3.5 ms-1" />
-                    إعادة النشر (برسوم جديدة)
+                    {tr("إعادة النشر (برسوم جديدة)")}
                   </button>
                 )}
               </div>
@@ -619,13 +620,13 @@ function MyListings() {
 
             {listing.reviewNotes && listing.status === "NEEDS_CHANGES" && (
               <p className="mt-3 rounded-lg border border-orange-200 bg-orange-50 p-3 text-xs dark:border-orange-500/30 dark:bg-orange-500/10">
-                <span className="font-bold">ملاحظة الفريق: </span>
+                <span className="font-bold">{tr("ملاحظة الفريق:")} </span>
                 {listing.reviewNotes}
               </p>
             )}
             {listing.reviewNotes && listing.status === "REJECTED" && (
               <p className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs">
-                <span className="font-bold">سبب الرفض: </span>
+                <span className="font-bold">{tr("سبب الرفض:")} </span>
                 {listing.reviewNotes}
               </p>
             )}
@@ -656,10 +657,10 @@ function SoldPrompt({ listing, onAnswered }: { listing: any; onAnswered: () => v
         toast.error(errorText(result?.error));
         return;
       }
-      toast.success("شكراً، حدّثنا العرض");
+      toast.success(tr("شكراً، حدّثنا العرض"));
       onAnswered();
     },
-    onError: () => toast.error("تعذّر حفظ إجابتك"),
+    onError: () => toast.error(tr("تعذّر حفظ إجابتك")),
   });
 
   if (!listing.soldPromptAt || listing.soldPromptAnswer) return null;
@@ -667,7 +668,7 @@ function SoldPrompt({ listing, onAnswered }: { listing: any; onAnswered: () => v
   return (
     <div className="mt-3 rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-500/30 dark:bg-blue-500/10">
       <p className="text-xs font-bold">
-        تواصل معك مشترٍ قبل أيام — هل بعت هذه القطعة؟
+        {tr("تواصل معك مشترٍ قبل أيام — هل بعت هذه القطعة؟")}
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
         {(["sold", "still_available"] as const).map((value) => (
@@ -678,7 +679,7 @@ function SoldPrompt({ listing, onAnswered }: { listing: any; onAnswered: () => v
             onClick={() => answer.mutate(value)}
             className="rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold hover:bg-muted disabled:opacity-40"
           >
-            {SOLD_ANSWER_LABEL_AR[value]}
+            {tr(SOLD_ANSWER_LABEL_AR[value])}
           </button>
         ))}
       </div>
@@ -700,7 +701,7 @@ function StatusPill({ status }: { status: UsedListingStatus }) {
   };
   return (
     <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${style[status]}`}>
-      {STATUS_LABEL_AR[status]}
+      {tr(STATUS_LABEL_AR[status])}
     </span>
   );
 }
@@ -807,7 +808,7 @@ function ListingForm({
       return submitted;
     },
     onSuccess: () => {
-      toast.success("أُرسل عرضك للمراجعة وخُصمت الرسوم");
+      toast.success(tr("أُرسل عرضك للمراجعة وخُصمت الرسوم"));
       onSaved();
     },
     onError: (error: any) => {
@@ -820,7 +821,7 @@ function ListingForm({
 
   const addPhoto = async (file: File) => {
     if (photos.length >= config.maxPhotos) {
-      toast.error(`الحد الأقصى ${config.maxPhotos} صور`);
+      toast.error(`${tr("الحد الأقصى")} ${config.maxPhotos} ${tr("صور")}`);
       return;
     }
     setUploading(true);
@@ -836,7 +837,7 @@ function ListingForm({
       const result = await api.upload(dataUrl, "uploads");
       setPhotos((prev) => [...prev, result.url]);
     } catch {
-      toast.error("تعذّر رفع الصورة");
+      toast.error(tr("تعذّر رفع الصورة"));
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -865,7 +866,7 @@ function ListingForm({
   return (
     <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold">{existing ? "تعديل العرض" : "عرض قطعة مستعملة"}</h3>
+        <h3 className="text-sm font-bold">{existing ? tr("تعديل العرض") : tr("عرض قطعة مستعملة")}</h3>
         <button type="button" onClick={onClose} className="rounded-full p-1.5 hover:bg-muted">
           <X className="h-4 w-4" />
         </button>
@@ -881,7 +882,7 @@ function ListingForm({
         runs on or how many months of warranty are left on it.
       */}
       <div>
-        <span className="text-xs font-bold">ما الذي تبيعه؟</span>
+        <span className="text-xs font-bold">{tr("ما الذي تبيعه؟")}</span>
         <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {USED_TYPE_VALUES.map((value) => (
             <button
@@ -896,7 +897,7 @@ function ListingForm({
                   : "border-border hover:bg-muted"
               }`}
             >
-              {USED_TYPE_LABEL_AR[value]}
+              {tr(USED_TYPE_LABEL_AR[value])}
             </button>
           ))}
         </div>
@@ -906,10 +907,10 @@ function ListingForm({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {field("title", "اسم القطعة")}
+        {field("title", tr("اسم القطعة"))}
         {field(
           "conditionGrade",
-          "درجة الحالة",
+          tr("درجة الحالة"),
           <select
             value={form.conditionGrade}
             onChange={(event) =>
@@ -919,16 +920,16 @@ function ListingForm({
           >
             {CONDITION_GRADE_VALUES.map((value) => (
               <option key={value} value={value}>
-                {CONDITION_LABEL_AR[value]}
+                {tr(CONDITION_LABEL_AR[value])}
               </option>
             ))}
           </select>,
         )}
-        {shows("platform") && field("platform", "المنصة")}
+        {shows("platform") && field("platform", tr("المنصة"))}
         {shows("packaging") &&
           field(
             "packaging",
-            "التغليف",
+            tr("التغليف"),
             <select
               value={form.packaging}
               onChange={(event) => setForm((prev) => ({ ...prev, packaging: event.target.value }))}
@@ -937,7 +938,7 @@ function ListingForm({
               <option value="">—</option>
               {PACKAGING_VALUES.map((value) => (
                 <option key={value} value={value}>
-                  {PACKAGING_LABEL_AR[value]}
+                  {tr(PACKAGING_LABEL_AR[value])}
                 </option>
               ))}
             </select>,
@@ -945,7 +946,7 @@ function ListingForm({
         {shows("guarantee") &&
           field(
             "guarantee",
-            "الضمان الذي تقدمه للمشتري",
+            tr("الضمان الذي تقدمه للمشتري"),
             <select
               value={form.guarantee}
               onChange={(event) => setForm((prev) => ({ ...prev, guarantee: event.target.value }))}
@@ -954,7 +955,7 @@ function ListingForm({
               <option value="">—</option>
               {GUARANTEE_VALUES.map((value) => (
                 <option key={value} value={value}>
-                  {GUARANTEE_LABEL_AR[value]}
+                  {tr(GUARANTEE_LABEL_AR[value])}
                 </option>
               ))}
             </select>,
@@ -962,7 +963,7 @@ function ListingForm({
         {shows("usagePeriodMonths") &&
           field(
             "usagePeriodMonths",
-            "مدة الاستخدام بالأشهر (اختياري)",
+            tr("مدة الاستخدام بالأشهر (اختياري)"),
             <input
               type="number"
               inputMode="numeric"
@@ -978,7 +979,7 @@ function ListingForm({
         {shows("warrantyMonths") &&
           field(
             "warrantyMonths",
-            "الضمان المتبقي من الشركة بالأشهر (اختياري)",
+            tr("الضمان المتبقي من الشركة بالأشهر (اختياري)"),
             <input
               type="number"
               inputMode="numeric"
@@ -993,7 +994,7 @@ function ListingForm({
           )}
         {field(
           "priceIqd",
-          `السعر (بين ${formatIqd(config.minPriceIqd)} و ${formatIqd(config.maxPriceIqd)})`,
+          `${tr("السعر (بين")} ${formatIqd(config.minPriceIqd)} ${tr("و")} ${formatIqd(config.maxPriceIqd)})`,
           <input
             type="number"
             inputMode="numeric"
@@ -1004,7 +1005,7 @@ function ListingForm({
         )}
         {field(
           "quantity",
-          "الكمية",
+          tr("الكمية"),
           <input
             type="number"
             inputMode="numeric"
@@ -1019,7 +1020,7 @@ function ListingForm({
 
       {field(
         "conditionNotes",
-        "صف الحالة بصدق — الخدوش وعلامات الاستخدام",
+        tr("صف الحالة بصدق — الخدوش وعلامات الاستخدام"),
         <textarea
           rows={3}
           value={form.conditionNotes}
@@ -1029,7 +1030,7 @@ function ListingForm({
       )}
       {field(
         "description",
-        "تفاصيل إضافية (اختياري)",
+        tr("تفاصيل إضافية (اختياري)"),
         <textarea
           rows={2}
           value={form.description}
@@ -1050,10 +1051,10 @@ function ListingForm({
       */}
       <div>
         <span className="text-xs font-bold">
-          كيف يتواصل معك المشتري؟ <span className="text-destructive">*</span>
+          {tr("كيف يتواصل معك المشتري؟")} <span className="text-destructive">*</span>
         </span>
         <p className="mt-0.5 text-[11px] text-muted-foreground">
-          املأ وسيلة واحدة على الأقل. تظهر أزرارها للمشتري بعد موافقة الفريق فقط.
+          {tr("املأ وسيلة واحدة على الأقل. تظهر أزرارها للمشتري بعد موافقة الفريق فقط.")}
         </p>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           {CONTACT_CHANNELS.map((channel) => {
@@ -1061,13 +1062,13 @@ function ListingForm({
             const built = typed ? buildContactLink(channel, typed) : null;
             return (
               <label key={channel} className="block">
-                <span className="text-xs font-bold">{CONTACT_LABEL_AR[channel]}</span>
+                <span className="text-xs font-bold">{tr(CONTACT_LABEL_AR[channel])}</span>
                 <input
                   value={contact[channel]}
                   onChange={(event) =>
                     setContact((prev) => ({ ...prev, [channel]: event.target.value }))
                   }
-                  placeholder={CONTACT_HINT[channel]}
+                  placeholder={tr(CONTACT_HINT[channel])}
                   dir="ltr"
                   className={`mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm ${
                     typed && !built ? "border-destructive" : "border-border"
@@ -1080,7 +1081,7 @@ function ListingForm({
                     </span>
                   ) : (
                     <span className="mt-1 block text-[11px] text-destructive">
-                      لم نتعرف على هذا — اكتب اسم المستخدم أو الرقم فقط
+                      {tr("لم نتعرف على هذا — اكتب اسم المستخدم أو الرقم فقط")}
                     </span>
                   ))}
               </label>
@@ -1093,7 +1094,7 @@ function ListingForm({
       </div>
 
       <div>
-        <span className="text-xs font-bold">صور القطعة نفسها (حتى {config.maxPhotos})</span>
+        <span className="text-xs font-bold">{tr("صور القطعة نفسها (حتى")} {config.maxPhotos})</span>
         <div className="mt-2 flex flex-wrap gap-2">
           {photos.map((photo) => (
             <div key={photo} className="relative">
@@ -1143,20 +1144,20 @@ function ListingForm({
           className="mt-0.5"
         />
         <span>
-          أوافق على{" "}
+          {tr("أوافق على")}{" "}
           <a href="/policy" className="font-bold text-primary underline">
-            سياسة بيع القطع المستعملة
+            {tr("سياسة بيع القطع المستعملة")}
           </a>
-          ، وأقر أن الوصف أعلاه صحيح وأن القطعة ملكي. أعلم أن{" "}
-          <strong>{formatIqd(config.listingFeeIqd)}</strong> ستُخصم من محفظتي عند الإرسال، وأن العرض
-          لا يُنشر قبل موافقة فريق بنانتو.
+          {tr("، وأقر أن الوصف أعلاه صحيح وأن القطعة ملكي. أعلم أن")}{" "}
+          <strong>{formatIqd(config.listingFeeIqd)}</strong>{" "}
+          {tr("ستُخصم من محفظتي عند الإرسال، وأن العرض لا يُنشر قبل موافقة فريق بنانتو.")}
         </span>
       </label>
 
       <div className="flex items-center justify-between gap-3">
         <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
           <Clock className="h-3.5 w-3.5" />
-          ينشر لمدة {config.listingDurationDays} يوماً بعد الموافقة.
+          {tr("ينشر لمدة")} {config.listingDurationDays} {tr("يوماً بعد الموافقة.")}
         </p>
         <button
           type="button"
@@ -1167,12 +1168,12 @@ function ListingForm({
           {save.isPending ? (
             <>
               <Loader2 className="inline h-3.5 w-3.5 animate-spin ms-1" />
-              جاري الإرسال…
+              {tr("جاري الإرسال…")}
             </>
           ) : (
             <>
               <CheckCircle2 className="inline h-3.5 w-3.5 ms-1" />
-              إرسال للمراجعة ودفع الرسوم
+              {tr("إرسال للمراجعة ودفع الرسوم")}
             </>
           )}
         </button>
@@ -1204,5 +1205,5 @@ const ERROR_TEXT: Record<string, string> = {
 };
 
 function errorText(code: unknown): string {
-  return ERROR_TEXT[String(code)] ?? "تعذّر إتمام العملية";
+  return tr(ERROR_TEXT[String(code)] ?? "تعذّر إتمام العملية");
 }

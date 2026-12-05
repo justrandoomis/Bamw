@@ -20,6 +20,7 @@ import { getAccountTypeInfo } from "@/lib/bundles";
 import type { AccountBundle, Product } from "@/lib/types";
 import { playSound } from "@/utils/audio";
 import { pageTitle } from "@/lib/pageTitle";
+import { tr } from "@/i18n";
 
 export const Route = createFileRoute("/bundles/")({
   head: () => ({
@@ -134,15 +135,15 @@ function BundlesIndexPage() {
       <div className="min-h-screen pb-10">
         <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6 sm:pt-5">
           <nav
-            aria-label="مسار التنقل"
+            aria-label={tr("مسار التنقل")}
             className="mb-3 flex items-center gap-1.5 text-[12px] font-bold text-muted-foreground"
           >
             <Link to="/" className="transition-colors hover:text-foreground">
-              الرئيسية
+              {tr("الرئيسية")}
             </Link>
             <ChevronLeft className="h-3.5 w-3.5 shrink-0 ltr:rotate-180" aria-hidden="true" />
             <span aria-current="page" className="text-foreground">
-              حزم وبندلات الحسابات
+              {tr("حزم وبندلات الحسابات")}
             </span>
           </nav>
 
@@ -160,14 +161,13 @@ function BundlesIndexPage() {
               </span>
               <div className="min-w-0">
                 <p className="text-[12px] font-bold text-[var(--brand-red)]">
-                  أقوى العروض والتوفير
+                  {tr("أقوى العروض والتوفير")}
                 </p>
                 <h1 className="mt-0.5 text-balance text-[24px] font-black leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[30px]">
-                  حزم ألعاب ننتندو سويتش
+                  {tr("حزم ألعاب ننتندو سويتش")}
                 </h1>
                 <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
-                  مجموعة ألعاب سويتش بحساب رسمي واحد جاهز للتحميل من Nintendo eShop، بتوفير ودفع
-                  سريع من المحفظة.
+                  {tr("مجموعة ألعاب سويتش بحساب رسمي واحد جاهز للتحميل من Nintendo eShop، بتوفير ودفع سريع من المحفظة.")}
                 </p>
               </div>
             </div>
@@ -184,10 +184,10 @@ function BundlesIndexPage() {
                   />
                   <span className="min-w-0">
                     <span className="block text-[12px] font-black text-foreground sm:text-[13px]">
-                      {point.title}
+                      {tr(point.title)}
                     </span>
                     <span className="block text-[11px] leading-snug text-muted-foreground sm:text-[12px]">
-                      {point.note}
+                      {tr(point.note)}
                     </span>
                   </span>
                 </li>
@@ -214,15 +214,15 @@ function BundlesIndexPage() {
                     enterKeyHint="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="ابحث عن حزمة..."
-                    aria-label="ابحث في الحزم"
+                    placeholder={tr("ابحث عن حزمة...")}
+                    aria-label={tr("ابحث في الحزم")}
                     className="h-11 w-full rounded-[16px] bg-muted/50 pe-10 ps-10 text-[14px] text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40"
                   />
                   {searchQuery ? (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      aria-label="مسح البحث"
+                      aria-label={tr("مسح البحث")}
                       className="absolute end-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
@@ -234,13 +234,13 @@ function BundlesIndexPage() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
-                    aria-label="ترتيب الحزم"
+                    aria-label={tr("ترتيب الحزم")}
                     className="h-11 cursor-pointer appearance-none rounded-full border border-[var(--clay-rim)] bg-card pe-8 ps-3.5 text-[12.5px] font-bold text-foreground shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40"
                   >
-                    <option value="featured">المميز أولاً</option>
-                    <option value="savings">الأعلى توفيراً</option>
-                    <option value="price_asc">الأقل سعراً</option>
-                    <option value="price_desc">الأعلى سعراً</option>
+                    <option value="featured">{tr("المميز أولاً")}</option>
+                    <option value="savings">{tr("الأعلى توفيراً")}</option>
+                    <option value="price_asc">{tr("الأقل سعراً")}</option>
+                    <option value="price_desc">{tr("الأعلى سعراً")}</option>
                   </select>
                   <ChevronDown
                     className="pointer-events-none absolute end-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
@@ -252,10 +252,10 @@ function BundlesIndexPage() {
               {showTypeFilter ? (
                 <div
                   role="group"
-                  aria-label="نوع الحساب"
+                  aria-label={tr("نوع الحساب")}
                   className="no-scrollbar flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full bg-muted/70 p-1 md:order-first md:shrink-0"
                 >
-                  {[{ id: "all", label: "الكل" }, ...typeFilters].map((type) => {
+                  {[{ id: "all", label: tr("الكل") }, ...typeFilters].map((type) => {
                     const isActive = selectedType === type.id;
                     return (
                       <button
@@ -272,7 +272,7 @@ function BundlesIndexPage() {
                             : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        {type.label}
+                        {tr(type.label)}
                       </button>
                     );
                   })}
@@ -313,11 +313,10 @@ function BundlesIndexPage() {
                   <Layers className="h-7 w-7 text-muted-foreground" aria-hidden="true" />
                 </div>
                 <h2 className="mt-4 text-[18px] font-black tracking-[-0.02em] text-foreground">
-                  لا توجد حزم مطابقة
+                  {tr("لا توجد حزم مطابقة")}
                 </h2>
                 <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-                  لم نتمكن من العثور على أي حزم حسابات تطابق خيارات البحث الحالية. جرب تغيير كلمات
-                  البحث أو الفلاتر.
+                  {tr("لم نتمكن من العثور على أي حزم حسابات تطابق خيارات البحث الحالية. جرب تغيير كلمات البحث أو الفلاتر.")}
                 </p>
                 <button
                   type="button"
@@ -325,7 +324,7 @@ function BundlesIndexPage() {
                   className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand-red)] px-5 text-[13px] font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                  إعادة ضبط الفلاتر
+                  {tr("إعادة ضبط الفلاتر")}
                 </button>
               </div>
             )}

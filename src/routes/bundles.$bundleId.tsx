@@ -38,6 +38,7 @@ import { addToCart as addToCartFn } from "@/lib/cart.functions";
 import { showAddToCartToast } from "@/utils/cart-toast";
 import NintendoCover from "@/components/NintendoCover";
 import { pageTitle } from "@/lib/pageTitle";
+import { tr } from "@/i18n";
 
 export const Route = createFileRoute("/bundles/$bundleId")({
   head: () => ({
@@ -252,7 +253,7 @@ function BundleDetailPage() {
         void navigate({ to: "/cart" });
       } else {
         showAddToCartToast({
-          title: "أُضيف إلى السلة",
+          title: tr("أُضيف إلى السلة"),
           message: bundle.titleEn || bundle.title,
           product: (bundle.image ? bundle : games[0]) as unknown as Record<string, unknown>,
           navigate,
@@ -261,7 +262,7 @@ function BundleDetailPage() {
         setTimeout(() => setAdded(false), 2500);
       }
     } catch (err) {
-      toast.error("حدث خطأ أثناء الإضافة للسلة");
+      toast.error(tr("حدث خطأ أثناء الإضافة للسلة"));
     } finally {
       setIsAdding(false);
     }
@@ -294,16 +295,16 @@ function BundleDetailPage() {
               <Layers className="h-7 w-7 text-muted-foreground" aria-hidden="true" />
             </div>
             <h2 className="mt-4 text-[18px] font-black tracking-[-0.02em] text-foreground">
-              البندل غير متوفر
+              {tr("البندل غير متوفر")}
             </h2>
             <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-              عذراً، لم يتم العثور على هذا البندل أو قد تم إيقافه من قبل الإدارة.
+              {tr("عذراً، لم يتم العثور على هذا البندل أو قد تم إيقافه من قبل الإدارة.")}
             </p>
             <Link
               to="/bundles"
               className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand-red)] px-5 text-[13px] font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40"
             >
-              تصفح جميع البندلات
+              {tr("تصفح جميع البندلات")}
               <ChevronLeft className="h-4 w-4 ltr:rotate-180" aria-hidden="true" />
             </Link>
           </div>
@@ -329,15 +330,15 @@ function BundleDetailPage() {
       <div className="min-h-screen pb-10">
         <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6 sm:pt-5">
           <nav
-            aria-label="مسار التنقل"
+            aria-label={tr("مسار التنقل")}
             className="mb-3 flex min-w-0 items-center gap-1.5 text-[12px] font-bold text-muted-foreground"
           >
             <Link to="/" className="shrink-0 transition-colors hover:text-foreground">
-              الرئيسية
+              {tr("الرئيسية")}
             </Link>
             <ChevronLeft className="h-3.5 w-3.5 shrink-0 ltr:rotate-180" aria-hidden="true" />
             <Link to="/bundles" className="shrink-0 transition-colors hover:text-foreground">
-              حزم الحسابات
+              {tr("حزم الحسابات")}
             </Link>
             <ChevronLeft className="h-3.5 w-3.5 shrink-0 ltr:rotate-180" aria-hidden="true" />
             <span aria-current="page" dir="auto" className="min-w-0 truncate text-foreground">
@@ -398,11 +399,11 @@ function BundleDetailPage() {
               <div className="mt-4 flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[var(--brand-red)]/12 px-2.5 text-[12px] font-black text-[var(--brand-red)]">
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                  {games.length || bundle.gameIds.length} ألعاب بحساب واحد
+                  {games.length || bundle.gameIds.length} {tr("ألعاب بحساب واحد")}
                 </span>
                 <span className="inline-flex h-7 max-w-full items-center gap-1.5 rounded-full bg-muted/70 px-2.5 text-[12px] font-bold text-foreground">
                   <KeyRound className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{accountInfo.label}</span>
+                  <span className="truncate">{tr(accountInfo.label)}</span>
                 </span>
                 {bundle.badge ? (
                   <span className="inline-flex h-7 max-w-full items-center gap-1 rounded-full border border-[var(--clay-rim)] bg-card px-2.5 text-[12px] font-bold text-foreground shadow-sm">
@@ -430,11 +431,11 @@ function BundleDetailPage() {
 
             {/* ================= What it costs ================= */}
             <aside
-              aria-label="شراء البندل"
+              aria-label={tr("شراء البندل")}
               className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
             >
               <div className="rounded-[28px] border border-[var(--clay-rim)] bg-card p-4 shadow-lg sm:p-5">
-                <p className="text-[12px] font-bold text-muted-foreground">سعر البندل الكامل</p>
+                <p className="text-[12px] font-bold text-muted-foreground">{tr("سعر البندل الكامل")}</p>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                   {/* The price of the account chosen below, not the base. */}
                   <span
@@ -454,7 +455,7 @@ function BundleDetailPage() {
                 </div>
                 {savings.amount > 0 ? (
                   <p className="mt-2.5 inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-[12.5px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                    <span>إجمالي التوفير</span>
+                    <span>{tr("إجمالي التوفير")}</span>
                     {/* Two isolated runs: one LTR run would pull «د.ع (» into Arabic order. */}
                     <span dir="ltr" className="tabular-nums">
                       {formatGenericPrice(savings.amount)}
@@ -477,7 +478,7 @@ function BundleDetailPage() {
                       id="bundle-account-label"
                       className="mb-2 text-[12px] font-bold text-muted-foreground"
                     >
-                      اختر نوع الحساب
+                      {tr("اختر نوع الحساب")}
                     </p>
                     <div
                       role="radiogroup"
@@ -520,7 +521,7 @@ function BundleDetailPage() {
                                 ) : null}
                               </span>
                               <span className="min-w-0 text-[14px] font-bold text-foreground">
-                                {bundleAccountLabel(option)}
+                                {tr(bundleAccountLabel(option))}
                               </span>
                             </span>
                             {extra > 0 ? (
@@ -532,7 +533,7 @@ function BundleDetailPage() {
                               </span>
                             ) : (
                               <span className="shrink-0 text-[12px] font-bold text-muted-foreground">
-                                مشمول
+                                {tr("مشمول")}
                               </span>
                             )}
                           </button>
@@ -551,7 +552,7 @@ function BundleDetailPage() {
                     className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-red)]"
                     aria-hidden="true"
                   />
-                  <span>{accountInfo.description}</span>
+                  <span>{tr(accountInfo.description)}</span>
                 </div>
 
                 {/* Wallet Balance Status */}
@@ -559,7 +560,7 @@ function BundleDetailPage() {
                   <div className="mt-4 flex items-center justify-between gap-3 text-[12.5px]">
                     <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-muted-foreground">
                       <Wallet className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>رصيد محفظتك:</span>
+                      <span>{tr("رصيد محفظتك:")}</span>
                       <span dir="ltr" className="font-bold tabular-nums text-foreground">
                         {formatGenericPrice(walletBalance)}
                       </span>
@@ -569,12 +570,12 @@ function BundleDetailPage() {
                         to="/wallet"
                         className="shrink-0 font-bold text-[var(--brand-red)] hover:underline"
                       >
-                        شحن المحفظة
+                        {tr("شحن المحفظة")}
                       </Link>
                     ) : (
                       <span className="flex shrink-0 items-center gap-1 font-bold text-emerald-700 dark:text-emerald-300">
                         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        رصيد كافٍ للدفع
+                        {tr("رصيد كافٍ للدفع")}
                       </span>
                     )}
                   </div>
@@ -587,7 +588,7 @@ function BundleDetailPage() {
                   className="mt-3 flex h-[52px] w-full items-center justify-center gap-2 rounded-[18px] bg-[var(--brand-red)] px-5 text-[15px] font-black text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40 disabled:cursor-wait disabled:opacity-70"
                 >
                   <Zap className="h-4 w-4 fill-current" aria-hidden="true" />
-                  شراء الآن عبر المحفظة
+                  {tr("شراء الآن عبر المحفظة")}
                 </button>
 
                 <button
@@ -603,12 +604,12 @@ function BundleDetailPage() {
                   {added ? (
                     <>
                       <Check className="h-4 w-4" aria-hidden="true" />
-                      تمت الإضافة للسلة!
+                      {tr("تمت الإضافة للسلة!")}
                     </>
                   ) : (
                     <>
                       <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-                      إضافة إلى السلة
+                      {tr("إضافة إلى السلة")}
                     </>
                   )}
                 </button>
@@ -616,8 +617,7 @@ function BundleDetailPage() {
                 <p className="mt-3.5 flex items-start gap-1.5 text-[12px] leading-relaxed text-muted-foreground">
                   <Zap className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    منتج رقمي بدون عنوان شحن: تصلك بيانات الحساب وخطوات التفعيل في محادثة الطلب
-                    فوراً.
+                    {tr("منتج رقمي بدون عنوان شحن: تصلك بيانات الحساب وخطوات التفعيل في محادثة الطلب فوراً.")}
                   </span>
                 </p>
               </div>
@@ -633,14 +633,14 @@ function BundleDetailPage() {
                         id="bundle-games-title"
                         className="text-[20px] font-black tracking-[-0.02em] text-foreground"
                       >
-                        الألعاب المتضمنة
+                        {tr("الألعاب المتضمنة")}
                       </h2>
                       <p className="mt-0.5 text-[13px] text-muted-foreground">
-                        انقر على أي لعبة للانتقال إلى صفحة تفاصيلها
+                        {tr("انقر على أي لعبة للانتقال إلى صفحة تفاصيلها")}
                       </p>
                     </div>
                     <span className="shrink-0 rounded-full bg-muted/70 px-2.5 py-1 text-[12px] font-bold text-muted-foreground">
-                      {includedCount} ألعاب
+                      {includedCount} {tr("ألعاب")}
                     </span>
                   </div>
 
@@ -683,7 +683,7 @@ function BundleDetailPage() {
                                   {formatGenericPrice(game.price)}
                                 </span>
                               ) : (
-                                <span className="shrink-0 font-bold">نسخة كاملة</span>
+                                <span className="shrink-0 font-bold">{tr("نسخة كاملة")}</span>
                               )}
                             </span>
                           </span>
@@ -717,7 +717,7 @@ function BundleDetailPage() {
                             {pendingGame.name}
                           </span>
                           <span className="mt-0.5 block text-[12px] text-muted-foreground">
-                            صفحة التفاصيل قيد الإعداد
+                            {tr("صفحة التفاصيل قيد الإعداد")}
                           </span>
                         </span>
                       </li>
@@ -738,7 +738,7 @@ function BundleDetailPage() {
                     className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
                     aria-hidden="true"
                   />
-                  ضمانات ومميزات بنانا ستور
+                  {tr("ضمانات ومميزات بنانا ستور")}
                 </h2>
                 <ul className="mt-3 grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
                   {GUARANTEES.map((item) => (
@@ -750,7 +750,7 @@ function BundleDetailPage() {
                         className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                         aria-hidden="true"
                       />
-                      {item}
+                      {tr(item)}
                     </li>
                   ))}
                 </ul>
@@ -764,10 +764,10 @@ function BundleDetailPage() {
               id="bundle-steps-title"
               className="text-[20px] font-black tracking-[-0.02em] text-foreground"
             >
-              كيف تعمل حزم وبندلات الحسابات؟
+              {tr("كيف تعمل حزم وبندلات الحسابات؟")}
             </h2>
             <p className="mt-0.5 text-[13px] text-muted-foreground">
-              3 خطوات سهلة وسريعة للاستمتاع بجميع ألعاب البندل على جهازك
+              {tr("3 خطوات سهلة وسريعة للاستمتاع بجميع ألعاب البندل على جهازك")}
             </p>
             <ol className="mt-4 grid gap-3 md:grid-cols-3 md:gap-4">
               {STEPS.map((step, index) => (
@@ -783,11 +783,11 @@ function BundleDetailPage() {
                       {index + 1}
                     </span>
                     <h3 className="text-[15px] font-black tracking-[-0.01em] text-foreground">
-                      {step.title}
+                      {tr(step.title)}
                     </h3>
                   </div>
                   <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground">
-                    {step.body}
+                    {tr(step.body)}
                   </p>
                 </li>
               ))}

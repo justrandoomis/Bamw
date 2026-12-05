@@ -4,6 +4,7 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { filledImages, type ContentImage } from "@/lib/content";
 import { ContentFigure } from "./ContentFigure";
+import { tr } from "@/i18n";
 
 /**
  * The pictures of one step, and nothing at all when there are none.
@@ -54,14 +55,14 @@ export function ContentGallery({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={zoomed.alt || "صورة موسّعة"}
+          aria-label={zoomed.alt || tr("صورة موسّعة")}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
           onClick={() => setZoomed(null)}
         >
           <button
             type="button"
             onClick={() => setZoomed(null)}
-            aria-label="إغلاق"
+            aria-label={tr("إغلاق")}
             className="absolute top-4 left-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
           >
             <X className="h-5 w-5" />

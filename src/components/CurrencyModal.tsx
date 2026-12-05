@@ -84,7 +84,7 @@ export default function CurrencyModal({ isOpen, onClose }: CurrencyModalProps) {
                         <div
                           className={`text-[11px] font-mono ${isSelected ? "text-muted-foreground" : "text-muted-foreground"}`}
                         >
-                          1$ = {c.code === "IQD" ? `${usdIqdRate.toLocaleString()} د.ع` : "$1.00"}
+                          1$ = {c.code === "IQD" ? `${usdIqdRate.toLocaleString()} ${t("د.ع")}` : "$1.00"}
                         </div>
                       </div>
                     </div>
@@ -110,7 +110,7 @@ export default function CurrencyModal({ isOpen, onClose }: CurrencyModalProps) {
             <button
               onClick={refreshRates}
               disabled={loading}
-              title="تحديث أسعار الصرف العالمية"
+              title={t("تحديث أسعار الصرف العالمية")}
               className="p-2.5 bg-muted text-muted-foreground hover:bg-muted rounded-xl transition-colors shrink-0"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-foreground" : ""}`} />
@@ -153,7 +153,7 @@ export default function CurrencyModal({ isOpen, onClose }: CurrencyModalProps) {
                         className={`text-[10px] font-mono mt-0.5 ${isSelected ? "text-muted-foreground" : "text-muted-foreground"}`}
                       >
                         {c.code === "IQD"
-                          ? `1$ = ${usdIqdRate.toLocaleString()} د.ع`
+                          ? `1$ = ${usdIqdRate.toLocaleString()} ${t("د.ع")}`
                           : `1$ = ${rateVsUsd.toFixed(2)} ${c.symbol}`}
                       </div>
                     </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ProblemImage } from "@/lib/problems/types";
+import { tr } from "@/i18n";
 
 /**
  * An image bound to a problem, inside a framed container.
@@ -33,7 +34,7 @@ export function ProblemFigure({
       <button
         type="button"
         onClick={() => onOpen(image)}
-        aria-label={`تكبير الصورة: ${image.alt}`}
+        aria-label={`${tr("تكبير الصورة")}: ${image.alt}`}
         className="relative block w-full cursor-zoom-in overflow-hidden rounded-card border border-border bg-background shadow-card transition-[transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-lift focus-visible:-translate-y-1"
       >
         {!loaded && (
@@ -79,7 +80,7 @@ export function ProblemFigure({
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-3.5-3.5M11 8v6M8 11h6" />
           </svg>
-          تكبير
+          {tr("تكبير")}
         </span>
       </button>
 

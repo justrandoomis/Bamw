@@ -1,6 +1,7 @@
 "use client";
 
 import { CATEGORIES, type CategoryId } from "@/lib/problems/types";
+import { tr } from "@/i18n";
 
 export type CategoryFilterValue = CategoryId | "all";
 
@@ -37,7 +38,7 @@ export function CategoryFilter({
   return (
     <div
       role="group"
-      aria-label="تصفية المشاكل حسب الفئة"
+      aria-label={tr("تصفية المشاكل حسب الفئة")}
       className="bn-scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
     >
       {options.map((option) => {
@@ -55,7 +56,7 @@ export function CategoryFilter({
             className="bn-chip shrink-0"
           >
             <span aria-hidden>{option.emoji}</span>
-            {option.label}
+            {tr(option.label)}
             {option.count >= 0 && (
               <span
                 className={`ltr rounded-pill px-1.5 text-xs font-bold ${

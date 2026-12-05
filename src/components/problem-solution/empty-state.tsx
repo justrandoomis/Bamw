@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal } from "@/components/motion/reveal";
+import { tr } from "@/i18n";
 
 /** Shown when a search matches nothing. */
 export function NoResultsState({ query, onReset }: { query: string; onReset: () => void }) {
@@ -8,15 +9,15 @@ export function NoResultsState({ query, onReset }: { query: string; onReset: () 
     <Reveal className="mx-auto max-w-xl py-8 text-center">
       <SadBanana />
       <h2 className="mt-4 text-xl font-extrabold text-foreground sm:text-2xl">
-        لم نجد حلًا مطابقًا تمامًا 😕
+        {tr("لم نجد حلًا مطابقًا تمامًا 😕")}
       </h2>
       <p className="mt-2 text-muted-foreground">
-        ما لگينا نتيجة لـ «<span className="font-semibold text-muted-foreground">{query}</span>».
-        جرّب البحث بكلمات أخرى، أو اختر من المشاكل الأكثر شيوعًا في الأسفل.
+        {tr("ما لگينا نتيجة لـ")} «<span className="font-semibold text-muted-foreground">{query}</span>».{" "}
+        {tr("جرّب البحث بكلمات أخرى، أو اختر من المشاكل الأكثر شيوعًا في الأسفل.")}
       </p>
       <button type="button" onClick={onReset} className="bn-btn bn-btn-ghost mt-5">
         <span aria-hidden>↺</span>
-        مسح البحث
+        {tr("مسح البحث")}
       </button>
     </Reveal>
   );
@@ -29,8 +30,8 @@ export function NoProblemsState() {
       <span aria-hidden className="block animate-float-mid text-6xl">
         🍌
       </span>
-      <h2 className="mt-5 text-2xl font-extrabold text-foreground">ماكو مشاكل مضافة حاليًا</h2>
-      <p className="mt-2 text-muted-foreground">راح نضيف الحلول هنا قريبًا.</p>
+      <h2 className="mt-5 text-2xl font-extrabold text-foreground">{tr("ماكو مشاكل مضافة حاليًا")}</h2>
+      <p className="mt-2 text-muted-foreground">{tr("راح نضيف الحلول هنا قريبًا.")}</p>
     </Reveal>
   );
 }
@@ -38,7 +39,7 @@ export function NoProblemsState() {
 /** A banana that is having a bad day. */
 function SadBanana() {
   return (
-    <svg viewBox="0 0 120 120" className="mx-auto h-28 w-28" role="img" aria-label="رسم موزة حزينة">
+    <svg viewBox="0 0 120 120" className="mx-auto h-28 w-28" role="img" aria-label={tr("رسم موزة حزينة")}>
       <circle cx="60" cy="60" r="52" fill="var(--color-primary-foreground)" />
       <g transform="translate(24 26) rotate(-8) scale(1.5)">
         <path

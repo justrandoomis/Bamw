@@ -3,6 +3,7 @@ import { Download, Loader2, Pause, Play } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { formatVoiceDuration } from "@/lib/voiceNotes";
+import { tr } from "@/i18n";
 
 /* One voice note plays at a time, as in every messenger. */
 let playingNow: HTMLAudioElement | null = null;
@@ -86,7 +87,7 @@ export function VoiceNotePlayer({
       <button
         type="button"
         onClick={() => void toggle()}
-        aria-label={playing ? "إيقاف الرسالة الصوتية" : "تشغيل الرسالة الصوتية"}
+        aria-label={playing ? tr("إيقاف الرسالة الصوتية") : tr("تشغيل الرسالة الصوتية")}
         className={cn(
           "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-transform active:scale-95",
           inverse ? "bg-current/20" : "bg-primary text-primary-foreground",
@@ -104,7 +105,7 @@ export function VoiceNotePlayer({
       <div className="min-w-0 flex-1">
         <div
           role="slider"
-          aria-label="موضع التشغيل"
+          aria-label={tr("موضع التشغيل")}
           aria-valuemin={0}
           aria-valuemax={Math.round(total)}
           aria-valuenow={Math.round(current)}
@@ -140,7 +141,7 @@ export function VoiceNotePlayer({
             className="flex items-center gap-1 text-[10px] font-bold underline opacity-80"
           >
             <Download className="size-3" />
-            تعذّر التشغيل هنا — تنزيل الملف
+            {tr("تعذّر التشغيل هنا — تنزيل الملف")}
           </a>
         )}
       </div>

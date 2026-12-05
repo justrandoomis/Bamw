@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SolutionSteps } from "./solution-steps";
 import { ProblemFigure } from "./problem-figure";
 import { ContentGallery } from "@/components/content/ContentGallery";
-import { useI18n } from "@/i18n";
+import { tr, useI18n } from "@/i18n";
 import { CATEGORY_MAP, type Problem, type ProblemImage } from "@/lib/problems/types";
 import { highlight } from "@/lib/search/highlight";
 
@@ -55,7 +55,7 @@ export function ProblemSection({
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-pill border border-primary/50 bg-primary/20 px-3 py-1 text-sm font-bold text-muted-foreground">
               <span aria-hidden>{category.emoji}</span>
-              {category.label}
+              {t(category.label)}
             </span>
             <code className="ltr rounded-pill border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground">
               {problem.id}
@@ -101,7 +101,7 @@ export function ProblemSection({
             <div className="rounded-2xl border border-border bg-card/80 p-4 sm:p-5">
               <h4 className="flex items-center gap-2 text-base font-extrabold text-foreground">
                 <span aria-hidden>🤔</span>
-                لماذا تحدث؟
+                {t("لماذا تحدث؟")}
               </h4>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
                 {problem.cause}
@@ -112,7 +112,7 @@ export function ProblemSection({
           <Reveal delay={140} className="mt-6 mb-3">
             <h4 className="flex items-center gap-2 text-lg font-extrabold text-foreground">
               <span aria-hidden>🛠️</span>
-              الحل خطوة بخطوة
+              {t("الحل خطوة بخطوة")}
             </h4>
           </Reveal>
 
@@ -154,7 +154,7 @@ export function ProblemSection({
           {problem.relatedErrors.length > 0 && (
             <Reveal delay={220} className="mt-5">
               <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span className="font-semibold text-muted-foreground">أكواد مرتبطة:</span>
+                <span className="font-semibold text-muted-foreground">{t("أكواد مرتبطة:")}</span>
                 {problem.relatedErrors.map((code) => (
                   <code
                     key={code}
@@ -208,8 +208,8 @@ function CopyLinkButton({ problemId }: { problemId: string }) {
         <path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
         <path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
       </svg>
-      {copied ? "تم النسخ" : "نسخ الرابط"}
-      <span className="sr-only"> لهذه المشكلة</span>
+      {copied ? tr("تم النسخ") : tr("نسخ الرابط")}
+      <span className="sr-only"> {tr("لهذه المشكلة")}</span>
     </button>
   );
 }

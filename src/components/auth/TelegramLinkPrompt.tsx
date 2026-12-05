@@ -1,6 +1,7 @@
 import { m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
+import { tr } from "@/i18n";
 
 /**
  * Telegram ownership proof.
@@ -84,7 +85,7 @@ export default function TelegramLinkPrompt({
             className="flex items-center justify-center bg-ink-base px-6 py-3.5 text-[15px] font-black text-surface shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer w-full"
             style={{ borderRadius: "22px" }}
           >
-            فتح تطبيق تلغرام للتحقق
+            {tr("فتح تطبيق تلغرام للتحقق")}
           </button>
         )}
 
@@ -94,7 +95,7 @@ export default function TelegramLinkPrompt({
             style={{ borderRadius: "22px" }}
           >
             <span className="animate-spin text-xl">⏳</span>
-            <span>بانتظار إثبات الملكية...</span>
+            <span>{tr("بانتظار إثبات الملكية...")}</span>
           </div>
         )}
 
@@ -108,23 +109,23 @@ export default function TelegramLinkPrompt({
             className="flex items-center justify-center bg-red-500 px-6 py-3.5 text-[15px] font-black text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer w-full mt-2"
             style={{ borderRadius: "22px" }}
           >
-            تجديد رابط التحقق (إعادة المحاولة)
+            {tr("تجديد رابط التحقق (إعادة المحاولة)")}
           </button>
         )}
       </div>
 
       <p className={`mt-4 text-[12px] font-bold ${isTerminal ? "text-red-500" : "text-ink-mute"}`}>
         {state === "expired"
-          ? "انتهت صلاحية الرابط، يرجى طلب رابط جديد."
+          ? tr("انتهت صلاحية الرابط، يرجى طلب رابط جديد.")
           : state === "failed"
-            ? "تعذر إثبات الملكية أو أن الرقم لا يطابق الحساب. تأكد من إرسال جهة اتصال رقمك المطابق للرقم المدخل."
+            ? tr("تعذر إثبات الملكية أو أن الرقم لا يطابق الحساب. تأكد من إرسال جهة اتصال رقمك المطابق للرقم المدخل.")
             : state === "unknown"
-              ? "تعذر العثور على الجلسة. اطلب رابطاً جديداً."
+              ? tr("تعذر العثور على الجلسة. اطلب رابطاً جديداً.")
               : state === "used" || state === "verified"
-                ? "تم إثبات الملكية، جارٍ إرسال رمز التحقق…"
+                ? tr("تم إثبات الملكية، جارٍ إرسال رمز التحقق…")
                 : state === "contact_required"
-                  ? "يرجى الضغط على 'مشاركة رقم هاتفي' في المحادثة مع البوت…"
-                  : "سيتم التحقق تلقائياً عند مشاركتك لجهة الاتصال في تلغرام."}
+                  ? tr("يرجى الضغط على 'مشاركة رقم هاتفي' في المحادثة مع البوت…")
+                  : tr("سيتم التحقق تلقائياً عند مشاركتك لجهة الاتصال في تلغرام.")}
       </p>
     </m.div>
   );

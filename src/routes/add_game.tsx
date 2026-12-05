@@ -21,7 +21,7 @@ import {
 import { m, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 
-import { useI18n } from "@/i18n";
+import { tr, useI18n } from "@/i18n";
 import { useAuth } from "@/hooks/useAuth";
 import { loadSiteContent } from "@/lib/content.functions";
 import { activeOptions, localized, statusCopy } from "@/lib/content";
@@ -196,7 +196,7 @@ function AddGamePage() {
   const submit = async () => {
     const name = chosenName.trim();
     if (!name) {
-      toast.error(lang === "ar" ? "يرجى تحديد أو كتابة اسم اللعبة" : "Please enter the game title");
+      toast.error(tr("يرجى تحديد أو كتابة اسم اللعبة"));
       return;
     }
     setSubmitting(true);
@@ -217,18 +217,18 @@ function AddGamePage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || (lang === "ar" ? "فشل إرسال الطلب" : "Failed to submit request"));
+        toast.error(data.error || (tr("فشل إرسال الطلب")));
         return;
       }
       setDone(data.request as ProductRequest);
       toast.success(
-        L("success_title") || (lang === "ar" ? "تم استلام طلبك بنجاح!" : "Request submitted!"),
+        L("success_title") || (tr("تم استلام طلبك بنجاح!")),
       );
       // The answer to a request goes out on Telegram too.
       askAboutTelegramAfterOrder(String((data.request as ProductRequest)?.id ?? "game-request"));
       loadHistory();
     } catch {
-      toast.error(lang === "ar" ? "حدث خطأ في الاتصال، حاول ثانية" : "Network error, please retry");
+      toast.error(tr("حدث خطأ في الاتصال، حاول ثانية"));
     } finally {
       setSubmitting(false);
     }
@@ -248,12 +248,10 @@ function AddGamePage() {
         <PageHeader />
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-black mb-2">
-            {lang === "ar" ? "الخدمة متوقفة مؤقتاً" : "Service Temporarily Paused"}
+            {tr("الخدمة متوقفة مؤقتاً")}
           </h1>
           <p className="text-muted-foreground">
-            {lang === "ar"
-              ? "سنعيد تفعيل خدمة طلب الألعاب قريباً."
-              : "We will re-enable game requests shortly."}
+            {tr("سنعيد تفعيل خدمة طلب الألعاب قريباً.")}
           </p>
         </div>
       </div>
@@ -263,9 +261,9 @@ function AddGamePage() {
   const Back = dir === "rtl" ? ArrowRight : ArrowLeft;
   const Next = dir === "rtl" ? ArrowLeft : ArrowRight;
   const stepLabels = [
-    lang === "ar" ? "البحث والتحقق" : "Search & Verify",
-    lang === "ar" ? "تفاصيل الطلب" : "Request Details",
-    lang === "ar" ? "المراجعة والتأكيد" : "Review & Submit",
+    tr("البحث والتحقق"),
+    tr("تفاصيل الطلب"),
+    tr("المراجعة والتأكيد"),
   ];
 
   return (
@@ -284,7 +282,7 @@ function AddGamePage() {
             aria-hidden="true"
           />
           <div className="relative max-w-3xl mx-auto px-4 py-12 md:py-16 text-center">
-            <Badge>{L("hero_badge") || (lang === "ar" ? "طلب خاص" : "Special Request")}</Badge>
+            <Badge>{L("hero_badge") || (tr("طلب خاص"))}</Badge>
             <h1 className="mt-4 text-3xl md:text-5xl font-black tracking-tight text-foreground flex items-center justify-center gap-3">
               <Gamepad2 className="w-8 h-8 text-primary" aria-hidden="true" />
               {L("hero_title")}
@@ -309,13 +307,11 @@ function AddGamePage() {
           <LoginGate
             title={
               L("login_gate_title") ||
-              (lang === "ar" ? "سجّل دخولك لمتابعة طلبك" : "Sign in to track your request")
+              (tr("سجّل دخولك لمتابعة طلبك"))
             }
             description={
               L("login_gate_description") ||
-              (lang === "ar"
-                ? "تحتاج لتسجيل الدخول حتى تتمكن من إرسال طلب توفير اللعبة ومتابعة التحديثات."
-                : "Please login to submit requests and track their status.")
+              (tr("تحتاج لتسجيل الدخول حتى تتمكن من إرسال طلب توفير اللعبة ومتابعة التحديثات."))
             }
             redirect="/add_game"
           />
@@ -334,7 +330,7 @@ function AddGamePage() {
             </p>
 
             <div className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-muted px-4 py-2 text-xs font-mono font-bold text-foreground">
-              <span>{lang === "ar" ? "رقم الطلب:" : "Request ID:"}</span>
+              <span>{tr("رقم الطلب:")}</span>
               <span>{done.id}</span>
             </div>
 
@@ -345,7 +341,7 @@ function AddGamePage() {
                 className="px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm"
               >
                 <RotateCcw className="w-4 h-4" />
-                {lang === "ar" ? "طلب لعبة أخرى" : "Request Another Game"}
+                {tr("طلب لعبة أخرى")}
               </button>
             </div>
           </m.section>
@@ -388,7 +384,7 @@ function AddGamePage() {
                         type="button"
                         onClick={() => setTerm("")}
                         className={`absolute ${dir === "rtl" ? "left-4" : "right-4"} top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1`}
-                        aria-label="مسح البحث"
+                        aria-label={tr("مسح البحث")}
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -442,7 +438,7 @@ function AddGamePage() {
                                   </span>
                                   {typeof p.price === "number" && (
                                     <span className="block text-xs font-black text-primary mt-0.5">
-                                      {p.price.toLocaleString("en-US")} د.ع
+                                      {p.price.toLocaleString("en-US")} {tr("د.ع")}
                                     </span>
                                   )}
                                 </span>
@@ -465,7 +461,7 @@ function AddGamePage() {
                               {L("catalog_match_title")}
                             </h3>
                             <span className="text-[11px] text-muted-foreground font-bold">
-                              {games.length} {lang === "ar" ? "نتائج متطابقة" : "matches"}
+                              {games.length} {tr("نتائج متطابقة")}
                             </span>
                           </div>
                           <p className="text-xs text-muted-foreground mb-3">
@@ -529,7 +525,7 @@ function AddGamePage() {
                                   }}
                                   className="w-full py-2.5 rounded-xl bg-primary/10 text-primary font-bold text-xs hover:bg-primary hover:text-primary-foreground transition-all"
                                 >
-                                  {lang === "ar" ? "اطلب توفير هذه اللعبة" : "Request This Game"}
+                                  {tr("اطلب توفير هذه اللعبة")}
                                 </button>
                               </div>
                             ))}
@@ -561,14 +557,10 @@ function AddGamePage() {
                     <div className="rounded-2xl border border-dashed border-border p-8 text-center bg-muted/20">
                       <Gamepad2 className="w-8 h-8 text-muted-foreground mx-auto opacity-50" />
                       <p className="mt-3 font-bold text-sm text-foreground">
-                        {lang === "ar"
-                          ? "اكتب اسم اللعبة للبحث والتأكد أولاً"
-                          : "Type a game name to search our database"}
+                        {tr("اكتب اسم اللعبة للبحث والتأكد أولاً")}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        {lang === "ar"
-                          ? "أو اضغط على زر الإدخال المباشر إذا كنت تعرف تفاصيل طلبك."
-                          : "Or proceed with manual entry."}
+                        {tr("أو اضغط على زر الإدخال المباشر إذا كنت تعرف تفاصيل طلبك.")}
                       </p>
                       <button
                         type="button"
@@ -576,7 +568,7 @@ function AddGamePage() {
                         className="mt-4 px-5 py-2 rounded-xl bg-muted text-foreground font-bold text-xs hover:bg-card border border-border transition-colors"
                       >
                         {L("manual_request_cta") ||
-                          (lang === "ar" ? "إدخال يدوي مباشر" : "Manual Entry")}
+                          (tr("إدخال يدوي مباشر"))}
                       </button>
                     </div>
                   )}
@@ -633,13 +625,13 @@ function AddGamePage() {
                         }}
                         className="text-xs font-bold text-primary hover:underline px-2"
                       >
-                        {lang === "ar" ? "تغيير" : "Change"}
+                        {tr("تغيير")}
                       </button>
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {types.length > 1 && (
-                        <FieldGroup label={lang === "ar" ? "نوع الطلب" : "Request Type"}>
+                        <FieldGroup label={tr("نوع الطلب")}>
                           <div className="grid sm:grid-cols-2 gap-2">
                             {types.map((o) => (
                               <ChoiceCard
@@ -653,7 +645,7 @@ function AddGamePage() {
                         </FieldGroup>
                       )}
                       <FieldGroup
-                        label={lang === "ar" ? "اسم اللعبة أو المنتج" : "Game or Product Title"}
+                        label={tr("اسم اللعبة أو المنتج")}
                       >
                         <input
                           type="text"
@@ -661,7 +653,7 @@ function AddGamePage() {
                           onChange={(e) => setManualName(e.target.value)}
                           maxLength={120}
                           placeholder={
-                            lang === "ar" ? "اكتب اسم اللعبة بدقة..." : "Enter full title..."
+                            tr("اكتب اسم اللعبة بدقة...")
                           }
                           className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary text-sm shadow-sm"
                         />
@@ -670,7 +662,7 @@ function AddGamePage() {
                   )}
 
                   {platforms.length > 0 && (
-                    <FieldGroup label={lang === "ar" ? "الجهاز / المنصة" : "Platform"}>
+                    <FieldGroup label={tr("الجهاز / المنصة")}>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {platforms.map((o) => (
                           <ChoiceCard
@@ -690,7 +682,7 @@ function AddGamePage() {
                   )}
 
                   {versions.length > 0 && (
-                    <FieldGroup label={lang === "ar" ? "النسخة المفضلة" : "Preferred Edition"}>
+                    <FieldGroup label={tr("النسخة المفضلة")}>
                       <ChipRow
                         options={versions}
                         value={form.preferredVersion}
@@ -701,7 +693,7 @@ function AddGamePage() {
                   )}
 
                   {regions.length > 0 && (
-                    <FieldGroup label={lang === "ar" ? "الريجون / المنطقة" : "Region"}>
+                    <FieldGroup label={tr("الريجون / المنطقة")}>
                       <ChipRow
                         options={regions}
                         value={form.preferredRegion}
@@ -713,7 +705,7 @@ function AddGamePage() {
 
                   {contacts.length > 0 && (
                     <FieldGroup
-                      label={lang === "ar" ? "طريقة التواصل المفضلة" : "Preferred Contact Method"}
+                      label={tr("طريقة التواصل المفضلة")}
                     >
                       <ChipRow
                         options={contacts}
@@ -726,7 +718,7 @@ function AddGamePage() {
 
                   <FieldGroup
                     label={
-                      lang === "ar" ? "ملاحظات إضافية (اختياري)" : "Additional Notes (Optional)"
+                      tr("ملاحظات إضافية (اختياري)")
                     }
                   >
                     <textarea
@@ -735,9 +727,7 @@ function AddGamePage() {
                       value={form.notes}
                       onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
                       placeholder={
-                        lang === "ar"
-                          ? "أي تفاصيل أخرى ترغب بإخبارنا بها..."
-                          : "Any other preferences..."
+                        tr("أي تفاصيل أخرى ترغب بإخبارنا بها...")
                       }
                       className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary text-sm resize-none shadow-sm"
                     />
@@ -750,7 +740,7 @@ function AddGamePage() {
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground inline-flex items-center justify-center gap-2 hover:bg-muted/80 transition-colors text-sm"
                     >
                       <Back className="w-4 h-4" aria-hidden="true" />{" "}
-                      {lang === "ar" ? "رجوع" : "Back"}
+                      {tr("رجوع")}
                     </button>
                     <button
                       type="button"
@@ -758,7 +748,7 @@ function AddGamePage() {
                       onClick={() => setStep(2)}
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold disabled:opacity-50 inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity text-sm shadow-sm"
                     >
-                      {lang === "ar" ? "مراجعة الطلب" : "Review Request"}{" "}
+                      {tr("مراجعة الطلب")}{" "}
                       <Next className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -777,34 +767,32 @@ function AddGamePage() {
                   <div>
                     <h2 className="font-black text-lg text-foreground">{L("review_title")}</h2>
                     <p className="text-xs text-muted-foreground mt-1">
-                      {lang === "ar"
-                        ? "تأكد من صحة بيانات الطلب قبل الإرسال النهائي."
-                        : "Verify your details before final submission."}
+                      {tr("تأكد من صحة بيانات الطلب قبل الإرسال النهائي.")}
                     </p>
                   </div>
 
                   <dl className="rounded-2xl border border-border divide-y divide-border overflow-hidden shadow-sm">
                     <Row
-                      label={lang === "ar" ? "اللعبة / المنتج" : "Game / Product"}
+                      label={tr("اللعبة / المنتج")}
                       value={chosenName}
                     />
                     <Row
-                      label={lang === "ar" ? "المنصة" : "Platform"}
+                      label={tr("المنصة")}
                       value={optLabelOf(platforms, form.platform, lang)}
                     />
                     <Row
-                      label={lang === "ar" ? "النسخة" : "Edition"}
+                      label={tr("النسخة")}
                       value={optLabelOf(versions, form.preferredVersion, lang)}
                     />
                     <Row
-                      label={lang === "ar" ? "المنطقة" : "Region"}
+                      label={tr("المنطقة")}
                       value={optLabelOf(regions, form.preferredRegion, lang)}
                     />
                     <Row
-                      label={lang === "ar" ? "طريقة التواصل" : "Contact"}
+                      label={tr("طريقة التواصل")}
                       value={optLabelOf(contacts, form.contactMethod, lang)}
                     />
-                    <Row label={lang === "ar" ? "ملاحظات" : "Notes"} value={form.notes} />
+                    <Row label={tr("ملاحظات")} value={form.notes} />
                   </dl>
 
                   <p className="text-xs text-muted-foreground flex items-start gap-2 bg-muted/40 p-3 rounded-xl border border-border">
@@ -821,7 +809,7 @@ function AddGamePage() {
                       onClick={() => setStep(1)}
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground text-sm hover:bg-muted/80 transition-colors"
                     >
-                      {lang === "ar" ? "تعديل" : "Edit"}
+                      {tr("تعديل")}
                     </button>
                     <button
                       type="button"
@@ -830,9 +818,7 @@ function AddGamePage() {
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-60 hover:opacity-90 transition-opacity shadow-sm"
                     >
                       {submitting
-                        ? lang === "ar"
-                          ? "جارٍ الإرسال…"
-                          : "Submitting…"
+                        ? tr("جارٍ الإرسال…")
                         : L("submit_button")}
                     </button>
                   </div>

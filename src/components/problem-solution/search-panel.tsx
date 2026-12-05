@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { tr } from "@/i18n";
 
 /**
  * The page's primary control. Sticks under the site header once the user
@@ -68,7 +69,7 @@ export function SearchPanel({
           className="mx-auto w-full max-w-3xl"
         >
           <label htmlFor="problem-search" className="sr-only">
-            ابحث عن مشكلتك
+            {tr("ابحث عن مشكلتك")}
           </label>
 
           <div
@@ -93,7 +94,7 @@ export function SearchPanel({
               autoComplete="off"
               value={value}
               onChange={(event) => onChange(event.target.value)}
-              placeholder="ابحث عن مشكلتك… مثال: الحساب ما يدخل"
+              placeholder={tr("ابحث عن مشكلتك… مثال: الحساب ما يدخل")}
               aria-describedby="search-hint"
               className={`min-w-0 flex-1 bg-transparent font-display font-bold text-foreground placeholder:font-normal placeholder:text-muted-foreground/60 focus:outline-none ${
                 stuck ? "py-1 text-base" : "py-1.5 text-lg sm:text-xl"
@@ -107,7 +108,7 @@ export function SearchPanel({
                   onChange("");
                   inputRef.current?.focus();
                 }}
-                aria-label="مسح البحث"
+                aria-label={tr("مسح البحث")}
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-pill text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <svg
@@ -132,8 +133,7 @@ export function SearchPanel({
           </div>
 
           <p id="search-hint" className="sr-only">
-            البحث يعمل أثناء الكتابة، ويدعم العربية والإنجليزية والكردية والكلمات العامية والأخطاء
-            الإملائية.
+            {tr("البحث يعمل أثناء الكتابة، ويدعم العربية والإنجليزية والكردية والكلمات العامية والأخطاء الإملائية.")}
           </p>
 
           {/* Live region: announces result counts to screen readers. */}
@@ -141,8 +141,8 @@ export function SearchPanel({
             {resultCount === null
               ? ""
               : resultCount === 0
-                ? "لم نجد نتائج مطابقة"
-                : `وجدنا ${resultCount} حلًا`}
+                ? tr("لم نجد نتائج مطابقة")
+                : `${tr("وجدنا")} ${resultCount} ${resultCount === 1 ? tr("حلًا") : tr("حلول")}`}
           </p>
         </form>
       </div>

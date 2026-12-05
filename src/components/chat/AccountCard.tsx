@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { normalizeAccountCard, isRenderableAccountCard } from "@/lib/account-cards";
 import CodeValidity from "@/components/CodeValidity";
 import { DELIVERY_OTP_TTL_MINUTES } from "@/lib/delivery-otp";
+import { tr } from "@/i18n";
 
 interface AccountCardProps {
   kind: string;
@@ -156,7 +157,7 @@ export function VerificationOtpCard({
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      toast.success(isAr ? "تم نسخ كود التحقق" : "Verification code copied");
+      toast.success(tr("تم نسخ كود التحقق"));
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
@@ -173,7 +174,7 @@ export function VerificationOtpCard({
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-500 shrink-0" />
           <span className="text-[13px] font-bold text-foreground">
-            {isAr ? "كود التحقق" : "Verification Code"}
+            {tr("كود التحقق")}
           </span>
         </div>
       </div>
@@ -196,7 +197,7 @@ export function VerificationOtpCard({
         <button
           type="button"
           onClick={onCopy}
-          aria-label={isAr ? "نسخ كود التحقق" : "Copy code"}
+          aria-label={tr("نسخ كود التحقق")}
           className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all active:scale-95 cursor-pointer ${
             copied ? "bg-emerald-600 text-white" : "bg-foreground text-background hover:opacity-90"
           }`}
@@ -204,12 +205,12 @@ export function VerificationOtpCard({
           {copied ? (
             <>
               <Check className="h-3.5 w-3.5" />
-              <span>{isAr ? "تم النسخ" : "Copied"}</span>
+              <span>{tr("تم النسخ")}</span>
             </>
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              <span>{isAr ? "نسخ" : "Copy"}</span>
+              <span>{tr("نسخ")}</span>
             </>
           )}
         </button>
@@ -230,7 +231,7 @@ export function VerificationOtpCard({
         <div className="flex items-center gap-1 text-[10px] text-muted-foreground/80 font-medium">
           <Clock className="h-3 w-3 shrink-0 opacity-70" />
           <span>
-            {isAr ? `صالح لمدة ${expiresInMinutes} دقيقة` : `Valid for ${expiresInMinutes} minutes`}
+            {tr("صالح لمدة")} {expiresInMinutes} {tr("دقيقة")}
           </span>
         </div>
       )}
@@ -271,7 +272,10 @@ export function AccountCard({
   const itemId = typeof body?.["itemId"] === "string" ? (body["itemId"] as string) : "";
   const deliveryItemId =
     typeof body?.["deliveryItemId"] === "string" ? (body["deliveryItemId"] as string) : "";
-  const t = LABELS[locale];
+  // Copy follows the reader's language through the table; `locale` only sets the direction.
+  const t = Object.fromEntries(
+    Object.entries(LABELS.ar).map(([key, value]) => [key, tr(value)]),
+  ) as Record<keyof typeof LABELS.ar, string>;
 
   const heading = card.type === "credentials" ? t.credentials : t.instructions;
   const Icon = card.type === "credentials" ? KeyRound : FileText;
@@ -289,7 +293,7 @@ export function AccountCard({
         {card.type === "credentials" && (
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            {delivery?.proofSent ? "تم إرفاق الإثبات" : "جاهز للتسجيل"}
+            {delivery?.proofSent ? tr("تم إرفاق الإثبات") : tr("جاهز للتسجيل")}
           </span>
         )}
       </div>
@@ -344,23 +348,23 @@ export function AccountCard({
           >
             <BookOpen className="h-3.5 w-3.5" />
             <span>
-              {locale === "ar" ? "تعليمات تسجيل الدخول والشرح" : "Login Guides & Instructions"}
+              {tr("تعليمات تسجيل الدخول والشرح")}
             </span>
           </a>
 
           <div className="group relative flex items-start gap-1.5 rounded-xl bg-amber-500/10 p-2.5 text-[11px] leading-relaxed text-amber-800 dark:text-amber-300 border border-amber-500/20">
             <div
               className="relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white font-bold text-[10px]"
-              title="يجب إرفاق صورة تثبت تسجيل الدخول إلى الحساب قبل طلب كود التحقق"
+              title={tr("يجب إرفاق صورة تثبت تسجيل الدخول إلى الحساب قبل طلب كود التحقق")}
             >
               !
             </div>
             <div className="flex-1">
-              <span className="font-bold">تنبيه مهم: </span>
+              <span className="font-bold">{tr("تنبيه مهم:")} </span>
               <span>
-                {locale === "ar"
-                  ? "يجب إرفاق صورة تثبت تسجيل الدخول إلى الحساب قبل طلب كود التحقق. صوّر شاشة الحساب داخل الجهاز بوضوح دون قص."
-                  : "You must attach a screenshot proving sign-in before requesting the verification code."}
+                {tr(
+                  "يجب إرفاق صورة تثبت تسجيل الدخول إلى الحساب قبل طلب كود التحقق. صوّر شاشة الحساب داخل الجهاز بوضوح دون قص.",
+                )}
               </span>
               {/*
                 The code is the step this notice is about, so its explanation
@@ -373,7 +377,7 @@ export function AccountCard({
                 rel="noreferrer"
                 className="mt-1 block font-bold underline underline-offset-4"
               >
-                {locale === "ar" ? "شرح رمز التحقق" : "About the verification code"}
+                {tr("شرح رمز التحقق")}
               </a>
             </div>
           </div>
@@ -395,12 +399,8 @@ export function AccountCard({
                 <Camera className="h-4 w-4" />
               )}
               {delivery.proofSent
-                ? locale === "ar"
-                  ? "✅ تم إرسال الإثبات (إرفاق صورة أخرى)"
-                  : "✅ Proof attached (Send another)"
-                : locale === "ar"
-                  ? "إرفاق إثبات تسجيل الدخول"
-                  : "Attach sign-in proof"}
+                ? tr("✅ تم إرسال الإثبات (إرفاق صورة أخرى)")
+                : tr("إرفاق إثبات تسجيل الدخول")}
             </button>
             <button
               type="button"
@@ -409,14 +409,12 @@ export function AccountCard({
               title={
                 delivery.proofSent
                   ? undefined
-                  : locale === "ar"
-                    ? "يجب إرفاق صورة تثبت تسجيل الدخول أولاً"
-                    : "Attach the sign-in proof first"
+                  : tr("يجب إرفاق صورة تثبت تسجيل الدخول أولاً")
               }
               className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card hover:bg-muted px-3 py-2 text-xs font-bold disabled:opacity-40 transition-transform active:scale-95 cursor-pointer text-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5 rtl:-scale-x-100" />
-              {locale === "ar" ? "التالي" : "Next"}
+              {tr("التالي")}
             </button>
           </div>
         </div>

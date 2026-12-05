@@ -1,5 +1,6 @@
 import React from "react";
 import { Check, LogIn } from "lucide-react";
+import { tr } from "@/i18n";
 
 /** Shared presentation primitives for the two service pages
  *  (/add_game and /disc_trade). Not used anywhere else. */
@@ -31,7 +32,7 @@ export function Stepper({
   onGo?: (index: number) => void;
 }) {
   return (
-    <ol className="flex items-center gap-2 overflow-x-auto pb-1" aria-label="خطوات">
+    <ol className="flex items-center gap-2 overflow-x-auto pb-1" aria-label={tr("خطوات")}>
       {steps.map((label, i) => {
         const done = i < current;
         const active = i === current;
@@ -136,7 +137,7 @@ export function LoginGate({
         href={`/auth?redirect=${encodeURIComponent(redirect)}`}
         className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold"
       >
-        تسجيل الدخول والمتابعة
+        {tr("تسجيل الدخول والمتابعة")}
       </a>
     </div>
   );
@@ -180,5 +181,5 @@ export function StatusTimeline({ nodes }: { nodes: TimelineNode[] }) {
 }
 
 export function formatIqd(value: number): string {
-  return `${Math.round(value).toLocaleString("en-US")} د.ع`;
+  return `${Math.round(value).toLocaleString("en-US")} ${tr("د.ع")}`;
 }

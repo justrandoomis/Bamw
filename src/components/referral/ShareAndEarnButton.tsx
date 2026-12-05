@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { useAuth } from "@/hooks/useAuth";
 import { playSound } from "@/utils/audio";
+import { tr } from "@/i18n";
 
 /**
  * "شارك اللعبة واربح 10%" — the share button on a product page.
@@ -86,7 +87,7 @@ export function ShareAndEarnButton({
   const share = useMutation({
     mutationFn: async () => {
       if (!link) throw new Error("no_link");
-      const text = `${title} — احصل على خصم ${data?.terms?.buyerPercent ?? 10}% عبر رابط دعوتي في بنانتو`;
+      const text = `${title} — ${tr("احصل على خصم")} ${data?.terms?.buyerPercent ?? 10}% ${tr("عبر رابط دعوتي في بنانتو")}`;
 
       /*
         The clipboard write comes first on the fallback path *and* after a
@@ -114,12 +115,12 @@ export function ShareAndEarnButton({
       if (result === "copied") {
         setCopied(true);
         setTimeout(() => setCopied(false), 2500);
-        toast.success("تم نسخ رابط الدعوة");
+        toast.success(tr("تم نسخ رابط الدعوة"));
       }
     },
     onError: () => {
       playSound("Error", 0.5);
-      toast.error("تعذر مشاركة الرابط، حاول مرة أخرى");
+      toast.error(tr("تعذر مشاركة الرابط، حاول مرة أخرى"));
     },
   });
 
@@ -130,10 +131,10 @@ export function ShareAndEarnButton({
       <a
         href="/auth"
         className={className ?? CHIP}
-        aria-label={`شارك اللعبة واربح ${percent}%`}
+        aria-label={`${tr("شارك اللعبة واربح")} ${percent}%`}
       >
         <Gift className="h-3.5 w-3.5 shrink-0 opacity-80" />
-        <span className="truncate">{`شارك اللعبة واربح ${percent}%`}</span>
+        <span className="truncate">{`${tr("شارك اللعبة واربح")} ${percent}%`}</span>
       </a>
     );
   }
@@ -156,7 +157,7 @@ export function ShareAndEarnButton({
         <Copy className="h-3.5 w-3.5 shrink-0 opacity-80" />
       )}
       <span className="truncate">
-        {copied ? "تم نسخ الرابط" : `شارك اللعبة واربح ${percent}%`}
+        {copied ? tr("تم نسخ الرابط") : `${tr("شارك اللعبة واربح")} ${percent}%`}
       </span>
     </button>
   );
@@ -171,9 +172,9 @@ export function ShareAndEarnButton({
 export function ShareTermsNote({ percent = 10 }: { percent?: number }) {
   return (
     <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted-foreground/80">
-      صديقك يوفّر {percent}% على أول شراء، وأنت تربح {percent}% رصيداً بعد إكمال طلبه.{" "}
+      {tr("صديقك يوفّر")} {percent}{tr("% على أول شراء، وأنت تربح")} {percent}{tr("% رصيداً بعد إكمال طلبه.")}{" "}
       <a href="/refer" className="underline underline-offset-2 hover:text-foreground">
-        الشروط
+        {tr("الشروط")}
       </a>
     </p>
   );

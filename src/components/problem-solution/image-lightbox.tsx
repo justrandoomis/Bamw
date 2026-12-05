@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { ProblemImage } from "@/lib/problems/types";
+import { tr } from "@/i18n";
 
 /**
  * Full-size image preview.
@@ -45,7 +46,7 @@ export function ImageLightbox({
       onClick={(event) => {
         if (event.target === dialogRef.current) onClose();
       }}
-      aria-label="معاينة الصورة"
+      aria-label={tr("معاينة الصورة")}
       className="m-auto max-h-[92vh] w-[min(96vw,1100px)] rounded-card border border-border bg-card p-0 shadow-lift backdrop:bg-background/70 backdrop:backdrop-blur-sm"
     >
       {image && (
@@ -57,7 +58,7 @@ export function ImageLightbox({
             <button
               type="button"
               onClick={onClose}
-              aria-label="إغلاق المعاينة"
+              aria-label={tr("إغلاق المعاينة")}
               className="grid h-11 w-11 shrink-0 place-items-center rounded-pill border border-border bg-background text-muted-foreground transition-colors hover:border-destructive/50 hover:text-destructive"
             >
               <svg

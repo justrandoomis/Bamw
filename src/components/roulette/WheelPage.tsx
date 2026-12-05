@@ -20,6 +20,7 @@ import { MaintenanceNotice } from "@/components/MaintenanceNotice";
 import { isUnderMaintenance } from "@/lib/maintenance";
 import { cn } from "@/lib/utils";
 import { playSound } from "@/utils/audio";
+import { tr, trCount } from "@/i18n";
 
 /**
  * The roulette.
@@ -113,20 +114,20 @@ function Wallet({ bananas, tickets, ready }: { bananas: number; tickets: number;
         </span>
         <div className="min-w-0">
           <div className="truncate text-[11px] font-bold text-muted-foreground">
-            التذاكر — ما تُنفقه في الدورة
+            {tr("التذاكر — ما تُنفقه في الدورة")}
           </div>
           <div className="flex items-baseline gap-1.5">
             <span dir="ltr" className="text-[26px] font-black leading-none tabular-nums text-foreground">
               {money(tickets)}
             </span>
-            <span className="text-[11px] font-bold text-muted-foreground">تذكرة</span>
+            <span className="text-[11px] font-bold text-muted-foreground">{tr("تذكرة")}</span>
           </div>
         </div>
       </div>
 
       <div className="flex min-h-11 items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-2">
         <Banana className="h-4 w-4 shrink-0 text-peel" aria-hidden="true" />
-        <span className="truncate text-[11px] font-bold text-muted-foreground">الموز</span>
+        <span className="truncate text-[11px] font-bold text-muted-foreground">{tr("الموز")}</span>
         <span dir="ltr" className="ms-auto text-[13px] font-extrabold tabular-nums text-foreground">
           {money(bananas)}
         </span>
@@ -142,7 +143,7 @@ function Wallet({ bananas, tickets, ready }: { bananas: number; tickets: number;
           className={cn("h-4 w-4 shrink-0", ready > 0 ? "text-leaf" : "text-muted-foreground")}
           aria-hidden="true"
         />
-        <span className="truncate text-[11px] font-bold text-muted-foreground">جاهزة للاستيراد</span>
+        <span className="truncate text-[11px] font-bold text-muted-foreground">{tr("جاهزة للاستيراد")}</span>
         <span
           dir="ltr"
           className={cn(
@@ -186,7 +187,7 @@ function TicketPicker({
   return (
     <div className="mt-4">
       <div className="mb-2 flex items-baseline justify-between gap-2">
-        <span className="text-xs font-extrabold text-foreground">عدد التذاكر لهذه الدورة</span>
+        <span className="text-xs font-extrabold text-foreground">{tr("عدد التذاكر لهذه الدورة")}</span>
         <span dir="ltr" className="text-[11px] font-bold tabular-nums text-muted-foreground">
           {value} / {max}
         </span>
@@ -198,7 +199,7 @@ function TicketPicker({
           onClick={() => set(value - 1)}
           disabled={disabled || value <= 1}
           data-ui-sound="klick"
-          aria-label="إنقاص"
+          aria-label={tr("إنقاص")}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted/40 text-foreground transition-transform active:scale-95 disabled:opacity-50"
         >
           <Minus className="h-4 w-4" aria-hidden="true" />
@@ -210,14 +211,14 @@ function TicketPicker({
           <span dir="ltr" className="text-[19px] font-black tabular-nums text-foreground">
             {value}
           </span>
-          <span className="truncate text-[11px] font-bold text-muted-foreground">تذكرة</span>
+          <span className="truncate text-[11px] font-bold text-muted-foreground">{tr("تذكرة")}</span>
         </div>
         <button
           type="button"
           onClick={() => set(value + 1)}
           disabled={disabled || value >= max}
           data-ui-sound="klick"
-          aria-label="زيادة"
+          aria-label={tr("زيادة")}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted/40 text-foreground transition-transform active:scale-95 disabled:opacity-50"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -249,8 +250,8 @@ function TicketPicker({
       </div>
 
       <p className="mt-2 text-[10.5px] leading-relaxed text-muted-foreground">
-        رصيدك <span dir="ltr" className="font-bold tabular-nums">{money(owned)}</span> تذكرة — كلما
-        زادت التذاكر قلّ احتمال الخسارة.
+        {tr("رصيدك")} <span dir="ltr" className="font-bold tabular-nums">{money(owned)}</span>{" "}
+        {tr("تذكرة — كلما زادت التذاكر قلّ احتمال الخسارة.")}
       </p>
     </div>
   );
@@ -291,11 +292,11 @@ function OddsPanel({
   return (
     <section className="mt-4 rounded-2xl border border-border/60 bg-card p-3.5">
       <h2 className="text-sm font-extrabold text-foreground">
-        فرصك بـ <span dir="ltr" className="tabular-nums">{tickets}</span> تذكرة
+        {tr("فرصك بـ")} <span dir="ltr" className="tabular-nums">{tickets}</span> {tr("تذكرة")}
       </h2>
 
       {possible.length === 0 ? (
-        <p className="mt-2 text-xs text-muted-foreground">لم تصل الاحتمالات بعد.</p>
+        <p className="mt-2 text-xs text-muted-foreground">{tr("لم تصل الاحتمالات بعد.")}</p>
       ) : (
         <>
           {/*
@@ -314,14 +315,14 @@ function OddsPanel({
               {percentText(losePercent)}
             </span>
             <span className="pb-0.5 text-[11.5px] font-bold leading-tight text-muted-foreground">
-              {losePercent > 0 ? "من الدورات لا تربح شيئاً" : "لا يمكن أن تخسر بهذا العدد"}
+              {losePercent > 0 ? tr("من الدورات لا تربح شيئاً") : tr("لا يمكن أن تخسر بهذا العدد")}
             </span>
           </div>
 
           <div
             role="img"
             aria-label={possible
-              .map((row) => `${row.label} ${percentText(row.percent)}`)
+              .map((row) => `${tr(row.label)} ${percentText(row.percent)}`)
               .join(" · ")}
             className="mt-2.5 flex h-4 w-full overflow-hidden rounded-full border border-border/60 bg-muted"
           >
@@ -357,14 +358,14 @@ function OddsPanel({
                   style={{ background: fillOf(row.key) }}
                 />
                 <span className="min-w-0 flex-1 truncate text-[11.5px] font-bold text-foreground">
-                  {row.label}
+                  {tr(row.label)}
                 </span>
                 {row.games > 0 ? (
                   <span className="shrink-0 text-[10px] font-bold text-muted-foreground">
                     <span dir="ltr" className="tabular-nums">
                       {money(row.games)}
                     </span>{" "}
-                    لعبة
+                    {trCount(row.games, "لعبة")}
                   </span>
                 ) : null}
                 <span
@@ -380,28 +381,27 @@ function OddsPanel({
           {missing.length > 0 ? (
             <p className="mt-2.5 border-t border-border/60 pt-2.5 text-[10.5px] leading-relaxed text-muted-foreground">
               {missing.length === 1 ? (
-                "فئة واحدة غير متاحة"
+                tr("فئة واحدة غير متاحة")
               ) : missing.length === 2 ? (
-                "فئتان غير متاحتين"
+                tr("فئتان غير متاحتين")
               ) : (
                 <>
                   <span dir="ltr" className="font-bold tabular-nums">
                     {missing.length}
                   </span>{" "}
-                  فئات غير متاحة
+                  {tr("فئات غير متاحة")}
                 </>
               )}
               {allEmptied
-                ? " في هذه الدورة لعدم وجود ألعاب مؤهلة فيها، وحصتها موزّعة على الفئات أعلاه."
-                : " في هذه الدورة."}
+                ? ` ${tr("في هذه الدورة لعدم وجود ألعاب مؤهلة فيها، وحصتها موزّعة على الفئات أعلاه.")}`
+                : ` ${tr("في هذه الدورة.")}`}
             </p>
           ) : null}
         </>
       )}
 
       <p className="mt-2 text-[10.5px] leading-relaxed text-muted-foreground">
-        هذه نِسب حقيقية من مئة، يحسبها الخادم لعدد التذاكر الذي اخترته. «حظ أوفر» يعني أن الدورة لا
-        تربح شيئاً، والتذاكر تُستهلك.
+        {tr("هذه نِسب حقيقية من مئة، يحسبها الخادم لعدد التذاكر الذي اخترته. «حظ أوفر» يعني أن الدورة لا تربح شيئاً، والتذاكر تُستهلك.")}
       </p>
     </section>
   );
@@ -475,7 +475,7 @@ export function RoulettePage() {
       .catch((error: unknown) => {
         // A refusal is the one thing on this screen that gets its own sound.
         playSound("error", 0.5);
-        toast.error(error instanceof Error ? error.message : "تعذّر تنفيذ الدورة");
+        toast.error(error instanceof Error ? error.message : tr("تعذّر تنفيذ الدورة"));
       });
   }, [outcome, spin, tickets]);
 
@@ -503,9 +503,9 @@ export function RoulettePage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-8 pt-4" dir="rtl">
       <header className="mb-4">
-        <h1 className="text-xl font-extrabold text-foreground">روليت بنانتو</h1>
+        <h1 className="text-xl font-extrabold text-foreground">{tr("روليت بنانتو")}</h1>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          اختر عدد التذاكر، ثم دوّر. كلما زادت التذاكر تحسّنت فرصك.
+          {tr("اختر عدد التذاكر، ثم دوّر. كلما زادت التذاكر تحسّنت فرصك.")}
         </p>
       </header>
 
@@ -535,16 +535,16 @@ export function RoulettePage() {
         {!user ? (
           <div className="flex flex-col items-center gap-3 py-9 text-center">
             <Ticket className="h-7 w-7 text-muted-foreground" aria-hidden="true" />
-            <p className="text-sm font-black text-foreground">سجّل الدخول لتشغيل الروليت.</p>
+            <p className="text-sm font-black text-foreground">{tr("سجّل الدخول لتشغيل الروليت.")}</p>
             <p className="max-w-[24rem] text-[12.5px] text-muted-foreground">
-              الألعاب والاحتمالات تظهر بمجرد دخولك، وتذاكرك تُشترى من سوق الموز.
+              {tr("الألعاب والاحتمالات تظهر بمجرد دخولك، وتذاكرك تُشترى من سوق الموز.")}
             </p>
             <Link
               to="/auth"
               data-ui-sound="klick"
               className="min-h-11 rounded-2xl bg-foreground px-5 py-3 text-[13px] font-black text-background transition-transform active:scale-[0.98]"
             >
-              تسجيل الدخول
+              {tr("تسجيل الدخول")}
             </Link>
           </div>
         ) : isPending && !state ? (
@@ -553,7 +553,7 @@ export function RoulettePage() {
           </div>
         ) : strip.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
-            لا توجد ألعاب متاحة في الروليت الآن.
+            {tr("لا توجد ألعاب متاحة في الروليت الآن.")}
           </p>
         ) : (
           <RouletteStrip cards={strip} outcome={outcome} onSettled={onSettled} />
@@ -578,13 +578,13 @@ export function RoulettePage() {
         >
           {spin.isPending ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> جارٍ التنفيذ…
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> {tr("جارٍ التنفيذ…")}
             </>
           ) : outcome ? (
-            "جارٍ الدوران…"
+            tr("جارٍ الدوران…")
           ) : affordable ? (
             <>
-              ابدأ — <span dir="ltr" className="tabular-nums">{tickets}</span> تذكرة
+              {tr("ابدأ —")} <span dir="ltr" className="tabular-nums">{tickets}</span> {tr("تذكرة")}
             </>
           ) : /*
               A signed-out visitor owns no tickets, so `affordable` is false and
@@ -594,9 +594,9 @@ export function RoulettePage() {
               yet; that is the whole of it.
             */
           !user ? (
-            "سجّل الدخول لتشغيل الروليت"
+            tr("سجّل الدخول لتشغيل الروليت")
           ) : (
-            "لا تملك هذا العدد من التذاكر"
+            tr("لا تملك هذا العدد من التذاكر")
           )}
         </button>
 
@@ -607,7 +607,7 @@ export function RoulettePage() {
             data-ui-sound="klick"
             className="mt-2 flex min-h-11 items-center justify-center text-center text-xs font-bold text-primary underline"
           >
-            اشترِ تذاكر من سوق الموز
+            {tr("اشترِ تذاكر من سوق الموز")}
           </Link>
         ) : null}
       </section>
@@ -649,7 +649,7 @@ function PrizeShelf({
   return (
     <section className="mt-4 rounded-2xl border border-border/60 bg-card p-3">
       <h2 className="mb-2 flex items-center gap-2 text-sm font-extrabold text-foreground">
-        <Gift className="h-4 w-4 text-leaf" aria-hidden="true" /> ألعابك
+        <Gift className="h-4 w-4 text-leaf" aria-hidden="true" /> {tr("ألعابك")}
       </h2>
       <ul className="space-y-2">
         {prizes.map((prize) => (
@@ -675,7 +675,7 @@ function PrizeShelf({
                 }
                 className="min-h-11 shrink-0 rounded-xl border border-border px-3 text-xs font-bold text-foreground"
               >
-                فتح الطلب
+                {tr("فتح الطلب")}
               </button>
             ) : (
               <button
@@ -685,7 +685,7 @@ function PrizeShelf({
                 onClick={() => {
                   void onImport(prize.id)
                     .then((answer) => {
-                      toast.success(answer.message || "تم إنشاء طلب الهدية ✅");
+                      toast.success(answer.message || tr("تم إنشاء طلب الهدية ✅"));
                       /*
                         «ثم افتح محادثة الطلب مباشرة للمستخدم» — the chat route
                         opens a conversation by its ORDER, which is the id the
@@ -697,19 +697,19 @@ function PrizeShelf({
                     })
                     .catch((error: unknown) => {
                       playSound("error", 0.5);
-                      toast.error(error instanceof Error ? error.message : "تعذّر الاستيراد");
+                      toast.error(error instanceof Error ? error.message : tr("تعذّر الاستيراد"));
                     });
                 }}
                 className="min-h-11 shrink-0 rounded-xl bg-foreground px-3 text-xs font-extrabold text-background disabled:opacity-50"
               >
-                استيراد
+                {tr("استيراد")}
               </button>
             )}
           </li>
         ))}
       </ul>
       <p className="mt-2 text-[11px] text-muted-foreground">
-        الاستيراد ينشئ طلب هدية بسعر صفر ويفتح محادثته مباشرة — بلا سلة وبلا دفع.
+        {tr("الاستيراد ينشئ طلب هدية بسعر صفر ويفتح محادثته مباشرة — بلا سلة وبلا دفع.")}
       </p>
     </section>
   );
@@ -767,7 +767,7 @@ export function ResultDialog({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={result.won ? "مبروك" : "حظ أوفر"}
+      aria-label={result.won ? tr("مبروك") : tr("حظ أوفر")}
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
       onClick={onClose}
     >
@@ -780,14 +780,14 @@ export function ResultDialog({
             {/* The verdict wears its own colour: leaf for a win, rind for a loss. */}
             <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-leaf" aria-hidden="true" />
             <div className="mb-1 text-2xl">🎉</div>
-            <h2 className="text-lg font-extrabold text-foreground">مبروك</h2>
+            <h2 className="text-lg font-extrabold text-foreground">{tr("مبروك")}</h2>
             <div className="mx-auto my-3 w-32">
               <PrizeSquare title={prize.productTitle} image={prize.productImage} />
             </div>
             <p className="text-sm font-bold text-foreground" dir="auto">
               {prize.productTitle}
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">أُضيفت إلى ألعابك القابلة للاستيراد</p>
+            <p className="mt-1 text-xs text-muted-foreground">{tr("أُضيفت إلى ألعابك القابلة للاستيراد")}</p>
             <button
               type="button"
               disabled={busy}
@@ -796,7 +796,7 @@ export function ResultDialog({
                 setBusy(true);
                 void onImport(prize.id)
                   .then((answer) => {
-                    toast.success(answer.message || "تم إنشاء طلب الهدية ✅");
+                    toast.success(answer.message || tr("تم إنشاء طلب الهدية ✅"));
                     onClose();
                     if (answer.orderId) {
                       void navigate({ to: "/chat", search: { initialOrderId: answer.orderId } });
@@ -804,13 +804,13 @@ export function ResultDialog({
                   })
                   .catch((error: unknown) => {
                     playSound("error", 0.5);
-                    toast.error(error instanceof Error ? error.message : "تعذّر الاستيراد");
+                    toast.error(error instanceof Error ? error.message : tr("تعذّر الاستيراد"));
                   })
                   .finally(() => setBusy(false));
               }}
               className="mt-4 min-h-12 w-full rounded-2xl bg-foreground text-base font-extrabold text-background disabled:opacity-50"
             >
-              {busy ? "جارٍ الإنشاء…" : "استيراد اللعبة"}
+              {busy ? tr("جارٍ الإنشاء…") : tr("استيراد اللعبة")}
             </button>
             <button
               type="button"
@@ -818,22 +818,22 @@ export function ResultDialog({
               data-ui-sound="turn_off"
               className="mt-2 min-h-11 w-full rounded-2xl border border-border text-sm font-bold text-foreground"
             >
-              لاحقًا
+              {tr("لاحقًا")}
             </button>
           </>
         ) : (
           <>
             <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-rind" aria-hidden="true" />
             <div className="mb-1 text-2xl">🍀</div>
-            <h2 className="text-lg font-extrabold text-foreground">حظ أوفر</h2>
-            <p className="mt-1 text-sm text-muted-foreground">لم تربح هذه المرة.</p>
+            <h2 className="text-lg font-extrabold text-foreground">{tr("حظ أوفر")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{tr("لم تربح هذه المرة.")}</p>
             <button
               type="button"
               onClick={onClose}
               data-ui-sound="turn_off"
               className="mt-4 min-h-12 w-full rounded-2xl bg-foreground text-base font-extrabold text-background"
             >
-              حسنًا
+              {tr("حسنًا")}
             </button>
           </>
         )}

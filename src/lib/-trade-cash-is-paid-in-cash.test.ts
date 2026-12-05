@@ -115,7 +115,7 @@ describe("what the member is told and asked", () => {
       sending them to a wallet page that would never show it.
     */
     expect(code).toContain("يُسلَّم نقداً حسب اختيارك");
-    expect(code).toContain('tr.payoutMethod === "cash" || tr.payout_type === "cash"');
+    expect(code).toContain('trade.payoutMethod === "cash" || trade.payout_type === "cash"');
   });
 
   it("still announces a store-credit settlement as store credit", () => {

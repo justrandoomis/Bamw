@@ -19,6 +19,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useCurrency } from "@/context/CurrencyContext";
 import { playSound } from "@/utils/audio";
 import { pageTitle } from "@/lib/pageTitle";
+import { tr } from "@/i18n";
 
 /**
  * "دعوة صديق" — the member's own referral page.
@@ -118,20 +119,20 @@ function ReferPage() {
       setTimeout(() => setCopied(null), 2500);
       // The store's existing sound library — no generated substitutes.
       playSound("select", 0.45);
-      toast.success(what === "code" ? "تم نسخ الكود" : "تم نسخ الرابط");
+      toast.success(what === "code" ? tr("تم نسخ الكود") : tr("تم نسخ الرابط"));
     } catch {
       playSound("Error", 0.5);
-      toast.error("تعذر النسخ، انسخ الرابط يدوياً");
+      toast.error(tr("تعذر النسخ، انسخ الرابط يدوياً"));
     }
   };
 
   const share = async () => {
     const link = data?.share?.link;
     if (!link) return;
-    const text = `انضم إلى بنانتو عبر رابط دعوتي واحصل على خصم ${data?.terms.buyerPercent ?? 10}% على أول لعبة`;
+    const text = `${tr("انضم إلى بنانتو عبر رابط دعوتي واحصل على خصم")} ${data?.terms.buyerPercent ?? 10}% ${tr("على أول لعبة")}`;
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: "دعوة صديق — بنانتو", text, url: link });
+        await navigator.share({ title: pageTitle("دعوة صديق — بنانتو"), text, url: link });
         playSound("confirm", 0.5);
         return;
       } catch (error) {
@@ -157,16 +158,15 @@ function ReferPage() {
       <AppShell currentView="profile">
         <div className="mx-auto flex min-h-[60vh] w-full max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
           <Gift className="h-12 w-12 text-emerald-500" />
-          <h1 className="text-xl font-black text-foreground">دعوة صديق</h1>
+          <h1 className="text-xl font-black text-foreground">{tr("دعوة صديق")}</h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            سجّل الدخول للحصول على رابط دعوتك الخاص، واربح رصيداً في محفظتك عن كل صديق يكمل أول
-            عملية شراء.
+            {tr("سجّل الدخول للحصول على رابط دعوتك الخاص، واربح رصيداً في محفظتك عن كل صديق يكمل أول عملية شراء.")}
           </p>
           <a
             href="/auth"
             className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
           >
-            تسجيل الدخول
+            {tr("تسجيل الدخول")}
           </a>
         </div>
       </AppShell>
@@ -182,9 +182,9 @@ function ReferPage() {
       <AppShell currentView="profile">
         <div className="mx-auto flex min-h-[60vh] w-full max-w-md flex-col items-center justify-center gap-3 px-4 text-center">
           <Gift className="h-10 w-10 text-muted-foreground" />
-          <h1 className="text-lg font-black text-foreground">دعوة صديق</h1>
+          <h1 className="text-lg font-black text-foreground">{tr("دعوة صديق")}</h1>
           <p className="text-sm text-muted-foreground">
-            برنامج الإحالة متوقف مؤقتاً. سنعلن عند عودته.
+            {tr("برنامج الإحالة متوقف مؤقتاً. سنعلن عند عودته.")}
           </p>
         </div>
       </AppShell>
@@ -199,9 +199,9 @@ function ReferPage() {
             <Gift className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-lg font-black text-foreground">دعوة صديق</h1>
+            <h1 className="text-lg font-black text-foreground">{tr("دعوة صديق")}</h1>
             <p className="truncate text-[12px] text-muted-foreground">
-              اربح {terms?.referrerPercent ?? 10}% رصيداً عن كل صديق يكمل أول عملية شراء
+              {tr("اربح")} {terms?.referrerPercent ?? 10}{tr("% رصيداً عن كل صديق يكمل أول عملية شراء")}
             </p>
           </div>
         </header>
@@ -209,7 +209,7 @@ function ReferPage() {
         {/* The code and the link */}
         <section className="space-y-3 rounded-3xl border border-border/70 bg-card p-4">
           <div>
-            <p className="mb-1.5 text-[11px] font-bold text-muted-foreground">كود الإحالة</p>
+            <p className="mb-1.5 text-[11px] font-bold text-muted-foreground">{tr("كود الإحالة")}</p>
             <div className="flex items-center gap-2">
               <code
                 className="min-w-0 flex-1 overflow-x-auto rounded-xl border border-border bg-background px-3 py-2.5 text-sm font-black tracking-widest text-foreground"
@@ -222,7 +222,7 @@ function ReferPage() {
                 id="referral-copy-code-btn"
                 onClick={() => shareInfo?.code && copy(shareInfo.code, "code")}
                 disabled={!shareInfo?.code}
-                aria-label="نسخ الكود"
+                aria-label={tr("نسخ الكود")}
                 className="shrink-0 rounded-xl border border-border p-2.5 text-muted-foreground transition hover:bg-muted disabled:opacity-50"
               >
                 {copied === "code" ? (
@@ -235,7 +235,7 @@ function ReferPage() {
           </div>
 
           <div>
-            <p className="mb-1.5 text-[11px] font-bold text-muted-foreground">رابط الدعوة العام</p>
+            <p className="mb-1.5 text-[11px] font-bold text-muted-foreground">{tr("رابط الدعوة العام")}</p>
             <div className="flex items-center gap-2">
               <input
                 readOnly
@@ -249,7 +249,7 @@ function ReferPage() {
                 id="referral-copy-link-btn"
                 onClick={() => shareInfo?.link && copy(shareInfo.link, "link")}
                 disabled={!shareInfo?.link}
-                aria-label="نسخ الرابط"
+                aria-label={tr("نسخ الرابط")}
                 className="shrink-0 rounded-xl border border-border p-2.5 text-muted-foreground transition hover:bg-muted disabled:opacity-50"
               >
                 {copied === "link" ? (
@@ -269,7 +269,7 @@ function ReferPage() {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-50"
           >
             <Share2 className="h-4 w-4" />
-            مشاركة الرابط
+            {tr("مشاركة الرابط")}
           </button>
         </section>
 
@@ -277,36 +277,36 @@ function ReferPage() {
         <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           <StatCard
             icon={<Users className="h-3.5 w-3.5" />}
-            label="عدد الدعوات"
+            label={tr("عدد الدعوات")}
             value={String(stats?.invites ?? 0)}
           />
           <StatCard
             icon={<Check className="h-3.5 w-3.5" />}
-            label="الدعوات المكتملة"
+            label={tr("الدعوات المكتملة")}
             value={String(stats?.completed ?? 0)}
             tone="good"
           />
           <StatCard
             icon={<Clock className="h-3.5 w-3.5" />}
-            label="مكافآت معلقة"
+            label={tr("مكافآت معلقة")}
             value={formatIQDPrice(stats?.pendingIqd ?? 0)}
             tone="warn"
           />
           <StatCard
             icon={<Wallet className="h-3.5 w-3.5" />}
-            label="مكافآت معتمدة"
+            label={tr("مكافآت معتمدة")}
             value={formatIQDPrice(stats?.approvedIqd ?? 0)}
             tone="good"
           />
           <StatCard
             icon={<XCircle className="h-3.5 w-3.5" />}
-            label="مكافآت ملغاة"
+            label={tr("مكافآت ملغاة")}
             value={formatIQDPrice(stats?.reversedIqd ?? 0)}
             tone="bad"
           />
           <StatCard
             icon={<Gift className="h-3.5 w-3.5" />}
-            label="إجمالي الرصيد المكتسب"
+            label={tr("إجمالي الرصيد المكتسب")}
             value={formatIQDPrice(stats?.totalEarnedIqd ?? 0)}
             tone="good"
           />
@@ -314,27 +314,27 @@ function ReferPage() {
 
         {/* The terms, in plain language */}
         <section className="rounded-3xl border border-border/70 bg-card p-4">
-          <h2 className="mb-2.5 text-sm font-black text-foreground">الشروط</h2>
+          <h2 className="mb-2.5 text-sm font-black text-foreground">{tr("الشروط")}</h2>
           <ul className="space-y-2 text-[12px] leading-relaxed text-muted-foreground">
             <li>
-              • يحصل صديقك على خصم {terms?.buyerPercent ?? 10}% وتحصل أنت على{" "}
-              {terms?.referrerPercent ?? 10}% رصيداً في المحفظة.
+              • {tr("يحصل صديقك على خصم")} {terms?.buyerPercent ?? 10}{tr("% وتحصل أنت على")}{" "}
+              {terms?.referrerPercent ?? 10}{tr("% رصيداً في المحفظة.")}
             </li>
-            <li>• تُحتسب المكافأة من السعر الأصلي للعبة قبل الخصم.</li>
-            <li>• الخصم يعمل على الألعاب بحساب أوفلاين فقط (عادي أو مع الإضافات).</li>
+            <li>• {tr("تُحتسب المكافأة من السعر الأصلي للعبة قبل الخصم.")}</li>
+            <li>• {tr("الخصم يعمل على الألعاب بحساب أوفلاين فقط (عادي أو مع الإضافات).")}</li>
             {terms?.firstPurchaseOnly ? (
-              <li>• تُحتسب الإحالة على أول عملية شراء مكتملة لكل صديق.</li>
+              <li>• {tr("تُحتسب الإحالة على أول عملية شراء مكتملة لكل صديق.")}</li>
             ) : null}
             {terms && !terms.stackWithCoupon ? (
-              <li>• لا تُجمع الإحالة مع كوبون خصم آخر — يُطبَّق الأفضل لك.</li>
+              <li>• {tr("لا تُجمع الإحالة مع كوبون خصم آخر — يُطبَّق الأفضل لك.")}</li>
             ) : null}
-            <li>• صلاحية رابط الدعوة {terms?.linkTtlDays ?? 30} يوماً من فتحه.</li>
+            <li>• {tr("صلاحية رابط الدعوة")} {terms?.linkTtlDays ?? 30} {tr("يوماً من فتحه.")}</li>
             {terms?.maxRewardIqd ? (
-              <li>• الحد الأقصى للمكافأة {formatIQDPrice(terms.maxRewardIqd)} لكل إحالة.</li>
+              <li>• {tr("الحد الأقصى للمكافأة")} {formatIQDPrice(terms.maxRewardIqd)} {tr("لكل إحالة.")}</li>
             ) : null}
-            <li>• تُضاف المكافأة كرصيد متجر بعد إكمال الطلب، وتُلغى إذا أُلغي الطلب أو استُرجع.</li>
+            <li>• {tr("تُضاف المكافأة كرصيد متجر بعد إكمال الطلب، وتُلغى إذا أُلغي الطلب أو استُرجع.")}</li>
             <li>
-              • لا تُحتسب الإحالة بين حسابين لنفس الشخص أو على نفس الجهاز أو نفس الاتصال.
+              • {tr("لا تُحتسب الإحالة بين حسابين لنفس الشخص أو على نفس الجهاز أو نفس الاتصال.")}
             </li>
           </ul>
         </section>

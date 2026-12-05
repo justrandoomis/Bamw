@@ -15,7 +15,7 @@ export const BananaChefIcon = ({
   className?: string;
 }) => (
   <div className={`${className} flex items-center justify-center`}>
-    <img src={mascot.url} alt="شعار بنانا ستور" className="h-full w-full object-contain" />
+    <img src={mascot.url} alt={tr("شعار بنانا ستور")} className="h-full w-full object-contain" />
   </div>
 );
 
@@ -141,7 +141,7 @@ export const CardWrapper = ({
       <div className="flex h-[clamp(78px,20vw,118px)] w-[clamp(78px,20vw,118px)] items-center justify-center">
         <img
           src={logo || mascot.url}
-          alt="شعار بنانا ستور"
+          alt={tr("شعار بنانا ستور")}
           className="h-full w-full object-contain"
         />
       </div>
@@ -371,7 +371,7 @@ export const PasswordField = ({
           <button
             type="button"
             onClick={() => setVisible((current) => !current)}
-            aria-label={visible ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
+            aria-label={visible ? tr("إخفاء كلمة المرور") : tr("إظهار كلمة المرور")}
             className="shrink-0 rounded-full p-1 text-[var(--ink-soft)] transition-opacity hover:opacity-70"
           >
             {visible ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -385,7 +385,7 @@ export const PasswordField = ({
 
 /** Phone input with a dial-code picker (Iraq +964 by default). */
 export const PhoneField = ({
-  label = "رقم الهاتف (للتوثيق عبر واتساب)",
+  label = tr("رقم الهاتف (للتوثيق عبر واتساب)"),
   dial,
   onDialChange,
   value,
@@ -467,7 +467,7 @@ export const DEFAULT_DIAL = DEFAULT_COUNTRY.dial;
 /** Small ghost button used for the "skip for now" steps. */
 export const SkipButton = ({
   onClick,
-  text = "تخطي لاحقاً",
+  text = tr("تخطي لاحقاً"),
 }: {
   onClick: () => void;
   text?: string;

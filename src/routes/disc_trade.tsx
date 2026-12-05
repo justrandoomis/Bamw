@@ -27,7 +27,7 @@ import {
 import { m, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 
-import { useI18n } from "@/i18n";
+import { tr, useI18n } from "@/i18n";
 import { useAuth } from "@/hooks/useAuth";
 import { MaintenanceNotice } from "@/components/MaintenanceNotice";
 import { isUnderMaintenance } from "@/lib/maintenance";
@@ -310,7 +310,7 @@ function DiscTradePage() {
         });
         const data = await res.json();
         if (!res.ok || !data.url) {
-          toast.error(data.error || (lang === "ar" ? "تعذر رفع الصورة" : "Failed to upload image"));
+          toast.error(data.error || (tr("تعذر رفع الصورة")));
           continue;
         }
         setPhotos((prev) => [...prev, data.url as string]);
@@ -324,9 +324,9 @@ function DiscTradePage() {
   const submit = useMutation({
     mutationFn: async () => {
       const title = (game?.title || "").trim();
-      if (!title) throw new Error(lang === "ar" ? "اسم اللعبة مطلوب" : "Game title is required");
+      if (!title) throw new Error(tr("اسم اللعبة مطلوب"));
       if (cfg.photos_required !== false && photos.length === 0) {
-        throw new Error(lang === "ar" ? "صور القرص مطلوبة للمعاينة" : "Photos are required");
+        throw new Error(tr("صور القرص مطلوبة للمعاينة"));
       }
       const res = await fetch("/api/disc-trade", {
         method: "POST",
@@ -345,7 +345,7 @@ function DiscTradePage() {
       });
       const data = await res.json();
       if (!res.ok)
-        throw new Error(data.error || (lang === "ar" ? "فشل إرسال الطلب" : "Submission failed"));
+        throw new Error(data.error || (tr("فشل إرسال الطلب")));
       return data as { id: string };
     },
     onSuccess: (data) => {
@@ -353,7 +353,7 @@ function DiscTradePage() {
       setSubmittedId(data.id);
       toast.success(
         L("success_title") ||
-          (lang === "ar" ? "تم إرسال طلب المقايضة بنجاح!" : "Trade request submitted!"),
+          (tr("تم إرسال طلب المقايضة بنجاح!")),
       );
     },
     onError: (err: Error) => toast.error(err.message),
@@ -372,7 +372,7 @@ function DiscTradePage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
-      toast.success(lang === "ar" ? "تم إلغاء الطلب بنجاح" : "Trade cancelled successfully");
+      toast.success(tr("تم إلغاء الطلب بنجاح"));
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -391,9 +391,7 @@ function DiscTradePage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
       toast.success(
-        lang === "ar"
-          ? "تم قبول العرض! بانتظار تسليم اللعبة للمحل أو الشحن"
-          : "Offer accepted! Awaiting game dropoff or shipment",
+        tr("تم قبول العرض! بانتظار تسليم اللعبة للمحل أو الشحن"),
       );
     },
     onError: (err: Error) => toast.error(err.message),
@@ -416,12 +414,10 @@ function DiscTradePage() {
         <PageHeader />
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-black mb-2">
-            {lang === "ar" ? "الخدمة متوقفة مؤقتاً" : "Service Paused"}
+            {tr("الخدمة متوقفة مؤقتاً")}
           </h1>
           <p className="text-muted-foreground">
-            {lang === "ar"
-              ? "سنعيد تفعيل استبدال الأقراص قريباً."
-              : "We will re-enable disc trade-in shortly."}
+            {tr("سنعيد تفعيل استبدال الأقراص قريباً.")}
           </p>
         </div>
       </div>
@@ -430,10 +426,10 @@ function DiscTradePage() {
 
   const Back = dir === "rtl" ? ArrowRight : ArrowLeft;
   const stepLabels = [
-    lang === "ar" ? "اللعبة" : "Game",
-    lang === "ar" ? "الحالة" : "Condition",
-    lang === "ar" ? "الصور" : "Photos",
-    lang === "ar" ? "العرض" : "Offer",
+    tr("اللعبة"),
+    tr("الحالة"),
+    tr("الصور"),
+    tr("العرض"),
   ];
 
   return (
@@ -472,7 +468,7 @@ function DiscTradePage() {
               className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
             >
               <Info className="w-4 h-4" aria-hidden="true" />{" "}
-              {lang === "ar" ? "شروط وسياسة المقايضة المعتمدة" : "Trade-in Terms & Policy"}
+              {tr("شروط وسياسة المقايضة المعتمدة")}
             </a>
           </div>
         </section>
@@ -485,13 +481,11 @@ function DiscTradePage() {
           <LoginGate
             title={
               L("login_gate_title") ||
-              (lang === "ar" ? "سجّل دخولك لحفظ التقييم" : "Sign in to value your game")
+              (tr("سجّل دخولك لحفظ التقييم"))
             }
             description={
               L("login_gate_description") ||
-              (lang === "ar"
-                ? "تحتاج لتسجيل الدخول لحفظ التقييم وإرسال طلب المقايضة ومتابعة رصيد المحفظة."
-                : "Please sign in to proceed with disc trade-in.")
+              (tr("تحتاج لتسجيل الدخول لحفظ التقييم وإرسال طلب المقايضة ومتابعة رصيد المحفظة."))
             }
             redirect="/disc_trade"
           />
@@ -510,7 +504,7 @@ function DiscTradePage() {
             </p>
 
             <div className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-muted px-4 py-2 text-xs font-mono font-bold text-foreground">
-              <span>{lang === "ar" ? "رقم الطلب:" : "Trade ID:"}</span>
+              <span>{tr("رقم الطلب:")}</span>
               <span>{submittedId}</span>
             </div>
 
@@ -520,7 +514,7 @@ function DiscTradePage() {
                 onClick={reset}
                 className="px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity shadow-sm"
               >
-                {lang === "ar" ? "طلب مقايضة أخرى" : "Trade Another Game"}
+                {tr("طلب مقايضة أخرى")}
               </button>
             </div>
           </m.section>
@@ -578,7 +572,7 @@ function DiscTradePage() {
                           : "bg-muted text-muted-foreground hover:text-foreground border border-border"
                       }`}
                     >
-                      {lang === "ar" ? "جميع الألعاب" : "All Games"}
+                      {tr("جميع الألعاب")}
                     </button>
                     <button
                       type="button"
@@ -589,7 +583,7 @@ function DiscTradePage() {
                           : "bg-muted text-muted-foreground hover:text-foreground border border-border"
                       }`}
                     >
-                      🎮 {lang === "ar" ? "ألعاب Switch 2" : "Switch 2 Games"}
+                      🎮 {tr("ألعاب Switch 2")}
                     </button>
                     <button
                       type="button"
@@ -600,7 +594,7 @@ function DiscTradePage() {
                           : "bg-muted text-muted-foreground hover:text-foreground border border-border"
                       }`}
                     >
-                      🕹️ {lang === "ar" ? "ألعاب Switch 1" : "Switch 1 Games"}
+                      🕹️ {tr("ألعاب Switch 1")}
                     </button>
                     <button
                       type="button"
@@ -611,7 +605,7 @@ function DiscTradePage() {
                           : "bg-muted text-muted-foreground hover:text-foreground border border-border"
                       }`}
                     >
-                      💎 {lang === "ar" ? "الأعلى قيمة" : "Top Value"}
+                      💎 {tr("الأعلى قيمة")}
                     </button>
                   </div>
 
@@ -627,11 +621,11 @@ function DiscTradePage() {
                       <div className="text-xs font-bold text-muted-foreground mb-2.5 flex items-center justify-between">
                         <span>
                           {term.trim().length >= 2
-                            ? `${lang === "ar" ? "نتائج البحث" : "Search results"} (${displayedGames.length})`
-                            : `${lang === "ar" ? "ألعاب الكتالوج المعتمد للمقايضة" : "Accepted Games Catalog"} (${displayedGames.length})`}
+                            ? `${tr("نتائج البحث")} (${displayedGames.length})`
+                            : `${tr("ألعاب الكتالوج المعتمد للمقايضة")} (${displayedGames.length})`}
                         </span>
                         <span className="text-[11px] text-primary font-bold">
-                          {lang === "ar" ? "تسعير رسمي معتمد" : "Official Pricing"}
+                          {tr("تسعير رسمي معتمد")}
                         </span>
                       </div>
 
@@ -681,15 +675,13 @@ function DiscTradePage() {
                                       </span>
                                     ) : (
                                       <span>
-                                        {lang === "ar"
-                                          ? "السعر بعد الفحص"
-                                          : "Price upon inspection"}
+                                        {tr("السعر بعد الفحص")}
                                       </span>
                                     )}
                                     {bonusVal > 0 && (
                                       <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] px-2 py-0.5 rounded">
                                         +{formatIqd(bonusVal)}{" "}
-                                        {lang === "ar" ? "مكافأة متجر" : "Store Bonus"}
+                                        {tr("مكافأة متجر")}
                                       </span>
                                     )}
                                   </span>
@@ -728,7 +720,7 @@ function DiscTradePage() {
                       className="mt-4 px-6 py-2.5 rounded-xl bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity shadow-sm"
                     >
                       {L("manual_entry_title") ||
-                        (lang === "ar" ? "إدخال يدوي مباشر" : "Manual Entry")}
+                        (tr("إدخال يدوي مباشر"))}
                     </button>
                   </div>
                 </m.div>
@@ -761,13 +753,13 @@ function DiscTradePage() {
                         {isCustom ? (
                           <input
                             type="text"
-                            aria-label="اسم اللعبة"
+                            aria-label={tr("اسم اللعبة")}
                             value={game.title}
                             maxLength={120}
                             onChange={(e) =>
                               setGame((g) => (g ? { ...g, title: e.target.value } : g))
                             }
-                            placeholder={lang === "ar" ? "اكتب اسم اللعبة..." : "Game title..."}
+                            placeholder={tr("اكتب اسم اللعبة...")}
                             className="w-full bg-background border border-border rounded-xl px-3 py-1.5 text-sm outline-none focus:border-primary"
                           />
                         ) : (
@@ -781,7 +773,7 @@ function DiscTradePage() {
                       onClick={() => setStep(0)}
                       className="text-xs font-bold text-primary hover:underline shrink-0 px-2"
                     >
-                      {lang === "ar" ? "تغيير" : "Change"}
+                      {tr("تغيير")}
                     </button>
                   </div>
 
@@ -856,13 +848,11 @@ function DiscTradePage() {
                   {/* Sticky Price Preview Widget */}
                   <div className="sticky bottom-20 rounded-2xl border border-primary/30 bg-card/95 backdrop-blur p-4 shadow-lg">
                     <p className="text-[11px] font-bold text-muted-foreground">
-                      {lang === "ar" ? "القيمة التقديرية الحالية" : "Current Estimated Value"}
+                      {tr("القيمة التقديرية الحالية")}
                     </p>
                     {isCustom ? (
                       <p className="mt-1 text-sm font-bold text-foreground">
-                        {lang === "ar"
-                          ? "السعر بعد المراجعة من فريق بنانتو"
-                          : "Price confirmed after review"}
+                        {tr("السعر بعد المراجعة من فريق بنانتو")}
                       </p>
                     ) : quoting ? (
                       <Skeleton className="mt-2 h-8 w-32" />
@@ -872,16 +862,12 @@ function DiscTradePage() {
                       </p>
                     ) : (
                       <p className="mt-1 text-sm font-bold text-foreground">
-                        {lang === "ar"
-                          ? "السعر بعد المراجعة من فريق بنانتو"
-                          : "Price confirmed after review"}
+                        {tr("السعر بعد المراجعة من فريق بنانتو")}
                       </p>
                     )}
                     <p className="mt-1 text-[11px] text-muted-foreground inline-flex items-center gap-1">
                       <Wallet className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                      {lang === "ar"
-                        ? "تُضاف القيمة إلى محفظتك بعد فحص القرص"
-                        : "Credited to wallet after disc verification"}
+                      {tr("تُضاف القيمة إلى محفظتك بعد فحص القرص")}
                     </p>
                   </div>
 
@@ -892,7 +878,7 @@ function DiscTradePage() {
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground inline-flex items-center justify-center gap-2 hover:bg-muted/80 transition-colors text-sm"
                     >
                       <Back className="w-4 h-4" aria-hidden="true" />{" "}
-                      {lang === "ar" ? "رجوع" : "Back"}
+                      {tr("رجوع")}
                     </button>
                     <button
                       type="button"
@@ -900,7 +886,7 @@ function DiscTradePage() {
                       onClick={() => setStep(2)}
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-50 hover:opacity-90 transition-opacity shadow-sm"
                     >
-                      {lang === "ar" ? "متابعة" : "Continue"}
+                      {tr("متابعة")}
                     </button>
                   </div>
                 </m.div>
@@ -926,10 +912,10 @@ function DiscTradePage() {
                         key={url}
                         className="relative rounded-2xl overflow-hidden border border-border aspect-square shadow-sm"
                       >
-                        <img src={url} alt="صورة اللعبة" className="w-full h-full object-cover" />
+                        <img src={url} alt={tr("صورة اللعبة")} className="w-full h-full object-cover" />
                         <button
                           type="button"
-                          aria-label="حذف الصورة"
+                          aria-label={tr("حذف الصورة")}
                           onClick={() => setPhotos((p) => p.filter((u) => u !== url))}
                           className="absolute top-1.5 end-1.5 grid place-items-center w-7 h-7 rounded-full bg-background/90 text-foreground hover:bg-rose-500 hover:text-white transition-colors shadow-sm"
                         >
@@ -947,12 +933,8 @@ function DiscTradePage() {
                         <Camera className="w-6 h-6" aria-hidden="true" />
                         <span className="text-xs font-bold mt-1.5">
                           {uploading
-                            ? lang === "ar"
-                              ? "جارٍ الرفع…"
-                              : "Uploading…"
-                            : lang === "ar"
-                              ? "إضافة صورة"
-                              : "Add Photo"}
+                            ? tr("جارٍ الرفع…")
+                            : tr("إضافة صورة")}
                         </span>
                       </button>
                     )}
@@ -968,7 +950,7 @@ function DiscTradePage() {
 
                   <fieldset>
                     <legend className="text-xs font-bold text-foreground mb-2">
-                      {lang === "ar" ? "ملاحظات إضافية (اختياري)" : "Notes (Optional)"}
+                      {tr("ملاحظات إضافية (اختياري)")}
                     </legend>
                     <textarea
                       rows={3}
@@ -976,9 +958,7 @@ function DiscTradePage() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder={
-                        lang === "ar"
-                          ? "أي تفاصيل إضافية حول حالة الغلاف أو القرص..."
-                          : "Any details about the disc or case..."
+                        tr("أي تفاصيل إضافية حول حالة الغلاف أو القرص...")
                       }
                       className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary text-sm resize-none shadow-sm"
                     />
@@ -990,7 +970,7 @@ function DiscTradePage() {
                       onClick={() => setStep(1)}
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground text-sm hover:bg-muted/80 transition-colors"
                     >
-                      {lang === "ar" ? "رجوع" : "Back"}
+                      {tr("رجوع")}
                     </button>
                     <button
                       type="button"
@@ -998,7 +978,7 @@ function DiscTradePage() {
                       onClick={() => setStep(3)}
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-50 hover:opacity-90 transition-opacity shadow-sm"
                     >
-                      {lang === "ar" ? "شاهد العرض" : "View Offer"}
+                      {tr("شاهد العرض")}
                     </button>
                   </div>
                 </m.div>
@@ -1023,9 +1003,7 @@ function DiscTradePage() {
                         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-border pb-4">
                           <div>
                             <span className="text-xs font-bold text-muted-foreground block">
-                              {lang === "ar"
-                                ? "قيمة الاستبدال المقدرة (رصيد المحفظة):"
-                                : "Estimated Trade Value (Wallet Credit):"}
+                              {tr("قيمة الاستبدال المقدرة (رصيد المحفظة):")}
                             </span>
                             <span className="text-3xl font-black text-foreground">
                               {formatIqd(Number(quote.final_iqd))}
@@ -1035,9 +1013,7 @@ function DiscTradePage() {
                           {Number(quote.store_offer_bonus_iqd) > 0 && (
                             <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3.5 py-2">
                               <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 block">
-                                {lang === "ar"
-                                  ? "مكافأة مشتريات المتجر الإضافية:"
-                                  : "Store Purchase Bonus:"}
+                                {tr("مكافأة مشتريات المتجر الإضافية:")}
                               </span>
                               <span className="text-base font-black text-emerald-600 dark:text-emerald-400">
                                 +{formatIqd(Number(quote.store_offer_bonus_iqd))}
@@ -1049,7 +1025,7 @@ function DiscTradePage() {
                         <ul className="space-y-2 pt-1">
                           <li className="flex justify-between text-xs text-muted-foreground">
                             <span>
-                              {lang === "ar" ? "القيمة الأساسية للعبة" : "Base Game Value"}
+                              {tr("القيمة الأساسية للعبة")}
                             </span>
                             <span className="font-bold">{formatIqd(Number(quote.base_iqd))}</span>
                           </li>
@@ -1077,9 +1053,7 @@ function DiscTradePage() {
                             <li className="flex justify-between text-xs text-emerald-600 dark:text-emerald-400 pt-2 border-t border-dashed border-border font-bold">
                               <span className="flex items-center gap-1">
                                 <Sparkles className="w-3.5 h-3.5" />
-                                {lang === "ar"
-                                  ? "إجمالي القيمة عند الشراء من المتجر:"
-                                  : "Total Value for Store Purchases:"}
+                                {tr("إجمالي القيمة عند الشراء من المتجر:")}
                               </span>
                               <span>
                                 {formatIqd(
@@ -1095,9 +1069,7 @@ function DiscTradePage() {
                       </>
                     ) : (
                       <p className="text-sm font-bold text-foreground">
-                        {lang === "ar"
-                          ? "السعر النهائي يتم تحديده بعد مراجعة وفحص القرص من فريق بنانتو."
-                          : "Final price will be determined after inspection."}
+                        {tr("السعر النهائي يتم تحديده بعد مراجعة وفحص القرص من فريق بنانتو.")}
                       </p>
                     )}
                     <p className="mt-4 text-xs text-muted-foreground bg-muted/40 p-3 rounded-xl">
@@ -1109,12 +1081,10 @@ function DiscTradePage() {
                     <Wallet className="w-5 h-5 text-primary mt-0.5 shrink-0" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-bold text-foreground">
-                        {lang === "ar" ? "الدفع عبر المحفظة المعتمدة" : "Wallet Credit Payout"}
+                        {tr("الدفع عبر المحفظة المعتمدة")}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                        {lang === "ar"
-                          ? "تُضاف القيمة المعتمدة إلى رصيد محفظتك في بنانتو بعد إتمام الفحص الفني. لا يوجد دفع نقدي لهذه الخدمة."
-                          : "The approved amount will be credited to your Bananto wallet upon physical verification."}
+                        {tr("تُضاف القيمة المعتمدة إلى رصيد محفظتك في بنانتو بعد إتمام الفحص الفني. لا يوجد دفع نقدي لهذه الخدمة.")}
                       </p>
                     </div>
                   </div>
@@ -1135,7 +1105,7 @@ function DiscTradePage() {
                       onClick={() => setStep(2)}
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground text-sm hover:bg-muted/80 transition-colors"
                     >
-                      {lang === "ar" ? "رجوع" : "Back"}
+                      {tr("رجوع")}
                     </button>
                     <button
                       type="button"
@@ -1144,9 +1114,7 @@ function DiscTradePage() {
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-50 hover:opacity-90 transition-opacity shadow-sm"
                     >
                       {submit.isPending
-                        ? lang === "ar"
-                          ? "جارٍ الإرسال…"
-                          : "Submitting…"
+                        ? tr("جارٍ الإرسال…")
                         : L("submit_button")}
                     </button>
                   </div>
@@ -1161,7 +1129,7 @@ function DiscTradePage() {
           <section className="space-y-4">
             <h2 className="font-black text-lg text-foreground flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
-              {lang === "ar" ? "كيف تتم عملية المقايضة؟" : "How Trade-in Works"}
+              {tr("كيف تتم عملية المقايضة؟")}
             </h2>
             <div className="grid sm:grid-cols-4 gap-3.5">
               {[...(cfg.steps ?? [])]
@@ -1207,8 +1175,8 @@ function DiscTradePage() {
               </div>
             ) : (
               <div className="space-y-4">
-                {trades.map((tr: any) => {
-                  const normStatus = normalizeTradeStatus(tr.status) as TradeStatus;
+                {trades.map((trade: any) => {
+                  const normStatus = normalizeTradeStatus(trade.status) as TradeStatus;
                   const idx = FLOW.indexOf(normStatus);
                   const copy = statusCopy(cfg.status_content, normStatus, lang);
                   const terminal = normStatus === "rejected" || normStatus === "cancelled";
@@ -1226,18 +1194,18 @@ function DiscTradePage() {
                     };
                   });
                   // Approximate vs approved, never merged into one ambiguous figure.
-                  const pricing = readTradePricing(tr);
+                  const pricing = readTradePricing(trade);
                   const badgeStyle =
                     TRADE_STATUS_BADGE_STYLE[normStatus] || "bg-primary/10 text-primary";
 
                   return (
                     <article
-                      key={tr.id}
+                      key={trade.id}
                       className="rounded-3xl border border-border bg-card p-5 md:p-6 shadow-sm hover:border-primary/30 transition-colors space-y-4"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <h3 className="font-bold text-foreground text-base">{tr.game_name}</h3>
+                          <h3 className="font-bold text-foreground text-base">{trade.game_name}</h3>
                           <span
                             className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                               TRADE_PRICING_MODE_BADGE_STYLE[pricing.mode]
@@ -1246,7 +1214,7 @@ function DiscTradePage() {
                             {pricing.modeLabel}
                           </span>
                           <p className="text-xs text-muted-foreground mt-1">
-                            {new Date(tr.created_at).toLocaleDateString(
+                            {new Date(trade.created_at).toLocaleDateString(
                               lang === "ar" ? "ar-EG" : "en-US",
                               { year: "numeric", month: "short", day: "numeric" },
                             )}
@@ -1269,7 +1237,7 @@ function DiscTradePage() {
                       <div className="grid grid-cols-2 gap-3 rounded-2xl bg-muted/40 p-3">
                         <div>
                           <span className="block text-[11px] font-bold text-muted-foreground">
-                            {lang === "ar" ? "السعر التقريبي" : "Estimated price"}
+                            {tr("السعر التقريبي")}
                           </span>
                           <span
                             className={`text-sm font-black ${
@@ -1283,7 +1251,7 @@ function DiscTradePage() {
                         </div>
                         <div>
                           <span className="block text-[11px] font-bold text-muted-foreground">
-                            {lang === "ar" ? "السعر النهائي المعتمد" : "Approved price"}
+                            {tr("السعر النهائي المعتمد")}
                           </span>
                           <span
                             className={`text-sm font-black ${
@@ -1305,24 +1273,24 @@ function DiscTradePage() {
                         somebody their money is somewhere it is not, and
                         sending them to a wallet page that would not show it.
                       */}
-                      {tr.payout_credited === 1 &&
-                        (tr.payoutMethod === "cash" || tr.payout_type === "cash" ? (
+                      {trade.payout_credited === 1 &&
+                        (trade.payoutMethod === "cash" || trade.payout_type === "cash" ? (
                           <div className="flex items-center gap-1.5 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                             <Banknote className="w-4 h-4" />
-                            {lang === "ar"
-                              ? `اكتملت المقايضة. مبلغ ${Number(tr.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()} د.ع يُسلَّم نقداً حسب اختيارك.`
-                              : `Trade complete. ${Number(tr.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()} IQD is paid in cash, as you chose.`}
+                            {tr("اكتملت المقايضة. مبلغ")}{" "}
+                            {Number(trade.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()}{" "}
+                            {tr("د.ع يُسلَّم نقداً حسب اختيارك.")}
                           </div>
                         ) : (
                           <div className="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                             <span className="flex items-center gap-1.5">
                               <Wallet className="w-4 h-4" />
-                              {lang === "ar"
-                                ? `تم إيداع مبلغ المقايضة (${Number(tr.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()} د.ع) في محفظتك بنجاح!`
-                                : `Trade payout of ${Number(tr.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()} IQD credited to your wallet!`}
+                              {tr("تم إيداع مبلغ المقايضة")} (
+                              {Number(trade.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()}{" "}
+                              {tr("د.ع")}) {tr("في محفظتك بنجاح!")}
                             </span>
                             <a href="/wallet" className="underline hover:opacity-80">
-                              {lang === "ar" ? "عرض المحفظة" : "View Wallet"}
+                              {tr("عرض المحفظة")}
                             </a>
                           </div>
                         ))}
@@ -1337,12 +1305,12 @@ function DiscTradePage() {
                         </div>
                       )}
 
-                      {tr.admin_notes && (
+                      {trade.admin_notes && (
                         <p className="rounded-2xl bg-primary/5 border border-primary/15 p-3.5 text-xs text-foreground font-medium">
                           <strong className="block text-primary text-[11px] mb-0.5">
-                            {lang === "ar" ? "ملاحظات الإدارة:" : "Admin Notes:"}
+                            {tr("ملاحظات الإدارة:")}
                           </strong>
-                          {tr.admin_notes}
+                          {trade.admin_notes}
                         </p>
                       )}
 
@@ -1352,24 +1320,20 @@ function DiscTradePage() {
                           <button
                             type="button"
                             disabled={cancelTrade.isPending}
-                            onClick={() => cancelTrade.mutate(tr.id)}
+                            onClick={() => cancelTrade.mutate(trade.id)}
                             className="px-3.5 py-1.5 rounded-xl border border-border text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                           >
-                            {lang === "ar" ? "إلغاء الطلب" : "Cancel Request"}
+                            {tr("إلغاء الطلب")}
                           </button>
                           <button
                             type="button"
                             disabled={acceptOffer.isPending}
-                            onClick={() => acceptOffer.mutate(tr.id)}
+                            onClick={() => acceptOffer.mutate(trade.id)}
                             className="px-4 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-opacity shadow-sm"
                           >
                             {acceptOffer.isPending
-                              ? lang === "ar"
-                                ? "جارٍ القبول..."
-                                : "Accepting..."
-                              : lang === "ar"
-                                ? "قبول العرض وتسليم اللعبة"
-                                : "Accept Offer"}
+                              ? tr("جارٍ القبول...")
+                              : tr("قبول العرض وتسليم اللعبة")}
                           </button>
                         </div>
                       )}
@@ -1382,16 +1346,12 @@ function DiscTradePage() {
                           <button
                             type="button"
                             disabled={cancelTrade.isPending}
-                            onClick={() => cancelTrade.mutate(tr.id)}
+                            onClick={() => cancelTrade.mutate(trade.id)}
                             className="text-xs text-rose-500 hover:underline font-bold px-2 py-1"
                           >
                             {cancelTrade.isPending
-                              ? lang === "ar"
-                                ? "جارٍ الإلغاء..."
-                                : "Cancelling..."
-                              : lang === "ar"
-                                ? "إلغاء طلب المقايضة"
-                                : "Cancel Trade Request"}
+                              ? tr("جارٍ الإلغاء...")
+                              : tr("إلغاء طلب المقايضة")}
                           </button>
                         </div>
                       )}

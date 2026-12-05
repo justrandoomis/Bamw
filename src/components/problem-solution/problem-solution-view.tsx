@@ -19,6 +19,7 @@ import {
   type Problem,
   type ProblemImage,
 } from "@/lib/problems/types";
+import { tr } from "@/i18n";
 
 interface VisibleEntry {
   problem: Problem;
@@ -154,7 +155,7 @@ export function ProblemSolutionView({
                 <FeaturedProblems
                   problems={featured}
                   onJump={jumpTo}
-                  title="جرّب المشاكل الأكثر شيوعًا"
+                  title={tr("جرّب المشاكل الأكثر شيوعًا")}
                 />
               </>
             )
@@ -162,7 +163,7 @@ export function ProblemSolutionView({
             <FeaturedProblems
               problems={featured}
               onJump={jumpTo}
-              subtitle="اضغط على أي مشكلة للانتقال مباشرة إلى حلها."
+              subtitle={tr("اضغط على أي مشكلة للانتقال مباشرة إلى حلها.")}
             />
           )}
 
@@ -174,7 +175,7 @@ export function ProblemSolutionView({
 
         {/* ── Solutions ─────────────────────────────────────────────── */}
         <div className="mt-4">
-          <h2 className="sr-only">قائمة الحلول</h2>
+          <h2 className="sr-only">{tr("قائمة الحلول")}</h2>
 
           {visible.length === 0 ? (
             <Reveal className="py-14 text-center">
@@ -182,14 +183,14 @@ export function ProblemSolutionView({
                 🍌
               </span>
               <p className="mt-4 text-lg font-bold text-foreground">
-                ماكو مشاكل في هذه الفئة حاليًا
+                {tr("ماكو مشاكل في هذه الفئة حاليًا")}
               </p>
               <button
                 type="button"
                 onClick={() => setCategory("all")}
                 className="bn-btn bn-btn-ghost mt-4"
               >
-                اعرض كل المشاكل
+                {tr("اعرض كل المشاكل")}
               </button>
             </Reveal>
           ) : (

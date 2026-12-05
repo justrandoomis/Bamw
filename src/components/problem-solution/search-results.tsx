@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import type { SearchResult } from "@/lib/search/engine";
 import { highlight } from "@/lib/search/highlight";
 import { CATEGORY_MAP } from "@/lib/problems/types";
+import { tr } from "@/i18n";
 
 /**
  * Live result list. Rendered inline under the search bar — no navigation, no
@@ -29,7 +30,7 @@ export function SearchResults({
         <span aria-hidden className="ml-1.5">
           ✅
         </span>
-        وجدنا {results.length} {results.length === 1 ? "حلًا" : "حلول"} لمشكلتك
+        {tr("وجدنا")} {results.length} {results.length === 1 ? tr("حلًا") : tr("حلول")} {tr("لمشكلتك")}
       </h2>
 
       <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-3 p-0">
@@ -52,7 +53,7 @@ export function SearchResults({
                   {highlight(result.problem.title, result.matched)}
                 </span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">
-                  {CATEGORY_MAP[result.problem.category].label}
+                  {tr(CATEGORY_MAP[result.problem.category].label)}
                 </span>
               </span>
 
@@ -76,7 +77,7 @@ function MatchBadge({ percent }: { percent: number }) {
       }`}
     >
       <span className="ltr font-mono text-sm font-bold">{percent}%</span>
-      <span className="text-[0.65rem] leading-none">مطابقة</span>
+      <span className="text-[0.65rem] leading-none">{tr("مطابقة")}</span>
     </span>
   );
 }
