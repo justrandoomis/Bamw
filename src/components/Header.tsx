@@ -23,8 +23,20 @@ import FlowerMenu from "./FlowerMenu";
 import { cdnImage } from "@/lib/img";
 import NintendoCover from "@/components/NintendoCover";
 import { useSettingsStore } from "../store/useSettingsStore";
-import { catalogueIndex, searchProducts, warmCatalogueIndex } from "@/lib/search/products";
 import { LANG_COOKIE, THEME_COOKIE, langFromPhone, readCookie, writeCookie } from "../lib/prefs";
+
+/*
+  The search engine is its own chunk, fetched once the page is idle or the
+  box is touched — whichever comes first.
+
+  It is on every page (this header is), and with its Arabic name dictionary it
+  is the kind of code nobody needs to paint a page: in the first-load bundle
+  it was parsed by every visitor, most of whom never search. Kept in a module
+  variable so a new page's header does not fetch it again.
+*/
+type SearchEngine = typeof import("@/lib/search/products");
+let searchEngine: Promise<SearchEngine> | null = null;
+const loadSearchEngine = () => (searchEngine ??= import("@/lib/search/products"));
 
 export default function Header({
   currentView,
@@ -160,10 +172,33 @@ export default function Header({
     `warmCatalogueIndex` builds it in idle moments, a few milliseconds at a
     time, so the first tap does not wait for it.
   */
-  useEffect(() => warmCatalogueIndex(products as Record<string, unknown>[]), [products]);
+  const [engine, setEngine] = useState<SearchEngine | null>(null);
+  useEffect(() => {
+    if (!showSearch || engine) return;
+    let cancelled = false;
+    const start = () => {
+      void loadSearchEngine().then((loaded) => {
+        if (!cancelled) setEngine(() => loaded);
+      });
+    };
+    const idle = typeof window.requestIdleCallback === "function";
+    const handle = idle
+      ? window.requestIdleCallback(start, { timeout: 4000 })
+      : window.setTimeout(start, 1500);
+    return () => {
+      cancelled = true;
+      if (idle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+    };
+  }, [showSearch, engine]);
+  useEffect(
+    () => engine?.warmCatalogueIndex(products as Record<string, unknown>[]),
+    [engine, products],
+  );
   const searchIndex = useMemo(
-    () => (searchArmed ? catalogueIndex(products as Record<string, unknown>[]) : []),
-    [products, searchArmed],
+    () =>
+      engine && searchArmed ? engine.catalogueIndex(products as Record<string, unknown>[]) : [],
+    [engine, products, searchArmed],
   );
 
   /*
@@ -177,11 +212,30 @@ export default function Header({
   */
   const deferredQuery = useDeferredValue(searchQuery);
   const searchResults = useMemo(() => {
-    if (!deferredQuery.trim()) return [];
-    return searchProducts(searchIndex, deferredQuery, { limit: 6 }).map(
-      (row) => row.product as any,
-    );
-  }, [deferredQuery, searchIndex]);
+    if (!engine || !deferredQuery.trim()) return [];
+    return engine
+      .searchProducts(searchIndex, deferredQuery, { limit: 6 })
+      .map((row) => row.product as any);
+  }, [engine, deferredQuery, searchIndex]);
+
+  /*
+    «هل تقصد…» — an empty box is the one answer that never helps. When nothing
+    matches, the nearest query that does, and what it finds.
+  */
+  const suggestion = useMemo(() => {
+    if (!engine || !deferredQuery.trim() || searchResults.length > 0 || !searchIndex.length) {
+      return null;
+    }
+    return engine.suggestSearch(searchIndex, deferredQuery, { limit: 4 });
+  }, [engine, deferredQuery, searchIndex, searchResults.length]);
+  /* What the list shows, and what the arrow keys walk: the answers, or the suggestion's. */
+  const listed = useMemo(
+    () =>
+      searchResults.length > 0
+        ? searchResults
+        : (suggestion?.results.map((row) => row.product as any) ?? []),
+    [searchResults, suggestion],
+  );
 
   /* A highlight that outlived the list it pointed into would open the wrong game. */
   useEffect(() => setActiveIndex(-1), [searchQuery]);
@@ -208,21 +262,21 @@ export default function Header({
    */
   const onSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      if (searchResults.length === 0) return;
+      if (listed.length === 0) return;
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
       // Wraps through -1, so arrowing off either end returns to the typed text.
       setActiveIndex((current) => {
         const next = current + step;
-        if (next < -1) return searchResults.length - 1;
-        if (next >= searchResults.length) return -1;
+        if (next < -1) return listed.length - 1;
+        if (next >= listed.length) return -1;
         return next;
       });
       return;
     }
     if (event.key === "Enter") {
       event.preventDefault();
-      const active = activeIndex >= 0 ? searchResults[activeIndex] : undefined;
+      const active = activeIndex >= 0 ? listed[activeIndex] : undefined;
       if (active) openProduct(active);
       else showAllResults();
       return;
@@ -385,7 +439,7 @@ export default function Header({
                     enterKeyHint="search"
                     autoComplete="off"
                     role="combobox"
-                    aria-expanded={isSearchFocused && searchResults.length > 0}
+                    aria-expanded={isSearchFocused && listed.length > 0}
                     aria-controls={
                       isSearchFocused && searchQuery.trim() ? "header-search-results" : undefined
                     }
@@ -398,6 +452,9 @@ export default function Header({
                       setIsSearchFocused(true);
                       // Builds the index, once, the first time anyone means to search.
                       setSearchArmed(true);
+                      if (!engine) {
+                        void loadSearchEngine().then((loaded) => setEngine(() => loaded));
+                      }
                     }}
                     /* The delay lets a click on a result land before the list unmounts. */
                     onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
@@ -425,7 +482,25 @@ export default function Header({
                     role="listbox"
                     className="absolute top-full mt-2 left-0 right-0 bg-popover text-popover-foreground border border-border rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200 z-50"
                   >
-                    {searchResults.map((p, index) => (
+                    {searchResults.length === 0 && suggestion && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playSound("bumper_end", 0.6);
+                          setSearchQuery(suggestion.query);
+                          searchInputRef.current?.focus();
+                        }}
+                        className="w-full px-4 pt-3 pb-2 text-start text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
+                        dir={lang === "ar" || lang === "ku" ? "rtl" : "ltr"}
+                      >
+                        {t("هل تقصد")}{" "}
+                        <span className="text-foreground" dir="auto">
+                          «{suggestion.query}»
+                        </span>
+                        {lang === "ar" || lang === "ku" ? "؟" : "?"}
+                      </button>
+                    )}
+                    {listed.map((p, index) => (
                       <button
                         key={p.id}
                         id={`header-search-option-${index}`}
@@ -459,9 +534,9 @@ export default function Header({
                       </button>
                     ))}
 
-                    {searchResults.length === 0 ? (
+                    {listed.length === 0 ? (
                       <div className="p-4 text-center text-xs font-bold text-muted-foreground">
-                        {t("لا توجد نتائج")}
+                        {engine ? t("لا توجد نتائج") : t("جارٍ البحث...")}
                       </div>
                     ) : (
                       <button

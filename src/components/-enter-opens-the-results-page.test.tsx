@@ -9,7 +9,7 @@
  * nothing: there was no results page to go to, so the five rows the dropdown
  * could hold were the entire search.
  */
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const navigate = vi.fn();
@@ -89,10 +89,17 @@ function renderHeader() {
 }
 
 const box = () => screen.getByRole("combobox");
-/* The list only exists while the box has focus, which a change event does not give it. */
-const type = (value: string) => {
+/*
+  The list only exists while the box has focus, which a change event does not
+  give it. The search engine is fetched as its own chunk on first focus, so the
+  list says «جارٍ البحث...» for a moment before it answers.
+*/
+const type = async (value: string) => {
   fireEvent.focus(box());
   fireEvent.change(box(), { target: { value } });
+  if (value.trim()) {
+    await waitFor(() => expect(screen.queryByText("جارٍ البحث...")).toBeNull());
+  }
 };
 const options = () => screen.queryAllByRole("option");
 
@@ -103,39 +110,39 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("typing in the header", () => {
-  it("finds a game by its Arabic name", () => {
+  it("finds a game by its Arabic name", async () => {
     renderHeader();
-    type("زيلدا");
+    await type("زيلدا");
     expect(options()).toHaveLength(1);
     expect(options()[0]?.textContent).toContain("Tears of the Kingdom");
   });
 
-  it("shows the Arabic name under the English one", () => {
+  it("shows the Arabic name under the English one", async () => {
     renderHeader();
-    type("ماريو كارت");
+    await type("ماريو كارت");
     expect(options()[0]?.textContent).toContain("ماريو كارت ٨ ديلوكس");
   });
 
-  it("forgives a typo in the English name", () => {
+  it("forgives a typo in the English name", async () => {
     renderHeader();
-    type("mairo kart");
+    await type("mairo kart");
     expect(options()[0]?.textContent).toContain("Mario Kart 8 Deluxe");
   });
 
-  it("does not offer a product the storefront is not selling", () => {
+  it("does not offer a product the storefront is not selling", async () => {
     renderHeader();
-    type("زيلدا");
+    await type("زيلدا");
     expect(screen.queryByText(/Zelda Prototype/)).toBeNull();
   });
 
-  it("says so plainly when nothing matches", () => {
+  it("says so plainly when nothing matches", async () => {
     renderHeader();
-    type("غسالة");
+    await type("غسالة");
     expect(options()).toHaveLength(0);
     expect(screen.getByText("لا توجد نتائج")).toBeTruthy();
   });
 
-  it("offers nothing at all before a word is typed", () => {
+  it("offers nothing at all before a word is typed", async () => {
     renderHeader();
     fireEvent.focus(box());
     expect(screen.queryByRole("listbox")).toBeNull();
@@ -143,29 +150,29 @@ describe("typing in the header", () => {
 });
 
 describe("Enter", () => {
-  it("opens the results page for what was typed", () => {
+  it("opens the results page for what was typed", async () => {
     renderHeader();
-    type("ماريو");
+    await type("ماريو");
     fireEvent.keyDown(box(), { key: "Enter" });
     expect(navigate).toHaveBeenCalledWith({ to: "/search", search: { q: "ماريو" } });
   });
 
-  it("trims what it puts in the URL", () => {
+  it("trims what it puts in the URL", async () => {
     renderHeader();
-    type("  ماريو  ");
+    await type("  ماريو  ");
     fireEvent.keyDown(box(), { key: "Enter" });
     expect(navigate).toHaveBeenCalledWith({ to: "/search", search: { q: "ماريو" } });
   });
 
-  it("does nothing on an empty box", () => {
+  it("does nothing on an empty box", async () => {
     renderHeader();
     fireEvent.keyDown(box(), { key: "Enter" });
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it("opens the highlighted game instead, once the customer has arrowed to one", () => {
+  it("opens the highlighted game instead, once the customer has arrowed to one", async () => {
     renderHeader();
-    type("ماريو");
+    await type("ماريو");
     fireEvent.keyDown(box(), { key: "ArrowDown" });
     fireEvent.keyDown(box(), { key: "Enter" });
     expect(onNavigate).toHaveBeenCalledWith("product/p2");
@@ -174,9 +181,9 @@ describe("Enter", () => {
 });
 
 describe("the arrow keys", () => {
-  it("walk down the list", () => {
+  it("walk down the list", async () => {
     renderHeader();
-    type("ماريو");
+    await type("ماريو");
     expect(options()).toHaveLength(2);
     fireEvent.keyDown(box(), { key: "ArrowDown" });
     expect(options()[0]?.getAttribute("aria-selected")).toBe("true");
@@ -184,43 +191,61 @@ describe("the arrow keys", () => {
     expect(options()[1]?.getAttribute("aria-selected")).toBe("true");
   });
 
-  it("come back to the typed text after the last row", () => {
+  it("come back to the typed text after the last row", async () => {
     renderHeader();
-    type("ماريو");
+    await type("ماريو");
     fireEvent.keyDown(box(), { key: "ArrowDown" });
     fireEvent.keyDown(box(), { key: "ArrowDown" });
     fireEvent.keyDown(box(), { key: "ArrowDown" });
     expect(options().some((o) => o.getAttribute("aria-selected") === "true")).toBe(false);
   });
 
-  it("go up from the typed text to the last row", () => {
+  it("go up from the typed text to the last row", async () => {
     renderHeader();
-    type("ماريو");
+    await type("ماريو");
     fireEvent.keyDown(box(), { key: "ArrowUp" });
     expect(options()[1]?.getAttribute("aria-selected")).toBe("true");
   });
 
-  it("drop the highlight when the query changes under it", () => {
+  it("drop the highlight when the query changes under it", async () => {
     renderHeader();
-    type("ماريو");
+    await type("ماريو");
     fireEvent.keyDown(box(), { key: "ArrowDown" });
-    type("زيلدا");
+    await type("زيلدا");
     expect(options().some((o) => o.getAttribute("aria-selected") === "true")).toBe(false);
   });
 });
 
 describe("the rest of the list", () => {
-  it("offers to show every result on its own page", () => {
+  it("offers to show every result on its own page", async () => {
     renderHeader();
-    type("ماريو");
+    await type("ماريو");
     fireEvent.click(screen.getByText("عرض كل النتائج"));
     expect(navigate).toHaveBeenCalledWith({ to: "/search", search: { q: "ماريو" } });
   });
 
-  it("opens a game when its row is clicked", () => {
+  it("opens a game when its row is clicked", async () => {
     renderHeader();
-    type("زيلدا");
+    await type("زيلدا");
     fireEvent.click(options()[0]!);
     expect(onNavigate).toHaveBeenCalledWith("product/p1");
+  });
+});
+
+describe("when nothing matches", () => {
+  it("offers the nearest game instead of an empty box", async () => {
+    renderHeader();
+    // «zeld» is nearly Zelda; «qqqqq» is nothing — too little to answer, enough to suggest.
+    await type("zeld qqqqq");
+    expect(screen.getByText(/هل تقصد/)).toBeTruthy();
+    expect(options()[0]?.textContent).toContain("Tears of the Kingdom");
+  });
+
+  it("and takes the suggestion when it is tapped", async () => {
+    renderHeader();
+    await type("zeld qqqqq");
+    fireEvent.click(screen.getByText(/هل تقصد/));
+    // The half-typed word, finished; the word that matched nothing, left out.
+    expect((box() as HTMLInputElement).value).toBe("zelda");
   });
 });

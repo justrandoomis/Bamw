@@ -438,7 +438,21 @@ const STOP_WORDS = new Set([
   "سويتش",
   "سويج",
   "سوتش",
+  "edition",
+  "part",
 ]);
+
+/**
+ * A fuller dictionary than `ARABIC_TITLE_WORDS`, passed in by a caller that
+ * can import one (the API passes src/lib/search/names.ts). This module stays
+ * import-free for the loader; without it the table above is used alone.
+ *
+ * Given a word, or two or three typed words run together, folded: the English
+ * words it stands for, or `undefined`. Abbreviations count — «botw» is
+ * «breath of the wild».
+ */
+export type GameWordTranslator = (folded: string, run?: boolean) => string | undefined;
+/* An empty string from it means "a word, but not one a title needs": «اريد», «سعر». */
 
 const ARABIC_LETTER = /[؀-ۿ]/;
 
@@ -450,17 +464,42 @@ const ARABIC_LETTER = /[؀-ۿ]/;
  * finds Zelda — and kept when it does not, so «غسالة» finds nothing rather
  * than everything.
  */
-export function queryTokens(raw: unknown): string[] {
+export function queryTokens(raw: unknown, translate?: GameWordTranslator): string[] {
   const words = foldTitle(String(raw ?? "").slice(0, GAMES_DB_MAX_QUERY_LENGTH))
     .split(" ")
     .filter(Boolean);
   const known: string[] = [];
   const unknownArabic: string[] = [];
-  for (const word of words) {
+  const addEnglish = (english: string) => {
+    for (const part of foldTitle(english).split(" ")) {
+      if (part && !STOP_WORDS.has(part)) known.push(part);
+    }
+  };
+  for (let i = 0; i < words.length; ) {
+    /*
+      Two or three words that name one thing — «ماين كرافت», «كول اوف ديوتي»,
+      «fc 26» — before the words one at a time.
+    */
+    let used = 0;
+    if (translate) {
+      for (let n = Math.min(3, words.length - i); n >= 2 && !used; n -= 1) {
+        const english = translate(words.slice(i, i + n).join(""), true);
+        if (english) {
+          addEnglish(english);
+          used = n;
+        }
+      }
+    }
+    if (used) {
+      i += used;
+      continue;
+    }
+    const word = words[i]!;
+    i += 1;
     if (STOP_WORDS.has(word)) continue;
     const bare = word.replace(/^ال(?=.{3,})/, "");
-    const english = ARABIC_TITLE_WORDS[word] ?? ARABIC_TITLE_WORDS[bare];
-    if (english) known.push(english);
+    const english = ARABIC_TITLE_WORDS[word] ?? ARABIC_TITLE_WORDS[bare] ?? translate?.(word);
+    if (english !== undefined) addEnglish(english);
     else if (ARABIC_LETTER.test(word)) unknownArabic.push(word);
     else known.push(word);
   }
@@ -505,7 +544,10 @@ function read(input: SearchInput, key: string): string {
 }
 
 /** A request's filters, validated: anything unrecognised falls back to the default. */
-export function parseGamesDbQuery(input: SearchInput): GamesDbQuery {
+export function parseGamesDbQuery(
+  input: SearchInput,
+  translate?: GameWordTranslator,
+): GamesDbQuery {
   const q = read(input, "q").replace(/\s+/g, " ").trim().slice(0, GAMES_DB_MAX_QUERY_LENGTH);
   const platformRaw = read(input, "platform");
   const platform: GamesDbPlatformFilter =
@@ -520,7 +562,7 @@ export function parseGamesDbQuery(input: SearchInput): GamesDbQuery {
   const shopGenreRaw = read(input, "shopGenre").trim().toLowerCase();
   const shopGenre = /^[a-z][a-z_]{1,23}$/.test(shopGenreRaw) ? shopGenreRaw : "";
   const shop = read(input, "shop") === "exclude" ? "exclude" : "";
-  return { q, tokens: queryTokens(q), platform, genre, shopGenre, shop, page, sort };
+  return { q, tokens: queryTokens(q, translate), platform, genre, shopGenre, shop, page, sort };
 }
 
 /**
