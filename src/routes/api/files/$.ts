@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { avifOriginalOfCopy, STORED_IMAGE_ACCEPT } from "@/lib/avifCopy";
+import { avifOriginalOfCopy, PRIVATE_FILE_FOLDER, STORED_IMAGE_ACCEPT } from "@/lib/avifCopy";
 import { isServableFilePath } from "@/lib/file-paths";
 import { guard } from "@/lib/http.server";
 import { readBinaryStream, readBinary, readBinaryRange } from "@/lib/storage.server";
@@ -136,6 +136,15 @@ export const Route = createFileRoute("/api/files/$")({
               once it is written.
             */
             const avifOriginal = isPrivateFolder ? null : avifOriginalOfCopy(path);
+            /*
+              The sign-in check above ran on the path as asked (`avif-webp/…`).
+              The file about to be read is another path, so it is checked
+              again: a private folder is never served through a copy path.
+              avifOriginalOfCopy already refuses one; this is the second lock.
+            */
+            if (avifOriginal && PRIVATE_FILE_FOLDER.test(avifOriginal)) {
+              return new Response("Not found", { status: 404 });
+            }
             if (avifOriginal) {
               const original: any = await readBinaryStream(`files/${avifOriginal}`);
               const body = original?.stream ?? original?.bytes;

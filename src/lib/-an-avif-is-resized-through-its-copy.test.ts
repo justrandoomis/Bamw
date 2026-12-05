@@ -62,6 +62,39 @@ describe("the copy path", () => {
   });
 });
 
+describe("a private file is never reachable through a copy path", () => {
+  const PRIVATE = ["chat/thr_x", "wallets/usr_x", "uploads/usr_x", "orders/usr_x", "support/usr_x", "receipts/usr_x", "documents/usr_x"];
+
+  it("has no copy path at all", () => {
+    for (const folder of PRIVATE) {
+      expect(avifWebpCopyPath(`${folder}/a.avif`)).toBeNull();
+      expect(avifWebpCopyPath(`/api/files/${folder}/a.avif`)).toBeNull();
+      expect(avifWebpCopyPath(`files/${folder}/a.avif`)).toBeNull();
+    }
+  });
+
+  it("is not what a copy path leads back to", () => {
+    for (const folder of PRIVATE) expect(avifOriginalOfCopy(`avif-webp/${folder}/a.webp`)).toBeNull();
+    // Nor through a public-looking folder that is not one of the catalogue's.
+    expect(avifOriginalOfCopy("avif-webp/avatars/usr_x/a.webp")).toBeNull();
+    expect(avifOriginalOfCopy("avif-webp/products/prd_1/a.webp")).toBe("products/prd_1/a.avif");
+  });
+
+  it("is checked again by the route on the file it is about to read", () => {
+    const route = source("src/routes/api/files/$.ts");
+    expect(route).toContain("PRIVATE_FILE_FOLDER.test(avifOriginal)");
+    expect(route.indexOf("PRIVATE_FILE_FOLDER.test(avifOriginal)")).toBeLessThan(
+      route.indexOf("readBinaryStream(`files/${avifOriginal}`)"),
+    );
+  });
+
+  it("is never handed to the resizer as a copy", () => {
+    vi.stubEnv("PROD", true);
+    expect(cdnImage("/api/files/chat/thr_1/a.avif", { width: 480 })).not.toContain("avif-webp");
+    expect(cdnImage("/api/files/wallets/usr_1/a.avif", { width: 480 })).not.toContain("/cdn-cgi/");
+  });
+});
+
 describe("the page", () => {
   it("hands the resizer the copy, never the AVIF", () => {
     vi.stubEnv("PROD", true);

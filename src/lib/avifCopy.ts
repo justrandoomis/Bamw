@@ -44,15 +44,32 @@
 
 const COPY_FOLDER = "avif-webp/";
 const PREFIXES = ["/api/files/", "files/", ""] as const;
-const AVIF_NAME = /^((?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.avif$/i;
-const COPY_PATH = /^avif-webp\/((?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.webp$/i;
+/*
+  Public catalogue folders ONLY. `/api/files` answers a copy path that has no
+  copy with the AVIF it stands for, so a copy path for a private folder
+  (`avif-webp/chat/…`, `avif-webp/wallets/…`) would read a member's file past
+  the sign-in check, which looks at the path as asked. Every AVIF the catalogue
+  holds is under `products/` (2026-12-05).
+*/
+const PUBLIC_MEDIA = "(?:products|covers|cartridges|images)";
+const AVIF_NAME = new RegExp(
+  `^(${PUBLIC_MEDIA}\/(?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.avif$`,
+  "i",
+);
+const COPY_PATH = new RegExp(
+  `^avif-webp\/(${PUBLIC_MEDIA}\/(?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.webp$`,
+  "i",
+);
+/** The same private folders `/api/files` asks a sign-in for. */
+export const PRIVATE_FILE_FOLDER = /^(chat|uploads|wallets|orders|support|receipts|documents)\//i;
 
 /**
  * Where the WebP copy of an AVIF lives, in the same form as `path`:
  * `/api/files/products/p/b.avif` → `/api/files/avif-webp/products/p/b.webp`,
  * `files/products/p/b.avif` (an R2 key) → `files/avif-webp/products/p/b.webp`,
  * `products/p/b.avif` (the file route's path) → `avif-webp/products/p/b.webp`.
- * Anything that is not an AVIF, or is already a copy, → null.
+ * Anything that is not an AVIF in a public catalogue folder, or is already a
+ * copy, → null.
  */
 export function avifWebpCopyPath(path: string): string | null {
   for (const prefix of PREFIXES) {
@@ -68,12 +85,14 @@ export function avifWebpCopyPath(path: string): string | null {
 
 /**
  * The reverse, for the file route's own path form: `avif-webp/products/p/b.webp`
- * → `products/p/b.avif`; null when `path` is not a copy path.
+ * → `products/p/b.avif`; null when `path` is not a copy path of a public
+ * catalogue folder.
  */
 export function avifOriginalOfCopy(path: string): string | null {
   const match = COPY_PATH.exec(path);
   if (!match) return null;
-  return `${match[1]}${match[2]}.avif`;
+  const original = `${match[1]}${match[2]}.avif`;
+  return PRIVATE_FILE_FOLDER.test(original) ? null : original;
 }
 
 /**
