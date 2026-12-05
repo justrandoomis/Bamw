@@ -8,12 +8,8 @@
  * glance, not two screens. The publish checklist runs the server's own
  * `checkPublishable`, so it says exactly what the save will refuse.
  */
-import { useState } from "react";
 import { AlertTriangle, CheckCircle2, ExternalLink, Eye, EyeOff, ImageOff } from "lucide-react";
-import { NotSquareBadge, SquareImage } from "@/components/SquareCover";
 import { cdnImage } from "@/lib/img";
-import { getNintendoMedia } from "@/lib/nintendoImages";
-import type { SquareFraming } from "@/lib/squareCover";
 import { checkPublishable } from "@/lib/publishGate";
 import { cn } from "@/lib/utils";
 import { fmtIqd, Toggle } from "./ui";
@@ -51,15 +47,6 @@ export function EditorSummary({
   onGoTo: (tab: string) => void;
 }) {
   const cover = pickCover(form);
-  /*
-    A game's face in the shop is its square card picture — every card and the
-    top of the game page draw it — so that is the picture shown here, in the
-    same square frame, with a warning when it is not square. A game without
-    one keeps the box cover it showed before.
-  */
-  const squareCard = isGame ? getNintendoMedia(form, "square-card") : null;
-  const squareUrl = squareCard && !squareCard.isPlaceholder ? squareCard.url : "";
-  const [framing, setFraming] = useState<SquareFraming | null>(null);
   const price = Number(form.price) || 0;
   const original = Number(form.originalPrice) || 0;
   const cost = Number(form.cost) || 0;
@@ -74,36 +61,20 @@ export function EditorSummary({
     <aside className="space-y-3 lg:sticky lg:top-24">
       <div className="overflow-hidden rounded-2xl border border-border bg-card">
         <div className="flex gap-3 p-3">
-          {squareUrl ? (
-            <button
-              type="button"
-              onClick={() => onGoTo("media")}
-              className="relative w-20 shrink-0 self-start overflow-hidden rounded-xl bg-muted"
-              title="الصور"
-            >
-              <SquareImage
-                src={cdnImage(squareUrl, { width: 360, trim: true })}
-                loading="eager"
-                className="w-full"
-                onFramingChange={setFraming}
-              />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onGoTo("media")}
-              className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-xl bg-muted"
-              title="الصور"
-            >
-              {cover ? (
-                <img src={cdnImage(cover)} alt="" className="h-full w-full object-cover" />
-              ) : (
-                <span className="flex h-full w-full items-center justify-center text-muted-foreground">
-                  <ImageOff className="h-5 w-5" />
-                </span>
-              )}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => onGoTo("media")}
+            className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-xl bg-muted"
+            title="الصور"
+          >
+            {cover ? (
+              <img src={cdnImage(cover)} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <span className="flex h-full w-full items-center justify-center text-muted-foreground">
+                <ImageOff className="h-5 w-5" />
+              </span>
+            )}
+          </button>
           <div className="min-w-0 flex-1">
             <p className="line-clamp-2 text-sm font-bold leading-snug text-foreground" dir="auto">
               {title || <span className="text-muted-foreground">بدون اسم</span>}
@@ -116,11 +87,6 @@ export function EditorSummary({
                 <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:text-red-400">
                   {PLATFORM_LABEL[form.platform] || form.platform}
                 </span>
-              ) : null}
-              {squareUrl && framing === "fit" ? (
-                <button type="button" onClick={() => onGoTo("media")} title="الصور">
-                  <NotSquareBadge />
-                </button>
               ) : null}
             </div>
             {!isNew && form.id ? (

@@ -1,13 +1,10 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, Copy, ImageOff, Loader2, Search } from "lucide-react";
 import { copySilently } from "./inbox/SupplierNameCopy";
 import { toast } from "sonner";
 
-import { NotSquareBadge, SquareImage } from "@/components/SquareCover";
 import { api } from "@/lib/api";
-import { cdnImage } from "@/lib/img";
-import type { SquareFraming } from "@/lib/squareCover";
 import { ImageUploadField } from "./ImageUploadField";
 
 /**
@@ -47,47 +44,18 @@ export function googleImagesUrl(title: string): string {
   return `https://www.google.com/search?udm=2&tbm=isch&q=${encodeURIComponent(query)}`;
 }
 
-type QueueMode = "missing" | "not-square";
-
-/** How many games the «not square» list measures per page. */
-const NOT_SQUARE_PAGE = 300;
-
 export default function MissingSquareImagesView() {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
-  /*
-    «صور ليست مربعة» — the second list on the same screen: games that have a
-    square card picture which is not actually square (a 16:9 banner, a tall
-    box shot). Nothing stores a picture's shape, so the server hands over the
-    pictures and each one is measured here as it loads, the way the shop's own
-    frame measures it; the square ones drop out of the list.
-  */
-  const [mode, setMode] = useState<QueueMode>("missing");
-  const [offset, setOffset] = useState(0);
-  const [measured, setMeasured] = useState<Record<string, SquareFraming>>({});
-  const notSquareMode = mode === "not-square";
 
   const { data, isLoading } = useQuery({
-    queryKey: ["missing-square-images", mode, search, notSquareMode ? offset : 0],
+    queryKey: ["missing-square-images", search],
     queryFn: () =>
-      api.fetch<{
-        total: number;
-        matched?: number;
-        shown: number;
-        products: QueueRow[];
-      }>(
-        notSquareMode
-          ? `/api/admin/missing-square-images?mode=not-square&limit=${NOT_SQUARE_PAGE}&offset=${offset}${search ? `&q=${encodeURIComponent(search)}` : ""}`
-          : `/api/admin/missing-square-images?limit=200${search ? `&q=${encodeURIComponent(search)}` : ""}`,
+      api.fetch<{ total: number; shown: number; products: QueueRow[] }>(
+        `/api/admin/missing-square-images?limit=200${search ? `&q=${encodeURIComponent(search)}` : ""}`,
       ),
   });
-
-  /* Keyed by product AND picture, so a replaced picture is measured afresh. */
-  const remember = useCallback((key: string, framing: SquareFraming | null) => {
-    if (!framing) return;
-    setMeasured((current) => (current[key] === framing ? current : { ...current, [key]: framing }));
-  }, []);
 
   const save = useMutation({
     mutationFn: (input: { productId: string; imageUrl: string }) =>
@@ -96,7 +64,7 @@ export default function MissingSquareImagesView() {
         body: JSON.stringify(input),
       }),
     onSuccess: (_result, input) => {
-      toast.success(notSquareMode ? "تم استبدال الصورة" : "تمت إضافة الصورة المربعة");
+      toast.success("تمت إضافة الصورة المربعة");
       setDrafts((current) => {
         const next = { ...current };
         delete next[input.productId];
@@ -129,19 +97,7 @@ export default function MissingSquareImagesView() {
     toast.success("تم نسخ اسم اللعبة");
   };
 
-  const allRows = data?.products ?? [];
-  const keyOf = (row: QueueRow) => `${row.id}|${row.currentImage ?? ""}`;
-  /* In the «not square» list a row leaves once its picture measures square. */
-  const rows = notSquareMode
-    ? allRows.filter((row) => measured[keyOf(row)] !== "fill")
-    : allRows;
-  const checked = notSquareMode
-    ? allRows.filter((row) => measured[keyOf(row)] !== undefined).length
-    : 0;
-  const notSquareFound = notSquareMode
-    ? allRows.filter((row) => measured[keyOf(row)] === "fit").length
-    : 0;
-  const matched = data?.matched ?? data?.total ?? 0;
+  const rows = data?.products ?? [];
 
   return (
     <div className="space-y-4" dir="rtl">
@@ -150,55 +106,22 @@ export default function MissingSquareImagesView() {
           <ImageOff className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-bold text-foreground">
-            {notSquareMode ? "صور ليست مربعة" : "ألعاب بلا صورة مربعة"}
-          </h2>
+          <h2 className="text-sm font-bold text-foreground">ألعاب بلا صورة مربعة</h2>
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            {notSquareMode
-              ? "صورة اللعبة تظهر داخل مربع في البطاقات وصفحة اللعبة. هذه الصور ليست مربعة — تظهر كاملة فوق خلفية ضبابية، والأفضل استبدالها بصورة مربعة."
-              : "الصورة المربعة هي التي تظهر على الكارتلج وفي أشرطة الألعاب. أضفها هنا فقط — لا شيء آخر مطلوب."}
+            الصورة المربعة هي التي تظهر على الكارتلج وفي أشرطة الألعاب. أضفها هنا فقط — لا شيء آخر
+            مطلوب.
           </p>
         </div>
         <span className="rounded-xl border border-border bg-background px-3 py-2 text-xs font-bold text-foreground">
-          {notSquareMode ? `${notSquareFound} من ${checked} فُحصت` : `${data?.total ?? 0} لعبة`}
+          {data?.total ?? 0} لعبة
         </span>
       </header>
-
-      <div role="tablist" className="flex gap-1.5">
-        {(
-          [
-            ["missing", "بلا صورة مربعة"],
-            ["not-square", "صور ليست مربعة"],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={mode === id}
-            onClick={() => {
-              setMode(id);
-              setOffset(0);
-            }}
-            className={`min-h-11 rounded-xl px-3 text-xs font-bold transition-colors ${
-              mode === id
-                ? "bg-foreground text-background"
-                : "border border-border bg-card text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
 
       <div className="relative">
         <Search className="absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <input
           value={search}
-          onChange={(event) => {
-            setSearch(event.target.value);
-            setOffset(0);
-          }}
+          onChange={(event) => setSearch(event.target.value)}
           placeholder="ابحث عن لعبة بالاسم..."
           className="w-full rounded-xl border border-border bg-card px-3 py-2.5 pe-9 text-[16px] text-start outline-none sm:text-xs"
         />
@@ -208,7 +131,7 @@ export default function MissingSquareImagesView() {
         <div className="flex h-40 items-center justify-center text-muted-foreground">
           <Loader2 className="h-5 w-5 animate-spin" />
         </div>
-      ) : allRows.length === 0 ? (
+      ) : rows.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-10 text-center">
           <CheckCircle2 className="h-8 w-8 text-emerald-500" />
           <p className="text-xs font-bold text-foreground">
@@ -217,22 +140,7 @@ export default function MissingSquareImagesView() {
         </div>
       ) : (
         <>
-          {notSquareMode && rows.length === 0 ? (
-            /* Every picture on this page measured square; the pager below moves on. */
-            <div className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-10 text-center">
-              <CheckCircle2 className="h-8 w-8 text-emerald-500" />
-              <p className="text-xs font-bold text-foreground">كل الصور في هذه الصفحة مربعة</p>
-            </div>
-          ) : null}
-          {notSquareMode ? (
-            <p className="text-[11px] font-bold text-muted-foreground">
-              تُفحص الصور عند ظهورها — مرّر للأسفل لفحص المزيد. الصفحة{" "}
-              <span dir="ltr">
-                {offset + 1}–{offset + allRows.length}
-              </span>{" "}
-              من {matched}.
-            </p>
-          ) : data && data.total > data.shown ? (
+          {data && data.total > data.shown ? (
             /*
               Said rather than hidden. A list capped at 200 that does not admit
               it is a list the admin will believe they finished.
@@ -252,15 +160,7 @@ export default function MissingSquareImagesView() {
                   className="space-y-2.5 rounded-2xl border border-border bg-card p-3.5"
                 >
                   <div className="flex items-start gap-3">
-                    {notSquareMode && row.currentImage ? (
-                      /* The shop's own square frame, measured as it loads. */
-                      <SquareImage
-                        src={cdnImage(row.currentImage, { width: 360, trim: true })}
-                        loading="lazy"
-                        className="w-16 shrink-0 rounded-xl bg-muted"
-                        onFramingChange={(framing) => remember(keyOf(row), framing)}
-                      />
-                    ) : row.currentImage ? (
+                    {row.currentImage ? (
                       <img
                         src={row.currentImage}
                         alt=""
@@ -289,7 +189,6 @@ export default function MissingSquareImagesView() {
                         <p className="font-mono text-[10px] text-muted-foreground">
                           {row.price.toLocaleString()} د.ع{row.hidden ? " • مخفي" : ""}
                         </p>
-                        {notSquareMode && measured[keyOf(row)] === "fit" ? <NotSquareBadge /> : null}
                         {/*
                           A real link, not a scripted `window.open`: the admin
                           can long-press it, and `noopener` keeps the new tab
@@ -309,9 +208,6 @@ export default function MissingSquareImagesView() {
                     </div>
                   </div>
 
-                  {/* In the «not square» list, the replace form only once the picture is known not to be. */}
-                  {notSquareMode && measured[keyOf(row)] !== "fit" ? null : (
-                  <>
                   <ImageUploadField
                     productId={row.id}
                     imageType="nintendo_card_image"
@@ -320,7 +216,6 @@ export default function MissingSquareImagesView() {
                     onChange={(url) => setDrafts((current) => ({ ...current, [row.id]: url }))}
                     folder="covers"
                     aspect="square"
-                    warnIfNotSquare
                     helperText="صورة مربعة تقريباً — هي ما يظهر داخل الكارتلج."
                   />
 
@@ -337,33 +232,10 @@ export default function MissingSquareImagesView() {
                     )}
                     حفظ الصورة
                   </button>
-                  </>
-                  )}
                 </article>
               );
             })}
           </div>
-
-          {notSquareMode && (offset > 0 || offset + allRows.length < matched) ? (
-            <div className="flex items-center justify-between gap-3">
-              <button
-                type="button"
-                disabled={offset === 0}
-                onClick={() => setOffset((current) => Math.max(0, current - NOT_SQUARE_PAGE))}
-                className="min-h-11 rounded-xl border border-border bg-card px-4 text-xs font-bold text-foreground disabled:opacity-40"
-              >
-                السابق
-              </button>
-              <button
-                type="button"
-                disabled={offset + allRows.length >= matched}
-                onClick={() => setOffset((current) => current + NOT_SQUARE_PAGE)}
-                className="min-h-11 rounded-xl border border-border bg-card px-4 text-xs font-bold text-foreground disabled:opacity-40"
-              >
-                التالي
-              </button>
-            </div>
-          ) : null}
         </>
       )}
     </div>

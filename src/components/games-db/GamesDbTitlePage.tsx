@@ -52,7 +52,6 @@ import {
   playersLabel,
   productIdFromPath,
 } from "./gamesDbFormat";
-import { SquareImage } from "@/components/SquareCover";
 
 /** The same fade the game page's hero uses: the art itself masked, never a band of page colour over it. */
 const WASH_MASK = {
@@ -218,23 +217,12 @@ export default function GamesDbTitlePage({ slug }: { slug: string }) {
                 {/* The art in a frame of clay; a hairline inside keeps bright art's edge. */}
                 <div className="rounded-[30px] border border-[var(--clay-rim)] bg-card p-1.5 shadow-xl">
                   <div className="relative overflow-hidden rounded-[24px] bg-muted/40">
-                    {art.square ? (
-                      /* The "square" art is Nintendo's, and a few of those are not square. */
-                      <SquareImage
-                        src={art.src}
-                        alt={title.title}
-                        loading="eager"
-                        fetchPriority="high"
-                        className="w-full"
-                      />
-                    ) : (
-                      <img
-                        src={art.src}
-                        alt={title.title}
-                        fetchPriority="high"
-                        className="block h-auto w-full"
-                      />
-                    )}
+                    <img
+                      src={art.src}
+                      alt={title.title}
+                      fetchPriority="high"
+                      className={art.square ? "block aspect-square w-full object-cover" : "block h-auto w-full"}
+                    />
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]"

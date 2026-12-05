@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { SquareImage } from "@/components/SquareCover";
 import { tr, useTranslation } from "@/i18n";
 import { playSound } from "@/utils/audio";
 
@@ -55,21 +54,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
       {/* The picture in a frame of clay, its controls small clay buttons over it. */}
       <div className="rounded-[30px] border border-[var(--clay-rim)] bg-card p-1.5 shadow-xl">
         <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-muted/40">
-          {current && active === 0 ? (
-            /*
-              The lead picture is the product's cover, and its frame is square:
-              a square cover fills it, any other shape is shown whole over its
-              own blur instead of floating in grey bars. The rest of the
-              gallery (wide screenshots) stays `contain`, as it was.
-            */
-            <SquareImage
-              src={current}
-              alt={alt}
-              loading="eager"
-              className="h-full w-full"
-              onError={() => setBroken((prev) => new Set(prev).add(active))}
-            />
-          ) : current ? (
+          {current ? (
             <img
               src={current}
               alt={alt}

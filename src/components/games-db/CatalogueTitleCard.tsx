@@ -2,7 +2,6 @@ import { memo } from "react";
 import { Link } from "@tanstack/react-router";
 import { MessageSquarePlus } from "lucide-react";
 
-import { SquareImage } from "@/components/SquareCover";
 import { useI18n } from "@/i18n";
 import type { GamesDbListItem } from "@/lib/games-db";
 import { cdnImage } from "@/lib/img";
@@ -26,15 +25,14 @@ function CatalogueTitleCardBase({ item }: { item: GamesDbListItem }) {
     <>
       <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-muted/40 sm:rounded-[17px]">
         {item.image ? (
-          /* Square art fills the window; a banner or box shot is shown whole over its blur. */
-          <SquareImage
+          <img
             src={cdnImage(item.image, { width: 360 })}
             srcSet={[240, 360, 500].map((w) => `${cdnImage(item.image, { width: w })} ${w}w`).join(", ")}
             sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 20vw, (min-width: 640px) 25vw, 33vw"
             alt={item.title}
             loading="lazy"
-            className="h-full w-full"
-            imgClassName="transition-transform duration-500 ease-[var(--clay-ease)] group-hover:scale-[1.04]"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 ease-[var(--clay-ease)] group-hover:scale-[1.04]"
           />
         ) : (
           <span className="flex h-full w-full items-center justify-center p-3 text-center text-[11.5px] font-bold text-muted-foreground">

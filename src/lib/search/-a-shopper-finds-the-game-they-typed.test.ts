@@ -241,12 +241,8 @@ describe("typing, and mistyping", () => {
   });
 
   it("does not forgive a three-letter word into a different one", () => {
-    /*
-      «mkw» is not a misspelt «mk8». It used to find nothing at all; it is
-      now the abbreviation players use for Mario Kart World, and it must find
-      that game and only that game — not Mario Kart 8 one letter away.
-    */
-    expect(ids("mkw")).toEqual(["p4"]);
+    // "mkw" is not "mk8": a 3-character token gets no typo budget at all.
+    expect(ids("mkw")).toEqual([]);
   });
 });
 

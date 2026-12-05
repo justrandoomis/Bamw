@@ -102,8 +102,6 @@ function NintendoGameCardBase({
           usage="square-card"
           ratio={null}
           fit="cover"
-          /* A 16:9 or tall picture is shown whole over its own blur, not cropped. */
-          squareFrame
           /*
             The link is named by what it shows — the title and price below — so
             the artwork adds nothing a screen reader should say twice. An

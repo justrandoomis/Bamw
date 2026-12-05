@@ -104,7 +104,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         id: "missing_square_images",
         label: "ألعاب بلا صورة مربعة",
         icon: ImageIcon,
-        keywords: "صور غلاف images ليست مربعة non-square",
+        keywords: "صور غلاف images",
       },
       {
         id: "import",

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getStore, updateStore } from "@/lib/db.server";
 import { body, guard, json } from "@/lib/http.server";
 import { hasNintendoSquareCard } from "@/lib/nintendoListing";
-import { getNintendoMedia, SQUARE_CARD_FIELDS } from "@/lib/nintendoImages";
+import { SQUARE_CARD_FIELDS } from "@/lib/nintendoImages";
 import { isGameProduct } from "@/lib/productSection";
 import { requireAdmin } from "@/lib/session.server";
 import { resolveProductImage } from "@/lib/productImages";
@@ -106,16 +106,7 @@ export const Route = createFileRoute("/api/admin/missing-square-images")({
           await requireAdmin(request);
           const url = new URL(request.url);
           const limit = Math.max(1, Math.min(500, Number(url.searchParams.get("limit")) || 200));
-          const offset = Math.max(0, Math.floor(Number(url.searchParams.get("offset")) || 0));
           const search = (url.searchParams.get("q") || "").trim().toLowerCase();
-          /*
-            «صور ليست مربعة»: the games that DO have a square card picture, with
-            that picture, so the admin screen can measure each one in the
-            browser and keep the ones that are not square. The shape is not
-            stored anywhere — a URL says where a picture is, not what shape it
-            is — and measuring 1,400 files here would be 1,400 subrequests.
-          */
-          const notSquareMode = url.searchParams.get("mode") === "not-square";
 
           const store = await getStore();
           const products = Array.isArray(store?.products)
@@ -124,18 +115,15 @@ export const Route = createFileRoute("/api/admin/missing-square-images")({
 
           const rows: QueueRow[] = [];
           let total = 0;
-          let matched = 0;
           for (const product of products) {
             if (!isGameProduct(product)) continue;
-            if (hasNintendoSquareCard(product) !== notSquareMode) continue;
+            if (hasNintendoSquareCard(product)) continue;
             total += 1;
 
             const title = String(
               product["title"] || product["titleEn"] || product["english_name"] || "",
             );
             if (search && !title.toLowerCase().includes(search)) continue;
-            matched += 1;
-            if (matched <= offset) continue;
             if (rows.length >= limit) continue;
 
             rows.push({
@@ -143,14 +131,12 @@ export const Route = createFileRoute("/api/admin/missing-square-images")({
               title,
               slug: String(product["slug"] ?? ""),
               price: Number(product["price"]) || 0,
-              currentImage: notSquareMode
-                ? getNintendoMedia(product, "square-card").url
-                : resolveProductImage(product, "listing").url || null,
+              currentImage: resolveProductImage(product, "listing").url || null,
               hidden: product["hidden"] === true,
             });
           }
 
-          return json({ total, matched, offset, shown: rows.length, products: rows });
+          return json({ total, shown: rows.length, products: rows });
         }),
 
       /**

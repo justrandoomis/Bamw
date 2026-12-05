@@ -1347,7 +1347,6 @@ export default function AdminProductEditor({
                     onChange={(url) => handleChange("nintendoCardImage", url)}
                     aspect="square"
                     folder="cards"
-                    warnIfNotSquare
                     helperText="تُستخدم في بطاقات الألعاب المربعة فقط."
                   />
                   <ImageUploadField

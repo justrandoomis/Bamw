@@ -1931,5 +1931,4 @@ export const LEGACY_TR: Record<string, string> = {
   "تسليم فوري عبر المحادثة": "Sohbet üzerinden anında teslimat",
   "تسليم عبر المحادثة": "Sohbet üzerinden teslimat",
   "توصيل داخل العراق": "Irak içi teslimat",
-  "الصورة ليست مربعة": "Görsel kare değil",
 };
