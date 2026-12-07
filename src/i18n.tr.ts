@@ -1112,6 +1112,7 @@ export const LEGACY_TR: Record<string, string> = {
   "هاتفك": "telefonunuz",
   "تم إرسال رمز التحقق عبر تلغرام.": "Doğrulama kodu Telegram üzerinden gönderildi.",
   "تم إرسال رمز التحقق عبر واتساب.": "Doğrulama kodu WhatsApp üzerinden gönderildi.",
+  "رمز للهاتف": "Telefona kod",
   "إعادة الإرسال عبر WhatsApp": "WhatsApp ile yeniden gönder",
   "إرسال عبر Telegram": "Telegram ile gönder",
   "إعادة إرسال الرمز بعد": "Kodu yeniden gönder:",

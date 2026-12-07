@@ -663,7 +663,7 @@ export async function sendVerificationCode(
     });
   }
 
-  // WhatsApp via WaSenderAPI
+  // WhatsApp (whatsapp.server picks the provider)
   const previous = await latest(key, purpose);
   const now = Date.now();
 
@@ -729,7 +729,10 @@ export async function sendVerificationCode(
   const wsRes = await sendWhatsappOtp(canonicalPhone, code);
 
   if (!wsRes.success) {
-    void alertOwnerOnce(wsRes.errorCode, wsRes.status);
+    // One member's bad number or too many requests is not an outage.
+    if (wsRes.errorCode !== "INVALID_PHONE" && wsRes.errorCode !== "OTPIQ_RATE_LIMITED") {
+      void alertOwnerOnce(wsRes.errorCode, wsRes.status);
+    }
     /*
       Roll back the stored code so the customer is not holding one they never
       received — and, because the purge now runs only after a delivery, the code
@@ -772,7 +775,13 @@ export async function issueOtp(phone: string, purpose: OtpPurpose): Promise<void
  * Validates the OTP code, enforces expiry, purpose, attempts, and atomic single-use consumption.
  */
 export async function assertOtp(phone: string, purpose: OtpPurpose, code: string): Promise<void> {
-  const canonicalPhone = normalizePhone(phone) || phone;
+  /*
+    A recovery by membership number is stored under `member:<number>`. It is
+    not a phone: normalising it reads the digits as a local number
+    (`member:705432` → `+964705432`), finds no code there, and refuses the
+    right one.
+  */
+  const canonicalPhone = phone.startsWith("member:") ? phone : normalizePhone(phone) || phone;
   const record = await latest(canonicalPhone, purpose);
 
   if (!record) {

@@ -111,8 +111,14 @@ async function attempt<T>(
       them.
     */
     const unauthorized = response.status === 401;
+    /*
+      Except on the sign-in form itself. There a 401 is the answer to what was
+      just typed — a wrong password, a wrong code — and «سجّل الدخول للمتابعة»
+      told the member to do the thing they were doing, and not what was wrong.
+    */
+    const signingIn = url === "/api/auth" && Boolean(data.error);
     // Keep structured hints on the thrown error
-    const errorText = unauthorized
+    const errorText = unauthorized && !signingIn
       ? "سجّل الدخول للمتابعة"
       : data.message ||
         (data.error && data.error !== "server_error" ? data.error : null) ||
@@ -195,7 +201,7 @@ export const api = {
   /** OTP verification codes via WhatsApp or Telegram. */
   sendOtp: (
     phone: string,
-    purpose: "signup" | "reset" | "verify",
+    purpose: "signup" | "reset" | "verify" | "login",
     channel: "whatsapp" | "telegram" = "telegram",
   ) =>
     request<{
@@ -225,7 +231,7 @@ export const api = {
   }: {
     phone: string;
     code: string;
-    purpose: "signup" | "reset" | "verify";
+    purpose: "signup" | "reset" | "verify" | "login";
     name?: string;
     email?: string;
     password?: string;

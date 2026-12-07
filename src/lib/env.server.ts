@@ -144,6 +144,7 @@ export function getNotificationConfigStatus() {
       hasValue("TELEGRAM_WEBHOOK_SECRET", 16) &&
       typeof e["TELEGRAM_WEBHOOK_SECRET"] === "string" &&
       /^[A-Za-z0-9_-]{16,256}$/.test(e["TELEGRAM_WEBHOOK_SECRET"]),
+    otpiqApiKeyConfigured: hasValue("OTPIQ_API_KEY", 8),
     wasenderApiKeyConfigured: hasValue("WASENDER_API_KEY", 8),
     otpHashSecretConfigured: hasValue("OTP_HASH_SECRET", 16) || hasValue("SESSION_SECRET", 16),
     googleConfigured: hasValue("GOOGLE_CLIENT_ID") && hasValue("GOOGLE_CLIENT_SECRET"),

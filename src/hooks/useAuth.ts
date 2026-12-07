@@ -63,7 +63,7 @@ export function useAuth() {
       channel = "telegram",
     }: {
       phone: string;
-      purpose: "signup" | "reset" | "verify";
+      purpose: "signup" | "reset" | "verify" | "login";
       channel?: "whatsapp" | "telegram";
     }) => api.sendOtp(phone, purpose, channel),
   });

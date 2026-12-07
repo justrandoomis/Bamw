@@ -88,10 +88,13 @@ export async function consumeRateLimit(
   limit: number,
   windowSeconds: number,
   identity = "",
+  /** Count the identity alone, from whatever address it is asked for. */
+  opts: { anyAddress?: boolean } = {},
 ): Promise<{ allowed: boolean; retryAfter: number; remaining: number }> {
   const now = Math.floor(Date.now() / 1000);
   const expiresAt = now + windowSeconds;
-  const fingerprint = await opaque(`${scope}:${clientAddress(request)}:${identity.toLowerCase()}`);
+  const address = opts.anyAddress ? "*" : clientAddress(request);
+  const fingerprint = await opaque(`${scope}:${address}:${identity.toLowerCase()}`);
   const key = `${scope}:${fingerprint}`;
 
   if (await ensureTable()) {

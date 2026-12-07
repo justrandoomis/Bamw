@@ -33,6 +33,20 @@ export const Route = createFileRoute("/api/oauth/$provider")({
         }
 
         const url = new URL(request.url);
+        /*
+          The provider only accepts the callback address it was given, and
+          that is the bare domain: started from www.banan.to, Google answered
+          «redirect_uri_mismatch» and nobody there could sign in. The sign-in
+          moves to the bare domain before anything is bound to the browser,
+          so the nonce cookie and the callback share one host.
+        */
+        if (url.hostname.startsWith("www.")) {
+          url.hostname = url.hostname.slice(4);
+          return new Response(null, {
+            status: 302,
+            headers: { Location: url.toString(), "cache-control": "no-store" },
+          });
+        }
         const requestedNext = url.searchParams.get("next") ?? "/profile";
         const next =
           requestedNext.startsWith("/") &&

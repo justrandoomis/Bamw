@@ -985,9 +985,18 @@ export async function notifyAdminOtpChannelDown(params: {
     owner, so they are not collapsed into one sentence.
   */
   const rejected = status === 401 || status === 403;
-  const cause = rejected
-    ? "المزوّد رفض مفتاح الخدمة (401/403) — تحقّق من اشتراك WaSender، ومن أن جلسة واتساب ما زالت متصلة، أو جدّد المفتاح."
-    : "المزوّد لم يقبل الإرسال — قد تكون الخدمة متوقفة مؤقتاً.";
+  const otpiqCause: Record<string, string> = {
+    OTPIQ_AUTH_FAILED: "otpiq رفض المفتاح — تحقّق من OTPIQ_API_KEY في Cloudflare.",
+    OTPIQ_NO_CREDIT: "رصيد otpiq لا يكفي — اشحن الرصيد من app.otpiq.com.",
+    OTPIQ_SPENDING_LIMIT: "وصل مشروع otpiq إلى حد الصرف — ارفع الحد من app.otpiq.com.",
+    OTPIQ_TRIAL_MODE:
+      "حساب otpiq تجريبي ويرسل إلى رقمك فقط — أضف رصيداً من app.otpiq.com ليصل إلى الزبائن.",
+  };
+  const cause =
+    otpiqCause[errorCode ?? ""] ??
+    (rejected
+      ? "المزوّد رفض مفتاح الخدمة (401/403) — تحقّق من اشتراك WaSender، ومن أن جلسة واتساب ما زالت متصلة، أو جدّد المفتاح."
+      : "المزوّد لم يقبل الإرسال — قد تكون الخدمة متوقفة مؤقتاً.");
 
   const text =
     `🚨 <b>تعطّل إرسال رمز التحقق عبر ${channel === "whatsapp" ? "واتساب" : "تلغرام"}</b>\n\n` +

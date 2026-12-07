@@ -95,7 +95,7 @@ type View =
   | "profile_setup"
   | "genres_setup";
 
-type Mode = "signup" | "reset" | "verify";
+type Mode = "signup" | "reset" | "verify" | "login";
 
 interface AuthData {
   phone?: string;
@@ -158,7 +158,12 @@ function AuthPage() {
   useEffect(() => {
     const action = authPageAction(
       { user, isLoading, isFetching },
-      { view, isNewRegistration, holdRedirect: Boolean(pendingCode) },
+      {
+        // A code that signs a member in has nothing left to ask them.
+        view: view === "otp" && authData.mode === "login" ? "signin" : view,
+        isNewRegistration,
+        holdRedirect: Boolean(pendingCode),
+      },
     );
     if (action.type === "view") setView(action.view);
     /*
@@ -170,7 +175,7 @@ function AuthPage() {
       const back = takeAfterSignIn();
       void navigate({ to: back ?? action.to, replace: true });
     }
-  }, [user, isLoading, isFetching, navigate, isNewRegistration, view, pendingCode]);
+  }, [user, isLoading, isFetching, navigate, isNewRegistration, view, authData.mode, pendingCode]);
 
   const go = (next: View, data?: AuthData) => {
     setDirection((previous) => (previous === 1 ? -1 : 1));
@@ -280,20 +285,82 @@ interface CardProps {
   onCodeIssued: (code: string, username?: string) => void;
 }
 
+interface TelegramLinking {
+  message: string;
+  url: string;
+  token?: string;
+}
+
+/** The server's «prove this Telegram is yours first», or null for any other error. */
+function telegramLinking(error: unknown): TelegramLinking | null {
+  const err = error as {
+    message?: string;
+    needsLinking?: boolean;
+    botUrl?: string;
+    sessionId?: string;
+  };
+  if (!err?.needsLinking || !err.botUrl) return null;
+  return {
+    message: err.message ?? "",
+    url: err.botUrl,
+    ...(err.sessionId ? { token: err.sessionId } : {}),
+  };
+}
+
+/** WhatsApp or Telegram: where a one-time code is sent. */
+function ChannelPicker({
+  value,
+  onChange,
+  disabled = false,
+}: {
+  value: OtpChannel;
+  onChange: (value: OtpChannel) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="mb-4 grid grid-cols-2 gap-4">
+      {(
+        [
+          ["whatsapp", "WhatsApp"],
+          ["telegram", "Telegram"],
+        ] as const
+      ).map(([id, label]) => (
+        <button
+          key={id}
+          type="button"
+          onClick={() => onChange(id)}
+          disabled={disabled}
+          aria-pressed={value === id}
+          className={`flex items-center justify-center border-2 p-4 text-[15px] font-black transition-all duration-300 disabled:cursor-not-allowed ${
+            value === id
+              ? "scale-[1.02] border-ink-base bg-surface-2 text-ink-base shadow-md"
+              : "border-ink-soft/20 bg-surface-2 text-ink-soft opacity-60 hover:border-ink-soft/40 hover:opacity-100"
+          }`}
+          style={{ borderRadius: "22px" }}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /* ------------------------------- sign in -------------------------------- */
 
 /*
   «أريد تسهيل عملية تسجيل الدخول وشراء اللعبة»: Google first, one tap; then
   the two ways in that need nothing sent anywhere — a login code alone, or an
-  email or phone with its password. The way a member last came in is the tab
-  they find open next time.
+  email or phone with its password — and, for a member who has neither to
+  hand, a one-time code to their phone. The way a member last came in is the
+  tab they find open next time.
 */
-type SignInMethod = "password" | "code";
+type SignInMethod = "password" | "code" | "phone";
 const SIGN_IN_METHOD_KEY = "bananto:sign-in-method";
 
 function rememberedSignInMethod(): SignInMethod {
   try {
-    return localStorage.getItem(SIGN_IN_METHOD_KEY) === "code" ? "code" : "password";
+    const last = localStorage.getItem(SIGN_IN_METHOD_KEY);
+    return last === "code" || last === "phone" ? last : "password";
   } catch {
     return "password";
   }
@@ -311,7 +378,87 @@ const startGoogle = () => {
   window.location.href = "/api/oauth/google?next=/auth";
 };
 
-function SignInCard({ onNavigate, externalError }: CardProps) {
+/** Sign in with a one-time code sent to the account's phone number. */
+function PhoneCodeForm({
+  onNavigate,
+  channel,
+  setChannel,
+  onError,
+}: Pick<CardProps, "onNavigate" | "channel" | "setChannel"> & {
+  onError: (error?: string, hint?: string) => void;
+}) {
+  const { sendOtp } = useAuth();
+  const [dial, setDial] = useState(DEFAULT_DIAL);
+  const [phone, setPhone] = useState("");
+  const [linking, setLinking] = useState<TelegramLinking | null>(null);
+
+  const send = (via: OtpChannel) => {
+    onError();
+    setLinking(null);
+    const normalized = normalizePhone(phone, dial);
+    if (!normalized) {
+      onError(tr("يرجى إدخال رقم هاتف صحيح للمتابعة"));
+      return;
+    }
+    playSound("bumper_end", 0.6);
+    sendOtp.mutate(
+      { phone: normalized, purpose: "login", channel: via },
+      {
+        onSuccess: () => onNavigate("otp", { phone: normalized, mode: "login" }),
+        onError: (err: Error) => {
+          const needed = telegramLinking(err);
+          if (needed) setLinking(needed);
+          else onError(err.message, (err as { hint?: string }).hint);
+        },
+      },
+    );
+  };
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        send(channel);
+      }}
+      className="space-y-3 sm:space-y-6"
+    >
+      {linking && (
+        <TelegramLinkPrompt
+          message={linking.message}
+          linkUrl={linking.url}
+          token={linking.token}
+          onVerified={() => send("telegram")}
+          onRetry={() => send("telegram")}
+        />
+      )}
+      <PhoneField
+        label={tr("رقم الهاتف")}
+        dial={dial}
+        onDialChange={setDial}
+        value={phone}
+        onChange={(value) => {
+          setPhone(value);
+          // The link proves one number; another number needs its own.
+          setLinking(null);
+        }}
+      />
+      <ChannelPicker
+        value={channel}
+        onChange={(next) => {
+          setChannel(next);
+          setLinking(null);
+        }}
+      />
+      <SubmitButton
+        isLoading={sendOtp.isPending}
+        text={tr("إرسال الرمز")}
+        progress={calculateProgress({ phone, dial })}
+      />
+    </form>
+  );
+}
+
+function SignInCard({ onNavigate, externalError, channel, setChannel }: CardProps) {
   const { login, codeLogin } = useAuth();
   const [method, setMethod] = useState<SignInMethod>("password");
   const [identifier, setIdentifier] = useState("");
@@ -376,9 +523,11 @@ function SignInCard({ onNavigate, externalError }: CardProps) {
         onChange={(next) => {
           setMethod(next);
           setError(undefined);
+          setHint(undefined);
         }}
         options={[
-          { id: "password", label: tr("الإيميل أو الهاتف") },
+          { id: "password", label: tr("كلمة المرور") },
+          { id: "phone", label: tr("رمز للهاتف") },
           { id: "code", label: tr("كود الدخول") },
         ]}
       />
@@ -392,6 +541,16 @@ function SignInCard({ onNavigate, externalError }: CardProps) {
             progress={Math.min(1, code.replace(/-/g, "").length / LOGIN_CODE_LENGTH)}
           />
         </form>
+      ) : method === "phone" ? (
+        <PhoneCodeForm
+          onNavigate={onNavigate}
+          channel={channel}
+          setChannel={setChannel}
+          onError={(message, detail) => {
+            setError(message);
+            setHint(detail);
+          }}
+        />
       ) : (
         <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
           <InputField
@@ -840,45 +999,7 @@ function ForgotPasswordCard({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            <button
-              type="button"
-              onClick={() => setChannel("whatsapp")}
-              disabled={!!needsLinking}
-              className={`relative flex flex-col items-center justify-center p-4 border-2 transition-all duration-300 ${
-                channel === "whatsapp"
-                  ? "border-ink-base bg-surface-2 shadow-md scale-[1.02]"
-                  : "border-ink-soft/20 bg-surface-2 opacity-60 hover:opacity-100 hover:border-ink-soft/40"
-              } ${needsLinking ? "cursor-not-allowed" : ""}`}
-              style={{ borderRadius: "22px" }}
-            >
-              <div className="flex flex-col items-center gap-1.5">
-                <span
-                  className={`text-[15px] font-black ${channel === "whatsapp" ? "text-ink-base" : "text-ink-soft"}`}
-                >
-                  WhatsApp
-                </span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setChannel("telegram")}
-              disabled={!!needsLinking}
-              className={`relative flex flex-col items-center justify-center p-4 border-2 transition-all duration-300 ${
-                channel === "telegram"
-                  ? "border-ink-base bg-surface-2 shadow-md scale-[1.02]"
-                  : "border-ink-soft/20 bg-surface-2 opacity-60 hover:opacity-100 hover:border-ink-soft/40"
-              }`}
-              style={{ borderRadius: "22px" }}
-            >
-              <span
-                className={`text-[15px] font-black ${channel === "telegram" ? "text-ink-base" : "text-ink-soft"}`}
-              >
-                Telegram
-              </span>
-            </button>
-          </div>
+          <ChannelPicker value={channel} onChange={setChannel} disabled={!!needsLinking} />
 
           <SubmitButton
             isLoading={sendOtp.isPending}
@@ -913,6 +1034,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
   const [error, setError] = useState<string>();
   const [hint, setHint] = useState<string>();
   const [countdown, setCountdown] = useState(60);
+  const [linking, setLinking] = useState<TelegramLinking | null>(null);
 
   useEffect(() => {
     if (countdown <= 0) return;
@@ -923,6 +1045,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
   const resend = (targetChannel?: OtpChannel) => {
     if (countdown > 0 || !authData.phone) return;
     const ch = targetChannel || channel || "whatsapp";
+    setLinking(null);
     setError(undefined);
     setHint(undefined);
     playSound("bumper_end", 0.6);
@@ -934,6 +1057,12 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
           setCountdown(60);
         },
         onError: (err: any) => {
+          // Saying «link Telegram first» without the link left nowhere to go.
+          const needed = telegramLinking(err);
+          if (needed) {
+            setLinking(needed);
+            return;
+          }
           setError(err.message);
           setHint(err.hint);
         },
@@ -981,6 +1110,7 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
           if (authData.mode === "signup") {
             setIsNewRegistration(true);
           }
+          if (authData.mode === "login") rememberSignInMethod("phone");
         },
         onError: (err: any) => {
           setError(err.message);
@@ -993,6 +1123,15 @@ function OtpCard({ onNavigate, authData, setIsNewRegistration, channel, setChann
   return (
     <CardWrapper title={tr("رمز التحقق")} subtitle="VERIFICATION">
       <ErrorMsg error={error} hint={hint} />
+      {linking && (
+        <TelegramLinkPrompt
+          message={linking.message}
+          linkUrl={linking.url}
+          token={linking.token}
+          onVerified={resendViaTelegram}
+          onRetry={resendViaTelegram}
+        />
+      )}
       {authData.notice ? (
         <div className="mb-4 rounded-2xl border-2 border-[var(--ink-soft)]/30 bg-[var(--ink-soft)]/5 px-4 py-3 text-center text-[13px] font-[700] leading-relaxed text-[var(--ink-soft)] sm:text-[15px]">
           {authData.notice}
@@ -1224,45 +1363,7 @@ function PhoneRequiredCard({
           onChange={setPhone}
         />
 
-        <div className="grid grid-cols-2 gap-4 mb-4">
-          <button
-            type="button"
-            onClick={() => setChannel("whatsapp")}
-            disabled={!!needsLinking}
-            className={`relative flex flex-col items-center justify-center p-4 border-2 transition-all duration-300 ${
-              channel === "whatsapp"
-                ? "border-ink-base bg-surface-2 shadow-md scale-[1.02]"
-                : "border-ink-soft/20 bg-surface-2 opacity-60 hover:opacity-100 hover:border-ink-soft/40"
-            } ${needsLinking ? "cursor-not-allowed" : ""}`}
-            style={{ borderRadius: "22px" }}
-          >
-            <div className="flex flex-col items-center gap-1.5">
-              <span
-                className={`text-[15px] font-black ${channel === "whatsapp" ? "text-ink-base" : "text-ink-soft"}`}
-              >
-                WhatsApp
-              </span>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setChannel("telegram")}
-            disabled={!!needsLinking}
-            className={`relative flex flex-col items-center justify-center p-4 border-2 transition-all duration-300 ${
-              channel === "telegram"
-                ? "border-ink-base bg-surface-2 shadow-md scale-[1.02]"
-                : "border-ink-soft/20 bg-surface-2 opacity-60 hover:opacity-100 hover:border-ink-soft/40"
-            }`}
-            style={{ borderRadius: "22px" }}
-          >
-            <span
-              className={`text-[15px] font-black ${channel === "telegram" ? "text-ink-base" : "text-ink-soft"}`}
-            >
-              Telegram
-            </span>
-          </button>
-        </div>
+        <ChannelPicker value={channel} onChange={setChannel} disabled={!!needsLinking} />
 
         <SubmitButton
           isLoading={sendOtp.isPending}

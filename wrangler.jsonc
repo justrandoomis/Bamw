@@ -12,7 +12,8 @@
   //   bunx wrangler secret put TELEGRAM_WEBHOOK_SECRET
   //   bunx wrangler secret put DIAGNOSTIC_SECRET
   //   bunx wrangler secret put CRON_SECRET
-  //   bunx wrangler secret put WASENDER_API_KEY
+  //   bunx wrangler secret put OTPIQ_API_KEY       (WhatsApp codes)
+  //   bunx wrangler secret put WASENDER_API_KEY    (other WhatsApp messages)
   //   bunx wrangler secret put OTP_HASH_SECRET
   //   bunx wrangler secret put LOVABLE_API_KEY
   //   bunx wrangler secret put GOOGLE_CLIENT_ID

@@ -68,6 +68,29 @@ const RECOVERY_NOTICE =
 const RECOVERY_HINT =
   "إن لم يصلك الرمز خلال دقيقة، فغالباً لا يوجد حساب تلغرام مثبت الملكية لهذا الحساب. أثبت الملكية من صفحة الحساب أو راسل الدعم الفني.";
 
+/**
+ * What a WhatsApp code may be asked for, counted before it is sent.
+ *
+ * Every one is paid for. The limit at the top of the route is per address
+ * *and* number, so one address could walk through many numbers, and one
+ * number could be messaged from many addresses; `sendVerificationCode` counts
+ * stored codes, but a delivered code deletes the ones before it, so that count
+ * never reaches its limit. The per-address figure is generous because a mobile
+ * carrier puts many members behind one address.
+ */
+async function whatsappAllowance(request: Request, phone: string): Promise<Response | undefined> {
+  const HOUR = 60 * 60;
+  for (const take of [
+    () => consumeRateLimit(request, "otp-wa-address", 30, HOUR),
+    () => consumeRateLimit(request, "otp-wa-phone-hour", 5, HOUR, phone, { anyAddress: true }),
+    () => consumeRateLimit(request, "otp-wa-phone-day", 10, 24 * HOUR, phone, { anyAddress: true }),
+  ]) {
+    const result = await take();
+    if (!result.allowed) return rateLimitResponse(result.retryAfter);
+  }
+  return undefined;
+}
+
 export const Route = createFileRoute("/api/otp")({
   server: {
     handlers: {
@@ -229,7 +252,11 @@ export const Route = createFileRoute("/api/otp")({
                   }
 
                   // Priority 3: WhatsApp fallback
-                  if (!delivered && account.phone) {
+                  if (
+                    !delivered &&
+                    account.phone &&
+                    !(await whatsappAllowance(request, account.phone))
+                  ) {
                     const res = await sendVerificationCode(
                       account.phone,
                       "reset",
@@ -340,6 +367,8 @@ export const Route = createFileRoute("/api/otp")({
                     { status: 400 },
                   );
                 }
+                const refused = await whatsappAllowance(request, phone);
+                if (refused) return refused;
               }
 
               if (targetChannel === "telegram") {
