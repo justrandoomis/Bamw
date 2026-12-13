@@ -4349,6 +4349,181 @@ export const translations: Record<string, LegacyEntry> = {
   "توصيل داخل العراق": { en: "Delivery within Iraq", ku: "گەیاندن لەناو عێراق" },
   /* Admin: a game card picture that is not square (src/components/SquareCover.tsx). */
   "الصورة ليست مربعة": { en: "Picture is not square", ku: "وێنەکە چوارگۆشە نییە" },
+  /* Notifications: browser, email, Telegram (chat card + settings). */
+  "تعذّر تحميل تفضيلاتك. أعد المحاولة لاحقاً.": {
+    en: "Couldn't load your preferences. Try again later.",
+    ku: "نەتوانرا ڕێکخستنەکانت باربکرێن. دواتر هەوڵ بدەرەوە.",
+  },
+  "لم يتم حفظ التغيير. تحقّق من اتصالك وأعد المحاولة.": {
+    en: "The change wasn't saved. Check your connection and try again.",
+    ku: "گۆڕانکارییەکە پاشەکەوت نەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.",
+  },
+  "جارٍ التحقق…": {
+    en: "Checking…",
+    ku: "پشکنین…",
+  },
+  "مفعّلة على هذا الجهاز": {
+    en: "On for this device",
+    ku: "لەسەر ئەم ئامێرە چالاکە",
+  },
+  "على الآيفون: أضف الموقع إلى الشاشة الرئيسية ثم افتحه من هناك لتفعيلها.": {
+    en: "On iPhone: add the site to your Home Screen, then open it from there to turn them on.",
+    ku: "لە ئایفۆن: ماڵپەڕەکە زیاد بکە بۆ شاشەی سەرەکی، پاشان لەوێوە بیکەرەوە بۆ چالاککردنیان.",
+  },
+  "هذا المتصفح لا يدعم الإشعارات.": {
+    en: "This browser doesn't support notifications.",
+    ku: "ئەم وێبگەڕە پشتگیری ئاگادارکردنەوە ناکات.",
+  },
+  "محظورة من المتصفح — اسمح بها من إعدادات الموقع في المتصفح.": {
+    en: "Blocked by the browser — allow them in the browser's site settings.",
+    ku: "وێبگەڕ ڕێگری لێکردوون — لە ڕێکخستنەکانی ماڵپەڕ لە وێبگەڕدا ڕێگەیان پێبدە.",
+  },
+  "غير مفعّلة على هذا الجهاز": {
+    en: "Off for this device",
+    ku: "لەسەر ئەم ئامێرە ناچالاکە",
+  },
+  الإشعارات: {
+    en: "Notifications",
+    ku: "ئاگادارکردنەوەکان",
+  },
+  "كيف نخبرك عند رد الدعم وتحديث طلباتك": {
+    en: "How we tell you when support replies and your orders change",
+    ku: "چۆن ئاگادارت دەکەینەوە کاتێک پشتگیری وەڵام دەداتەوە و داواکارییەکانت نوێ دەبنەوە",
+  },
+  "تم الحفظ": {
+    en: "Saved",
+    ku: "پاشەکەوت کرا",
+  },
+  "طرق الإشعار": {
+    en: "Ways to notify you",
+    ku: "ڕێگاکانی ئاگادارکردنەوە",
+  },
+  "إشعارات المتصفح": {
+    en: "Browser notifications",
+    ku: "ئاگادارکردنەوەی وێبگەڕ",
+  },
+  إيقاف: {
+    en: "Turn off",
+    ku: "ناچالاککردن",
+  },
+  تفعيل: {
+    en: "Turn on",
+    ku: "چالاککردن",
+  },
+  "غير متاح — لا يوجد بريد في حسابك": {
+    en: "Not available — your account has no email",
+    ku: "بەردەست نییە — ئیمەیڵ لە هەژمارەکەتدا نییە",
+  },
+  مربوط: {
+    en: "Linked",
+    ku: "بەستراوە",
+  },
+  "اضغط «ابدأ» في البوت ثم ارجع — يتفعّل تلقائياً.": {
+    en: "Press “Start” in the bot, then come back — it turns on by itself.",
+    ku: "لە بۆتەکەدا «دەستپێکردن» دابگرە و بگەڕێوە — خۆکارانە چالاک دەبێت.",
+  },
+  "غير مربوط": {
+    en: "Not linked",
+    ku: "نەبەستراوە",
+  },
+  "ربط تلغرام": {
+    en: "Link Telegram",
+    ku: "بەستنەوەی تێلێگرام",
+  },
+  "إرسال إشعار تجريبي": {
+    en: "Send a test notification",
+    ku: "ناردنی ئاگادارکردنەوەی تاقیکاری",
+  },
+  "أُرسل — تحقّق من جهازك.": {
+    en: "Sent — check your device.",
+    ku: "نێردرا — ئامێرەکەت بپشکنە.",
+  },
+  "لا توجد طريقة إشعار مفعّلة بعد.": {
+    en: "No way to notify you is turned on yet.",
+    ku: "هێشتا هیچ ڕێگایەکی ئاگادارکردنەوە چالاک نییە.",
+  },
+  "تعذّر الإرسال — انتظر دقيقة وأعد المحاولة.": {
+    en: "Couldn't send — wait a minute and try again.",
+    ku: "نەتوانرا بنێردرێت — خولەکێک چاوەڕێ بکە و دووبارە هەوڵ بدەرەوە.",
+  },
+  "ما الذي نخبرك به": {
+    en: "What we tell you about",
+    ku: "چی پێت دەڵێین",
+  },
+  "تنبيهات الأمان": {
+    en: "Security alerts",
+    ku: "ئاگادارییەکانی ئاسایش",
+  },
+  "رمز تسجيل الدخول والتحقق — دائماً مفعّلة": {
+    en: "Sign-in and verification codes — always on",
+    ku: "کۆدی چوونەژوورەوە و پشتڕاستکردنەوە — هەمیشە چالاکە",
+  },
+  إلزامي: {
+    en: "Required",
+    ku: "پێویستە",
+  },
+  "رمز تسجيل الدخول يصلك عبر تلغرام، لذلك لا يمكن إيقاف تنبيهات الأمان — إيقافها يعني تعذّر دخولك إلى حسابك.":
+    {
+      en: "Your sign-in code arrives on Telegram, so security alerts can't be turned off — turning them off would lock you out of your account.",
+      ku: "کۆدی چوونەژوورەوەت لە ڕێگەی تێلێگرامەوە دێت، بۆیە ناتوانرێت ئاگادارییەکانی ئاسایش ناچالاک بکرێن — ناچالاککردنیان واتە نەتوانیت بچیتە ناو هەژمارەکەت.",
+    },
+  "تحديثات الطلبات": {
+    en: "Order updates",
+    ku: "نوێکارییەکانی داواکاری",
+  },
+  "إنشاء الطلب، تغيّر الحالة، تسليم الحساب، والموافقة على تعبئة المحفظة": {
+    en: "Order placed, status changes, account delivered, and wallet top-up approved",
+    ku: "دروستکردنی داواکاری، گۆڕانی دۆخ، گەیاندنی هەژمار، و پەسەندکردنی پڕکردنەوەی جزدان",
+  },
+  "ردود الدعم": {
+    en: "Support replies",
+    ku: "وەڵامەکانی پشتگیری",
+  },
+  "عند رد خدمة العملاء (تبقى الرسالة في المحادثة دائماً)": {
+    en: "When customer service replies (the message always stays in the chat)",
+    ku: "کاتێک خزمەتگوزاری کڕیاران وەڵام دەداتەوە (نامەکە هەمیشە لە چاتەکەدا دەمێنێتەوە)",
+  },
+  "تنبيهات انخفاض الأسعار": {
+    en: "Price drop alerts",
+    ku: "ئاگاداری دابەزینی نرخ",
+  },
+  "عند تغيّر سعر منتج في قائمة مفضّلاتك": {
+    en: "When the price of a product in your favourites changes",
+    ku: "کاتێک نرخی بەرهەمێک لە لیستی دڵخوازەکانت دەگۆڕێت",
+  },
+  "تم ربط تلغرام — سيصلك الرد هناك.": {
+    en: "Telegram is linked — the reply will reach you there.",
+    ku: "تێلێگرام بەسترا — وەڵامەکە لەوێ پێت دەگات.",
+  },
+  "تم — سنخبرك على هذا الجهاز عند الرد.": {
+    en: "Done — we'll tell you on this device when we reply.",
+    ku: "تەواو — کاتێک وەڵام دەدەینەوە لەسەر ئەم ئامێرە ئاگادارت دەکەینەوە.",
+  },
+  "تم — سنراسلك على بريدك إن لم تكن في المحادثة.": {
+    en: "Done — we'll email you if you're not in the chat.",
+    ku: "تەواو — ئەگەر لە چاتەکەدا نەبیت ئیمەیڵت بۆ دەنێرین.",
+  },
+  "كيف نخبرك عند الرد؟": {
+    en: "How should we tell you when we reply?",
+    ku: "چۆن ئاگادارت بکەینەوە کاتێک وەڵام دەدەینەوە؟",
+  },
+  "اضغط «ابدأ» في بوت بنانتو، ثم ارجع إلى هنا — يتفعّل تلقائياً.": {
+    en: "Press “Start” in the Bananto bot, then come back here — it turns on by itself.",
+    ku: "لە بۆتی بانانتۆ «دەستپێکردن» دابگرە، پاشان بگەڕێوە ئێرە — خۆکارانە چالاک دەبێت.",
+  },
+  "نرد عادةً خلال دقائق — كيف نخبرك عند الرد؟": {
+    en: "We usually reply within minutes — how should we tell you when we do?",
+    ku: "زۆرجار لە چەند خولەکێکدا وەڵام دەدەینەوە — چۆن ئاگادارت بکەینەوە کاتێک وەڵاممان دایەوە؟",
+  },
+  "لتصلك الإشعارات على الآيفون: أضف الموقع إلى الشاشة الرئيسية (زر المشاركة ← «إضافة إلى الشاشة الرئيسية») ثم افتحه من هناك.":
+    {
+      en: "To get notifications on iPhone: add the site to your Home Screen (Share button → “Add to Home Screen”), then open it from there.",
+      ku: "بۆ وەرگرتنی ئاگادارکردنەوە لە ئایفۆن: ماڵپەڕەکە زیاد بکە بۆ شاشەی سەرەکی (دوگمەی هاوبەشکردن ← «زیادکردن بۆ شاشەی سەرەکی»)، پاشان لەوێوە بیکەرەوە.",
+    },
+  "إشعارات المتصفح محظورة لهذا الموقع — يمكنك السماح بها من إعدادات المتصفح.": {
+    en: "Browser notifications are blocked for this site — you can allow them in your browser settings.",
+    ku: "ئاگادارکردنەوەی وێبگەڕ بۆ ئەم ماڵپەڕە ڕێگری لێکراوە — دەتوانیت لە ڕێکخستنەکانی وێبگەڕدا ڕێگەی پێبدەیت.",
+  },
 };
 
 for (const [source, turkish] of Object.entries(LEGACY_TR)) {

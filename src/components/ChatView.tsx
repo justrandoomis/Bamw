@@ -53,6 +53,8 @@ import { useChatRealtime } from "@/hooks/useChatRealtime";
 import { api, uploadFileWithProgress, walletApi } from "@/lib/api";
 import { useStoreData } from "@/hooks/useStoreData";
 import { bubbleRow, bubbleSide, bubbleTail } from "@/lib/chatSides";
+import { useMemberJustSent } from "@/components/notifications/replyNotifyAsk";
+import { lazyWithRetry } from "@/lib/lazyRetry";
 import { isVideoUrl } from "@/lib/uploads";
 import { supportAnswer, type SupportContext } from "@/lib/support";
 import { buildProductIndex, searchProducts } from "@/lib/search/products";
@@ -75,6 +77,9 @@ import { RatingCard } from "@/components/chat/RatingCard";
 import { DeliveryTracker } from "@/components/chat/DeliveryTracker";
 import { ImageViewer } from "@/components/chat/ImageViewer";
 import { TopUpModal } from "@/components/wallet/TopUpModal";
+
+/* Loaded only when it is about to be shown, after the member's first message. */
+const ReplyNotifyCard = lazyWithRetry(() => import("@/components/notifications/ReplyNotifyCard"));
 
 export type MessageStatus = "sending" | "sent" | "failed";
 
@@ -2257,6 +2262,17 @@ export default function ChatView({
 
   const isAutomatedThread = !threadId || currentThread?.chatType === "AUTOMATED_SUPPORT";
 
+  /*
+    «كيف نخبرك عند الرد؟» — asked once the member's first message to a person
+    (support or an order) has gone through, never on load. The assistant
+    answers on the spot, so its conversations are not asked.
+  */
+  const memberJustSent = useMemberJustSent(serverMessages, threadId);
+  const askHowToNotify =
+    Boolean(user) &&
+    memberJustSent &&
+    (!isAutomatedThread || Boolean(currentThread?.humanRequested));
+
   const activeSuggestions = useMemo(() => {
     const lastMsg = messages[messages.length - 1];
     const last = lastMsg ? readWireMessage(lastMsg) : null;
@@ -3353,6 +3369,12 @@ export default function ChatView({
                 ))}
               </div>
             </m.div>
+          )}
+
+          {askHowToNotify && (
+            <React.Suspense fallback={null}>
+              <ReplyNotifyCard />
+            </React.Suspense>
           )}
 
           <div ref={messagesEndRef} className="h-2" />

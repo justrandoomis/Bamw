@@ -90,11 +90,21 @@ describe("the kinds that do carry text", () => {
 });
 
 describe("the send itself", () => {
+  /*
+    The support-reply send lives in the member-notify dispatcher now — the
+    preview is computed there once and is what every channel carries.
+  */
   const db = readFileSync(resolve(process.cwd(), "src/lib/db.server.ts"), "utf8");
+  const notify = readFileSync(resolve(process.cwd(), "src/lib/member-notify.server.ts"), "utf8");
+  const block = notify.slice(
+    notify.indexOf("async function deliverTelegram"),
+    notify.indexOf("async function readReceiptFor"),
+  );
 
   it("no longer falls back to describing everything as an image", () => {
     expect(db).not.toContain('full.body["text"] || "أرسل صورة"');
-    expect(db).toContain("memberMessagePreview(");
+    expect(notify).not.toContain('body["text"] || "أرسل صورة"');
+    expect(notify).toContain("memberMessagePreview(");
   });
 
   it("sets a parse mode, so the emphasis is not printed as asterisks", () => {
@@ -102,14 +112,12 @@ describe("the send itself", () => {
       It used Markdown `*bold*` with no parse_mode, and `looksLikeHtml` only
       matches HTML tags, so it never set one — the member saw the asterisks.
     */
-    const block = db.slice(db.indexOf('full.senderRole === "admin"'), db.indexOf("return full;"));
     expect(block).toContain('parse_mode: "HTML"');
     expect(block).not.toMatch(/\*رسالة جديدة/);
   });
 
   it("escapes the thread subject, which a customer chose", () => {
-    const block = db.slice(db.indexOf('full.senderRole === "admin"'), db.indexOf("return full;"));
-    expect(block).toContain("escapeHtml(String(thread.subject");
-    expect(block).toContain("escapeHtml(preview)");
+    expect(block).toContain("escapeHtml(notice.subject)");
+    expect(block).toContain("escapeHtml(notice.preview)");
   });
 });

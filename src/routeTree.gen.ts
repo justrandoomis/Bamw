@@ -50,6 +50,7 @@ import { Route as ApiGameRequestsRouteImport } from './routes/api/game-requests'
 import { Route as ApiGamesDbRouteImport } from './routes/api/games-db'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiImgRouteImport } from './routes/api/img'
+import { Route as ApiNotificationsRouteImport } from './routes/api/notifications'
 import { Route as ApiOrderReviewRouteImport } from './routes/api/order-review'
 import { Route as ApiOrdersRouteImport } from './routes/api/orders'
 import { Route as ApiOtpRouteImport } from './routes/api/otp'
@@ -349,6 +350,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
 const ApiImgRoute = ApiImgRouteImport.update({
   id: '/api/img',
   path: '/api/img',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNotificationsRoute = ApiNotificationsRouteImport.update({
+  id: '/api/notifications',
+  path: '/api/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiOrderReviewRoute = ApiOrderReviewRouteImport.update({
@@ -886,6 +892,7 @@ export interface FileRoutesByFullPath {
   '/api/games-db': typeof ApiGamesDbRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/api/img': typeof ApiImgRoute
+  '/api/notifications': typeof ApiNotificationsRoute
   '/api/order-review': typeof ApiOrderReviewRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/otp': typeof ApiOtpRoute
@@ -1024,6 +1031,7 @@ export interface FileRoutesByTo {
   '/api/games-db': typeof ApiGamesDbRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/api/img': typeof ApiImgRoute
+  '/api/notifications': typeof ApiNotificationsRoute
   '/api/order-review': typeof ApiOrderReviewRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/otp': typeof ApiOtpRoute
@@ -1163,6 +1171,7 @@ export interface FileRoutesById {
   '/api/games-db': typeof ApiGamesDbRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/api/img': typeof ApiImgRoute
+  '/api/notifications': typeof ApiNotificationsRoute
   '/api/order-review': typeof ApiOrderReviewRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/otp': typeof ApiOtpRoute
@@ -1303,6 +1312,7 @@ export interface FileRouteTypes {
     | '/api/games-db'
     | '/api/health'
     | '/api/img'
+    | '/api/notifications'
     | '/api/order-review'
     | '/api/orders'
     | '/api/otp'
@@ -1441,6 +1451,7 @@ export interface FileRouteTypes {
     | '/api/games-db'
     | '/api/health'
     | '/api/img'
+    | '/api/notifications'
     | '/api/order-review'
     | '/api/orders'
     | '/api/otp'
@@ -1579,6 +1590,7 @@ export interface FileRouteTypes {
     | '/api/games-db'
     | '/api/health'
     | '/api/img'
+    | '/api/notifications'
     | '/api/order-review'
     | '/api/orders'
     | '/api/otp'
@@ -1718,6 +1730,7 @@ export interface RootRouteChildren {
   ApiGamesDbRoute: typeof ApiGamesDbRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
   ApiImgRoute: typeof ApiImgRoute
+  ApiNotificationsRoute: typeof ApiNotificationsRoute
   ApiOrderReviewRoute: typeof ApiOrderReviewRoute
   ApiOrdersRoute: typeof ApiOrdersRoute
   ApiOtpRoute: typeof ApiOtpRoute
@@ -2090,6 +2103,13 @@ declare module '@tanstack/react-router' {
       path: '/api/img'
       fullPath: '/api/img'
       preLoaderRoute: typeof ApiImgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/notifications': {
+      id: '/api/notifications'
+      path: '/api/notifications'
+      fullPath: '/api/notifications'
+      preLoaderRoute: typeof ApiNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/order-review': {
@@ -2875,6 +2895,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGamesDbRoute: ApiGamesDbRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
   ApiImgRoute: ApiImgRoute,
+  ApiNotificationsRoute: ApiNotificationsRoute,
   ApiOrderReviewRoute: ApiOrderReviewRoute,
   ApiOrdersRoute: ApiOrdersRoute,
   ApiOtpRoute: ApiOtpRoute,

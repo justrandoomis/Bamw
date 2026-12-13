@@ -23,11 +23,17 @@
  * exists to honour a member's explicit "no", not to invent one.
  */
 
-import { allowsNotification, type NotificationCategory } from "./notification-preferences";
+import {
+  allowsNotification,
+  type NotificationCategory,
+  type NotificationChannel,
+} from "./notification-preferences";
 
+/** `channel` defaults to Telegram, which every caller before channels existed sends on. */
 export async function memberAllowsNotification(
   userId: string,
   category: NotificationCategory,
+  channel: NotificationChannel = "telegram",
 ): Promise<boolean> {
   if (category === "security") return true;
   if (!userId) return true;
@@ -36,7 +42,7 @@ export async function memberAllowsNotification(
     const user = await findUserById(userId);
     // A member the lookup cannot find is not a member who said no.
     if (!user) return true;
-    return allowsNotification(user.settings, category);
+    return allowsNotification(user.settings, category, channel);
   } catch (error) {
     console.warn("[notifications:preference_lookup_failed]", {
       category,

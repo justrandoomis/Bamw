@@ -26,7 +26,7 @@
 import { getBinding } from "./env.server";
 
 interface QueueLike {
-  send(body: unknown): Promise<void>;
+  send(body: unknown, options?: { delaySeconds?: number }): Promise<void>;
 }
 
 /** The envelope shape `queue-consumer.server.ts` already understands. */
@@ -54,11 +54,21 @@ export interface NotificationEnvelope {
 export async function enqueueNotification(
   envelope: NotificationEnvelope,
   sendDirect: () => Promise<unknown>,
+  /**
+   * Hold the message this long before the consumer sees it — the member's
+   * support-reply email waits to find out whether they read the reply first.
+   * Only the queue can wait; the direct fallback sends now.
+   */
+  options: { delaySeconds?: number } = {},
 ): Promise<"queued" | "direct" | "failed"> {
   const queue = getBinding<QueueLike>("NOTIFICATIONS_QUEUE");
   if (queue && typeof queue.send === "function") {
     try {
-      await queue.send(envelope);
+      if (options.delaySeconds && options.delaySeconds > 0) {
+        await queue.send(envelope, { delaySeconds: Math.min(43_200, options.delaySeconds) });
+      } else {
+        await queue.send(envelope);
+      }
       return "queued";
     } catch (error) {
       /*

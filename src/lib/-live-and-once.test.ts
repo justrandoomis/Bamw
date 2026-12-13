@@ -71,14 +71,30 @@ describe("an admin reply", () => {
     expect(chat).not.toContain("notifyUserAdminMessage({");
   });
 
-  it("carries a button back into the conversation", () => {
+  /*
+    The send moved out of `appendMessage` into the member-notify dispatcher,
+    which fans a reply out to every channel; the Telegram message itself kept
+    its text and button. `appendMessage` hands the reply over and nothing else.
+  */
+  const notify = source("src/lib/member-notify.server.ts");
+  const telegramBlock = notify.slice(
+    notify.indexOf("async function deliverTelegram"),
+    notify.indexOf("async function readReceiptFor"),
+  );
+
+  it("is handed to the dispatcher by appendMessage", () => {
     const block = db.slice(db.indexOf('full.senderRole === "admin"'), db.indexOf("return full;"));
-    expect(block).toContain("telegramMiniAppDeepLink(");
-    expect(block).toContain("فتح المحادثة");
+    expect(block).toContain("notifyMemberOfReply(thread, full)");
+  });
+
+  it("carries a button back into the conversation", () => {
+    expect(telegramBlock).toContain("telegramMiniAppDeepLink(");
+    expect(telegramBlock).toContain("فتح المحادثة");
   });
 
   it("opens the order when the thread has one, and the chat otherwise", () => {
-    const block = db.slice(db.indexOf('full.senderRole === "admin"'), db.indexOf("return full;"));
-    expect(block).toContain("thread.orderId ? `order_${thread.orderId}` : `chat_${threadId}`");
+    expect(telegramBlock).toContain(
+      "notice.orderId ? `order_${notice.orderId}` : `chat_${notice.threadId}`",
+    );
   });
 });
