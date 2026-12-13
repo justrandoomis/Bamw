@@ -152,6 +152,37 @@ export async function consumeRateLimit(
   };
 }
 
+/**
+ * Give back one use that `consumeRateLimit` took, for a caller that charges
+ * before acting and must not be charged when the act then failed (a notice
+ * email that did not send). Same arguments as the charge it undoes; never
+ * below zero, and a no-op once the window has ended.
+ */
+export async function refundRateLimit(
+  request: Request,
+  scope: string,
+  identity = "",
+  opts: { anyAddress?: boolean } = {},
+): Promise<void> {
+  const now = Math.floor(Date.now() / 1000);
+  const address = opts.anyAddress ? "*" : clientAddress(request);
+  const fingerprint = await opaque(`${scope}:${address}:${identity.toLowerCase()}`);
+  const key = `${scope}:${fingerprint}`;
+  if (await ensureTable()) {
+    await d1Run(
+      `UPDATE security_rate_limits SET count = count - 1
+        WHERE key = ? AND count > 0 AND expires_at > ?`,
+      key,
+      now,
+    );
+    return;
+  }
+  const bucket = localBuckets.get(key);
+  if (bucket && bucket.expiresAt > now && bucket.count > 0) {
+    localBuckets.set(key, { ...bucket, count: bucket.count - 1 });
+  }
+}
+
 export function rateLimitResponse(retryAfter: number): Response {
   return Response.json(
     { error: "طلبات كثيرة، حاول لاحقاً", retryAfter },

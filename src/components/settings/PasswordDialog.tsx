@@ -21,8 +21,8 @@ import {
  *
  * Which proof it asks for follows the server's rule
  * (`/api/account-password`): the current password when there is one; for an
- * account without one, nothing while its sign-in is fresh, else its login code
- * if it has one, else a fresh sign-in.
+ * account without one, nothing while its sign-in is fresh, else a fresh
+ * sign-in — a code account signs in again with its code.
  */
 export default function PasswordDialog({
   open,
@@ -48,7 +48,6 @@ export default function PasswordDialog({
   );
 
   const [current, setCurrent] = useState("");
-  const [loginCode, setLoginCode] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [show, setShow] = useState(false);
@@ -58,18 +57,13 @@ export default function PasswordDialog({
   /** the server said this session is too old to create a password from */
   const [reauth, setReauth] = useState(false);
 
-  const needsCode = creating && !freshEnough && status.hasLoginCode;
-  const mustSignIn = reauth || (creating && !freshEnough && !status.hasLoginCode);
+  const mustSignIn = reauth || (creating && !freshEnough);
 
   const strength = passwordStrength(next);
   const lengthProblem = passwordProblem(next);
   const mismatch = confirm.length > 0 && confirm !== next;
   const canSubmit =
-    !busy &&
-    !lengthProblem &&
-    confirm === next &&
-    (!status.hasPassword || current.length > 0) &&
-    (!needsCode || loginCode.trim().length > 0);
+    !busy && !lengthProblem && confirm === next && (!status.hasPassword || current.length > 0);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -81,7 +75,6 @@ export default function PasswordDialog({
       const answer = await submitPasswordChange({
         next,
         ...(status.hasPassword ? { current } : {}),
-        ...(needsCode ? { loginCode } : {}),
       });
       onDone(answer.created);
     } catch (caught) {
@@ -148,7 +141,10 @@ export default function PasswordDialog({
             <div className="space-y-3">
               <div className="flex gap-3 rounded-2xl bg-amber-500/12 p-4 text-[13px] leading-relaxed text-amber-800 dark:text-amber-200">
                 <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
-                <p>{t("لحماية حسابك، سجّل الدخول من جديد ثم أنشئ كلمة المرور خلال ١٥ دقيقة")}</p>
+                <p>
+                  {t("لحماية حسابك، سجّل الدخول من جديد ثم أنشئ كلمة المرور خلال ١٥ دقيقة")}
+                  {status.hasLoginCode && <> {t("ستحتاج كود الدخول الذي حفظته لتدخل من جديد.")}</>}
+                </p>
               </div>
               <button
                 type="button"
@@ -194,34 +190,6 @@ export default function PasswordDialog({
                 </div>
               )}
 
-              {needsCode && (
-                <div className="space-y-1.5">
-                  <label htmlFor={`${ids}-code`} className="block px-1 text-[13px] font-bold">
-                    {t("كود الدخول")}
-                  </label>
-                  <input
-                    id={`${ids}-code`}
-                    type="text"
-                    autoComplete="off"
-                    autoCapitalize="characters"
-                    spellCheck={false}
-                    value={loginCode}
-                    onChange={(e) => {
-                      setLoginCode(e.target.value);
-                      if (error?.field === "loginCode") setError(null);
-                    }}
-                    aria-invalid={error?.field === "loginCode" || undefined}
-                    className={`${field} font-mono tracking-wider`}
-                    dir="ltr"
-                    placeholder="XXXX-XXXX-XXXX-XXXX"
-                    autoFocus
-                  />
-                  <p className="px-1 text-[12px] text-muted-foreground">
-                    {t("للتأكد أنه حسابك: اكتب كود الدخول الذي حفظته.")}
-                  </p>
-                </div>
-              )}
-
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between px-1">
                   <label htmlFor={`${ids}-next`} className="text-[13px] font-bold">
@@ -254,7 +222,7 @@ export default function PasswordDialog({
                   aria-describedby={`${ids}-strength`}
                   className={field}
                   dir="ltr"
-                  autoFocus={!status.hasPassword && !needsCode}
+                  autoFocus={!status.hasPassword}
                 />
                 <div id={`${ids}-strength`} className="px-1">
                   <div aria-hidden className="mt-1 grid grid-cols-4 gap-1">

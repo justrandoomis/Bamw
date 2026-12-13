@@ -71,8 +71,6 @@ export interface PasswordStatus {
 export interface PasswordChangeInput {
   /** the password in use now — required when the account has one */
   current?: string;
-  /** a password-less code account may prove itself with its login code instead */
-  loginCode?: string;
   next: string;
 }
 
@@ -86,7 +84,7 @@ export class PasswordChangeError extends Error {
   constructor(
     message: string,
     readonly status: number,
-    readonly field?: "current" | "next" | "loginCode",
+    readonly field?: "current" | "next",
     readonly reauth = false,
     readonly retryAfter?: number,
   ) {
@@ -126,7 +124,7 @@ export async function submitPasswordChange(
   }
   const data = (await res.json().catch(() => ({}))) as {
     error?: string;
-    field?: "current" | "next" | "loginCode";
+    field?: "current" | "next";
     reauth?: boolean;
     retryAfter?: number;
     created?: boolean;

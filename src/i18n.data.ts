@@ -1822,9 +1822,9 @@ export const translations: Record<string, LegacyEntry> = {
   },
   "تسجيل الدخول من جديد": { en: "Sign in again", ku: "دووبارە چوونەژوورەوە" },
   "كلمة المرور الحالية": { en: "Current password", ku: "وشەی نهێنیی ئێستا" },
-  "للتأكد أنه حسابك: اكتب كود الدخول الذي حفظته.": {
-    en: "To confirm it's your account, type the login code you saved.",
-    ku: "بۆ دڵنیابوون کە هەژماری خۆتە، ئەو کۆدی چوونەژوورەوەیە بنووسە کە پاشەکەوتت کردووە.",
+  "ستحتاج كود الدخول الذي حفظته لتدخل من جديد.": {
+    en: "You'll need the login code you saved to sign back in.",
+    ku: "بۆ چوونەژوورەوەی دووبارە پێویستت بەو کۆدی چوونەژوورەوەیە دەبێت کە پاشەکەوتت کردووە.",
   },
   "٨ أحرف على الأقل. الأطول أقوى — جرّب جملة قصيرة تتذكرها.": {
     en: "At least 8 characters. Longer is stronger — try a short sentence you'll remember.",
@@ -1853,7 +1853,6 @@ export const translations: Record<string, LegacyEntry> = {
     en: "Choose a new password different from the current one",
     ku: "وشەیەکی نهێنیی نوێ هەڵبژێرە کە جیاواز بێت لە ئێستا",
   },
-  "كود الدخول غير صحيح": { en: "That login code is wrong", ku: "کۆدی چوونەژوورەوە هەڵەیە" },
   "محاولات كثيرة، انتظر قليلاً ثم حاول مجدداً": {
     en: "Too many tries — wait a little, then try again",
     ku: "هەوڵی زۆر — کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەرەوە",
