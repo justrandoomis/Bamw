@@ -133,8 +133,21 @@ export function useAuth() {
       await queryClient.cancelQueries({ queryKey: ["me"] });
       const previous = queryClient.getQueryData<{ user: PublicUser | null }>(["me"]);
       if (previous?.user) {
+        /*
+          `settings` merges, as it does on the server: a save of `{ settings:
+          { currency } }` used to replace the cached settings with that one key
+          until the answer came back, so the theme, the music track and every
+          other setting on screen flickered to their defaults on each save.
+        */
+        const settings = (patch as { settings?: Partial<PublicUser["settings"]> }).settings;
         queryClient.setQueryData(["me"], {
-          user: { ...previous.user, ...(patch as Partial<PublicUser>) },
+          user: {
+            ...previous.user,
+            ...(patch as Partial<PublicUser>),
+            ...(settings && typeof settings === "object"
+              ? { settings: { ...previous.user.settings, ...settings } }
+              : {}),
+          },
         });
       }
       return { previous };

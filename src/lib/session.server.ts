@@ -54,12 +54,42 @@ function cookieAttrs(request?: Request, maxAge = MAX_AGE) {
   return `Path=/; HttpOnly; SameSite=${sameSite}; Max-Age=${maxAge}${secureFlag}${partitioned}`;
 }
 
-export async function setSessionCookie(userId: string, request?: Request) {
+/**
+ * How a new cookie records the last time its member proved a credential.
+ *
+ * Left out — every sign-in, sign-up, phone code and OAuth callback — it is
+ * now: issuing the cookie is the proof. A path that only re-issues a session
+ * from an existing one (a new login code, a password change) passes the old
+ * session's value on with `carriedAuth`, so re-issuing never makes a session
+ * look freshly signed in; `null` there means the old cookie had none, and the
+ * new one gets none either.
+ */
+export interface SessionAuthOptions {
+  authAt?: number | null;
+}
+
+export async function setSessionCookie(
+  userId: string,
+  request?: Request,
+  options: SessionAuthOptions = {},
+) {
   const user = await findUserById(userId);
   if (!user) throw new Error("SESSION_USER_NOT_FOUND");
-  const expiresAt = Math.floor(Date.now() / 1000) + MAX_AGE;
+  const now = Math.floor(Date.now() / 1000);
+  const expiresAt = now + MAX_AGE;
   const fingerprint = await sessionFingerprint(user);
-  const signed = await signValue(`v2:${userId}:${expiresAt}:${fingerprint}`);
+  const authAt = options.authAt === undefined ? now : options.authAt;
+  /*
+    The proof time rides as an optional fifth field, still under "v2": a
+    reader that knows only four fields (this code before it, or a rollback)
+    ignores it, and a four-field cookie still reads as a valid session that
+    simply has no recorded proof time.
+  */
+  const payload =
+    authAt !== null && Number.isSafeInteger(authAt) && authAt > 0
+      ? `v2:${userId}:${expiresAt}:${fingerprint}:${authAt}`
+      : `v2:${userId}:${expiresAt}:${fingerprint}`;
+  const signed = await signValue(payload);
   return `${COOKIE}=${encodeURIComponent(signed)}; ${cookieAttrs(request)}`;
 }
 
@@ -77,8 +107,12 @@ export async function setSessionCookie(userId: string, request?: Request) {
  * its own failures, because nobody should be unable to sign in over a
  * referral.
  */
-export async function establishSession(userId: string, request?: Request): Promise<string> {
-  const cookie = await setSessionCookie(userId, request);
+export async function establishSession(
+  userId: string,
+  request?: Request,
+  options: SessionAuthOptions = {},
+): Promise<string> {
+  const cookie = await setSessionCookie(userId, request, options);
   if (request) {
     const { bindAttributionToUser } = await import("./referral/service.server");
     await bindAttributionToUser(request, userId);
@@ -118,6 +152,33 @@ export async function getSessionUser(request?: Request): Promise<User | undefine
   if (!user) return undefined;
   const expected = await sessionFingerprint(user);
   return constantTimeEqual(fingerprint!, expected) ? user : undefined;
+}
+
+/**
+ * When the member behind this request's session last proved a credential —
+ * a password, a code, Google — in Unix seconds.
+ *
+ * Read from the signed session itself, never from when the cookie was made:
+ * some paths re-issue a cookie from an existing session (a new login code, a
+ * password change), and those carry this value over instead of resetting it.
+ * Undefined for a cookie made before the value was recorded, which therefore
+ * never counts as a recent sign-in, and for anything that is not a valid,
+ * signed, unexpired session.
+ */
+export async function sessionAuthAt(request?: Request): Promise<number | undefined> {
+  const raw = readCookie(request);
+  if (!raw) return undefined;
+  const value = await unsignValue(raw);
+  const [version, , expiresAt, , authAt] = (value ?? "").split(":");
+  if (version !== "v2" || !/^\d{10}$/.test(expiresAt ?? "")) return undefined;
+  if (Number(expiresAt) <= Math.floor(Date.now() / 1000)) return undefined;
+  if (!/^\d{1,12}$/.test(authAt ?? "")) return undefined;
+  return Number(authAt);
+}
+
+/** The options that pass this request's proof time on to a re-issued session. */
+export async function carriedAuth(request?: Request): Promise<SessionAuthOptions> {
+  return { authAt: (await sessionAuthAt(request)) ?? null };
 }
 
 async function sessionFingerprint(user: User): Promise<string> {

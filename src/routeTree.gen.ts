@@ -34,6 +34,7 @@ import { Route as WheelRouteImport } from './routes/wheel'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminImportRouteImport } from './routes/admin.import'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as ApiAccountPasswordRouteImport } from './routes/api/account-password'
 import { Route as ApiAdminWipeRouteImport } from './routes/api/admin-wipe'
 import { Route as ApiAuthRouteImport } from './routes/api/auth'
 import { Route as ApiBananaRouteImport } from './routes/api/banana'
@@ -268,6 +269,11 @@ const AdminImportRoute = AdminImportRouteImport.update({
 const AdminOrdersRoute = AdminOrdersRouteImport.update({
   id: '/admin/orders',
   path: '/admin/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccountPasswordRoute = ApiAccountPasswordRouteImport.update({
+  id: '/api/account-password',
+  path: '/api/account-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminWipeRoute = ApiAdminWipeRouteImport.update({
@@ -864,6 +870,7 @@ export interface FileRoutesByFullPath {
   '/wheel': typeof WheelRoute
   '/admin/import': typeof AdminImportRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/api/account-password': typeof ApiAccountPasswordRoute
   '/api/admin-wipe': typeof ApiAdminWipeRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/banana': typeof ApiBananaRoute
@@ -1001,6 +1008,7 @@ export interface FileRoutesByTo {
   '/wheel': typeof WheelRoute
   '/admin/import': typeof AdminImportRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/api/account-password': typeof ApiAccountPasswordRoute
   '/api/admin-wipe': typeof ApiAdminWipeRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/banana': typeof ApiBananaRoute
@@ -1139,6 +1147,7 @@ export interface FileRoutesById {
   '/wheel': typeof WheelRoute
   '/admin/import': typeof AdminImportRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/api/account-password': typeof ApiAccountPasswordRoute
   '/api/admin-wipe': typeof ApiAdminWipeRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/banana': typeof ApiBananaRoute
@@ -1278,6 +1287,7 @@ export interface FileRouteTypes {
     | '/wheel'
     | '/admin/import'
     | '/admin/orders'
+    | '/api/account-password'
     | '/api/admin-wipe'
     | '/api/auth'
     | '/api/banana'
@@ -1415,6 +1425,7 @@ export interface FileRouteTypes {
     | '/wheel'
     | '/admin/import'
     | '/admin/orders'
+    | '/api/account-password'
     | '/api/admin-wipe'
     | '/api/auth'
     | '/api/banana'
@@ -1552,6 +1563,7 @@ export interface FileRouteTypes {
     | '/wheel'
     | '/admin/import'
     | '/admin/orders'
+    | '/api/account-password'
     | '/api/admin-wipe'
     | '/api/auth'
     | '/api/banana'
@@ -1690,6 +1702,7 @@ export interface RootRouteChildren {
   WheelRoute: typeof WheelRoute
   AdminImportRoute: typeof AdminImportRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
+  ApiAccountPasswordRoute: typeof ApiAccountPasswordRoute
   ApiAdminWipeRoute: typeof ApiAdminWipeRoute
   ApiAuthRoute: typeof ApiAuthRoute
   ApiBananaRoute: typeof ApiBananaRoute
@@ -1965,6 +1978,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/orders'
       fullPath: '/admin/orders'
       preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/account-password': {
+      id: '/api/account-password'
+      path: '/api/account-password'
+      fullPath: '/api/account-password'
+      preLoaderRoute: typeof ApiAccountPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin-wipe': {
@@ -2839,6 +2859,7 @@ const rootRouteChildren: RootRouteChildren = {
   WheelRoute: WheelRoute,
   AdminImportRoute: AdminImportRoute,
   AdminOrdersRoute: AdminOrdersRoute,
+  ApiAccountPasswordRoute: ApiAccountPasswordRoute,
   ApiAdminWipeRoute: ApiAdminWipeRoute,
   ApiAuthRoute: ApiAuthRoute,
   ApiBananaRoute: ApiBananaRoute,

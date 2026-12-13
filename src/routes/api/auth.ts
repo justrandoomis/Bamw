@@ -26,7 +26,12 @@ import {
 import { usernameProblemText } from "@/lib/loginCode";
 import { isOwnerEmail } from "@/lib/owner-auth.server";
 import { isPlaceholderEmail } from "@/lib/phone";
-import { clearSessionCookie, getSessionUser, establishSession } from "@/lib/session.server";
+import {
+  carriedAuth,
+  clearSessionCookie,
+  getSessionUser,
+  establishSession,
+} from "@/lib/session.server";
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
 
 interface AuthBody {
@@ -167,7 +172,15 @@ export const Route = createFileRoute("/api/auth")({
             const refreshed = await findUserById(current.id);
             return json(
               { code, user: refreshed ? toPublicUser(refreshed) : null },
-              { headers: { "set-cookie": await establishSession(current.id, request) } },
+              {
+                headers: {
+                  "set-cookie": await establishSession(
+                    current.id,
+                    request,
+                    await carriedAuth(request),
+                  ),
+                },
+              },
             );
           }
 
