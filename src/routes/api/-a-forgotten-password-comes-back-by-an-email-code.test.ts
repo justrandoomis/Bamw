@@ -111,6 +111,15 @@ beforeEach(() => {
   emails = [];
   vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
     if (String(url) !== "https://api.resend.com/emails") throw new Error(`unexpected ${url}`);
+    /*
+      Only the reset-code emails are counted. A finished reset also sends a
+      «password changed» notice after its answer, and under load that one can
+      land while the next test is already running.
+    */
+    const sent = JSON.parse(String(init?.body)) as { subject?: string };
+    if (!String(sent.subject ?? "").startsWith("رمز استعادة كلمة المرور")) {
+      return Response.json({ id: "notice" });
+    }
     emails.push({
       ...JSON.parse(String(init?.body)),
       auth: new Headers(init?.headers).get("authorization"),
