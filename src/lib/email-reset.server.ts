@@ -119,6 +119,24 @@ async function emailSendAllowance(request: Request, email: string): Promise<Resp
   return undefined;
 }
 
+/**
+ * How many codes one address and one network may try. A code allows five
+ * tries; this bounds the guessing across the codes an hour of sends can ask
+ * for. Counted before the account is looked up, like the send limits, so an
+ * unknown address runs out at the same point as a registered one.
+ */
+async function emailVerifyAllowance(request: Request, email: string): Promise<Response | undefined> {
+  const HOUR = 60 * 60;
+  for (const take of [
+    () => consumeRateLimit(request, "otp-email-verify-address", 30, HOUR),
+    () => consumeRateLimit(request, "otp-email-verify", 20, HOUR, email, { anyAddress: true }),
+  ]) {
+    const result = await take();
+    if (!result.allowed) return rateLimitResponse(result.retryAfter);
+  }
+  return undefined;
+}
+
 async function deliverResetCode(to: string, code: string, codeId: string): Promise<boolean> {
   const message = passwordResetEmail(code);
   // Keyed by the stored code, so a retried send cannot email the member twice.
@@ -183,6 +201,9 @@ export async function handleEmailReset(request: Request, data: EmailResetBody): 
   if (password !== undefined && (password.length < 8 || password.length > 128)) {
     return json({ error: "كلمة المرور يجب أن تكون من ٨ إلى ١٢٨ حرفاً" }, { status: 400 });
   }
+
+  const refused = await emailVerifyAllowance(request, email);
+  if (refused) return refused;
 
   const account = await findUserByEmail(email);
   const accepted =

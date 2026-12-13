@@ -15,6 +15,24 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { createSqliteD1, type FakeD1 } from "@/test/sqlite-d1";
 
 const db: FakeD1 = createSqliteD1();
+
+/*
+  The SQLite harness answers each statement at once, so requests sent together
+  run one after another and a race never shows. With `slowDb` on, every
+  statement waits a timer turn first: parallel requests then take turns
+  statement by statement, as they do against D1.
+*/
+let slowDb = false;
+const realPrepare = db.prepare.bind(db);
+const later = () => new Promise((resolve) => setTimeout(resolve, 0));
+const slowed = (statement: any): any => ({
+  ...statement,
+  bind: (...values: unknown[]) => slowed(statement.bind(...values)),
+  all: async () => (slowDb && (await later()), statement.all()),
+  first: async () => (slowDb && (await later()), statement.first()),
+  run: async () => (slowDb && (await later()), statement.run()),
+});
+db.prepare = ((sql: string) => slowed(realPrepare(sql))) as FakeD1["prepare"];
 const VARS: Record<string, string | undefined> = {
   SESSION_SECRET: "test-session-secret-0123456789abcdef",
 };
@@ -80,7 +98,9 @@ const member = (email: string) =>
   a second test reusing one would be told to wait.
 */
 beforeAll(async () => {
-  for (const name of ["sara", "noor", "huda", "zain", "rana", "lina", "maha", "dana", "expiry"]) {
+  for (const name of [
+    "sara", "noor", "huda", "zain", "rana", "lina", "maha", "dana", "expiry", "rush", "late",
+  ]) {
     await member(`${name}@example.com`);
   }
 });
@@ -99,6 +119,7 @@ beforeEach(() => {
   });
 });
 afterEach(() => {
+  slowDb = false;
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
@@ -233,6 +254,38 @@ describe("the code", () => {
     const wrong = code === "111111" ? "222222" : "111111";
     for (let i = 0; i < 5; i += 1) await verify("dana@example.com", wrong);
     expect((await verify("dana@example.com", code, "too-late-password")).res.status).toBe(400);
+  });
+
+  /*
+    The try used to be counted after the comparison, so guesses sent together
+    all read «0 tries used» and were all compared.
+  */
+  it("compares only five of ten guesses sent at once, then locks the code", async () => {
+    await send("rush@example.com");
+    const code = await codeFrom();
+    // Nine wrong guesses and, last, the right one — all at once.
+    const guesses = [
+      ...Array.from({ length: 10 }, (_, i) => String(100000 + i)).filter((c) => c !== code).slice(0, 9),
+      code,
+    ];
+    slowDb = true;
+    const answers = await Promise.all(guesses.map((c) => verify("rush@example.com", c)));
+    slowDb = false;
+
+    // Five tries went to the first five; the right code, tenth, never got one.
+    expect(answers.map((a) => a.res.status)).toEqual(Array(10).fill(400));
+    expect((await verify("rush@example.com", code, "too-late-password")).res.status).toBe(400);
+  });
+
+  it("still takes the right code on the fifth try, and then the password", async () => {
+    await send("late@example.com");
+    const code = await codeFrom();
+    const wrong = code === "333333" ? "444444" : "333333";
+    for (let i = 0; i < 4; i += 1) await verify("late@example.com", wrong);
+    expect((await verify("late@example.com", code)).data).toEqual({ verified: true });
+    const saved = await verify("late@example.com", code, "found-it-at-last");
+    expect(saved.res.status).toBe(200);
+    expect(saved.res.headers.get("set-cookie")).toContain("banana_session=");
   });
 
   it("refuses the right code after five minutes", async () => {

@@ -909,6 +909,11 @@ export async function issueEmailResetCode(
  * still counted, so checking first gives a guesser nothing extra. The password
  * is set only with `consume`, whose claim succeeds once — the same code can
  * never set a second password.
+ *
+ * Every guess takes its try (`takeEmailResetTry`) before it is compared, not
+ * after: counting after meant ten guesses sent at once all read «0 tries used»
+ * and were all compared. A right guess hands its try back, so the member who
+ * gets it on the fifth go can still check it and then save the password.
  */
 export async function checkEmailResetCode(
   userId: string,
@@ -922,13 +927,50 @@ export async function checkEmailResetCode(
     await purge(key, "reset");
     return false;
   }
+  if (!(await takeEmailResetTry(record.id))) return false;
   const expected = await computeOtpHash(code.trim(), key, "reset");
-  if (!constantTimeEqual(expected, record.codeHash)) {
-    await bumpAttempts(record.id, record.attempts + 1);
-    return false;
-  }
+  if (!constantTimeEqual(expected, record.codeHash)) return false;
+  await returnEmailResetTry(record.id);
   if (!opts.consume) return true;
   if (!(await markConsumed(record.id))) return false;
   await purge(key, "reset");
   return true;
+}
+
+/**
+ * Take one of the code's tries, or say there is none left.
+ *
+ * One conditional UPDATE, so parallel guesses queue on the row: exactly
+ * OTP_MAX_ATTEMPTS of them see `changes() = 1`, however many arrive together.
+ */
+async function takeEmailResetTry(id: string): Promise<boolean> {
+  if (await d1Ready()) {
+    const taken = await d1RunChanges(
+      `UPDATE otp_codes SET attempts = attempts + 1
+       WHERE id = ? AND verified_at IS NULL AND attempts < ?`,
+      id,
+      OTP_MAX_ATTEMPTS,
+    );
+    return taken === 1;
+  }
+  let taken = false;
+  await mutateJson<OtpRecord[]>(OTP_STORAGE_KEY, [], (current) =>
+    current.map((row) => {
+      if (row.id !== id || row.verifiedAt || row.attempts >= OTP_MAX_ATTEMPTS) return row;
+      taken = true;
+      return { ...row, attempts: row.attempts + 1 };
+    }),
+  );
+  return taken;
+}
+
+/** Give back the try a right guess took — only someone holding the code gets here. */
+async function returnEmailResetTry(id: string): Promise<void> {
+  if (await d1Ready()) {
+    await d1Run(`UPDATE otp_codes SET attempts = attempts - 1 WHERE id = ? AND attempts > 0`, id);
+    return;
+  }
+  await mutateJson<OtpRecord[]>(OTP_STORAGE_KEY, [], (current) =>
+    current.map((row) => (row.id === id && row.attempts > 0 ? { ...row, attempts: row.attempts - 1 } : row)),
+  );
 }
