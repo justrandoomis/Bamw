@@ -35,13 +35,16 @@ const CROSS_ORIGIN_POST_PATHS = new Set([
   "/api/public/hooks/contests-draw",
 ]);
 
-/** Browser CSRF defence for cookie-authenticated JSON API mutations. */
+/** Browser CSRF defence for every cookie-authenticated mutation (API routes and server functions). */
 export function rejectCrossSiteMutation(request: Request): Response | undefined {
   if (!/^(POST|PUT|PATCH|DELETE)$/i.test(request.method)) return undefined;
   const url = new URL(request.url);
-  if (!url.pathname.startsWith("/api/") || CROSS_ORIGIN_POST_PATHS.has(url.pathname)) {
-    return undefined;
-  }
+  /*
+    Every write, not only /api: server functions (/_serverFn/…: cart, support
+    messages) read the same SameSite=None session cookie. Nothing outside the
+    list above takes a cross-site post on purpose.
+  */
+  if (CROSS_ORIGIN_POST_PATHS.has(url.pathname)) return undefined;
 
   const fetchSite = (request.headers.get("sec-fetch-site") ?? "").toLowerCase();
   if (fetchSite === "cross-site") {
