@@ -61,7 +61,16 @@ export default function PasswordDialog({
 
   const strength = passwordStrength(next);
   const lengthProblem = passwordProblem(next);
-  const mismatch = confirm.length > 0 && confirm !== next;
+  /*
+    Wrong only once it cannot still become right: while the second box is a
+    beginning of the first, the member is still typing. This said «don't
+    match» from the first letter, so it read as an error before there was one.
+  */
+  const confirmMatches = confirm.length > 0 && confirm === next;
+  const mismatch =
+    confirm.length > 0 &&
+    confirm !== next &&
+    (confirm.length >= next.length || !next.startsWith(confirm));
   const canSubmit =
     !busy && !lengthProblem && confirm === next && (!status.hasPassword || current.length > 0);
 
@@ -266,9 +275,18 @@ export default function PasswordDialog({
                 />
                 <p
                   id={`${ids}-confirm-note`}
-                  className="min-h-4 px-1 text-[12px] font-bold text-red-600 dark:text-red-400"
+                  aria-live="polite"
+                  className={`min-h-4 px-1 text-[12px] font-bold ${
+                    confirmMatches
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-red-600 dark:text-red-400"
+                  }`}
                 >
-                  {mismatch || (touched && confirm !== next) ? t("كلمتا المرور غير متطابقتين") : ""}
+                  {mismatch || (touched && confirm !== next)
+                    ? t("كلمتا المرور غير متطابقتين")
+                    : confirmMatches
+                      ? `✓ ${t("كلمتا المرور متطابقتان")}`
+                      : ""}
                 </p>
               </div>
 

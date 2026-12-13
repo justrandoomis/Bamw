@@ -298,6 +298,21 @@ export function EmailPasswordCard({
           placeholder={tr("أعد كتابة كلمة المرور")}
           autoComplete="new-password"
         />
+        {/* Said as the member types, not only after «save»: still typing is not wrong yet. */}
+        <p
+          aria-live="polite"
+          className={`-mt-1 min-h-4 px-4 text-right text-[12px] font-[800] ${
+            confirm.length > 0 && confirm === password ? "text-emerald-700" : "text-red-600"
+          }`}
+        >
+          {confirm.length === 0
+            ? ""
+            : confirm === password
+              ? `✓ ${tr("كلمتا المرور متطابقتان")}`
+              : confirm.length >= password.length || !password.startsWith(confirm)
+                ? tr("كلمتا المرور غير متطابقتين")
+                : ""}
+        </p>
 
         <SubmitButton
           isLoading={save.isPending}

@@ -1010,32 +1010,23 @@ function ForgotPasswordCard({
       <div
         className={`space-y-4 ${needsLinking?.isVerification ? "opacity-40 pointer-events-none" : ""}`}
       >
-        <div className="mb-4 flex gap-2">
-          {(emailAvailable
-            ? (["phone", "member", "email"] as const)
-            : (["phone", "member"] as const)
-          ).map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => {
-                setMode(value);
-                setError(undefined);
-              }}
-              className={`flex-1 rounded-xl px-3 py-2 text-[13px] font-[800] transition-colors ${
-                mode === value
-                  ? "bg-[var(--ink)] text-[var(--paper)]"
-                  : "bg-[var(--ink)]/10 text-[var(--ink-soft)]"
-              }`}
-            >
-              {value === "phone"
-                ? tr("رقم الهاتف")
-                : value === "member"
-                  ? tr("رقم العضوية")
-                  : tr("البريد الإلكتروني")}
-            </button>
-          ))}
-        </div>
+        {/*
+          The same tabs as the sign-in screen. These were drawn by hand with a
+          `--paper` text colour that no stylesheet defines, so the chosen tab
+          read dark on dark.
+        */}
+        <MethodTabs
+          value={mode}
+          onChange={(next) => {
+            setMode(next);
+            setError(undefined);
+          }}
+          options={[
+            { id: "phone" as const, label: tr("رقم الهاتف") },
+            { id: "member" as const, label: tr("رقم العضوية") },
+            ...(emailAvailable ? [{ id: "email" as const, label: tr("البريد الإلكتروني") }] : []),
+          ]}
+        />
 
         <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
           {mode === "email" ? (
@@ -1564,7 +1555,12 @@ function ProfileSetupCard({ onNavigate }: CardProps) {
                     : "border-[var(--ink-soft)]"
                 }`}
               >
-                <img src={src} alt={tr("أفتار")} className="h-full w-full object-cover" loading="lazy" />
+                <img
+                  src={src}
+                  alt={tr("أفتار")}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
               </button>
             ))}
           </div>

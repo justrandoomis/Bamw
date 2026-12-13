@@ -29,6 +29,7 @@ export const translations: Record<string, LegacyEntry> = {
   },
   "تغيير البريد الإلكتروني": { en: "Change email", ku: "گۆڕینی ئیمەیڵ" },
   "كلمتا المرور غير متطابقتين": { en: "The passwords don't match", ku: "وشە نهێنییەکان وەک یەک نین" },
+  "كلمتا المرور متطابقتان": { en: "The passwords match", ku: "وشە نهێنییەکان وەک یەکن" },
   "اطلب رمزاً جديداً": { en: "Ask for a new code", ku: "کۆدێکی نوێ داوا بکە" },
   "تأكيد كلمة المرور": { en: "Confirm password", ku: "دووپاتکردنەوەی وشەی نهێنی" },
   "أعد كتابة كلمة المرور": { en: "Type the password again", ku: "وشەی نهێنی دووبارە بنووسەوە" },
