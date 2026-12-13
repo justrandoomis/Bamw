@@ -120,6 +120,27 @@ export async function getSessionUser(request?: Request): Promise<User | undefine
   return constantTimeEqual(fingerprint!, expected) ? user : undefined;
 }
 
+/**
+ * When the session in this request was opened, in Unix seconds.
+ *
+ * A session is never extended or silently re-issued — every cookie comes from
+ * a sign-in (or a credential change that hands this device a new one) and
+ * expires exactly `MAX_AGE` after it — so its expiry minus `MAX_AGE` is the
+ * moment the member last proved who they are. Steps that need a recent proof
+ * (creating a first password) read it here. Undefined for anything that is not
+ * a valid, signed, unexpired session.
+ */
+export async function sessionStartedAt(request?: Request): Promise<number | undefined> {
+  const raw = readCookie(request);
+  if (!raw) return undefined;
+  const value = await unsignValue(raw);
+  const [version, , expiresAt] = (value ?? "").split(":");
+  if (version !== "v2" || !/^\d{10}$/.test(expiresAt ?? "")) return undefined;
+  const expiry = Number(expiresAt);
+  if (expiry <= Math.floor(Date.now() / 1000)) return undefined;
+  return expiry - MAX_AGE;
+}
+
 async function sessionFingerprint(user: User): Promise<string> {
   const material = [
     user.passwordHash,
