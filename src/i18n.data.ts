@@ -12,6 +12,52 @@ import { LEGACY_TR } from "./i18n.tr";
  * else, so no one sees a flash of untranslated text.
  */
 export const translations: Record<string, LegacyEntry> = {
+  /* Forgot password by email (auth.tsx). */
+  "أرسلنا رمزاً إلى بريدك": { en: "We sent a code to your email", ku: "کۆدێکمان بۆ ئیمەیڵەکەت نارد" },
+  "إذا كان البريد مسجلاً سيصلك رمز": {
+    en: "If this email is registered, a code is on its way",
+    ku: "ئەگەر ئەم ئیمەیڵە تۆمارکرابێت، کۆدێکت پێدەگات",
+  },
+  "إن لم تجده فانظر في مجلد الرسائل غير المرغوب فيها.": {
+    en: "If you can't find it, check your spam folder.",
+    ku: "ئەگەر نەتدۆزییەوە، فۆڵدەری سپام بپشکنە.",
+  },
+  "ينتهي الرمز خلال": { en: "The code expires in", ku: "کۆدەکە بەسەردەچێت لە ماوەی" },
+  "انتهت صلاحية الرمز، اطلب رمزاً جديداً": {
+    en: "The code has expired, ask for a new one",
+    ku: "کۆدەکە بەسەرچوو، کۆدێکی نوێ داوا بکە",
+  },
+  "تغيير البريد الإلكتروني": { en: "Change email", ku: "گۆڕینی ئیمەیڵ" },
+  "كلمتا المرور غير متطابقتين": { en: "The passwords don't match", ku: "وشە نهێنییەکان وەک یەک نین" },
+  "اطلب رمزاً جديداً": { en: "Ask for a new code", ku: "کۆدێکی نوێ داوا بکە" },
+  "تأكيد كلمة المرور": { en: "Confirm password", ku: "دووپاتکردنەوەی وشەی نهێنی" },
+  "أعد كتابة كلمة المرور": { en: "Type the password again", ku: "وشەی نهێنی دووبارە بنووسەوە" },
+  "أدخل بريداً إلكترونياً صحيحاً": { en: "Enter a valid email", ku: "ئیمەیڵێکی دروست بنووسە" },
+  "سنرسل رمز التحقق إلى البريد المسجل في حسابك.": {
+    en: "We'll send the code to the email on your account.",
+    ku: "کۆدی پشتڕاستکردنەوە بۆ ئەو ئیمەیڵە دەنێرین کە لە هەژمارەکەتدا تۆمارکراوە.",
+  },
+  "الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً إن لزم.": {
+    en: "The code is wrong or has expired. Ask for a new one if needed.",
+    ku: "کۆدەکە هەڵەیە یان بەسەرچووە. ئەگەر پێویست بوو کۆدێکی نوێ داوا بکە.",
+  },
+  "الاستعادة عبر البريد الإلكتروني غير متاحة حالياً.": {
+    en: "Recovery by email isn't available right now.",
+    ku: "گەڕاندنەوە لە ڕێگەی ئیمەیڵەوە ئێستا بەردەست نییە.",
+  },
+  "استخدم رقم الهاتف أو رقم العضوية لاستعادة الحساب.": {
+    en: "Use your phone number or member number to recover your account.",
+    ku: "ژمارەی مۆبایل یان ژمارەی ئەندامێتی بەکاربهێنە بۆ گەڕاندنەوەی هەژمارەکەت.",
+  },
+  "البريد الإلكتروني يُستخدم هنا لاستعادة كلمة المرور فقط": {
+    en: "Email is used here only to reset a password",
+    ku: "ئیمەیڵ لێرەدا تەنها بۆ گەڕاندنەوەی وشەی نهێنی بەکاردێت",
+  },
+  "الرمز يجب أن يكون ٦ أرقام": { en: "The code must be 6 digits", ku: "کۆدەکە دەبێت ٦ ژمارە بێت" },
+  "طلبات كثيرة، حاول لاحقاً": {
+    en: "Too many requests, try again later",
+    ku: "داواکاری زۆرە، دواتر هەوڵ بدەرەوە",
+  },
   /* Search: the header box, and the results page it opens. */
   الألعاب: { en: "Games", ku: "یارییەکان" },
   الأجهزة: { en: "Consoles", ku: "ئامێرەکان" },

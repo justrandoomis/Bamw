@@ -28,6 +28,7 @@ import { mutateJson, readJson } from "./storage.server";
 import { sendWhatsappOtp, maskPhoneForLog } from "./whatsapp.server";
 import { sendTelegramMessage } from "./telegram.server";
 import { normalizePhone } from "./phone";
+import { constantTimeEqual } from "./security.server";
 
 export type OtpPurpose =
   | "signup"
@@ -59,7 +60,8 @@ interface OtpRecord {
   user_id?: string | null | undefined;
   phone: string;
   purpose: OtpPurpose;
-  channel: OtpChannel;
+  /** "email" only for the password-reset codes `issueEmailResetCode` stores. */
+  channel: OtpChannel | "email";
   destination?: string | null | undefined;
   codeHash: string;
   expiresAt: string;
@@ -822,4 +824,153 @@ export async function assertOtp(phone: string, purpose: OtpPurpose, code: string
     throw new OtpError("تم استخدام هذا الرمز مسبقاً، اطلب رمزاً جديداً");
   }
   await purge(canonicalPhone, purpose);
+}
+
+/* ------------------------- password reset by email ------------------------ */
+
+/**
+ * Where an email reset code is kept: under the account, never the address.
+ *
+ * The `phone` column is the key every helper above reads, so a code bound to
+ * `email:<user id>` gets the same expiry, attempt count, single-use claim and
+ * purge as a phone code without a second table — and the address itself is
+ * not copied into one more place.
+ */
+export function emailResetKey(userId: string): string {
+  return `email:${userId}`;
+}
+
+/**
+ * Store a reset code for this account and hand it to `deliver`.
+ *
+ * Same life as a WhatsApp code: the new code is stored first, older ones are
+ * dropped only once this one has gone out, and a code that could not be sent
+ * is removed so the member is never told to type something they never got.
+ *
+ * Returns false (and sends nothing) while the last code is inside its resend
+ * cooldown. The route answers the same either way — whether a code went out is
+ * exactly what an address-prober wants to learn — so this is a second guard
+ * behind the route's own per-address limit, not a message for the member.
+ */
+export async function issueEmailResetCode(
+  userId: string,
+  deliver: (code: string, codeId: string) => Promise<boolean>,
+): Promise<boolean> {
+  const key = emailResetKey(userId);
+  const previous = await latest(key, "reset");
+  if (
+    previous &&
+    !previous.verifiedAt &&
+    Date.now() - Date.parse(previous.createdAt) < OTP_RESEND_MS
+  ) {
+    return false;
+  }
+
+  const code = generateSecureOtpCode();
+  const id = randomId("otp");
+  await insert({
+    id,
+    user_id: userId,
+    phone: key,
+    purpose: "reset",
+    channel: "email",
+    destination: null,
+    codeHash: await computeOtpHash(code, key, "reset"),
+    expiresAt: new Date(Date.now() + OTP_TTL_MS).toISOString(),
+    attempts: 0,
+    createdAt: new Date().toISOString(),
+  });
+
+  let delivered = false;
+  try {
+    delivered = await deliver(code, id);
+  } catch {
+    delivered = false;
+  }
+  if (!delivered) {
+    await remove(id);
+    return false;
+  }
+  await purge(key, "reset", id);
+  return true;
+}
+
+/**
+ * Check an email reset code, and with `consume` spend it.
+ *
+ * Unlike `assertOtp` this only answers yes or no. Its messages tell «no code
+ * was asked for» apart from «wrong code» and «expired», and for a code sent to
+ * an address that difference says whether the address has an account: anyone
+ * can ask for a code for any address and then try one. The route turns every
+ * no into one sentence.
+ *
+ * Without `consume` a right code is left as it is, so the screen can say
+ * «wrong code» on the boxes before asking for the new password; a wrong one is
+ * still counted, so checking first gives a guesser nothing extra. The password
+ * is set only with `consume`, whose claim succeeds once — the same code can
+ * never set a second password.
+ *
+ * Every guess takes its try (`takeEmailResetTry`) before it is compared, not
+ * after: counting after meant ten guesses sent at once all read «0 tries used»
+ * and were all compared. A right guess hands its try back, so the member who
+ * gets it on the fifth go can still check it and then save the password.
+ */
+export async function checkEmailResetCode(
+  userId: string,
+  code: string,
+  opts: { consume: boolean },
+): Promise<boolean> {
+  const key = emailResetKey(userId);
+  const record = await latest(key, "reset");
+  if (!record || record.verifiedAt || record.purpose !== "reset") return false;
+  if (Date.parse(record.expiresAt) < Date.now() || record.attempts >= OTP_MAX_ATTEMPTS) {
+    await purge(key, "reset");
+    return false;
+  }
+  if (!(await takeEmailResetTry(record.id))) return false;
+  const expected = await computeOtpHash(code.trim(), key, "reset");
+  if (!constantTimeEqual(expected, record.codeHash)) return false;
+  await returnEmailResetTry(record.id);
+  if (!opts.consume) return true;
+  if (!(await markConsumed(record.id))) return false;
+  await purge(key, "reset");
+  return true;
+}
+
+/**
+ * Take one of the code's tries, or say there is none left.
+ *
+ * One conditional UPDATE, so parallel guesses queue on the row: exactly
+ * OTP_MAX_ATTEMPTS of them see `changes() = 1`, however many arrive together.
+ */
+async function takeEmailResetTry(id: string): Promise<boolean> {
+  if (await d1Ready()) {
+    const taken = await d1RunChanges(
+      `UPDATE otp_codes SET attempts = attempts + 1
+       WHERE id = ? AND verified_at IS NULL AND attempts < ?`,
+      id,
+      OTP_MAX_ATTEMPTS,
+    );
+    return taken === 1;
+  }
+  let taken = false;
+  await mutateJson<OtpRecord[]>(OTP_STORAGE_KEY, [], (current) =>
+    current.map((row) => {
+      if (row.id !== id || row.verifiedAt || row.attempts >= OTP_MAX_ATTEMPTS) return row;
+      taken = true;
+      return { ...row, attempts: row.attempts + 1 };
+    }),
+  );
+  return taken;
+}
+
+/** Give back the try a right guess took — only someone holding the code gets here. */
+async function returnEmailResetTry(id: string): Promise<void> {
+  if (await d1Ready()) {
+    await d1Run(`UPDATE otp_codes SET attempts = attempts - 1 WHERE id = ? AND attempts > 0`, id);
+    return;
+  }
+  await mutateJson<OtpRecord[]>(OTP_STORAGE_KEY, [], (current) =>
+    current.map((row) => (row.id === id && row.attempts > 0 ? { ...row, attempts: row.attempts - 1 } : row)),
+  );
 }
