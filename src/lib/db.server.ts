@@ -3349,67 +3349,22 @@ export async function appendMessage(
   }
 
   // Notification: Chat Message
-  const thread = await getThread(threadId);
-  if (thread) {
-    if (full.senderRole === "admin") {
-      /* Same field, same silence — the member was never told the shop replied. */
-      const memberChatId = await getUserTelegramChatId(String(thread.userId ?? ""));
-      /*
-        A support reply is a message, and a member who has switched those off in
-        `/telegram/notifications` does not get the Telegram push. The reply is
-        still written to the thread and still shown in the app — this guards the
-        notification, never the message.
-      */
-      const wantsMessages =
-        memberChatId && (await memberAllowsNotification(String(thread.userId ?? ""), "messages"));
-      if (memberChatId && wantsMessages) {
-        /*
-          What the message actually is.
-
-          This read `body["text"] || "أرسل صورة"`, and that fallback is right
-          for exactly one kind: an attachment with no caption. Every other
-          admin-authored kind keeps its content in named fields and carries no
-          `text` — a delivered account is `{email, password, title}`, a
-          verification code is `{code, expiresAt}` — so the buyer whose game
-          account had just arrived was told, on Telegram, that the shop had
-          sent them a picture. Worse than silence: silence sends them to look.
-
-          The value itself stays out of Telegram. `memberMessagePreview` names
-          what arrived and sends them to the app to read it.
-        */
-        const preview = memberMessagePreview({ kind: full.kind, body: full.body });
-        /*
-          One message, with a way back into the conversation.
-
-          `POST /api/chat` used to send a second Telegram message of its own
-          right after this one, so a single admin reply arrived twice — this
-          one plain, and that one carrying the button. There is no reason for
-          two, and the button belongs on the notification every admin message
-          produces rather than on the one route that happened to add it: a
-          reply sent from the Telegram group, or a delivered account, went
-          through this path alone and had no way back.
-        */
-        const { telegramMiniAppDeepLink } = await import("./telegram.server");
-        await sendTelegramMessage(
-          memberChatId,
-          `💬 <b>رسالة جديدة من الدعم</b>\n\nفي محادثة: ${escapeHtml(String(thread.subject ?? ""))}\n\n${escapeHtml(preview)}`,
-          {
-            parse_mode: "HTML",
-            reply_markup: {
-              inline_keyboard: [
-                [
-                  {
-                    text: "💬 فتح المحادثة",
-                    url: telegramMiniAppDeepLink(
-                      thread.orderId ? `order_${thread.orderId}` : `chat_${threadId}`,
-                    ),
-                  },
-                ],
-              ],
-            },
-          },
-        );
+  if (full.senderRole === "admin") {
+    /*
+      The member is told the shop replied — on Telegram, in the browser and by
+      email, as their own switches allow. `member-notify.server.ts` holds the
+      rules (the `messages` category, each channel, the email throttle, never
+      the delivered password); this only hands it the reply. It never throws:
+      the reply is written and shown whatever happens to the notification.
+    */
+    try {
+      const thread = await getThread(threadId);
+      if (thread) {
+        const { notifyMemberOfReply } = await import("./member-notify.server");
+        await notifyMemberOfReply(thread, full);
       }
+    } catch (notifyErr) {
+      console.warn(`[db:appendMessage:notify_warning] threadId=${threadId}`, notifyErr);
     }
   }
 

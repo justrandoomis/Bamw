@@ -150,6 +150,16 @@ export function getNotificationConfigStatus() {
     googleConfigured: hasValue("GOOGLE_CLIENT_ID") && hasValue("GOOGLE_CLIENT_SECRET"),
     appleConfigured: hasValue("APPLE_CLIENT_ID") && hasValue("APPLE_PRIVATE_KEY"),
     ownerEmailConfigured: hasValue("OWNER_EMAILS", 3),
+    /*
+      Browser notifications: all three or none. The public key is a 65-byte
+      point (87 base64url characters), the private one 32 bytes (43).
+      `push-subscriptions.server.ts` checks the shapes properly before use.
+    */
+    webPushConfigured:
+      hasValue("VAPID_PUBLIC_KEY", 80) &&
+      hasValue("VAPID_PRIVATE_KEY", 40) &&
+      hasValue("VAPID_SUBJECT", 8),
+    emailConfigured: hasValue("RESEND_API_KEY", 8) && hasValue("EMAIL_FROM", 3),
     ownerPhoneConfigured: hasValue("OWNER_PHONES", 8),
     queueConfigured:
       !!e["NOTIFICATIONS_QUEUE"] && typeof (e["NOTIFICATIONS_QUEUE"] as any).send === "function",

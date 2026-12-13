@@ -4,7 +4,9 @@ import { randomId } from "@/lib/crypto.server";
 import { findUserByUsername, getUsers, toPublicUser, updateUser } from "@/lib/db.server";
 import { body, guard, json } from "@/lib/http.server";
 import {
+  readNotificationChannels,
   readNotificationPreferences,
+  sanitizeNotificationChannels,
   sanitizeNotificationPreferences,
 } from "@/lib/notification-preferences";
 import { requireUser } from "@/lib/session.server";
@@ -144,6 +146,10 @@ export const Route = createFileRoute("/api/profile")({
                 client could store any shape it liked under `notifications` —
                 and `readNotificationPreferences` would have to keep defending
                 against it on every send.
+
+                The channel switches are merged one level deeper, over what is
+                stored: a save that names one channel — or none, like the older
+                Telegram screen — must not reset the others to their defaults.
               */
               settings: {
                 ...user.settings,
@@ -153,6 +159,10 @@ export const Route = createFileRoute("/api/profile")({
                       notifications: {
                         ...readNotificationPreferences(user.settings),
                         ...sanitizeNotificationPreferences(data.settings.notifications),
+                        channels: {
+                          ...readNotificationChannels(user.settings),
+                          ...sanitizeNotificationChannels(data.settings.notifications),
+                        },
                       },
                     }
                   : {}),

@@ -14,7 +14,7 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { tr } from "@/i18n";
 
@@ -25,6 +25,9 @@ import { isAccountKind, type ChatMessage, type Order, type OrderItem } from "@/l
 import OrderReviewModal from "@/components/OrderReviewModal";
 import { AccountBatchPanel } from "@/components/admin/AccountBatchPanel";
 import { isUnderMaintenance } from "@/lib/maintenance";
+
+/* «كيف نخبرك عند الرد؟», loaded only once the member has sent something. */
+const ReplyNotifyCard = lazy(() => import("@/components/notifications/ReplyNotifyCard"));
 
 function Bubble({ message, children }: { message: ChatMessage; children: React.ReactNode }) {
   const mine = message.senderRole === "user";
@@ -581,12 +584,16 @@ export default function OrderChat({
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["order", orderId] });
 
+  // Set by the member's own send, never on load: see replyNotifyAsk.ts.
+  const [askHowToNotify, setAskHowToNotify] = useState(false);
+
   const send = useMutation({
     mutationFn: (payload: { text?: string; imageUrl?: string }) =>
       api.sendMessage({ threadId: data!.thread.id, ...payload }),
     onSuccess: () => {
       setText("");
       refresh();
+      if (!isAdmin) setAskHowToNotify(true);
     },
   });
 
@@ -710,6 +717,11 @@ export default function OrderChat({
             <MessageBody message={message} order={order} />
           </Bubble>
         ))}
+        {askHowToNotify && (
+          <Suspense fallback={null}>
+            <ReplyNotifyCard />
+          </Suspense>
+        )}
         <div ref={bottomRef} />
       </div>
 

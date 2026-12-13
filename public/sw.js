@@ -223,3 +223,109 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirst(DATA_CACHE, request, (promise) => event.waitUntil(promise)));
   }
 });
+
+/*
+  Browser notifications: a reply from support, sent by the Worker as an
+  encrypted Web Push (see src/lib/push-subscriptions.server.ts).
+
+  Kept apart from the caching above on purpose — nothing here touches a cache,
+  and nothing above reads a push.
+
+  Every push shows a notification. Chrome requires it of a subscription made
+  with `userVisibleOnly`, and a push that shows nothing is replaced by a
+  generic "this site has been updated in the background" — worse than ours.
+  The server already skips the push when the member has read the reply.
+*/
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  const title = typeof data.title === "string" && data.title ? data.title : "بنانتو";
+  // Only a same-origin path is ever opened: the payload is the server's, but a
+  // notification must not become a way to send a member somewhere else.
+  const url =
+    typeof data.url === "string" && data.url.startsWith("/") && !data.url.startsWith("//")
+      ? data.url
+      : "/chat";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: typeof data.body === "string" ? data.body : "",
+      icon: "/favicon.png",
+      badge: "/favicon.png",
+      lang: "ar",
+      dir: "rtl",
+      // One notification per conversation: a second reply replaces the first,
+      // and `renotify` makes the replacement buzz again.
+      tag: typeof data.tag === "string" && data.tag ? data.tag : "banana",
+      renotify: true,
+      data: { url },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const path = event.notification?.data?.url || "/chat";
+  const target = new URL(path, self.location.origin);
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      // A tab already on the conversation is brought forward rather than duplicated.
+      const exact = windows.find((client) => {
+        try {
+          const at = new URL(client.url);
+          return at.origin === target.origin && at.pathname === target.pathname;
+        } catch {
+          return false;
+        }
+      });
+      if (exact) return exact.focus();
+      // Otherwise reuse any tab of the shop, sending it to the conversation.
+      const any = windows.find((client) => {
+        try {
+          return new URL(client.url).origin === target.origin;
+        } catch {
+          return false;
+        }
+      });
+      if (any && "navigate" in any) {
+        try {
+          const moved = await any.navigate(target.href);
+          if (moved) return moved.focus();
+        } catch {
+          /* A tab this worker does not control cannot be navigated; open one. */
+        }
+      }
+      return self.clients.openWindow(target.href);
+    })(),
+  );
+});
+
+/*
+  A browser may replace a subscription on its own (key rotation, a push
+  service move). Re-subscribe with the same server key and tell the shop, so
+  replies keep arriving without the member noticing anything happened.
+*/
+self.addEventListener("pushsubscriptionchange", (event) => {
+  const key = event.oldSubscription?.options?.applicationServerKey;
+  event.waitUntil(
+    (async () => {
+      if (!key) return;
+      const fresh =
+        event.newSubscription ||
+        (await self.registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: key,
+        }));
+      await fetch("/api/notifications", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "subscribe", subscription: fresh.toJSON() }),
+      });
+    })().catch(() => undefined),
+  );
+});

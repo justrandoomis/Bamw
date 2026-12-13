@@ -172,6 +172,16 @@ async function dispatch(type: string, payload: any, queueName: string): Promise<
       await notifyUserOrderStatus(payload);
       return;
 
+    case "member_reply": {
+      /*
+        One channel of a support reply — Telegram, browser or email — from
+        `member-notify.server.ts`. It throws only when a retry could succeed.
+      */
+      const { deliverMemberReply } = await import("./member-notify.server");
+      await deliverMemberReply(payload);
+      return;
+    }
+
     case "telegram_send_raw":
       if (!payload?.chatId || !payload?.text) throw new Error("Missing Telegram fields");
       await sendTelegramMessage(payload.chatId, payload.text, payload.options);

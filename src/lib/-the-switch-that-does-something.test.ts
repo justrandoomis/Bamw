@@ -168,7 +168,18 @@ describe("every member-facing send", () => {
 });
 
 describe("the screen", () => {
-  const screen = withoutComments(source("src/routes/telegram/notifications.tsx"));
+  /*
+    The Telegram screen and the account settings render one panel now, so the
+    switches are held where they live — and the route is held to rendering it.
+  */
+  const screen = withoutComments(
+    source("src/components/notifications/NotificationSettingsPanel.tsx"),
+  );
+
+  it("is the panel, in the Telegram Mini App too", () => {
+    const route = withoutComments(source("src/routes/telegram/notifications.tsx"));
+    expect(route).toContain("<NotificationSettingsPanel />");
+  });
 
   it("reads the member's real settings", () => {
     // Prettier splits the call across lines, so match the method, not the chain.
