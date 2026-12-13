@@ -98,7 +98,19 @@ export function useAuth() {
   });
 
   const logout = useMutation({
-    mutationFn: () => api.logout(),
+    /*
+      This device's push subscription belongs to the member signing out: left
+      in place, a shared phone or computer would keep showing them support
+      replies. It is dropped first, while the session can still name it, and
+      never allowed to hold the sign-out up for more than a moment.
+    */
+    mutationFn: async () => {
+      await Promise.race([
+        import("@/lib/web-push-browser").then((push) => push.disableBrowserPush()),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]).catch(() => undefined);
+      return api.logout();
+    },
     onSuccess: () => {
       queryClient.setQueryData(["me"], { user: null });
     },

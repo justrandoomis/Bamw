@@ -1838,11 +1838,6 @@ export const translations: Record<string, LegacyEntry> = {
     en: "add numbers and symbols, or make it longer",
     ku: "ژمارە و هێما زیاد بکە یان درێژتری بکە",
   },
-  "تأكيد كلمة المرور": { en: "Confirm password", ku: "دووپاتکردنەوەی وشەی نهێنی" },
-  "كلمتا المرور غير متطابقتين": {
-    en: "The passwords don't match",
-    ku: "وشە نهێنییەکان وەک یەک نین",
-  },
   "حفظ كلمة المرور الجديدة": { en: "Save new password", ku: "پاشەکەوتکردنی وشەی نهێنیی نوێ" },
   "اكتب كلمة المرور الحالية": { en: "Type your current password", ku: "وشەی نهێنیی ئێستا بنووسە" },
   "كلمة المرور الحالية غير صحيحة": {
@@ -4358,10 +4353,6 @@ export const translations: Record<string, LegacyEntry> = {
     en: "The change wasn't saved. Check your connection and try again.",
     ku: "گۆڕانکارییەکە پاشەکەوت نەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.",
   },
-  "جارٍ التحقق…": {
-    en: "Checking…",
-    ku: "پشکنین…",
-  },
   "مفعّلة على هذا الجهاز": {
     en: "On for this device",
     ku: "لەسەر ئەم ئامێرە چالاکە",
@@ -4382,17 +4373,9 @@ export const translations: Record<string, LegacyEntry> = {
     en: "Off for this device",
     ku: "لەسەر ئەم ئامێرە ناچالاکە",
   },
-  الإشعارات: {
-    en: "Notifications",
-    ku: "ئاگادارکردنەوەکان",
-  },
   "كيف نخبرك عند رد الدعم وتحديث طلباتك": {
     en: "How we tell you when support replies and your orders change",
     ku: "چۆن ئاگادارت دەکەینەوە کاتێک پشتگیری وەڵام دەداتەوە و داواکارییەکانت نوێ دەبنەوە",
-  },
-  "تم الحفظ": {
-    en: "Saved",
-    ku: "پاشەکەوت کرا",
   },
   "طرق الإشعار": {
     en: "Ways to notify you",
