@@ -143,6 +143,10 @@
   ],
   "vars": {
     "APP_ENV": "production",
+    // Who shop emails come from (src/services/email/resend.ts). Kept here, not
+    // only in the dashboard: a deploy replaces dashboard text variables with
+    // this list, which would switch email off. The key stays a secret.
+    "EMAIL_FROM": "بنانا ستور <no-reply@banan.to>",
   },
 
   "triggers": {
