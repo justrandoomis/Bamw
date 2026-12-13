@@ -1,5 +1,5 @@
 import { findUserById } from "./db.server";
-import { consumeRateLimit } from "./rate-limit.server";
+import { consumeRateLimit, refundRateLimit } from "./rate-limit.server";
 import { getUserTelegramChatId } from "./telegram-notifications.server";
 import { escapeHtml, sendTelegramMessage, telegramPublicOrigin } from "./telegram.server";
 import {
@@ -33,15 +33,25 @@ import {
  * - The email is a fixed template. Nothing the account holder typed — not the
  *   name, not anything else — appears in the subject or the body. (Telegram may
  *   say more: that chat is the member's own.)
- * - At most EMAIL_DAILY_CAP of these reach one address a day, however many
- *   accounts name it and however many times their passwords change.
+ * - To an address the account never proved, at most EMAIL_DAILY_CAP a day,
+ *   counted per account and address, and only for emails that actually went.
+ *   An account whose address is verified is always told: its own changes are
+ *   the only ones that count against it, and its owner proved the inbox.
+ *
+ * The cap is per account, not per address, on purpose: keyed on the address
+ * alone, a stranger's accounts carrying the same address could use it up and
+ * silence the real member's notice. (Sign-up keeps an email to one account, so
+ * per account and address is in practice per address too.)
  */
 const EMAIL_DAILY_CAP = 3;
+const EMAIL_CAP_SCOPE = "password-notice-email";
+const DAY_SECONDS = 24 * 60 * 60;
 
 /*
-  The limiter is keyed on the recipient alone (`anyAddress`), so it never reads
-  the request's network address; it still takes a Request, and this notice runs
-  after the reply with none of its own. A fixed stand-in keeps the signature.
+  The limiter is keyed on account and recipient alone (`anyAddress`), so it
+  never reads the request's network address; it still takes a Request, and this
+  notice runs after the reply with none of its own. A fixed stand-in keeps the
+  signature.
 */
 const NO_REQUEST = new Request("https://banan.to/");
 
@@ -135,20 +145,27 @@ export async function sendPasswordChangedNotice(
 
   try {
     const deliverable = emailConfigured() && isDeliverableEmail(user.email);
+    const verified = Boolean(user.emailVerifiedAt);
+    const capKey = `${user.id}:${user.email.trim().toLowerCase()}`;
+    /*
+      Charged before the send, so two notices at once cannot both slip under
+      the cap, and given back if the send fails: only emails that went count.
+    */
     const withinCap =
       deliverable &&
-      (
-        await consumeRateLimit(
-          NO_REQUEST,
-          "password-notice-email",
-          EMAIL_DAILY_CAP,
-          24 * 60 * 60,
-          user.email.trim().toLowerCase(),
-          { anyAddress: true },
-        )
-      ).allowed;
+      (verified ||
+        (
+          await consumeRateLimit(
+            NO_REQUEST,
+            EMAIL_CAP_SCOPE,
+            EMAIL_DAILY_CAP,
+            DAY_SECONDS,
+            capKey,
+            { anyAddress: true },
+          )
+        ).allowed);
     if (deliverable && !withinCap) {
-      console.warn("[password-notice] email skipped: daily cap for this address");
+      console.warn("[password-notice] email skipped: daily cap for an unverified address");
     }
     if (withinCap) {
       const greeting = "مرحباً،";
@@ -179,6 +196,9 @@ export async function sendPasswordChangedNotice(
         idempotencyKey: await changeKey(kind, user.id, user.passwordHash || ""),
       });
       result.email = sent.success;
+      if (!sent.success && !verified) {
+        await refundRateLimit(NO_REQUEST, EMAIL_CAP_SCOPE, capKey, { anyAddress: true });
+      }
     }
   } catch (error) {
     console.warn("[password-notice] email failed", (error as Error)?.message);

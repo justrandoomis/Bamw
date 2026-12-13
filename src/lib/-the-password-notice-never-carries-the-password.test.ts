@@ -23,6 +23,7 @@ const state = vi.hoisted(() => ({
   telegramSends: [] as unknown[][],
   emails: [] as Record<string, unknown>[],
   telegramFails: false,
+  emailFails: false,
   /** the limiter's counts, by scope and identity */
   counts: new Map<string, number>(),
 }));
@@ -42,6 +43,10 @@ vi.mock("./rate-limit.server", () => ({
       return { allowed: count <= limit, retryAfter: 60, remaining: Math.max(0, limit - count) };
     },
   ),
+  refundRateLimit: vi.fn(async (_request: Request, scope: string, identity = "") => {
+    const key = `${scope}:${identity}`;
+    state.counts.set(key, Math.max(0, (state.counts.get(key) ?? 0) - 1));
+  }),
 }));
 
 vi.mock("./db.server", () => ({
@@ -67,6 +72,7 @@ vi.mock("@/services/email/resend", () => ({
   isDeliverableEmail: (email: string) => Boolean(email) && !email.endsWith(".banana.local"),
   escapeEmailHtml: (value: string) => value.replace(/</g, "&lt;"),
   sendEmail: vi.fn(async (message: Record<string, unknown>) => {
+    if (state.emailFails) return { success: false, errorCode: "EMAIL_SEND_FAILED" };
     state.emails.push(message);
     return { success: true };
   }),
@@ -87,6 +93,7 @@ beforeEach(() => {
   state.emails = [];
   state.telegramFails = false;
   state.counts = new Map();
+  state.emailFails = false;
 });
 
 describe("the password notice", () => {
@@ -153,17 +160,41 @@ describe("the password notice", () => {
     expect(String(state.emails[0]!["subject"])).toBe("تم تغيير كلمة مرور حسابك — بنانا ستور");
   });
 
-  it("sends one address no more than three a day, whichever accounts name it", async () => {
+  it("sends an unverified address no more than three a day from one account", async () => {
     for (let i = 0; i < 3; i += 1) {
       expect((await sendPasswordChangedNotice("usr_1")).email).toBe(true);
     }
-    // A second account typed with the same address, in another case.
-    state.user = { ...state.user, id: "usr_2", email: "ALI@example.com" };
-    const fourth = await sendPasswordChangedNotice("usr_2");
-    expect(fourth).toEqual({ telegram: true, email: false });
+    expect(await sendPasswordChangedNotice("usr_1")).toEqual({ telegram: true, email: false });
     expect(state.emails).toHaveLength(3);
+  });
 
-    state.user = { ...state.user, id: "usr_3", email: "someone@example.com" };
-    expect((await sendPasswordChangedNotice("usr_3")).email).toBe(true);
+  it("cannot be silenced by a stranger's account carrying the same address", async () => {
+    // Another account, with the member's address in another case, uses up its own cap.
+    state.user = { ...state.user, id: "usr_stranger", email: "ALI@example.com" };
+    for (let i = 0; i < 5; i += 1) await sendPasswordChangedNotice("usr_stranger");
+
+    state.user = { ...state.user, id: "usr_1", email: "ali@example.com" };
+    expect((await sendPasswordChangedNotice("usr_1")).email).toBe(true);
+  });
+
+  it("always tells a verified address, and never charges the cap for it", async () => {
+    state.user = { ...state.user, emailVerifiedAt: "2026-01-01T00:00:00Z" };
+    for (let i = 0; i < 6; i += 1) {
+      expect((await sendPasswordChangedNotice("usr_1")).email).toBe(true);
+    }
+    expect(state.emails).toHaveLength(6);
+    expect([...state.counts.values()].every((n) => n === 0)).toBe(true);
+  });
+
+  it("counts only emails that went: a failed send gives its charge back", async () => {
+    state.emailFails = true;
+    for (let i = 0; i < 5; i += 1) {
+      expect((await sendPasswordChangedNotice("usr_1")).email).toBe(false);
+    }
+    state.emailFails = false;
+    for (let i = 0; i < 3; i += 1) {
+      expect((await sendPasswordChangedNotice("usr_1")).email).toBe(true);
+    }
+    expect((await sendPasswordChangedNotice("usr_1")).email).toBe(false);
   });
 });

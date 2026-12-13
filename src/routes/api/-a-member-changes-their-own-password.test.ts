@@ -265,7 +265,7 @@ describe("an account with no password", () => {
     expect(login.status).toBe(200);
   });
 
-  it("asks an old sign-in to prove itself again — by signing in, or with its login code", async () => {
+  it("asks an old sign-in to sign in again — a login code typed in the form is not proof", async () => {
     // A session opened an hour ago.
     const hourAgo = Date.now() - 60 * 60 * 1000;
     vi.spyOn(Date, "now").mockReturnValue(hourAgo);
@@ -280,26 +280,44 @@ describe("an account with no password", () => {
     expect(refused.status).toBe(403);
     expect(await refused.json()).toMatchObject({ reauth: true });
 
-    const wrongCode = await change(
-      { next: "my-first-pass-1", loginCode: "AAAA-BBBB-CCCC-DDDD" },
+    // The right code alongside makes no difference: the form takes no code.
+    const withCode = await change(
+      { next: "my-first-pass-1", loginCode: code },
       cookie,
       "198.51.100.5",
     );
-    expect(wrongCode.status).toBe(400);
-    expect(await wrongCode.json()).toMatchObject({ field: "loginCode" });
+    expect(withCode.status).toBe(403);
+    expect(await withCode.json()).toMatchObject({ reauth: true });
     const stored = db.raw
       .prepare(`SELECT password_hash FROM users WHERE username = 'stale_player'`)
       .get() as { password_hash: string };
     expect(stored.password_hash).toBe("");
     expect(notice).not.toHaveBeenCalled();
 
-    const withCode = await change(
-      { next: "my-first-pass-1", loginCode: code.toLowerCase() },
-      cookie,
-      "198.51.100.5",
+    // Signing in again with the code is the proof; then the password can be made.
+    const signedIn = await authPost({ action: "code_login", code });
+    expect(signedIn.status).toBe(200);
+    const created = await change({ next: "my-first-pass-1" }, cookieFrom(signedIn), "198.51.100.5");
+    expect(created.status).toBe(200);
+    expect(await created.json()).toEqual({ ok: true, created: true });
+  });
+
+  it("cannot be talked into it by an old session that asks for a new login code first", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() - 60 * 60 * 1000);
+    const res = await authPost({ action: "code_register", username: "chain_player" });
+    vi.restoreAllMocks();
+    const old = cookieFrom(res);
+
+    const rotated = await authPost({ action: "code_rotate" }, old);
+    expect(rotated.status).toBe(200);
+    const { code } = (await rotated.json()) as { code: string };
+    const refused = await change(
+      { next: "my-first-pass-1", loginCode: code },
+      cookieFrom(rotated),
+      "198.51.100.10",
     );
-    expect(withCode.status).toBe(200);
-    expect(await withCode.json()).toEqual({ ok: true, created: true });
+    expect(refused.status).toBe(403);
+    expect(await refused.json()).toMatchObject({ reauth: true });
   });
 
   it("is refused to a visitor with no session", async () => {

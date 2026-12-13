@@ -9,12 +9,10 @@ import {
 import { sessionSecretConfigured, verifyPassword } from "@/lib/crypto.server";
 import { setUserPassword } from "@/lib/db.server";
 import { body, guard, json } from "@/lib/http.server";
-import { hashLoginCode } from "@/lib/login-code.server";
-import { normalizeLoginCode } from "@/lib/loginCode";
 import { sendPasswordChangedNotice } from "@/lib/password-notice.server";
 import { isPlaceholderEmail } from "@/lib/phone";
 import { consumeRateLimit } from "@/lib/rate-limit.server";
-import { constantTimeEqual, rejectCrossSiteMutation } from "@/lib/security.server";
+import { rejectCrossSiteMutation } from "@/lib/security.server";
 import { carriedAuth, requireUser, sessionAuthAt, setSessionCookie } from "@/lib/session.server";
 import type { User } from "@/lib/types";
 
@@ -22,7 +20,7 @@ import type { User } from "@/lib/types";
  * A member's own password, from the settings screen.
  *
  * GET  → what the screen needs to draw the security section.
- * POST → `{ current?, loginCode?, next }`: change the password, or create the
+ * POST → `{ current?, next }`: change the password, or create the
  *        first one on an account that never had one.
  *
  * The session cookie is signed over a fingerprint that includes the password
@@ -80,12 +78,6 @@ function afterReply(work: Promise<unknown>) {
   }
 }
 
-async function loginCodeMatches(user: User, raw: string): Promise<boolean> {
-  const code = normalizeLoginCode(raw);
-  if (!code || !user.loginCodeHash) return false;
-  return constantTimeEqual(await hashLoginCode(code), user.loginCodeHash);
-}
-
 export const Route = createFileRoute("/api/account-password")({
   server: {
     handlers: {
@@ -113,12 +105,9 @@ export const Route = createFileRoute("/api/account-password")({
           if (!sessionSecretConfigured()) {
             return refuse(503, "إعداد جلسات الحساب غير مكتمل على الخادم حالياً");
           }
-          const data = await body<{ current?: unknown; loginCode?: unknown; next?: unknown }>(
-            request,
-          );
+          const data = await body<{ current?: unknown; next?: unknown }>(request);
           const next = typeof data.next === "string" ? data.next : "";
           const current = typeof data.current === "string" ? data.current : "";
-          const loginCode = typeof data.loginCode === "string" ? data.loginCode : "";
 
           const problem = passwordProblem(next);
           if (problem) {
@@ -151,32 +140,24 @@ export const Route = createFileRoute("/api/account-password")({
               So the session must be fresh: its recorded proof time
               (`sessionAuthAt`, set only by a real sign-in and carried — not
               reset — when a session is merely re-issued, as a new login code
-              does) is within PASSWORD_CREATE_FRESH_SECONDS, i.e. the member
-              just proved who they are to Google, to their phone or to
-              Telegram. A cookie from before that time was recorded is never
-              fresh. A login-code account
-              may instead type its code here, which is the same proof without
-              signing out. Anything else is asked to sign in again. On top of
-              that, setting the hash ends every other session (see above), and
+              does) is within PASSWORD_CREATE_FRESH_SECONDS. A cookie from
+              before that time was recorded is never fresh. There is no other
+              way through: a login code typed here is not proof, because any
+              session — however old — can ask for a new login code and be
+              handed one. A session that is not fresh is asked to sign in again
+              (a code account with its code) and come back within the window.
+              Setting the hash then ends every other session (see above), and
               the member is told on Telegram and by email.
             */
             const authAt = await sessionAuthAt(request);
             const fresh =
               authAt !== undefined && Date.now() / 1000 - authAt <= PASSWORD_CREATE_FRESH_SECONDS;
             if (!fresh) {
-              if (!loginCode) {
-                return refuse(
-                  403,
-                  "لحماية حسابك، سجّل الدخول من جديد ثم أنشئ كلمة المرور خلال ١٥ دقيقة",
-                  { reauth: true },
-                );
-              }
-              const gate = await chargeGuess(request, user.id);
-              if (!gate.allowed) return tooMany(gate.retryAfter);
-              if (!(await loginCodeMatches(user, loginCode))) {
-                console.warn("[account-password] wrong login code");
-                return refuse(400, "كود الدخول غير صحيح", { field: "loginCode" });
-              }
+              return refuse(
+                403,
+                "لحماية حسابك، سجّل الدخول من جديد ثم أنشئ كلمة المرور خلال ١٥ دقيقة",
+                { reauth: true },
+              );
             }
           }
 
