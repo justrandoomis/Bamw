@@ -1,4 +1,5 @@
 import { findUserById } from "./db.server";
+import { consumeRateLimit } from "./rate-limit.server";
 import { getUserTelegramChatId } from "./telegram-notifications.server";
 import { escapeHtml, sendTelegramMessage, telegramPublicOrigin } from "./telegram.server";
 import {
@@ -25,8 +26,25 @@ import {
  *
  * Email goes to any deliverable address on the account, verified or not: an
  * address somebody typed at sign-up without proving it is exactly the one whose
- * real owner most needs to hear that a password was set on it.
+ * real owner most needs to hear that a password was set on it. That same fact
+ * makes the email a way to send mail from us to a stranger, so it is built so
+ * nobody can use it for that:
+ *
+ * - The email is a fixed template. Nothing the account holder typed — not the
+ *   name, not anything else — appears in the subject or the body. (Telegram may
+ *   say more: that chat is the member's own.)
+ * - At most EMAIL_DAILY_CAP of these reach one address a day, however many
+ *   accounts name it and however many times their passwords change.
  */
+const EMAIL_DAILY_CAP = 3;
+
+/*
+  The limiter is keyed on the recipient alone (`anyAddress`), so it never reads
+  the request's network address; it still takes a Request, and this notice runs
+  after the reply with none of its own. A fixed stand-in keeps the signature.
+*/
+const NO_REQUEST = new Request("https://banan.to/");
+
 export type PasswordNoticeKind = "changed" | "created" | "reset";
 
 export interface PasswordNoticeResult {
@@ -116,9 +134,24 @@ export async function sendPasswordChangedNotice(
   }
 
   try {
-    if (emailConfigured() && isDeliverableEmail(user.email)) {
-      const name = (user.name || "").trim();
-      const greeting = name ? `مرحباً ${name}،` : "مرحباً،";
+    const deliverable = emailConfigured() && isDeliverableEmail(user.email);
+    const withinCap =
+      deliverable &&
+      (
+        await consumeRateLimit(
+          NO_REQUEST,
+          "password-notice-email",
+          EMAIL_DAILY_CAP,
+          24 * 60 * 60,
+          user.email.trim().toLowerCase(),
+          { anyAddress: true },
+        )
+      ).allowed;
+    if (deliverable && !withinCap) {
+      console.warn("[password-notice] email skipped: daily cap for this address");
+    }
+    if (withinCap) {
+      const greeting = "مرحباً،";
       const text = [
         greeting,
         "",

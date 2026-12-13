@@ -307,3 +307,88 @@ describe("an account with no password", () => {
     expect(res.status).toBe(401);
   });
 });
+
+describe("the proof behind a fresh session", () => {
+  /** A session opened an hour ago, by registering a login-code account then. */
+  const oldSession = async (username: string) => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() - 60 * 60 * 1000);
+    const res = await authPost({ action: "code_register", username });
+    vi.restoreAllMocks();
+    return cookieFrom(res);
+  };
+
+  it("is not renewed by a new login code: a rotated old session still cannot create a password", async () => {
+    const old = await oldSession("rotated_player");
+    const rotated = await authPost({ action: "code_rotate" }, old);
+    expect(rotated.status).toBe(200);
+    const fresh = cookieFrom(rotated);
+    expect(fresh).toMatch(/^banana_session=/);
+    expect(await me(fresh)).toMatchObject({ username: "rotated_player" });
+
+    // A brand-new cookie, but the proof time it carries is the old one.
+    expect((await status(fresh))["createOpenUntil"]).toBeNull();
+    const refused = await change({ next: "my-first-pass-1" }, fresh, "198.51.100.7");
+    expect(refused.status).toBe(403);
+    expect(await refused.json()).toMatchObject({ reauth: true });
+  });
+
+  it("keeps the proof time across a new login code", async () => {
+    const res = await authPost({ action: "code_register", username: "kept_player" });
+    const first = cookieFrom(res);
+    const { sessionAuthAt } = await import("@/lib/session.server");
+    const asRequest = (cookie: string) => new Request("https://banan.to/", { headers: { cookie } });
+    const before = await sessionAuthAt(asRequest(first));
+    expect(before).toBeGreaterThan(0);
+
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5 * 60 * 1000);
+    const rotated = await authPost({ action: "code_rotate" }, first);
+    vi.restoreAllMocks();
+    expect(await sessionAuthAt(asRequest(cookieFrom(rotated)))).toBe(before);
+  });
+
+  it("accepts a cookie from before proof times were recorded, but never as fresh", async () => {
+    const res = await authPost({ action: "code_register", username: "legacy_player" });
+    const current = decodeURIComponent(cookieFrom(res).split("=").slice(1).join("="));
+    const { signValue, unsignValue } = await import("@/lib/crypto.server");
+    const payload = (await unsignValue(current))!;
+    expect(payload.split(":")).toHaveLength(5);
+    const fourFields = payload.split(":").slice(0, 4).join(":");
+    const legacy = `banana_session=${encodeURIComponent(await signValue(fourFields))}`;
+
+    expect(await me(legacy)).toMatchObject({ username: "legacy_player" });
+    expect((await status(legacy))["createOpenUntil"]).toBeNull();
+    const refused = await change({ next: "my-first-pass-1" }, legacy, "198.51.100.8");
+    expect(refused.status).toBe(403);
+  });
+});
+
+describe("a request from another site", () => {
+  const raw = (extra: Record<string, string>, cookie: string) =>
+    password.POST({
+      request: new Request("https://banan.to/api/account-password", {
+        method: "POST",
+        headers: { ...headers(cookie, "198.51.100.9"), ...extra },
+        body: JSON.stringify({ current: "first-pass-123", next: "second-pass-456" }),
+      }),
+    });
+
+  it("is refused before anything is checked or changed", async () => {
+    const cookie = await register("csrf@example.com", "first-pass-123");
+    const before = hashOf("csrf@example.com");
+
+    expect((await raw({ "sec-fetch-site": "cross-site" }, cookie)).status).toBe(403);
+    expect((await raw({ origin: "https://evil.example" }, cookie)).status).toBe(403);
+    // A plain HTML form cannot send JSON; anything else is not this API.
+    expect((await raw({ "content-type": "text/plain" }, cookie)).status).toBe(415);
+    expect(
+      (await raw({ "content-type": "application/x-www-form-urlencoded" }, cookie)).status,
+    ).toBe(415);
+
+    expect(hashOf("csrf@example.com")).toBe(before);
+    expect(notice).not.toHaveBeenCalled();
+
+    // The same request from the shop itself goes through.
+    const same = await raw({ origin: "https://banan.to", "sec-fetch-site": "same-origin" }, cookie);
+    expect(same.status).toBe(200);
+  });
+});

@@ -14,8 +14,8 @@ import { normalizeLoginCode } from "@/lib/loginCode";
 import { sendPasswordChangedNotice } from "@/lib/password-notice.server";
 import { isPlaceholderEmail } from "@/lib/phone";
 import { consumeRateLimit } from "@/lib/rate-limit.server";
-import { constantTimeEqual } from "@/lib/security.server";
-import { requireUser, sessionStartedAt, setSessionCookie } from "@/lib/session.server";
+import { constantTimeEqual, rejectCrossSiteMutation } from "@/lib/security.server";
+import { carriedAuth, requireUser, sessionAuthAt, setSessionCookie } from "@/lib/session.server";
 import type { User } from "@/lib/types";
 
 /**
@@ -52,9 +52,9 @@ function refuse(
   return json({ error, ...extra }, { status, headers });
 }
 
-function statusFor(user: User, startedAt: number | undefined): PasswordStatus {
+function statusFor(user: User, authAt: number | undefined): PasswordStatus {
   const openUntil =
-    !user.passwordHash && startedAt ? (startedAt + PASSWORD_CREATE_FRESH_SECONDS) * 1000 : 0;
+    !user.passwordHash && authAt ? (authAt + PASSWORD_CREATE_FRESH_SECONDS) * 1000 : 0;
   const email = user.email && !isPlaceholderEmail(user.email) ? user.email : null;
   return {
     hasPassword: Boolean(user.passwordHash),
@@ -92,11 +92,23 @@ export const Route = createFileRoute("/api/account-password")({
       GET: async ({ request }) =>
         guard(async () => {
           const user = await requireUser(request);
-          return json(statusFor(user, await sessionStartedAt(request)));
+          return json(statusFor(user, await sessionAuthAt(request)));
         }, "account-password"),
 
       POST: async ({ request }) =>
         guard(async () => {
+          /*
+            The session cookie is SameSite=None in production (Telegram's
+            in-app browsers need it), so the browser would attach it to a form
+            another site posts here. A cross-site request is refused, and so is
+            any body that is not JSON: a plain HTML form cannot send
+            `application/json` without a CORS preflight this route never grants.
+          */
+          const crossSite = rejectCrossSiteMutation(request);
+          if (crossSite) return crossSite;
+          if (!/^application\/json\b/i.test(request.headers.get("content-type") ?? "")) {
+            return refuse(415, "unsupported_media_type");
+          }
           const user = await requireUser(request);
           if (!sessionSecretConfigured()) {
             return refuse(503, "إعداد جلسات الحساب غير مكتمل على الخادم حالياً");
@@ -136,18 +148,21 @@ export const Route = createFileRoute("/api/account-password")({
               phone: letting that set a password would hand whoever holds it a
               permanent way in that outlives the cookie.
 
-              So the session must be fresh: opened by a sign-in in the last
-              PASSWORD_CREATE_FRESH_SECONDS, i.e. the member just proved who they
-              are to Google, to their phone or to Telegram. A login-code account
+              So the session must be fresh: its recorded proof time
+              (`sessionAuthAt`, set only by a real sign-in and carried — not
+              reset — when a session is merely re-issued, as a new login code
+              does) is within PASSWORD_CREATE_FRESH_SECONDS, i.e. the member
+              just proved who they are to Google, to their phone or to
+              Telegram. A cookie from before that time was recorded is never
+              fresh. A login-code account
               may instead type its code here, which is the same proof without
               signing out. Anything else is asked to sign in again. On top of
               that, setting the hash ends every other session (see above), and
               the member is told on Telegram and by email.
             */
-            const startedAt = await sessionStartedAt(request);
+            const authAt = await sessionAuthAt(request);
             const fresh =
-              startedAt !== undefined &&
-              Date.now() / 1000 - startedAt <= PASSWORD_CREATE_FRESH_SECONDS;
+              authAt !== undefined && Date.now() / 1000 - authAt <= PASSWORD_CREATE_FRESH_SECONDS;
             if (!fresh) {
               if (!loginCode) {
                 return refuse(
@@ -166,8 +181,12 @@ export const Route = createFileRoute("/api/account-password")({
           }
 
           await setUserPassword(user.id, next);
-          // The new hash already signed every session out; this one gets a new cookie.
-          const cookie = await setSessionCookie(user.id, request);
+          /*
+            The new hash already signed every session out; this one gets a new
+            cookie that keeps the old proof time, so a password change never
+            makes the session look like a fresh sign-in.
+          */
+          const cookie = await setSessionCookie(user.id, request, await carriedAuth(request));
           afterReply(
             sendPasswordChangedNotice(user.id, { kind: creating ? "created" : "changed" }),
           );

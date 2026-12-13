@@ -6,6 +6,10 @@
  * by email when email is switched on and the address can receive mail. It
  * says that the password changed and what to do if that was not them; it never
  * carries the password, the stored hash, or anything a reader could use.
+ *
+ * The email may go to an address nobody proved, so it must not be a way to
+ * mail a stranger: a fixed template with nothing the account holder typed in
+ * it, and no more than three a day to one address.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -19,6 +23,25 @@ const state = vi.hoisted(() => ({
   telegramSends: [] as unknown[][],
   emails: [] as Record<string, unknown>[],
   telegramFails: false,
+  /** the limiter's counts, by scope and identity */
+  counts: new Map<string, number>(),
+}));
+
+vi.mock("./rate-limit.server", () => ({
+  consumeRateLimit: vi.fn(
+    async (
+      _request: Request,
+      scope: string,
+      limit: number,
+      _windowSeconds: number,
+      identity = "",
+    ) => {
+      const key = `${scope}:${identity}`;
+      const count = (state.counts.get(key) ?? 0) + 1;
+      state.counts.set(key, count);
+      return { allowed: count <= limit, retryAfter: 60, remaining: Math.max(0, limit - count) };
+    },
+  ),
 }));
 
 vi.mock("./db.server", () => ({
@@ -63,6 +86,7 @@ beforeEach(() => {
   state.telegramSends = [];
   state.emails = [];
   state.telegramFails = false;
+  state.counts = new Map();
 });
 
 describe("the password notice", () => {
@@ -117,5 +141,29 @@ describe("the password notice", () => {
       telegram: false,
       email: false,
     });
+  });
+
+  it("mails a fixed template: nothing the account holder typed reaches the email", async () => {
+    state.user = { ...state.user, name: "visit evil.example <a href=x>now</a>" };
+    await sendPasswordChangedNotice("usr_1");
+    expect(state.emails).toHaveLength(1);
+    const email = JSON.stringify(state.emails[0]);
+    expect(email).not.toContain("evil.example");
+    expect(email).not.toContain("visit");
+    expect(String(state.emails[0]!["subject"])).toBe("تم تغيير كلمة مرور حسابك — بنانا ستور");
+  });
+
+  it("sends one address no more than three a day, whichever accounts name it", async () => {
+    for (let i = 0; i < 3; i += 1) {
+      expect((await sendPasswordChangedNotice("usr_1")).email).toBe(true);
+    }
+    // A second account typed with the same address, in another case.
+    state.user = { ...state.user, id: "usr_2", email: "ALI@example.com" };
+    const fourth = await sendPasswordChangedNotice("usr_2");
+    expect(fourth).toEqual({ telegram: true, email: false });
+    expect(state.emails).toHaveLength(3);
+
+    state.user = { ...state.user, id: "usr_3", email: "someone@example.com" };
+    expect((await sendPasswordChangedNotice("usr_3")).email).toBe(true);
   });
 });
