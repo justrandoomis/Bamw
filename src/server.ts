@@ -3,7 +3,7 @@ import { ChatRealtimeDO } from "./lib/chat-realtime.server";
 import { withCriticalCss } from "./lib/critical-css.server";
 import { publishEnv } from "./lib/env.server";
 import { handleQueueBatch, type CloudflareMessageBatch } from "./lib/queue-consumer.server";
-import { withSecurityHeaders } from "./lib/security.server";
+import { rejectCrossSiteMutation, withSecurityHeaders } from "./lib/security.server";
 import {
   processAutoScheduledTasks,
   processBotTrading,
@@ -74,6 +74,17 @@ export default {
         console.warn("[worker:assets_fetch_error]", error);
       }
     }
+
+    /*
+      Cookie-signed /api writes refuse other sites. The session cookie is
+      SameSite=None in production, so without this any page on the web could
+      post to /api as a signed-in member (an order, a wallet move, a password).
+      This guard was here before and was lost in the f2445eb refactor; it lets
+      through requests that carry no browser Origin (webhooks, workflows) and
+      the few cross-site posts listed in security.server.ts.
+    */
+    const crossSite = rejectCrossSiteMutation(request);
+    if (crossSite) return withSecurityHeaders(crossSite, new URL(request.url));
 
     try {
       /*

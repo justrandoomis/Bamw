@@ -226,6 +226,16 @@ export async function handleEmailReset(request: Request, data: EmailResetBody): 
         }))) ??
     (await findUserByEmail(email)) ??
     account;
+  /*
+    Every other session was signed over the old password hash, so writing the
+    new one has already signed out every other device. The member's linked
+    channels hear about it, in case the reset was not theirs.
+  */
+  sendAfterResponse(
+    import("@/lib/password-notice.server").then(({ sendPasswordChangedNotice }) =>
+      sendPasswordChangedNotice(account.id, { kind: "reset" }),
+    ),
+  );
   return json(
     { user: toPublicUser(updated) },
     { headers: { "set-cookie": await establishSession(updated.id, request) } },
