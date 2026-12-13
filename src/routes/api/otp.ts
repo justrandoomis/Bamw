@@ -43,6 +43,7 @@ import {
 import { isPlaceholderEmail, normalizePhone, phonePlaceholderEmail } from "@/lib/phone";
 import { getSessionUser, establishSession, toPublicUser } from "@/lib/session.server";
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
+import { emailResetAvailable, handleEmailReset } from "@/lib/email-reset.server";
 
 interface OtpBody {
   action?: "send" | "verify" | "telegram_init";
@@ -51,7 +52,8 @@ interface OtpBody {
   /** membership number — account recovery without exposing the phone/chat id */
   memberId?: string;
   code?: string;
-  channel?: OtpChannel;
+  /** "email": «نسيت كلمة المرور» by a code to the account's email — see email-reset.server.ts */
+  channel?: OtpChannel | "email";
   name?: string;
   email?: string;
   password?: string;
@@ -212,6 +214,9 @@ export const Route = createFileRoute("/api/otp")({
                 { status: 503 },
               );
             }
+
+            /* ------------------------ password reset by email --------------------- */
+            if (data.channel === "email") return await handleEmailReset(request, data);
 
             /* ------------------ recovery by membership number -------------------- */
             if (memberId) {
@@ -683,6 +688,12 @@ export const Route = createFileRoute("/api/otp")({
             statusIdentity,
           );
           if (!throttle.allowed) return rateLimitResponse(throttle.retryAfter);
+
+          // Which recovery ways this server can deliver, for the forgot-password
+          // screen to show only those. Says nothing about any account.
+          if (url.searchParams.has("capabilities")) {
+            return json({ emailReset: emailResetAvailable() });
+          }
 
           // Opaque verification reference: accepts either the website session
           // id or the Telegram launch token without relying on token length.

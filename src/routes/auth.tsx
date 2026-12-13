@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AtSign, Cake, Mail } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 
 import {
   BoyFaceIcon,
@@ -19,6 +20,12 @@ import {
   calculateProgress,
 } from "@/components/auth/AuthPieces";
 import { CodeInput, LoginCodeDialog, MethodTabs } from "@/components/auth/LoginCode";
+import {
+  EmailCodeCard,
+  EmailPasswordCard,
+  sendEmailResetCode,
+  useEmailResetAvailable,
+} from "@/components/auth/EmailReset";
 import { useUsernameCheck, type UsernameState } from "@/hooks/useUsernameCheck";
 import OtpBoxes from "@/components/auth/OtpBoxes";
 import TelegramLinkPrompt from "@/components/auth/TelegramLinkPrompt";
@@ -91,6 +98,8 @@ type View =
   | "forgot"
   | "otp"
   | "reset_password"
+  | "email_code"
+  | "email_password"
   | "phone_setup"
   | "profile_setup"
   | "genres_setup";
@@ -110,6 +119,11 @@ interface AuthData {
   notice?: string;
   /** true only when the server actually dispatched a message. */
   delivered?: boolean;
+  /** Forgot password by email: the address, and the code once it was accepted. */
+  email?: string;
+  code?: string;
+  /** Back on the email code card because the held code was refused. */
+  codeSpent?: boolean;
 }
 
 const cardMotion = {
@@ -160,7 +174,13 @@ function AuthPage() {
       { user, isLoading, isFetching },
       {
         // A code that signs a member in has nothing left to ask them.
-        view: view === "otp" && authData.mode === "login" ? "signin" : view,
+        view:
+          view === "otp" && authData.mode === "login"
+            ? "signin"
+            : // An email reset ends signed in, exactly like the phone one.
+              view === "email_code" || view === "email_password"
+              ? "reset_password"
+              : view,
         isNewRegistration,
         holdRedirect: Boolean(pendingCode),
       },
@@ -230,6 +250,22 @@ function AuthPage() {
     forgot: <ForgotPasswordCard {...shared} />,
     otp: <OtpCard {...shared} />,
     reset_password: <ResetPasswordCard {...shared} />,
+    email_code: (
+      <EmailCodeCard
+        email={authData.email ?? ""}
+        codeSpent={Boolean(authData.codeSpent)}
+        onVerified={(code) => go("email_password", { ...authData, code, codeSpent: false })}
+        onChangeEmail={() => go("forgot", { email: authData.email ?? "" })}
+        onCancel={() => go("signin", {})}
+      />
+    ),
+    email_password: (
+      <EmailPasswordCard
+        email={authData.email ?? ""}
+        code={authData.code ?? ""}
+        onStartAgain={() => go("email_code", { email: authData.email ?? "", codeSpent: true })}
+      />
+    ),
     phone_setup: <PhoneRequiredCard {...shared} />,
     profile_setup: <ProfileSetupCard {...shared} />,
     genres_setup: <GenresSetupCard {...shared} />,
@@ -812,8 +848,14 @@ function ForgotPasswordCard({
   const { sendOtp } = useAuth();
   const [dial, setDial] = useState(DEFAULT_DIAL);
   const [identifier, setIdentifier] = useState("");
-  const [mode, setMode] = useState<"phone" | "member">("phone");
+  /* Coming back from the email code card to change the address keeps the tab. */
+  const [mode, setMode] = useState<"phone" | "member" | "email">(
+    authData.email !== undefined ? "email" : "phone",
+  );
   const [memberId, setMemberId] = useState("");
+  const [email, setEmail] = useState(authData.email ?? "");
+  const emailAvailable = useEmailResetAvailable();
+  const emailReset = useMutation({ mutationFn: sendEmailResetCode });
   const [error, setError] = useState<string>();
   const [hint, setHint] = useState<string>();
   const [needsLinking, setNeedsLinking] = useState<{
@@ -830,6 +872,23 @@ function ForgotPasswordCard({
     setNeedsLinking(null);
 
     const targetChannel = forceChannel || channel;
+
+    if (mode === "email") {
+      const address = email.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)) {
+        setError(tr("أدخل بريداً إلكترونياً صحيحاً"));
+        return;
+      }
+      playSound("bumper_end", 0.6);
+      emailReset.mutate(address, {
+        onSuccess: () => onNavigate("email_code", { email: address, mode: "reset" }),
+        onError: (err: any) => {
+          setError(tr(err.message));
+          setHint(err.hint ? tr(err.hint) : undefined);
+        },
+      });
+      return;
+    }
 
     if (mode === "member") {
       const digits = memberId.replace(/\D/g, "");
@@ -912,7 +971,9 @@ function ForgotPasswordCard({
     <CardWrapper title={tr("استعادة كلمة المرور")} subtitle="FORGOT PASSWORD">
       <ErrorMsg error={error} hint={hint} />
       <div className="mb-6 text-center text-[14px] font-[600] text-[var(--ink-soft)] sm:text-[16px]">
-        {tr("سيتم إرسال رمز التحقق عبر القناة المختارة.")}
+        {mode === "email"
+          ? tr("سنرسل رمز التحقق إلى البريد المسجل في حسابك.")
+          : tr("سيتم إرسال رمز التحقق عبر القناة المختارة.")}
       </div>
 
       {needsLinking ? (
@@ -950,7 +1011,10 @@ function ForgotPasswordCard({
         className={`space-y-4 ${needsLinking?.isVerification ? "opacity-40 pointer-events-none" : ""}`}
       >
         <div className="mb-4 flex gap-2">
-          {(["phone", "member"] as const).map((value) => (
+          {(emailAvailable
+            ? (["phone", "member", "email"] as const)
+            : (["phone", "member"] as const)
+          ).map((value) => (
             <button
               key={value}
               type="button"
@@ -964,13 +1028,29 @@ function ForgotPasswordCard({
                   : "bg-[var(--ink)]/10 text-[var(--ink-soft)]"
               }`}
             >
-              {value === "phone" ? tr("رقم الهاتف") : tr("رقم العضوية")}
+              {value === "phone"
+                ? tr("رقم الهاتف")
+                : value === "member"
+                  ? tr("رقم العضوية")
+                  : tr("البريد الإلكتروني")}
             </button>
           ))}
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
-          {mode === "phone" ? (
+          {mode === "email" ? (
+            <InputField
+              label={tr("البريد الإلكتروني")}
+              icon={<Mail className="h-5 w-5 text-[var(--ink-soft)]" />}
+              type="email"
+              dir="ltr"
+              inputMode="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="name@gmail.com"
+              autoComplete="email"
+            />
+          ) : mode === "phone" ? (
             <PhoneField
               label={tr("رقم الهاتف")}
               dial={dial}
@@ -999,15 +1079,19 @@ function ForgotPasswordCard({
             </div>
           )}
 
-          <ChannelPicker value={channel} onChange={setChannel} disabled={!!needsLinking} />
+          {mode !== "email" && (
+            <ChannelPicker value={channel} onChange={setChannel} disabled={!!needsLinking} />
+          )}
 
           <SubmitButton
-            isLoading={sendOtp.isPending}
+            isLoading={sendOtp.isPending || emailReset.isPending}
             text={tr("إرسال الرمز")}
             progress={
-              mode === "phone"
-                ? calculateProgress({ phone: identifier, dial })
-                : calculateProgress({ memberNo: memberId })
+              mode === "email"
+                ? calculateProgress({ email })
+                : mode === "phone"
+                  ? calculateProgress({ phone: identifier, dial })
+                  : calculateProgress({ memberNo: memberId })
             }
           />
         </form>
