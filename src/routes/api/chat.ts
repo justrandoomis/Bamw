@@ -2,12 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import {
   appendMessage,
-  getMessages,
+  appendMessageOnce,
+  getMessageByClientId,
   getPaginatedMessages,
+  getRecentMessages,
   searchMessagesInThread,
   getThread,
   getOrder,
-  listThreads,
   listThreadsByUser,
   saveThread,
   getAdminAvailabilityStatus,
@@ -24,18 +25,26 @@ import { imageAnswer } from "@/lib/support/images";
 import { understand } from "@/lib/support/understand.server";
 import { chatRealtime } from "@/lib/chat-realtime.server";
 import {
-  processInactivityAndQueue,
   handleCustomerQueueReentry,
   skipQueueCustomer,
   resumeQueueCustomer,
   calculateQueueMetrics,
+  recordAdminReply,
 } from "@/lib/chat-queue.server";
+import {
+  applyHandOver,
+  clampPreview,
+  isAssistantThread,
+  isOrderThread,
+  MEMBER_MESSAGE_KINDS,
+} from "@/lib/chat-thread-state";
 
 import type {
   MessageKind,
   ThreadMode,
   ChatType,
   AdminAvailabilityConfig,
+  AdminAvailabilityStatus,
   Thread,
   Order,
 } from "@/lib/types";
@@ -59,6 +68,174 @@ const SILENT_MODES: ThreadMode[] = [
   "WAITING_FOR_ADMIN",
 ];
 
+const CHAT_TYPES: ChatType[] = [
+  "GENERAL_SUPPORT",
+  "AUTOMATED_SUPPORT",
+  "ORDER_SUPPORT",
+  "DELIVERY",
+];
+/** What a member may open by themselves. An order thread only for their own order. */
+const MEMBER_CHAT_TYPES: ChatType[] = ["AUTOMATED_SUPPORT", "GENERAL_SUPPORT", "ORDER_SUPPORT"];
+
+const UNAVAILABLE = {
+  error: "unavailable",
+  message: "تعذر تحميل المحادثات الآن، حاول مرة أخرى بعد قليل",
+};
+
+/** Availability, or "available" when the setting cannot be read: never fails a chat read. */
+async function readAvailability(): Promise<
+  AdminAvailabilityStatus | { isAvailable: true; workingHoursText: string }
+> {
+  try {
+    return await getAdminAvailabilityStatus();
+  } catch (availErr) {
+    console.warn("[chat:GET:availability_failed]", availErr);
+    return { isAvailable: true, workingHoursText: "" };
+  }
+}
+
+/*
+  Rate limits, one per kind of action.
+
+  There was one bucket — 90 per ten minutes — for everything a member's chat
+  posts: every typing ping, every presence heartbeat, every read receipt, and
+  the messages themselves. A member typing a long message spent the budget on
+  "is typing…" and was then refused the send. Each also cost a D1 write.
+
+  Typing and presence are now counted in the isolate's memory: they are
+  ephemeral, they live in the Durable Object, and a per-isolate cap is enough
+  to stop a flood. Everything that writes to D1 keeps a D1 counter of its own,
+  sends keyed on the member across addresses so switching networks does not
+  reset it.
+*/
+const ephemeralHits = new Map<string, { count: number; resetAt: number }>();
+
+function allowEphemeral(key: string, limit: number, windowMs: number): boolean {
+  const now = Date.now();
+  if (ephemeralHits.size > 5000) {
+    for (const [k, v] of ephemeralHits) if (v.resetAt <= now) ephemeralHits.delete(k);
+    if (ephemeralHits.size > 5000) ephemeralHits.clear();
+  }
+  const hit = ephemeralHits.get(key);
+  if (!hit || hit.resetAt <= now) {
+    ephemeralHits.set(key, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  hit.count += 1;
+  return hit.count <= limit;
+}
+
+type PostAction = string | undefined;
+
+/** The limit for one POST, or null when it is allowed. Members only. */
+async function chatPostLimit(
+  request: Request,
+  userId: string,
+  action: PostAction,
+  create: boolean,
+): Promise<Response | null> {
+  switch (action) {
+    case "typing":
+    case "presence":
+      return allowEphemeral(`live:${userId}`, 120, 60_000) ? null : rateLimitResponse(30);
+    case "search":
+    case "get_admin_availability":
+      return allowEphemeral(`read:${userId}`, 30, 60_000) ? null : rateLimitResponse(30);
+    case "mark_read": {
+      const t = await consumeRateLimit(request, "chat-read", 120, 10 * 60, userId, {
+        anyAddress: true,
+      });
+      return t.allowed ? null : rateLimitResponse(t.retryAfter);
+    }
+    case "request_human": {
+      const t = await consumeRateLimit(request, "chat-human", 10, 10 * 60, userId, {
+        anyAddress: true,
+      });
+      return t.allowed ? null : rateLimitResponse(t.retryAfter);
+    }
+    default: {
+      if (create) {
+        const t = await consumeRateLimit(request, "chat-create", 30, 60 * 60, userId, {
+          anyAddress: true,
+        });
+        return t.allowed ? null : rateLimitResponse(t.retryAfter);
+      }
+      const t = await consumeRateLimit(request, "chat-send", 60, 10 * 60, userId, {
+        anyAddress: true,
+      });
+      return t.allowed ? null : rateLimitResponse(t.retryAfter);
+    }
+  }
+}
+
+/*
+  Who owns a thread, remembered in the isolate for the typing and presence
+  pings. Ownership never changes, and reading the whole thread document from
+  D1 on every "is typing…" was the most frequent read the chat made.
+*/
+const threadOwners = new Map<string, { userId: string; at: number }>();
+
+async function threadOwner(threadId: string): Promise<string | undefined> {
+  const hit = threadOwners.get(threadId);
+  if (hit && Date.now() - hit.at < 5 * 60_000) return hit.userId;
+  const thread = await getThread(threadId);
+  if (!thread) return undefined;
+  if (threadOwners.size > 2000) threadOwners.clear();
+  threadOwners.set(threadId, { userId: thread.userId, at: Date.now() });
+  return thread.userId;
+}
+
+/**
+ * Tell the admins a member is waiting for a person.
+ *
+ * Through the outbox, like every other admin notification: this used to be a
+ * `void` promise with no `waitUntil`, which a Worker may drop the moment the
+ * response is sent, and nothing retried it. Keyed on the thread and on the
+ * moment it was handed over (`escalatedAt`, stamped once per hand-over), so a
+ * retried delivery or a member tapping the button again is one card, while a
+ * later request in the same thread is its own.
+ *
+ * Sent as a customer-message card, which the consumer already dispatches and
+ * which an admin can answer by replying to it in Telegram.
+ */
+async function notifyHumanRequest(
+  thread: Thread,
+  user: { id: string; name?: string; phone?: string; username?: string },
+  lastText: string,
+): Promise<void> {
+  const excerpt = clampPreview(lastText);
+  const payload = {
+    thread: {
+      id: thread.id,
+      subject: thread.subject,
+      ...(thread.orderId ? { orderId: thread.orderId } : {}),
+      ...(thread.chatType ? { chatType: thread.chatType } : {}),
+    },
+    message: {
+      text: `🙋 طلب التحدث مع الإدارة${excerpt ? `\n${excerpt}` : ""}`,
+      senderRole: "user" as const,
+    },
+    user: { id: user.id, name: user.name, phone: user.phone, username: user.username },
+  };
+  const stamp = thread.escalatedAt || thread.createdAt;
+  try {
+    const { enqueueNotification } = await import("@/lib/notification-outbox.server");
+    await enqueueNotification(
+      {
+        type: "telegram_admin_customer_message",
+        payload,
+        dedupeKey: `human_request:${thread.id}:${stamp}`,
+      },
+      async () => {
+        const { notifyAdminCustomerMessage } = await import("@/lib/telegram-notifications.server");
+        return notifyAdminCustomerMessage(payload);
+      },
+    );
+  } catch (err) {
+    console.error("[chat:human_support_notify_failed]", err);
+  }
+}
+
 export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
@@ -75,13 +252,6 @@ export const Route = createFileRoute("/api/chat")({
           const surfaceParam =
             url.searchParams.get("surface") === "admin" && user.isAdmin ? "admin" : "store";
 
-          let availability: any = { isAvailable: true, workingHoursText: "" };
-          try {
-            availability = await getAdminAvailabilityStatus();
-          } catch (availErr) {
-            console.warn("[chat:GET:availability_failed]", availErr);
-          }
-
           if (!threadId && !orderId) {
             // Store chat is always personal: even an admin only sees their own
             // threads here. All-customer inbox lives in the admin dashboard.
@@ -89,12 +259,18 @@ export const Route = createFileRoute("/api/chat")({
             try {
               filtered = await listThreadsByUser(user.id);
             } catch (listErr) {
+              /*
+                A 503, not an empty list. Answering `[]` told the member they
+                had no conversations at all — and the screen offered to start a
+                new one — when the database had merely failed to answer.
+              */
               console.error(
-                `[chat:GET:listThreadsByUser_failed] user_id=${user.id} HTTP_status=500 D1_error=${listErr instanceof Error ? listErr.message : String(listErr)} endpoint=/api/chat`,
+                `[chat:GET:listThreadsByUser_failed] user_id=${user.id} HTTP_status=503 D1_error=${listErr instanceof Error ? listErr.message : String(listErr)} endpoint=/api/chat`,
                 listErr,
               );
-              filtered = [];
+              return json(UNAVAILABLE, { status: 503 });
             }
+            const availability = await readAvailability();
 
             let adminAvailabilityConfig: any = undefined;
             if (user.isAdmin) {
@@ -229,8 +405,9 @@ export const Route = createFileRoute("/api/chat")({
           }
 
           // Handle Server-Sent Events (SSE) Stream
+          const viewer = user.isAdmin ? "admin" : "member";
           if (streamParam === "1" || request.headers.get("accept")?.includes("text/event-stream")) {
-            const streamResponse = await chatRealtime.getStreamResponse(thread.id, request);
+            const streamResponse = await chatRealtime.getStreamResponse(thread.id, request, viewer);
             if (streamResponse) {
               return streamResponse;
             }
@@ -246,15 +423,19 @@ export const Route = createFileRoute("/api/chat")({
                   ),
                 );
 
-                const unsubscribe = chatRealtime.subscribe(currentThreadId, (event) => {
-                  try {
-                    controller.enqueue(
-                      encoder.encode(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`),
-                    );
-                  } catch {
-                    // Stream closed
-                  }
-                });
+                const unsubscribe = chatRealtime.subscribe(
+                  currentThreadId,
+                  (event) => {
+                    try {
+                      controller.enqueue(
+                        encoder.encode(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`),
+                      );
+                    } catch {
+                      // Stream closed
+                    }
+                  },
+                  viewer,
+                );
 
                 const pingInterval = setInterval(() => {
                   try {
@@ -289,10 +470,21 @@ export const Route = createFileRoute("/api/chat")({
             });
           }
 
-          // Handle Paginated messages (default limit: 20) with graceful fallback
+          // Read only now: the stream and the search above never needed it.
+          const availability = await readAvailability();
+
+          /*
+            Paginated messages (default limit: 20).
+
+            `after=<createdAt>,<id>` (or a `nextCursor`-style cursor) returns
+            what arrived after that message, oldest first, at most `limit` —
+            for a screen catching up after its stream dropped. `hasMore` then
+            means the gap is bigger than one page: reload the newest page.
+          */
           const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 20, 1), 50);
           const before = url.searchParams.get("before") || undefined;
           const around = url.searchParams.get("around") || undefined;
+          const after = url.searchParams.get("after") || undefined;
 
           let paginated: {
             messages: any[];
@@ -301,29 +493,20 @@ export const Route = createFileRoute("/api/chat")({
             totalCount: number;
           };
           try {
-            paginated = await getPaginatedMessages(thread.id, { limit, before, around });
+            paginated = await getPaginatedMessages(thread.id, { limit, before, around, after });
           } catch (d1Err: any) {
+            /*
+              A 503, and no fallback. The fallback read the whole conversation
+              with no LIMIT — on the very request that had just failed, at the
+              moment the database was struggling — and when that failed too it
+              answered 200 with no messages, which the screen showed as an
+              empty conversation.
+            */
             console.error(
-              `[chat:GET:messages_failed] conversation_id=${thread.id} order_id=${thread.orderId || "none"} user_id=${user.id} HTTP_status=500 D1_error=${d1Err?.message || String(d1Err)} endpoint=/api/chat`,
+              `[chat:GET:messages_failed] conversation_id=${thread.id} order_id=${thread.orderId || "none"} user_id=${user.id} HTTP_status=503 D1_error=${d1Err?.message || String(d1Err)} endpoint=/api/chat`,
               d1Err,
             );
-            // Fallback to simple message read or empty list
-            try {
-              const fallback = await getMessages(thread.id);
-              paginated = {
-                messages: fallback.slice(-limit),
-                hasMore: fallback.length > limit,
-                nextCursor: null,
-                totalCount: fallback.length,
-              };
-            } catch {
-              paginated = {
-                messages: [],
-                hasMore: false,
-                nextCursor: null,
-                totalCount: 0,
-              };
-            }
+            return json(UNAVAILABLE, { status: 503 });
           }
 
           const visible = user.isAdmin
@@ -348,15 +531,23 @@ export const Route = createFileRoute("/api/chat")({
             console.warn("[chat:GET:isUserOnline_failed]", onlineErr);
           }
 
+          /*
+            Only an order conversation has a queue place. This read every open
+            thread and every unfinished order on each load of every
+            conversation, the assistant's included, to answer "not queued".
+            Nor on a catch-up read, which asks only for new messages.
+          */
           let queueMetrics: any = null;
-          try {
-            queueMetrics = await calculateQueueMetrics(thread.orderId || thread.id);
-          } catch (qErr) {
-            console.warn("[chat:calculateQueueMetrics_failed]", qErr);
+          if (isOrderThread(thread) && !after) {
+            try {
+              queueMetrics = await calculateQueueMetrics(thread.orderId || thread.id);
+            } catch (qErr) {
+              console.warn("[chat:calculateQueueMetrics_failed]", qErr);
+            }
           }
 
           let adminAvailabilityConfig: any = undefined;
-          if (user.isAdmin) {
+          if (user.isAdmin && !after) {
             try {
               adminAvailabilityConfig = await getAdminAvailabilityConfig();
             } catch (configErr) {
@@ -380,10 +571,6 @@ export const Route = createFileRoute("/api/chat")({
       POST: async ({ request }) =>
         guard(async () => {
           const user = await requireUser(request);
-          if (!user.isAdmin) {
-            const throttle = await consumeRateLimit(request, "support-chat", 90, 10 * 60, user.id);
-            if (!throttle.allowed) return rateLimitResponse(throttle.retryAfter);
-          }
           const data = await body<{
             action?:
               | "request_human"
@@ -424,17 +611,27 @@ export const Route = createFileRoute("/api/chat")({
             pageContext?: { path?: string; productId?: string; productTitle?: string };
             viewHistory?: { productId: string; title: string }[];
           }>(request);
+          if (!user.isAdmin) {
+            const limited = await chatPostLimit(
+              request,
+              user.id,
+              data.action,
+              Boolean(data.create && !data.threadId),
+            );
+            if (limited) return limited;
+          }
+          const surface = data.surface === "admin" && user.isAdmin ? "admin" : "store";
 
-          // Ephemeral typing
+          // Ephemeral typing: the Durable Object's memory, never a D1 write.
           if (data.action === "typing" && data.threadId) {
-            const thread = await getThread(data.threadId);
+            const owner = await threadOwner(data.threadId);
             if (
-              !thread ||
+              !owner ||
               !canAccessThread({
                 viewerId: user.id,
                 isAdmin: Boolean(user.isAdmin),
-                threadUserId: thread.userId,
-                surface: data.surface === "admin" && user.isAdmin ? "admin" : "store",
+                threadUserId: owner,
+                surface,
               })
             ) {
               return json({ error: "not_found" }, { status: 404 });
@@ -449,14 +646,14 @@ export const Route = createFileRoute("/api/chat")({
 
           // Ephemeral presence heartbeat
           if (data.action === "presence" && data.threadId) {
-            const thread = await getThread(data.threadId);
+            const owner = await threadOwner(data.threadId);
             if (
-              !thread ||
+              !owner ||
               !canAccessThread({
                 viewerId: user.id,
                 isAdmin: Boolean(user.isAdmin),
-                threadUserId: thread.userId,
-                surface: data.surface === "admin" && user.isAdmin ? "admin" : "store",
+                threadUserId: owner,
+                surface,
               })
             ) {
               return json({ error: "not_found" }, { status: 404 });
@@ -474,7 +671,7 @@ export const Route = createFileRoute("/api/chat")({
                 viewerId: user.id,
                 isAdmin: Boolean(user.isAdmin),
                 threadUserId: thread.userId,
-                surface: data.surface === "admin" && user.isAdmin ? "admin" : "store",
+                surface,
               })
             ) {
               return json({ error: "not_found" }, { status: 404 });
@@ -492,32 +689,30 @@ export const Route = createFileRoute("/api/chat")({
                 viewerId: user.id,
                 isAdmin: Boolean(user.isAdmin),
                 threadUserId: thread.userId,
-                surface: data.surface === "admin" && user.isAdmin ? "admin" : "store",
+                surface,
               })
             ) {
               return json({ error: "not_found" }, { status: 404 });
             }
-            if (thread) {
-              const now = new Date().toISOString();
-              const readerRole = data.surface === "admin" && user.isAdmin ? "admin" : "user";
+            const now = new Date().toISOString();
+            const readerRole = surface === "admin" ? "admin" : "user";
 
-              if (readerRole === "admin") {
-                thread.adminLastReadAt = now;
-                thread.needsAdmin = false;
-              } else {
-                thread.userLastReadAt = now;
-              }
-              await saveThread(thread);
-              await chatRealtime.broadcast(data.threadId, {
-                type: "read.update",
-                payload: {
-                  threadId: thread.id,
-                  readerRole,
-                  readerUserId: user.id,
-                  lastReadAt: now,
-                },
-              });
+            if (readerRole === "admin") {
+              thread.adminLastReadAt = now;
+              thread.needsAdmin = false;
+            } else {
+              thread.userLastReadAt = now;
             }
+            await saveThread(thread);
+            await chatRealtime.broadcast(data.threadId, {
+              type: "read.update",
+              payload: {
+                threadId: thread.id,
+                readerRole,
+                readerUserId: user.id,
+                lastReadAt: now,
+              },
+            });
             return json({ success: true });
           }
 
@@ -559,7 +754,8 @@ export const Route = createFileRoute("/api/chat")({
             const targetThread = await getThread(data.threadId);
             if (!targetThread) return json({ error: "not_found" }, { status: 404 });
 
-            const history = await getMessages(data.threadId);
+            // The recent conversation, not all of it: suggestions answer what was just said.
+            const history = await getRecentMessages(data.threadId, 60);
             const owner = await findUserById(targetThread.userId);
             if (!owner) return json({ error: "not_found" }, { status: 404 });
 
@@ -597,13 +793,8 @@ export const Route = createFileRoute("/api/chat")({
               body: { text: reminderText },
             });
 
-            await saveThread({
-              ...targetThread,
-              lastMessageAt: msg.createdAt,
-              lastMessagePreview: reminderText,
-              lastAdminMessageAt: msg.createdAt,
-              mode: "WAITING_FOR_USER",
-            });
+            // A nudge, not an answer: see `applyAdminReply`.
+            await recordAdminReply(targetThread, msg, { reminder: true });
 
             return json({ success: true, message: msg });
           }
@@ -632,6 +823,8 @@ export const Route = createFileRoute("/api/chat")({
             );
 
             const now = new Date().toISOString();
+            /* Only a new hand-over is announced; a second tap on the button is not. */
+            let announce = false;
             if (!humanThread) {
               humanThread = await saveThread({
                 id: randomId("thr"),
@@ -643,9 +836,12 @@ export const Route = createFileRoute("/api/chat")({
                 mode: "WAITING_FOR_ADMIN",
                 aiPaused: true,
                 needsAdmin: true,
+                humanRequested: true,
+                escalatedAt: now,
                 lastMessageAt: now,
                 createdAt: now,
               });
+              announce = true;
               await appendMessage(humanThread.id, {
                 senderRole: "system",
                 kind: "system",
@@ -674,10 +870,12 @@ export const Route = createFileRoute("/api/chat")({
                 aiPaused: true,
                 needsAdmin: true,
                 humanRequested: true,
+                ...(needsStateUpdate ? { escalatedAt: now } : {}),
                 lastMessageAt: now,
               });
 
               if (needsStateUpdate) {
+                announce = true;
                 await appendMessage(humanThread.id, {
                   senderRole: "system",
                   kind: "system",
@@ -689,27 +887,13 @@ export const Route = createFileRoute("/api/chat")({
             }
 
             /*
-              Tell the admins. This is the point of the escalation, and until
-              now it was the one admin-facing event that notified nobody: the
-              thread was flagged `needsAdmin` and everyone waited for the
-              customer to say something else.
-
-              Fire and forget — a Telegram outage must not turn a customer's
-              request for help into an error on their screen.
+              Tell the admins. This is the point of the escalation. Awaited,
+              through the outbox — which never throws — so a Telegram outage
+              still cannot turn a customer's request for help into an error.
             */
-            void (async () => {
-              try {
-                const { notifyAdminHumanSupportRequest } =
-                  await import("@/lib/telegram-notifications.server");
-                await notifyAdminHumanSupportRequest({
-                  threadId: humanThread.id,
-                  user: { id: user.id, name: user.name, username: user.username },
-                  lastUserText: humanThread.lastMessagePreview ?? "",
-                });
-              } catch (err) {
-                console.error("[chat:human_support_notify_failed]", err);
-              }
-            })();
+            if (announce) {
+              await notifyHumanRequest(humanThread, user, humanThread.lastMessagePreview ?? "");
+            }
 
             return json({
               success: true,
@@ -731,11 +915,58 @@ export const Route = createFileRoute("/api/chat")({
             const now = new Date().toISOString();
             const requestedType: ChatType =
               data.chatType || (data.orderId ? "ORDER_SUPPORT" : "GENERAL_SUPPORT");
-            const isAuto = requestedType === "AUTOMATED_SUPPORT";
-            const isOrder =
-              requestedType === "ORDER_SUPPORT" ||
-              requestedType === "DELIVERY" ||
-              Boolean(data.orderId);
+            /*
+              A member opens the assistant, a support ticket, or their own
+              order's conversation — nothing else. `chatType` and `orderId`
+              used to be stored exactly as sent, so a member could open a
+              thread "about" anybody's order, and the admin's order tools in
+              that thread (the OTP box among them) then posted into it.
+            */
+            if (
+              !CHAT_TYPES.includes(requestedType) ||
+              (!user.isAdmin && !MEMBER_CHAT_TYPES.includes(requestedType))
+            ) {
+              return json({ error: "invalid_chat_type" }, { status: 400 });
+            }
+
+            let order: Order | undefined;
+            if (data.orderId) {
+              order = await getOrder(String(data.orderId));
+              if (!order || (!user.isAdmin && order.userId !== user.id)) {
+                return json(
+                  { error: "not_found", message: "الطلب غير موجود أو لا تملك صلاحية الوصول إليه" },
+                  { status: 404 },
+                );
+              }
+              /*
+                An order has one conversation. Asking to open one for an order
+                that already has it returns that one, rather than a second
+                thread the delivery tools would never post into.
+              */
+              const ownThreadId = order.threadId || `thr_${order.id}`;
+              const existing = await getThread(ownThreadId);
+              if (existing) {
+                const recent = await getRecentMessages(existing.id, 20);
+                return json({
+                  thread: existing,
+                  messages: user.isAdmin ? recent : recent.map(redactMessageForMember),
+                  existing: true,
+                });
+              }
+            } else if (
+              !user.isAdmin &&
+              (requestedType === "ORDER_SUPPORT" || requestedType === "DELIVERY")
+            ) {
+              return json({ error: "order_required" }, { status: 400 });
+            }
+
+            const isOrder = Boolean(order) || isOrderThread({ chatType: requestedType });
+            const chatType: ChatType = order
+              ? requestedType === "DELIVERY"
+                ? "DELIVERY"
+                : "ORDER_SUPPORT"
+              : requestedType;
+            const isAuto = chatType === "AUTOMATED_SUPPORT";
 
             const availability = await getAdminAvailabilityStatus();
             let initialMode: ThreadMode = "ADMIN_ONLY";
@@ -764,13 +995,15 @@ export const Route = createFileRoute("/api/chat")({
             }
 
             const created = await saveThread({
-              id: randomId("thr"),
-              userId: user.id,
-              userName: user.name,
-              orderId: data.orderId,
+              id: order ? order.threadId || `thr_${order.id}` : randomId("thr"),
+              // The order's owner, even when an admin opens it.
+              userId: order ? order.userId : user.id,
+              userName: order ? order.userName || user.name : user.name,
+              ...(order ? { orderId: order.id } : {}),
               subject:
-                data.subject?.trim().slice(0, 120) || (isAuto ? "الدعم الآلي" : "محادثة الدعم"),
-              chatType: requestedType,
+                data.subject?.trim().slice(0, 120) ||
+                (order ? `طلب ${order.code}` : isAuto ? "الدعم الآلي" : "محادثة الدعم"),
+              chatType,
               status: "open",
               mode: initialMode,
               aiPaused,
@@ -805,7 +1038,7 @@ export const Route = createFileRoute("/api/chat")({
               });
             }
 
-            return json({ thread: created, messages: await getMessages(created.id) });
+            return json({ thread: created, messages: await getRecentMessages(created.id, 20) });
           }
 
           const thread = data.threadId ? await getThread(data.threadId) : undefined;
@@ -843,7 +1076,7 @@ export const Route = createFileRoute("/api/chat")({
               viewerId: user.id,
               isAdmin: Boolean(user.isAdmin),
               threadUserId: thread.userId,
-              surface: data.surface === "admin" && user.isAdmin ? "admin" : "store",
+              surface,
             });
 
           if (!hasPostAccess) {
@@ -873,11 +1106,26 @@ export const Route = createFileRoute("/api/chat")({
               ...(data.close !== undefined ? { status: data.close ? "closed" : "open" } : {}),
               ...(data.mode ? { mode: data.mode } : {}),
               ...(data.aiPaused !== undefined ? { aiPaused: data.aiPaused } : {}),
-              ...(data.chatType ? { chatType: data.chatType } : {}),
+              ...(data.chatType && CHAT_TYPES.includes(data.chatType)
+                ? { chatType: data.chatType }
+                : {}),
             });
+            // The member's screen hears that it was closed, reopened or handed over.
+            await chatRealtime.broadcastThread(current);
           }
 
-          if (!data.text && !data.imageUrl && !data.audioUrl && !data.body && !data.kind) {
+          /*
+            A member sends text, a picture or clip, or a voice note — and the
+            server builds the body. `data.body` and `data.kind` were stored as
+            sent, so a member could post a message in any of the shop's own
+            shapes (a delivered account, a payment card, a «completed» notice)
+            and put any URL in it past the own-upload check that guards
+            `imageUrl`. Those stay for staff, whose tools send them.
+          */
+          const memberBody = user.isAdmin ? data.body : undefined;
+          const memberKind = user.isAdmin ? data.kind : undefined;
+
+          if (!data.text && !data.imageUrl && !data.audioUrl && !memberBody && !memberKind) {
             return json({ success: true, thread: current });
           }
 
@@ -923,34 +1171,48 @@ export const Route = createFileRoute("/api/chat")({
             false,
           );
 
-          let message;
-          try {
-            const senderRole =
-              user.isAdmin && data.surface === "admin"
-                ? "admin"
-                : user.isService
-                  ? "system"
-                  : "user";
+          /*
+            Who is speaking. An admin answering in the inbox is the shop, and
+            so is an admin writing into somebody else's conversation from the
+            store chat — that used to be stored as the customer's own words.
+          */
+          const senderRole =
+            user.isAdmin && (data.surface === "admin" || current.userId !== user.id)
+              ? "admin"
+              : user.isService
+                ? "system"
+                : "user";
 
-            message = await appendMessage(current.id, {
+          const kind: MessageKind = audioUrl
+            ? "audio"
+            : data.imageUrl
+              ? isVideoUploadUrl(data.imageUrl)
+                ? "video"
+                : (memberKind ?? "image")
+              : (memberKind ?? "text");
+          if (!user.isAdmin && !(MEMBER_MESSAGE_KINDS as readonly string[]).includes(kind)) {
+            return json({ error: "invalid_kind" }, { status: 400 });
+          }
+
+          let appended;
+          try {
+            appended = await appendMessageOnce(current.id, {
               senderRole,
               senderName: user.name,
-              kind: audioUrl
-                ? "audio"
-                : data.imageUrl
-                  ? isVideoUploadUrl(data.imageUrl)
-                    ? "video"
-                    : (data.kind ?? "image")
-                  : (data.kind ?? "text"),
+              kind,
               clientMessageId: data.clientMessageId,
               body: audioUrl
                 ? { audioUrl, ...(durationMs ? { durationMs } : {}) }
-                : data.body ||
+                : memberBody ||
                   (data.imageUrl
                     ? { imageUrl: data.imageUrl, ...(data.text ? { text: data.text } : {}) }
                     : { text: data.text }),
             });
           } catch (appendErr: any) {
+            /*
+              Logged, not echoed: the database's own error text names tables,
+              columns and constraints, and the member has no use for it.
+            */
             console.error(
               `[chat:POST:appendMessage_failed] conversation_id=${current.id} sender_id=${user.id} client_message_id=${data.clientMessageId} HTTP_status=500 D1_error=`,
               appendErr?.message || appendErr,
@@ -960,56 +1222,61 @@ export const Route = createFileRoute("/api/chat")({
                 error: "message_append_failed",
                 message: "فشل إرسال الرسالة لقاعدة البيانات، يرجى إعادة المحاولة",
                 conversation_id: current.id,
-                sender_id: user.id,
                 client_message_id: data.clientMessageId,
                 status: 500,
-                d1_error: appendErr?.message || String(appendErr),
               },
               { status: 500 },
             );
           }
+          const message = appended.message;
+
+          /*
+            A retry of a message already stored: answer with what the first
+            attempt produced and do nothing else. Running on would put the
+            customer at the back of the queue again, announce the message to
+            the admins again, and have the assistant answer it twice.
+          */
+          if (appended.duplicate) {
+            const earlierReply =
+              senderRole === "admin" || !data.clientMessageId
+                ? undefined
+                : await getMessageByClientId(current.id, `assistant:${data.clientMessageId}`);
+            return json({
+              message,
+              assistant: earlierReply
+                ? user.isAdmin
+                  ? earlierReply
+                  : redactMessageForMember(earlierReply)
+                : null,
+              clientMessageId: data.clientMessageId,
+              duplicate: true,
+            });
+          }
 
           // Update thread lastMessageAt
           current.lastMessageAt = message.createdAt;
-          current.lastMessagePreview = audioUrl
-            ? "🎤 رسالة صوتية"
-            : data.body?.title || data.text || "مرفق";
-          if (!user.isAdmin) {
+          current.lastMessagePreview = clampPreview(
+            audioUrl ? "🎤 رسالة صوتية" : memberBody?.title || data.text || "مرفق",
+          );
+          if (senderRole !== "admin") {
             current.userLastReadAt = message.createdAt;
-          } else if (data.surface === "admin") {
-            current.adminLastReadAt = message.createdAt;
           }
 
           // An admin reply always takes the conversation over and opens the thread if closed
-          if (user.isAdmin && data.surface === "admin") {
-            await saveThread({
-              ...current,
-              status: "open",
-              mode: "ADMIN_ACTIVE",
-              aiPaused: true,
-              needsAdmin: false,
-              /*
-                The person the customer asked for has answered. Left set, the
-                request outlived the reply: an escalated conversation stayed on
-                the admin's «بانتظاري» list (and in the sidebar badge) after
-                every answer until someone closed it.
-              */
-              humanRequested: false,
-              lastAdminMessageAt: message.createdAt,
-              inactivityReminders: [],
-            });
-
+          if (senderRole === "admin") {
             /*
-              The member has already been told.
+              `recordAdminReply` is the one place a reply from the shop changes
+              the thread — the same rule for the inbox, Telegram and reminders:
+              open, ADMIN_ACTIVE, needsAdmin and humanRequested cleared, and a
+              bot thread becomes a human one so the customer's answer reaches a
+              person rather than a silenced assistant.
 
-              `appendMessage` sends a Telegram message for any admin-authored
-              message, and this route added a second one — so one reply typed
-              in the inbox reached the member twice. That notification carries
-              the button now, so nothing is lost by dropping the duplicate; and
-              putting it there rather than here means a reply sent from the
-              Telegram group, or a delivered account, gets the same button
-              instead of a bare line.
+              The member has already been told: `appendMessage` hands every
+              admin-authored message to the member-notify dispatcher.
             */
+            await recordAdminReply(current, message, {
+              preview: current.lastMessagePreview,
+            });
 
             return json({
               message,
@@ -1020,13 +1287,18 @@ export const Route = createFileRoute("/api/chat")({
           // STRICT SERVER-SIDE RULE:
           // ORDER / DELIVERY / ACCOUNT DELIVERY / CARD CODE / PAYMENT -> HUMAN/ORDER ONLY. AI NEVER PARTICIPATES.
           // GENERAL_SUPPORT -> Human support only (AI never participates in general support threads).
-          // AI ONLY PARTICIPATES IN AUTOMATED_SUPPORT THREADS.
-          const isOrderOrDelivery =
-            current.chatType === "ORDER_SUPPORT" ||
-            current.chatType === "DELIVERY" ||
-            Boolean(current.orderId);
-
-          const isAutomatedThread = current.chatType === "AUTOMATED_SUPPORT" && !isOrderOrDelivery;
+          // AI ONLY PARTICIPATES IN AUTOMATED_SUPPORT THREADS nobody has handed to a person.
+          const isAutomatedThread = isAssistantThread(current);
+          if (!isAutomatedThread && current.chatType === "AUTOMATED_SUPPORT" && !current.orderId) {
+            /*
+              A bot thread an admin took over (or one the assistant handed
+              over) before hand-over changed the kind. It is a person's
+              conversation: the customer's message is saved, queued and
+              announced like any other, instead of falling into the silent
+              return below.
+            */
+            current = { ...current, chatType: "GENERAL_SUPPORT" };
+          }
 
           /*
             An attachment always reaches a person.
@@ -1035,28 +1307,17 @@ export const Route = createFileRoute("/api/chat")({
             was an order or a human-support one. The paperclip lives in the
             assistant thread too — it is where a member with no open
             conversation lands — and an image sent there notified nobody at
-            all. Worse, the assistant answers it with "سأحوّل الصورة والرمز
-            للإدارة الآن": the promise is made in `support/images.ts`, which
-            sets `escalate: true` in the reply body, and nothing on the server
-            has ever read that flag.
-
-            A screenshot of an error or a photo of a receipt is not something
-            an assistant can settle. So an attachment is announced whatever
-            thread it arrives in, while the queue re-entry and availability
-            handling below stay where they belong.
+            all. A screenshot of an error or a photo of a receipt is not
+            something an assistant can settle, so an attachment is announced
+            whatever thread it arrives in, while the queue re-entry and
+            availability handling below stay where they belong.
           */
           const hasAttachment = Boolean(data.imageUrl || audioUrl);
 
           if (!isAutomatedThread || hasAttachment) {
             /*
-              Through the outbox, keyed on the message's own id.
-
-              This send used to be inline and fire-and-forget: a Telegram
-              timeout or a 429 meant the admin was never told a customer had
-              written in, with no retry and no trace. The message id is the
-              identity of the thing being announced — `appendMessage` already
-              collapses a double-submitted form onto one id via
-              `clientMessageId` — so a retried queue delivery announces it once.
+              Through the outbox, keyed on the message's own id, so a retried
+              queue delivery announces it once.
             */
             try {
               const messagePayload = {
@@ -1089,24 +1350,25 @@ export const Route = createFileRoute("/api/chat")({
           if (!isAutomatedThread) {
             // Customer is sending message in order or human support thread
             current.lastUserMessageAt = message.createdAt;
+            const beforeReentry = current;
             current = await handleCustomerQueueReentry(current);
+            // Nothing to queue (an unrecognised kind): still record what was said.
+            if (current === beforeReentry) current = await saveThread(current);
 
             // Check availability to notify user if sending to offline admin
             const availability = await getAdminAvailabilityStatus();
             if (current.chatType === "GENERAL_SUPPORT" && !availability.isAvailable) {
-              // Append system offline reminder if needed
-              const recent = await getMessages(current.id);
-              const lastWasOffline = recent
-                .slice(-3)
-                .some(
-                  (m) =>
-                    m.body &&
-                    (m.body["offlineNotice"] ||
-                      (typeof m.body["text"] === "string" &&
-                        m.body["text"].includes("فريق الدعم غير متاح"))),
-                );
+              // Append system offline reminder if needed — the last three messages, not all of them.
+              const recent = await getRecentMessages(current.id, 3);
+              const lastWasOffline = recent.some(
+                (m) =>
+                  m.body &&
+                  (m.body["offlineNotice"] ||
+                    (typeof m.body["text"] === "string" &&
+                      m.body["text"].includes("فريق الدعم غير متاح"))),
+              );
               if (!lastWasOffline) {
-                const systemMessage = await appendMessage(current.id, {
+                await appendMessage(current.id, {
                   senderRole: "system",
                   kind: "system",
                   body: {
@@ -1118,21 +1380,30 @@ export const Route = createFileRoute("/api/chat")({
                   },
                 });
               }
-            } else if (current.chatType === "GENERAL_SUPPORT" && availability.isAvailable) {
-              await saveThread({
-                ...current,
-                mode: "WAITING_FOR_ADMIN",
-                needsAdmin: true,
-                aiPaused: true,
-              });
             }
+            /*
+              No second save for an available admin: `handleCustomerQueueReentry`
+              has already put the thread in WAITING_FOR_ADMIN with needsAdmin.
+            */
             return json({ message, assistant: null, clientMessageId: data.clientMessageId });
           }
 
+          /*
+            The assistant's own conversation.
+
+            Written into after it was closed — by an admin, or by the old
+            fifteen-minute rule that closed every bot thread — it opens again
+            and is answered. It used to stay closed, and the route returned
+            without a word and without even saving the message as the last
+            thing said.
+          */
+          current.lastUserMessageAt = message.createdAt;
+          if (current.status === "closed" || current.mode === "RESOLVED") {
+            current = { ...current, status: "open", mode: "AI_ACTIVE" };
+          }
           const mode: ThreadMode = current.mode ?? "AI_ACTIVE";
-          const silent =
-            current.aiPaused || SILENT_MODES.includes(mode) || current.status === "closed";
-          if (silent || (!data.text?.trim() && !data.imageUrl)) {
+          if (SILENT_MODES.includes(mode) || (!data.text?.trim() && !data.imageUrl)) {
+            await saveThread(current);
             return json({ message, assistant: null, clientMessageId: data.clientMessageId });
           }
 
@@ -1144,10 +1415,11 @@ export const Route = createFileRoute("/api/chat")({
             ...(data.viewHistory ? { viewHistory: data.viewHistory } : {}),
           });
 
+          /* The recent conversation, read once and bounded, for both kinds of answer. */
+          const recentHistory = await getRecentMessages(current.id, 40);
           let reply;
           if (data.imageUrl) {
-            const history = await getMessages(current.id);
-            const imageCount = history.filter(
+            const imageCount = recentHistory.filter(
               (item) => item.senderRole === "user" && Boolean(item.body["imageUrl"]),
             ).length;
             reply = imageAnswer(
@@ -1155,7 +1427,7 @@ export const Route = createFileRoute("/api/chat")({
               context,
             );
           } else {
-            const past = (await getMessages(current.id))
+            const past = recentHistory
               .filter((item) => item.senderRole === "user" || item.senderRole === "assistant")
               .slice(-8)
               .map((item) => ({
@@ -1171,6 +1443,10 @@ export const Route = createFileRoute("/api/chat")({
             senderRole: "assistant",
             senderName: "الدعم الآلي",
             kind: "text",
+            // Keyed on the member's message, so a retried send finds this reply.
+            ...(data.clientMessageId
+              ? { clientMessageId: `assistant:${data.clientMessageId}` }
+              : {}),
             body: {
               text: reply.text,
               cards: reply.cards,
@@ -1180,15 +1456,61 @@ export const Route = createFileRoute("/api/chat")({
             },
           });
 
-          await saveThread({
-            ...current,
-            mode: "WAITING_FOR_USER" as ThreadMode,
-          });
+          current.lastMessageAt = assistant.createdAt;
+          current.lastMessagePreview = clampPreview(reply.text);
+
+          /*
+            «سأحوّلك للإدارة» — and now that is true.
+
+            The reply's `escalate` was stored in its body and read by nothing,
+            so every promise to fetch a person reached no person. When an admin
+            is on duty it does what the member's own «تحدث مع الإدارة» does:
+            waiting for an admin, the assistant silent from here, the admins
+            told (once — an attachment already announced is not announced
+            twice). Off duty it does what that button does off duty: no queue,
+            and the member is told when the team is back, rather than left
+            waiting on a promise.
+          */
+          let handedOver = false;
+          if (reply.escalate) {
+            const availability = await getAdminAvailabilityStatus();
+            if (availability.isAvailable) {
+              current = applyHandOver(current, assistant.createdAt);
+              handedOver = true;
+            } else {
+              current = { ...current, mode: "AI_ACTIVE" };
+              await appendMessage(current.id, {
+                senderRole: "system",
+                kind: "system",
+                body: {
+                  text: availability.offlineMessage,
+                  offlineNotice: {
+                    workingHoursText: availability.workingHoursText,
+                    currentBaghdadTime: availability.currentBaghdadTime,
+                  },
+                },
+              });
+            }
+          } else {
+            /*
+              The assistant's turn ends AI_ACTIVE, not WAITING_FOR_USER: that
+              mode is what the fifteen-minute rule closes, and it is the shop
+              waiting for a customer, not a bot waiting to be asked.
+            */
+            current = { ...current, mode: "AI_ACTIVE" };
+          }
+
+          current = await saveThread(current);
+          if (handedOver) {
+            if (!hasAttachment) await notifyHumanRequest(current, user, data.text ?? "");
+            await chatRealtime.broadcastThread(current);
+          }
 
           return json({
             message,
             assistant: user.isAdmin ? assistant : redactMessageForMember(assistant),
             clientMessageId: data.clientMessageId,
+            ...(handedOver ? { thread: current } : {}),
           });
         }),
     },

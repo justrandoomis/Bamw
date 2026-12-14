@@ -107,16 +107,23 @@ describe("an answered escalation stops waiting", () => {
     expect(threadWaitsForAdmin({ ...asked, humanRequested: false } as never)).toBe(false);
   });
 
-  it("is cleared by the admin's reply in both send paths", () => {
+  it("is cleared by the admin's reply, wherever it is sent from", () => {
+    /*
+      Every reply path — the inbox, Telegram — goes through one rule,
+      `applyAdminReply`, via `recordAdminReply`. (The second path this used to
+      pin was the dead `sendMessage` server function, now removed.)
+    */
+    const state = readFileSync(resolve(process.cwd(), "src/lib/chat-thread-state.ts"), "utf8");
+    const reply = state.slice(state.indexOf("export function applyAdminReply"));
+    expect(reply).toContain("needsAdmin: false,");
+    expect(reply).toContain("humanRequested: false,");
     const chat = readFileSync(resolve(process.cwd(), "src/routes/api/chat.ts"), "utf8");
-    const adminBranch = chat.slice(
-      chat.indexOf('if (user.isAdmin && data.surface === "admin") {'),
-      chat.indexOf("const isOrderOrDelivery ="),
+    expect(chat).toContain("await recordAdminReply(current, message");
+    const telegram = readFileSync(
+      resolve(process.cwd(), "src/lib/telegram-support-reply.server.ts"),
+      "utf8",
     );
-    expect(adminBranch).toContain("needsAdmin: false,");
-    expect(adminBranch).toContain("humanRequested: false,");
-    const fns = readFileSync(resolve(process.cwd(), "src/lib/support.functions.ts"), "utf8");
-    expect(fns).toContain("thread.humanRequested = false;");
+    expect(telegram).toContain("await recordAdminReply(thread, message)");
   });
 });
 

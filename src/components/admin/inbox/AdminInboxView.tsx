@@ -279,8 +279,71 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     }
   };
 
+  /*
+    Catching up on what the stream missed.
+
+    The messages were loaded once, and after that only the live stream added
+    to them. A laptop lid closed over lunch, a phone that locked, a stream the
+    network dropped for a minute — anything broadcast in that gap never
+    appeared until the admin reloaded, and they answered a conversation
+    missing its latest message. So on a reconnect, and when the window comes
+    back into view, ask the server for what came after the last message held
+    (`after`) and merge it in by id. A gap bigger than one page reloads the
+    newest page instead.
+  */
+  const liveMessagesRef = useRef(liveMessages);
+  liveMessagesRef.current = liveMessages;
+  const selectedIdRef = useRef(selectedThreadId);
+  selectedIdRef.current = selectedThreadId;
+  const catchingUpRef = useRef(false);
+  const catchUp = useCallback(async () => {
+    const threadId = selectedThreadId;
+    if (!threadId || catchingUpRef.current) return;
+    const last = [...liveMessagesRef.current]
+      .reverse()
+      .find((m) => !(m as { pending?: boolean }).pending && m.createdAt && m.id);
+    if (!last) return;
+    catchingUpRef.current = true;
+    try {
+      const res = (await getThreadMessages({
+        data: { threadId, after: `${last.createdAt},${last.id}`, limit: 50 },
+      })) as ThreadMessagesPage;
+      // The admin moved on to another conversation while this was in flight.
+      if (selectedIdRef.current !== threadId) return;
+      if (res?.hasMore) {
+        void queryClient.invalidateQueries({ queryKey: ["thread-messages", threadId] });
+        return;
+      }
+      const fresh = (res?.messages || []).map((m) => normalizeMessage(m, threadId));
+      if (!fresh.length) return;
+      setLiveMessages((prev) => {
+        const next = [...prev];
+        for (const msg of fresh) {
+          if (next.some((m) => m.id === msg.id)) continue;
+          const clientId = (msg.body as { clientMessageId?: string } | undefined)?.clientMessageId;
+          const tempIndex = clientId
+            ? next.findIndex(
+                (m) =>
+                  m.id === clientId ||
+                  (m.body as { clientMessageId?: string } | undefined)?.clientMessageId ===
+                    clientId,
+              )
+            : -1;
+          if (tempIndex !== -1) next[tempIndex] = msg;
+          else next.push(msg);
+        }
+        return next;
+      });
+      void queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
+    } catch (err) {
+      console.warn("[AdminInbox:catch_up_failed]", err);
+    } finally {
+      catchingUpRef.current = false;
+    }
+  }, [selectedThreadId, queryClient]);
+
   // 6. Realtime subscription strictly scoped to selectedThreadId
-  useChatRealtime({
+  const { isConnected: isStreamConnected } = useChatRealtime({
     threadId: selectedThreadId,
     surface: "admin",
     onMessageCreated: (rawMsg, clientMsgId) => {
@@ -324,6 +387,36 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       }
     },
   });
+
+  // A stream that comes back after dropping has missed whatever was sent meanwhile.
+  const wasConnectedRef = useRef(false);
+  useEffect(() => {
+    if (isStreamConnected && wasConnectedRef.current === false) {
+      /*
+        Every (re)connect, once there are messages to continue from — the
+        first one too, which closes the gap between the page load and the
+        stream opening. With nothing new it is one small indexed read.
+      */
+      if (liveMessagesRef.current.length) void catchUp();
+    }
+    wasConnectedRef.current = isStreamConnected;
+  }, [isStreamConnected, catchUp]);
+  useEffect(() => {
+    wasConnectedRef.current = false;
+  }, [selectedThreadId]);
+
+  // And so has a window that was hidden: the stream may never have noticed.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void catchUp();
+    };
+    window.addEventListener("focus", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("focus", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [catchUp]);
 
   // Heartbeat presence interval for admin
   useEffect(() => {

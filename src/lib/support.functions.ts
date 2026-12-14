@@ -1,22 +1,22 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
-  getMessages,
   appendMessage,
   getThread,
   saveThread,
-  listThreads,
+  listAdminInboxThreads,
   listThreadsByUser,
-  findUserById,
 } from "./db.server";
 import { requireAdmin, requireAppAuth, authed } from "./auth.middleware";
-import { ChatMessage, Thread, MessageKind, ThreadMode } from "./types";
+import { ChatMessage, Thread, ThreadMode } from "./types";
 import {
   isAdminThread,
-  processInactivityAndQueue,
+  recordAdminReply,
   skipQueueCustomer,
   resumeQueueCustomer,
 } from "./chat-queue.server";
+import { chatRealtime } from "./chat-realtime.server";
+import { redactMessageForMember } from "./redaction";
 
 export const getMyThreads = createServerFn({ method: "GET" })
   .middleware([requireAppAuth])
@@ -27,17 +27,22 @@ export const getMyThreads = createServerFn({ method: "GET" })
     return threads || [];
   });
 
+/*
+  The admin inbox's list, polled every eight seconds while the inbox is open.
+
+  It used to run the inactivity sweep first — the minute cron runs that, and
+  two sweeps at once posted the same «تم تأجيل دورك» twice — and then read every
+  conversation the shop had ever had. Now: the open ones and a month of closed
+  ones (`listAdminInboxThreads`), without the fields the list never shows.
+*/
 export const getAdminThreads = createServerFn({ method: "GET" })
   .middleware([requireAdmin])
   .handler(async () => {
-    // Process automatic inactivity checks and queue updates
-    await processInactivityAndQueue();
-
-    const all = await listThreads();
+    const all = await listAdminInboxThreads();
     // Exclude purely automated AI assistant threads. Only show admin / order / human requests.
     const adminVisible = (all || []).filter(isAdminThread);
 
-    return adminVisible.map((t) => ({
+    return adminVisible.map(({ inactivityReminders: _reminders, ...t }) => ({
       ...t,
       userName: t.userName || "عميل بدون اسم",
       subject: t.subject || (t.chatType === "AUTOMATED_SUPPORT" ? "الدعم الآلي" : "محادثة الدعم"),
@@ -82,11 +87,8 @@ export const sendQueueReminder = createServerFn({ method: "POST" })
       body: { text: reminderText },
     });
 
-    thread.lastMessageAt = msg.createdAt;
-    thread.lastMessagePreview = reminderText;
-    thread.lastAdminMessageAt = msg.createdAt;
-    thread.mode = "WAITING_FOR_USER";
-    await saveThread(thread);
+    // A nudge, not an answer: the customer's unread message stays waiting (`applyAdminReply`).
+    await recordAdminReply(thread, msg, { reminder: true });
 
     // `body` is Record<string, unknown>, which the server-fn serializer rejects.
     // Same widening the paginated reader below already uses.
@@ -99,11 +101,13 @@ export const getThreadMessages = createServerFn({ method: "GET" })
     z.object({
       threadId: z.string(),
       before: z.string().optional(),
+      /** `<createdAt>,<id>` of the last message held: what arrived since, oldest first. */
+      after: z.string().optional(),
       limit: z.number().optional(),
     }),
   )
   .handler(async ({ data, context }) => {
-    const { threadId, before, limit } = data;
+    const { threadId, before, after, limit } = data;
     const { user, userId } = context;
     if (!userId) throw new Error("Unauthorized");
 
@@ -118,10 +122,20 @@ export const getThreadMessages = createServerFn({ method: "GET" })
     }
 
     const { getPaginatedMessages } = await import("./db.server");
-    const result = await getPaginatedMessages(threadId, { before, limit: limit || 10 });
+    const result = await getPaginatedMessages(threadId, {
+      ...(after ? { after } : { before }),
+      limit: limit || 10,
+    });
+
+    /*
+      A member reads the member's copy. This server function never redacted,
+      so any member calling it got the assistant's reasoning trace that the
+      HTTP route strips.
+    */
+    const visible = isAdmin ? result.messages : result.messages.map(redactMessageForMember);
 
     return {
-      messages: result.messages.map((m) => ({
+      messages: visible.map((m) => ({
         ...m,
         id: String(m.id),
         body: (m.body || {}) as Record<string, any>,
@@ -155,6 +169,20 @@ export const markThreadAsRead = createServerFn({ method: "POST" })
       thread.userLastReadAt = now;
     }
     await saveThread(thread);
+    /*
+      The member's screen shows «تمت القراءة» from this event. The inbox marks
+      a conversation read through this function, not the route — and this
+      never broadcast, so the member never saw the admin had read them.
+    */
+    await chatRealtime.broadcast(threadId, {
+      type: "read.update",
+      payload: {
+        threadId,
+        readerRole: isAdmin ? "admin" : "user",
+        readerUserId: userId,
+        lastReadAt: now,
+      },
+    });
     return { success: true, thread };
   });
 
@@ -176,61 +204,18 @@ export const setThreadStatus = createServerFn({ method: "POST" })
       thread.needsAdmin = false;
     }
     await saveThread(thread);
+    await chatRealtime.broadcastThread(thread);
     return thread;
   });
 
-export const sendMessage = createServerFn({ method: "POST" })
-  .middleware([requireAppAuth])
-  .validator(
-    z.object({
-      threadId: z.string(),
-      text: z.string().optional(),
-      kind: z.string().optional(),
-      body: z.record(z.string(), z.any()).optional(),
-    }),
-  )
-  .handler(async ({ data, context }) => {
-    const { user, userId } = context;
-    if (!userId) throw new Error("Unauthorized");
-
-    const thread = await getThread(data.threadId);
-    if (!thread) throw new Error("Thread not found");
-
-    const isAdmin = Boolean(user?.isAdmin);
-    if (!isAdmin && thread.userId !== userId) {
-      throw new Error("Forbidden");
-    }
-
-    const msg = await appendMessage(data.threadId, {
-      senderRole: isAdmin ? "admin" : "user",
-      senderName: isAdmin ? "المشرف" : user.name || "العميل",
-      kind: (data.kind as MessageKind) || "text",
-      body: { ...data.body, text: data.text },
-    });
-
-    thread.lastMessageAt = new Date().toISOString();
-    thread.lastMessagePreview =
-      data.text ||
-      (data.kind === "credentials"
-        ? "بيانات الحساب"
-        : data.kind === "otp"
-          ? "كود التحقق"
-          : data.kind === "instructions"
-            ? "تعليمات التشغيل"
-            : "مرفق");
-
-    if (isAdmin) {
-      thread.mode = "ADMIN_ACTIVE";
-      thread.needsAdmin = false;
-      // Answered: the request for a person is met (same rule as /api/chat).
-      thread.humanRequested = false;
-    } else if (thread.mode === "WAITING_FOR_USER") {
-      thread.mode = "ADMIN_ACTIVE";
-    }
-
-    await saveThread(thread);
-    return { ...msg, body: msg.body as Record<string, any> };
-  });
+/*
+  There was a `sendMessage` server function here, with no caller since the
+  inbox moved to `POST /api/chat` (`api.sendMessage`). It was still a public
+  endpoint, and it wrote whatever `kind` and `body` it was given — a member
+  could post a message in any of the shop's own shapes into their thread,
+  bypassing every check the route makes. Removed rather than fixed: one way
+  in is one set of rules.
+*/
 
 export const setThreadMode = createServerFn({ method: "POST" })
   .middleware([requireAdmin])

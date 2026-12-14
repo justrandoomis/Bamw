@@ -392,12 +392,27 @@ export function ActiveConversation({
     async (payload: { itemId?: string; deliveryItemId?: string; code: string; title?: string }) => {
       const targetOrderId = linkedOrder?.id || thread?.orderId;
       if (targetOrderId) {
+        /*
+          The code goes to the order's own conversation. This sent the thread
+          on screen, and a thread can carry an order id without being that
+          order's conversation — a member could open one naming somebody
+          else's order — so the code for one customer's account could be
+          posted to another. The order's `threadId` when it has one; the
+          thread on screen only when it is the order's; otherwise nothing,
+          and the server uses the order's own.
+        */
+        const orderThreadId =
+          linkedOrder?.id === targetOrderId && linkedOrder?.threadId
+            ? linkedOrder.threadId
+            : thread?.orderId === targetOrderId && thread?.id === `thr_${targetOrderId}`
+              ? thread.id
+              : undefined;
         const res = await fetch("/api/admin/orders", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             orderId: targetOrderId,
-            threadId: thread?.id,
+            ...(orderThreadId ? { threadId: orderThreadId } : {}),
             action: "send_verification_code",
             itemId: payload.itemId,
             deliveryItemId: payload.deliveryItemId,

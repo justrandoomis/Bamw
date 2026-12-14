@@ -10,6 +10,7 @@ import {
 } from "./db.server";
 import { d1All } from "./d1.server";
 import { chatRealtime } from "./chat-realtime.server";
+import { applyAdminReply } from "./chat-thread-state";
 import type { Thread, ChatMessage } from "./types";
 
 /** Message bodies are untyped JSON; keep only a real string for the preview. */
@@ -126,9 +127,19 @@ export async function processInactivityAndQueue(): Promise<void> {
     const openThreads = await listOpenThreads();
 
     for (const thread of openThreads) {
-      // 1. Check Regular Human Support (GENERAL_SUPPORT without Order)
+      /*
+        1. Check Regular Human Support (GENERAL_SUPPORT without Order)
+
+        Not the assistant's own threads. `!thread.orderId` let every bot
+        conversation in, and the assistant's reply used to set
+        WAITING_FOR_USER — so fifteen minutes after a member's last message
+        every one of them was told «تم تحويل المحادثة إلى الدعم الآلي» (it
+        already was the assistant) and closed, and the next thing they typed
+        was met with silence. A bot thread is ended by its own 24-hour expiry.
+      */
       const isGeneralSupport =
         (thread.chatType === "GENERAL_SUPPORT" || !thread.orderId) &&
+        thread.chatType !== "AUTOMATED_SUPPORT" &&
         thread.chatType !== "ORDER_SUPPORT" &&
         thread.chatType !== "DELIVERY";
 
@@ -173,7 +184,7 @@ export async function processInactivityAndQueue(): Promise<void> {
             would have been swept away with them. `chatType` is what the
             expiry reads, so it is what must stay true.
           */
-          await saveThread({
+          const closed = await saveThread({
             ...thread,
             status: "closed",
             mode: "AI_ACTIVE",
@@ -184,10 +195,7 @@ export async function processInactivityAndQueue(): Promise<void> {
             lastMessagePreview: previewText(autoCloseMsg),
           });
 
-          await chatRealtime.broadcast(thread.id, {
-            type: "thread.updated",
-            payload: { threadId: thread.id, status: "closed", mode: "AI_ACTIVE" },
-          });
+          await chatRealtime.broadcastThread(closed);
           continue;
         }
       }
@@ -265,7 +273,7 @@ export async function processInactivityAndQueue(): Promise<void> {
             },
           });
 
-          await saveThread({
+          const snoozed = await saveThread({
             ...thread,
             queueStatus: "snoozed",
             queueSnoozedAt: nowIso,
@@ -274,10 +282,7 @@ export async function processInactivityAndQueue(): Promise<void> {
             lastMessagePreview: previewText(snoozeMsg),
           });
 
-          await chatRealtime.broadcast(thread.id, {
-            type: "thread.updated",
-            payload: { threadId: thread.id, queueStatus: "snoozed" },
-          });
+          await chatRealtime.broadcastThread(snoozed);
         }
       }
     }
@@ -289,8 +294,39 @@ export async function processInactivityAndQueue(): Promise<void> {
 }
 
 /**
- * Handle a customer sending a message in a snoozed queue thread:
- * Re-enters the queue at the end with queued status.
+ * The state a customer's message puts an order or human conversation in.
+ *
+ * Pure, so the rules below can be pinned without a database:
+ *
+ *  - **A closed conversation opens again.** It used to be flagged
+ *    `needsAdmin` and WAITING_FOR_ADMIN while its status stayed "closed" — and
+ *    every admin list skips a closed thread, so the customer who wrote back
+ *    after «تم الإغلاق» waited for an answer nobody could see was owed.
+ *  - **The place in the queue is kept.** `queueEnteredAt` was reset on every
+ *    message, so a customer who asked "any news?" went to the back of the
+ *    line each time they asked. It is set when the customer *enters* the
+ *    queue: first time, back from a snooze, or reopening a closed thread.
+ */
+export function customerReentryState(thread: Thread, nowIso: string): Thread {
+  const wasSnoozed = thread.queueStatus === "snoozed";
+  const wasClosed = thread.status === "closed";
+  const entersQueue = wasSnoozed || wasClosed || !thread.queueEnteredAt;
+  return {
+    ...thread,
+    status: "open",
+    queueStatus: "queued",
+    ...(entersQueue ? { queueEnteredAt: nowIso } : {}),
+    inactivityReminders: [], // Reset reminders
+    mode: thread.orderId ? "ORDER_PREPARATION" : "WAITING_FOR_ADMIN",
+    needsAdmin: true,
+    aiPaused: true,
+  };
+}
+
+/**
+ * Handle a customer sending a message in an order or human conversation:
+ * waiting for the shop again, reopened if it was closed, back in the queue
+ * after a snooze.
  */
 export async function handleCustomerQueueReentry(thread: Thread): Promise<Thread> {
   const isOrderOrHuman =
@@ -303,16 +339,8 @@ export async function handleCustomerQueueReentry(thread: Thread): Promise<Thread
 
   const nowIso = new Date().toISOString();
   const wasSnoozed = thread.queueStatus === "snoozed";
-
-  const updated: Thread = {
-    ...thread,
-    queueStatus: "queued",
-    queueEnteredAt: nowIso, // Enters at the end of the queue
-    inactivityReminders: [], // Reset reminders
-    mode: thread.orderId ? "ORDER_PREPARATION" : "WAITING_FOR_ADMIN",
-    needsAdmin: true,
-    aiPaused: true,
-  };
+  const wasClosed = thread.status === "closed";
+  const updated = customerReentryState(thread, nowIso);
 
   if (wasSnoozed) {
     await appendMessage(thread.id, {
@@ -324,7 +352,28 @@ export async function handleCustomerQueueReentry(thread: Thread): Promise<Thread
     });
   }
 
-  return saveThread(updated);
+  const saved = await saveThread(updated);
+  if (wasSnoozed || wasClosed) await chatRealtime.broadcastThread(saved);
+  return saved;
+}
+
+/**
+ * Record that the shop wrote into a conversation, from wherever it wrote.
+ *
+ * The inbox, a reply typed in Telegram, and the queue's reminder each kept
+ * their own version of this, and the Telegram one did nothing at all: the
+ * reply reached the customer while the conversation stayed on «بانتظاري»
+ * with yesterday's preview. See `applyAdminReply` for what a reply and a
+ * reminder each change. Saves and tells both screens.
+ */
+export async function recordAdminReply(
+  thread: Thread,
+  message: Pick<ChatMessage, "createdAt" | "kind" | "body">,
+  options: { reminder?: boolean; preview?: string } = {},
+): Promise<Thread> {
+  const saved = await saveThread(applyAdminReply(thread, message, options));
+  await chatRealtime.broadcastThread(saved);
+  return saved;
 }
 
 /**
@@ -351,10 +400,7 @@ export async function skipQueueCustomer(threadId: string): Promise<Thread | null
     mode: "WAITING_FOR_USER",
   });
 
-  await chatRealtime.broadcast(thread.id, {
-    type: "thread.updated",
-    payload: { threadId: thread.id, queueStatus: "snoozed" },
-  });
+  await chatRealtime.broadcastThread(updated);
 
   return updated;
 }
@@ -387,10 +433,7 @@ export async function resumeQueueCustomer(threadId: string): Promise<Thread | nu
     aiPaused: true,
   });
 
-  await chatRealtime.broadcast(thread.id, {
-    type: "thread.updated",
-    payload: { threadId: thread.id, queueStatus: "active" },
-  });
+  await chatRealtime.broadcastThread(updated);
 
   return updated;
 }

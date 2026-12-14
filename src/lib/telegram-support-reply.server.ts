@@ -21,10 +21,12 @@
  *     not an instruction from this shop.
  *   - **Once.** Telegram retries an update whenever the webhook is slow to
  *     answer 200, which is exactly when the handler is slow because it is
- *     doing the work. The update id is claimed before the message is written.
+ *     doing the work. The update id is claimed before the message is written
+ *     — and released if the write fails, so the retry Telegram sends is not
+ *     thrown away as a "duplicate" of a reply that never arrived.
  */
 
-import { appendMessage } from "./db.server";
+import { appendMessageOnce, getThread } from "./db.server";
 import { d1First, d1Run } from "./d1.server";
 import { isAdminGroupMessage, isAdminPrivateMessage } from "./telegram-admin.server";
 import { boundGroupId } from "./telegram-bindings.server";
@@ -120,6 +122,23 @@ export async function claimUpdate(updateId: unknown, kind: string): Promise<bool
   }
 }
 
+/**
+ * Give a claimed update back, so Telegram's retry can do the work.
+ *
+ * The claim exists to stop two deliveries of one update both posting. A claim
+ * kept after the post failed stops the *only* delivery that could still post
+ * it: the admin's reply was lost, and every retry was refused as a duplicate.
+ */
+export async function releaseUpdate(updateId: unknown): Promise<void> {
+  const id = text(updateId).trim();
+  if (!id) return;
+  try {
+    await d1Run("DELETE FROM telegram_processed_updates WHERE update_id = ?", id);
+  } catch (err) {
+    console.warn("[telegram:release_claim_failed]", err);
+  }
+}
+
 /** What the admin actually typed, with the caption of an attachment counted. */
 export function replyText(message: unknown): string {
   const msg = message as { text?: unknown; caption?: unknown } | undefined;
@@ -199,7 +218,7 @@ async function postAdminReply(
   link: SupportLink,
 ): Promise<ReplyOutcome> {
   const msg = message as { from?: { first_name?: unknown } } | undefined;
-  const { attachmentOf, storeTelegramAttachment } = await import("./telegram-attachments.server");
+  const { attachmentOf } = await import("./telegram-attachments.server");
   const attachment = attachmentOf(msg);
   const body = replyText(msg);
 
@@ -208,6 +227,23 @@ async function postAdminReply(
 
   if (!(await claimUpdate(updateId, "support_reply"))) return "duplicate";
 
+  try {
+    return await deliverClaimedReply(msg, updateId, link, body, attachment);
+  } catch (err) {
+    await releaseUpdate(updateId);
+    throw err;
+  }
+}
+
+/** The work a claimed update does. Throws on a failed write, so the claim is released. */
+async function deliverClaimedReply(
+  msg: { from?: { first_name?: unknown } } | undefined,
+  updateId: unknown,
+  link: SupportLink,
+  body: string,
+  attachment: ReturnType<typeof import("./telegram-attachments.server").attachmentOf>,
+): Promise<ReplyOutcome> {
+  const { storeTelegramAttachment } = await import("./telegram-attachments.server");
   let imageUrl = "";
   if (attachment) {
     const stored = await storeTelegramAttachment({
@@ -237,11 +273,17 @@ async function postAdminReply(
     `appendMessage` broadcasts `message.created` through the realtime durable
     object itself, so the customer's open tab shows the reply without a reload.
     Broadcasting again here would deliver it twice.
+
+    Keyed on the update id: if the claim was released after a failure further
+    on and Telegram retries, the message already written is found, not written
+    again.
   */
-  await appendMessage(link.conversationId, {
+  const updateKey = text(updateId).trim();
+  const { message, duplicate } = await appendMessageOnce(link.conversationId, {
     threadId: link.conversationId,
     senderRole: "admin",
     kind: imageUrl ? "image" : "text",
+    ...(updateKey ? { clientMessageId: `tg:${updateKey}` } : {}),
     body: {
       ...(body ? { text: body } : {}),
       /*
@@ -253,6 +295,32 @@ async function postAdminReply(
     },
     senderName: text(msg?.from?.first_name) || "الإدارة",
   });
+
+  /*
+    And the conversation knows it was answered — the same rule as a reply
+    from the inbox (`recordAdminReply`): off «بانتظاري», the preview and the
+    clock moved, a bot thread now a person's. A reply sent from Telegram used
+    to reach the customer while the inbox went on showing the thread as
+    waiting, with yesterday's last message.
+
+    The reply is written by now, so a failure here is logged and not thrown:
+    releasing the claim would only make Telegram's retry find the message
+    already there.
+  */
+  if (!duplicate) {
+    try {
+      const thread = await getThread(link.conversationId);
+      if (thread) {
+        const { recordAdminReply } = await import("./chat-queue.server");
+        await recordAdminReply(thread, message);
+      }
+    } catch (err) {
+      console.warn("[telegram:support_reply_thread_update_failed]", {
+        conversationId: link.conversationId,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
 
   return "posted";
 }
