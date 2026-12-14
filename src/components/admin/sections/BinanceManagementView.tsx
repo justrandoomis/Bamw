@@ -1,11 +1,61 @@
-import { useState } from "react";
-import { Search, RefreshCw, Zap } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { RefreshCw, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+
+import {
+  AdminPage,
+  Count,
+  DataList,
+  EmptyState,
+  formatRelative,
+  KeyValue,
+  Sheet,
+  StatRow,
+  StatTile,
+  StatusBadge,
+  tabPanelId,
+  Tabs,
+  Toolbar,
+  type Tone,
+} from "@/components/admin/kit";
 import { adminApi } from "@/lib/api";
 
+type Tab = "topups" | "intents" | "logs";
+
+/** USDT from the ledger's atomic units (6 decimals), as the old screen printed it. */
+const usdt = (atomic: unknown) => `${(Number(atomic || 0) / 1_000_000).toFixed(2)} USDT`;
+
+const INTENT_STATUS: Record<string, { label: string; tone: Tone }> = {
+  credited: { label: "أُودع", tone: "success" },
+  pending: { label: "قيد الانتظار", tone: "warning" },
+  expired: { label: "منتهي", tone: "neutral" },
+};
+const intentStatus = (status: unknown) =>
+  INTENT_STATUS[String(status ?? "")] ?? { label: String(status ?? "—"), tone: "danger" as Tone };
+
+const LOG_RESULT: Record<string, { label: string; tone: Tone }> = {
+  credited: { label: "أُودع", tone: "success" },
+  rejected: { label: "مرفوض", tone: "danger" },
+};
+const logResult = (result: unknown) =>
+  LOG_RESULT[String(result ?? "")] ?? { label: String(result ?? "—"), tone: "warning" as Tone };
+
+const at = (value: unknown) => (value ? formatRelative(String(value)) || "—" : "—");
+const mono = (value: unknown) => (
+  <span className="font-mono text-[12.5px]" dir="ltr">
+    {value ? String(value) : "—"}
+  </span>
+);
+
+/**
+ * Binance Pay top-ups, verified automatically against the transaction
+ * history. Read-only: what was credited, what is still waiting, and the audit
+ * of every verification attempt.
+ */
 export function BinanceManagementView() {
-  const [activeTab, setActiveTab] = useState<"topups" | "intents" | "logs">("topups");
+  const [activeTab, setActiveTab] = useState<Tab>("topups");
   const [searchTerm, setSearchTerm] = useState("");
+  const [open, setOpen] = useState<{ kind: Tab; row: any } | null>(null);
 
   const { data, isLoading, refetch, isFetching } = useQuery({
     queryKey: ["admin-binance-topups"],
@@ -23,324 +73,293 @@ export function BinanceManagementView() {
 
   const pendingIntentsCount = intents.filter((i: any) => i.status === "pending").length;
 
+  const q = searchTerm.toLowerCase();
   const filteredTopups = topups.filter(
     (t: any) =>
-      t.user_id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      t.transaction_id_masked?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      t.id?.toLowerCase().includes(searchTerm.toLowerCase()),
+      t.user_id?.toLowerCase().includes(q) ||
+      t.transaction_id_masked?.toLowerCase().includes(q) ||
+      t.id?.toLowerCase().includes(q),
   );
 
   const filteredIntents = intents.filter(
     (i: any) =>
-      i.user_id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      i.id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      i.status?.toLowerCase().includes(searchTerm.toLowerCase()),
+      i.user_id?.toLowerCase().includes(q) ||
+      i.id?.toLowerCase().includes(q) ||
+      i.status?.toLowerCase().includes(q),
   );
 
   const filteredLogs = logs.filter(
     (l: any) =>
-      l.user_id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      l.intent_id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      l.result?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      l.rejection_reason?.toLowerCase().includes(searchTerm.toLowerCase()),
+      l.user_id?.toLowerCase().includes(q) ||
+      l.intent_id?.toLowerCase().includes(q) ||
+      l.result?.toLowerCase().includes(q) ||
+      l.rejection_reason?.toLowerCase().includes(q),
+  );
+
+  const empty = (title: string) => (
+    <EmptyState compact title={searchTerm ? "لا نتائج لهذا البحث." : title} />
   );
 
   return (
-    <div className="p-6 space-y-8 animate-in fade-in duration-300">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <AdminPage
+      title="Binance Pay"
+      subtitle="التحقق الآلي والإيداع الفوري عبر سجل عمليات Binance."
+      secondaryActions={[
+        {
+          label: isFetching ? "جارٍ التحديث…" : "تحديث السجلات",
+          icon: RefreshCw,
+          onSelect: () => void refetch(),
+        },
+      ]}
+    >
+      <div className="space-y-6">
+        <StatRow>
+          <StatTile
+            label="المودَع"
+            value={<span className="adm-num">${totalCreditedUsdt.toFixed(2)}</span>}
+            hint="USDT"
+            loading={isLoading}
+          />
+          <StatTile label="عمليات مكتملة" value={<Count value={topups.length} />} loading={isLoading} />
+          <StatTile
+            label="طلبات جارية"
+            value={<Count value={pendingIntentsCount} />}
+            tone={pendingIntentsCount ? "warning" : undefined}
+            loading={isLoading}
+            onClick={() => setActiveTab("intents")}
+          />
+          <StatTile
+            label="سجل التدقيق"
+            value={<Count value={logs.length} />}
+            loading={isLoading}
+            onClick={() => setActiveTab("logs")}
+          />
+        </StatRow>
+
         <div>
-          <h1 className="text-2xl font-black flex items-center gap-2">
-            <Zap className="w-8 h-8 text-amber-500 fill-amber-500" />
-            إدارة ومراقبة تعبئة Binance Pay
-          </h1>
-          <p className="text-xs text-muted-foreground font-medium mt-1">
-            سجلات التحقق الآلي والإيداع الفوري عبر Binance Transaction History API
-          </p>
+          <Tabs<Tab>
+            label="سجلات Binance"
+            idPrefix="binance"
+            value={activeTab}
+            onChange={setActiveTab}
+            className="mb-4"
+            tabs={[
+              { value: "topups", label: "المودَعة", count: topups.length },
+              { value: "intents", label: "الطلبات", count: intents.length },
+              { value: "logs", label: "التدقيق", count: logs.length },
+            ]}
+          />
+          <Toolbar
+            search={{
+              value: searchTerm,
+              onChange: setSearchTerm,
+              placeholder: "ابحث بالمعرّف أو المستخدم",
+            }}
+          />
+
+          <div
+            role="tabpanel"
+            id={tabPanelId("binance", activeTab)}
+            aria-labelledby={`binance-tab-${activeTab}`}
+          >
+            {activeTab === "topups" ? (
+              <DataList<any>
+                label="العمليات الناجحة"
+                rows={filteredTopups}
+                rowKey={(t) => String(t.id)}
+                loading={isLoading}
+                onRowClick={(row) => setOpen({ kind: "topups", row })}
+                activeKey={open?.row?.id}
+                columns={[
+                  { key: "user", header: "المستخدم", cell: (t) => mono(t.user_id) },
+                  {
+                    key: "amount",
+                    header: "المبلغ",
+                    numeric: true,
+                    cell: (t) => <span className="font-bold">+{usdt(t.amount_atomic)}</span>,
+                  },
+                  { key: "tx", header: "رقم العملية", hideBelow: "lg", cell: (t) => mono(t.transaction_id_masked) },
+                  {
+                    key: "type",
+                    header: "النوع",
+                    hideBelow: "xl",
+                    cell: (t) => <span className="text-muted-foreground">{t.order_type || "C2C"}</span>,
+                  },
+                  {
+                    key: "at",
+                    header: "الإيداع",
+                    cell: (t) => <span className="text-muted-foreground">{at(t.credited_at)}</span>,
+                  },
+                ]}
+                card={(t) => ({
+                  title: <span dir="ltr">+{usdt(t.amount_atomic)}</span>,
+                  subtitle: <span dir="ltr">{t.user_id}</span>,
+                  meta: `${t.order_type || "C2C"} · ${at(t.credited_at)}`,
+                  badge: <StatusBadge tone="success">مقيّدة</StatusBadge>,
+                })}
+                empty={empty("لا عمليات تعبئة بعد.")}
+              />
+            ) : activeTab === "intents" ? (
+              <DataList<any>
+                label="طلبات التعبئة"
+                rows={filteredIntents}
+                rowKey={(i) => String(i.id)}
+                loading={isLoading}
+                onRowClick={(row) => setOpen({ kind: "intents", row })}
+                activeKey={open?.row?.id}
+                columns={[
+                  { key: "user", header: "المستخدم", cell: (i) => mono(i.user_id) },
+                  {
+                    key: "amount",
+                    header: "المتوقع",
+                    numeric: true,
+                    cell: (i) => usdt(i.expected_amount_atomic),
+                  },
+                  {
+                    key: "tries",
+                    header: "المحاولات",
+                    numeric: true,
+                    hideBelow: "lg",
+                    cell: (i) => `${i.verify_attempts} / 5`,
+                  },
+                  {
+                    key: "created",
+                    header: "الإنشاء",
+                    hideBelow: "lg",
+                    cell: (i) => <span className="text-muted-foreground">{at(i.created_at)}</span>,
+                  },
+                  {
+                    key: "status",
+                    header: "الحالة",
+                    cell: (i) => {
+                      const s = intentStatus(i.status);
+                      return <StatusBadge tone={s.tone}>{s.label}</StatusBadge>;
+                    },
+                  },
+                ]}
+                card={(i) => {
+                  const s = intentStatus(i.status);
+                  return {
+                    title: <span dir="ltr">{usdt(i.expected_amount_atomic)}</span>,
+                    subtitle: <span dir="ltr">{i.user_id}</span>,
+                    meta: `${i.verify_attempts} / 5 محاولات · ${at(i.created_at)}`,
+                    badge: <StatusBadge tone={s.tone}>{s.label}</StatusBadge>,
+                  };
+                }}
+                empty={empty("لا طلبات تعبئة.")}
+              />
+            ) : (
+              <DataList<any>
+                label="سجل التدقيق"
+                rows={filteredLogs}
+                rowKey={(l) => String(l.id)}
+                loading={isLoading}
+                onRowClick={(row) => setOpen({ kind: "logs", row })}
+                activeKey={open?.row?.id}
+                columns={[
+                  { key: "user", header: "المستخدم", cell: (l) => mono(l.user_id) },
+                  {
+                    key: "result",
+                    header: "النتيجة",
+                    cell: (l) => {
+                      const s = logResult(l.result);
+                      return <StatusBadge tone={s.tone}>{s.label}</StatusBadge>;
+                    },
+                  },
+                  {
+                    key: "reason",
+                    header: "التفاصيل",
+                    cell: (l) => (
+                      <span className="line-clamp-1">
+                        {l.rejection_reason || "تم التحقق والإيداع بنجاح"}
+                      </span>
+                    ),
+                  },
+                  { key: "tx", header: "رقم العملية", hideBelow: "xl", cell: (l) => mono(l.input_transaction_id_masked) },
+                  {
+                    key: "at",
+                    header: "الوقت",
+                    hideBelow: "lg",
+                    cell: (l) => <span className="text-muted-foreground">{at(l.created_at)}</span>,
+                  },
+                ]}
+                card={(l) => {
+                  const s = logResult(l.result);
+                  return {
+                    title: l.rejection_reason || "تم التحقق والإيداع بنجاح",
+                    subtitle: <span dir="ltr">{l.user_id}</span>,
+                    meta: at(l.created_at),
+                    badge: <StatusBadge tone={s.tone}>{s.label}</StatusBadge>,
+                  };
+                }}
+                empty={
+                  searchTerm ? (
+                    empty("")
+                  ) : (
+                    <EmptyState icon={ShieldCheck} compact title="لا سجلات تدقيق بعد." />
+                  )
+                }
+              />
+            )}
+          </div>
         </div>
-        <button
-          onClick={() => refetch()}
-          disabled={isFetching}
-          className="flex items-center gap-2 px-4 py-2.5 bg-card border border-border hover:bg-muted/50 rounded-xl text-xs font-bold transition-all shadow-xs"
-        >
-          <RefreshCw className={`w-4 h-4 ${isFetching ? "animate-spin" : ""}`} />
-          تحديث السجلات
-        </button>
       </div>
 
-      {/* Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-          <span className="text-[11px] font-bold text-muted-foreground uppercase">
-            إجمالي الرصيد المودع
-          </span>
-          <div className="text-2xl font-black text-emerald-600 mt-1">
-            ${totalCreditedUsdt.toFixed(2)}{" "}
-            <span className="text-xs font-bold text-zinc-500">USDT</span>
-          </div>
-        </div>
-
-        <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-          <span className="text-[11px] font-bold text-muted-foreground uppercase">
-            العمليات المكتملة
-          </span>
-          <div className="text-2xl font-black text-zinc-900 mt-1">{topups.length}</div>
-        </div>
-
-        <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-          <span className="text-[11px] font-bold text-muted-foreground uppercase">
-            طلبات جارية (Pending)
-          </span>
-          <div className="text-2xl font-black text-amber-600 mt-1">{pendingIntentsCount}</div>
-        </div>
-
-        <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-          <span className="text-[11px] font-bold text-muted-foreground uppercase">
-            سجلات التدقيق الأمني
-          </span>
-          <div className="text-2xl font-black text-blue-600 mt-1">{logs.length}</div>
-        </div>
-      </div>
-
-      {/* Tabs & Search */}
-      <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
-          <div className="flex gap-2">
-            <button
-              onClick={() => setActiveTab("topups")}
-              className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                activeTab === "topups"
-                  ? "bg-zinc-900 text-white shadow-xs"
-                  : "bg-muted/40 text-muted-foreground hover:bg-muted"
-              }`}
-            >
-              العمليات الناجحة ({topups.length})
-            </button>
-            <button
-              onClick={() => setActiveTab("intents")}
-              className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                activeTab === "intents"
-                  ? "bg-zinc-900 text-white shadow-xs"
-                  : "bg-muted/40 text-muted-foreground hover:bg-muted"
-              }`}
-            >
-              طلبات التعبئة ({intents.length})
-            </button>
-            <button
-              onClick={() => setActiveTab("logs")}
-              className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                activeTab === "logs"
-                  ? "bg-zinc-900 text-white shadow-xs"
-                  : "bg-muted/40 text-muted-foreground hover:bg-muted"
-              }`}
-            >
-              سجل التدقيق ({logs.length})
-            </button>
-          </div>
-
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="بحث بالمعرف أو المستخدم..."
-              className="w-full pl-9 pr-3 py-2 bg-card border border-border rounded-xl text-xs font-medium outline-none focus:ring-2 ring-blue-500/20"
-            />
-          </div>
-        </div>
-
-        {/* Tab 1: Top-Ups Table */}
-        {activeTab === "topups" && (
-          <div className="bg-card rounded-2xl border border-border shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs">
-                <thead className="bg-muted/40 text-muted-foreground font-bold border-b border-border">
-                  <tr>
-                    <th className="p-3">معرف العملية</th>
-                    <th className="p-3">المستخدم</th>
-                    <th className="p-3">المبلغ</th>
-                    <th className="p-3">رقم العملية (Masked)</th>
-                    <th className="p-3">النوع</th>
-                    <th className="p-3">تاريخ الإيداع</th>
-                    <th className="p-3">الحالة</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {isLoading ? (
-                    <tr>
-                      <td colSpan={7} className="p-8 text-center text-muted-foreground">
-                        جاري تحميل البيانات...
-                      </td>
-                    </tr>
-                  ) : filteredTopups.length === 0 ? (
-                    <tr>
-                      <td colSpan={7} className="p-8 text-center text-muted-foreground font-bold">
-                        لا توجد عمليات تعبئة مطابقة
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredTopups.map((item: any) => (
-                      <tr key={item.id} className="hover:bg-muted/20 transition-colors">
-                        <td className="p-3 font-mono font-bold text-zinc-900">{item.id}</td>
-                        <td className="p-3 font-mono text-muted-foreground">{item.user_id}</td>
-                        <td className="p-3 font-black text-emerald-600">
-                          +{(item.amount_atomic / 1_000_000).toFixed(2)} USDT
-                        </td>
-                        <td className="p-3 font-mono">{item.transaction_id_masked}</td>
-                        <td className="p-3 text-muted-foreground">{item.order_type || "C2C"}</td>
-                        <td className="p-3 text-muted-foreground font-medium">
-                          {item.credited_at
-                            ? new Date(item.credited_at).toLocaleString("ar-EG")
-                            : "—"}
-                        </td>
-                        <td className="p-3">
-                          <span className="bg-emerald-50 text-emerald-700 font-bold px-2.5 py-1 rounded-full text-[10px]">
-                            مكتملة ومقيدة
-                          </span>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* Tab 2: Intents Table */}
-        {activeTab === "intents" && (
-          <div className="bg-card rounded-2xl border border-border shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs">
-                <thead className="bg-muted/40 text-muted-foreground font-bold border-b border-border">
-                  <tr>
-                    <th className="p-3">معرف الطلب</th>
-                    <th className="p-3">المستخدم</th>
-                    <th className="p-3">المبلغ المتوقع</th>
-                    <th className="p-3">المحاولات</th>
-                    <th className="p-3">وقت الإنشاء</th>
-                    <th className="p-3">انتهاء الصلاحية</th>
-                    <th className="p-3">الحالة</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {isLoading ? (
-                    <tr>
-                      <td colSpan={7} className="p-8 text-center text-muted-foreground">
-                        جاري تحميل البيانات...
-                      </td>
-                    </tr>
-                  ) : filteredIntents.length === 0 ? (
-                    <tr>
-                      <td colSpan={7} className="p-8 text-center text-muted-foreground font-bold">
-                        لا توجد طلبات تعبئة مطابقة
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredIntents.map((intent: any) => (
-                      <tr key={intent.id} className="hover:bg-muted/20 transition-colors">
-                        <td className="p-3 font-mono font-bold text-zinc-900">{intent.id}</td>
-                        <td className="p-3 font-mono text-muted-foreground">{intent.user_id}</td>
-                        <td className="p-3 font-black text-zinc-900">
-                          {(intent.expected_amount_atomic / 1_000_000).toFixed(2)} USDT
-                        </td>
-                        <td className="p-3 font-mono">{intent.verify_attempts} / 5</td>
-                        <td className="p-3 text-muted-foreground">
-                          {new Date(intent.created_at).toLocaleString("ar-EG")}
-                        </td>
-                        <td className="p-3 text-muted-foreground">
-                          {new Date(intent.expires_at).toLocaleString("ar-EG")}
-                        </td>
-                        <td className="p-3">
-                          <span
-                            className={`font-bold px-2.5 py-1 rounded-full text-[10px] ${
-                              intent.status === "credited"
-                                ? "bg-emerald-50 text-emerald-700"
-                                : intent.status === "pending"
-                                  ? "bg-amber-50 text-amber-700"
-                                  : intent.status === "expired"
-                                    ? "bg-zinc-100 text-zinc-600"
-                                    : "bg-rose-50 text-rose-700"
-                            }`}
-                          >
-                            {intent.status}
-                          </span>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* Tab 3: Security Logs Table */}
-        {activeTab === "logs" && (
-          <div className="bg-card rounded-2xl border border-border shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs">
-                <thead className="bg-muted/40 text-muted-foreground font-bold border-b border-border">
-                  <tr>
-                    <th className="p-3">معرف السجل</th>
-                    <th className="p-3">المستخدم</th>
-                    <th className="p-3">رقم العملية المدخل</th>
-                    <th className="p-3">النتيجة</th>
-                    <th className="p-3">السبب / التفاصيل</th>
-                    <th className="p-3">عنوان IP</th>
-                    <th className="p-3">الوقت</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {isLoading ? (
-                    <tr>
-                      <td colSpan={7} className="p-8 text-center text-muted-foreground">
-                        جاري تحميل البيانات...
-                      </td>
-                    </tr>
-                  ) : filteredLogs.length === 0 ? (
-                    <tr>
-                      <td colSpan={7} className="p-8 text-center text-muted-foreground font-bold">
-                        لا توجد سجلات مطابقة
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredLogs.map((log: any) => (
-                      <tr key={log.id} className="hover:bg-muted/20 transition-colors">
-                        <td className="p-3 font-mono font-bold text-zinc-900">{log.id}</td>
-                        <td className="p-3 font-mono text-muted-foreground">{log.user_id}</td>
-                        <td className="p-3 font-mono">{log.input_transaction_id_masked}</td>
-                        <td className="p-3">
-                          <span
-                            className={`font-bold px-2.5 py-1 rounded-full text-[10px] ${
-                              log.result === "credited"
-                                ? "bg-emerald-50 text-emerald-700"
-                                : log.result === "rejected"
-                                  ? "bg-rose-50 text-rose-700"
-                                  : "bg-amber-50 text-amber-700"
-                            }`}
-                          >
-                            {log.result}
-                          </span>
-                        </td>
-                        <td className="p-3 font-medium text-zinc-700">
-                          {log.rejection_reason || "تم التحقق والإيداع بنجاح"}
-                        </td>
-                        <td className="p-3 font-mono text-muted-foreground">
-                          {log.client_ip || "—"}
-                        </td>
-                        <td className="p-3 text-muted-foreground">
-                          {new Date(log.created_at).toLocaleString("ar-EG")}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+      <Sheet
+        open={open !== null}
+        onOpenChange={(next) => (next ? null : setOpen(null))}
+        title={
+          open?.kind === "topups"
+            ? "عملية تعبئة"
+            : open?.kind === "intents"
+              ? "طلب تعبئة"
+              : "سجل تحقق"
+        }
+      >
+        {open ? <KeyValue items={detailItems(open.kind, open.row)} /> : null}
+      </Sheet>
+    </AdminPage>
   );
+}
+
+/** Every field of one record, for the sheet: nothing the old tables showed is lost. */
+function detailItems(kind: Tab, row: any) {
+  const id = { label: "المعرّف", value: row.id, ltr: true, copy: String(row.id ?? "") };
+  const user = { label: "المستخدم", value: row.user_id, ltr: true, copy: String(row.user_id ?? "") };
+  if (kind === "topups") {
+    return [
+      { label: "المبلغ", value: `+${usdt(row.amount_atomic)}`, ltr: true },
+      user,
+      { label: "رقم العملية", value: row.transaction_id_masked || "—", ltr: true },
+      { label: "النوع", value: row.order_type || "C2C" },
+      {
+        label: "الإيداع",
+        value: row.credited_at ? new Date(row.credited_at).toLocaleString("ar-IQ-u-nu-latn") : "—",
+      },
+      id,
+    ];
+  }
+  if (kind === "intents") {
+    const s = intentStatus(row.status);
+    return [
+      { label: "الحالة", value: <StatusBadge tone={s.tone}>{s.label}</StatusBadge> },
+      { label: "المبلغ المتوقع", value: usdt(row.expected_amount_atomic), ltr: true },
+      user,
+      { label: "المحاولات", value: `${row.verify_attempts} / 5`, ltr: true },
+      { label: "الإنشاء", value: new Date(row.created_at).toLocaleString("ar-IQ-u-nu-latn") },
+      { label: "انتهاء الصلاحية", value: new Date(row.expires_at).toLocaleString("ar-IQ-u-nu-latn") },
+      id,
+    ];
+  }
+  const s = logResult(row.result);
+  return [
+    { label: "النتيجة", value: <StatusBadge tone={s.tone}>{s.label}</StatusBadge> },
+    { label: "التفاصيل", value: row.rejection_reason || "تم التحقق والإيداع بنجاح" },
+    user,
+    { label: "رقم العملية المدخل", value: row.input_transaction_id_masked || "—", ltr: true },
+    { label: "الطلب", value: row.intent_id || "—", ltr: true },
+    { label: "عنوان IP", value: row.client_ip || "—", ltr: true },
+    { label: "الوقت", value: new Date(row.created_at).toLocaleString("ar-IQ-u-nu-latn") },
+    id,
+  ];
 }

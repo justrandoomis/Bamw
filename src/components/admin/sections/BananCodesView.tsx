@@ -1,30 +1,55 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Check, Coins, Copy, Plus, RefreshCw, Trash2, X } from "lucide-react";
 import { useState } from "react";
-import {
-  Search,
-  Plus,
-  Trash2,
-  Clock,
-  RefreshCw,
-  Check,
-  Coins,
-  ClipboardList,
-  ShieldCheck,
-  Copy,
-  CheckCircle2,
-  UserCheck,
-  Key,
-} from "lucide-react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+
+import {
+  AdminPage,
+  Button,
+  Count,
+  DataList,
+  EmptyState,
+  Field,
+  FilterChip,
+  formatMoney,
+  formatRelative,
+  IconButton,
+  KeyValue,
+  Money,
+  Panel,
+  Sheet,
+  StatRow,
+  StatTile,
+  StatusBadge,
+  TextInput,
+  Toolbar,
+  useConfirm,
+} from "@/components/admin/kit";
 import { adminApi } from "@/lib/api";
 
+const PRESET_AMOUNTS = [5000, 10000, 25000, 50000, 100000];
+const PRESET_COUNTS = [1, 5, 10, 20, 50];
+
+const isUsed = (c: any) => Boolean(c.isUsed || c.is_used);
+const longDate = (value: unknown) =>
+  value
+    ? new Date(String(value)).toLocaleString("ar-IQ-u-nu-latn", { dateStyle: "medium", timeStyle: "short" })
+    : "—";
+
+/**
+ * Banan.to top-up codes: make a batch, hand them out, and see who used each
+ * one. The list is the tracking — every used code names the member it
+ * credited.
+ */
 export function BananCodesView() {
   const queryClient = useQueryClient();
+  const { confirm, dialog } = useConfirm();
   const [amount, setAmount] = useState("10000");
   const [count, setCount] = useState("1");
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "used">("all");
-  const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
+  const [status, setStatus] = useState<string[]>([]);
+  const [creating, setCreating] = useState(false);
+  const [open, setOpen] = useState<any | null>(null);
   const [latestBatch, setLatestBatch] = useState<any[] | null>(null);
 
   const { data, isLoading, isFetching, refetch } = useQuery({
@@ -37,7 +62,8 @@ export function BananCodesView() {
     onSuccess: (res) => {
       const created = res.codes || (res.code ? [res.code] : []);
       setLatestBatch(created);
-      toast.success(`تم إنشاء وحفظ ${created.length} كود بنانتو بنجاح في النظام`);
+      setCreating(false);
+      toast.success(`تم إنشاء ${created.length} كود`);
       queryClient.invalidateQueries({ queryKey: ["admin-banan-codes"] });
     },
     onError: (err: any) => {
@@ -48,7 +74,8 @@ export function BananCodesView() {
   const deleteCodeMutation = useMutation({
     mutationFn: (id: string) => adminApi.deleteBananCode(id),
     onSuccess: () => {
-      toast.success("تم حذف الكود بنجاح");
+      toast.success("تم حذف الكود");
+      setOpen(null);
       queryClient.invalidateQueries({ queryKey: ["admin-banan-codes"] });
     },
     onError: (err: any) => {
@@ -70,11 +97,9 @@ export function BananCodesView() {
     createBatchMutation.mutate({ val: numAmount, cnt: numCount });
   };
 
-  const copyToClipboard = (text: string, id: string) => {
+  const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    setCopiedCodeId(id);
     toast.success(`تم نسخ الكود: ${text}`);
-    setTimeout(() => setCopiedCodeId(null), 2000);
   };
 
   const copyAllBatchCodes = (codes: any[]) => {
@@ -82,7 +107,16 @@ export function BananCodesView() {
       .map((c) => `${c.code} (${c.value?.toLocaleString("en-US")} د.ع)`)
       .join("\n");
     navigator.clipboard.writeText(textList);
-    toast.success(`تم نسخ جميع الأكواد (${codes.length} كود) إلى الحافظة`);
+    toast.success(`تم نسخ ${codes.length} كود`);
+  };
+
+  const removeCode = async (c: any) => {
+    const ok = await confirm({
+      title: "حذف الكود؟",
+      description: `الكود ${c.code} لن يعمل بعد الآن. لا يمكن التراجع.`,
+      confirmLabel: "حذف الكود",
+    });
+    if (ok) deleteCodeMutation.mutate(c.id);
   };
 
   const allCodes = data?.codes || [];
@@ -94,8 +128,9 @@ export function BananCodesView() {
   const activeValue = activeCodes.reduce((acc: number, c: any) => acc + (Number(c.value) || 0), 0);
   const usedValue = usedCodes.reduce((acc: number, c: any) => acc + (Number(c.value) || 0), 0);
 
+  const statusFilter = status[0] ?? "all";
   const filteredCodes = allCodes.filter((c: any) => {
-    const isCodeUsed = Boolean(c.isUsed || c.is_used);
+    const isCodeUsed = isUsed(c);
     if (statusFilter === "active" && isCodeUsed) return false;
     if (statusFilter === "used" && !isCodeUsed) return false;
 
@@ -129,486 +164,337 @@ export function BananCodesView() {
     );
   });
 
-  const PRESET_AMOUNTS = [5000, 10000, 25000, 50000, 100000];
-  const PRESET_COUNTS = [1, 5, 10, 20, 50];
+  const numAmount = Number(amount || 0);
+  const numCount = Number(count || 1);
 
   return (
-    <div className="p-6 space-y-8 animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-black flex items-center gap-2">
-            <Coins className="w-8 h-8 text-amber-500" />
-            إدارة وتتبع أكواد بنانتو
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            إنشاء أكواد التعبئة الفورية وتتبع المستخدمين المستفيدين لحماية وأمان النظام
-          </p>
-        </div>
-        <button
-          onClick={() => refetch()}
-          disabled={isFetching}
-          className="self-start sm:self-auto flex items-center gap-2 bg-muted/60 hover:bg-muted border border-border px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50"
-        >
-          <RefreshCw className={`w-4 h-4 ${isFetching ? "animate-spin text-amber-500" : ""}`} />
-          تحديث السجلات
-        </button>
+    <AdminPage
+      title="أكواد بنانتو"
+      count={totalCodesCount}
+      subtitle="أكواد شحن فوري للمحفظة، ومن استخدم كل كود."
+      primaryAction={{ label: "إنشاء أكواد", icon: Plus, onClick: () => setCreating(true) }}
+      secondaryActions={[
+        {
+          label: isFetching ? "جارٍ التحديث…" : "تحديث السجل",
+          icon: RefreshCw,
+          onSelect: () => void refetch(),
+        },
+      ]}
+      toolbar={
+        <Toolbar
+          search={{
+            value: search,
+            onChange: setSearch,
+            placeholder: "ابحث بالكود أو العضو",
+          }}
+          filters={{
+            label: "الحالة",
+            single: true,
+            value: status,
+            onChange: setStatus,
+            options: [
+              { id: "active", label: "متاحة", count: activeCodes.length },
+              { id: "used", label: "مستخدمة", count: usedCodes.length },
+            ],
+          }}
+        />
+      }
+    >
+      <div className="space-y-6">
+        <StatRow>
+          <StatTile
+            label="متاحة"
+            value={<Count value={activeCodes.length} />}
+            hint={<Money value={activeValue} />}
+            loading={isLoading}
+          />
+          <StatTile
+            label="مستخدمة"
+            value={<Count value={usedCodes.length} />}
+            hint={<Money value={usedValue} />}
+            loading={isLoading}
+          />
+          <StatTile
+            label="كل الأكواد"
+            value={<Count value={totalCodesCount} />}
+            hint={<Money value={totalValue} />}
+            loading={isLoading}
+          />
+          <StatTile
+            label="نسبة الاستهلاك"
+            value={
+              <span className="adm-num">
+                {totalCodesCount > 0
+                  ? `${Math.round((usedCodes.length / totalCodesCount) * 100)}%`
+                  : "0%"}
+              </span>
+            }
+            loading={isLoading}
+          />
+        </StatRow>
+
+        {latestBatch && latestBatch.length > 0 ? (
+          <Panel
+            title={`أكواد جديدة (${latestBatch.length})`}
+            description="اضغط على كود لنسخه."
+            actions={
+              <>
+                <Button size="sm" icon={Copy} onClick={() => copyAllBatchCodes(latestBatch)}>
+                  نسخ الكل
+                </Button>
+                <IconButton icon={X} label="إخفاء الأكواد الجديدة" onClick={() => setLatestBatch(null)} />
+              </>
+            }
+          >
+            <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto">
+              {latestBatch.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => copyToClipboard(c.code)}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 font-mono text-[14px] font-bold tracking-wider hover:bg-[var(--adm-hover)] lg:h-9"
+                  dir="ltr"
+                >
+                  {c.code}
+                  <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </Panel>
+        ) : null}
+
+        <DataList<any>
+          label="سجل الأكواد"
+          rows={filteredCodes}
+          rowKey={(c) => String(c.id)}
+          loading={isLoading}
+          onRowClick={setOpen}
+          activeKey={open?.id}
+          columns={[
+            {
+              key: "code",
+              header: "الكود",
+              cell: (c) => (
+                <span className="font-mono font-bold tracking-wider" dir="ltr">
+                  {c.code}
+                </span>
+              ),
+            },
+            { key: "value", header: "القيمة", numeric: true, cell: (c) => <Money value={c.value || 0} /> },
+            {
+              key: "status",
+              header: "الحالة",
+              cell: (c) =>
+                isUsed(c) ? (
+                  <StatusBadge tone="neutral">مُستخدم</StatusBadge>
+                ) : (
+                  <StatusBadge tone="success">متاح</StatusBadge>
+                ),
+            },
+            {
+              key: "user",
+              header: "المستفيد",
+              cell: (c) => <Beneficiary code={c} />,
+            },
+            {
+              key: "created",
+              header: "الإنشاء",
+              hideBelow: "lg",
+              cell: (c) => (
+                <span className="text-muted-foreground">
+                  {formatRelative(c.createdAt || c.created_at) || "—"}
+                </span>
+              ),
+            },
+            {
+              key: "copy",
+              header: <span className="sr-only">نسخ</span>,
+              align: "end",
+              width: "w-[56px]",
+              cell: (c) => (
+                <span onClick={(event) => event.stopPropagation()}>
+                  <IconButton icon={Copy} label={`نسخ ${c.code}`} onClick={() => copyToClipboard(c.code)} />
+                </span>
+              ),
+            },
+          ]}
+          card={(c) => ({
+            title: <span dir="ltr" className="font-mono tracking-wider">{c.code}</span>,
+            subtitle: isUsed(c)
+              ? c.usedByUser?.name || "مستخدم مسجل"
+              : `أُنشئ ${formatRelative(c.createdAt || c.created_at) || "—"}`,
+            trailing: <Money value={c.value || 0} />,
+            badge: isUsed(c) ? (
+              <StatusBadge tone="neutral">مُستخدم</StatusBadge>
+            ) : (
+              <StatusBadge tone="success">متاح</StatusBadge>
+            ),
+          })}
+          empty={
+            <EmptyState
+              icon={Coins}
+              compact
+              title={search ? "لا أكواد مطابقة للبحث." : "لا أكواد بعد."}
+              description={search ? undefined : "أنشئ دفعة لتظهر هنا."}
+              action={
+                search ? undefined : (
+                  <Button variant="secondary" icon={Plus} onClick={() => setCreating(true)}>
+                    إنشاء أكواد
+                  </Button>
+                )
+              }
+            />
+          }
+        />
       </div>
 
-      {/* KPI Stats Overview */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-card rounded-2xl p-5 border border-border shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-muted-foreground">إجمالي الأكواد</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600">
-              <Key className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl font-black">{totalCodesCount.toLocaleString("en-US")}</div>
-          <div className="text-xs text-muted-foreground mt-1">
-            القيمة الكلية: {totalValue.toLocaleString("en-US")} د.ع
-          </div>
-        </div>
-
-        <div className="bg-card rounded-2xl p-5 border border-border shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-green-600">الأكواد المتاحة والنشطة</span>
-            <div className="w-8 h-8 rounded-xl bg-green-500/10 flex items-center justify-center text-green-600">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl font-black text-green-600">
-            {activeCodes.length.toLocaleString("en-US")}
-          </div>
-          <div className="text-xs text-muted-foreground mt-1">
-            قيمة المتاح: {activeValue.toLocaleString("en-US")} د.ع
-          </div>
-        </div>
-
-        <div className="bg-card rounded-2xl p-5 border border-border shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-blue-600">الأكواد المستخدمة والمشحونة</span>
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600">
-              <UserCheck className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl font-black text-blue-600">
-            {usedCodes.length.toLocaleString("en-US")}
-          </div>
-          <div className="text-xs text-muted-foreground mt-1">
-            قيمة المشحون: {usedValue.toLocaleString("en-US")} د.ع
-          </div>
-        </div>
-
-        <div className="bg-card rounded-2xl p-5 border border-border shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-muted-foreground">نسبة الاستهلاك</span>
-            <div className="w-8 h-8 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-600">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl font-black">
-            {totalCodesCount > 0
-              ? `${Math.round((usedCodes.length / totalCodesCount) * 100)}%`
-              : "0%"}
-          </div>
-          <div className="text-xs text-muted-foreground mt-1">
-            تتبع فوري ومحمي في قاعدة البيانات
-          </div>
-        </div>
-      </div>
-
-      {/* Code Generation Form */}
-      <div className="bg-card rounded-3xl p-6 border border-border shadow-sm space-y-6">
-        <div>
-          <h2 className="text-lg font-black flex items-center gap-2">
-            <Plus className="w-5 h-5 text-amber-500" />
-            إنشاء وتوليد دفعة أكواد بنانتو جديدة
-          </h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            الأكواد تنشأ فورياً وتُحفظ تلقائياً في النظام ويمكن نسخها وتوزيعها على المستخدمين
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Amount Section */}
-          <div className="space-y-3">
-            <label className="text-xs font-bold text-muted-foreground">
-              قيمة الكود (بالدينار العراقي د.ع)
-            </label>
-            <input
+      <Sheet
+        open={creating}
+        onOpenChange={setCreating}
+        title="إنشاء أكواد"
+        description="تُحفظ فوراً وتظهر هنا لتنسخها وتوزعها."
+        dismissible={!createBatchMutation.isPending}
+        footer={
+          <Button
+            variant="primary"
+            block
+            icon={Coins}
+            loading={createBatchMutation.isPending}
+            disabled={!amount || !count}
+            onClick={handleGenerate}
+          >
+            {`إنشاء ${numCount || 1} × ${formatMoney(numAmount)}`}
+          </Button>
+        }
+      >
+        <div className="space-y-6">
+          <Field label="قيمة الكود">
+            <TextInput
               type="number"
+              inputMode="numeric"
+              end="د.ع"
+              placeholder="10000"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full p-3.5 rounded-xl bg-muted/40 border border-border outline-none focus:border-amber-500 font-bold text-lg"
-              placeholder="مثال: 10000"
             />
-            <div className="flex flex-wrap gap-1.5">
-              {PRESET_AMOUNTS.map((amt) => (
-                <button
-                  key={amt}
-                  type="button"
-                  onClick={() => setAmount(String(amt))}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    amount === String(amt)
-                      ? "bg-amber-500 text-white shadow-sm"
-                      : "bg-muted/60 text-muted-foreground hover:bg-muted"
-                  }`}
-                >
-                  {amt.toLocaleString("en-US")} د.ع
-                </button>
-              ))}
-            </div>
+          </Field>
+          <div role="group" aria-label="قيم جاهزة" className="-mt-3 flex flex-wrap gap-2">
+            {PRESET_AMOUNTS.map((amt) => (
+              <FilterChip
+                key={amt}
+                option={{ id: String(amt), label: formatMoney(amt) }}
+                active={amount === String(amt)}
+                onToggle={() => setAmount(String(amt))}
+              />
+            ))}
           </div>
 
-          {/* Count Section */}
-          <div className="space-y-3">
-            <label className="text-xs font-bold text-muted-foreground">عدد الأكواد المطلوبة</label>
-            <input
+          <Field label="عدد الأكواد" hint="من 1 إلى 100.">
+            <TextInput
               type="number"
+              dir="ltr"
+              inputMode="numeric"
               min="1"
               max="100"
+              placeholder="10"
               value={count}
               onChange={(e) => setCount(e.target.value)}
-              className="w-full p-3.5 rounded-xl bg-muted/40 border border-border outline-none focus:border-amber-500 font-bold text-lg"
-              placeholder="مثال: 10"
             />
-            <div className="flex flex-wrap gap-1.5">
-              {PRESET_COUNTS.map((cnt) => (
-                <button
-                  key={cnt}
-                  type="button"
-                  onClick={() => setCount(String(cnt))}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    count === String(cnt)
-                      ? "bg-amber-500 text-white shadow-sm"
-                      : "bg-muted/60 text-muted-foreground hover:bg-muted"
-                  }`}
-                >
-                  {cnt} {cnt === 1 ? "كود واحد" : "أكواد"}
-                </button>
-              ))}
-            </div>
+          </Field>
+          <div role="group" aria-label="أعداد جاهزة" className="-mt-3 flex flex-wrap gap-2">
+            {PRESET_COUNTS.map((cnt) => (
+              <FilterChip
+                key={cnt}
+                option={{ id: String(cnt), label: String(cnt) }}
+                active={count === String(cnt)}
+                onToggle={() => setCount(String(cnt))}
+              />
+            ))}
           </div>
         </div>
+      </Sheet>
 
-        <button
-          onClick={handleGenerate}
-          disabled={createBatchMutation.isPending || !amount || !count}
-          className="w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-4 rounded-2xl transition-all shadow-md flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none"
-        >
-          {createBatchMutation.isPending ? (
+      <Sheet
+        open={open !== null}
+        onOpenChange={(next) => (next ? null : setOpen(null))}
+        title={open ? <span dir="ltr" className="font-mono tracking-wider">{open.code}</span> : ""}
+        description={open ? (isUsed(open) ? "مُستخدم" : "متاح للشحن") : undefined}
+        footer={
+          open ? (
             <>
-              <RefreshCw className="w-5 h-5 animate-spin" />
-              جاري توليد وحفظ الأكواد في النظام...
+              <Button variant="secondary" icon={Copy} block onClick={() => copyToClipboard(open.code)}>
+                نسخ الكود
+              </Button>
+              {!isUsed(open) ? (
+                <Button
+                  variant="dangerQuiet"
+                  icon={Trash2}
+                  loading={deleteCodeMutation.isPending}
+                  onClick={() => void removeCode(open)}
+                >
+                  حذف
+                </Button>
+              ) : null}
             </>
-          ) : (
-            <>
-              <Coins className="w-5 h-5" />
-              توليد وحفظ {count || 1} كود بقيمة {Number(amount || 0).toLocaleString("en-US")} د.ع
-            </>
-          )}
-        </button>
+          ) : undefined
+        }
+      >
+        {open ? (
+          <KeyValue
+            items={[
+              { label: "القيمة", value: <Money value={open.value || 0} /> },
+              {
+                label: "الحالة",
+                value: isUsed(open) ? (
+                  <StatusBadge tone="neutral">مُستخدم</StatusBadge>
+                ) : (
+                  <StatusBadge tone="success">متاح</StatusBadge>
+                ),
+              },
+              ...(isUsed(open)
+                ? [
+                    {
+                      label: "المستفيد",
+                      value: open.usedByUser?.name || "مستخدم مسجل",
+                      hint: open.usedByUser?.memberNo ? `#${open.usedByUser.memberNo}` : undefined,
+                    },
+                    ...(open.usedByUser?.phone
+                      ? [{ label: "الهاتف", value: open.usedByUser.phone, ltr: true, copy: open.usedByUser.phone }]
+                      : []),
+                    ...(open.usedByUser?.email
+                      ? [{ label: "البريد", value: open.usedByUser.email, ltr: true }]
+                      : []),
+                    ...(!open.usedByUser && (open.usedBy || open.used_by)
+                      ? [{ label: "معرّف المستفيد", value: open.usedBy || open.used_by, ltr: true }]
+                      : []),
+                    { label: "وقت الاستخدام", value: longDate(open.usedAt || open.used_at) },
+                  ]
+                : []),
+              { label: "الإنشاء", value: longDate(open.createdAt || open.created_at) },
+            ]}
+          />
+        ) : null}
+      </Sheet>
+      {dialog}
+    </AdminPage>
+  );
+}
 
-        {/* Newly Generated Batch Highlight Card */}
-        {latestBatch && latestBatch.length > 0 && (
-          <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 space-y-4 animate-in slide-in-from-top-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-amber-600" />
-                <span className="font-black text-amber-900 dark:text-amber-300">
-                  تم توليد {latestBatch.length} كود جديد بنجاح
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => copyAllBatchCodes(latestBatch)}
-                  className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-black px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-sm"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  نسخ جميع الأكواد الـ ({latestBatch.length})
-                </button>
-                <button
-                  onClick={() => setLatestBatch(null)}
-                  className="text-xs text-muted-foreground hover:text-foreground px-2 py-1"
-                >
-                  إخفاء
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 max-h-48 overflow-y-auto p-1">
-              {latestBatch.map((c) => (
-                <div
-                  key={c.id}
-                  onClick={() => copyToClipboard(c.code, `batch-${c.id}`)}
-                  className="bg-card border border-amber-500/20 hover:border-amber-500 p-2.5 rounded-xl cursor-pointer transition-all flex items-center justify-between group shadow-sm"
-                  title="انقر لنسخ الكود"
-                >
-                  <span className="font-mono font-black text-sm tracking-wider text-amber-700 dark:text-amber-400">
-                    {c.code}
-                  </span>
-                  {copiedCodeId === `batch-${c.id}` ? (
-                    <Check className="w-4 h-4 text-green-600" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 text-muted-foreground group-hover:text-amber-600" />
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+/** Who a used code credited — the tracking the owner asked for. */
+function Beneficiary({ code }: { code: any }) {
+  if (!isUsed(code)) return <span className="text-muted-foreground">—</span>;
+  const user = code.usedByUser;
+  return (
+    <div className="min-w-0">
+      <div className="flex items-center gap-1.5 truncate font-semibold">
+        <Check className="h-3.5 w-3.5 shrink-0 text-[var(--adm-success)]" aria-hidden="true" />
+        {user?.name || "مستخدم مسجل"}
+        {user?.memberNo ? (
+          <span className="adm-num text-[12px] font-semibold text-muted-foreground">#{user.memberNo}</span>
+        ) : null}
       </div>
-
-      {/* Codes List & Tracking Table */}
-      <div className="bg-card rounded-3xl border border-border shadow-sm overflow-hidden space-y-4">
-        {/* Table Header & Search Bar */}
-        <div className="p-6 border-b border-border bg-muted/10 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="font-black text-lg flex items-center gap-2">
-                <ClipboardList className="w-5 h-5 text-amber-500" />
-                سجل الأكواد وتتبع الاستخدام ({filteredCodes.length} من {allCodes.length})
-              </h2>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                تتبع كامل وهوية المستفيد من كل كود للحماية ومكافحة التلاعب
-              </p>
-            </div>
-
-            {/* Filter Tabs */}
-            <div className="flex items-center bg-muted/50 p-1 rounded-xl border border-border self-start sm:self-auto">
-              <button
-                onClick={() => setStatusFilter("all")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  statusFilter === "all"
-                    ? "bg-card text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                الكل ({allCodes.length})
-              </button>
-              <button
-                onClick={() => setStatusFilter("active")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  statusFilter === "active"
-                    ? "bg-card text-green-600 shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                🟢 المتاحة ({activeCodes.length})
-              </button>
-              <button
-                onClick={() => setStatusFilter("used")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  statusFilter === "used"
-                    ? "bg-card text-blue-600 shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                🔴 المستخدمة ({usedCodes.length})
-              </button>
-            </div>
-          </div>
-
-          {/* Search Box */}
-          <div className="relative">
-            <Search className="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="البحث برقم الكود، اسم المستخدم، رقم الهاتف، رقم العضوية أو البريد..."
-              className="w-full pr-10 pl-4 py-2.5 rounded-xl bg-card border border-border text-sm outline-none focus:border-amber-500 transition-colors"
-            />
-            {search && (
-              <button
-                onClick={() => setSearch("")}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground"
-              >
-                مسح
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Table Content */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-right border-collapse">
-            <thead>
-              <tr className="text-xs text-muted-foreground bg-muted/30 border-b border-border">
-                <th className="px-6 py-3.5 font-bold">الكود</th>
-                <th className="px-6 py-3.5 font-bold">القيمة</th>
-                <th className="px-6 py-3.5 font-bold">الحالة</th>
-                <th className="px-6 py-3.5 font-bold">المستخدم المستفيد (تتبع وأمان)</th>
-                <th className="px-6 py-3.5 font-bold">تاريخ الإنشاء</th>
-                <th className="px-6 py-3.5 font-bold text-center">الإجراءات</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border text-sm">
-              {filteredCodes.map((c: any) => {
-                const isCodeUsed = Boolean(c.isUsed || c.is_used);
-                const user = c.usedByUser;
-                const usedAtDate = c.usedAt || c.used_at;
-                const createdAtDate = c.createdAt || c.created_at;
-
-                return (
-                  <tr key={c.id} className="hover:bg-muted/20 transition-colors">
-                    {/* Code Column */}
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono font-black text-amber-600 dark:text-amber-400 text-base tracking-wider bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/20">
-                          {c.code}
-                        </span>
-                        <button
-                          onClick={() => copyToClipboard(c.code, c.id)}
-                          className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-                          title="نسخ الكود"
-                        >
-                          {copiedCodeId === c.id ? (
-                            <Check className="w-4 h-4 text-green-600" />
-                          ) : (
-                            <Copy className="w-4 h-4" />
-                          )}
-                        </button>
-                      </div>
-                    </td>
-
-                    {/* Value Column */}
-                    <td className="px-6 py-4">
-                      <span className="font-black text-foreground">
-                        {Number(c.value || 0).toLocaleString("en-US")} د.ع
-                      </span>
-                    </td>
-
-                    {/* Status Column */}
-                    <td className="px-6 py-4">
-                      {isCodeUsed ? (
-                        <div className="space-y-1">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-black bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20">
-                            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-                            تم الاستخدام والشحن
-                          </span>
-                          {usedAtDate && (
-                            <div className="text-[11px] text-muted-foreground flex items-center gap-1">
-                              <Clock className="w-3 h-3" />
-                              {new Date(usedAtDate).toLocaleString("ar-IQ", {
-                                dateStyle: "short",
-                                timeStyle: "short",
-                              })}
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-black bg-green-500/10 text-green-700 dark:text-green-400 border border-green-500/20">
-                          <span className="w-2 h-2 rounded-full bg-green-500"></span>
-                          نشط (جاهز للشحن)
-                        </span>
-                      )}
-                    </td>
-
-                    {/* User Tracking & Security Info */}
-                    <td className="px-6 py-4">
-                      {isCodeUsed ? (
-                        <div className="space-y-1 bg-muted/40 p-2.5 rounded-xl border border-border">
-                          <div className="flex items-center gap-1.5 font-bold text-foreground">
-                            <UserCheck className="w-4 h-4 text-blue-600 shrink-0" />
-                            <span>{user?.name || "مستخدم مسجل"}</span>
-                            {user?.memberNo && (
-                              <span className="text-[10px] bg-primary/10 text-primary font-mono px-1.5 py-0.5 rounded">
-                                #{user.memberNo}
-                              </span>
-                            )}
-                          </div>
-                          {user?.phone && (
-                            <div className="text-xs text-muted-foreground font-mono">
-                              📱 {user.phone}
-                            </div>
-                          )}
-                          {user?.email && (
-                            <div className="text-xs text-muted-foreground font-mono">
-                              ✉️ {user.email}
-                            </div>
-                          )}
-                          {!user && (c.usedBy || c.used_by) && (
-                            <div className="text-xs text-muted-foreground font-mono">
-                              ID: {c.usedBy || c.used_by}
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-xs text-muted-foreground italic font-medium">
-                          — لم يُستخدم بعد
-                        </span>
-                      )}
-                    </td>
-
-                    {/* Created Date */}
-                    <td className="px-6 py-4 text-xs text-muted-foreground">
-                      {createdAtDate
-                        ? new Date(createdAtDate).toLocaleString("ar-IQ", {
-                            dateStyle: "medium",
-                            timeStyle: "short",
-                          })
-                        : "—"}
-                    </td>
-
-                    {/* Actions */}
-                    <td className="px-6 py-4 text-center">
-                      <div className="flex items-center justify-center gap-2">
-                        <button
-                          onClick={() => copyToClipboard(c.code, c.id)}
-                          className="p-2 rounded-xl bg-muted/60 hover:bg-muted text-foreground transition-all hover:scale-105"
-                          title="نسخ الكود"
-                        >
-                          <Copy className="w-4 h-4" />
-                        </button>
-                        {!isCodeUsed && (
-                          <button
-                            onClick={() => {
-                              if (confirm(`هل أنت متأكد من حذف الكود ${c.code} نهائياً؟`)) {
-                                deleteCodeMutation.mutate(c.id);
-                              }
-                            }}
-                            disabled={deleteCodeMutation.isPending}
-                            className="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-600 transition-all hover:scale-105"
-                            title="إلغاء وحذف الكود غير المستخدم"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-
-              {filteredCodes.length === 0 && !isLoading && (
-                <tr>
-                  <td
-                    colSpan={6}
-                    className="p-12 text-center text-muted-foreground font-bold space-y-2"
-                  >
-                    <Coins className="w-10 h-10 mx-auto text-muted-foreground/40" />
-                    <div>
-                      {search
-                        ? "لا توجد أكواد مطابقة لمعايير البحث"
-                        : "لا توجد أكواد حتى الآن. قم بتوليد دفعة جديدة لتظهر هنا."}
-                    </div>
-                  </td>
-                </tr>
-              )}
-
-              {isLoading && (
-                <tr>
-                  <td colSpan={6} className="p-12 text-center text-muted-foreground font-bold">
-                    <RefreshCw className="w-6 h-6 animate-spin mx-auto text-amber-500 mb-2" />
-                    جاري تحميل سجل الأكواد من النظام...
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+      <div className="truncate text-[12.5px] text-muted-foreground" dir="ltr">
+        {user?.phone || user?.email || (!user ? code.usedBy || code.used_by : "") || ""}
       </div>
     </div>
   );
