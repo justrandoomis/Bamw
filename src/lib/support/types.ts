@@ -19,7 +19,9 @@ export type SupportIntent =
   | "payment_how"
   | "payment_receipt"
   | "delivery_address"
+  | "delivery_info"
   | "account_credentials"
+  | "site_login"
   | "account_login_problem"
   | "game_not_opening"
   | "primary_device"
@@ -116,6 +118,8 @@ export interface SupportMemory {
   failedAttempts: number;
   /** last device error code seen in this thread (typed or from a screenshot) */
   lastErrorCode?: string;
+  /** replies in a row the engine could not place; the second one hands over */
+  unknownStreak?: number;
 }
 
 /**
@@ -152,7 +156,15 @@ export interface SupportContext {
   products: SafeProduct[];
   /** built-in + admin managed troubleshooting articles */
   articles: KbArticle[];
-  policies?: { title: string; body: string }[];
+  /**
+   * The shop's policy clauses. `key` is the clause id when it came from the
+   * published policy (e.g. `policy_no_refund`), `summary` its one-line form.
+   */
+  policies?: { title: string; body: string; key?: string; summary?: string; anchor?: string }[];
+  /** wallet top-up method keys the shop takes right now, in the owner's order */
+  topUpMethods?: string[];
+  /** delivery fees from the shop settings (physical items only) */
+  delivery?: { base: number; cities: { city: string; price: number }[] };
   /** the member's own wallet — absent when it could not be read */
   wallet?: SafeWallet;
   /** the member's own trade-ins */

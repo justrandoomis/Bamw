@@ -8,8 +8,10 @@
 
 import { GoogleGenAI } from "@google/genai";
 import { isUnderMaintenance } from "../maintenance";
+import { topUpMethodsFor } from "./engine";
 import { findProducts } from "./intent";
-import { contentTokens, detectLang, skeleton } from "./normalize";
+import { contentTokens, detectLang, looksSorani, skeleton } from "./normalize";
+import { looksLikeSecret, redactSecrets } from "./sensitive";
 import type { SupportCard, SupportContext, SupportIntent, SupportLang } from "./types";
 
 const INTENTS: SupportIntent[] = [
@@ -21,7 +23,9 @@ const INTENTS: SupportIntent[] = [
   "payment_how",
   "payment_receipt",
   "delivery_address",
+  "delivery_info",
   "account_credentials",
+  "site_login",
   "account_login_problem",
   "game_not_opening",
   "primary_device",
@@ -87,6 +91,11 @@ function parseJson(raw: string): Record<string, unknown> | undefined {
 
 let coolDownUntil = 0;
 const COOL_DOWN_MS = 30_000;
+/** The whole call, SDK attempt and REST fallback together. */
+const TIMEOUT_MS = 8_000;
+/** A chat answer, not an essay: caps cost and the size of a bad answer. */
+const MAX_OUTPUT_TOKENS = 700;
+const DEFAULT_MODEL = "gemini-3.7-flash";
 
 function trip(reason: string) {
   coolDownUntil = Date.now() + COOL_DOWN_MS;
@@ -95,6 +104,11 @@ function trip(reason: string) {
 
 /**
  * Ask Gemini model for intelligent analysis & full multilingual reply generation.
+ *
+ * Only `GEMINI_API_KEY` is used: another provider's key does not work on
+ * Google's endpoint, so without this one the call is skipped and the scripted
+ * engine answers. The key travels in the `x-goog-api-key` header, never in a
+ * URL that could be logged.
  */
 async function callGemini(
   systemInstruction: string,
@@ -102,37 +116,48 @@ async function callGemini(
 ): Promise<string | undefined> {
   if (Date.now() < coolDownUntil) return undefined;
 
-  const apiKey = process.env.GEMINI_API_KEY || process.env.LOVABLE_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return undefined;
+  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
 
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+      model,
       contents: userPrompt,
       config: {
         systemInstruction,
         responseMimeType: "application/json",
         temperature: 0.2,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
+        abortSignal: signal,
       },
     });
 
     return response.text || undefined;
   } catch (err) {
+    // Out of time: the scripted answer goes out now, not after a second try.
+    if (signal.aborted) {
+      trip("timeout");
+      return undefined;
+    }
     // Fallback: direct REST API if SDK encounters any environment difference
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const res = await fetch(url, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
           contents: [{ role: "user", parts: [{ text: userPrompt }] }],
           generationConfig: {
             responseMimeType: "application/json",
             temperature: 0.2,
+            maxOutputTokens: MAX_OUTPUT_TOKENS,
           },
         }),
+        signal,
       });
       if (res.ok) {
         const data = (await res.json()) as {
@@ -150,6 +175,21 @@ async function callGemini(
 }
 
 /**
+ * The conversation as the model sees it: secrets redacted, and the current
+ * message once — the route reads the thread after storing it, so the last
+ * entry is usually the same message the payload carries as `userMessage`.
+ */
+export function historyForModel(
+  message: string,
+  history: { role: "user" | "assistant"; text: string }[],
+): { role: "user" | "assistant"; text: string }[] {
+  const list = [...history];
+  const last = list[list.length - 1];
+  if (last && last.role === "user" && last.text.trim() === message.trim()) list.pop();
+  return list.slice(-6).map((item) => ({ ...item, text: redactSecrets(item.text) }));
+}
+
+/**
  * Perform rich contextual understanding and generation.
  */
 export async function understand(
@@ -157,7 +197,11 @@ export async function understand(
   ctx: SupportContext,
   history: { role: "user" | "assistant"; text: string }[],
 ): Promise<SupportHint | undefined> {
+  // A password or card number never leaves for the model; the engine answers.
+  if (looksLikeSecret(message)) return undefined;
+
   const targetLang = detectLang(message, ctx.lang);
+  const sorani = looksSorani(message);
   const products = candidateProducts(message, ctx);
 
   /*
@@ -179,9 +223,9 @@ CRITICAL RULES:
 1. RESPONSE LANGUAGE: You MUST respond in the EXACT SAME LANGUAGE as the user's message.
    - If the user wrote in English (or sent English chips like "Latest Accessories"), answer completely and professionally in English.
    - If the user wrote in Arabic, answer in polite, clear Arabic (Modern Standard / polite Iraqi context).
-   - If the user wrote in Kurdish, answer in Kurdish (Kurmancî / Soranî).
+   - If the user wrote Kurdish in Arabic script (Soranî), answer in Soranî Kurdish in Arabic script. If they wrote Kurdish in Latin letters (Kurmancî), answer in Kurmancî.
    - If the user wrote in Turkish, answer in Turkish.
-   Target language detected: "${targetLang}".
+   Target language detected: "${sorani ? "ckb (Soranî Kurdish, Arabic script)" : targetLang}".
 
 2. TONE & EXPERTISE:
    - Be extremely polite, professional, knowledgeable, welcoming, and concise.
@@ -191,20 +235,24 @@ CRITICAL RULES:
 3. BANANTO STORE KNOWLEDGE:
    - Specialization: Nintendo Switch consoles, games, digital accounts, physical discs, accessories, and subscriptions.
    - Digital Accounts: Primary accounts (play on your personal user, online/offline) and Secondary accounts (cost-effective, play on provided profile).
-   - Delivery: Instant digital delivery in chat upon payment confirmation. Fast physical shipping to all Iraq governorates (Baghdad, Erbil, Basra, Sulaymaniyah, etc.) within 24-48h.
-   - Payment Methods: ZainCash (زين كاش), FIB (First Iraqi Bank), AsiaPay (آسيا باي), Visa/Mastercard, Binance Pay (USDT Crypto), and Banana Wallet.
+   - Facts about payment, delivery fees and store policies are ONLY those in the payload fields "payment", "delivery" and "policies". If something is not there, do not state it — say the team will confirm.
+   - Digital items are handed over in the order's chat after payment; physical items are delivered. Never promise delivery times.
    - ${discTradeLine}
    - ${bananaLine}
-   - Warranty: 100% full lifetime guarantee on digital accounts. Free replacement if any technical problem occurs.
    - Technical support: Provide step-by-step help for Nintendo Switch error codes, 2-step verification codes, account setup, offline mode, and DNS fixes (8.8.8.8 / 1.1.1.1).
 
-4. ESCALATION:
+4. SAFETY:
+   - NEVER ask for, accept or repeat passwords, card numbers, CVV, PINs or verification codes. If the user offers one, tell them not to send it.
+   - NEVER promise a refund, a cancellation, a discount or a coupon; those are decided by staff — set "needsHuman": true instead.
+   - Only quote prices exactly as given in "matchedProductsInCatalogue", in IQD. Never estimate or invent a price.
+
+5. ESCALATION:
    - If the user explicitly asks to speak with an admin / human / manager, or expresses strong frustration, set "needsHuman": true.
 
-5. OUTPUT FORMAT (JSON ONLY):
+6. OUTPUT FORMAT (JSON ONLY):
 Return a single JSON object with this schema:
 {
-  "intent": "greeting" | "product_search" | "order_status" | "payment_how" | "account_credentials" | "game_not_opening" | "banana_wallet" | "warranty" | "human_agent" | "unknown",
+  "intent": "greeting" | "product_search" | "price_question" | "order_status" | "payment_how" | "delivery_info" | "account_credentials" | "site_login" | "account_login_problem" | "game_not_opening" | "refund_cancel" | "banana_wallet" | "warranty" | "human_agent" | "unknown",
   "response": "Detailed, friendly, highly professional markdown response in the user's language.",
   "matchedProductIds": ["id1", "id2"],
   "articleId": "kb_xxx" or null,
@@ -242,7 +290,21 @@ Return a single JSON object with this schema:
       steps: a.steps,
       errorCodes: a.errorCodes,
     })),
-    conversationHistory: history.slice(-6),
+    payment: {
+      checkout:
+        "Paid from the on-site wallet balance. Cash on delivery only when every item in the order is a physical item (console/accessory); never for digital items.",
+      walletTopUpMethods: topUpMethodsFor(ctx).map((method) => ({
+        key: method.key,
+        name: method.label,
+        how: method.hint,
+      })),
+    },
+    delivery: ctx.delivery ? { feeIqd: ctx.delivery.base, cityFeesIqd: ctx.delivery.cities } : null,
+    policies: (ctx.policies ?? []).slice(0, 12).map((policy) => ({
+      title: policy.title,
+      summary: policy.summary || policy.body.slice(0, 300),
+    })),
+    conversationHistory: historyForModel(message, history),
   };
 
   const rawJson = await callGemini(system, JSON.stringify(payload));

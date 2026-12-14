@@ -11,6 +11,7 @@ import { supportAnswer as runEngine, openingSuggestions } from "./support/engine
 import { articlesFromGuides, BUILTIN_ARTICLES } from "./support/kb";
 import { emptyMemory, type SafeOrder, type SafeProduct, type SupportMemory } from "./support/types";
 import type { Order, Product } from "./types";
+import { isVisibleToPublic } from "./purchasable";
 
 export type { SupportCard, SupportReply, SupportMemory } from "./support/types";
 export { openingSuggestions };
@@ -75,7 +76,7 @@ export function supportAnswer(input: string, ctx: SupportContext) {
     ...(ctx.userName ? { userName: ctx.userName } : {}),
     ...(ctx.currencySymbol ? { currencySymbol: ctx.currencySymbol } : {}),
     orders: (ctx.orders ?? []).map(toSafeOrder),
-    products: (ctx.products ?? []).map(toSafeProduct),
+    products: (ctx.products ?? []).filter(isVisibleToPublic).map(toSafeProduct),
     articles: [...BUILTIN_ARTICLES, ...articlesFromGuides(ctx.guides)],
     policies: ctx.policies ?? [],
     memory: ctx.memory ?? emptyMemory(),

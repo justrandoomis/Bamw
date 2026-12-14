@@ -18,6 +18,11 @@ import type {
 } from "./support/types";
 import { articlesFromAdmin, articlesFromGuides, BUILTIN_ARTICLES } from "./support/kb";
 import type { Order, Product, Thread, User } from "./types";
+import { isVisibleToPublic } from "./purchasable";
+import { availableMethods } from "../components/wallet/methods";
+import { readDeliveryBase, readDeliveryExceptions } from "./delivery-fee";
+import { resolvePolicy } from "./sitePolicy";
+import type { PolicyData } from "./content";
 
 function toNumber(value: unknown): number {
   if (typeof value === "number") return value;
@@ -95,6 +100,7 @@ export async function memoryFromThread(threadId: string): Promise<SupportMemory>
       memory.failedAttempts = meta.memory.failedAttempts ?? memory.failedAttempts;
       if (meta.memory.focusOrderCode) memory.focusOrderCode = meta.memory.focusOrderCode;
       if (meta.memory.focusProductId) memory.focusProductId = meta.memory.focusProductId;
+      memory.unknownStreak = meta.memory.unknownStreak ?? 0;
     }
   }
   return memory;
@@ -181,6 +187,44 @@ async function safeTrades(userId: string) {
   }
 }
 
+/**
+ * The shop's policy as the assistant may quote it: the published clauses
+ * (shipped + the admin's edits, as /policy shows them) and any older
+ * `settings.policies` entries. Admin notes never leave `resolvePolicy`'s
+ * public fields used here.
+ */
+function supportPolicies(
+  settings: Record<string, unknown>,
+  stored: PolicyData | undefined,
+): NonNullable<SupportContext["policies"]> {
+  const legacy = Array.isArray(settings["policies"])
+    ? (settings["policies"] as { title?: unknown; body?: unknown }[])
+        .filter((row) => typeof row?.title === "string" && typeof row?.body === "string")
+        .map((row) => ({ title: String(row.title), body: String(row.body) }))
+    : [];
+  let sections: NonNullable<SupportContext["policies"]> = [];
+  try {
+    sections = resolvePolicy(stored).sections.map((section) => ({
+      key: section.id,
+      title: section.title_ar,
+      body: section.body_ar,
+      ...(section.summary_ar ? { summary: section.summary_ar } : {}),
+      ...(section.anchor ? { anchor: section.anchor } : {}),
+    }));
+  } catch {
+    sections = [];
+  }
+  return [...sections, ...legacy];
+}
+
+/** Delivery fees from the settings the checkout reads (base + per-city list). */
+function supportDelivery(settings: Record<string, unknown>): SupportContext["delivery"] {
+  const cities = readDeliveryExceptions(settings)
+    .map((row) => ({ city: String(row?.city ?? "").trim(), price: Number(row?.price) }))
+    .filter((row) => row.city && Number.isFinite(row.price) && row.price >= 0);
+  return { base: readDeliveryBase(settings), cities };
+}
+
 export async function buildSupportContext(input: {
   user: User;
   thread: Thread;
@@ -221,11 +265,13 @@ export async function buildSupportContext(input: {
     ...(profile.name ? { userName: profile.name } : {}),
     ...(activeOrder ? { activeOrder: safeOrder(activeOrder) } : {}),
     orders: orders.map(safeOrder),
-    products: (store.products ?? [])
-      .filter((product) => product.isActive !== false)
-      .map(safeProduct),
+    // Exactly what the storefront shows: hidden, draft and deleted products
+    // never reach the assistant or the AI model.
+    products: (store.products ?? []).filter(isVisibleToPublic).map(safeProduct),
     articles,
-    policies: (settings["policies"] as { title: string; body: string }[]) ?? [],
+    policies: supportPolicies(settings, store.content?.policy),
+    topUpMethods: availableMethods(settings).map((method) => method.key),
+    delivery: supportDelivery(settings),
     ...(wallet ? { wallet } : {}),
     ...(trades?.length ? { trades } : {}),
     memory: await memoryFromThread(thread.id),
