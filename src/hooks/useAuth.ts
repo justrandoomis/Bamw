@@ -195,13 +195,16 @@ export function useAuth() {
 
 /** Unsent admin chat replies (see inbox ActiveConversation) go with the session. */
 function clearAdminDrafts(): void {
-  try {
-    const store = window.sessionStorage;
-    for (let i = store.length - 1; i >= 0; i--) {
-      const key = store.key(i);
-      if (key?.startsWith("bn-admin-draft:")) store.removeItem(key);
+  /* localStorage too: a draft kept there by an earlier build must not linger. */
+  for (const name of ["sessionStorage", "localStorage"] as const) {
+    try {
+      const store = window[name];
+      for (let i = store.length - 1; i >= 0; i--) {
+        const key = store.key(i);
+        if (key?.startsWith("bn-admin-draft:")) store.removeItem(key);
+      }
+    } catch {
+      /* no storage: nothing was kept */
     }
-  } catch {
-    /* no storage: nothing was kept */
   }
 }
