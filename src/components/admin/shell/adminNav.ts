@@ -1,13 +1,16 @@
 import {
   BarChart2,
   Bell,
+  Bitcoin,
   BookOpen,
   Coins,
   FileUp,
   Folder,
+  GalleryHorizontal,
   Gift,
   HelpCircle,
   Image as ImageIcon,
+  Images,
   LayoutDashboard,
   Layers,
   LifeBuoy,
@@ -26,6 +29,7 @@ import {
   Tag,
   Ticket,
   Trophy,
+  Truck,
   Users,
   Wallet,
   Zap,
@@ -34,6 +38,12 @@ import {
 
 /**
  * Where everything in the admin lives, grouped by the job it is for.
+ *
+ * 2026-12 regrouping: «اليوم» holds every queue a person clears (orders,
+ * chats, game and product requests, disc trades); the two screens that were
+ * both called «العروض…» are «تخفيضات المناسبات» (dated sales) and «عرض 3+1»
+ * (the free-game rule); the help pages have a group of their own. Ids did not
+ * change — `?tab=` links keep working.
  *
  * The old sidebar was one long list in the order things were built — the
  * catalogue between the music and the reviews, the money under a collapsed
@@ -81,20 +91,39 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       },
       {
         id: "messages",
-        label: "المحادثات والدعم",
+        label: "المحادثات",
         icon: MessageSquare,
         badge: "chats",
-        keywords: "رسائل شات دعم inbox chat",
+        keywords: "رسائل شات دعم الدعم inbox chat",
+      },
+      {
+        id: "game_requests",
+        label: "طلبات الألعاب",
+        icon: Ticket,
+        badge: "gameRequests",
+        keywords: "طلبات اضافة لعبة requests",
+      },
+      {
+        id: "services_requests",
+        label: "طلبات المنتجات",
+        icon: Plus,
+        keywords: "طلب منتج غير موجود requests",
+      },
+      {
+        id: "services_disc_trades",
+        label: "مقايضة الأقراص",
+        icon: RefreshCw,
+        keywords: "استبدال trade",
       },
     ],
   },
   {
     id: "catalogue",
-    label: "الكتالوج",
+    label: "المنتجات",
     items: [
       {
         id: "listings_all",
-        label: "المنتجات",
+        label: "كل المنتجات",
         icon: Package,
         keywords: "ألعاب منتجات اسعار products games",
       },
@@ -107,17 +136,17 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         keywords: "صور غلاف images ليست مربعة non-square",
       },
       {
-        id: "import",
-        label: "استيراد بيانات الألعاب",
-        icon: FileUp,
-        href: "/admin/import",
-        keywords: "رفع ملف import",
+        id: "image_migration",
+        label: "صور المنتجات",
+        icon: Images,
+        keywords: "webp صور نظام الصور",
       },
       {
-        id: "image_migration",
-        label: "نظام صور المنتجات",
-        icon: ImageIcon,
-        keywords: "webp صور",
+        id: "import",
+        label: "استيراد الألعاب",
+        icon: FileUp,
+        href: "/admin/import",
+        keywords: "رفع ملف import بيانات",
       },
     ],
   },
@@ -127,35 +156,28 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       {
         id: "deals",
-        label: "العروض والمناسبات",
+        label: "تخفيضات المناسبات",
         icon: Zap,
         keywords:
-          "خصم تخفيض الجمعة السوداء black friday cyber monday الكريسماس عيد رمضان 11.11 12.12 flash deal sale",
+          "عروض خصم تخفيض الجمعة السوداء black friday cyber monday الكريسماس عيد رمضان 11.11 12.12 flash deal sale",
       },
       {
         id: "promotions",
-        label: "العروض",
+        /* «3+1» in its own left-to-right run, or Arabic text shows it as «1+3». */
+        label: "عرض \u20663+1\u2069",
         icon: PercentCircle,
-        keywords: "عرض 3+1 الرابعة مجانا اشتري ثلاثة offer",
+        keywords: "العروض عرض الرابعة مجانا لعبة مجانية اشتري ثلاثة offer buy 3 get 1",
       },
       { id: "coupons", label: "أكواد الخصم", icon: Tag, keywords: "كوبونات كوبون خصم coupon" },
       { id: "referrals", label: "دعوة صديق", icon: Gift, keywords: "إحالات إحالة referral" },
       { id: "contests", label: "المسابقات", icon: Trophy, keywords: "سحب جوائز انستغرام contest" },
-      { id: "banners", label: "البنرات الإعلانية", icon: ImageIcon, keywords: "إعلانات banners" },
-      { id: "notifications", label: "الإشعارات", icon: Bell, keywords: "تنبيهات notifications" },
-    ],
-  },
-  {
-    id: "bananas",
-    label: "الموز والروليت",
-    items: [
       {
-        id: "market_settings",
-        label: "اقتصاد الموز والروليت",
-        icon: Sparkles,
-        keywords: "موز سوق روليت تذاكر banana roulette market",
+        id: "banners",
+        label: "البنرات",
+        icon: GalleryHorizontal,
+        keywords: "إعلانات بنرات banners",
       },
-      { id: "banan_codes", label: "أكواد بنانتا", icon: Coins, keywords: "اكواد شحن codes" },
+      { id: "notifications", label: "الإشعارات", icon: Bell, keywords: "تنبيهات notifications" },
     ],
   },
   {
@@ -164,7 +186,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       {
         id: "financial_stats",
-        label: "التكلفة والأرباح",
+        label: "الأرباح والتكلفة",
         icon: PieChart,
         keywords: "ارباح تكلفة مالية profit",
       },
@@ -174,28 +196,40 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         icon: Wallet,
         keywords: "محفظة رصيد شحن wallet",
       },
-      { id: "binance_mgmt", label: "Binance Pay", icon: Zap, keywords: "بايننس binance usdt" },
+      { id: "binance_mgmt", label: "Binance Pay", icon: Bitcoin, keywords: "بايننس binance usdt" },
       {
         id: "pricing_settings",
-        label: "السعر والتوصيل",
-        icon: Settings,
+        label: "الأسعار والتوصيل",
+        icon: Truck,
         keywords: "إعدادات السعر صرف دولار توصيل محافظات",
+      },
+      {
+        id: "services_trade_library",
+        label: "أسعار المقايضة",
+        icon: BookOpen,
+        keywords: "مكتبة أسعار المقايضة استبدال trade library",
       },
     ],
   },
   {
-    id: "members",
-    label: "الأعضاء",
+    id: "bananas",
+    label: "الموز",
     items: [
-      { id: "users", label: "المستخدمون", icon: Users, keywords: "اعضاء حسابات users" },
-      { id: "reviews", label: "التقييمات", icon: Star, keywords: "تقييم مراجعات reviews" },
       {
-        id: "game_requests",
-        label: "طلبات الألعاب",
-        icon: Ticket,
-        badge: "gameRequests",
-        keywords: "طلبات اضافة لعبة requests",
+        id: "market_settings",
+        label: "اقتصاد الموز والروليت",
+        icon: Sparkles,
+        keywords: "موز سوق روليت تذاكر banana roulette market",
       },
+      { id: "banan_codes", label: "أكواد بنانتو", icon: Coins, keywords: "اكواد شحن codes بنانتا" },
+    ],
+  },
+  {
+    id: "members",
+    label: "الزبائن",
+    items: [
+      { id: "users", label: "المستخدمون", icon: Users, keywords: "اعضاء حسابات users الأعضاء" },
+      { id: "reviews", label: "التقييمات", icon: Star, keywords: "تقييم مراجعات reviews" },
       {
         id: "used_listings",
         label: "سوق المستعمل",
@@ -205,36 +239,63 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     ],
   },
   {
-    id: "services",
-    label: "خدمات المتجر",
+    id: "help",
+    label: "صفحات المساعدة",
     items: [
-      { id: "services_requests", label: "طلبات المنتجات", icon: Plus },
-      {
-        id: "services_disc_trades",
-        label: "مقايضة الأقراص",
-        icon: RefreshCw,
-        keywords: "استبدال trade",
-      },
-      { id: "services_trade_library", label: "مكتبة أسعار المقايضة", icon: BookOpen },
       { id: "services_faq", label: "الأسئلة الشائعة", icon: HelpCircle, keywords: "faq" },
       { id: "services_policy", label: "السياسات", icon: ShieldCheck, keywords: "سياسة policy" },
-      { id: "services_support", label: "إعدادات الدعم", icon: LifeBuoy },
       { id: "services_guides", label: "إرشادات الحساب", icon: BookOpen, keywords: "شرح guides" },
+      { id: "services_support", label: "إعدادات الدعم", icon: LifeBuoy, keywords: "دعم support" },
     ],
   },
   {
     id: "system",
     label: "النظام",
     items: [
-      { id: "store_advisor", label: "مستشار المتجر", icon: Sparkles, keywords: "ذكاء advisor" },
       { id: "stats", label: "الإحصائيات", icon: BarChart2, keywords: "زيارات مشاهدات stats" },
+      { id: "store_advisor", label: "مستشار المتجر", icon: Sparkles, keywords: "ذكاء advisor" },
       { id: "music", label: "الموسيقى", icon: Music, keywords: "اغاني music" },
       { id: "settings", label: "الإعدادات", icon: Settings, keywords: "دفع زين كاش settings" },
     ],
   },
 ];
 
+/**
+ * The phone's bottom bar: four screens an admin opens all day, and «المزيد»
+ * for everything else. Ids are nav ids (or "more").
+ */
+export const BOTTOM_NAV: { id: string; label: string; icon: LucideIcon; badge?: AdminBadge }[] = [
+  { id: "dashboard", label: "الرئيسية", icon: LayoutDashboard },
+  { id: "orders", label: "الطلبات", icon: ShoppingCart, badge: "orders" },
+  { id: "messages", label: "المحادثات", icon: MessageSquare, badge: "chats" },
+  { id: "listings_all", label: "المنتجات", icon: Package },
+];
+
+/**
+ * «إضافة» in the top bar: the things an admin creates most, each opening the
+ * screen where it is made. The address carries `new=1` so a rebuilt screen
+ * can open its «new» form straight away (see `useCreateIntent`).
+ */
+export const QUICK_CREATE: { tab: string; label: string; icon: LucideIcon; href?: string }[] = [
+  { tab: "listings_all", label: "منتج", icon: Package },
+  { tab: "coupons", label: "كود خصم", icon: Tag },
+  { tab: "deals", label: "تخفيض مناسبة", icon: Zap },
+  { tab: "banners", label: "بنر", icon: GalleryHorizontal },
+  { tab: "notifications", label: "إشعار", icon: Bell },
+  { tab: "contests", label: "مسابقة", icon: Trophy },
+  { tab: "import", label: "استيراد ألعاب", icon: FileUp, href: "/admin/import" },
+];
+
 const ALL_ITEMS = ADMIN_NAV.flatMap((group) => group.items.map((item) => ({ group, item })));
+
+/**
+ * Ids the dashboard still renders that are not in the menu, and the entry
+ * that names them: two older spellings of the trade screens.
+ */
+const LEGACY_IDS: Record<string, string> = {
+  disc_trades_admin: "services_disc_trades",
+  trade_prices: "services_trade_library",
+};
 
 /**
  * The section a tab id belongs to — `listings_<category>` is still the
@@ -242,7 +303,9 @@ const ALL_ITEMS = ADMIN_NAV.flatMap((group) => group.items.map((item) => ({ grou
  */
 export function navEntryFor(tab: string): { group: AdminNavGroup; item: AdminNavItem } | null {
   const id =
-    tab === "products" || tab === "listings" || tab.startsWith("listings_") ? "listings_all" : tab;
+    tab === "products" || tab === "listings" || tab.startsWith("listings_")
+      ? "listings_all"
+      : (LEGACY_IDS[tab] ?? tab);
   return ALL_ITEMS.find((entry) => entry.item.id === id) ?? null;
 }
 
@@ -291,7 +354,7 @@ export function paletteEntries(categories: { id: string; title: string }[]): Pal
       key: `listings_${category.id}`,
       tab: `listings_${category.id}`,
       label: `المنتجات › ${category.title || "قسم"}`,
-      group: "الكتالوج",
+      group: "المنتجات",
       icon: Package,
       haystack: foldArabic(`منتجات ${category.title} قسم`),
     });

@@ -1,21 +1,28 @@
 import { Link } from "@tanstack/react-router";
-import { ExternalLink, Menu, PanelRightClose, PanelRightOpen, Search, X } from "lucide-react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { ExternalLink, PanelRightClose, PanelRightOpen, Plus, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 import mascot from "@/assets/bananto_logo.webp.asset.json";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
+import "../kit/admin.css";
+import { Button, IconButton } from "../kit/Button";
+import { OverflowMenu } from "../kit/OverflowMenu";
+import { CREATE_EVENT } from "../kit/useCreateIntent";
+
 import {
   ADMIN_NAV,
   navEntryFor,
   paletteEntries,
+  QUICK_CREATE,
   type AdminBadge,
   type AdminNavItem,
   type PaletteEntry,
 } from "./adminNav";
+import { BottomNav } from "./BottomNav";
 import { CommandPalette } from "./CommandPalette";
+import { MoreMenu } from "./MoreMenu";
 
 const COLLAPSE_KEY = "bananto:admin-nav-collapsed";
 
@@ -39,13 +46,21 @@ const isMac = () =>
   typeof navigator !== "undefined" && /mac|iphone|ipad/i.test(navigator.platform || "");
 
 /**
- * The admin's frame: a sidebar grouped by job on the right, a top bar that
- * says where you are, a search that reaches every screen, and on a phone the
- * same sidebar as a drawer.
+ * The admin's frame, phone first.
+ *
+ *  - Phone: a top bar with the screen's name, search and «إضافة»; a bottom
+ *    bar with the four screens used all day and «المزيد», which opens every
+ *    other screen grouped and searchable.
+ *  - Desk (lg): the same groups as a calm sidebar on the right that folds to
+ *    icons, and the search as a field in the top bar.
  *
  * It owns no data. The dashboard tells it which section is open, the counts
  * that need a badge, and the categories the search can jump to; it tells the
  * dashboard which section was picked.
+ *
+ * It also switches the admin's flat material on (`admin-flat`, kit/admin.css)
+ * for its own tree and for <html> while mounted, so menus and dialogs that
+ * portal into <body> are flat too — and off again when the admin is left.
  */
 export function AdminShell({
   active,
@@ -68,10 +83,16 @@ export function AdminShell({
 }) {
   const { user } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => setCollapsed(readCollapsed()), []);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("admin-flat");
+    return () => html.classList.remove("admin-flat");
+  }, []);
 
   /* Ctrl/⌘ K from anywhere in the admin. */
   useEffect(() => {
@@ -85,34 +106,35 @@ export function AdminShell({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  /* The drawer holds the page still while it is open, and Escape closes it. */
-  useEffect(() => {
-    if (!drawerOpen) return;
-    const html = document.documentElement;
-    const previous = html.style.overflow;
-    html.style.overflow = "hidden";
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDrawerOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      html.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [drawerOpen]);
-
   const go = useCallback(
     (tab: string) => {
-      setDrawerOpen(false);
+      setMoreOpen(false);
       onNavigate(tab);
     },
     [onNavigate],
+  );
+
+  /* Opens the screen, and leaves `new=1` for a screen that has a «new» form. */
+  const create = useCallback(
+    (item: (typeof QUICK_CREATE)[number]) => {
+      if (item.href) {
+        window.location.assign(item.href);
+        return;
+      }
+      go(item.tab);
+      const url = new URL(window.location.href);
+      url.searchParams.set("new", "1");
+      window.history.replaceState(window.history.state, "", url);
+      window.dispatchEvent(new CustomEvent(CREATE_EVENT, { detail: { tab: item.tab } }));
+    },
+    [go],
   );
 
   const entry = navEntryFor(active);
   const categoryTitle = active.startsWith("listings_")
     ? categories.find((category) => `listings_${category.id}` === active)?.title
     : undefined;
+  const title = entry?.item.label ?? "لوحة الإدارة";
   const entries = useMemo(() => paletteEntries(categories), [categories]);
 
   const toggleCollapsed = () => {
@@ -130,70 +152,70 @@ export function AdminShell({
     go(picked.tab);
   };
 
+  const quickCreate = (trigger: ReactNode) => (
+    <OverflowMenu
+      label="إضافة"
+      header="إضافة…"
+      trigger={trigger}
+      actions={QUICK_CREATE.map((item) => ({
+        label: item.label,
+        icon: item.icon,
+        onSelect: () => create(item),
+      }))}
+    />
+  );
+
   return (
     <div
-      className="clay-canvas flex h-[100dvh] w-full overflow-hidden font-sans text-foreground"
       dir="rtl"
+      className={cn(
+        "adm-shell admin-flat flex h-[100dvh] w-full overflow-hidden bg-background font-sans text-foreground",
+        /* Sizes the sticky bars read: the phone's bottom bar, the desk's sidebar. */
+        "[--adm-dock-h:calc(60px+env(safe-area-inset-bottom))] lg:[--adm-dock-h:0px]",
+        collapsed ? "lg:[--adm-side-w:72px]" : "lg:[--adm-side-w:256px]",
+      )}
     >
-      {/* ─────────────────────────── Sidebar (desktop) ─────────────────────────── */}
+      {/* ─────────────────────────── Sidebar (desk) ─────────────────────────── */}
       <aside
         aria-label="أقسام الإدارة"
-        className={cn(
-          "hidden shrink-0 flex-col border-l border-border bg-card transition-[width] duration-200 ease-out motion-reduce:transition-none lg:flex",
-          collapsed ? "w-[76px]" : "w-[264px]",
-        )}
+        className="hidden w-[var(--adm-side-w)] shrink-0 flex-col border-e border-border bg-card transition-[width] duration-200 ease-out motion-reduce:transition-none lg:flex"
       >
         <div
-          className={cn("flex h-14 items-center gap-2.5 px-4", collapsed && "justify-center px-0")}
+          className={cn(
+            "flex h-14 items-center gap-2.5 ps-4 pe-2",
+            collapsed && "justify-center px-0",
+          )}
         >
-          <img src={mascot.url} alt="" className="h-8 w-8 shrink-0 object-contain" />
+          <img src={mascot.url} alt="" className="h-7 w-7 shrink-0 object-contain" />
           {!collapsed ? (
-            <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-[15px] font-black tracking-[-0.01em]">بنانتو</p>
-              <p className="text-[11px] font-bold text-muted-foreground">لوحة الإدارة</p>
-            </div>
-          ) : null}
-          {!collapsed ? (
-            <button
-              type="button"
-              onClick={toggleCollapsed}
-              aria-label="طيّ القائمة"
-              title="طيّ القائمة"
-              className="grid h-9 w-9 place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70"
-            >
-              <PanelRightClose className="h-4 w-4" aria-hidden="true" />
-            </button>
+            <>
+              <div className="min-w-0 flex-1 leading-tight">
+                <p className="truncate text-[14.5px] font-extrabold">بنانتو</p>
+                <p className="text-[11.5px] font-semibold text-muted-foreground">لوحة الإدارة</p>
+              </div>
+              <IconButton icon={PanelRightClose} label="طيّ القائمة" onClick={toggleCollapsed} />
+            </>
           ) : null}
         </div>
+        {collapsed ? (
+          <div className="flex justify-center pb-1">
+            <IconButton icon={PanelRightOpen} label="فتح القائمة" onClick={toggleCollapsed} />
+          </div>
+        ) : null}
 
-        <div className={cn("px-3 pb-2", collapsed && "px-2")}>
-          {collapsed ? (
-            <button
-              type="button"
-              onClick={toggleCollapsed}
-              aria-label="فتح القائمة"
-              title="فتح القائمة"
-              className="mb-1 grid h-10 w-full place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70"
-            >
-              <PanelRightOpen className="h-4 w-4" aria-hidden="true" />
-            </button>
-          ) : null}
-          <SearchButton compact={collapsed} onOpen={() => setPaletteOpen(true)} />
-        </div>
-
-        <NavList
+        <SideNav
           active={active}
           badges={badges}
           collapsed={collapsed}
           onNavigate={go}
-          className="flex-1 overflow-y-auto overscroll-contain px-3 pb-4 no-scrollbar"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-4 no-scrollbar"
         />
 
-        <div className={cn("border-t border-border p-3", collapsed && "px-2")}>
+        <div className={cn("border-t border-border p-2.5", collapsed && "px-2")}>
           <Link
             to="/"
             className={cn(
-              "flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-[13px] font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70",
+              "flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13.5px] font-semibold text-muted-foreground transition-colors hover:bg-[var(--adm-hover)] hover:text-foreground",
               collapsed && "justify-center px-0",
             )}
             title="عرض المتجر"
@@ -206,65 +228,82 @@ export function AdminShell({
 
       {/* ─────────────────────────── Main column ─────────────────────────── */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-[var(--page)]/85 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--page)]/70 sm:px-5">
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="فتح أقسام الإدارة"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70 lg:hidden"
-          >
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          </button>
-
-          <nav aria-label="موقعك" className="min-w-0 flex-1">
-            <ol className="flex min-w-0 items-center gap-1.5 text-[13px]">
-              {entry && entry.item.id !== "dashboard" ? (
-                <li className="hidden shrink-0 font-bold text-muted-foreground sm:block">
-                  {entry.group.label}
-                  <span className="ms-1.5 text-muted-foreground/60" aria-hidden="true">
-                    ‹
-                  </span>
-                </li>
-              ) : null}
-              <li
-                className="truncate text-[15px] font-black tracking-[-0.01em]"
-                aria-current="page"
-              >
-                {entry?.item.label ?? "لوحة الإدارة"}
-                {categoryTitle ? (
-                  <span className="font-bold text-muted-foreground"> — {categoryTitle}</span>
+        <header className="adm-phone-chrome z-30 shrink-0 border-b border-border bg-card pt-[env(safe-area-inset-top)] lg:bg-background">
+          <div className="flex h-14 items-center gap-1 pe-2 ps-4 lg:gap-2 lg:px-6">
+            <nav aria-label="موقعك" className="min-w-0 flex-1">
+              <ol className="flex min-w-0 items-center gap-1.5">
+                {entry && entry.item.id !== "dashboard" ? (
+                  <li className="hidden shrink-0 text-[13.5px] font-semibold text-muted-foreground lg:block">
+                    {entry.group.label}
+                    <span className="ms-1.5 opacity-60" aria-hidden="true">
+                      ‹
+                    </span>
+                  </li>
                 ) : null}
-              </li>
-            </ol>
-          </nav>
+                <li
+                  className="truncate text-[17px] font-extrabold tracking-[-0.01em] lg:text-[15px]"
+                  aria-current="page"
+                >
+                  {title}
+                  {categoryTitle ? (
+                    <span className="font-semibold text-muted-foreground"> · {categoryTitle}</span>
+                  ) : null}
+                </li>
+              </ol>
+            </nav>
 
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            aria-label="بحث"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70 lg:hidden"
-          >
-            <Search className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <Link
-            to="/"
-            className="hidden min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-[12.5px] font-bold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70 sm:inline-flex"
-          >
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            عرض المتجر
-          </Link>
-          <Link
-            to="/profile"
-            aria-label="حسابي"
-            title={user?.name || "حسابي"}
-            className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-foreground text-[13px] font-black text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70"
-          >
-            {user?.avatar ? (
-              <img src={user.avatar} alt="" className="h-full w-full object-cover" />
-            ) : (
-              (user?.name?.trim()?.charAt(0) ?? "") || "؟"
-            )}
-          </Link>
+            {/* Phone: two icons. */}
+            <IconButton
+              icon={Search}
+              label="بحث في الإدارة"
+              onClick={() => setPaletteOpen(true)}
+              className="lg:hidden"
+            />
+            <div className="lg:hidden">{quickCreate(<IconButton icon={Plus} label="إضافة" />)}</div>
+
+            {/* Desk: a search field, «إضافة», the shop, the account. */}
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="بحث في الإدارة"
+              className="hidden h-9 w-[300px] items-center gap-2 rounded-lg border border-border bg-card px-3 text-[13.5px] text-muted-foreground transition-colors hover:border-foreground/25 lg:flex"
+            >
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="flex-1 text-start">ابحث عن شاشة…</span>
+              <kbd
+                dir="ltr"
+                className="rounded border border-border px-1.5 py-0.5 font-sans text-[11px] font-semibold"
+              >
+                {isMac() ? "⌘K" : "Ctrl K"}
+              </kbd>
+            </button>
+            <div className="hidden lg:block">
+              {quickCreate(
+                <Button variant="secondary" size="sm" icon={Plus}>
+                  إضافة
+                </Button>,
+              )}
+            </div>
+            <Link
+              to="/"
+              className="hidden h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-muted-foreground transition-colors hover:bg-[var(--adm-hover)] hover:text-foreground xl:inline-flex"
+            >
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              عرض المتجر
+            </Link>
+            <Link
+              to="/profile"
+              aria-label="حسابي"
+              title={user?.name || "حسابي"}
+              className="hidden h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-muted text-[13px] font-bold text-foreground lg:grid"
+            >
+              {user?.avatar ? (
+                <img src={user.avatar} alt="" className="h-full w-full object-cover" />
+              ) : (
+                (user?.name?.trim()?.charAt(0) ?? "") || "؟"
+              )}
+            </Link>
+          </div>
         </header>
 
         <main
@@ -280,54 +319,35 @@ export function AdminShell({
               {children}
             </div>
           ) : (
-            <div className="mx-auto w-full max-w-[1400px] px-4 pb-16 pt-5 sm:px-6 lg:px-8">
+            <div className="mx-auto w-full max-w-[1400px] px-4 pb-8 pt-4 lg:px-8 lg:pb-16 lg:pt-6">
               {banner ? <div className="mb-4">{banner}</div> : null}
               {children}
             </div>
           )}
         </main>
-      </div>
 
-      {/* ─────────────────────────── Drawer (phone) ─────────────────────────── */}
-      <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)}>
-        <div className="flex h-14 items-center gap-2.5 border-b border-border px-4">
-          <img src={mascot.url} alt="" className="h-8 w-8 object-contain" />
-          <p className="min-w-0 flex-1 truncate text-[15px] font-black">لوحة الإدارة</p>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(false)}
-            aria-label="إغلاق"
-            className="grid h-10 w-10 place-items-center rounded-xl text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="px-3 pt-3">
-          <SearchButton
-            compact={false}
-            onOpen={() => {
-              setDrawerOpen(false);
-              setPaletteOpen(true);
-            }}
-          />
-        </div>
-        <NavList
+        <BottomNav
           active={active}
           badges={badges}
-          collapsed={false}
+          moreOpen={moreOpen}
           onNavigate={go}
-          className="flex-1 overflow-y-auto overscroll-contain px-3 pb-6"
+          onMore={() => setMoreOpen(true)}
         />
-        <div className="border-t border-border p-3">
-          <Link
-            to="/"
-            className="flex min-h-11 items-center gap-2.5 rounded-xl px-2.5 text-[13.5px] font-bold text-muted-foreground hover:bg-muted hover:text-foreground"
-          >
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            عرض المتجر
-          </Link>
-        </div>
-      </Drawer>
+      </div>
+
+      <MoreMenu
+        open={moreOpen}
+        onOpenChange={setMoreOpen}
+        active={active}
+        badges={badges}
+        entries={entries}
+        onNavigate={go}
+        onPick={(picked) => {
+          setMoreOpen(false);
+          pickFromPalette(picked);
+        }}
+        user={user ? { name: user.name, avatar: user.avatar } : null}
+      />
 
       <CommandPalette
         open={paletteOpen}
@@ -339,35 +359,7 @@ export function AdminShell({
   );
 }
 
-function SearchButton({ compact, onOpen }: { compact: boolean; onOpen: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label="بحث في الإدارة"
-      title="بحث (Ctrl K)"
-      className={cn(
-        "flex min-h-10 w-full items-center gap-2 rounded-xl border border-border bg-[var(--page)] px-3 text-[13px] font-bold text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70",
-        compact && "justify-center px-0",
-      )}
-    >
-      <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-      {!compact ? (
-        <>
-          <span className="flex-1 text-start">بحث…</span>
-          <kbd
-            dir="ltr"
-            className="rounded-md border border-border bg-card px-1.5 py-0.5 font-sans text-[10.5px] font-bold"
-          >
-            {isMac() ? "⌘K" : "Ctrl K"}
-          </kbd>
-        </>
-      ) : null}
-    </button>
-  );
-}
-
-function NavList({
+function SideNav({
   active,
   badges,
   collapsed,
@@ -386,16 +378,14 @@ function NavList({
       {ADMIN_NAV.map((group) => (
         <div key={group.id} className="mt-4 first:mt-1">
           {collapsed ? (
-            <div className="mx-auto mb-1.5 h-px w-8 bg-border" aria-hidden="true" />
+            <div className="mx-auto mb-2 h-px w-8 bg-border" aria-hidden="true" />
           ) : (
-            <p className="mb-1 px-2.5 text-[11px] font-black text-muted-foreground">
-              {group.label}
-            </p>
+            <p className="mb-1 px-2.5 text-[12px] font-bold text-muted-foreground">{group.label}</p>
           )}
-          <ul className="space-y-0.5">
+          <ul className="space-y-px">
             {group.items.map((item) => (
               <li key={item.id}>
-                <NavButton
+                <SideNavItem
                   item={item}
                   active={activeId === item.id}
                   count={item.badge ? (badges[item.badge] ?? 0) : 0}
@@ -411,7 +401,7 @@ function NavList({
   );
 }
 
-function NavButton({
+function SideNavItem({
   item,
   active,
   count,
@@ -431,32 +421,29 @@ function NavButton({
           "h-[18px] w-[18px] shrink-0",
           active ? "text-foreground" : "text-muted-foreground",
         )}
-        strokeWidth={active ? 2.25 : 1.75}
+        strokeWidth={active ? 2.2 : 1.8}
         aria-hidden="true"
       />
       {!collapsed ? <span className="min-w-0 flex-1 truncate text-start">{item.label}</span> : null}
       {count > 0 ? (
         <span
           className={cn(
-            "grid min-w-[20px] place-items-center rounded-full px-1.5 text-[10.5px] font-black tabular-nums",
-            item.badge === "chats" || item.badge === "orders"
-              ? "bg-[var(--brand-red)] text-white"
-              : "bg-foreground/10 text-foreground",
-            collapsed && "absolute -top-0.5 start-1 min-w-[18px] px-1 text-[9.5px]",
+            "adm-num grid h-5 min-w-5 place-items-center rounded-full bg-[var(--adm-accent)] px-1.5 text-[11px] font-bold leading-none text-[var(--adm-accent-fg)] tabular-nums",
+            collapsed && "absolute -top-0.5 end-1 h-4 min-w-4 px-1 text-[10px]",
           )}
-          aria-label={`${count} بانتظارك`}
         >
           {count > 99 ? "99+" : count}
+          <span className="sr-only"> بانتظارك</span>
         </span>
       ) : null}
     </>
   );
   const classes = cn(
-    "relative flex min-h-10 w-full items-center gap-2.5 rounded-xl px-2.5 text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana/70",
+    "relative flex h-9 w-full items-center gap-2.5 rounded-md px-2.5 text-[14px] transition-colors",
     active
-      ? "bg-banana/20 font-black text-foreground before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-full before:bg-banana"
-      : "font-bold text-foreground/80 hover:bg-muted hover:text-foreground",
-    collapsed && "justify-center px-0",
+      ? "bg-[var(--adm-selected)] font-bold text-foreground"
+      : "font-medium text-foreground/85 hover:bg-[var(--adm-hover)] hover:text-foreground",
+    collapsed && "h-10 justify-center px-0",
   );
   if (item.href) {
     return (
@@ -477,46 +464,5 @@ function NavButton({
       {content}
       {collapsed ? <span className="sr-only">{item.label}</span> : null}
     </button>
-  );
-}
-
-function Drawer({
-  open,
-  onClose,
-  children,
-}: {
-  open: boolean;
-  onClose: () => void;
-  children: ReactNode;
-}) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <AnimatePresence>
-      {open ? (
-        <m.div
-          key="drawer"
-          className="fixed inset-0 z-[60] lg:hidden"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.18 }}
-        >
-          <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden="true" />
-          <m.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="أقسام الإدارة"
-            dir="rtl"
-            className="absolute inset-y-0 right-0 flex w-[86vw] max-w-[320px] flex-col bg-card shadow-2xl"
-            initial={reduceMotion ? false : { x: "100%" }}
-            animate={{ x: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { x: "100%" }}
-            transition={{ type: "spring", bounce: 0, duration: 0.3 }}
-          >
-            {children}
-          </m.div>
-        </m.div>
-      ) : null}
-    </AnimatePresence>
   );
 }
