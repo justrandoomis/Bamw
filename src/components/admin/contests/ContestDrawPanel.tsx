@@ -1,30 +1,47 @@
 import { useMutation } from "@tanstack/react-query";
-import { CheckCircle2, Copy, Dices, Loader2, ShieldCheck, UserX } from "lucide-react";
+import { CheckCircle2, Copy, Dices, ShieldCheck, UserX } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import { adminApi } from "@/lib/api";
 import type { AdminContestDetail, AdminContestWinner } from "@/lib/contests.admin";
 
-const STATUS: Record<AdminContestWinner["status"], { label: string; tone: string }> = {
-  confirmed: { label: "فائز", tone: "bg-leaf/15 text-leaf" },
-  pending: { label: "بانتظار تأكيدك", tone: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
-  standby: { label: "احتياط", tone: "bg-muted text-muted-foreground" },
-  disqualified: { label: "مستبعد", tone: "bg-rind/10 text-rind line-through" },
+import {
+  Button,
+  DataList,
+  EmptyState,
+  formatCount,
+  KeyValue,
+  Panel,
+  Sheet,
+  StatusBadge,
+  useConfirm,
+  type Tone,
+} from "../kit";
+import { copyText } from "../marketing/copy";
+import { ReasonDialog, SheetSection } from "../marketing/parts";
+import { formatWhen } from "../marketing/time";
+
+const STATUS: Record<AdminContestWinner["status"], { label: string; tone: Tone }> = {
+  confirmed: { label: "فائز", tone: "success" },
+  pending: { label: "بانتظار تأكيدك", tone: "warning" },
+  standby: { label: "احتياط", tone: "neutral" },
+  disqualified: { label: "مستبعد", tone: "danger" },
 };
 
-const copy = async (text: string, done = "تم النسخ") => {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast.success(done);
-  } catch {
-    toast.error("تعذّر النسخ");
-  }
-};
+const winnerName = (w: AdminContestWinner) =>
+  w.source === "instagram"
+    ? // Left-to-right isolate, so «@name» keeps its @ in front inside Arabic text.
+      `\u2066@${w.instagramUsername ?? ""}\u2069`
+    : (w.name ?? "—");
 
 /**
  * The draw, and what follows it: winners and alternates in the order the
  * system picked them, the proof, and the admin's two hands — confirm, or set
  * aside (which promotes the next alternate; it never draws again).
+ *
+ * The draw is the server's alone (`contestAction: draw`); this screen only
+ * asks for it, once, and shows what came back.
  */
 export default function ContestDrawPanel({
   detail,
@@ -34,8 +51,12 @@ export default function ContestDrawPanel({
   onChanged: () => void;
 }) {
   const { contest, winners, stats } = detail;
+  const { confirm: ask, dialog } = useConfirm();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [setAside, setSetAside] = useState<AdminContestWinner | null>(null);
   const instagram = contest.settings.drawSource === "instagram";
   const drawn = contest.status === "drawn";
+  const open = winners.find((w) => w.id === openId) ?? null;
 
   const draw = useMutation({
     mutationFn: () =>
@@ -68,6 +89,8 @@ export default function ContestDrawPanel({
       toast.success(
         data.promoted ? "استُبعد، ورُقّي الاحتياط التالي" : "استُبعد — لا احتياط متبقٍ",
       );
+      setSetAside(null);
+      setOpenId(null);
       onChanged();
     },
     onError: (error: Error) => toast.error(error.message),
@@ -80,176 +103,247 @@ export default function ContestDrawPanel({
     `ادخل حسابك في بنانتو ثم اكتب الكود في «لديك كود جائزة؟» هنا:\n${origin}/banana`;
 
   if (!drawn) {
+    const canDraw =
+      !instagram && stats.tickets > 0 && (contest.status === "open" || contest.status === "closed");
     return (
-      <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
-        <p className="text-[13px] leading-relaxed text-foreground">
-          {instagram
-            ? "يُسحب الفائز من تعليقات المنشور: اجلب التعليقات أو الصقها في تبويب «إنستغرام»، راجع الشروط، ثم اسحب من هناك."
-            : `السحب يختار ${contest.settings.winnersCount} فائز و${contest.settings.alternatesCount} احتياط عشوائياً من ${stats.tickets} تذكرة. السحب نهائي ولا يُعاد — الاحتياط هو البديل لأي فائز يُستبعد.`}
-        </p>
-        {contest.settings.autoDraw && contest.settings.endsAt ? (
-          <p className="text-[12px] text-muted-foreground">
-            سيُسحب تلقائياً عند الانتهاء:{" "}
-            <span dir="ltr">{new Date(contest.settings.endsAt).toLocaleString("en-GB")}</span>
+      <Panel>
+        <div className="space-y-4">
+          <p className="text-[14.5px] leading-relaxed">
+            {instagram
+              ? "يُسحب الفائز من تعليقات المنشور: اجلب التعليقات أو الصقها في تبويب «إنستغرام»، راجع الشروط، ثم اسحب من هناك."
+              : `يختار السحب ${formatCount(contest.settings.winnersCount)} فائز و${formatCount(
+                  contest.settings.alternatesCount,
+                )} احتياط عشوائياً من ${formatCount(stats.tickets)} تذكرة. السحب نهائي ولا يُعاد — الاحتياط هو البديل لأي فائز يُستبعد.`}
           </p>
-        ) : null}
-        {!instagram ? (
-          <button
-            type="button"
-            disabled={
-              draw.isPending ||
-              !stats.tickets ||
-              (contest.status !== "open" && contest.status !== "closed")
-            }
-            onClick={() => {
-              if (window.confirm("السحب نهائي: سيُغلق الدخول ويُختار الفائزون الآن. متابعة؟"))
-                draw.mutate();
-            }}
-            className="flex min-h-11 items-center gap-2 rounded-xl bg-foreground px-5 text-sm font-black text-background disabled:opacity-50"
-          >
-            {draw.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Dices className="h-4 w-4" />
-            )}
-            اسحب الآن
-          </button>
-        ) : null}
-      </div>
+          {contest.settings.autoDraw && contest.settings.endsAt ? (
+            <p className="text-[13.5px] text-muted-foreground">
+              يُسحب تلقائياً عند الانتهاء: {formatWhen(contest.settings.endsAt)}
+            </p>
+          ) : null}
+          {!instagram ? (
+            <Button
+              variant="primary"
+              icon={Dices}
+              loading={draw.isPending}
+              disabled={!canDraw}
+              onClick={async () => {
+                const ok = await ask({
+                  title: "اسحب الفائزين الآن؟",
+                  description: "السحب نهائي: يُغلق الدخول ويُختار الفائزون الآن، ولا يُعاد.",
+                  confirmLabel: "اسحب الآن",
+                  tone: "default",
+                });
+                if (ok) draw.mutate();
+              }}
+            >
+              اسحب الآن
+            </Button>
+          ) : null}
+          {!instagram && !canDraw && contest.status !== "draft" && stats.tickets === 0 ? (
+            <p className="text-[13px] text-muted-foreground">لا تذاكر بعد، فلا سحب.</p>
+          ) : null}
+          {contest.status === "draft" ? (
+            <p className="text-[13px] text-muted-foreground">انشر المسابقة أولاً.</p>
+          ) : null}
+        </div>
+        {dialog}
+      </Panel>
     );
   }
 
   return (
-    <div className="space-y-3">
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-        <table className="w-full min-w-[680px] text-right text-[12px]">
-          <thead className="border-b border-border bg-muted/40 text-muted-foreground">
-            <tr>
-              <th className="px-3 py-2">الترتيب</th>
-              <th className="px-3 py-2">الفائز</th>
-              <th className="px-3 py-2">{instagram ? "التعليق" : "التذكرة"}</th>
-              <th className="px-3 py-2">الحالة</th>
-              <th className="px-3 py-2" />
-            </tr>
-          </thead>
-          <tbody>
-            {winners.map((winner) => {
-              const status = STATUS[winner.status];
-              return (
-                <tr key={winner.id} className="border-b border-border/50 align-top">
-                  <td className="px-3 py-2 font-black tabular-nums">
-                    {winner.position}
-                    {winner.alternate ? (
-                      <span className="ms-1 text-[10px] text-muted-foreground">(احتياط)</span>
-                    ) : null}
-                  </td>
-                  <td className="px-3 py-2">
-                    {winner.source === "instagram" ? (
-                      <a
-                        href={`https://instagram.com/${winner.instagramUsername}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-bold text-primary"
-                        dir="ltr"
-                      >
-                        @{winner.instagramUsername}
-                      </a>
-                    ) : (
-                      <span className="font-bold">{winner.name}</span>
-                    )}
-                    {winner.claimCode ? (
-                      <div className="mt-1 flex items-center gap-1.5">
-                        <span className="font-mono text-[11px] font-black" dir="ltr">
-                          {winner.claimCode}
-                        </span>
-                        {winner.claimedBy ? (
-                          <span className="text-[10px] text-leaf">استُلمت</span>
-                        ) : winner.status === "confirmed" ? (
-                          <button
-                            type="button"
-                            onClick={() => void copy(dm(winner), "نُسخت رسالة الفائز")}
-                            className="inline-flex items-center gap-1 rounded-md border border-border px-1.5 py-0.5 text-[10px] font-bold"
-                          >
-                            <Copy className="h-3 w-3" /> رسالة
-                          </button>
-                        ) : null}
-                      </div>
-                    ) : null}
-                  </td>
-                  <td className="max-w-[260px] px-3 py-2 text-muted-foreground">
-                    {winner.source === "instagram" ? (
-                      <span dir="auto" className="line-clamp-3">
-                        {winner.comment}
-                      </span>
-                    ) : (
-                      <span dir="ltr" className="tabular-nums">
-                        #{winner.entryNo}
-                      </span>
-                    )}
-                    {winner.note ? (
-                      <p className="mt-1 text-[11px] text-rind">{winner.note}</p>
-                    ) : null}
-                  </td>
-                  <td className="px-3 py-2">
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-black ${status.tone}`}
-                    >
-                      {status.label}
-                    </span>
-                  </td>
-                  <td className="space-x-1.5 px-3 py-2 whitespace-nowrap">
-                    {winner.status === "pending" ? (
-                      <button
-                        type="button"
-                        disabled={confirm.isPending}
-                        onClick={() => confirm.mutate(winner.id)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-leaf/15 px-2 py-1 text-[11px] font-bold text-leaf"
-                      >
-                        <CheckCircle2 className="h-3 w-3" /> تأكيد
-                      </button>
-                    ) : null}
-                    {winner.status !== "disqualified" ? (
-                      <button
-                        type="button"
-                        disabled={disqualify.isPending}
-                        onClick={() => {
-                          const reason = window.prompt(
-                            "سبب الاستبعاد؟ (سيُرقّى الاحتياط التالي تلقائياً)",
-                            "لم يطبّق الشروط",
-                          );
-                          if (reason === null) return;
-                          disqualify.mutate({ winnerId: winner.id, reason });
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-rind/40 px-2 py-1 text-[11px] font-bold text-rind"
-                      >
-                        <UserX className="h-3 w-3" /> استبعاد
-                      </button>
-                    ) : null}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+    <div className="space-y-6">
+      <DataList<AdminContestWinner>
+        label="الفائزون والاحتياط"
+        rows={winners}
+        rowKey={(w) => w.id}
+        onRowClick={(w) => setOpenId(w.id)}
+        activeKey={openId}
+        empty={<EmptyState title="لا فائزين" compact />}
+        columns={[
+          {
+            key: "position",
+            header: "الترتيب",
+            numeric: true,
+            width: "88px",
+            cell: (w) => (
+              <span className="adm-num font-bold">
+                {w.position}
+                {w.alternate ? (
+                  <span className="ms-1 text-[12px] font-normal text-muted-foreground">احتياط</span>
+                ) : null}
+              </span>
+            ),
+          },
+          {
+            key: "winner",
+            header: "الفائز",
+            cell: (w) => (
+              <span className="block min-w-0">
+                <span className="block truncate font-semibold" dir={w.source === "instagram" ? "ltr" : undefined}>
+                  {winnerName(w)}
+                </span>
+                {w.claimCode ? (
+                  <span className="block font-mono text-[12px] text-muted-foreground" dir="ltr">
+                    {w.claimCode}
+                    {w.claimedBy ? " · استُلمت" : ""}
+                  </span>
+                ) : null}
+              </span>
+            ),
+          },
+          {
+            key: "entry",
+            header: instagram ? "التعليق" : "التذكرة",
+            hideBelow: "lg",
+            cell: (w) =>
+              w.source === "instagram" ? (
+                <span className="line-clamp-2 text-muted-foreground" dir="auto">
+                  {w.comment}
+                </span>
+              ) : (
+                <span className="adm-num text-muted-foreground" dir="ltr">
+                  #{w.entryNo}
+                </span>
+              ),
+          },
+          {
+            key: "status",
+            header: "الحالة",
+            cell: (w) => (
+              <StatusBadge tone={STATUS[w.status].tone} dot>
+                {STATUS[w.status].label}
+              </StatusBadge>
+            ),
+          },
+        ]}
+        card={(w) => ({
+          leading: (
+            <span className="adm-num grid h-9 w-9 place-items-center rounded-full bg-muted text-[14px] font-bold">
+              {w.position}
+            </span>
+          ),
+          title: <span dir={w.source === "instagram" ? "ltr" : undefined}>{winnerName(w)}</span>,
+          subtitle:
+            w.source === "instagram"
+              ? w.comment ?? ""
+              : `تذكرة #${w.entryNo ?? "—"}${w.alternate ? " · احتياط" : ""}`,
+          meta: w.claimCode ? `${w.claimCode}${w.claimedBy ? " · استُلمت" : ""}` : undefined,
+          badge: <StatusBadge tone={STATUS[w.status].tone}>{STATUS[w.status].label}</StatusBadge>,
+        })}
+      />
 
       {contest.proof ? (
-        <div className="rounded-2xl border border-border bg-card p-3 text-[12px]">
-          <p className="mb-1.5 flex items-center gap-1.5 font-black">
-            <ShieldCheck className="h-4 w-4 text-leaf" /> إثبات السحب (منشور للأعضاء)
-          </p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-muted-foreground" dir="ltr">
-            <dt>tickets</dt>
-            <dd className="tabular-nums">{contest.proof.poolSize}</dd>
-            <dt>seed</dt>
-            <dd className="break-all font-mono">{contest.proof.seed}</dd>
-            <dt>pool</dt>
-            <dd className="break-all font-mono">{contest.proof.poolDigest}</dd>
-            <dt>drawn</dt>
-            <dd>{new Date(contest.proof.drawnAt).toLocaleString("en-GB")}</dd>
-          </dl>
-        </div>
+        <Panel title="إثبات السحب" description="منشور للأعضاء ليتحققوا من عدالة السحب.">
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="mt-2.5 h-5 w-5 shrink-0 text-[var(--adm-success)]" aria-hidden="true" />
+            <KeyValue
+              className="min-w-0 flex-1"
+              items={[
+                { label: "التذاكر", value: formatCount(contest.proof.poolSize), ltr: true },
+                { label: "seed", value: contest.proof.seed, ltr: true, copy: contest.proof.seed },
+                {
+                  label: "pool",
+                  value: contest.proof.poolDigest,
+                  ltr: true,
+                  copy: contest.proof.poolDigest,
+                },
+                { label: "وقت السحب", value: formatWhen(contest.proof.drawnAt) },
+              ]}
+            />
+          </div>
+        </Panel>
       ) : null}
+
+      <Sheet
+        open={open !== null}
+        onOpenChange={(next) => (next ? null : setOpenId(null))}
+        title={open ? `${open.alternate ? "احتياط" : "فائز"} رقم ${open.position}` : ""}
+        footer={
+          open && open.status === "pending" ? (
+            <>
+              <Button variant="dangerQuiet" icon={UserX} onClick={() => setSetAside(open)}>
+                استبعاد
+              </Button>
+              <Button
+                variant="primary"
+                block
+                icon={CheckCircle2}
+                loading={confirm.isPending}
+                onClick={() => confirm.mutate(open.id)}
+              >
+                تأكيد الفائز
+              </Button>
+            </>
+          ) : open && open.status !== "disqualified" ? (
+            <Button variant="dangerQuiet" block icon={UserX} onClick={() => setSetAside(open)}>
+              استبعاد
+            </Button>
+          ) : undefined
+        }
+      >
+        {open ? (
+          <SheetSection title="الفائز">
+            <StatusBadge tone={STATUS[open.status].tone} dot>
+              {STATUS[open.status].label}
+            </StatusBadge>
+            <KeyValue
+              items={[
+                open.source === "instagram"
+                  ? {
+                      label: "الحساب",
+                      value: (
+                        <a
+                          href={`https://instagram.com/${open.instagramUsername}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-2"
+                          dir="ltr"
+                        >
+                          @{open.instagramUsername}
+                        </a>
+                      ),
+                    }
+                  : { label: "العضو", value: open.name ?? "—" },
+                open.source === "instagram"
+                  ? { label: "التعليق", value: <span dir="auto">{open.comment}</span> }
+                  : { label: "التذكرة", value: `#${open.entryNo ?? "—"}`, ltr: true },
+                ...(open.claimCode
+                  ? [
+                      {
+                        label: "كود الجائزة",
+                        value: open.claimCode,
+                        ltr: true,
+                        copy: open.claimCode,
+                        hint: open.claimedBy ? `استُلمت ${formatWhen(open.claimedAt)}` : "لم تُستلم بعد",
+                      },
+                    ]
+                  : []),
+                ...(open.note ? [{ label: "ملاحظة", value: open.note }] : []),
+              ]}
+            />
+            {open.claimCode && !open.claimedBy && open.status === "confirmed" ? (
+              <Button icon={Copy} onClick={() => void copyText(dm(open), "نُسخت رسالة الفائز")}>
+                نسخ رسالة للفائز
+              </Button>
+            ) : null}
+          </SheetSection>
+        ) : null}
+      </Sheet>
+
+      <ReasonDialog
+        open={setAside !== null}
+        onOpenChange={(next) => (next ? null : setSetAside(null))}
+        title={setAside ? `استبعاد ${winnerName(setAside)}؟` : ""}
+        description="يُرقّى الاحتياط التالي تلقائياً. لا يُعاد السحب."
+        initialReason="لم يطبّق الشروط"
+        confirmLabel="استبعاد"
+        busy={disqualify.isPending}
+        onConfirm={(reason) =>
+          setAside && disqualify.mutate({ winnerId: setAside.id, reason })
+        }
+      />
+      {dialog}
     </div>
   );
 }

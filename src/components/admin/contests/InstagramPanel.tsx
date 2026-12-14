@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { CloudDownload, Dices, Eye, Loader2, RotateCcw, Upload } from "lucide-react";
+import { CloudDownload, Dices, Eye, RotateCcw, Upload } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -7,6 +7,20 @@ import { adminApi } from "@/lib/api";
 import type { AdminContestDetail, InstagramPreview } from "@/lib/contests.admin";
 import { IG_REJECTION_LABELS, type IgFilters, type IgRejection } from "@/lib/instagramComments";
 
+import {
+  Button,
+  Count,
+  Field,
+  formatCount,
+  Panel,
+  StatRow,
+  StatTile,
+  Switch,
+  TextArea,
+  useConfirm,
+} from "../kit";
+import { Note } from "../marketing/parts";
+import { formatWhen } from "../marketing/time";
 import IgFiltersFields from "./IgFiltersFields";
 
 /**
@@ -15,7 +29,7 @@ import IgFiltersFields from "./IgFiltersFields";
  * Three steps on one screen: bring the post's comments in (fetched from the
  * shop's connected account, or pasted from an export), see what the rules do
  * to them, then draw. The rules used are saved with the contest, and the draw
- * is published with its seed, like every other draw.
+ * is the server's, published with its seed like every other draw.
  */
 export default function InstagramPanel({
   detail,
@@ -25,9 +39,11 @@ export default function InstagramPanel({
   onChanged: () => void;
 }) {
   const contest = detail.contest;
+  const { confirm, dialog } = useConfirm();
   const [filters, setFilters] = useState<IgFilters>(contest.settings.igFilters);
   const [raw, setRaw] = useState("");
   const [replace, setReplace] = useState(false);
+  const [pasteOpen, setPasteOpen] = useState(!detail.instagram.configured);
   const [preview, setPreview] = useState<InstagramPreview | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
   const drawn = contest.status === "drawn";
@@ -46,7 +62,7 @@ export default function InstagramPanel({
           restart: restart && first,
         });
         first = false;
-        setProgress(`جُلب ${page.total.toLocaleString("en-US")} تعليق…`);
+        setProgress(`جُلب ${formatCount(page.total)} تعليق…`);
         if (page.complete) return page;
       }
       return null;
@@ -108,147 +124,138 @@ export default function InstagramPanel({
   });
 
   return (
-    <div className="space-y-4">
-      <section className="space-y-3 rounded-2xl border border-border bg-card p-4">
-        <h3 className="text-[14px] font-black">١. التعليقات</h3>
-        <p className="text-[12.5px] text-muted-foreground">
-          المحفوظ الآن:{" "}
-          <b className="tabular-nums text-foreground">
-            {detail.instagram.comments.toLocaleString("en-US")}
-          </b>{" "}
-          تعليق
-          {detail.instagram.fetchedAt ? (
-            <>
-              {" "}
-              · آخر جلب{" "}
-              <span dir="ltr">{new Date(detail.instagram.fetchedAt).toLocaleString("en-GB")}</span>
-              {detail.instagram.complete ? " (مكتمل)" : " (غير مكتمل)"}
-            </>
-          ) : null}
-        </p>
-
-        {detail.instagram.configured ? (
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              disabled={fetchAll.isPending || drawn || !contest.settings.instagramUrl}
-              onClick={() => fetchAll.mutate(false)}
-              className="flex min-h-10 items-center gap-1.5 rounded-xl bg-foreground px-4 text-sm font-black text-background disabled:opacity-50"
-            >
-              {fetchAll.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <CloudDownload className="h-4 w-4" />
-              )}
-              جلب التعليقات من المنشور
-            </button>
-            <button
-              type="button"
-              disabled={fetchAll.isPending || drawn}
-              onClick={() => {
-                if (window.confirm("حذف التعليقات المحفوظة والجلب من جديد؟")) fetchAll.mutate(true);
-              }}
-              className="flex min-h-10 items-center gap-1.5 rounded-xl border border-border px-3 text-sm font-bold disabled:opacity-50"
-            >
-              <RotateCcw className="h-4 w-4" /> من جديد
-            </button>
-            {progress ? (
-              <span className="self-center text-[12px] text-muted-foreground">{progress}</span>
-            ) : null}
-          </div>
-        ) : (
-          <div className="rounded-xl bg-muted/60 p-3 text-[12px] leading-relaxed">
-            <p className="font-bold">حساب إنستغرام غير مربوط بالمتجر — الصق التعليقات أدناه.</p>
-            <p className="mt-1 text-muted-foreground">
-              للجلب التلقائي: أضف في إعدادات Cloudflare السرّ{" "}
-              <code dir="ltr">INSTAGRAM_ACCESS_TOKEN</code> لحساب المتجر الاحترافي بصلاحيتي{" "}
-              <code dir="ltr">instagram_business_basic</code> و
+    <div className="space-y-6">
+      <Panel
+        title="١. التعليقات"
+        description={
+          <>
+            المحفوظ الآن: <Count value={detail.instagram.comments} /> تعليق
+            {detail.instagram.fetchedAt
+              ? ` · آخر جلب ${formatWhen(detail.instagram.fetchedAt)}${
+                  detail.instagram.complete ? " (مكتمل)" : " (غير مكتمل)"
+                }`
+              : ""}
+          </>
+        }
+      >
+        <div className="space-y-4">
+          {detail.instagram.configured ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                icon={CloudDownload}
+                loading={fetchAll.isPending}
+                disabled={drawn || !contest.settings.instagramUrl}
+                onClick={() => fetchAll.mutate(false)}
+              >
+                جلب التعليقات من المنشور
+              </Button>
+              <Button
+                variant="ghost"
+                icon={RotateCcw}
+                disabled={fetchAll.isPending || drawn}
+                onClick={async () => {
+                  const ok = await confirm({
+                    title: "حذف التعليقات المحفوظة والجلب من جديد؟",
+                    description: "تُحذف التعليقات المحفوظة ثم تُجلب كلها مرة أخرى.",
+                    confirmLabel: "من جديد",
+                  });
+                  if (ok) fetchAll.mutate(true);
+                }}
+              >
+                من جديد
+              </Button>
+              {progress ? (
+                <span className="text-[13px] text-muted-foreground" aria-live="polite">
+                  {progress}
+                </span>
+              ) : null}
+              {!contest.settings.instagramUrl ? (
+                <p className="w-full text-[13px] text-muted-foreground">
+                  أضف رابط المنشور في الإعدادات أولاً.
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <Note>
+              حساب إنستغرام غير مربوط بالمتجر، فالصق التعليقات أدناه. للجلب التلقائي: أضف في
+              إعدادات Cloudflare السرّ <code dir="ltr">INSTAGRAM_ACCESS_TOKEN</code> لحساب المتجر
+              الاحترافي بصلاحيتي <code dir="ltr">instagram_business_basic</code> و
               <code dir="ltr">instagram_business_manage_comments</code>.
-            </p>
-          </div>
-        )}
+            </Note>
+          )}
 
-        <details className="rounded-xl border border-border bg-background p-3">
-          <summary className="cursor-pointer text-[13px] font-black">لصق التعليقات يدوياً</summary>
-          <p className="mt-2 text-[11.5px] text-muted-foreground">
-            سطر لكل تعليق بصيغة «الحساب: النص»، أو CSV فيه عمودا username و text، أو JSON من أداة
-            تصدير.
+          {pasteOpen ? (
+            <div className="space-y-3 rounded-lg border border-border p-3">
+              <Field
+                label="لصق التعليقات يدوياً"
+                hint="سطر لكل تعليق بصيغة «الحساب: النص»، أو CSV فيه username و text، أو JSON من أداة تصدير."
+              >
+                <TextArea
+                  value={raw}
+                  onChange={(event) => setRaw(event.target.value)}
+                  rows={6}
+                  dir="auto"
+                  className="font-mono text-[13px]"
+                  placeholder={"ali_gamer: @friend1 @friend2 أتمنى الفوز\nsara.k: @x @y"}
+                />
+              </Field>
+              <Field label="استبدل المحفوظ" inline hint="عند الإيقاف تُضاف إلى ما سبق.">
+                <Switch checked={replace} onChange={setReplace} />
+              </Field>
+              <Button
+                icon={Upload}
+                loading={paste.isPending}
+                disabled={!raw.trim() || drawn}
+                onClick={() => paste.mutate()}
+              >
+                إضافة التعليقات
+              </Button>
+            </div>
+          ) : (
+            <Button variant="ghost" size="sm" onClick={() => setPasteOpen(true)}>
+              لصق التعليقات يدوياً
+            </Button>
+          )}
+        </div>
+      </Panel>
+
+      <Panel title="٢. الشروط" description="تُحفظ مع المسابقة عند السحب.">
+        <div className="space-y-4">
+          <IgFiltersFields key={contest.id} value={filters} onChange={setFilters} />
+          <Button icon={Eye} loading={look.isPending} onClick={() => look.mutate()}>
+            معاينة النتيجة
+          </Button>
+          {preview ? <PreviewView preview={preview} /> : null}
+        </div>
+      </Panel>
+
+      <Panel title="٣. السحب">
+        <div className="space-y-4">
+          <p className="text-[14px] text-muted-foreground">
+            {formatCount(contest.settings.winnersCount)} فائز و
+            {formatCount(contest.settings.alternatesCount)} احتياط، بحساب واحد لكل فائز. السحب
+            نهائي.
           </p>
-          <textarea
-            value={raw}
-            onChange={(event) => setRaw(event.target.value)}
-            rows={6}
-            dir="auto"
-            placeholder={"ali_gamer: @friend1 @friend2 أتمنى الفوز\nsara.k: @x @y 🔥"}
-            className="mt-2 w-full rounded-xl border border-border bg-background px-3 py-2 font-mono text-[12px] outline-none"
-          />
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-1.5 text-[12px] font-bold">
-              <input
-                type="checkbox"
-                checked={replace}
-                onChange={(e) => setReplace(e.target.checked)}
-              />
-              استبدل المحفوظ
-            </label>
-            <button
-              type="button"
-              disabled={paste.isPending || !raw.trim() || drawn}
-              onClick={() => paste.mutate()}
-              className="flex min-h-10 items-center gap-1.5 rounded-xl bg-foreground px-4 text-sm font-black text-background disabled:opacity-50"
-            >
-              {paste.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Upload className="h-4 w-4" />
-              )}
-              إضافة التعليقات
-            </button>
-          </div>
-        </details>
-      </section>
-
-      <section className="space-y-3 rounded-2xl border border-border bg-card p-4">
-        <h3 className="text-[14px] font-black">٢. الشروط</h3>
-        <IgFiltersFields key={contest.id} value={filters} onChange={setFilters} />
-        <button
-          type="button"
-          disabled={look.isPending}
-          onClick={() => look.mutate()}
-          className="flex min-h-10 items-center gap-1.5 rounded-xl border border-border px-4 text-sm font-bold disabled:opacity-50"
-        >
-          {look.isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Eye className="h-4 w-4" />
-          )}
-          معاينة النتيجة
-        </button>
-        {preview ? <PreviewView preview={preview} /> : null}
-      </section>
-
-      <section className="space-y-2 rounded-2xl border border-border bg-card p-4">
-        <h3 className="text-[14px] font-black">٣. السحب</h3>
-        <p className="text-[12.5px] text-muted-foreground">
-          {contest.settings.winnersCount} فائز و{contest.settings.alternatesCount} احتياط، بحساب
-          واحد لكل فائز. تُحفظ الشروط مع المسابقة، والسحب نهائي.
-        </p>
-        <button
-          type="button"
-          disabled={draw.isPending || drawn || !detail.instagram.comments}
-          onClick={() => {
-            if (window.confirm("السحب نهائي ولا يُعاد. اسحب الآن بهذه الشروط؟")) draw.mutate();
-          }}
-          className="flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] px-5 text-sm font-black text-white disabled:opacity-50"
-        >
-          {draw.isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Dices className="h-4 w-4" />
-          )}
-          {drawn ? "تم السحب" : "اسحب الفائزين من التعليقات"}
-        </button>
-      </section>
+          <Button
+            variant="primary"
+            icon={Dices}
+            loading={draw.isPending}
+            disabled={drawn || !detail.instagram.comments}
+            onClick={async () => {
+              const ok = await confirm({
+                title: "اسحب الفائزين من التعليقات؟",
+                description: "السحب نهائي ولا يُعاد. تُستعمل الشروط المعروضة أعلاه.",
+                confirmLabel: "اسحب الآن",
+                tone: "default",
+              });
+              if (ok) draw.mutate();
+            }}
+          >
+            {drawn ? "تم السحب" : "اسحب الفائزين"}
+          </Button>
+        </div>
+      </Panel>
+      {dialog}
     </div>
   );
 }
@@ -256,15 +263,19 @@ export default function InstagramPanel({
 function PreviewView({ preview }: { preview: InstagramPreview }) {
   const { stats } = preview;
   return (
-    <div className="space-y-2 rounded-xl bg-background p-3">
-      <div className="grid grid-cols-2 gap-2 text-[12px] sm:grid-cols-4">
-        <Pill label="تعليقات" value={stats.comments} />
-        <Pill label="حسابات" value={stats.accounts} />
-        <Pill label="حسابات مطابقة" value={stats.qualifiedAccounts} strong />
-        <Pill label="مكرر حُذف" value={stats.duplicatesDropped} />
-      </div>
+    <div className="space-y-3">
+      <StatRow columns={4}>
+        <StatTile label="تعليقات" value={<Count value={stats.comments} />} />
+        <StatTile label="حسابات" value={<Count value={stats.accounts} />} />
+        <StatTile
+          label="حسابات مطابقة"
+          value={<Count value={stats.qualifiedAccounts} />}
+          tone="success"
+        />
+        <StatTile label="مكرر حُذف" value={<Count value={stats.duplicatesDropped} />} />
+      </StatRow>
       {Object.keys(stats.rejected).length ? (
-        <p className="text-[11.5px] text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           استُبعد:{" "}
           {Object.entries(stats.rejected)
             .map(([reason, n]) => `${IG_REJECTION_LABELS[reason as IgRejection] ?? reason} ${n}`)
@@ -272,10 +283,10 @@ function PreviewView({ preview }: { preview: InstagramPreview }) {
         </p>
       ) : null}
       {preview.sample.length ? (
-        <ul className="max-h-56 space-y-1 overflow-y-auto text-[12px]">
+        <ul className="max-h-64 divide-y divide-border overflow-y-auto rounded-lg border border-border text-[13.5px]">
           {preview.sample.map((entrant) => (
-            <li key={entrant.username} className="flex gap-2 rounded-lg bg-card px-2 py-1">
-              <span className="shrink-0 font-bold" dir="ltr">
+            <li key={entrant.username} className="flex min-h-11 items-center gap-2 px-3">
+              <span className="shrink-0 font-semibold" dir="ltr">
                 @{entrant.username}
               </span>
               <span className="min-w-0 truncate text-muted-foreground" dir="auto">
@@ -285,27 +296,6 @@ function PreviewView({ preview }: { preview: InstagramPreview }) {
           ))}
         </ul>
       ) : null}
-    </div>
-  );
-}
-
-function Pill({
-  label,
-  value,
-  strong = false,
-}: {
-  label: string;
-  value: number;
-  strong?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-lg border p-2 ${strong ? "border-leaf/40 bg-leaf/10" : "border-border"}`}
-    >
-      <p className="text-[10.5px] font-bold text-muted-foreground">{label}</p>
-      <p className="text-[15px] font-black tabular-nums" dir="ltr">
-        {value.toLocaleString("en-US")}
-      </p>
     </div>
   );
 }

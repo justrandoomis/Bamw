@@ -1,23 +1,39 @@
 import { useMutation } from "@tanstack/react-query";
-import { Ban, Copy, Loader2, Plus, Trash2 } from "lucide-react";
+import { Ban, Copy, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { adminApi } from "@/lib/api";
-import type { AdminContestDetail } from "@/lib/contests.admin";
 import { ENTRY_METHOD_LABELS } from "@/lib/contests";
+import type {
+  AdminContestDetail,
+  AdminContestEntry,
+  AdminContestTicket,
+} from "@/lib/contests.admin";
+import { adminApi } from "@/lib/api";
 
-const copy = async (text: string, done = "تم النسخ") => {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast.success(done);
-  } catch {
-    toast.error("تعذّر النسخ");
-  }
-};
+import {
+  Button,
+  Count,
+  DataList,
+  EmptyState,
+  Field,
+  formatCount,
+  KeyValue,
+  Panel,
+  Sheet,
+  StatRow,
+  StatTile,
+  StatusBadge,
+  TextInput,
+  useConfirm,
+  type Tone,
+} from "../kit";
+import { copyText } from "../marketing/copy";
+import { CopyButton, Note, ReasonDialog, SheetSection } from "../marketing/parts";
+import { formatWhen } from "../marketing/time";
 
-const when = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short" }) : "—";
+const entryDetail = (entry: AdminContestEntry) =>
+  entry.ticketCode ?? (entry.bananas ? `${formatCount(entry.bananas)} موزة` : "");
 
 /** Who has entered, ticket by ticket, and the admin's hand on it. */
 export function EntriesPanel({
@@ -27,100 +43,173 @@ export function EntriesPanel({
   detail: AdminContestDetail;
   onChanged: () => void;
 }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<AdminContestEntry | null>(null);
   const remove = useMutation({
     mutationFn: (input: { entryId: string; reason: string }) =>
       adminApi.contestAction({ action: "remove_entry", ...input }),
     onSuccess: () => {
       toast.success("استُبعدت التذكرة");
+      setRemoving(null);
+      setOpenId(null);
       onChanged();
     },
     onError: (error: Error) => toast.error(error.message),
   });
   const { stats, entries } = detail;
   const drawn = detail.contest.status === "drawn";
+  const open = entries.find((e) => e.id === openId) ?? null;
 
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-6">
-        <Stat label="المشاركون" value={stats.participants} />
-        <Stat label="التذاكر" value={stats.tickets} />
-        {(["free", "bananas", "ticket", "referral"] as const).map((method) => (
-          <Stat
-            key={method}
-            label={ENTRY_METHOD_LABELS[method]}
-            value={stats.byMethod[method] ?? 0}
-          />
-        ))}
-      </div>
-      {!entries.length ? (
-        <p className="rounded-2xl border border-dashed border-border p-6 text-center text-[13px] text-muted-foreground">
-          لا مشاركين بعد.
-        </p>
-      ) : (
-        <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-          <table className="w-full min-w-[640px] text-right text-[12px]">
-            <thead className="border-b border-border bg-muted/40 text-muted-foreground">
-              <tr>
-                <th className="px-3 py-2">#</th>
-                <th className="px-3 py-2">العضو</th>
-                <th className="px-3 py-2">الطريقة</th>
-                <th className="px-3 py-2">التفاصيل</th>
-                <th className="px-3 py-2">الوقت</th>
-                <th className="px-3 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((entry) => (
-                <tr
-                  key={entry.id}
-                  className={`border-b border-border/50 ${entry.removedAt ? "opacity-50 line-through" : ""}`}
-                >
-                  <td className="px-3 py-2 font-black tabular-nums" dir="ltr">
-                    {entry.entryNo}
-                  </td>
-                  <td className="px-3 py-2">
-                    <span className="font-bold">{entry.name}</span>
-                    {entry.username ? (
-                      <span className="ms-1 text-muted-foreground" dir="ltr">
-                        @{entry.username}
-                      </span>
-                    ) : null}
-                  </td>
-                  <td className="px-3 py-2">{ENTRY_METHOD_LABELS[entry.method]}</td>
-                  <td className="px-3 py-2 text-muted-foreground" dir="ltr">
-                    {entry.ticketCode ?? (entry.bananas ? `${entry.bananas} 🍌` : "")}
-                    {entry.removedReason ? ` — ${entry.removedReason}` : ""}
-                  </td>
-                  <td className="px-3 py-2 text-muted-foreground" dir="ltr">
-                    {when(entry.createdAt)}
-                  </td>
-                  <td className="px-3 py-2">
-                    {!entry.removedAt && !drawn ? (
-                      <button
-                        type="button"
-                        disabled={remove.isPending}
-                        onClick={() => {
-                          const reason = window.prompt("سبب استبعاد هذه التذكرة؟", "مخالفة الشروط");
-                          if (reason === null) return;
-                          remove.mutate({ entryId: entry.id, reason });
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-rind/40 px-2 py-1 text-[11px] font-bold text-rind"
-                      >
-                        <Trash2 className="h-3 w-3" /> استبعاد
-                      </button>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+    <div className="space-y-6">
+      <StatRow columns={3}>
+        <StatTile label="المشاركون" value={<Count value={stats.participants} />} />
+        <StatTile label="التذاكر" value={<Count value={stats.tickets} />} />
+        <StatTile
+          label="حسب الطريقة"
+          value={
+            <span className="text-[14px] font-semibold leading-relaxed">
+              {(["free", "bananas", "ticket", "referral"] as const)
+                .filter((m) => stats.byMethod[m])
+                .map((m) => `${ENTRY_METHOD_LABELS[m]} ${formatCount(stats.byMethod[m])}`)
+                .join(" · ") || "—"}
+            </span>
+          }
+        />
+      </StatRow>
+
+      <DataList<AdminContestEntry>
+        label="التذاكر"
+        rows={entries}
+        rowKey={(e) => e.id}
+        onRowClick={(e) => setOpenId(e.id)}
+        activeKey={openId}
+        empty={<EmptyState title="لا مشاركين بعد" compact />}
+        columns={[
+          {
+            key: "no",
+            header: "#",
+            numeric: true,
+            width: "72px",
+            cell: (e) => <span className="adm-num font-bold">{e.entryNo}</span>,
+          },
+          {
+            key: "member",
+            header: "العضو",
+            cell: (e) => (
+              <span className={e.removedAt ? "text-muted-foreground line-through" : undefined}>
+                <span className="font-semibold">{e.name}</span>
+                {e.username ? (
+                  <span className="ms-1 text-muted-foreground" dir="ltr">
+                    @{e.username}
+                  </span>
+                ) : null}
+              </span>
+            ),
+          },
+          { key: "method", header: "الطريقة", cell: (e) => ENTRY_METHOD_LABELS[e.method] },
+          {
+            key: "detail",
+            header: "التفاصيل",
+            hideBelow: "lg",
+            cell: (e) => (
+              <span className="text-muted-foreground" dir="ltr">
+                {entryDetail(e) || "—"}
+              </span>
+            ),
+          },
+          {
+            key: "at",
+            header: "الوقت",
+            hideBelow: "lg",
+            cell: (e) => <span className="text-muted-foreground">{formatWhen(e.createdAt)}</span>,
+          },
+          {
+            key: "state",
+            header: "الحالة",
+            cell: (e) =>
+              e.removedAt ? (
+                <StatusBadge tone="danger">مستبعدة</StatusBadge>
+              ) : (
+                <StatusBadge tone="success">صالحة</StatusBadge>
+              ),
+          },
+        ]}
+        card={(e) => ({
+          leading: (
+            <span className="adm-num grid h-9 min-w-9 place-items-center rounded-full bg-muted px-1.5 text-[13px] font-bold">
+              {e.entryNo}
+            </span>
+          ),
+          title: e.name,
+          subtitle: [ENTRY_METHOD_LABELS[e.method], entryDetail(e)].filter(Boolean).join(" · "),
+          meta: formatWhen(e.createdAt),
+          badge: e.removedAt ? <StatusBadge tone="danger">مستبعدة</StatusBadge> : undefined,
+        })}
+      />
       {entries.length >= 400 ? (
-        <p className="text-[11px] text-muted-foreground">تظهر آخر 400 تذكرة.</p>
+        <p className="text-[13px] text-muted-foreground">تظهر آخر 400 تذكرة.</p>
       ) : null}
+
+      <Sheet
+        open={open !== null}
+        onOpenChange={(next) => (next ? null : setOpenId(null))}
+        title={open ? `تذكرة #${open.entryNo}` : ""}
+        footer={
+          open && !open.removedAt && !drawn ? (
+            <Button variant="dangerQuiet" block icon={Trash2} onClick={() => setRemoving(open)}>
+              استبعاد التذكرة
+            </Button>
+          ) : undefined
+        }
+      >
+        {open ? (
+          <SheetSection title="التذكرة">
+            <KeyValue
+              items={[
+                {
+                  label: "العضو",
+                  value: open.name,
+                  hint: open.username ? <bdi dir="ltr">@{open.username}</bdi> : undefined,
+                },
+                { label: "الطريقة", value: ENTRY_METHOD_LABELS[open.method] },
+                ...(entryDetail(open)
+                  ? [{ label: "التفاصيل", value: entryDetail(open), ltr: true }]
+                  : []),
+                { label: "الوقت", value: formatWhen(open.createdAt) },
+                ...(open.removedAt
+                  ? [
+                      {
+                        label: "استُبعدت",
+                        value: formatWhen(open.removedAt),
+                        hint: open.removedReason ?? undefined,
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+          </SheetSection>
+        ) : null}
+      </Sheet>
+
+      <ReasonDialog
+        open={removing !== null}
+        onOpenChange={(next) => (next ? null : setRemoving(null))}
+        title="استبعاد هذه التذكرة؟"
+        description={removing ? `تذكرة #${removing.entryNo} لـ${removing.name}.` : undefined}
+        initialReason="مخالفة الشروط"
+        confirmLabel="استبعاد"
+        busy={remove.isPending}
+        onConfirm={(reason) => removing && remove.mutate({ entryId: removing.id, reason })}
+      />
     </div>
   );
+}
+
+function ticketState(ticket: AdminContestTicket): { label: string; tone: Tone } {
+  if (ticket.revokedAt) return { label: "ملغى", tone: "danger" };
+  if (ticket.redeemedBy) return { label: "مستخدم", tone: "success" };
+  return { label: "لم يُستخدم", tone: "neutral" };
 }
 
 /** Ticket codes the admin makes and hands to people by hand. */
@@ -131,14 +220,17 @@ export function TicketsPanel({
   detail: AdminContestDetail;
   onChanged: () => void;
 }) {
+  const { confirm, dialog } = useConfirm();
   const [count, setCount] = useState(5);
   const [note, setNote] = useState("");
   const [fresh, setFresh] = useState<string[]>([]);
+  const [openCode, setOpenCode] = useState<string | null>(null);
   const contest = detail.contest;
   const enabled = contest.settings.entryMethods.includes("ticket");
   const link = `${typeof window === "undefined" ? "" : window.location.origin}/banana?contest=${contest.id}`;
   const message = (code: string) =>
     `🎟️ تذكرتك لدخول مسابقة «${contest.settings.title}»: ${code}\nادخل من هنا واكتب الرقم في «لديك تذكرة من الإدارة؟»:\n${link}`;
+  const open = detail.tickets.find((t) => t.code === openCode) ?? null;
 
   const create = useMutation({
     mutationFn: () =>
@@ -159,6 +251,7 @@ export function TicketsPanel({
     mutationFn: (code: string) => adminApi.contestAction({ action: "revoke_ticket", code }),
     onSuccess: () => {
       toast.success("أُلغي الكود");
+      setOpenCode(null);
       onChanged();
     },
     onError: (error: Error) => toast.error(error.message),
@@ -166,156 +259,197 @@ export function TicketsPanel({
 
   if (!enabled) {
     return (
-      <p className="rounded-2xl border border-dashed border-border p-6 text-center text-[13px] text-muted-foreground">
-        فعّل «بتذكرة» في طرق الدخول من الإعدادات لتنشئ تذاكر.
-      </p>
+      <EmptyState
+        title="التذاكر اليدوية غير مفعّلة"
+        description="فعّل «بتذكرة» في طرق الدخول من الإعدادات لتنشئ تذاكر."
+        compact
+      />
     );
   }
 
   return (
-    <div className="space-y-3">
-      <div className="grid gap-2 rounded-2xl border border-border bg-card p-3 sm:grid-cols-[120px_1fr_auto] sm:items-end">
-        <label className="block space-y-1">
-          <span className="text-[12px] font-bold text-muted-foreground">العدد</span>
-          <input
-            type="number"
-            min={1}
-            max={100}
-            value={count}
-            onChange={(event) => setCount(Number(event.target.value) || 1)}
-            className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
-          />
-        </label>
-        <label className="block space-y-1">
-          <span className="text-[12px] font-bold text-muted-foreground">
-            لمن؟ (ملاحظة لك، مثل حساب إنستغرام)
-          </span>
-          <input
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-            placeholder="@username"
-            className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
-          />
-        </label>
-        <button
-          type="button"
-          disabled={create.isPending || detail.contest.status === "drawn"}
-          onClick={() => create.mutate()}
-          className="flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-foreground px-4 text-sm font-black text-background disabled:opacity-50"
-        >
-          {create.isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Plus className="h-4 w-4" />
-          )}
-          إنشاء تذاكر
-        </button>
-      </div>
+    <div className="space-y-6">
+      <Panel title="إنشاء تذاكر" description="كل كود لشخص واحد. انسخ له رسالة جاهزة.">
+        <div className="grid gap-4 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:items-end">
+          <Field label="العدد">
+            <TextInput
+              type="number"
+              inputMode="numeric"
+              dir="ltr"
+              min={1}
+              max={100}
+              value={count}
+              onChange={(event) => setCount(Number(event.target.value) || 1)}
+            />
+          </Field>
+          <Field label="لمن" hint="ملاحظة لك، مثل حساب إنستغرام.">
+            <TextInput
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+              placeholder="@username"
+            />
+          </Field>
+          <Button
+            variant="primary"
+            icon={Plus}
+            loading={create.isPending}
+            disabled={contest.status === "drawn"}
+            onClick={() => create.mutate()}
+            className="sm:mb-[22px]"
+          >
+            إنشاء
+          </Button>
+        </div>
+      </Panel>
 
       {fresh.length ? (
-        <div className="rounded-2xl border border-leaf/40 bg-leaf/5 p-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <p className="text-[13px] font-black">التذاكر الجديدة — سلّم كل كود لشخص واحد</p>
-            <button
-              type="button"
-              onClick={() => void copy(fresh.join("\n"), "نُسخت كل الأكواد")}
-              className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-[11px] font-bold"
-            >
-              <Copy className="h-3 w-3" /> نسخ الكل
-            </button>
-          </div>
-          <ul className="grid gap-1.5 sm:grid-cols-2">
+        <Panel
+          title="التذاكر الجديدة"
+          actions={
+            <Button size="sm" icon={Copy} onClick={() => void copyText(fresh.join("\n"), "نُسخت كل الأكواد")}>
+              نسخ الكل
+            </Button>
+          }
+          flush
+        >
+          <ul className="divide-y divide-border">
             {fresh.map((code) => (
-              <li
-                key={code}
-                className="flex items-center justify-between gap-2 rounded-lg bg-card px-2 py-1.5"
-              >
-                <span className="font-mono text-[13px] font-black tracking-wider" dir="ltr">
+              <li key={code} className="flex min-h-[52px] items-center gap-2 px-4">
+                <span className="min-w-0 flex-1 truncate font-mono text-[15px] font-bold tracking-wider" dir="ltr">
                   {code}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => void copy(message(code), "نُسخت رسالة التذكرة")}
-                  className="text-[11px] font-bold text-primary"
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => void copyText(message(code), "نُسخت رسالة التذكرة")}
                 >
                   نسخ رسالة
-                </button>
+                </Button>
               </li>
             ))}
           </ul>
-        </div>
+        </Panel>
       ) : null}
 
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-        <table className="w-full min-w-[560px] text-right text-[12px]">
-          <thead className="border-b border-border bg-muted/40 text-muted-foreground">
-            <tr>
-              <th className="px-3 py-2">الكود</th>
-              <th className="px-3 py-2">لمن</th>
-              <th className="px-3 py-2">الحالة</th>
-              <th className="px-3 py-2" />
-            </tr>
-          </thead>
-          <tbody>
-            {detail.tickets.map((ticket) => (
-              <tr key={ticket.code} className="border-b border-border/50">
-                <td className="px-3 py-2 font-mono font-black" dir="ltr">
-                  {ticket.code}
-                </td>
-                <td className="px-3 py-2 text-muted-foreground">{ticket.note || "—"}</td>
-                <td className="px-3 py-2">
-                  {ticket.revokedAt ? (
-                    <span className="text-rind">ملغى</span>
-                  ) : ticket.redeemedBy ? (
-                    <span className="text-leaf">مستخدم · {when(ticket.redeemedAt)}</span>
-                  ) : (
-                    <span className="text-muted-foreground">لم يُستخدم</span>
-                  )}
-                </td>
-                <td className="flex gap-1.5 px-3 py-2">
-                  <button
-                    type="button"
-                    onClick={() => void copy(message(ticket.code), "نُسخت رسالة التذكرة")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-bold"
-                  >
-                    <Copy className="h-3 w-3" /> رسالة
-                  </button>
-                  {!ticket.redeemedBy && !ticket.revokedAt ? (
-                    <button
-                      type="button"
-                      disabled={revoke.isPending}
-                      onClick={() => {
-                        if (window.confirm(`إلغاء الكود ${ticket.code}؟`))
-                          revoke.mutate(ticket.code);
-                      }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rind/40 px-2 py-1 text-[11px] font-bold text-rind"
-                    >
-                      <Ban className="h-3 w-3" /> إلغاء
-                    </button>
+      <div className="space-y-2">
+        <DataList<AdminContestTicket>
+          label="كل التذاكر"
+          rows={detail.tickets}
+          rowKey={(t) => t.code}
+          onRowClick={(t) => setOpenCode(t.code)}
+          activeKey={openCode}
+          empty={<EmptyState title="لا تذاكر بعد" compact />}
+          columns={[
+            {
+              key: "code",
+              header: "الكود",
+              cell: (t) => (
+                <span className="flex items-center gap-1">
+                  <b className="truncate font-mono tracking-wide" dir="ltr">
+                    {t.code}
+                  </b>
+                  <CopyButton text={message(t.code)} label={`نسخ رسالة ${t.code}`} done="نُسخت رسالة التذكرة" />
+                </span>
+              ),
+            },
+            {
+              key: "note",
+              header: "لمن",
+              cell: (t) => <bdi className="text-muted-foreground">{t.note || "—"}</bdi>,
+            },
+            {
+              key: "state",
+              header: "الحالة",
+              cell: (t) => (
+                <span className="flex flex-wrap items-center gap-2">
+                  <StatusBadge tone={ticketState(t).tone} dot>
+                    {ticketState(t).label}
+                  </StatusBadge>
+                  {t.redeemedAt ? (
+                    <span className="text-[12.5px] text-muted-foreground">
+                      {formatWhen(t.redeemedAt)}
+                    </span>
                   ) : null}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!detail.tickets.length ? (
-          <p className="p-4 text-center text-[12px] text-muted-foreground">لا تذاكر بعد.</p>
-        ) : null}
+                </span>
+              ),
+            },
+          ]}
+          card={(t) => ({
+            title: (
+              <span className="font-mono tracking-wide" dir="ltr">
+                {t.code}
+              </span>
+            ),
+            subtitle: t.note ? <bdi>{t.note}</bdi> : undefined,
+            badge: <StatusBadge tone={ticketState(t).tone}>{ticketState(t).label}</StatusBadge>,
+          })}
+        />
+        <p className="text-[13px] text-muted-foreground">
+          مستخدمة {formatCount(detail.stats.ticketsRedeemed)} من{" "}
+          {formatCount(detail.stats.ticketsCreated)}.
+        </p>
       </div>
-      <p className="text-[11px] text-muted-foreground">
-        مستخدمة {detail.stats.ticketsRedeemed} من {detail.stats.ticketsCreated}.
-      </p>
-    </div>
-  );
-}
 
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-2xl border border-border bg-card p-2.5">
-      <p className="truncate text-[11px] font-bold text-muted-foreground">{label}</p>
-      <p className="text-[16px] font-black tabular-nums" dir="ltr">
-        {value.toLocaleString("en-US")}
-      </p>
+      <Sheet
+        open={open !== null}
+        onOpenChange={(next) => (next ? null : setOpenCode(null))}
+        title={open ? <span dir="ltr">{open.code}</span> : ""}
+        footer={
+          open ? (
+            <>
+              {!open.redeemedBy && !open.revokedAt ? (
+                <Button
+                  variant="dangerQuiet"
+                  icon={Ban}
+                  loading={revoke.isPending}
+                  onClick={async () => {
+                    const ok = await confirm({
+                      title: `إلغاء الكود ${open.code}؟`,
+                      description: "لن يُقبل بعد الآن. لا يمكن التراجع.",
+                      confirmLabel: "إلغاء الكود",
+                    });
+                    if (ok) revoke.mutate(open.code);
+                  }}
+                >
+                  إلغاء الكود
+                </Button>
+              ) : null}
+              <Button
+                block
+                icon={Copy}
+                onClick={() => void copyText(message(open.code), "نُسخت رسالة التذكرة")}
+              >
+                نسخ رسالة
+              </Button>
+            </>
+          ) : undefined
+        }
+      >
+        {open ? (
+          <SheetSection title="التذكرة">
+            <KeyValue
+              items={[
+                { label: "الكود", value: open.code, ltr: true, copy: open.code },
+                { label: "لمن", value: <bdi>{open.note || "—"}</bdi> },
+                {
+                  label: "الحالة",
+                  value: (
+                    <StatusBadge tone={ticketState(open).tone}>{ticketState(open).label}</StatusBadge>
+                  ),
+                  hint: open.redeemedAt
+                    ? formatWhen(open.redeemedAt)
+                    : open.revokedAt
+                      ? formatWhen(open.revokedAt)
+                      : undefined,
+                },
+                { label: "أُنشئت", value: formatWhen(open.createdAt) },
+              ]}
+            />
+            <Note>الرسالة فيها الكود ورابط المسابقة، جاهزة للصقها في إنستغرام أو تلغرام.</Note>
+          </SheetSection>
+        ) : null}
+      </Sheet>
+      {dialog}
     </div>
   );
 }
