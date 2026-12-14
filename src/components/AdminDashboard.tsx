@@ -687,15 +687,14 @@ export default function AdminDashboard() {
         return <DealsManager />;
       case "store_advisor":
         return (
-          <div className="w-full p-2 sm:p-6">
-            <StoreAdvisorSection
-              orders={effectiveOrders}
-              messages={effectiveMessages}
-              products={products}
-              categories={categories}
-              changeTab={openSection}
-            />
-          </div>
+          <StoreAdvisorSection
+            standalone
+            orders={effectiveOrders}
+            messages={effectiveMessages}
+            products={products}
+            categories={categories}
+            changeTab={openSection}
+          />
         );
       case "categories":
         return <CategoriesView categories={categories} setCategories={setCategories} />;
