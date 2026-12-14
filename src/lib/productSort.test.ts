@@ -271,6 +271,25 @@ describe("the server orders the catalogue before it paginates", () => {
     const { resolve } = await import("node:path");
     return readFileSync(resolve(process.cwd(), p), "utf8");
   };
+  /*
+    The dashboard used to be one file; its screens now live in
+    `admin/sections/`, one file each. These checks read all of it together,
+    so a line moving between those files does not change what they assert.
+  */
+  const readAdminUi = async () => {
+    const { readFileSync, readdirSync, statSync } = await import("node:fs");
+    const { resolve, join } = await import("node:path");
+    const files = ["src/components/AdminDashboard.tsx"];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(resolve(process.cwd(), dir)).sort()) {
+        const rel = join(dir, name);
+        if (statSync(resolve(process.cwd(), rel)).isDirectory()) walk(rel);
+        else if (/\.tsx?$/.test(name)) files.push(rel);
+      }
+    };
+    walk("src/components/admin/sections");
+    return files.map((file) => readFileSync(resolve(process.cwd(), file), "utf8")).join("\n");
+  };
 
   it("orders in SQL rather than sorting a slice in JavaScript", async () => {
     const API = await read("src/routes/api/admin/products.ts");
@@ -296,7 +315,7 @@ describe("the server orders the catalogue before it paginates", () => {
   });
 
   it("no longer carries its own comparator in the admin table", async () => {
-    const UI = await read("src/components/AdminDashboard.tsx");
+    const UI = await readAdminUi();
     // One comparator, shared with the server. Two would drift, and the symptom
     // is a row that is in the right place until you edit it.
     expect(UI).toContain("sortProducts(filteredProducts, sort)");
@@ -304,7 +323,7 @@ describe("the server orders the catalogue before it paginates", () => {
   });
 
   it("sends the stored order, and a page, with the request", async () => {
-    const UI = await read("src/components/AdminDashboard.tsx");
+    const UI = await readAdminUi();
     expect(UI).toContain("productSortQuery(sort)");
     // A page, because the endpoint paginates — asking for the catalogue is
     // what made the request time out.

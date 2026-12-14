@@ -242,6 +242,25 @@ describe("the wiring", () => {
     const { resolve } = await import("node:path");
     return readFileSync(resolve(process.cwd(), p), "utf8");
   };
+  /*
+    The dashboard used to be one file; its screens now live in
+    `admin/sections/`, one file each. These checks read all of it together,
+    so a line moving between those files does not change what they assert.
+  */
+  const readAdminUi = async () => {
+    const { readFileSync, readdirSync, statSync } = await import("node:fs");
+    const { resolve, join } = await import("node:path");
+    const files = ["src/components/AdminDashboard.tsx"];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(resolve(process.cwd(), dir)).sort()) {
+        const rel = join(dir, name);
+        if (statSync(resolve(process.cwd(), rel)).isDirectory()) walk(rel);
+        else if (/\.tsx?$/.test(name)) files.push(rel);
+      }
+    };
+    walk("src/components/admin/sections");
+    return files.map((file) => readFileSync(resolve(process.cwd(), file), "utf8")).join("\n");
+  };
 
   it("records a cost snapshot on every order line at checkout", async () => {
     const CHECKOUT = await read("src/lib/orders.server.ts");
@@ -260,7 +279,7 @@ describe("the wiring", () => {
   });
 
   it("no longer values old orders at today's catalogue cost", async () => {
-    const UI = await read("src/components/AdminDashboard.tsx");
+    const UI = await readAdminUi();
     // The old line was `(p?.cost || 0) * item.quantity` against a `products`
     // lookup, applied unconditionally.
     expect(UI).not.toContain("(p?.cost || 0) * item.quantity");
@@ -268,13 +287,13 @@ describe("the wiring", () => {
   });
 
   it("stops booking the courier's delivery fee as revenue", async () => {
-    const UI = await read("src/components/AdminDashboard.tsx");
+    const UI = await readAdminUi();
     expect(UI).not.toContain("sum + o.total");
     expect(UI).not.toContain("(Number(o?.total) || 0)");
   });
 
   it("shows the chain, not just one number", async () => {
-    const UI = await read("src/components/AdminDashboard.tsx");
+    const UI = await readAdminUi();
     for (const field of ["totals.gross", "totals.discount", "totals.net", "totals.cost", "totals.profit"]) {
       expect(UI).toContain(field);
     }
