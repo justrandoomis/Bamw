@@ -1,6 +1,7 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 
 import ChatView from "@/components/ChatView";
+import { useIsPhone, usePhoneFrame } from "@/components/admin/inbox/usePhoneFrame";
 import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/chat")({
@@ -28,10 +29,38 @@ export const Route = createFileRoute("/chat")({
 
 function ChatPage() {
   const navigate = useNavigate();
+  const router = useRouter();
+  const canGoBack = useCanGoBack();
   const search = Route.useSearch();
+  /*
+    On a phone the conversation fills the screen the keyboard leaves.
+
+    `100dvh` and `interactive-widget=resizes-content` do that on Android, but
+    iOS ignores both: the keyboard slides over a full-height page, the reply
+    box goes under it and the page pans to find it. The admin inbox solved the
+    same thing by sizing to the visual viewport, and this is that.
+  */
+  const isPhone = useIsPhone();
+  const phoneFrame = usePhoneFrame(isPhone);
+  /*
+    Back is back: to the product, the order or the page the member came from.
+    It always went home, so a question asked from a product page lost the
+    product. A chat opened directly (a link, a notification) still goes home.
+  */
+  const goBack = () => {
+    if (canGoBack) router.history.back();
+    else void navigate({ to: "/" });
+  };
   return (
-    <main className="h-screen-dynamic w-full overflow-hidden">
-      <ChatView onBack={() => void navigate({ to: "/" })} initialOrderId={search.initialOrderId} />
+    <main
+      className={
+        isPhone
+          ? "fixed inset-x-0 top-0 z-30 w-full overflow-hidden"
+          : "h-screen-dynamic w-full overflow-hidden"
+      }
+      style={phoneFrame}
+    >
+      <ChatView onBack={goBack} initialOrderId={search.initialOrderId} />
     </main>
   );
 }
