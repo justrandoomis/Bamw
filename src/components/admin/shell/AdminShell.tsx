@@ -10,9 +10,11 @@ import "../kit/admin.css";
 import { Button, IconButton } from "../kit/Button";
 import { OverflowMenu } from "../kit/OverflowMenu";
 import { CREATE_EVENT } from "../kit/useCreateIntent";
+import { requestChatSearch } from "../inbox/chatSearchModel";
 
 import {
   ADMIN_NAV,
+  CHAT_SEARCH_ENTRY,
   navEntryFor,
   paletteEntries,
   QUICK_CREATE,
@@ -150,6 +152,7 @@ export function AdminShell({
       return;
     }
     go(picked.tab);
+    if (picked.key === CHAT_SEARCH_ENTRY) requestChatSearch();
   };
 
   const quickCreate = (trigger: ReactNode) => (

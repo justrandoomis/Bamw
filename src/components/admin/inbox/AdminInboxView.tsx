@@ -48,6 +48,8 @@ import { useBackToClose } from "@/components/admin/kit";
 import { useIsPhone, usePhoneFrame } from "./usePhoneFrame";
 import { toast } from "sonner";
 import { normalizeMessage, type NormalizedChatMessage } from "@/lib/message-normalizer";
+import { ChatSearchSheet, type SearchTarget } from "./ChatSearchSheet";
+import { OPEN_CHAT_SEARCH_EVENT, takeChatSearchRequest } from "./chatSearchModel";
 
 const FILTER_KEY = "bn-admin-inbox-filter";
 
@@ -112,6 +114,42 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [isLoadingOlder, setIsLoadingOlder] = useState(false);
+
+  /*
+    The search across every chat, and where a result leads.
+
+    `focus` is a conversation opened from a search result: its messages load
+    around the found one (`around`), the list scrolls to it and flashes it.
+    The conversation may be long closed and outside the inbox's own list, so
+    the thread itself comes back with those messages (`focusThread`).
+    `hasNewer` says the loaded window stops before the conversation's end.
+  */
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchSeed, setSearchSeed] = useState<string | undefined>(undefined);
+  const [focus, setFocus] = useState<{
+    threadId: string;
+    messageId: string | null;
+    nonce: number;
+  } | null>(null);
+  const [focusThread, setFocusThread] = useState<Thread | null>(null);
+  const [hasNewer, setHasNewer] = useState(false);
+  const focusHere = focus && focus.threadId === selectedThreadId ? focus : null;
+  const focusKey = focusHere ? `${focusHere.messageId ?? ""}:${focusHere.nonce}` : null;
+  const focusRef = useRef(focusHere);
+  focusRef.current = focusHere;
+
+  // The command palette's «بحث في كل المحادثات» lands here, before or after this mounts.
+  useEffect(() => {
+    const open = () => {
+      if (takeChatSearchRequest()) {
+        setSearchSeed(undefined);
+        setSearchOpen(true);
+      }
+    };
+    open();
+    window.addEventListener(OPEN_CHAT_SEARCH_EVENT, open);
+    return () => window.removeEventListener(OPEN_CHAT_SEARCH_EVENT, open);
+  }, []);
 
   // Sync initialThreadId changes from parent or URL
   useEffect(() => {
@@ -194,6 +232,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     setLiveMessages([]);
     setHasMore(false);
     setNextCursor(null);
+    setHasNewer(false);
     setIsCustomerTyping(false);
     setIsCustomerOnline(false);
     setCustomerLastReadAt(null);
@@ -208,13 +247,45 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
         abortControllerRef.current.abort();
       }
     };
-  }, [selectedThreadId]);
+    // A new search result in the same conversation reloads around the new message.
+  }, [selectedThreadId, focusKey]);
 
   // 5. Fetch initial messages strictly by selectedThreadId
   const { data: initialMessagesData, isLoading: isMessagesLoading } = useQuery({
-    queryKey: ["thread-messages", selectedThreadId],
+    queryKey: ["thread-messages", selectedThreadId, focusKey],
     queryFn: async () => {
       if (!selectedThreadId) return null;
+      const opened = focusRef.current;
+      if (opened) {
+        /*
+          From a search: the conversation route, which answers for any thread
+          (closed, old, outside the inbox list) with the thread itself, and
+          reads the messages around the one that was found.
+        */
+        try {
+          const params = new URLSearchParams({ threadId: selectedThreadId, surface: "admin" });
+          if (opened.messageId) {
+            params.set("around", opened.messageId);
+            params.set("limit", "50");
+          } else {
+            params.set("limit", "20");
+          }
+          const res = await api.fetch<ThreadMessagesPage & { thread?: Thread }>(
+            `/api/chat?${params.toString()}`,
+          );
+          if (res?.thread) setFocusThread(res.thread);
+          return {
+            messages: (res?.messages || []).map((m) => normalizeMessage(m, selectedThreadId)),
+            hasMore: Boolean(res?.hasMore),
+            nextCursor: res?.nextCursor || null,
+            // The window may stop short of the end; the catch-up below finds out.
+            around: Boolean(opened.messageId),
+          };
+        } catch (err) {
+          console.error("Error opening a searched conversation:", err);
+          return null;
+        }
+      }
       try {
         const res = (await getThreadMessages({
           data: { threadId: selectedThreadId, limit: 20 },
@@ -247,6 +318,11 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       });
     }
   }, [initialMessagesData, selectedThreadId]);
+
+  /* Opened around a search result: is there more after the window? Ask once. */
+  const openedAround = Boolean(
+    initialMessagesData && "around" in initialMessagesData && initialMessagesData.around,
+  );
 
   const handleLoadOlder = async (container: HTMLDivElement | null) => {
     if (!selectedThreadId || !nextCursor || isLoadingOlder) return;
@@ -310,10 +386,18 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       })) as ThreadMessagesPage;
       // The admin moved on to another conversation while this was in flight.
       if (selectedIdRef.current !== threadId) return;
-      if (res?.hasMore) {
+      /*
+        Opened around a search result, the window is in the middle of the
+        conversation: reloading the newest page would throw the admin away
+        from the message they searched for. Append what follows instead, and
+        if there is still more, offer «آخر الرسائل».
+      */
+      const aroundResult = Boolean(focusRef.current);
+      if (res?.hasMore && !aroundResult) {
         void queryClient.invalidateQueries({ queryKey: ["thread-messages", threadId] });
         return;
       }
+      if (aroundResult) setHasNewer(Boolean(res?.hasMore));
       const fresh = (res?.messages || []).map((m) => normalizeMessage(m, threadId));
       if (!fresh.length) return;
       setLiveMessages((prev) => {
@@ -341,6 +425,34 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       catchingUpRef.current = false;
     }
   }, [selectedThreadId, queryClient]);
+
+  useEffect(() => {
+    if (!openedAround || !liveMessages.length) return;
+    void catchUp();
+    // Once per window: liveMessages is read through the ref inside catchUp.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openedAround, focusKey, liveMessages.length > 0]);
+
+  const jumpToLatest = useCallback(() => {
+    setFocus(null);
+    setHasNewer(false);
+  }, []);
+
+  /*
+    A search result: open its conversation at the message. On a phone the
+    conversation takes the screen; the search sheet closes so «back» returns
+    to the list, and the search is one tap away again.
+  */
+  const openSearchResult = useCallback(
+    (target: SearchTarget) => {
+      setSearchOpen(false);
+      setFocus({ threadId: target.threadId, messageId: target.messageId, nonce: Date.now() });
+      setSelectedThreadId(target.threadId);
+      markReadMutation.mutate(target.threadId);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   // 6. Realtime subscription strictly scoped to selectedThreadId
   const { isConnected: isStreamConnected } = useChatRealtime({
@@ -438,6 +550,8 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
 
   const openThread = useCallback(
     (threadId: string | null) => {
+      // Picked from the list: the newest messages, not a search result's place.
+      setFocus(null);
       setSelectedThreadId(threadId);
       if (threadId) {
         setKept({ filter: activeFilterRef.current, id: threadId });
@@ -819,7 +933,9 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     },
   });
 
-  const selectedThread = threads.find((t) => t.id === selectedThreadId) || null;
+  const selectedThread =
+    threads.find((t) => t.id === selectedThreadId) ||
+    (focusThread && focusThread.id === selectedThreadId ? focusThread : null);
   selectedThreadRef.current = selectedThread;
 
   /*
@@ -991,6 +1107,10 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
               soundOn={soundOn}
               onToggleSound={() => setSoundOn(!soundOn)}
               onShowShortcuts={() => setShowShortcuts((open) => !open)}
+              onOpenGlobalSearch={(seed) => {
+                setSearchSeed(seed);
+                setSearchOpen(true);
+              }}
             />
           </div>
 
@@ -1026,6 +1146,10 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
                 isLoadingOlder={isLoadingOlder}
                 onLoadOlder={handleLoadOlder}
                 onBackToList={() => setSelectedThreadId(null)}
+                focusMessageId={focusHere?.messageId ?? null}
+                focusNonce={focusHere?.nonce ?? 0}
+                hasNewer={Boolean(focusHere) && hasNewer}
+                onJumpToLatest={jumpToLatest}
                 onNavigateToOrder={onNavigateToOrder}
                 onRetryMessage={handleRetryMessage}
                 onSendMessage={(payload) => {
@@ -1147,6 +1271,13 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
           </dl>
         </div>
       )}
+
+      <ChatSearchSheet
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        seed={searchSeed}
+        onOpenResult={openSearchResult}
+      />
 
       <ManualCompletionDialog
         isOpen={Boolean(manualCompletion)}

@@ -103,6 +103,13 @@ describe("no statement can outgrow D1's parameter limit", () => {
       "src/lib/purchases.server.ts:ids": "sliced to a constant",
       "src/lib/purchases.server.ts:issueIds": "sliced to a constant",
       "src/lib/purchases.server.ts:lookups": "sliced to a constant",
+      // The admin chat search: ids to look up for one result page (≤ 30
+      // results + 8 conversations) are split into chunks of LOOKUP_CHUNK (40);
+      // a member's conversations/orders are sliced to MAX_SCOPE_IDS (50); the
+      // members a phone/email names are sliced to 5.
+      "src/lib/chat-search/search.server.ts:chunk": "chunked",
+      "src/lib/chat-search/search.server.ts:scoped": "sliced to a constant",
+      "src/lib/chat-search/search.server.ts:memberIds": "sliced to a constant",
     };
 
     const unknown = found.filter((entry) => !(`${entry.file}:${entry.source}` in KNOWN));
