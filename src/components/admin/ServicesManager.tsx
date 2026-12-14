@@ -1,10 +1,12 @@
-import React, { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import ProductRequestsView from "./services/ProductRequestsView";
-import DiscTradesAdminView from "./services/DiscTradesAdminView";
-import TradeLibraryManager from "./services/TradeLibraryManager";
-import ContentSettingsWrapper from "./services/ContentSettingsWrapper";
+import { LifeBuoy } from "lucide-react";
 
+import { EmptyState } from "./kit";
+import ContentSettingsWrapper from "./services/ContentSettingsWrapper";
+import DiscTradesAdminView from "./services/DiscTradesAdminView";
+import ProductRequestsView from "./services/ProductRequestsView";
+import TradeLibraryManager from "./services/TradeLibraryManager";
+
+/** Routes the `services_*` tabs to their screens. */
 export default function ServicesManager({ activeSubMenu }: { activeSubMenu: string }) {
   if (activeSubMenu === "services_requests") {
     return <ProductRequestsView />;
@@ -23,8 +25,10 @@ export default function ServicesManager({ activeSubMenu }: { activeSubMenu: stri
     return <ContentSettingsWrapper type={activeSubMenu} />;
   }
   return (
-    <div className="p-8 text-center text-muted-foreground animate-in fade-in">
-      اختر من القائمة الجانبية لإدارة خدمات وإرشادات المتجر
-    </div>
+    <EmptyState
+      icon={LifeBuoy}
+      title="اختر خدمة"
+      description="اختر من القائمة: الطلبات، المقايضة، أو صفحات المساعدة."
+    />
   );
 }
