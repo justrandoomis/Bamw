@@ -106,7 +106,8 @@ export function articlesFromGuides(
   return (guides ?? [])
     .filter((guide) => guide.title?.trim())
     .map((guide, index) => ({
-      id: `kb_admin_${index}`,
+      // Not `kb_admin_`: an admin article at the same index had the same id.
+      id: `kb_guide_${index}`,
       title: String(guide.title),
       match: [String(guide.title)],
       steps: String(guide.body ?? "")
@@ -129,6 +130,7 @@ export function articlesFromAdmin(
         errorCodes?: string;
         imageUrl?: string;
         escalate?: boolean;
+        status?: string;
       }[]
     | undefined,
 ): KbArticle[] {
@@ -138,18 +140,26 @@ export function articlesFromAdmin(
       .map((part) => part.trim())
       .filter(Boolean);
 
-  return (rows ?? [])
-    .filter((row) => row.title?.trim())
-    .map((row, index) => ({
-      id: row.id?.trim() || `kb_admin_${index}`,
-      title: String(row.title),
-      match: [...split(row.match), String(row.title)],
-      ...(row.ask?.trim() ? { ask: row.ask.trim() } : {}),
-      steps: split(row.steps),
-      ...(split(row.errorCodes).length ? { errorCodes: split(row.errorCodes) } : {}),
-      ...(row.imageUrl?.trim() ? { imageUrl: row.imageUrl.trim() } : {}),
-      ...(row.escalate ? { escalate: true } : {}),
-    }));
+  return (
+    (rows ?? [])
+      /*
+      A disabled article is off, and a mined one waits for an admin: neither
+      may answer a customer. Rows saved before statuses existed have none and
+      stay live.
+    */
+      .filter((row) => row.title?.trim())
+      .filter((row) => row.status !== "disabled" && row.status !== "pending_review")
+      .map((row, index) => ({
+        id: row.id?.trim() || `kb_admin_${index}`,
+        title: String(row.title),
+        match: [...split(row.match), String(row.title)],
+        ...(row.ask?.trim() ? { ask: row.ask.trim() } : {}),
+        steps: split(row.steps),
+        ...(split(row.errorCodes).length ? { errorCodes: split(row.errorCodes) } : {}),
+        ...(row.imageUrl?.trim() ? { imageUrl: row.imageUrl.trim() } : {}),
+        ...(row.escalate ? { escalate: true } : {}),
+      }))
+  );
 }
 
 /** Article registered for a device error code (admin articles win). */
