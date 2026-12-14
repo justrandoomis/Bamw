@@ -165,8 +165,13 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
     />
   );
   if (!start && !end) return input;
+  /*
+    The wrapper takes the field's own direction: the padding (ps/pe) follows
+    the input's `dir`, so the start/end pieces must be placed by the same one,
+    or a `dir="ltr"` price field puts «د.ع» on top of the number.
+  */
   return (
-    <div className="relative">
+    <div className="relative" dir={rest.dir}>
       {start ? (
         <span className="pointer-events-none absolute inset-y-0 start-0 grid w-10 place-items-center text-muted-foreground">
           {start}
