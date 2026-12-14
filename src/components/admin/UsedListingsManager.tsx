@@ -1,21 +1,27 @@
-import React, { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import {
   AlertTriangle,
-  CheckCircle2,
+  Check,
   Clock,
   Eye,
-  Loader2,
-  PauseCircle,
   RefreshCw,
-  Flag,
   Settings2,
   ShieldCheck,
   Tag,
-  XCircle,
 } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { toast } from "sonner";
 
+import {
+  CONDITION_LABEL_AR,
+  GUARANTEE_LABEL_AR,
+  PACKAGING_LABEL_AR,
+  REPORT_REASON_LABEL_AR,
+  RETURNED_BADGE_AR,
+  STATUS_LABEL_AR,
+  USED_TYPE_LABEL_AR,
+  type UsedListingStatus,
+} from "@/lib/used-marketplace";
 import {
   loadUsedReports,
   loadUsedReviewQueue,
@@ -24,16 +30,31 @@ import {
   saveUsedMarketplaceConfig,
   sweepExpiredUsedListings,
 } from "@/lib/used-marketplace.functions";
+
 import {
-  CONDITION_LABEL_AR,
-  GUARANTEE_LABEL_AR,
-  REPORT_REASON_LABEL_AR,
-  PACKAGING_LABEL_AR,
-  RETURNED_BADGE_AR,
-  STATUS_LABEL_AR,
-  USED_TYPE_LABEL_AR,
-  type UsedListingStatus,
-} from "@/lib/used-marketplace";
+  AdminPage,
+  Button,
+  EmptyState,
+  Field,
+  FormSection,
+  formatDate,
+  formatMoney,
+  formatRelative,
+  KeyValue,
+  Money,
+  Section,
+  Sheet,
+  SkeletonText,
+  StatusBadge,
+  Switch,
+  TextArea,
+  TextInput,
+  Toolbar,
+  useConfirm,
+  type Tone,
+} from "./kit";
+import { QueueList } from "./services/QueueList";
+import { LtrInput } from "./services/LtrInput";
 
 /**
  * Review desk for member-submitted used items.
@@ -42,18 +63,22 @@ import {
  * (`nextStatuses`), not from a list written here — an admin can never be shown
  * a move the server would refuse, and a new transition appears in the UI the
  * moment it is added to the machine.
+ *
+ * The queue shows «نشر» on the row when publishing is a legal next step, so a
+ * clean listing is one tap; anything that needs a word to the seller opens the
+ * listing's sheet, where the note, the مسترجع flag and every move sit together.
  */
 
-const STATUS_STYLE: Record<UsedListingStatus, string> = {
-  DRAFT: "bg-muted text-muted-foreground",
-  SUBMITTED: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
-  UNDER_REVIEW: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
-  NEEDS_CHANGES: "bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300",
-  APPROVED: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
-  REJECTED: "bg-destructive/10 text-destructive",
-  EXPIRED: "bg-muted text-muted-foreground",
-  SOLD: "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300",
-  PAUSED: "bg-slate-200 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300",
+const STATUS_TONE: Record<UsedListingStatus, Tone> = {
+  DRAFT: "neutral",
+  SUBMITTED: "warning",
+  UNDER_REVIEW: "info",
+  NEEDS_CHANGES: "warning",
+  APPROVED: "success",
+  REJECTED: "danger",
+  EXPIRED: "neutral",
+  SOLD: "neutral",
+  PAUSED: "neutral",
 };
 
 const ACTION_LABEL: Partial<Record<UsedListingStatus, string>> = {
@@ -69,24 +94,30 @@ const ACTION_LABEL: Partial<Record<UsedListingStatus, string>> = {
 /** Moves that change nothing for the seller but a note, and moves that cost money. */
 const DESTRUCTIVE: readonly UsedListingStatus[] = ["REJECTED"];
 
-const iqd = (value: number) => `${Math.round(value).toLocaleString("en-US")} د.ع`;
+type Filter = "queue" | UsedListingStatus;
+const FILTERS: Filter[] = ["queue", "APPROVED", "PAUSED", "SOLD", "EXPIRED", "REJECTED"];
+
+const label = (map: Record<string, string>, key: unknown) =>
+  key ? (map[String(key)] ?? String(key)) : "";
 
 export default function UsedListingsManager() {
   const queryClient = useQueryClient();
-  const [filter, setFilter] = useState<"queue" | UsedListingStatus>("queue");
+  const [filter, setFilter] = useState<Filter>("queue");
   const [notes, setNotes] = useState<Record<string, string>>({});
   /** Per-listing override of the مسترجع flag, applied with the next decision. */
   const [returned, setReturned] = useState<Record<string, boolean>>({});
   const [expanded, setExpanded] = useState<string | null>(null);
   const [showConfig, setShowConfig] = useState(false);
+  const [search, setSearch] = useState("");
+  const { confirm, dialog } = useConfirm();
 
-  const { data, isLoading, refetch } = useQuery({
+  const { data, isLoading, isFetching, isError, refetch } = useQuery({
     queryKey: ["admin-used-listings", filter],
     queryFn: () => loadUsedReviewQueue({ data: filter === "queue" ? {} : { status: filter } }),
   });
 
-  const listings = data?.listings ?? [];
-  const config = data?.config;
+  const listings = (data?.listings ?? []) as any[];
+  const config = data?.config as any;
 
   const decide = useMutation({
     mutationFn: (input: {
@@ -120,360 +151,430 @@ export default function UsedListingsManager() {
     },
   });
 
-  return (
-    <div className="space-y-4" dir="rtl">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-bold flex items-center gap-2">
-            <Tag className="h-5 w-5 text-amber-600" />
-            سوق المستعمل والمسترجع
-          </h2>
-          <p className="text-xs text-muted-foreground">
-            {config
-              ? `الرسوم ${iqd(config.listingFeeIqd)} لكل ${config.listingDurationDays} يوماً · ${config.enabled ? "مُفعّل" : "متوقف"}`
-              : "…"}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void refetch()}
-            className="rounded-lg border border-border px-3 py-2 text-xs font-bold hover:bg-muted"
-          >
-            <RefreshCw className="inline h-3.5 w-3.5 ms-1" />
-            تحديث
-          </button>
-          <button
-            type="button"
-            disabled={sweep.isPending}
-            onClick={() => sweep.mutate()}
-            className="rounded-lg border border-border px-3 py-2 text-xs font-bold hover:bg-muted disabled:opacity-50"
-          >
-            <Clock className="inline h-3.5 w-3.5 ms-1" />
-            إنهاء المنتهية
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowConfig((v) => !v)}
-            className="rounded-lg border border-border px-3 py-2 text-xs font-bold hover:bg-muted"
-          >
-            <Settings2 className="inline h-3.5 w-3.5 ms-1" />
-            الإعدادات
-          </button>
-        </div>
-      </div>
-
-      {showConfig && config && <ConfigPanel config={config} onSaved={() => void refetch()} />}
-
-      <ReportsPanel
-        reports={reports.data?.reports ?? []}
-        onResolved={() => {
-          void reports.refetch();
-          void refetch();
-        }}
-        onOpenListing={(listingId, listingStatus) => {
-          /*
-            The filter has to move with it. A report is nearly always about a
-            published listing while the desk is sitting on the review queue, so
-            expanding the row alone expanded something that was not on screen —
-            the button did nothing, twice out of three.
-          */
-          if (listingStatus) setFilter(listingStatus as UsedListingStatus);
-          setExpanded(listingId);
-        }}
-      />
-
-      <div className="flex flex-wrap gap-2">
-        {(["queue", "APPROVED", "PAUSED", "SOLD", "EXPIRED", "REJECTED"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setFilter(key)}
-            className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
-              filter === key
-                ? "bg-foreground text-background"
-                : "border border-border hover:bg-muted"
-            }`}
-          >
-            {key === "queue" ? "بانتظار القرار" : STATUS_LABEL_AR[key]}
-            {key === "queue" && listings.length > 0 && filter === "queue"
-              ? ` (${listings.length})`
-              : ""}
-          </button>
-        ))}
-      </div>
-
-      {isLoading && (
-        <div className="flex items-center gap-2 p-8 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" />
-          جاري التحميل…
-        </div>
-      )}
-
-      {!isLoading && listings.length === 0 && (
-        <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-          لا توجد عروض في هذه القائمة.
-        </div>
-      )}
-
-      <div className="space-y-3">
-        {listings.map((listing: any) => {
-          const open = expanded === listing.id;
-          return (
-            <div key={listing.id} className="rounded-xl border border-border bg-card p-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${STATUS_STYLE[listing.status as UsedListingStatus]}`}
-                    >
-                      {STATUS_LABEL_AR[listing.status as UsedListingStatus]}
-                    </span>
-                    {listing.isReturned && (
-                      <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">
-                        {RETURNED_BADGE_AR}
-                      </span>
-                    )}
-                    <h3 className="truncate text-sm font-bold">{listing.title}</h3>
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {listing.seller?.name ?? listing.sellerUserId} · {iqd(listing.priceIqd)}
-                    {listing.conditionGrade
-                      ? ` · ${CONDITION_LABEL_AR[listing.conditionGrade as keyof typeof CONDITION_LABEL_AR] ?? listing.conditionGrade}`
-                      : ""}
-                    {listing.usedType
-                      ? ` · ${USED_TYPE_LABEL_AR[listing.usedType as keyof typeof USED_TYPE_LABEL_AR] ?? listing.usedType}`
-                      : ""}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setExpanded(open ? null : listing.id)}
-                  className="rounded-lg border border-border px-3 py-1.5 text-xs font-bold hover:bg-muted"
-                >
-                  <Eye className="inline h-3.5 w-3.5 ms-1" />
-                  {open ? "إخفاء" : "التفاصيل"}
-                </button>
-              </div>
-
-              {open && (
-                <div className="mt-4 space-y-3 border-t border-border pt-4">
-                  {listing.photos?.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {listing.photos.map((photo: string) => (
-                        <a key={photo} href={photo} target="_blank" rel="noreferrer">
-                          <img
-                            src={photo}
-                            alt=""
-                            loading="lazy"
-                            className="h-24 w-24 rounded-lg border border-border object-cover"
-                          />
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-3">
-                    <Field label="حالة التغليف">
-                      {PACKAGING_LABEL_AR[listing.packaging as keyof typeof PACKAGING_LABEL_AR] ??
-                        "—"}
-                    </Field>
-                    <Field label="الضمان">
-                      {GUARANTEE_LABEL_AR[listing.guarantee as keyof typeof GUARANTEE_LABEL_AR] ??
-                        "—"}
-                    </Field>
-                    <Field label="المنصة">{listing.platform ?? "—"}</Field>
-                    <Field label="الكمية">{listing.quantity}</Field>
-                    <Field label="الرسوم المدفوعة">
-                      {listing.feeAmount ? iqd(listing.feeAmount) : "—"}
-                    </Field>
-                    <Field label="ينتهي في">
-                      {listing.expiresAt ? listing.expiresAt.slice(0, 10) : "—"}
-                    </Field>
-                    <Field label="السياسة">
-                      {listing.policyVersion
-                        ? `${listing.policyVersion} · ${String(listing.policyAcceptedAt).slice(0, 10)}`
-                        : "لم تُقبل"}
-                    </Field>
-                    <Field label="المنتج المرتبط">{listing.canonicalProductId ?? "—"}</Field>
-                  </dl>
-                  {listing.conditionNotes && (
-                    <div className="rounded-lg bg-muted/40 p-3 text-xs leading-relaxed">
-                      <span className="font-bold">ملاحظات الحالة: </span>
-                      {listing.conditionNotes}
-                    </div>
-                  )}
-                  {listing.description && (
-                    <div className="rounded-lg bg-muted/40 p-3 text-xs leading-relaxed">
-                      {listing.description}
-                    </div>
-                  )}
-                  {listing.reviewNotes && (
-                    <div className="rounded-lg border border-orange-200 bg-orange-50 p-3 text-xs dark:border-orange-500/30 dark:bg-orange-500/10">
-                      <span className="font-bold">آخر ملاحظة للبائع: </span>
-                      {listing.reviewNotes}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {listing.nextStatuses?.length > 0 && (
-                <div className="mt-4 space-y-2 border-t border-border pt-3">
-                  <textarea
-                    value={notes[listing.id] ?? ""}
-                    onChange={(event) =>
-                      setNotes((prev) => ({ ...prev, [listing.id]: event.target.value }))
-                    }
-                    rows={2}
-                    placeholder="ملاحظة للبائع — تُرسل مع الرفض أو طلب التعديل"
-                    className="w-full rounded-lg border border-border bg-background p-2 text-xs"
-                  />
-                  <label className="flex items-center gap-2 text-xs font-medium">
-                    <input
-                      type="checkbox"
-                      checked={returned[listing.id] ?? Boolean(listing.isReturned)}
-                      onChange={(event) =>
-                        setReturned((prev) => ({ ...prev, [listing.id]: event.target.checked }))
-                      }
-                    />
-                    قطعة {RETURNED_BADGE_AR} من المتجر — يظهر شارة للزبون
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {listing.nextStatuses.map((next: UsedListingStatus) => {
-                      const needsNote = next === "NEEDS_CHANGES" || next === "REJECTED";
-                      const note = (notes[listing.id] ?? "").trim();
-                      return (
-                        <button
-                          key={next}
-                          type="button"
-                          disabled={decide.isPending || (needsNote && note.length < 3)}
-                          title={
-                            needsNote && note.length < 3
-                              ? "اكتب سبباً للبائع قبل هذا الإجراء"
-                              : undefined
-                          }
-                          onClick={() =>
-                            decide.mutate({
-                              listingId: listing.id,
-                              to: next,
-                              note: note || undefined,
-                              isReturned: returned[listing.id],
-                            })
-                          }
-                          className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-opacity disabled:opacity-40 ${
-                            next === "APPROVED"
-                              ? "bg-emerald-600 text-white hover:opacity-90"
-                              : DESTRUCTIVE.includes(next)
-                                ? "bg-destructive text-destructive-foreground hover:opacity-90"
-                                : "border border-border hover:bg-muted"
-                          }`}
-                        >
-                          {next === "APPROVED" && (
-                            <CheckCircle2 className="inline h-3.5 w-3.5 ms-1" />
-                          )}
-                          {next === "REJECTED" && <XCircle className="inline h-3.5 w-3.5 ms-1" />}
-                          {next === "PAUSED" && <PauseCircle className="inline h-3.5 w-3.5 ms-1" />}
-                          {ACTION_LABEL[next] ?? STATUS_LABEL_AR[next]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-/**
- * What members have reported, and nothing more.
- *
- * A report never hides a listing — a seller who has stopped answering and a
- * seller a rival wants gone read the same from a database — so this panel
- * shows the complaint and leaves the decision here, next to the buttons that
- * can act on it. «تمت المعالجة» closes the report, whatever was decided about
- * the listing, so the queue reflects attention paid rather than outcomes.
- */
-function ReportsPanel({
-  reports,
-  onResolved,
-  onOpenListing,
-}: {
-  reports: any[];
-  onResolved: () => void;
-  onOpenListing: (listingId: string, listingStatus: string) => void;
-}) {
   const resolve = useMutation({
     mutationFn: (reportId: string) => resolveUsedReport({ data: { reportId } }),
     onSuccess: () => {
       toast.success("أُغلق البلاغ");
-      onResolved();
+      void reports.refetch();
+      void refetch();
     },
     onError: () => toast.error("تعذّر إغلاق البلاغ"),
   });
 
-  if (reports.length === 0) return null;
+  const run = (listing: any, next: UsedListingStatus) => {
+    const note = (notes[listing.id] ?? "").trim();
+    decide.mutate({
+      listingId: listing.id,
+      to: next,
+      note: note || undefined,
+      isReturned: returned[listing.id],
+    });
+  };
+
+  const runWithConfirm = async (listing: any, next: UsedListingStatus) => {
+    if (DESTRUCTIVE.includes(next)) {
+      const ok = await confirm({
+        title: "رفض العرض؟",
+        description: "يصل للبائع مع ملاحظتك. لا يُنشر العرض.",
+        confirmLabel: "رفض",
+      });
+      if (!ok) return;
+    }
+    run(listing, next);
+  };
+
+  const term = search.trim().toLowerCase();
+  const rows = term
+    ? listings.filter((l) =>
+        `${l.title ?? ""} ${l.seller?.name ?? ""} ${l.sellerUserId ?? ""}`
+          .toLowerCase()
+          .includes(term),
+      )
+    : listings;
+
+  const openListing = listings.find((l) => l.id === expanded) ?? null;
+  const reportList = (reports.data?.reports ?? []) as any[];
 
   return (
-    <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4">
-      <h3 className="flex items-center gap-2 text-sm font-bold text-destructive">
-        <Flag className="h-4 w-4" />
-        بلاغات على العروض ({reports.length})
-      </h3>
-      <div className="mt-3 space-y-2">
-        {reports.map((report: any) => (
-          <div
-            key={report.id}
-            className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-border bg-card p-3"
+    <AdminPage
+      title="سوق المستعمل"
+      count={isLoading ? undefined : listings.length}
+      subtitle={
+        config
+          ? `الرسوم ${formatMoney(config.listingFeeIqd)} لكل ${config.listingDurationDays} يوماً · ${config.enabled ? "مُفعّل" : "متوقف"}`
+          : undefined
+      }
+      secondaryActions={[
+        { label: "تحديث", icon: RefreshCw, onSelect: () => void refetch() },
+        { label: "إنهاء المنتهية", icon: Clock, onSelect: () => sweep.mutate() },
+        ...(config
+          ? [{ label: "إعدادات السوق", icon: Settings2, onSelect: () => setShowConfig(true) }]
+          : []),
+      ]}
+      toolbar={
+        <Toolbar
+          search={{ value: search, onChange: setSearch, placeholder: "ابحث بالعنوان أو البائع" }}
+          filters={{
+            label: "القائمة",
+            single: true,
+            /* No chip on means the review queue, the screen's default. */
+            value: filter === "queue" ? [] : [filter],
+            onChange: (next) => setFilter((next[0] as Filter) ?? "queue"),
+            options: FILTERS.filter((key) => key !== "queue").map((key) => ({
+              id: key,
+              label: STATUS_LABEL_AR[key as UsedListingStatus],
+            })),
+          }}
+          summary={`تعرض: ${filter === "queue" ? "ما ينتظر القرار" : STATUS_LABEL_AR[filter]}`}
+        />
+      }
+    >
+      <div className="space-y-8">
+        {reportList.length > 0 ? (
+          <Section
+            title="بلاغات على العروض"
+            description="البلاغ لا يُخفي العرض. افتحه وقرّر، ثم أغلق البلاغ."
+            actions={<StatusBadge tone="danger">{reportList.length}</StatusBadge>}
           >
-            <div className="min-w-0">
-              <p className="text-xs font-bold">
-                {report.listingTitle || report.listingId}
-                <span className="ms-2 font-normal text-muted-foreground">
-                  {REPORT_REASON_LABEL_AR[
-                    report.reason as keyof typeof REPORT_REASON_LABEL_AR
-                  ] ?? report.reason}
-                </span>
-              </p>
-              {report.note && (
-                <p className="mt-1 text-[11px] text-muted-foreground">{report.note}</p>
-              )}
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                {String(report.createdAt ?? "").slice(0, 16).replace("T", " ")}
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => onOpenListing(String(report.listingId), String(report.listingStatus))}
-                className="rounded-lg border border-border px-3 py-1.5 text-xs font-bold hover:bg-muted"
-              >
-                <Eye className="inline h-3.5 w-3.5 ms-1" />
-                افتح العرض
-              </button>
-              <button
-                type="button"
-                disabled={resolve.isPending}
-                onClick={() => resolve.mutate(String(report.id))}
-                className="rounded-lg bg-foreground px-3 py-1.5 text-xs font-bold text-background disabled:opacity-40"
-              >
-                تمت المعالجة
-              </button>
-            </div>
-          </div>
-        ))}
+            <QueueList
+              label="بلاغات على العروض"
+              rows={reportList}
+              rowKey={(r) => String(r.id)}
+              row={(report) => ({
+                title: report.listingTitle || report.listingId,
+                badge: (
+                  <StatusBadge tone="danger">
+                    {label(REPORT_REASON_LABEL_AR, report.reason)}
+                  </StatusBadge>
+                ),
+                subtitle: report.note || undefined,
+                meta: formatRelative(report.createdAt),
+                actions: (
+                  <>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={Eye}
+                      onClick={() => {
+                        /*
+                          The filter has to move with it. A report is nearly
+                          always about a published listing while the desk is
+                          sitting on the review queue, so opening the listing
+                          alone opened something that was not on screen.
+                        */
+                        if (report.listingStatus) setFilter(report.listingStatus as Filter);
+                        setExpanded(String(report.listingId));
+                      }}
+                    >
+                      افتح العرض
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      icon={Check}
+                      disabled={resolve.isPending}
+                      onClick={() => resolve.mutate(String(report.id))}
+                    >
+                      تمت المعالجة
+                    </Button>
+                  </>
+                ),
+              })}
+            />
+          </Section>
+        ) : null}
+
+        {isError ? (
+          <EmptyState
+            title="تعذّر تحميل العروض"
+            action={
+              <Button variant="secondary" onClick={() => void refetch()}>
+                إعادة المحاولة
+              </Button>
+            }
+          />
+        ) : (
+          <QueueList
+            label="العروض"
+            rows={rows}
+            loading={isLoading || (isFetching && rows.length > 0)}
+            rowKey={(l) => String(l.id)}
+            activeKey={expanded}
+            row={(listing) => {
+              const status = listing.status as UsedListingStatus;
+              const canPublish = (listing.nextStatuses ?? []).includes("APPROVED");
+              return {
+                leading: listing.photos?.[0] ? (
+                  <img
+                    src={listing.photos[0]}
+                    alt=""
+                    loading="lazy"
+                    className="size-12 rounded-lg border border-border object-cover"
+                  />
+                ) : (
+                  <span
+                    aria-hidden
+                    className="grid size-12 place-items-center rounded-lg bg-muted text-muted-foreground"
+                  >
+                    <Tag className="h-5 w-5" />
+                  </span>
+                ),
+                title: listing.title,
+                badge: (
+                  <>
+                    <StatusBadge tone={STATUS_TONE[status] ?? "neutral"}>
+                      {STATUS_LABEL_AR[status] ?? status}
+                    </StatusBadge>
+                    {listing.isReturned ? (
+                      <StatusBadge tone="info">{RETURNED_BADGE_AR}</StatusBadge>
+                    ) : null}
+                  </>
+                ),
+                subtitle: [
+                  listing.seller?.name ?? listing.sellerUserId,
+                  label(CONDITION_LABEL_AR, listing.conditionGrade),
+                  label(USED_TYPE_LABEL_AR, listing.usedType),
+                ]
+                  .filter(Boolean)
+                  .join(" · "),
+                meta: listing.createdAt ? formatRelative(listing.createdAt) : undefined,
+                trailing: <Money value={listing.priceIqd} />,
+                onOpen: () => setExpanded(listing.id),
+                openLabel: `تفاصيل ${listing.title}`,
+                actions: canPublish ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={Check}
+                    disabled={decide.isPending}
+                    onClick={() => run(listing, "APPROVED")}
+                  >
+                    نشر
+                  </Button>
+                ) : undefined,
+              };
+            }}
+            empty={
+              <EmptyState
+                compact
+                icon={Tag}
+                title={
+                  term
+                    ? "لا عروض بهذا البحث"
+                    : filter === "queue"
+                      ? "لا عروض تنتظر قرارك."
+                      : "لا عروض في هذه القائمة."
+                }
+              />
+            }
+          />
+        )}
       </div>
+
+      <Sheet
+        open={expanded !== null}
+        onOpenChange={(open) => (open ? null : setExpanded(null))}
+        title={openListing?.title ?? "العرض"}
+        description={
+          openListing ? (
+            <>
+              {openListing.seller?.name ?? openListing.sellerUserId} ·{" "}
+              <Money value={openListing.priceIqd} />
+            </>
+          ) : undefined
+        }
+        size="lg"
+        dismissible={!decide.isPending}
+        footer={
+          openListing?.nextStatuses?.length ? (
+            <DecisionButtons
+              listing={openListing}
+              note={(notes[openListing.id] ?? "").trim()}
+              busy={decide.isPending}
+              onDecide={(next) => void runWithConfirm(openListing, next)}
+            />
+          ) : undefined
+        }
+      >
+        {openListing ? (
+          <ListingDetails
+            listing={openListing}
+            note={notes[openListing.id] ?? ""}
+            onNote={(value) => setNotes((prev) => ({ ...prev, [openListing.id]: value }))}
+            returned={returned[openListing.id] ?? Boolean(openListing.isReturned)}
+            onReturned={(value) => setReturned((prev) => ({ ...prev, [openListing.id]: value }))}
+          />
+        ) : isLoading || isFetching ? (
+          <SkeletonText lines={5} />
+        ) : (
+          <p className="text-[14px] text-muted-foreground">العرض غير موجود في هذه القائمة.</p>
+        )}
+      </Sheet>
+
+      {config ? (
+        <ConfigSheet
+          open={showConfig}
+          onOpenChange={setShowConfig}
+          config={config}
+          onSaved={() => void refetch()}
+        />
+      ) : null}
+      {dialog}
+    </AdminPage>
+  );
+}
+
+function ListingDetails({
+  listing,
+  note,
+  onNote,
+  returned,
+  onReturned,
+}: {
+  listing: any;
+  note: string;
+  onNote: (value: string) => void;
+  returned: boolean;
+  onReturned: (value: boolean) => void;
+}) {
+  const status = listing.status as UsedListingStatus;
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <StatusBadge tone={STATUS_TONE[status] ?? "neutral"}>
+          {STATUS_LABEL_AR[status] ?? status}
+        </StatusBadge>
+        {listing.isReturned ? <StatusBadge tone="info">{RETURNED_BADGE_AR}</StatusBadge> : null}
+      </div>
+
+      {listing.photos?.length > 0 ? (
+        <div className="flex flex-wrap gap-2">
+          {listing.photos.map((photo: string) => (
+            <a key={photo} href={photo} target="_blank" rel="noreferrer" aria-label="فتح الصورة">
+              <img
+                src={photo}
+                alt=""
+                loading="lazy"
+                className="size-24 rounded-lg border border-border object-cover"
+              />
+            </a>
+          ))}
+        </div>
+      ) : null}
+
+      <KeyValue
+        columns={2}
+        items={[
+          { label: "الحالة", value: label(CONDITION_LABEL_AR, listing.conditionGrade) || "—" },
+          { label: "النوع", value: label(USED_TYPE_LABEL_AR, listing.usedType) || "—" },
+          { label: "التغليف", value: label(PACKAGING_LABEL_AR, listing.packaging) || "—" },
+          { label: "الضمان", value: label(GUARANTEE_LABEL_AR, listing.guarantee) || "—" },
+          { label: "المنصة", value: listing.platform ?? "—" },
+          { label: "الكمية", value: String(listing.quantity ?? "—") },
+          {
+            label: "الرسوم المدفوعة",
+            value: listing.feeAmount ? <Money value={listing.feeAmount} /> : "—",
+          },
+          {
+            label: "ينتهي في",
+            value: listing.expiresAt ? formatDate(listing.expiresAt, { long: true }) : "—",
+          },
+          {
+            label: "السياسة",
+            value: listing.policyVersion
+              ? `${listing.policyVersion} · ${String(listing.policyAcceptedAt).slice(0, 10)}`
+              : "لم تُقبل",
+          },
+          {
+            label: "المنتج المرتبط",
+            value: listing.canonicalProductId ?? "—",
+            ltr: Boolean(listing.canonicalProductId),
+          },
+        ]}
+      />
+
+      {listing.conditionNotes ? <Note title="ملاحظات الحالة">{listing.conditionNotes}</Note> : null}
+      {listing.description ? <Note title="الوصف">{listing.description}</Note> : null}
+      {listing.reviewNotes ? (
+        <Note title="آخر ملاحظة للبائع" tone="warning">
+          {listing.reviewNotes}
+        </Note>
+      ) : null}
+
+      {listing.nextStatuses?.length > 0 ? (
+        <FormSection title="القرار" description="الملاحظة تصل للبائع مع الرفض أو طلب التعديل.">
+          <Field label="ملاحظة للبائع">
+            <TextArea rows={3} value={note} onChange={(event) => onNote(event.target.value)} />
+          </Field>
+          <Field label={`قطعة ${RETURNED_BADGE_AR} من المتجر`} hint="يظهر شارة للزبون." inline>
+            <Switch checked={returned} onChange={onReturned} />
+          </Field>
+        </FormSection>
+      ) : null}
     </div>
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Note({ title, tone, children }: { title: string; tone?: "warning"; children: ReactNode }) {
   return (
-    <div>
-      <dt className="text-[11px] text-muted-foreground">{label}</dt>
-      <dd className="font-medium">{children}</dd>
+    <div
+      className={
+        tone === "warning"
+          ? "rounded-lg border border-[var(--adm-warning)]/40 bg-[var(--adm-warning-tint)] p-3 text-[14px] leading-relaxed"
+          : "rounded-lg bg-muted p-3 text-[14px] leading-relaxed"
+      }
+    >
+      <p className="mb-1 text-[12.5px] font-bold text-muted-foreground">{title}</p>
+      {children}
+    </div>
+  );
+}
+
+function DecisionButtons({
+  listing,
+  note,
+  busy,
+  onDecide,
+}: {
+  listing: any;
+  note: string;
+  busy: boolean;
+  onDecide: (next: UsedListingStatus) => void;
+}) {
+  const nexts = (listing.nextStatuses ?? []) as UsedListingStatus[];
+  const ordered = [
+    ...nexts.filter((n) => n !== "APPROVED"),
+    ...nexts.filter((n) => n === "APPROVED"),
+  ];
+  return (
+    <div className="flex w-full flex-wrap items-center justify-end gap-2">
+      {ordered.map((next) => {
+        const needsNote = next === "NEEDS_CHANGES" || next === "REJECTED";
+        const blocked = needsNote && note.length < 3;
+        return (
+          <Button
+            key={next}
+            size="sm"
+            variant={
+              next === "APPROVED"
+                ? "primary"
+                : DESTRUCTIVE.includes(next)
+                  ? "dangerQuiet"
+                  : "secondary"
+            }
+            disabled={busy || blocked}
+            title={blocked ? "اكتب سبباً للبائع قبل هذا الإجراء" : undefined}
+            onClick={() => onDecide(next)}
+          >
+            {ACTION_LABEL[next] ?? STATUS_LABEL_AR[next]}
+          </Button>
+        );
+      })}
+      {ordered.some((n) => n === "NEEDS_CHANGES" || n === "REJECTED") && note.length < 3 ? (
+        <p className="w-full text-[12.5px] text-muted-foreground">
+          الرفض وطلب التعديل يحتاجان ملاحظة للبائع.
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -489,8 +590,18 @@ function errorText(code: unknown): string {
   return ERROR_TEXT[String(code)] ?? "تعذّر تنفيذ الإجراء";
 }
 
-function ConfigPanel({ config, onSaved }: { config: any; onSaved: () => void }) {
-  const [form, setForm] = useState({
+function ConfigSheet({
+  open,
+  onOpenChange,
+  config,
+  onSaved,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  config: any;
+  onSaved: () => void;
+}) {
+  const initial = () => ({
     enabled: Boolean(config.enabled),
     listingFeeIqd: Number(config.listingFeeIqd),
     listingDurationDays: Number(config.listingDurationDays),
@@ -500,77 +611,89 @@ function ConfigPanel({ config, onSaved }: { config: any; onSaved: () => void }) 
     maxPriceIqd: Number(config.maxPriceIqd),
     refundFeeOnReject: Boolean(config.refundFeeOnReject),
   });
+  const [form, setForm] = useState(initial);
 
   const save = useMutation({
     mutationFn: () => saveUsedMarketplaceConfig({ data: form }),
     onSuccess: () => {
       toast.success("تم حفظ الإعدادات");
       onSaved();
+      onOpenChange(false);
     },
     onError: () => toast.error("تعذّر حفظ الإعدادات"),
   });
 
-  const number = (key: keyof typeof form, label: string, hint?: string) => (
-    <label className="block">
-      <span className="text-[11px] text-muted-foreground">{label}</span>
-      <input
+  type NumberKey = Exclude<keyof typeof form, "enabled" | "refundFeeOnReject">;
+  const number = (key: NumberKey, text: string, unit?: string, hint?: string) => (
+    <Field label={text} hint={hint}>
+      <LtrInput
         type="number"
+        dir="ltr"
+        inputMode="numeric"
+        end={unit}
         value={String(form[key])}
         onChange={(event) => setForm((prev) => ({ ...prev, [key]: Number(event.target.value) }))}
-        className="mt-1 w-full rounded-lg border border-border bg-background px-2 py-1.5 text-xs"
       />
-      {hint && <span className="text-[10px] text-muted-foreground">{hint}</span>}
-    </label>
+    </Field>
   );
 
   return (
-    <div className="rounded-xl border border-border bg-muted/20 p-4">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {number("listingFeeIqd", "رسوم العرض (د.ع)", "0 يعني مجاناً")}
-        {number("listingDurationDays", "مدة النشر (أيام)")}
-        {number("maxActiveListingsPerSeller", "أقصى عروض لكل بائع")}
-        {number("maxPhotos", "أقصى عدد صور")}
-        {number("minPriceIqd", "أقل سعر (د.ع)")}
-        {number("maxPriceIqd", "أعلى سعر (د.ع)")}
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-2 text-xs font-medium">
-          <input
-            type="checkbox"
-            checked={form.enabled}
-            onChange={(event) => setForm((prev) => ({ ...prev, enabled: event.target.checked }))}
-          />
-          السوق مُفعّل
-        </label>
-        <label className="flex items-center gap-2 text-xs font-medium">
-          <input
-            type="checkbox"
-            checked={form.refundFeeOnReject}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, refundFeeOnReject: event.target.checked }))
-            }
-          />
-          إرجاع الرسوم عند الرفض
-        </label>
-        <button
-          type="button"
-          disabled={save.isPending}
-          onClick={() => save.mutate()}
-          className="ms-auto rounded-lg bg-foreground px-4 py-2 text-xs font-bold text-background disabled:opacity-50"
-        >
-          {save.isPending ? "جاري الحفظ…" : "حفظ"}
-        </button>
-      </div>
-      {form.listingFeeIqd === 0 && (
-        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-amber-600">
-          <AlertTriangle className="h-3.5 w-3.5" />
-          رسوم صفر تعني أن أي عضو يستطيع فتح عروض بلا تكلفة — تأكد أن هذا مقصود.
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setForm(initial());
+        onOpenChange(next);
+      }}
+      title="إعدادات سوق المستعمل"
+      size="lg"
+      dismissible={!save.isPending}
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            إلغاء
+          </Button>
+          <Button variant="primary" block loading={save.isPending} onClick={() => save.mutate()}>
+            حفظ
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-8">
+        <FormSection title="التشغيل">
+          <Field label="السوق مُفعّل" inline>
+            <Switch
+              checked={form.enabled}
+              onChange={(value) => setForm((prev) => ({ ...prev, enabled: value }))}
+            />
+          </Field>
+          <Field label="إرجاع الرسوم عند الرفض" inline>
+            <Switch
+              checked={form.refundFeeOnReject}
+              onChange={(value) => setForm((prev) => ({ ...prev, refundFeeOnReject: value }))}
+            />
+          </Field>
+        </FormSection>
+        <FormSection title="الرسوم والمدة">
+          {number("listingFeeIqd", "رسوم العرض", "د.ع", "0 يعني مجاناً")}
+          {form.listingFeeIqd === 0 ? (
+            <p className="flex items-start gap-1.5 text-[12.5px] text-[var(--adm-warning-ink)]">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+              رسوم صفر تعني أن أي عضو يستطيع فتح عروض بلا تكلفة — تأكد أن هذا مقصود.
+            </p>
+          ) : null}
+          {number("listingDurationDays", "مدة النشر", "يوم")}
+        </FormSection>
+        <FormSection title="الحدود">
+          {number("maxActiveListingsPerSeller", "أقصى عروض لكل بائع")}
+          {number("maxPhotos", "أقصى عدد صور")}
+          {number("minPriceIqd", "أقل سعر", "د.ع")}
+          {number("maxPriceIqd", "أعلى سعر", "د.ع")}
+        </FormSection>
+        <p className="flex items-start gap-1.5 text-[12.5px] text-muted-foreground">
+          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+          لا يُنشر أي عرض قبل موافقة مشرف، مهما كانت هذه الإعدادات.
         </p>
-      )}
-      <p className="mt-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-        <ShieldCheck className="h-3.5 w-3.5" />
-        لا يُنشر أي عرض قبل موافقة مشرف، مهما كانت هذه الإعدادات.
-      </p>
-    </div>
+      </div>
+    </Sheet>
   );
 }
