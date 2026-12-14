@@ -160,10 +160,9 @@ describe("the games tab", () => {
     fireEvent.click(button);
     await screen.findByText("zelda@example.com");
     expect(purchaseAccount).toHaveBeenCalledWith("o1", "i1");
-    // The password is masked until the member reveals it.
-    expect(screen.queryByText("pw-123456")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "إظهار" }));
+    // Owner (2026-12-15): the password is shown openly, as in the order chat.
     expect(screen.getByText("pw-123456")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "إظهار" })).toBeNull();
   });
 
   it("offers older purchases when there is another page", async () => {

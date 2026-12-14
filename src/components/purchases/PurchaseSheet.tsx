@@ -12,7 +12,6 @@ import { Link } from "@tanstack/react-router";
 import {
   Copy,
   Eye,
-  EyeOff,
   FileText,
   KeyRound,
   Loader2,
@@ -286,27 +285,36 @@ function AccountCard({
         </p>
       ) : null}
       {card.accountUser ? <Field label={tr("اسم المستخدم")} value={card.accountUser} /> : null}
-      {card.password ? <Field label={tr("كلمة المرور")} value={card.password} secret /> : null}
+      {card.password ? <Field label={tr("كلمة المرور")} value={card.password} /> : null}
       {card.protectedPassword ? (
         <p className="text-[11px] font-bold text-muted-foreground">
           {tr("كلمة المرور محفوظة في محادثة الطلب.")}
         </p>
       ) : null}
       {card.code ? <Field label={tr("الكود")} value={card.code} /> : null}
-      {card.pin ? <Field label="PIN" value={card.pin} secret /> : null}
+      {card.pin ? <Field label="PIN" value={card.pin} /> : null}
     </div>
   );
 }
 
 function LegacyAccount({ item, accountUser }: { item: PurchaseItem; accountUser: string }) {
+  /*
+    Owner (2026-12-15): passwords on this sheet are shown openly, as in the
+    order chat. An older order keeps its password encrypted, so it is fetched
+    as soon as the sheet opens; the button stays only as a retry.
+  */
   const reveal = useMutation({
     mutationFn: () => api.revealPassword(item.orderId, item.orderItemId),
   });
+  const { mutate: revealNow } = reveal;
+  useEffect(() => {
+    revealNow();
+  }, [revealNow]);
   return (
     <div className="space-y-2 rounded-2xl border border-border/60 bg-card p-3">
       <Field label={tr("اسم المستخدم")} value={accountUser} />
       {reveal.data?.password ? (
-        <Field label={tr("كلمة المرور")} value={reveal.data.password} secret />
+        <Field label={tr("كلمة المرور")} value={reveal.data.password} />
       ) : (
         <button
           type="button"
@@ -331,16 +339,7 @@ function LegacyAccount({ item, accountUser }: { item: PurchaseItem; accountUser:
   );
 }
 
-function Field({
-  label,
-  value,
-  secret = false,
-}: {
-  label: string;
-  value: string;
-  secret?: boolean;
-}) {
-  const [visible, setVisible] = useState(!secret);
+function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center gap-2">
       <div className="min-w-0 flex-1">
@@ -349,19 +348,9 @@ function Field({
           dir="ltr"
           className="truncate text-start font-mono text-[15px] font-bold text-foreground rtl:text-end"
         >
-          {visible ? value : "•".repeat(Math.min(Math.max(value.length, 6), 12))}
+          {value}
         </p>
       </div>
-      {secret ? (
-        <button
-          type="button"
-          onClick={() => setVisible((v) => !v)}
-          aria-label={visible ? tr("إخفاء") : tr("إظهار")}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"
-        >
-          {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-        </button>
-      ) : null}
       <button
         type="button"
         onClick={() => void copy(value)}
