@@ -716,7 +716,12 @@ export function AccountToolsModal({
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       dir="rtl"
     >
-      <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-2xl sm:max-h-[90vh] sm:rounded-2xl">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="أداة تسليم الطلب"
+        className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-2xl sm:max-h-[90vh] sm:rounded-2xl"
+      >
         <div className="flex shrink-0 items-center justify-between border-b border-border bg-muted/20 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="rounded-xl bg-amber-500/10 p-2 text-amber-500">

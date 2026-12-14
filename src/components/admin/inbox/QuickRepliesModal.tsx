@@ -1,155 +1,178 @@
-import React, { useState, useMemo } from "react";
-import { Zap, Search, X, Check, Send, Sparkles, ArrowRight } from "lucide-react";
+import React, { useState, useMemo, useEffect } from "react";
+import { Zap, Search, X, Send, Sparkles } from "lucide-react";
 import { DEFAULT_QUICK_REPLIES, QUICK_REPLIES_CATEGORIES } from "./QuickRepliesData";
-import { QuickReply } from "./types";
+import { fillReplyTemplate, REPLY_VARIABLES } from "./inboxModel";
+import { foldArabic } from "../shell/adminNav";
 
 interface QuickRepliesModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** The text is already filled in ({الاسم}, {رقم_الطلب}) when it arrives here. */
   onSelectReply: (replyText: string, andSend?: boolean) => void;
+  customerName?: string;
+  orderCode?: string;
 }
 
-export function QuickRepliesModal({ isOpen, onClose, onSelectReply }: QuickRepliesModalProps) {
+/**
+ * Every ready reply, by category — a bottom sheet on a phone, a dialog on a
+ * desktop. The quicker way is «/» in the reply box; this is for browsing.
+ */
+export function QuickRepliesModal({
+  isOpen,
+  onClose,
+  onSelectReply,
+  customerName,
+  orderCode,
+}: QuickRepliesModalProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [hoveredReply, setHoveredReply] = useState<QuickReply | null>(null);
 
   const filteredReplies = useMemo(() => {
+    const words = foldArabic(searchTerm).split(" ").filter(Boolean);
     return DEFAULT_QUICK_REPLIES.filter((reply) => {
       const matchesCategory = selectedCategory === "all" || reply.category === selectedCategory;
-      const matchesSearch =
-        (reply.title || "").toLowerCase().includes((searchTerm || "").toLowerCase()) ||
-        (reply.text || "").toLowerCase().includes((searchTerm || "").toLowerCase());
-      return matchesCategory && matchesSearch;
+      const haystack = foldArabic(`${reply.title} ${reply.text}`);
+      return matchesCategory && words.every((word) => haystack.includes(word));
     });
   }, [searchTerm, selectedCategory]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
+  const fill = (text: string) => fillReplyTemplate(text, { name: customerName, orderCode });
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 md:items-center md:p-4"
+      onClick={onClose}
+      role="presentation"
+    >
       <div
-        className="w-full max-w-2xl bg-card border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[650px] max-h-[90vh]"
+        role="dialog"
+        aria-modal="true"
+        aria-label="الردود الجاهزة"
+        onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-border bg-card md:h-[640px] md:max-h-[90vh] md:max-w-2xl md:rounded-2xl"
         dir="rtl"
       >
-        {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-border bg-muted/20">
+        <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-border md:hidden" aria-hidden />
+        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600">
-              <Zap className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-foreground">الردود السريعة الجاهزة</h2>
-              <p className="text-xs text-muted-foreground">
-                قوالب احترافية للرد السريع على استفسارات وتجهيز الطلبات
-              </p>
-            </div>
+            <Zap className="size-5 text-amber-500" />
+            <h2 className="text-sm font-bold text-foreground">الردود الجاهزة</h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+            className="grid size-11 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground md:size-9"
+            aria-label="إغلاق"
           >
-            <X className="w-5 h-5" />
+            <X className="size-5" />
           </button>
         </div>
 
-        {/* Search & Categories Bar */}
-        <div className="p-3 border-b border-border bg-card space-y-2.5">
+        <div className="space-y-2 border-b border-border p-3">
           <div className="relative">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
-              type="text"
-              placeholder="ابحث في نصوص وعناوين الردود السريعة..."
+              type="search"
+              placeholder="ابحث في الردود…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pr-9 pl-4 py-2 bg-muted/40 border border-border rounded-xl text-xs focus:outline-hidden focus:ring-2 focus:ring-primary/20 text-foreground"
-              autoFocus
+              className="h-11 w-full rounded-lg border border-border bg-background pl-3 pr-9 text-[16px] text-foreground focus:border-primary focus:outline-none md:h-9 md:text-[13px]"
             />
           </div>
 
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <div className="-mx-3 flex gap-1.5 overflow-x-auto px-3 no-scrollbar">
             {QUICK_REPLIES_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`whitespace-nowrap px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                aria-pressed={selectedCategory === cat.id}
+                className={`h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors md:h-7 ${
                   selectedCategory === cat.id
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {cat.label}
               </button>
             ))}
           </div>
+          <p className="text-[11px] text-muted-foreground">
+            تُملأ تلقائياً من المحادثة:
+            {REPLY_VARIABLES.map((v) => (
+              <span
+                key={v.token}
+                className="mx-0.5 rounded border border-border px-1 font-sans"
+                title={v.label}
+              >
+                {v.token}
+              </span>
+            ))}
+          </p>
         </div>
 
-        {/* List of Replies */}
-        <div className="flex-1 overflow-y-auto p-3 divide-y divide-border/40">
+        <div className="flex-1 divide-y divide-border/60 overflow-y-auto overscroll-contain">
           {filteredReplies.length === 0 ? (
-            <div className="p-12 text-center text-muted-foreground text-xs space-y-2">
-              <Sparkles className="w-8 h-8 mx-auto text-muted-foreground/40" />
-              <div>لا توجد ردود سريعة مطابقة لبحثك</div>
+            <div className="space-y-2 p-12 text-center text-xs text-muted-foreground">
+              <Sparkles className="mx-auto size-8 text-muted-foreground/40" />
+              <div>لا توجد ردود مطابقة لبحثك</div>
             </div>
           ) : (
-            filteredReplies.map((reply) => (
-              <div
-                key={reply.id}
-                onMouseEnter={() => setHoveredReply(reply)}
-                className="py-3 px-2 rounded-xl hover:bg-muted/40 transition-colors group flex items-start justify-between gap-4"
-              >
-                <div className="flex-1 min-w-0 space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-xs text-foreground group-hover:text-primary transition-colors">
-                      {reply.title}
+            filteredReplies.map((reply) => {
+              const text = fill(reply.text);
+              return (
+                <div key={reply.id} className="flex items-start gap-3 px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={() => onSelectReply(text, false)}
+                    className="min-w-0 flex-1 space-y-1 text-right"
+                    title="إدراج في مربع الرد"
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-foreground">{reply.title}</span>
+                      <span className="text-[10px] text-muted-foreground">
+                        {QUICK_REPLIES_CATEGORIES.find((c) => c.id === reply.category)?.label}
+                      </span>
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-medium">
-                      {QUICK_REPLIES_CATEGORIES.find((c) => c.id === reply.category)?.label}
+                    <span className="block text-xs leading-relaxed text-muted-foreground">
+                      {text}
                     </span>
+                  </button>
+
+                  <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
+                    <button
+                      type="button"
+                      onClick={() => onSelectReply(text, false)}
+                      title="إدراج في مربع الرد للتعديل قبل الإرسال"
+                      className="h-9 rounded-lg border border-border px-3 text-[11px] font-semibold text-foreground hover:bg-muted"
+                    >
+                      إدراج
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectReply(text, true)}
+                      title="إرسال مباشرة للعميل"
+                      className="flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-[11px] font-semibold text-foreground hover:bg-muted"
+                    >
+                      <Send className="size-3 rtl:rotate-180" />
+                      إرسال فوراً
+                    </button>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{reply.text}</p>
                 </div>
-
-                <div className="flex items-center gap-1.5 shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectReply(reply.text, false);
-                      onClose();
-                    }}
-                    title="إدراج في مربع الكتابة"
-                    className="px-2.5 py-1.5 text-[11px] font-semibold bg-muted hover:bg-muted-foreground/20 text-foreground rounded-lg transition-colors flex items-center gap-1"
-                  >
-                    إدراج
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectReply(reply.text, true);
-                      onClose();
-                    }}
-                    title="إرسال مباشرة للعميل"
-                    className="px-2.5 py-1.5 text-[11px] font-semibold bg-primary hover:opacity-90 text-primary-foreground rounded-lg transition-all flex items-center gap-1 shadow-xs"
-                  >
-                    <Send className="w-3 h-3" />
-                    إرسال فوراً
-                  </button>
-                </div>
-              </div>
-            ))
+              );
+            })
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="p-3 border-t border-border bg-muted/20 flex items-center justify-between text-xs text-muted-foreground">
-          <span>إجمالي القوالب المتوفرة: {filteredReplies.length}</span>
-          <button
-            onClick={onClose}
-            className="px-4 py-1.5 bg-card border border-border rounded-xl text-xs font-semibold text-foreground hover:bg-muted transition-colors"
-          >
-            إغلاق
-          </button>
         </div>
       </div>
     </div>

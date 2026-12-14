@@ -10,13 +10,17 @@ export const QUICK_REPLIES_CATEGORIES = [
   { id: "closing", label: "إغلاق وشكر" },
 ] as const;
 
+/*
+  {الاسم} and {رقم_الطلب} are filled from the conversation when a reply is
+  used (see `fillReplyTemplate`); with no value they disappear cleanly.
+*/
 export const DEFAULT_QUICK_REPLIES: QuickReply[] = [
   // Greeting
   {
     id: "g1",
     category: "greeting",
     title: "ترحيب عام",
-    text: "أهلاً بك في متجر بنانتو! 👋 كيف يمكننا مساعدتك اليوم؟",
+    text: "أهلاً {الاسم}، مرحباً بك في متجر بنانتو! 👋 كيف يمكننا مساعدتك اليوم؟",
   },
   {
     id: "g2",
@@ -30,7 +34,7 @@ export const DEFAULT_QUICK_REPLIES: QuickReply[] = [
     id: "p1",
     category: "prep",
     title: "بدء تجهيز الطلب",
-    text: "طلبك قيد التجهيز حالياً من قبل فريق العمل. سنقوم بإرسال بيانات الحساب والتعليمات خلال دقائق قليلة.",
+    text: "طلبك {رقم_الطلب} قيد التجهيز حالياً من قبل فريق العمل. سنقوم بإرسال بيانات الحساب والتعليمات خلال دقائق قليلة.",
   },
   {
     id: "p2",
@@ -50,7 +54,7 @@ export const DEFAULT_QUICK_REPLIES: QuickReply[] = [
     id: "d1",
     category: "done",
     title: "تم تسليم الطلب بنجاح",
-    text: "تم تجهيز وتسليم طلبك بنجاح! 🎮 يرجى مراجعة البيانات المرفقة وتسجيل الدخول، ثم تأكيد نجاح العملية معنا.",
+    text: "تم تجهيز وتسليم طلبك {رقم_الطلب} بنجاح! 🎮 يرجى مراجعة البيانات المرفقة وتسجيل الدخول، ثم تأكيد نجاح العملية معنا.",
   },
   {
     id: "d2",

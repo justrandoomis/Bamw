@@ -1,4 +1,12 @@
-import React, { useState, useEffect, useRef, useTransition } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useTransition,
+  useMemo,
+  useDeferredValue,
+  useCallback,
+} from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useChatRealtime } from "@/hooks/useChatRealtime";
 import { Thread, ChatMessage, ThreadMode, Order } from "@/lib/types";
@@ -25,8 +33,22 @@ import { ManualCompletionDialog } from "./ManualCompletionDialog";
 import { ReviewApprovalPanel } from "./ReviewApprovalPanel";
 import { AdminAvailabilityBar } from "./AdminAvailabilityBar";
 import { InboxFilter } from "./types";
+import {
+  DEFAULT_FILTER,
+  KNOWN_FILTERS,
+  buildOrderLookup,
+  countFilters,
+  filterThreads,
+  nextWaitingThreadId,
+  stepThread,
+  waitsForAdmin,
+} from "./inboxModel";
+import { useInboxAlerts } from "./useInboxAlerts";
+import { useIsPhone, usePhoneFrame } from "./usePhoneFrame";
 import { toast } from "sonner";
 import { normalizeMessage, type NormalizedChatMessage } from "@/lib/message-normalizer";
+
+const FILTER_KEY = "bn-admin-inbox-filter";
 
 interface AdminInboxViewProps {
   initialThreadId?: string | null;
@@ -36,7 +58,40 @@ interface AdminInboxViewProps {
 export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: AdminInboxViewProps) {
   const queryClient = useQueryClient();
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(initialThreadId);
-  const [activeFilter, setActiveFilter] = useState<InboxFilter>("order_queue");
+  const [activeFilter, setActiveFilterState] = useState<InboxFilter>(DEFAULT_FILTER);
+  /*
+    The tab the admin left the inbox on is the tab it opens on next time —
+    someone who works the order queue all day should not have to pick it again.
+  */
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(FILTER_KEY) as InboxFilter | null;
+      if (stored && KNOWN_FILTERS.includes(stored)) setActiveFilterState(stored);
+    } catch {
+      /* private mode */
+    }
+  }, []);
+  const setActiveFilter = useCallback((filter: InboxFilter) => {
+    setActiveFilterState(filter);
+    try {
+      window.localStorage.setItem(FILTER_KEY, filter);
+    } catch {
+      /* private mode */
+    }
+  }, []);
+  /*
+    The conversation being worked on stays in the list it was opened from,
+    even after a reply takes it off «بانتظاري» — a row vanishing under the
+    cursor made the list jump and j/k skip.
+  */
+  const [kept, setKept] = useState<{ filter: InboxFilter; id: string } | null>(null);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  const isPhone = useIsPhone();
+  const isPhoneRef = useRef(isPhone);
+  isPhoneRef.current = isPhone;
+  const showShortcutsRef = useRef(showShortcuts);
+  showShortcutsRef.current = showShortcuts;
+  const selectedThreadRef = useRef<Thread | null>(null);
   const [manualCompletion, setManualCompletion] = useState<{
     orderId: string;
     code: string;
@@ -44,6 +99,8 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     unmappedCount?: number;
   } | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const activeFilterRef = useRef(activeFilter);
+  activeFilterRef.current = activeFilter;
   const [, startTransition] = useTransition();
 
   // State to hold active messages for selected thread
@@ -93,17 +150,39 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     refetchInterval: 15000,
   });
 
-  // 3. Auto-select first thread if none selected on desktop
+  const orderLookup = useMemo(() => buildOrderLookup(orders), [orders]);
+  const deferredSearch = useDeferredValue(searchTerm);
+  const keepId = kept && kept.filter === activeFilter ? kept.id : null;
+  const visibleThreads = useMemo(
+    () => filterThreads(threads, orderLookup, activeFilter, deferredSearch, keepId),
+    [threads, orderLookup, activeFilter, deferredSearch, keepId],
+  );
+  const filterCounts = useMemo(() => countFilters(threads, orderLookup), [threads, orderLookup]);
+  const nextWaitingId = useMemo(
+    () => nextWaitingThreadId(threads, orderLookup, selectedThreadId),
+    [threads, orderLookup, selectedThreadId],
+  );
+  const nextWaitingCount = useMemo(
+    () => threads.filter((t) => t.id !== selectedThreadId && waitsForAdmin(t)).length,
+    [threads, selectedThreadId],
+  );
+  const { fresh, soundOn, setSoundOn } = useInboxAlerts(
+    threads,
+    selectedThreadId,
+    !isThreadsLoading,
+  );
+
+  // 3. Auto-select the first conversation of the open tab on desktop
   useEffect(() => {
     if (
       !selectedThreadId &&
-      threads.length > 0 &&
+      visibleThreads.length > 0 &&
       typeof window !== "undefined" &&
       window.innerWidth >= 768
     ) {
-      setSelectedThreadId(threads[0]?.id ?? null);
+      setSelectedThreadId(visibleThreads[0]?.id ?? null);
     }
-  }, [threads, selectedThreadId]);
+  }, [visibleThreads, selectedThreadId]);
 
   // 4. Clean conversation switch:
   // Reset message state, reset typing & presence, abort previous query
@@ -230,8 +309,13 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       setIsCustomerTyping(isCustomerTypingNow);
     },
     onPresenceUpdate: (participants) => {
-      const isCustomerOnlineNow = participants.some((p) => true);
-      setIsCustomerOnline(isCustomerOnlineNow);
+      /*
+        The customer, not anyone. This was `some(() => true)`, and the admin's
+        own heartbeat is a participant — so every customer showed as online
+        the moment the admin opened their conversation.
+      */
+      const customerId = selectedThreadRef.current?.userId;
+      setIsCustomerOnline(Boolean(customerId) && participants.some((p) => p.userId === customerId));
     },
     onReadUpdate: (data) => {
       if (data.readerRole === "user") {
@@ -258,10 +342,18 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     },
   });
 
-  const handleSelectThread = (threadId: string) => {
-    setSelectedThreadId(threadId);
-    markReadMutation.mutate(threadId);
-  };
+  const openThread = useCallback(
+    (threadId: string | null) => {
+      setSelectedThreadId(threadId);
+      if (threadId) {
+        setKept({ filter: activeFilterRef.current, id: threadId });
+        markReadMutation.mutate(threadId);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  const handleSelectThread = openThread;
 
   // 8. Send message mutation with optimistic updates, server ACK, and error retry
   const sendMutation = useMutation({
@@ -448,16 +540,39 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
   const statusMutation = useMutation({
     mutationFn: (data: { threadId: string; status: "open" | "closed" }) =>
       setThreadStatus({ data }),
+    onMutate: async (variables) => {
+      // The button flips at once; the poll confirms it.
+      await queryClient.cancelQueries({ queryKey: ["admin-threads"] });
+      const previous = queryClient.getQueryData<Thread[]>(["admin-threads"]);
+      queryClient.setQueryData<Thread[]>(["admin-threads"], (current) =>
+        (current || []).map((t) =>
+          t.id === variables.threadId
+            ? {
+                ...t,
+                status: variables.status,
+                ...(variables.status === "closed"
+                  ? { mode: "RESOLVED" as ThreadMode, needsAdmin: false }
+                  : {}),
+              }
+            : t,
+        ),
+      );
+      return { previous };
+    },
+    onError: (error: unknown, _variables, context) => {
+      if (context?.previous) queryClient.setQueryData(["admin-threads"], context.previous);
+      toast.error(error instanceof Error ? error.message : "تعذر تغيير حالة المحادثة");
+    },
     onSuccess: (updatedThread, variables) => {
       queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
       if (variables.status === "closed") {
-        const remainingQueue = threads.filter(
-          (t) => t.id !== variables.threadId && t.status === "open" && t.mode !== "RESOLVED",
-        );
-        const nextThread = remainingQueue[0];
-        if (nextThread) {
-          setSelectedThreadId(nextThread.id);
-        }
+        /*
+          On to whoever has waited longest — not the first open thread in
+          whatever order the server happened to list them.
+        */
+        const next = nextWaitingThreadId(threads, orderLookup, variables.threadId);
+        if (next) openThread(next);
+        else if (isPhoneRef.current) setSelectedThreadId(null);
       }
     },
   });
@@ -477,7 +592,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       );
       const nextThread = nextActiveInQueue[0];
       if (nextThread) {
-        setSelectedThreadId(nextThread.id);
+        openThread(nextThread.id);
       }
     },
   });
@@ -532,8 +647,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
         result.nextOrder?.threadId ||
         threads.find((thread) => thread.orderId === result.nextOrder?.orderId)?.id;
       if (nextThreadId) {
-        setSelectedThreadId(nextThreadId);
-        markReadMutation.mutate(nextThreadId);
+        openThread(nextThreadId);
         toast.success(
           `اكتمل الطلب وتم الانتقال للتالي ${result.nextOrder?.code ? `#${result.nextOrder.code}` : ""} ⏭️`,
         );
@@ -593,8 +707,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
         result.nextOrder?.threadId ||
         threads.find((thread) => thread.orderId === result.nextOrder?.orderId)?.id;
       if (nextThreadId) {
-        setSelectedThreadId(nextThreadId);
-        markReadMutation.mutate(nextThreadId);
+        openThread(nextThreadId);
         toast.success(
           `تم الإكمال اليدوي${detail ? ` (${detail})` : ""} والانتقال للتالي ${
             result.nextOrder?.code ? `#${result.nextOrder.code}` : ""
@@ -612,20 +725,127 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     },
   });
 
-  // Hotkey support: Ctrl+K / Cmd+K to focus search input
+  const selectedThread = threads.find((t) => t.id === selectedThreadId) || null;
+  selectedThreadRef.current = selectedThread;
+
+  /*
+    Keyboard, on a desktop. Ctrl+K used to focus the inbox search — and the
+    admin shell opens its command palette on the same keys, so both fired.
+    Search is «/» now; nothing here takes a modifier.
+
+      J / K   next / previous conversation in the list (↑ ↓ on a focused row)
+      N       the conversation that has waited longest
+      R       reply (focus the box)          /   search
+      Esc     leave the box; on a phone, back to the list
+      ?       this list
+  */
+  const visibleRef = useRef(visibleThreads);
+  visibleRef.current = visibleThreads;
+  const nextWaitingRef = useRef(nextWaitingId);
+  nextWaitingRef.current = nextWaitingId;
+  const selectedRef = useRef(selectedThreadId);
+  selectedRef.current = selectedThreadId;
+
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-        e.preventDefault();
-        const searchEl = document.getElementById("inbox-search-input");
-        searchEl?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+      const target = e.target as HTMLElement | null;
+      const typing =
+        !!target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
+      if (e.key === "Escape") {
+        if (typing) {
+          target?.blur();
+          return;
+        }
+        if (showShortcutsRef.current) setShowShortcuts(false);
+        else if (isPhoneRef.current && selectedRef.current) setSelectedThreadId(null);
+        return;
+      }
+      if (typing) return;
+
+      const onRow = Boolean(target?.closest?.("[data-thread-id]"));
+      const step = (dir: 1 | -1) => {
+        const id = stepThread(visibleRef.current, selectedRef.current, dir);
+        if (id && id !== selectedRef.current) openThread(id);
+        if (id && onRow) {
+          requestAnimationFrame(() =>
+            document.querySelector<HTMLElement>(`[data-thread-id="${CSS.escape(id)}"]`)?.focus(),
+          );
+        }
+      };
+
+      switch (e.key) {
+        case "j":
+        case "J":
+          e.preventDefault();
+          step(1);
+          break;
+        case "k":
+        case "K":
+          e.preventDefault();
+          step(-1);
+          break;
+        case "ArrowDown":
+          if (onRow) {
+            e.preventDefault();
+            step(1);
+          }
+          break;
+        case "ArrowUp":
+          if (onRow) {
+            e.preventDefault();
+            step(-1);
+          }
+          break;
+        case "n":
+        case "N":
+          if (nextWaitingRef.current) {
+            e.preventDefault();
+            openThread(nextWaitingRef.current);
+          }
+          break;
+        case "r":
+        case "R":
+          e.preventDefault();
+          document
+            .querySelector<HTMLTextAreaElement>('textarea[aria-label="الرد على العميل"]')
+            ?.focus();
+          break;
+        case "/":
+          e.preventDefault();
+          document.getElementById("inbox-search-input")?.focus();
+          break;
+        case "?":
+          e.preventDefault();
+          setShowShortcuts((open) => !open);
+          break;
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openThread]);
 
-  const selectedThread = threads.find((t) => t.id === selectedThreadId) || null;
+  /*
+    On a phone an open conversation is the whole screen. The attribute lets
+    the admin shell hide its own bars while it is.
+  */
+  const conversationOnPhone =
+    isPhone && Boolean(selectedThreadId) && activeFilter !== "pending_reviews";
+  const phoneFrame = usePhoneFrame(conversationOnPhone);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (conversationOnPhone) root.dataset.adminChatOpen = "1";
+    else delete root.dataset.adminChatOpen;
+    return () => {
+      delete root.dataset.adminChatOpen;
+    };
+  }, [conversationOnPhone]);
 
   return (
     <ConversationErrorBoundary>
@@ -660,8 +880,9 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
             style={{ direction: "rtl" }}
           >
             <CustomerList
-              threads={threads}
-              orders={orders}
+              threads={visibleThreads}
+              counts={filterCounts}
+              orderLookup={orderLookup}
               selectedThreadId={selectedThreadId}
               onSelectThread={handleSelectThread}
               activeFilter={activeFilter}
@@ -670,15 +891,25 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
               onChangeSearchTerm={setSearchTerm}
               isLoading={isThreadsLoading}
               pendingReviewCount={reviewSubmissions?.count ?? 0}
+              fresh={fresh}
+              soundOn={soundOn}
+              onToggleSound={() => setSoundOn(!soundOn)}
+              onShowShortcuts={() => setShowShortcuts((open) => !open)}
             />
           </div>
 
           {/* Column 2: Active Conversation Main Area (Center/Right on Desktop: 1fr) */}
           <div
-            className={`flex-1 h-full min-w-0 bg-card flex flex-col ${
-              !selectedThreadId && activeFilter !== "pending_reviews" ? "hidden md:flex" : "flex"
+            className={`min-w-0 flex-col bg-card ${
+              conversationOnPhone
+                ? "fixed inset-x-0 top-0 z-40 flex"
+                : `h-full flex-1 ${
+                    !selectedThreadId && activeFilter !== "pending_reviews"
+                      ? "hidden md:flex"
+                      : "flex"
+                  }`
             }`}
-            style={{ direction: "rtl" }}
+            style={{ direction: "rtl", ...phoneFrame }}
           >
             {activeFilter === "pending_reviews" ? (
               /*
@@ -771,11 +1002,55 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
                   }
                 }}
                 isSending={sendMutation.isPending}
+                nextWaitingCount={nextWaitingCount}
+                onNextWaiting={() => {
+                  if (nextWaitingId) openThread(nextWaitingId);
+                }}
               />
             )}
           </div>
         </div>
       </div>
+
+      {showShortcuts && (
+        <div
+          className="fixed bottom-4 left-4 z-50 hidden w-72 rounded-xl border border-border bg-card p-4 text-xs text-foreground shadow-lg md:block"
+          dir="rtl"
+          role="note"
+        >
+          <div className="mb-2 flex items-center justify-between">
+            <span className="font-bold">اختصارات صندوق المحادثات</span>
+            <button
+              type="button"
+              onClick={() => setShowShortcuts(false)}
+              className="rounded px-1.5 text-muted-foreground hover:text-foreground"
+              aria-label="إغلاق"
+            >
+              ✕
+            </button>
+          </div>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
+            {[
+              ["J / K", "المحادثة التالية / السابقة"],
+              ["N", "من ينتظر أطول وقت"],
+              ["R", "كتابة رد"],
+              ["Enter", "إرسال (Shift+Enter سطر جديد)"],
+              ["/", "في مربع الرد: الردود الجاهزة — خارجه: البحث"],
+              ["Esc", "الخروج من مربع الرد"],
+              ["?", "إظهار / إخفاء هذه القائمة"],
+            ].map(([key, label]) => (
+              <React.Fragment key={key}>
+                <dt>
+                  <kbd className="rounded border border-border px-1.5 font-mono text-[11px]">
+                    {key}
+                  </kbd>
+                </dt>
+                <dd className="text-muted-foreground">{label}</dd>
+              </React.Fragment>
+            ))}
+          </dl>
+        </div>
+      )}
 
       <ManualCompletionDialog
         isOpen={Boolean(manualCompletion)}
