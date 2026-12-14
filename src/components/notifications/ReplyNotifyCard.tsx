@@ -92,12 +92,12 @@ export default function ReplyNotifyCard() {
   }, [snoozed]);
 
   const telegramReachable = telegram.data ? telegramReachesMember(telegram.data) : null;
-  const pushReady = Boolean(status.data?.push.enabled && status.data.push.publicKey);
+  const pushReady = Boolean(status.data?.push?.enabled && status.data.push?.publicKey);
 
   const options: Option[] = [];
   if (pushReady && support === "supported" && !denied) options.push("browser");
   if (telegramReachable === false) options.push("telegram");
-  if (status.data?.email.enabled) options.push("email");
+  if (status.data?.email?.enabled) options.push("email");
   const iosHint = pushReady && support === "ios-install";
 
   /*
@@ -133,7 +133,7 @@ export default function ReplyNotifyCard() {
   }, []);
 
   const turnOnBrowser = async () => {
-    const key = status.data?.push.publicKey;
+    const key = status.data?.push?.publicKey;
     if (!key || busy) return;
     setBusy("browser");
     // Straight from the tap: `enableBrowserPush` asks for permission before anything else.
@@ -304,9 +304,9 @@ export default function ReplyNotifyCard() {
                     : option === "telegram"
                       ? tr("ربط تلغرام")
                       : tr("البريد الإلكتروني")}
-                  {option === "email" && status.data?.email.address ? (
+                  {option === "email" && status.data?.email?.address ? (
                     <span className="text-[11.5px] font-medium opacity-80" dir="ltr">
-                      {status.data.email.address}
+                      {status.data.email?.address}
                     </span>
                   ) : null}
                 </button>
