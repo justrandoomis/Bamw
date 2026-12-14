@@ -9,9 +9,11 @@
 
 import { detect, findProducts, type Detection } from "./intent";
 import { BUILTIN_ARTICLES } from "./kb";
-import { INTENT_PHRASES } from "./lexicon";
-import { detectSensitive, sensitiveReply } from "./sensitive";
+import { INTENT_PHRASES, PROBLEM_HINTS, TOPUP_HINTS } from "./lexicon";
+import { detectSensitive, looksLikeSecret, sensitiveReply } from "./sensitive";
 import { detectLang, matchAny, norm, surfaces } from "./normalize";
+import { cashOnDeliveryAllowed, PAYMENT_METHODS } from "../payment-method";
+import { TOPUP_METHODS, type TopUpMethodInfo } from "../../components/wallet/methods";
 import {
   emptyMemory,
   type KbArticle,
@@ -274,6 +276,165 @@ function orderLines(order: SafeOrder, symbol: string, lang: SupportLang): string
   return lines.join("\n");
 }
 
+/* ------------------------------------------------------------ shop facts */
+
+/**
+ * English names for the wallet top-up methods. The Arabic name, the order and
+ * which methods exist all come from `components/wallet/methods.ts`; a method
+ * added there without an English name here is shown by its Arabic label.
+ */
+const TOPUP_NAME_EN: Record<string, string> = {
+  rafidain: "Rafidain Mastercard",
+  zain_cash: "Zain Cash",
+  eshop_card: "Nintendo eShop card",
+  binance: "Binance Pay",
+  banan_code: "Bananto code",
+  crypto: "Crypto",
+};
+
+/** The top-up methods this shop takes now, in the owner's order. */
+export function topUpMethodsFor(ctx: Pick<SupportContext, "topUpMethods">): TopUpMethodInfo[] {
+  const allowed = ctx.topUpMethods;
+  return TOPUP_METHODS.filter((method) =>
+    allowed ? allowed.includes(method.key) : method.key !== "crypto",
+  );
+}
+
+/** «•» list of top-up methods with the one-line hint the wallet sheet shows. */
+function topUpLines(ctx: SupportContext, lang: SupportLang): string[] {
+  return topUpMethodsFor(ctx).map((method) =>
+    lang === "ar"
+      ? `• ${method.label} — ${method.hint}`
+      : `• ${TOPUP_NAME_EN[method.key] ?? method.label}`,
+  );
+}
+
+/**
+ * How a purchase is paid, from the checkout's own rule: the wallet always,
+ * cash on delivery only when every line is a physical item.
+ */
+export function paymentAnswer(
+  ctx: SupportContext,
+  lang: SupportLang,
+  product?: SafeProduct,
+): string {
+  const codExists = PAYMENT_METHODS.includes("cash_on_delivery");
+  const codForProduct = product ? cashOnDeliveryAllowed([{ kind: product.kind }]) : undefined;
+  const methods = topUpLines(ctx, lang);
+  const name = product ? (lang !== "ar" && product.titleEn ? product.titleEn : product.title) : "";
+
+  if (lang === "ar") {
+    const lines = [
+      "الدفع في المتجر يكون من رصيد محفظتك في الموقع. تعبّئ المحفظة أولاً بإحدى هذه الطرق:",
+      ...methods,
+      "التعبئة من صفحة المحفظة (/wallet)، وبعد ما يُضاف الرصيد تكمل الطلب من السلة.",
+    ];
+    if (codExists) {
+      lines.push(
+        codForProduct === undefined
+          ? "الدفع عند الاستلام متاح فقط للطلبات التي كل منتجاتها أجهزة أو إكسسوارات تُوصَّل؛ الألعاب والحسابات الرقمية تُدفع من المحفظة."
+          : codForProduct
+            ? `«${name}» يمكن دفعه عند الاستلام أيضاً، بشرط ألا يكون في نفس الطلب منتج رقمي.`
+            : `«${name}» منتج رقمي، فيُدفع من المحفظة فقط (لا يوجد دفع عند الاستلام للمنتجات الرقمية).`,
+      );
+    }
+    return lines.join("\n");
+  }
+
+  const header =
+    lang === "ku"
+      ? "Dravdan ji cizdana te ya li malperê ye. Pêşî cizdanê bi yek ji van rêyan dagire:"
+      : lang === "tr"
+        ? "Ödeme sitedeki cüzdan bakiyenizden yapılır. Önce cüzdanı şu yollardan biriyle doldurun:"
+        : "Purchases are paid from your on-site wallet balance. Top it up first with one of these:";
+  const footer =
+    lang === "ku"
+      ? "Ji rûpela cizdanê (/wallet) dagire, paşê siparîşê ji selikê temam bike."
+      : lang === "tr"
+        ? "Cüzdan sayfasından (/wallet) yükleyin, sonra siparişi sepetten tamamlayın."
+        : "Top up from the wallet page (/wallet), then complete the order from your cart.";
+  const cod =
+    lang === "ku"
+      ? "Dravdana dema radestkirinê tenê ji bo siparîşên ku hemû berhem amûr an aksesuar in."
+      : lang === "tr"
+        ? "Kapıda ödeme yalnızca tüm ürünleri cihaz veya aksesuar olan siparişlerde geçerlidir."
+        : codForProduct === undefined
+          ? "Cash on delivery is available only when every item in the order is a console or accessory; digital games and accounts are paid from the wallet."
+          : codForProduct
+            ? `"${name}" can also be paid cash on delivery, as long as the order has no digital item.`
+            : `"${name}" is digital, so it is paid from the wallet only.`;
+  return [header, ...methods, footer, ...(codExists ? [cod] : [])].join("\n");
+}
+
+/** A published policy clause by id, as its one-line summary. */
+function policyLine(ctx: SupportContext, key: string): string | undefined {
+  const clause = (ctx.policies ?? []).find((policy) => policy.key === key);
+  if (!clause) return undefined;
+  return (clause.summary || clause.body || "").trim() || undefined;
+}
+
+/** Arabic-Indic digits to ASCII so «٤٥٠٠٠» is checked like «45000». */
+function asciiDigits(text: string): string {
+  return text.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
+/**
+ * Whether a model-written reply may be shown as it is.
+ *
+ * The model's text used to go to the customer untouched. It is refused when
+ * it promises a refund or a discount, asks for a password, card number or
+ * code, or names a price that is not a catalogue price, an order total, the
+ * member's own balance or a delivery fee from the settings. A refused reply
+ * falls back to the scripted answer for the same message.
+ */
+export function generatedReplyIsSafe(text: string, ctx: SupportContext): boolean {
+  const body = asciiDigits(String(text ?? ""));
+  const flat = norm(body);
+
+  const promisesRefund =
+    /(نرجعلك|نرجع لك|راح نرجع|سنعيد لك|سيتم استرداد|سنسترد|نسترجع لك|راح نسترجع|استرداد كامل|نعوضك|سنعوضك|we will refund|we ll refund|will be refunded|full refund|refund you|money back)/i.test(
+      flat,
+    );
+  const promisesDiscount =
+    /(خصم خاص|خصم لك|نعطيك خصم|اعطيك خصم|راح تحصل خصم|كوبون|كود خصم|special discount|discount for you|coupon|promo code)/i.test(
+      flat,
+    ) || /\d+\s*(%|٪)/.test(body);
+  const asksSecret =
+    /(ارسل|ارسلي|ابعث|ابعثلي|اكتب|اكتبلي|زودني|شاركني|عطيني|اعطني|send|share|give me|type|provide|tell me)\s.{0,40}(كلمه السر|كلمه المرور|الباسورد|باسورد|الرمز السري|رقم البطاقه|رمز التحقق|كود التحقق|password|card number|cvv|pin|otp|verification code|security code)/i.test(
+      flat,
+    );
+  if (promisesRefund || promisesDiscount || asksSecret) return false;
+
+  const allowed = new Set<number>();
+  for (const product of ctx.products) if (product.price > 0) allowed.add(Math.round(product.price));
+  for (const order of [...ctx.orders, ...(ctx.activeOrder ? [ctx.activeOrder] : [])])
+    allowed.add(Math.round(order.total));
+  if (ctx.wallet) {
+    allowed.add(Math.round(ctx.wallet.balance));
+    allowed.add(Math.round(ctx.wallet.bananaBalance));
+    for (const entry of ctx.wallet.pendingTopUps) allowed.add(Math.round(entry.amount));
+  }
+  if (ctx.delivery) {
+    allowed.add(Math.round(ctx.delivery.base));
+    for (const row of ctx.delivery.cities) allowed.add(Math.round(row.price));
+  }
+
+  const PRICE =
+    /(\d[\d,٬.]*)\s*(الف|ألف|k\b)?\s*(?=د\.?\s?ع|دينار|iqd|IQD)|(?:IQD|iqd|د\.ع)\s*(\d[\d,٬.]*)|(\d[\d,٬.]*)\s*(الف|ألف)/g;
+  for (const match of body.matchAll(PRICE)) {
+    const digits = match[1] ?? match[3] ?? match[4] ?? "";
+    const thousand = match[2] ?? match[5];
+    const cleaned = /^\d{1,3}(\.\d{3})+\.?$/.test(digits)
+      ? digits.replace(/\./g, "")
+      : digits.replace(/[,٬]/g, "").replace(/\.$/, "");
+    let value = Number(cleaned);
+    if (!Number.isFinite(value) || value <= 0) continue;
+    if (thousand) value *= 1000;
+    if (!allowed.has(Math.round(value))) return false;
+  }
+  return true;
+}
+
 /** Pick the best knowledge-base article */
 function pickArticle(
   input: string,
@@ -328,7 +489,8 @@ export function supportAnswer(
       cards: [],
       suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
       // A refusal should not dead-end: staff can still take it from here.
-      escalate: sensitive !== "other_customer",
+      // A typed secret is a warning, not a case for staff.
+      escalate: sensitive !== "other_customer" && sensitive !== "secret",
       memory: ctx.memory,
       trace: {
         intent: "unknown",
@@ -392,6 +554,8 @@ export function supportAnswer(
       askedQuestions: options.asked
         ? [...new Set([...memory.askedQuestions, options.asked])]
         : memory.askedQuestions,
+      // Any answer the engine could place ends a run of «I didn't get that».
+      unknownStreak: options.memory?.unknownStreak ?? 0,
     };
     return {
       text,
@@ -412,8 +576,16 @@ export function supportAnswer(
     };
   };
 
-  // 1. If Gemini AI already constructed a rich generative answer, use it directly!
-  if (hint?.generatedResponse) {
+  /*
+    1. A model-written answer is used only when it passes the guard: no refund
+    or discount promises, no request for a secret, no price the catalogue does
+    not have. Otherwise the scripted answer below is given instead.
+  */
+  if (
+    hint?.generatedResponse &&
+    !looksLikeSecret(input) &&
+    generatedReplyIsSafe(hint.generatedResponse, ctx)
+  ) {
     const cards: SupportCard[] = [];
     if (detection.products.length) {
       cards.push(...detection.products.slice(0, 3).map((p) => productCard(p, symbol, lang)));
@@ -454,6 +626,9 @@ export function supportAnswer(
       suggestions: [SUGGESTIONS_I18N[lang]?.support ?? "تحدث مع الدعم"],
       reason,
     });
+
+  /** Arabic, or English for an English/Turkish reader (no Turkish copy yet). */
+  const say = (ar: string, en: string) => (lang === "en" || lang === "tr" ? en : ar);
 
   if (!norm(input)) {
     const emptyMsg =
@@ -544,6 +719,15 @@ export function supportAnswer(
     case "order_where":
     case "payment_receipt":
     case "delivery_address": {
+      if (detection.unknownOrderCode) {
+        return build(
+          say(
+            `ما لقيت طلباً برقم ${detection.unknownOrderCode} ضمن طلبات حسابك. تأكد من الرقم، أو افتح «طلباتي» (/orders) لترى كل طلباتك.`,
+            `I can't find an order ${detection.unknownOrderCode} on your account. Please check the code, or open "My orders" (/orders) to see all of yours.`,
+          ),
+          { reason: "order_code_not_found" },
+        );
+      }
       if (!ctx.orders.length && !ctx.activeOrder) {
         const noOrdersText =
           lang === "en"
@@ -577,41 +761,116 @@ export function supportAnswer(
     }
 
     case "payment_how": {
-      const text =
-        lang === "en"
-          ? "Accepted Payment Methods:\n• ZainCash (زين كاش)\n• First Iraqi Bank (FIB)\n• AsiaPay (آسيا باي)\n• Visa & Mastercard\n• Binance Pay (USDT Crypto)\n• Banana Wallet Balance\n\nAfter placing an order, upload your receipt in the chat for instant confirmation and delivery."
-          : lang === "ku"
-            ? "Rêyên dravdanê yên berdest:\n• ZainCash\n• FIB (First Iraqi Bank)\n• AsiaPay\n• Karta Bankî (Visa / Master)\n• Binance Pay (USDT)\n• Cizdana Mûzê\n\nPiştî siparîşê, wêneya wergirtinê li vir bar bike bo pejirandina bilez."
-            : lang === "tr"
-              ? "Geçerli Ödeme Yöntemleri:\n• ZainCash\n• FIB (First Iraqi Bank)\n• AsiaPay\n• Kredi Kartı (Visa / MasterCard)\n• Binance Pay (USDT Kripto)\n• Banana Cüzdan Bakiyesi\n\nSiparişten sonra dekont görüntüsünü bu sohbete yükleyerek anında onaylatabilirsiniz."
-              : "طرق الدفع المتوفرة:\n• زين كاش (ZainCash)\n• المصرف العراقي الأول (FIB)\n• آسيا باي (AsiaPay)\n• البطاقات المصرفية (فيزا / ماستركارد)\n• باينانس باي (Binance Pay / USDT)\n• رصيد محفظة الموز\n\nبعد إتمام الطلب، أرسل صورة الوصل في المحادثة لتأكيده وتجهيزه فوراً.";
-      return build(text, {
+      const product = detection.products.length === 1 ? detection.products[0] : undefined;
+      return build(paymentAnswer(ctx, lang, product), {
         suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
         reason: "faq_payment",
       });
     }
 
+    case "delivery_info": {
+      const fees = ctx.delivery;
+      const flat = norm(input);
+      const city = fees?.cities.find((row) => {
+        const core = norm(row.city).replace(/^ال/, "");
+        return core.length >= 3 && flat.includes(core);
+      });
+      const fee = (value: number) => `${Math.round(value).toLocaleString("en-US")} ${symbol}`;
+      const feeAr = fees
+        ? city
+          ? `رسوم التوصيل إلى ${city.city}: ${fee(city.price)}.`
+          : `رسوم التوصيل ${fee(fees.base)}${fees.cities.length ? "، وتختلف لبعض المحافظات" : ""}.`
+        : "";
+      const feeEn = fees
+        ? city
+          ? `Delivery to ${city.city} costs ${fee(city.price)}.`
+          : `Delivery costs ${fee(fees.base)}${fees.cities.length ? ", with a different fee for some cities" : ""}.`
+        : "";
+      return build(
+        say(
+          [
+            "التوصيل يخص الأجهزة والإكسسوارات؛ الألعاب والحسابات الرقمية تُسلَّم داخل محادثة الطلب بلا توصيل.",
+            feeAr,
+            "اكتب مدينتك عند إتمام الطلب في السلة وتظهر لك رسوم التوصيل قبل التأكيد.",
+          ]
+            .filter(Boolean)
+            .join(" "),
+          [
+            "Delivery applies to consoles and accessories; digital games and accounts are handed over in the order chat.",
+            feeEn,
+            "Enter your city at checkout and the delivery fee is shown before you confirm.",
+          ]
+            .filter(Boolean)
+            .join(" "),
+        ),
+        { reason: city ? "delivery_fee_city" : fees ? "delivery_fee" : "delivery_general" },
+      );
+    }
+
+    case "site_login": {
+      return build(
+        say(
+          "لاسترجاع كلمة مرور حسابك في الموقع: افتح صفحة الدخول (/auth) واضغط «هل نسيت كلمة المرور؟»، ثم اختر الاسترجاع برقم الهاتف أو برقم العضوية أو بالبريد الإلكتروني إن كان مربوطاً بحسابك، ويصلك رمز تعيّن به كلمة مرور جديدة. لا ترسل كلمة المرور هنا. وإذا كنت تقصد حساب نينتندو الذي استلمته من طلب، فبياناته في محادثة ذلك الطلب.",
+          "To reset your website password: open the sign-in page (/auth), tap \"Forgot password?\", then reset by phone number, member number, or email if one is linked — you'll get a code to set a new password. Please don't send your password here. If you mean a Nintendo account you received in an order, its details are in that order's chat.",
+        ),
+        {
+          suggestions: [SUGGESTIONS_I18N[lang]?.support ?? "تحدث مع الدعم"],
+          reason: "site_password_reset",
+        },
+      );
+    }
+
     case "account_credentials": {
       const order = detection.order;
-      const delivered = order?.items.filter((item) => item.credsSentAt) ?? [];
-      if (delivered.length) {
-        const text =
-          lang === "en"
-            ? `Your account login details have been delivered in this chat under the 'Account Credentials' message card. Tap 'Show' to reveal the password.`
-            : `بيانات حسابك مرسلة في هذه المحادثة. اضغط على «إظهار» لعرض كلمة المرور.`;
-        return build(text, {
-          suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
-          reason: "credentials_already_delivered",
-        });
+      if (!order) {
+        return build(
+          say(
+            "لا توجد طلبات على حسابك حتى الآن، لذلك لا توجد بيانات حساب لعبة لإرسالها. إذا كانت مشكلتك في الدخول إلى حسابك بالموقع فاكتب «نسيت كلمة المرور» وأشرح لك الخطوات.",
+            "There are no orders on your account yet, so there are no game account details to send. If you can't sign in to the website, type \"forgot password\" and I'll walk you through it.",
+          ),
+          { reason: "credentials_no_order" },
+        );
       }
-      const text =
-        lang === "en"
-          ? "Account credentials will be sent directly in this chat as soon as payment is confirmed."
-          : "الطلب قيد التجهيز، وتصلك بيانات الحساب في هذه المحادثة فور تأكيد الدفع.";
-      return build(text, {
-        suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
-        reason: "credentials_in_preparation",
-      });
+      const delivered = order.items.filter((item) => item.credsSentAt);
+      const card: SupportCard = {
+        kind: "order",
+        code: order.code,
+        text: order.items.map((i) => i.title).join(", "),
+      };
+      if (delivered.length) {
+        return build(
+          say(
+            `بيانات الحساب مرسلة في محادثة الطلب ${order.code}. افتحها واضغط «إظهار» لعرض كلمة المرور.`,
+            `Your account details were delivered in the chat of order ${order.code}. Open it and tap "Show" to reveal the password.`,
+          ),
+          { cards: [card], reason: "credentials_already_delivered" },
+        );
+      }
+      if (order.status === "cancelled") {
+        return build(
+          say(
+            `طلبك ${order.code} ملغى، لذلك لن تُرسل بيانات له.`,
+            `Order ${order.code} is cancelled, so no account details will be sent for it.`,
+          ),
+          { cards: [card], reason: "credentials_order_cancelled" },
+        );
+      }
+      if (order.paymentStatus !== "paid") {
+        return build(
+          say(
+            `طلبك ${order.code} لم يُدفع بعد (${PAYMENT_I18N.ar[order.paymentStatus] ?? order.paymentStatus})، وتُرسل بيانات الحساب في محادثة الطلب بعد تأكيد الدفع.`,
+            `Order ${order.code} is not paid yet (${PAYMENT_I18N.en[order.paymentStatus] ?? order.paymentStatus}); the account details are sent in the order chat once payment is confirmed.`,
+          ),
+          { cards: [card], reason: "credentials_order_unpaid" },
+        );
+      }
+      return build(
+        say(
+          `طلبك ${order.code} مدفوع وقيد التجهيز، وتصلك بيانات الحساب في محادثة الطلب فور تجهيزها.`,
+          `Order ${order.code} is paid and being prepared; the account details arrive in the order chat as soon as they're ready.`,
+        ),
+        { cards: [card], reason: "credentials_in_preparation" },
+      );
     }
 
     case "verification_code": {
@@ -631,17 +890,31 @@ export function supportAnswer(
     case "primary_device": {
       const { article } = pickArticle(input, detection, ctx.articles, memory, hint?.articleId);
       if (article) {
-        return build(
-          [`${article.title}:`, ...article.steps.map((step, i) => `${i + 1}. ${step}`)].join("\n"),
-          {
-            articleId: article.id,
-            suggestions: [
-              lang === "en" ? "Still not working" : "جربت وما نفع",
-              SUGGESTIONS_I18N[lang]?.support ?? "تحدث مع الدعم",
-            ],
-            reason: "article_match",
-          },
-        );
+        const steps = article.steps.map((step, i) => `${i + 1}. ${step}`);
+        // An article the admin marked «escalate» hands over, after its steps if it has any.
+        if (article.escalate) {
+          return build(
+            [...(steps.length ? [`${article.title}:`, ...steps] : []), escalateNote].join("\n"),
+            {
+              articleId: article.id,
+              escalate: true,
+              suggestions: [SUGGESTIONS_I18N[lang]?.support ?? "تحدث مع الدعم"],
+              reason: "article_escalate",
+            },
+          );
+        }
+        // Its clarifying question closes the answer once, so the next message can narrow it.
+        const ask =
+          article.ask && !memory.askedQuestions.includes(article.id) ? article.ask : undefined;
+        return build([`${article.title}:`, ...steps, ...(ask ? [ask] : [])].join("\n"), {
+          articleId: article.id,
+          ...(ask ? { asked: article.id } : {}),
+          suggestions: [
+            lang === "en" ? "Still not working" : "جربت وما نفع",
+            SUGGESTIONS_I18N[lang]?.support ?? "تحدث مع الدعم",
+          ],
+          reason: "article_match",
+        });
       }
       const text =
         lang === "en"
@@ -654,28 +927,88 @@ export function supportAnswer(
     }
 
     case "refund_cancel": {
-      const text =
-        lang === "en"
-          ? "Orders can be cancelled free of charge prior to digital credentials delivery or physical shipment dispatch. All accounts are backed by a full warranty guarantee."
-          : "يمكن إلغاء الطلب مجاناً قبل تسليم بيانات الحساب أو قبل شحن المنتج. جميع الحسابات مغطاة بضمان كامل في حال وجود أي عطل.";
+      /*
+        Never a promise: a cancellation or refund is decided by staff against
+        the order's delivery record. The bot says what the policy says and
+        hands over.
+      */
+      const clauses = [
+        policyLine(ctx, "policy_no_refund"),
+        policyLine(ctx, "policy_wallet"),
+      ].filter((line): line is string => Boolean(line));
+      const order = detection.order;
+      const text = say(
+        [
+          `طلبات الإلغاء والاسترجاع يراجعها فريق الدعم، ولا أستطيع تنفيذها أو تأكيدها بنفسي.${order ? ` (طلبك ${order.code})` : ""}`,
+          ...clauses,
+          "سأحوّلك لموظف الآن — اكتب سبب الطلب وسيردّ عليك في نفس المحادثة.",
+        ].join("\n"),
+        [
+          `Cancellations and refunds are reviewed by our support team; I can't carry them out or confirm them myself.${order ? ` (order ${order.code})` : ""}`,
+          "I'm handing you to a team member now — write the reason and they'll reply in this chat.",
+        ].join("\n"),
+      );
       return build(text, {
-        suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
-        reason: "policy_refund",
+        ...(order
+          ? {
+              cards: [
+                {
+                  kind: "order" as const,
+                  code: order.code,
+                  text: order.items.map((i) => i.title).join(", "),
+                },
+              ],
+            }
+          : {}),
+        escalate: true,
+        suggestions: [SUGGESTIONS_I18N[lang]?.support ?? "تحدث مع الدعم"],
+        reason: "refund_to_staff",
       });
     }
 
     case "warranty": {
-      const text =
-        lang === "en"
-          ? "All digital accounts and games come with a 100% Lifetime Guarantee: if you ever encounter any access or technical issues, we fix or replace it immediately and free of charge!"
-          : "جميع الحسابات والألعاب الرقمية مشمولة بضمان استمرارية كامل: إذا واجهت أي مشكلة تقنية أو فقدان وصول يتم حلها أو استبدال الحساب فوراً ومجاناً.";
+      const clause = policyLine(ctx, "policy_warranty");
+      const text = say(
+        clause
+          ? `${clause} الشروط كاملة في صفحة السياسة (/policy). إذا واجهت مشكلة، اكتبها هنا مع رقم الطلب.`
+          : "إذا واجهت مشكلة في حساب أو لعبة استلمتها منا، اكتبها هنا مع رقم الطلب ويراجعها الفريق. شروط الضمان كاملة في صفحة السياسة (/policy).",
+        "If something you received from us stops working, describe it here with your order code and the team will review it. The full warranty terms are on the policy page (/policy).",
+      );
       return build(text, {
         suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
-        reason: "policy_warranty",
+        reason: clause ? "policy_warranty" : "policy_warranty_general",
       });
     }
 
     case "banana_wallet": {
+      // «شلون اشحن المحفظة» asks how to top up, not what the balance is.
+      if (matchAny(surfaces(input), TOPUP_HINTS)) {
+        const lines = [
+          say(
+            "تعبئة المحفظة من صفحة المحفظة (/wallet) بإحدى هذه الطرق:",
+            "Top up your wallet from the wallet page (/wallet) with one of these:",
+          ),
+          ...topUpLines(ctx, lang === "en" || lang === "tr" ? "en" : "ar"),
+        ];
+        if (ctx.wallet) {
+          lines.push(
+            say(
+              `رصيدك الحالي ${Math.round(ctx.wallet.balance).toLocaleString("en-US")} د.ع.`,
+              `Your current balance is ${Math.round(ctx.wallet.balance).toLocaleString("en-US")} IQD.`,
+            ),
+          );
+          if (ctx.wallet.pendingTopUps.length) {
+            lines.push(
+              say(
+                `لديك ${ctx.wallet.pendingTopUps.length} طلب تعبئة قيد المراجعة.`,
+                `You have ${ctx.wallet.pendingTopUps.length} top-up request(s) under review.`,
+              ),
+            );
+          }
+        }
+        return build(lines.join("\n"), { reason: "wallet_topup_methods" });
+      }
+
       // Answer with the member's own figures when they are available — a
       // generic explainer is useless to someone asking where their top-up went.
       const wallet = ctx.wallet;
@@ -781,6 +1114,37 @@ export function supportAnswer(
   }
 
   // Fallback for general queries
+  const streak = (memory.unknownStreak ?? 0) + 1;
+
+  // Twice in a row the engine could not place the message: a person takes it.
+  if (streak >= 2) {
+    return escalate(
+      "unknown_twice",
+      say(
+        "يبدو أني ما فهمت طلبك بدقة، فأحوّلك لموظف يكمل معك هنا — اكتب سؤالك وسيردّ عليك في نفس المحادثة.",
+        "I don't seem to understand what you need, so I'm handing you to a team member — write your question and they'll reply in this chat.",
+      ),
+    );
+  }
+
+  // «عندي مشكلة» with nothing else: ask which kind rather than guess.
+  if (matchAny(surfaces(input), PROBLEM_HINTS)) {
+    return build(
+      say(
+        "خليني أساعدك — شنو نوع المشكلة؟ طلب أو توصيل، دفع أو محفظة، حساب لعبة أو لعبة ما تشتغل، أو الدخول لحسابك بالموقع؟",
+        "Let me help — what kind of problem is it? An order or delivery, payment or wallet, a game account or a game that won't start, or signing in to the website?",
+      ),
+      {
+        suggestions:
+          lang === "en" || lang === "tr"
+            ? ["Order Status", "Payment Methods", "Game not working", "Talk to Support"]
+            : ["حالة طلبي", "طرق الدفع", "اللعبة ما تشتغل", "تحدث مع الدعم"],
+        reason: "problem_needs_kind",
+        memory: { unknownStreak: streak },
+      },
+    );
+  }
+
   const defaultText =
     lang === "en"
       ? "Welcome to Bananto Store! 🎮 I'm your AI gaming assistant. I can help you with: browsing games & accessories, checking prices, tracking orders, explaining payment methods, or transferring you to an admin."
@@ -793,6 +1157,7 @@ export function supportAnswer(
   return build(defaultText, {
     suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
     reason: "unknown_intent",
+    memory: { unknownStreak: streak },
   });
 }
 

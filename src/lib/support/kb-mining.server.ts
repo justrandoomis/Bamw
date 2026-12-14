@@ -7,7 +7,8 @@
  */
 
 import { listThreads, getMessages, getStore, updateStore } from "../db.server";
-import { norm, surfaces } from "./normalize";
+import { norm } from "./normalize";
+import { looksLikeSecret } from "./sensitive";
 import type { KbArticle } from "./types";
 import type { Thread, ChatMessage } from "../types";
 
@@ -31,18 +32,19 @@ export interface MinedKnowledgeItem {
 const SENSITIVE_PATTERNS = [
   // Emails
   /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
-  // Passwords / credentials lines
-  /(?:كلمة المرور|الباسورد|الباس|كلمه السر|password|pass|pin)\s*[:=]?\s*([^\s\n,،]+)/gi,
+  // Passwords / credentials: the word, any filler («is», «مالتي», «:»), and the value.
+  /(?:كلمة المرور|كلمه المرور|كلمة السر|كلمه السر|الباسورد|باسورد|الباس|password|passwd|pass|pin)(?:\s*(?:is|هو|هي|مالتي|مالي|[:=-]))*\s*[^\s,،]+/gi,
   /(?:البريد|الايميل|الحساب|email|user)\s*[:=]?\s*([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/gi,
-  // OTP codes (4-8 digits standalone or prefixed)
-  /(?:كود التحقق|رمز التحقق|كود|otp|code)\s*[:=]?\s*\b\d{4,8}\b/gi,
-  /\b\d{4,8}\b/g,
-  // Order numbers
-  /\b(?:ord-[a-zA-Z0-9_-]+|#?[A-Z0-9]{8,12})\b/gi,
+  // OTP codes, prefixed or standalone — but not device error codes like 2137-8056
+  /(?:كود التحقق|رمز التحقق|كود|otp|code)\s*[:=]?\s*\d{4,8}(?!\d)/gi,
+  /(?<![\d-])\d{4,8}(?![\d-])/g,
+  // Order numbers: shop codes and mixed letter+digit references
+  /\b(?:ord-[a-zA-Z0-9_-]+|BN-?(?:G-?)?[A-Za-z0-9]{4,})\b/gi,
+  /#?\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{8,12}\b/g,
   // Phone numbers (Iraqi and international)
   /(?:\+?964|00964|07)[0-9]{8,10}\b/g,
   // IBAN / Card / Master numbers
-  /\b(?:\d[ -]*?){13,16}\b/g,
+  /\b(?:\d[ -]*?){13,19}\b/g,
 ];
 
 /** Clean human greetings and personal addressing from admin text */
@@ -69,27 +71,82 @@ export function sanitizeTextForKnowledge(text: string): string {
   return clean;
 }
 
-/** Check if message contains unsanitizable sensitive content */
-function containsUnsafeContent(text: string): boolean {
-  const lower = text.toLowerCase();
-  const unsafeKeywords = [
-    "كلمة المرور",
-    "باسورد",
-    "password",
-    "otp",
-    "رمز التحقق",
-    "كود التحقق",
-    "وصل التحويل",
-    "صورة الحوالة",
-    "رقم البطاقة",
-    "رقم الحساب",
-    "mastercard",
-    "zaincash",
-  ];
-  // If the message is almost purely an OTP or credential exchange, don't learn from it
-  if (unsafeKeywords.some((k) => lower.includes(k)) && text.length < 50) {
-    return true;
-  }
+/**
+ * Words that mean a message is about a secret, a payment instrument or where
+ * someone lives. A pair containing any of them is dropped whole: scrubbing
+ * leaked («Your password is Hunter2» became «Your Hunter2»), and a name or a
+ * street cannot be scrubbed reliably at all.
+ */
+const UNSAFE_KEYWORDS = [
+  "كلمة المرور",
+  "كلمه المرور",
+  "كلمة السر",
+  "كلمه السر",
+  "باسورد",
+  "باسوورد",
+  "الباس",
+  "الرمز السري",
+  "الرقم السري",
+  "password",
+  "passwd",
+  "otp",
+  "رمز التحقق",
+  "كود التحقق",
+  "ايميل",
+  "إيميل",
+  "الايميل",
+  "البريد",
+  "email",
+  "e-mail",
+  "gmail",
+  "hotmail",
+  "yahoo",
+  "وصل التحويل",
+  "صورة الحوالة",
+  "رقم البطاقة",
+  "رقم الحساب",
+  "cvv",
+  "iban",
+  "mastercard",
+  "zaincash",
+  // Addresses
+  "عنوان",
+  "عنواني",
+  "عنوانك",
+  "شارع",
+  "زقاق",
+  "محلة",
+  "محله",
+  "قرب",
+  "مقابل",
+  "نقطة دالة",
+  "نقطه داله",
+  "دار رقم",
+  "address",
+  "street",
+];
+
+/** Something that reads like a phone number, card number or email address. */
+const UNSAFE_PATTERNS = [
+  /(?:\+?964|00964|\b0)7\d{9}\b/,
+  /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/,
+  /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/,
+  /\b(?:at|dot)\s+(?:gmail|hotmail|yahoo|outlook)\b/i,
+];
+
+/** Whether a message must never feed the knowledge base, whatever its length. */
+export function containsUnsafeContent(text: string, customerName?: string): boolean {
+  const lower = String(text ?? "").toLowerCase();
+  if (!lower.trim()) return false;
+  if (UNSAFE_KEYWORDS.some((keyword) => lower.includes(keyword))) return true;
+  if (UNSAFE_PATTERNS.some((pattern) => pattern.test(text))) return true;
+  if (looksLikeSecret(text)) return true;
+  // The customer's own name (any part of three letters or more) marks a personal reply.
+  const flat = ` ${norm(text)} `;
+  const nameParts = norm(customerName ?? "")
+    .split(" ")
+    .filter((part) => part.length >= 3);
+  if (nameParts.some((part) => flat.includes(` ${part} `))) return true;
   return false;
 }
 
@@ -198,7 +255,10 @@ export async function mineKnowledgeFromThread(thread: Thread): Promise<MinedKnow
 
       // Ensure valid text length and content
       if (userText.length >= 6 && adminText.length >= 15) {
-        if (!containsUnsafeContent(userText) && !containsUnsafeContent(adminText)) {
+        if (
+          !containsUnsafeContent(userText, thread.userName) &&
+          !containsUnsafeContent(adminText, thread.userName)
+        ) {
           pairs.push({ userMsg: current, adminMsg: next });
         }
       }
@@ -235,7 +295,8 @@ export async function mineKnowledgeFromThread(thread: Thread): Promise<MinedKnow
       category,
       usageCount: 1,
       ratingScore: 5.0,
-      status: "approved",
+      // Mined text goes live only after an admin has read it.
+      status: "pending_review",
       sourceThreadId: thread.id,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -324,14 +385,18 @@ export async function mineAllResolvedThreads(): Promise<{
         imageUrl: "",
         usageCount: 1,
         sourceThreadId: item.sourceThreadId,
-        status: "approved",
+        // Never live without an admin: the engine skips pending_review articles.
+        status: "pending_review",
       });
       newArticlesCount++;
     }
   }
 
   // Save updated KB to store settings
-  await updateStore((doc) => ({ ...doc, settings: { ...(doc.settings || {}), kbArticles: currentKb } }));
+  await updateStore((doc) => ({
+    ...doc,
+    settings: { ...(doc.settings || {}), kbArticles: currentKb },
+  }));
 
   return {
     totalMined: extractedItems.length,

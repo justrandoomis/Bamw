@@ -6,12 +6,12 @@
  * instead of guessing.
  */
 
-import { INTENT_PHRASES, HARDWARE_HINTS } from "./lexicon";
+import { FRUSTRATION_HINTS, INTENT_PHRASES, HARDWARE_HINTS } from "./lexicon";
 import {
   contentTokens,
   distance,
   findErrorCode,
-  findOrderCode,
+  findOrderReference,
   matchAny,
   norm,
   skeleton,
@@ -28,25 +28,77 @@ export interface Detection {
   errorCode?: string;
   orderCode?: string;
   order?: SafeOrder;
+  /**
+   * A shop order code typed in the message that is not one of this member's
+   * orders. The engine says so instead of answering about another order.
+   */
+  unknownOrderCode?: string;
   products: SafeProduct[];
   hardware: boolean;
   /** single-word / very short message */
   terse: boolean;
 }
 
-function scoreIntents(input: string): { intent: SupportIntent; score: number }[] {
+/** Pleasantries: they answer only when nothing else in the message scored. */
+const SMALL_TALK: SupportIntent[] = ["greeting", "thanks"];
+
+/**
+ * The more specific request wins whenever both scored. «اريد الغي الطلب» names
+ * the order, but what it asks for is a cancellation; «ما اكدر ادخل للموقع» is
+ * about the website account, not a delivered game account.
+ */
+const PRECEDENCE: { intent: SupportIntent; over: SupportIntent[] }[] = [
+  {
+    intent: "refund_cancel",
+    over: ["order_status", "order_where", "payment_receipt", "delivery_address"],
+  },
+  {
+    intent: "site_login",
+    over: ["account_login_problem", "account_credentials", "game_not_opening"],
+  },
+];
+
+export function scoreIntents(input: string): { intent: SupportIntent; score: number }[] {
   const forms = surfaces(input);
-  const scored: { intent: SupportIntent; score: number }[] = [];
+  let scored: { intent: SupportIntent; score: number }[] = [];
   for (const [intent, phrases] of Object.entries(INTENT_PHRASES) as [SupportIntent, string[]][]) {
     if (!phrases.length) continue;
+    const exact = SMALL_TALK.includes(intent);
     let score = 0;
     for (const phrase of phrases) {
-      const hit = matchAny(forms, [phrase]);
+      const hit = matchAny(forms, [phrase], { exact });
       if (hit) score += Math.min(6, Math.max(2, norm(phrase).split(" ").length * 2 + 1));
     }
     if (score > 0) scored.push({ intent, score });
   }
-  return scored.sort((a, b) => b.score - a.score);
+
+  // «مرحبا اريد اعرف وين وصل طلبي» is an order question that opens politely.
+  if (scored.some((row) => !SMALL_TALK.includes(row.intent))) {
+    scored = scored.filter((row) => !SMALL_TALK.includes(row.intent));
+  }
+  scored.sort((a, b) => b.score - a.score);
+
+  for (const rule of PRECEDENCE) {
+    const winner = scored.find((row) => row.intent === rule.intent);
+    const top = scored[0];
+    if (winner && top && top !== winner && rule.over.includes(top.intent)) {
+      scored = [
+        { ...winner, score: Math.max(winner.score, top.score + 1) },
+        ...scored.filter((row) => row !== winner),
+      ];
+    }
+  }
+
+  // Anger or «nobody answers» goes to a person, whatever else was said.
+  if (matchAny(forms, FRUSTRATION_HINTS)) {
+    const human = scored.find((row) => row.intent === "human_agent");
+    const best = scored[0]?.score ?? 0;
+    scored = [
+      { intent: "human_agent", score: Math.max(best + 1, human?.score ?? 0, 5) },
+      ...scored.filter((row) => row.intent !== "human_agent"),
+    ];
+  }
+  return scored;
 }
 
 /**
@@ -67,18 +119,28 @@ export function findProducts(input: string, products: SafeProduct[], limit = 3):
     );
 
   if (isAccessoryQuery) {
-    const accessories = products.filter(
-      (p) =>
-        p.kind === "accessory" ||
-        p.kind === "hardware" ||
-        /accessory|hardware|controller|joycon|dock|case|grip/i.test(
-          `${p.title} ${p.titleEn || ""} ${p.genre || ""} ${(p.tags || []).join(" ")}`,
-        ) ||
-        /اكسسوار|ملحق|يد|تحكم|كفر|قاعدة|شاحن/i.test(
-          `${p.title} ${p.titleEn || ""} ${p.genre || ""} ${(p.tags || []).join(" ")}`,
-        ),
+    /*
+      A named accessory beats the category: «متوفرة يد تحكم برو؟» is the Pro
+      Controller, not every listing whose title has «يد» in it — that list put
+      a Switch OLED next to it.
+    */
+    const named = scoreByTitle(input, products);
+    if (named.length) return named.slice(0, limit);
+
+    const text = (p: SafeProduct) =>
+      `${p.title} ${p.titleEn || ""} ${p.genre || ""} ${(p.tags || []).join(" ")}`;
+    const looksAccessory = (p: SafeProduct) =>
+      /\b(accessory|accessories|controller|joycon|joy-con|dock|grip|charger)\b/i.test(text(p)) ||
+      /اكسسوار|ملحق|يد تحكم|كفر|قاعدة|شاحن/i.test(text(p));
+    // The kind decides first; a console only shows when nothing else does.
+    const byKind = products.filter((p) => p.kind === "accessory");
+    const byWords = products.filter(
+      (p) => p.kind !== "accessory" && p.kind !== "hardware" && looksAccessory(p),
     );
+    const accessories = [...byKind, ...byWords];
     if (accessories.length) return accessories.slice(0, limit);
+    const hardware = products.filter((p) => p.kind === "hardware");
+    if (hardware.length) return hardware.slice(0, limit);
   }
 
   // 2. General category matches: Games / Browse
@@ -98,6 +160,11 @@ export function findProducts(input: string, products: SafeProduct[], limit = 3):
     if (games.length) return games.slice(0, limit);
   }
 
+  return scoreByTitle(input, products, limit);
+}
+
+/** Title match on the consonant skeleton; one dominant product comes back alone. */
+function scoreByTitle(input: string, products: SafeProduct[], limit = 3): SafeProduct[] {
   const terms = contentTokens(input);
   const termKeys = terms
     .map((term) => ({ term, key: skeleton(term) }))
@@ -163,13 +230,27 @@ function resolveOrder(
 ): {
   order?: SafeOrder;
   orderCode?: string;
+  typedCode?: { code: string; found: boolean; explicit: boolean };
 } {
-  const code = findOrderCode(input);
-  if (code) {
-    const byCode = ctx.orders.find((order) =>
-      norm(order.code).includes(norm(code.replace(/^BN-?/i, ""))),
-    );
-    if (byCode) return { order: byCode, orderCode: byCode.code };
+  const reference = findOrderReference(input);
+  if (reference) {
+    const wanted = norm(reference.code.replace(/^BN-?/i, ""));
+    const own = [...ctx.orders, ...(ctx.activeOrder ? [ctx.activeOrder] : [])];
+    const byCode = own.find((order) => {
+      const have = norm(order.code);
+      return have === norm(reference.code) || have.endsWith(wanted);
+    });
+    if (byCode) {
+      return {
+        order: byCode,
+        orderCode: byCode.code,
+        typedCode: { code: reference.code, found: true, explicit: reference.explicit },
+      };
+    }
+    // A shop-style code that is not this member's: never answer with another order.
+    if (reference.explicit) {
+      return { typedCode: { code: reference.code, found: false, explicit: true } };
+    }
   }
   if (ctx.activeOrder) return { order: ctx.activeOrder, orderCode: ctx.activeOrder.code };
 
@@ -186,6 +267,37 @@ function resolveOrder(
   }
   const newest = ctx.orders[0];
   return newest ? { order: newest, orderCode: newest.code } : {};
+}
+
+/** Words that only address the reader: they add no request to a greeting. */
+const ADDRESS_WORDS = [
+  "يا",
+  "اخي",
+  "اخوي",
+  "حبيبي",
+  "عيني",
+  "استاذ",
+  "شباب",
+  "الغالي",
+  "bro",
+  "please",
+  "there",
+];
+
+/** Two or more words left once the greeting/thanks phrases are taken out. */
+function saysMoreThanSmallTalk(input: string): boolean {
+  let rest = ` ${norm(input)} `;
+  const phrases = [
+    ...(INTENT_PHRASES.greeting ?? []),
+    ...(INTENT_PHRASES.thanks ?? []),
+    ...ADDRESS_WORDS,
+  ]
+    .map((phrase) => norm(phrase))
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  for (const phrase of phrases) rest = rest.split(` ${phrase} `).join("  ");
+  const left = rest.split(" ").filter((word) => word.length > 1);
+  return left.length >= 2;
 }
 
 export function detect(input: string, ctx: SupportContext): Detection {
@@ -206,11 +318,20 @@ export function detect(input: string, ctx: SupportContext): Detection {
     if (focused) products = [focused];
   }
 
-  const { order, orderCode } = resolveOrder(input, ctx, hardware);
+  const { order, orderCode, typedCode } = resolveOrder(input, ctx, hardware);
 
   const top = scored[0];
   const second = scored[1];
   let intent: SupportIntent = top?.intent ?? "unknown";
+
+  /*
+    A greeting or a thank-you answers only a message that is little more than
+    that. «السلام عليكم عندي مشكلة» carries a request the lexicon may not
+    know; the greeting reply would bury it.
+  */
+  if ((intent === "greeting" || intent === "thanks") && saysMoreThanSmallTalk(input)) {
+    intent = "unknown";
+  }
   let confidence: Confidence = "low";
 
   if (top) {
@@ -232,6 +353,12 @@ export function detect(input: string, ctx: SupportContext): Detection {
     confidence = products.length === 1 ? "high" : "medium";
   }
 
+  // A bare order code («BN-482913») asks about that order.
+  if (intent === "unknown" && typedCode && (typedCode.found || typedCode.explicit)) {
+    intent = "order_status";
+    confidence = typedCode.found ? "high" : "medium";
+  }
+
   // Single word inside an order thread most often asks about that order.
   if (intent === "unknown" && terse && ctx.activeOrder) {
     intent = "order_status";
@@ -247,6 +374,7 @@ export function detect(input: string, ctx: SupportContext): Detection {
     ...(errorCode ? { errorCode } : {}),
     ...(orderCode ? { orderCode } : {}),
     ...(order ? { order } : {}),
+    ...(typedCode && !typedCode.found ? { unknownOrderCode: typedCode.code } : {}),
     products,
     hardware,
     terse,

@@ -176,6 +176,32 @@ export const STOPWORDS = new Set([
   "want",
   "buy",
   "account",
+  // Category words: «اكسسوارات» is one letter from «Kart» on the skeleton.
+  "اكسسوارات",
+  "اكسسوار",
+  "الاكسسوارات",
+  "ملحقات",
+  "احدث",
+  "accessories",
+  "accessory",
+  // Question words: «is it supported» used to fuzzy-match «EA Sports».
+  "is",
+  "it",
+  "this",
+  "that",
+  "do",
+  "does",
+  "can",
+  "you",
+  "have",
+  "any",
+  "available",
+  "supported",
+  "support",
+  "work",
+  "works",
+  "working",
+  "please",
   "switch",
   "nintendo",
   "نينتندو",
@@ -221,83 +247,177 @@ export function distance(a: string, b: string): number {
   return prev[b.length] ?? 0;
 }
 
+/** Options for `fuzzyHas` / `matchAny`. */
+export interface MatchOptions {
+  /**
+   * No typo tolerance. Greetings and thanks are short and look like other
+   * words: «شلون» is one letter from «شلونك», so «شلون اشحن المحفظة» used to
+   * be answered as a greeting.
+   */
+  exact?: boolean;
+}
+
+const LATIN_ONLY = /^[a-z0-9\s]+$/;
+
+/**
+ * Whether `phrase` (already normalised) appears in `haystack` as whole words.
+ *
+ * Latin phrases must sit on word boundaries (a trailing plural «s» is fine):
+ * «hi» is inside «this» and «support» inside «supported», and both used to
+ * score. Arabic phrases of three letters or fewer must be a whole word too,
+ * allowing one attached conjunction/preposition (و ب ل ف ك): «هلا» should not
+ * fire inside «هلاك», «احد» not inside «واحد». Longer Arabic phrases keep
+ * substring matching, because Arabic glues articles and pronouns onto words.
+ */
+function wholeWordHit(haystack: string, phrase: string): boolean {
+  const words = haystack.split(" ");
+  const parts = phrase.split(" ");
+  const latin = LATIN_ONLY.test(phrase);
+  const short = !phrase.includes(" ") && phrase.length <= 3;
+  if (!latin && !short) return haystack.includes(phrase);
+  for (let i = 0; i + parts.length <= words.length; i += 1) {
+    let ok = true;
+    for (let j = 0; j < parts.length; j += 1) {
+      const word = words[i + j] ?? "";
+      const part = parts[j] ?? "";
+      const last = j === parts.length - 1;
+      if (word === part) continue;
+      if (latin && last && word === `${part}s`) continue;
+      if (
+        !latin &&
+        j === 0 &&
+        word.length === part.length + 1 &&
+        /^[وبلفك]/.test(word) &&
+        word.slice(1) === part
+      )
+        continue;
+      ok = false;
+      break;
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
 /** Fuzzy word containment: tolerates one or two typos in longer words. */
-export function fuzzyHas(haystack: string, needle: string): boolean {
+export function fuzzyHas(haystack: string, needle: string, options: MatchOptions = {}): boolean {
   const target = norm(needle);
   if (!target) return false;
-  if (haystack.includes(target)) return true;
+  if (wholeWordHit(haystack, target)) return true;
+  if (options.exact) return false;
   if (target.includes(" ")) return false;
   const tolerance = target.length >= 7 ? 2 : target.length >= 5 ? 1 : 0;
   if (!tolerance) return false;
-  return haystack
-    .split(" ")
-    .some(
-      (word) =>
-        Math.abs(word.length - target.length) <= tolerance && distance(word, target) <= tolerance,
-    );
+  return haystack.split(" ").some(
+    (word) =>
+      // One containing the other is a different word («supported», «يشتغل» vs
+      // «مايشتغل»), already judged by the whole-word rule above — not a typo.
+      !word.includes(target) &&
+      !target.includes(word) &&
+      Math.abs(word.length - target.length) <= tolerance &&
+      distance(word, target) <= tolerance,
+  );
 }
 
 /** True when any of the phrases appears (fuzzily) in any surface of the input. */
-export function matchAny(inputSurfaces: string[], phrases: string[]): string | undefined {
+export function matchAny(
+  inputSurfaces: string[],
+  phrases: string[],
+  options: MatchOptions = {},
+): string | undefined {
   for (const phrase of phrases) {
     for (const surface of inputSurfaces) {
-      if (fuzzyHas(surface, phrase)) return phrase;
+      if (fuzzyHas(surface, phrase, options)) return phrase;
     }
   }
   return undefined;
 }
 
-/** Detect the language the answer should be written in. */
+/**
+ * Codes and numbers carry no language: «BN-482913» or «2137-8056» alone used to
+ * be counted as English letters and switched an Arabic conversation to an
+ * English answer.
+ */
+function withoutCodes(raw: string): string {
+  return raw
+    .replace(/\bBN-?(?:G-?)?[A-Za-z0-9]{4,}\b/gi, " ")
+    .replace(/\b[A-Za-z]{1,4}[-_]?\d{3,}\b/g, " ")
+    .replace(/0x[0-9a-f]{4,8}/gi, " ")
+    .replace(/[0-9\u0660-\u0669]+/g, " ");
+}
+
+/**
+ * Detect the language the answer should be written in.
+ *
+ * Arabic-script input is answered in Arabic, Kurdish (Sorani) included: the
+ * Kurdish templates here are Kurmanji in Latin letters, which a Sorani reader
+ * reads worse than Arabic. Latin-script Kurdish keeps the Kurdish templates.
+ */
 export function detectLang(
   input: string,
   fallback: "ar" | "en" | "ku" | "tr" = "ar",
 ): "ar" | "en" | "ku" | "tr" {
-  const raw = String(input ?? "").trim();
-  if (!raw) return fallback;
+  const raw = withoutCodes(String(input ?? "")).trim();
+  if (!raw) return fallback === "ku" ? "ar" : fallback;
 
   const arabicChars = (raw.match(/[\u0600-\u06ff]/g) ?? []).length;
-  const latinChars = (raw.match(/[a-zA-Z]/g) ?? []).length;
+  const latinChars = (raw.match(/[a-zA-Z\u00c0-\u024f]/g) ?? []).length;
 
-  const turkishSpecific = /[ğüşıöçĞÜŞİÖÇ]/.test(raw);
-  const kurdishSpecific =
-    /[\u06a9\u06af\u06cc\u06ce\u0695\u06b5\u067e\u0686]/.test(raw) ||
-    /\b(ez|tu|em|hûn|dixwazim|bipirse|spas|silav|heye|nîne|chawa|bashi|çawa|erê|na)\b/i.test(raw);
+  if (arabicChars > 0) return "ar";
+  if (latinChars === 0) return fallback === "ku" ? "ar" : fallback;
 
+  const turkishSpecific = /[ğüşıöçĞÜŞİÖÇ]/.test(raw) && !/[êîû]/i.test(raw);
+  const kurmanji =
+    /[êîû]/i.test(raw) ||
+    /\b(ez|tu|em|hûn|dixwazim|bipirse|spas|silav|heye|nîne|chawa|bashi|çawa|erê|na|slaw|supas)\b/i.test(
+      raw,
+    );
+
+  if (kurmanji) return "ku";
   if (turkishSpecific) return "tr";
-  if (kurdishSpecific) return "ku";
-
-  if (arabicChars === 0 && latinChars > 0) {
-    if (
-      /\b(merhaba|nasılsın|fiyat|fiyatı|sipariş|oyun|odeme|destek|nasil|alabilirim|evet|hayir)\b/i.test(
-        raw,
-      )
-    ) {
-      return "tr";
-    }
-    return "en";
+  if (
+    /\b(merhaba|nasılsın|fiyat|fiyatı|sipariş|oyun|odeme|destek|nasil|alabilirim|evet|hayir)\b/i.test(
+      raw,
+    )
+  ) {
+    return "tr";
   }
+  return "en";
+}
 
-  if (arabicChars > 0) {
-    if (kurdishSpecific) return "ku";
-    return fallback === "ku" ? "ku" : "ar";
-  }
-
-  return fallback;
+/**
+ * Sorani (Central Kurdish) written in Arabic script: the Persian-style letters
+ * Arabic does not use. The scripted answers go out in Arabic for it; the AI
+ * layer is told to answer in Sorani.
+ */
+export function looksSorani(input: string): boolean {
+  return /[\u06a9\u06af\u06cc\u06ce\u0695\u06b5\u067e\u0686\u06c6\u06d5]/.test(String(input ?? ""));
 }
 
 /** Extract a device/store error code such as 2137-8056 or 0x80070057. */
 export function findErrorCode(input: string): string | undefined {
   const hex = input.match(/0x[0-9a-f]{4,8}/i);
   if (hex) return hex[0];
-  const nintendo = input.match(/\b\d{4}\s?[-–]\s?\d{4}\b/);
+  // Not a slice of a longer digit run: «4111-1111-1111-1111» is a card number.
+  const nintendo = input.match(/(?<![\d-])\d{4}\s?[-–]\s?\d{4}(?![\d]|\s?[-–]\s?\d)/);
   if (nintendo) return nintendo[0].replace(/\s/g, "");
   return undefined;
 }
 
-/** Extract an order code such as BN-123456 or a bare 6+ digit reference. */
+/**
+ * Extract an order code such as BN-123456 / BN-G-AB12CD, or a bare 5+ digit
+ * reference. `explicit` is true only for the lettered form — a bare number may
+ * just as well be a phone number, so it only counts when it matches an order.
+ */
 export function findOrderCode(input: string): string | undefined {
+  return findOrderReference(input)?.code;
+}
+
+export function findOrderReference(input: string): { code: string; explicit: boolean } | undefined {
+  const shop = input.match(/\bBN[-_]?(?:G[-_]?)?[A-Za-z0-9]{4,}\b/i);
+  if (shop) return { code: shop[0].toUpperCase().replace(/_/g, "-"), explicit: true };
   const coded = input.match(/\b[A-Za-z]{2,4}[-_]?\d{4,}\b/);
-  if (coded) return coded[0].toUpperCase().replace(/[_]/g, "-");
-  const bare = input.match(/\b\d{5,}\b/);
-  return bare ? bare[0] : undefined;
+  if (coded) return { code: coded[0].toUpperCase().replace(/_/g, "-"), explicit: true };
+  const bare = input.match(/(?<![\d-])\d{5,}(?![\d-])/);
+  return bare ? { code: bare[0], explicit: false } : undefined;
 }
