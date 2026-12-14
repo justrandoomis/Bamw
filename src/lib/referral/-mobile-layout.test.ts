@@ -120,9 +120,19 @@ describe("the referral screens on a 320px phone", () => {
     expect(markup).not.toMatch(/\bw-full\b/);
   });
 
-  it("keeps the admin table scrolling inside its own container", () => {
+  it("keeps the admin list from widening the page", () => {
+    /*
+      The admin screen draws its rewards through the kit's DataList: a table
+      from `md` up, stacked cards on a phone — so no table ever has to fit a
+      320px screen. A hand-written table, if one comes back, must still sit
+      inside its own scroll container.
+    */
     const source = read("src/components/admin/ReferralsManager.tsx");
     const table = source.indexOf("<table");
+    if (table === -1) {
+      expect(source).toMatch(/<DataList</);
+      return;
+    }
     const container = source.lastIndexOf("overflow-x-auto", table);
     expect(container).toBeGreaterThan(-1);
     expect(table).toBeGreaterThan(container);

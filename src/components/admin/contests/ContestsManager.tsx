@@ -1,12 +1,35 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, ExternalLink, Loader2, Plus, Trophy } from "lucide-react";
-import { useState } from "react";
+import { Ban, Eye, EyeOff, Lock, Plus, RotateCcw, Trophy } from "lucide-react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { adminApi } from "@/lib/api";
-import { DEFAULT_CONTEST_SETTINGS, PHASE_LABELS, type ContestSettings } from "@/lib/contests";
-import type { AdminContestDetail } from "@/lib/contests.admin";
+import {
+  DEFAULT_CONTEST_SETTINGS,
+  PHASE_LABELS,
+  type ContestPhase,
+  type ContestSettings,
+} from "@/lib/contests";
+import type { AdminContestDetail, AdminContestRow } from "@/lib/contests.admin";
 
+import {
+  AdminPage,
+  Button,
+  DataList,
+  EmptyState,
+  formatCount,
+  type MenuAction,
+  Panel,
+  SkeletonText,
+  StatusBadge,
+  tabPanelId,
+  Tabs,
+  Toolbar,
+  useConfirm,
+  useCreateIntent,
+  type Tone,
+} from "../kit";
+import { formatWhen } from "../marketing/time";
 import ContestDrawPanel from "./ContestDrawPanel";
 import ContestEditor from "./ContestEditor";
 import { EntriesPanel, TicketsPanel } from "./ContestEntriesPanel";
@@ -14,174 +37,216 @@ import InstagramPanel from "./InstagramPanel";
 
 type DetailTab = "settings" | "entries" | "tickets" | "instagram" | "draw";
 
+/** A contest's phase by meaning: draft is quiet, open is live, ended waits for the draw. */
+const PHASE_TONE: Record<ContestPhase, Tone> = {
+  draft: "neutral",
+  upcoming: "info",
+  open: "success",
+  ended: "warning",
+  drawn: "neutral",
+  cancelled: "neutral",
+};
+
+const PHASE_ORDER: ContestPhase[] = ["open", "upcoming", "ended", "draft", "drawn", "cancelled"];
+
+function PhaseBadge({ phase }: { phase: ContestPhase }) {
+  return (
+    <StatusBadge tone={PHASE_TONE[phase]} dot>
+      {PHASE_LABELS[phase]}
+    </StatusBadge>
+  );
+}
+
+function PrizeThumb({ src }: { src?: string }) {
+  return src ? (
+    <img src={src} alt="" className="h-11 w-11 shrink-0 rounded-lg border border-border object-cover" />
+  ) : (
+    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-border bg-muted text-muted-foreground">
+      <Trophy className="h-5 w-5" aria-hidden="true" />
+    </span>
+  );
+}
+
+function whenLine(row: AdminContestRow): string {
+  if (row.phase === "upcoming" && row.startsAt) return `تبدأ ${formatWhen(row.startsAt)}`;
+  if ((row.phase === "open" || row.phase === "draft") && row.endsAt)
+    return `تنتهي ${formatWhen(row.endsAt)}`;
+  if (row.endsAt) return `انتهت ${formatWhen(row.endsAt)}`;
+  return row.phase === "open" ? "بلا موعد نهاية" : "";
+}
+
 /**
- * «إدارة كاملة من صفحة الإدارة للأدمن»: every contest, and everything about
- * one — its settings, who entered, the tickets handed out, the Instagram
- * comments, the draw and its winners.
+ * «المسابقات» — every contest, and everything about one: its settings, who
+ * entered, the tickets handed out, the Instagram comments, the draw and its
+ * winners. The draw itself is the server's (`contestAction: draw`) and is
+ * published with its seed; nothing here picks a winner.
  */
 export default function ContestsManager() {
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<string | "new" | null>(null);
+  const [filter, setFilter] = useState<ContestPhase | "all">("all");
+  const [search, setSearch] = useState("");
   const list = useQuery({ queryKey: ["admin", "contests"], queryFn: () => adminApi.contests() });
+
+  useCreateIntent(() => setSelected("new"), ["contests"]);
 
   const create = useMutation({
     mutationFn: (settings: ContestSettings) =>
       adminApi.contestAction<{ id: string }>({ action: "save", settings }),
     onSuccess: (data) => {
-      toast.success("أُنشئت المسابقة كمسودة — انشرها عندما تكون جاهزة");
+      toast.success("أُنشئت المسابقة كمسودة. انشرها عندما تكون جاهزة.");
       void queryClient.invalidateQueries({ queryKey: ["admin", "contests"] });
       setSelected(data.id);
     },
     onError: (error: Error) => toast.error(error.message),
   });
 
+  const contests = useMemo(() => list.data?.contests ?? [], [list.data]);
+  const counts = useMemo(() => {
+    const out: Partial<Record<ContestPhase, number>> = {};
+    for (const c of contests) out[c.phase] = (out[c.phase] ?? 0) + 1;
+    return out;
+  }, [contests]);
+  const rows = useMemo(() => {
+    const needle = search.trim().toLowerCase();
+    return contests.filter(
+      (c) =>
+        (filter === "all" || c.phase === filter) &&
+        (!needle || `${c.title} ${c.prizeTitle}`.toLowerCase().includes(needle)),
+    );
+  }, [contests, filter, search]);
+
   if (selected === "new") {
     return (
-      <Shell>
-        <BackBar onBack={() => setSelected(null)} title="مسابقة جديدة" />
+      <AdminPage
+        title="مسابقة جديدة"
+        width="narrow"
+        back={{ label: "كل المسابقات", onClick: () => setSelected(null) }}
+      >
         <ContestEditor
           initial={DEFAULT_CONTEST_SETTINGS}
           locked={false}
+          isNew
           saving={create.isPending}
-          onSave={(settings) => create.mutate(settings)}
+          onSave={(settings) => create.mutateAsync(settings).then(() => undefined)}
         />
-      </Shell>
+      </AdminPage>
     );
   }
 
   if (selected) {
-    return (
-      <Shell>
-        <ContestDetail id={selected} onBack={() => setSelected(null)} />
-      </Shell>
-    );
+    return <ContestDetail id={selected} onBack={() => setSelected(null)} />;
   }
 
-  const contests = list.data?.contests ?? [];
   return (
-    <Shell>
-      <header className="flex flex-wrap items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
-          <Trophy className="h-5 w-5" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-base font-black text-foreground">المسابقات</h2>
-          <p className="text-[12px] text-muted-foreground">
-            مسابقات بتذاكر الموقع أو بتعليقات إنستغرام — الفائز يأخذ اللعبة في «ألعابه» ويستوردها
-            مجاناً
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setSelected("new")}
-          className="flex min-h-10 items-center gap-1.5 rounded-xl bg-foreground px-4 text-sm font-black text-background"
-        >
-          <Plus className="h-4 w-4" /> مسابقة جديدة
-        </button>
-      </header>
-
-      {list.isPending ? (
-        <div className="flex justify-center py-12">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-        </div>
-      ) : list.isError ? (
-        <p className="rounded-2xl border border-border p-6 text-center text-sm text-muted-foreground">
-          {(list.error as Error).message}
-        </p>
-      ) : !contests.length ? (
-        <p className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-          لا مسابقات بعد — أنشئ أول مسابقة.
-        </p>
-      ) : (
-        <ul className="grid gap-2 sm:grid-cols-2">
-          {contests.map((contest) => (
-            <li key={contest.id}>
-              <button
-                type="button"
-                onClick={() => setSelected(contest.id)}
-                className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-3 text-start transition-colors hover:bg-muted/40"
-              >
-                {contest.prizeImage ? (
-                  <img
-                    src={contest.prizeImage}
-                    alt=""
-                    className="h-14 w-14 shrink-0 rounded-xl object-cover"
-                  />
-                ) : (
-                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-muted text-xl">
-                    🏆
-                  </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] font-black">
-                      {contest.status === "draft" ? "مسودة" : PHASE_LABELS[contest.phase]}
-                    </span>
-                    {contest.drawSource === "instagram" ? (
-                      <span className="rounded-full bg-[#DD2A7B]/10 px-2 py-0.5 text-[10.5px] font-black text-[#C13584]">
-                        إنستغرام
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="truncate text-[13.5px] font-black">
-                    {contest.title || "بلا عنوان"}
-                  </p>
-                  <p className="truncate text-[11.5px] text-muted-foreground">
-                    🎁 {contest.prizeTitle || "—"} · {contest.participants} مشارك ·{" "}
-                    {contest.tickets} تذكرة
-                  </p>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Shell>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="w-full space-y-4 p-2 sm:p-6" dir="rtl">
-      {children}
-    </div>
-  );
-}
-
-function BackBar({
-  onBack,
-  title,
-  extra,
-}: {
-  onBack: () => void;
-  title: string;
-  extra?: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        onClick={onBack}
-        className="flex h-9 items-center gap-1 rounded-xl border border-border px-3 text-[12.5px] font-bold"
-      >
-        <ArrowRight className="h-4 w-4" /> كل المسابقات
-      </button>
-      <h2 className="min-w-0 flex-1 truncate text-base font-black">{title}</h2>
-      {extra}
-    </div>
+    <AdminPage
+      title="المسابقات"
+      count={contests.length}
+      subtitle="بتذاكر الموقع أو بتعليقات إنستغرام. الفائز يأخذ اللعبة في «ألعابه» مجاناً."
+      primaryAction={{ label: "مسابقة جديدة", icon: Plus, onClick: () => setSelected("new") }}
+      toolbar={
+        <Toolbar
+          search={{ value: search, onChange: setSearch, placeholder: "ابحث بالعنوان أو الجائزة" }}
+          filters={{
+            label: "الحالة",
+            single: true,
+            value: filter === "all" ? [] : [filter],
+            onChange: (next) => setFilter((next[0] as ContestPhase) ?? "all"),
+            options: PHASE_ORDER.map((phase) => ({
+              id: phase,
+              label: PHASE_LABELS[phase],
+              count: counts[phase] ?? 0,
+            })),
+          }}
+        />
+      }
+    >
+      <DataList<AdminContestRow>
+        label="المسابقات"
+        rows={rows}
+        rowKey={(c) => c.id}
+        onRowClick={(c) => setSelected(c.id)}
+        loading={list.isPending}
+        empty={
+          list.isError ? (
+            <EmptyState
+              title="تعذّر تحميل المسابقات"
+              description={(list.error as Error)?.message}
+              action={
+                <Button variant="secondary" onClick={() => void list.refetch()}>
+                  إعادة المحاولة
+                </Button>
+              }
+              compact
+            />
+          ) : contests.length ? (
+            <EmptyState title="لا مسابقات بهذه الحالة" compact />
+          ) : (
+            <EmptyState icon={Trophy} title="لا مسابقات بعد" description="أنشئ أول مسابقة." compact />
+          )
+        }
+        columns={[
+          {
+            key: "title",
+            header: "المسابقة",
+            cell: (c) => (
+              <span className="flex min-w-0 items-center gap-3">
+                <PrizeThumb src={c.prizeImage} />
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold">{c.title || "بلا عنوان"}</span>
+                  <span className="block truncate text-[12.5px] text-muted-foreground">
+                    {c.prizeTitle || "بلا جائزة"}
+                    {c.drawSource === "instagram" ? " · إنستغرام" : ""}
+                  </span>
+                </span>
+              </span>
+            ),
+          },
+          {
+            key: "people",
+            header: "المشاركون",
+            numeric: true,
+            cell: (c) => (
+              <span className="block">
+                <span className="adm-num block font-semibold">{formatCount(c.participants)}</span>
+                <span className="block text-[12px] text-muted-foreground">
+                  {formatCount(c.tickets)} تذكرة
+                </span>
+              </span>
+            ),
+          },
+          {
+            key: "when",
+            header: "الموعد",
+            hideBelow: "lg",
+            cell: (c) => <span className="text-muted-foreground">{whenLine(c) || "—"}</span>,
+          },
+          { key: "phase", header: "الحالة", cell: (c) => <PhaseBadge phase={c.phase} /> },
+        ]}
+        card={(c) => ({
+          leading: <PrizeThumb src={c.prizeImage} />,
+          title: c.title || "بلا عنوان",
+          subtitle: `${c.prizeTitle || "بلا جائزة"}${c.drawSource === "instagram" ? " · إنستغرام" : ""}`,
+          meta: [`${formatCount(c.participants)} مشارك · ${formatCount(c.tickets)} تذكرة`, whenLine(c)]
+            .filter(Boolean)
+            .join(" · "),
+          badge: <PhaseBadge phase={c.phase} />,
+        })}
+      />
+    </AdminPage>
   );
 }
 
 const STATUS_NOTE: Record<string, string> = {
-  draft: "مسودة — لا يراها الأعضاء حتى تنشرها.",
-  open: "منشورة.",
-  closed: "أُنهي الدخول — بانتظار السحب.",
+  draft: "مسودة: لا يراها الأعضاء حتى تنشرها.",
+  closed: "أُغلق الدخول. بانتظار السحب.",
   drawn: "تم السحب.",
   cancelled: "أُلغيت.",
 };
 
 function ContestDetail({ id, onBack }: { id: string; onBack: () => void }) {
   const queryClient = useQueryClient();
+  const { confirm, dialog } = useConfirm();
   const [tab, setTab] = useState<DetailTab>("settings");
   const detail = useQuery({
     queryKey: ["admin", "contest", id],
@@ -209,170 +274,186 @@ function ContestDetail({ id, onBack }: { id: string; onBack: () => void }) {
       toast.success(
         action === "cancel" && data.refunded
           ? `أُلغيت وأُعيد ${data.refunded} موزة للمشاركين`
-          : "تم",
+          : action === "publish"
+            ? "نُشرت المسابقة للأعضاء"
+            : "تم",
       );
       refresh();
     },
     onError: (error: Error) => toast.error(error.message),
   });
 
+  const back = { label: "كل المسابقات", onClick: onBack };
+
   if (detail.isPending) {
     return (
-      <div className="flex justify-center py-12">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-      </div>
+      <AdminPage title="المسابقة" back={back}>
+        <Panel>
+          <SkeletonText lines={5} />
+        </Panel>
+      </AdminPage>
     );
   }
   if (detail.isError || !detail.data) {
     return (
-      <>
-        <BackBar onBack={onBack} title="المسابقة" />
-        <p className="text-sm text-muted-foreground">{(detail.error as Error)?.message}</p>
-      </>
+      <AdminPage title="المسابقة" back={back}>
+        <EmptyState
+          title="تعذّر تحميل المسابقة"
+          description={(detail.error as Error)?.message}
+          action={
+            <Button variant="secondary" onClick={() => void detail.refetch()}>
+              إعادة المحاولة
+            </Button>
+          }
+        />
+      </AdminPage>
     );
   }
 
   const data: AdminContestDetail = detail.data;
   const contest = data.contest;
   const instagram = contest.settings.drawSource === "instagram";
-  const tabs: { id: DetailTab; label: string }[] = [
-    { id: "settings", label: "الإعدادات" },
+  const tabs: { value: DetailTab; label: string; count?: number }[] = [
+    { value: "settings", label: "الإعدادات" },
     ...(instagram
-      ? [{ id: "instagram" as const, label: "إنستغرام" }]
+      ? [{ value: "instagram" as const, label: "إنستغرام", count: data.instagram.comments }]
       : [
-          { id: "entries" as const, label: `المشاركون (${data.stats.participants})` },
-          { id: "tickets" as const, label: "التذاكر" },
+          { value: "entries" as const, label: "المشاركون", count: data.stats.participants },
+          { value: "tickets" as const, label: "التذاكر" },
         ]),
-    { id: "draw", label: "السحب والفائزون" },
+    { value: "draw", label: "السحب والفائزون" },
   ];
-  const act = (action: string, question?: string) => {
-    if (question && !window.confirm(question)) return;
+  const activeTab = tabs.some((t) => t.value === tab) ? tab : "settings";
+
+  const act = async (
+    action: string,
+    question?: { title: string; description?: string; confirmLabel: string; danger?: boolean },
+  ) => {
+    if (
+      question &&
+      !(await confirm({
+        title: question.title,
+        description: question.description,
+        confirmLabel: question.confirmLabel,
+        tone: question.danger ? "danger" : "default",
+      }))
+    )
+      return;
     status.mutate(action);
   };
-  const button =
-    "flex min-h-9 items-center gap-1 rounded-xl px-3 text-[12.5px] font-black disabled:opacity-50";
+
+  const menu: MenuAction[] = [];
+  if (contest.status !== "draft") {
+    menu.push({
+      label: "كما يراها الأعضاء",
+      icon: Eye,
+      onSelect: () => window.open(`/banana?contest=${contest.id}`, "_blank", "noopener,noreferrer"),
+    });
+  }
+  if (contest.status === "open") {
+    menu.push({
+      label: "إنهاء الدخول",
+      icon: Lock,
+      onSelect: () =>
+        void act("close", {
+          title: "إنهاء الدخول الآن؟",
+          description: "لا يدخل أحد بعدها. يبقى السحب بيدك.",
+          confirmLabel: "إنهاء الدخول",
+        }),
+    });
+    if (data.stats.tickets === 0) {
+      menu.push({ label: "إخفاء (مسودة)", icon: EyeOff, onSelect: () => void act("unpublish") });
+    }
+  }
+  if (contest.status === "closed") {
+    menu.push({ label: "إعادة فتح الدخول", icon: RotateCcw, onSelect: () => void act("reopen") });
+  }
+  if (contest.status !== "drawn" && contest.status !== "cancelled") {
+    menu.push({
+      label: "إلغاء المسابقة",
+      icon: Ban,
+      danger: true,
+      separated: true,
+      onSelect: () =>
+        void act("cancel", {
+          title: "إلغاء المسابقة نهائياً؟",
+          description: "يُعاد موز من دخل بالموز تلقائياً. لا يمكن التراجع.",
+          confirmLabel: "إلغاء المسابقة",
+          danger: true,
+        }),
+    });
+  }
 
   return (
-    <>
-      <BackBar
-        onBack={onBack}
-        title={contest.settings.title || "بلا عنوان"}
-        extra={
-          contest.status !== "draft" ? (
-            <a
-              href={`/banana?contest=${contest.id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 items-center gap-1 rounded-xl border border-border px-3 text-[12.5px] font-bold"
-            >
-              <ExternalLink className="h-4 w-4" /> كما يراها الأعضاء
-            </a>
-          ) : null
-        }
-      />
-
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-3">
-        <p className="min-w-0 flex-1 text-[12.5px] font-bold">
-          {contest.status === "open"
-            ? `منشورة — ${PHASE_LABELS[contest.phase]}`
-            : (STATUS_NOTE[contest.status] ?? "")}
-        </p>
-        {contest.status === "draft" ? (
-          <button
-            type="button"
-            disabled={status.isPending}
-            onClick={() => act("publish")}
-            className={`${button} bg-leaf text-white`}
-          >
-            نشر للأعضاء
-          </button>
-        ) : null}
-        {contest.status === "open" ? (
-          <>
-            <button
-              type="button"
-              disabled={status.isPending}
-              onClick={() => act("close", "إنهاء الدخول الآن؟ (يبقى السحب بيدك)")}
-              className={`${button} border border-border`}
-            >
-              إنهاء الدخول
-            </button>
-            {data.stats.tickets === 0 ? (
-              <button
-                type="button"
-                disabled={status.isPending}
-                onClick={() => act("unpublish")}
-                className={`${button} border border-border`}
-              >
-                إخفاء (مسودة)
-              </button>
-            ) : null}
-          </>
-        ) : null}
-        {contest.status === "closed" ? (
-          <button
-            type="button"
-            disabled={status.isPending}
-            onClick={() => act("reopen")}
-            className={`${button} border border-border`}
-          >
-            إعادة فتح
-          </button>
-        ) : null}
-        {contest.status !== "drawn" && contest.status !== "cancelled" ? (
-          <button
-            type="button"
-            disabled={status.isPending}
-            onClick={() =>
-              act("cancel", "إلغاء المسابقة نهائياً؟ يُعاد موز من دخل بالموز تلقائياً.")
+    <AdminPage
+      title={contest.settings.title || "بلا عنوان"}
+      back={back}
+      subtitle={
+        <span className="inline-flex flex-wrap items-center gap-2">
+          <PhaseBadge phase={contest.phase} />
+          <span>
+            {contest.status === "open"
+              ? `منشورة · ${formatCount(data.stats.participants)} مشارك · ${formatCount(
+                  data.stats.tickets,
+                )} تذكرة`
+              : (STATUS_NOTE[contest.status] ?? "")}
+          </span>
+        </span>
+      }
+      primaryAction={
+        contest.status === "draft"
+          ? {
+              label: "نشر للأعضاء",
+              loading: status.isPending,
+              onClick: () =>
+                void act("publish", {
+                  title: "نشر المسابقة للأعضاء؟",
+                  description: "تظهر في صفحة الموز. لا يتغير مصدر السحب بعد النشر.",
+                  confirmLabel: "نشر",
+                }),
             }
-            className={`${button} border border-rind/40 text-rind`}
-          >
-            إلغاء المسابقة
-          </button>
-        ) : null}
-      </div>
-
-      <div role="tablist" className="flex gap-1 overflow-x-auto rounded-2xl bg-muted/60 p-1">
-        {tabs.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === item.id}
-            onClick={() => setTab(item.id)}
-            className={`min-h-9 shrink-0 rounded-xl px-3 text-[12.5px] font-black ${
-              tab === item.id ? "bg-card shadow-sm" : "text-muted-foreground"
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      {tab === "settings" ? (
-        contest.status === "drawn" || contest.status === "cancelled" ? (
-          <p className="rounded-2xl border border-border bg-card p-4 text-[13px] text-muted-foreground">
-            لا تُعدّل مسابقة {contest.status === "drawn" ? "تم السحب فيها" : "ملغاة"}.
-          </p>
+          : undefined
+      }
+      secondaryActions={menu.length ? menu : undefined}
+    >
+      <Tabs<DetailTab>
+        label="أقسام المسابقة"
+        idPrefix="contest"
+        value={activeTab}
+        onChange={setTab}
+        tabs={tabs}
+      />
+      <div role="tabpanel" id={tabPanelId("contest", activeTab)} className="pt-4">
+        {activeTab === "settings" ? (
+          contest.status === "drawn" || contest.status === "cancelled" ? (
+            <EmptyState
+              title={
+                contest.status === "drawn"
+                  ? "لا تُعدّل مسابقة تم السحب فيها."
+                  : "لا تُعدّل مسابقة ملغاة."
+              }
+              compact
+            />
+          ) : (
+            <ContestEditor
+              key={`${contest.id}:${contest.status}`}
+              initial={contest.settings}
+              locked={contest.status !== "draft"}
+              saving={save.isPending}
+              onSave={(settings) => save.mutateAsync(settings).then(() => undefined)}
+            />
+          )
+        ) : activeTab === "entries" ? (
+          <EntriesPanel detail={data} onChanged={refresh} />
+        ) : activeTab === "tickets" ? (
+          <TicketsPanel detail={data} onChanged={refresh} />
+        ) : activeTab === "instagram" ? (
+          <InstagramPanel detail={data} onChanged={refresh} />
         ) : (
-          <ContestEditor
-            key={`${contest.id}:${contest.status}`}
-            initial={contest.settings}
-            locked={contest.status !== "draft"}
-            saving={save.isPending}
-            onSave={(settings) => save.mutate(settings)}
-          />
-        )
-      ) : tab === "entries" ? (
-        <EntriesPanel detail={data} onChanged={refresh} />
-      ) : tab === "tickets" ? (
-        <TicketsPanel detail={data} onChanged={refresh} />
-      ) : tab === "instagram" ? (
-        <InstagramPanel detail={data} onChanged={refresh} />
-      ) : (
-        <ContestDrawPanel detail={data} onChanged={refresh} />
-      )}
-    </>
+          <ContestDrawPanel detail={data} onChanged={refresh} />
+        )}
+      </div>
+      {dialog}
+    </AdminPage>
   );
 }
