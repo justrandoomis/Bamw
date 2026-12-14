@@ -556,6 +556,17 @@ export default function ProfileView() {
           <RowDivider />
           <ActionRow
             icon={
+              <RowIcon tone="green">
+                <Gamepad2 className="size-5" />
+              </RowIcon>
+            }
+            title={t("ألعابي")}
+            detail={t("كل ما اشتريته، وبيانات حساباتك بضغطة واحدة")}
+            onClick={() => void navigate({ to: "/library" })}
+          />
+          <RowDivider />
+          <ActionRow
+            icon={
               <RowIcon>
                 <History className="size-5" />
               </RowIcon>
