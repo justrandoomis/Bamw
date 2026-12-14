@@ -2831,21 +2831,83 @@ export async function listThreads(): Promise<Thread[]> {
  * `COALESCE` on `mode` for the reason SQL always needs it: a thread with no
  * mode yields NULL, `NULL <> 'RESOLVED'` is NULL rather than true, and the
  * open conversation would have been silently left out of the sweep.
+ *
+ * The status test is written as exactly `THREAD_STATUS_EXPR = 'open'` because
+ * that is the expression `migrations/20261214_thread_status_index.sql` indexes:
+ * SQLite uses an index on an expression only when the query spells the same
+ * expression. Before that migration is applied the statement is the same scan
+ * it always was, with the same answer; after it, D1 reads the open rows and no
+ * others. This runs every minute and on every order-thread poll, which is what
+ * made it one of the larger lines on the D1 read bill.
  */
+export const THREAD_STATUS_EXPR = `(CASE WHEN json_valid(doc) THEN json_extract(doc, '$.status') END)`;
+
 export async function listOpenThreads(): Promise<Thread[]> {
   if (await d1Ready()) {
     const rows = await d1All<{ doc: string }>(
       `SELECT doc FROM threads
-        WHERE CASE WHEN json_valid(doc)
-                   THEN json_extract(doc, '$.status') = 'open'
-                        AND COALESCE(json_extract(doc, '$.mode'), '') <> 'RESOLVED'
-                   ELSE 0 END
+        WHERE ${THREAD_STATUS_EXPR} = 'open'
+          AND COALESCE(CASE WHEN json_valid(doc) THEN json_extract(doc, '$.mode') END, '') <> 'RESOLVED'
         ORDER BY last_message_at DESC`,
     );
     return rows.map((r) => normalizeThread(parse<Thread>(r.doc, {} as Thread)));
   }
   const all = await listThreads();
   return all.filter((t) => t.status === "open" && t.mode !== "RESOLVED");
+}
+
+/** How far back the admin inbox shows conversations that are already closed. */
+export const ADMIN_INBOX_CLOSED_DAYS = 30;
+/** And at most this many of them, newest first. */
+export const ADMIN_INBOX_CLOSED_LIMIT = 200;
+
+/**
+ * The conversations the admin inbox lists: every open one, and the recently
+ * closed ones.
+ *
+ * The inbox polls this every eight seconds, and it used to be `listThreads()` —
+ * every conversation the shop has ever had, read and parsed on each poll for
+ * as long as an admin kept the tab open. Closed conversations older than a
+ * month are not something anybody works from the inbox; they are still in the
+ * member's own history and reachable by link.
+ *
+ * Two bounded reads: the open ones (indexed, see `listOpenThreads`) and the
+ * newest closed ones by `last_message_at` (indexed by `threads_last_msg_idx`),
+ * skipping the assistant's own threads, which the inbox hides anyway and which
+ * would otherwise crowd the 200 out. A legacy thread with no `chatType` is
+ * still read and judged by `isAdminThread` like any other.
+ */
+export async function listAdminInboxThreads(now = new Date()): Promise<Thread[]> {
+  const cutoff = new Date(
+    now.getTime() - ADMIN_INBOX_CLOSED_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+  if (await d1Ready()) {
+    const [open, recent] = await Promise.all([
+      listOpenThreads(),
+      d1All<{ doc: string }>(
+        `SELECT doc FROM threads
+          WHERE last_message_at >= ?
+            AND COALESCE(CASE WHEN json_valid(doc) THEN json_extract(doc, '$.chatType') END, '') <> 'AUTOMATED_SUPPORT'
+          ORDER BY last_message_at DESC
+          LIMIT ?`,
+        cutoff,
+        ADMIN_INBOX_CLOSED_LIMIT,
+      ),
+    ]);
+    const byId = new Map<string, Thread>();
+    for (const thread of open) byId.set(thread.id, thread);
+    for (const row of recent) {
+      const thread = normalizeThread(parse<Thread>(row.doc, {} as Thread));
+      if (thread.id && !byId.has(thread.id)) byId.set(thread.id, thread);
+    }
+    return [...byId.values()].sort((a, b) =>
+      String(b.lastMessageAt ?? "").localeCompare(String(a.lastMessageAt ?? "")),
+    );
+  }
+  const all = await listThreads();
+  return all.filter(
+    (t) => (t.status === "open" && t.mode !== "RESOLVED") || (t.lastMessageAt ?? "") >= cutoff,
+  );
 }
 
 /**
@@ -3010,11 +3072,128 @@ export async function getMessages(threadId: string): Promise<ChatMessage[]> {
   return readJson<ChatMessage[]>(`messages/${threadId}.json`, []);
 }
 
+/**
+ * A message cursor: the `createdAt` and `id` of one message.
+ *
+ * Accepts the base64 JSON form `nextCursor` hands out, and the plain
+ * `<createdAt>,<id>` form, which is what a client that only has the last
+ * message it holds can write without asking the server first. Returns null for
+ * anything else, so a mangled cursor is refused rather than read as "from the
+ * beginning of time".
+ */
+export function parseMessageCursor(cursor: string): { createdAt: string; id: string } | null {
+  const raw = String(cursor ?? "").trim();
+  if (!raw) return null;
+  const comma = raw.lastIndexOf(",");
+  if (comma > 0) {
+    const createdAt = raw.slice(0, comma).trim();
+    const id = raw.slice(comma + 1).trim();
+    if (createdAt && !Number.isNaN(Date.parse(createdAt))) return { createdAt, id };
+  }
+  try {
+    const decoded = JSON.parse(atob(raw)) as { createdAt?: unknown; id?: unknown };
+    if (typeof decoded?.createdAt === "string" && decoded.createdAt) {
+      return { createdAt: decoded.createdAt, id: typeof decoded.id === "string" ? decoded.id : "" };
+    }
+  } catch {
+    /* not base64 JSON */
+  }
+  return null;
+}
+
+/** The cursor of a message, in the plain form `parseMessageCursor` reads. */
+export function messageCursor(message: Pick<ChatMessage, "createdAt" | "id">): string {
+  return `${message.createdAt},${message.id}`;
+}
+
+/**
+ * The newest `limit` messages of a thread, oldest first.
+ *
+ * For the callers that wanted "the last few messages" and read the whole
+ * conversation to get them — every assistant answer read the thread twice, and
+ * an offline notice read it once more to look at three rows.
+ */
+export async function getRecentMessages(threadId: string, limit: number): Promise<ChatMessage[]> {
+  const bounded = Math.min(Math.max(Math.floor(Number(limit) || 1), 1), 100);
+  if (await d1Ready()) {
+    const rows = await d1All<{ id: string; doc: string }>(
+      `SELECT id, doc FROM messages WHERE thread_id = ?
+        ORDER BY created_at DESC, id DESC LIMIT ?`,
+      threadId,
+      bounded,
+    );
+    return rows.reverse().map((r) => parseMessageRow(r.doc, r.id, threadId));
+  }
+  const all = await getMessages(threadId);
+  return all.slice(-bounded);
+}
+
+/** The message a client sent under `clientMessageId`, if it was stored. One indexed read. */
+export async function getMessageByClientId(
+  threadId: string,
+  clientMessageId: string,
+): Promise<ChatMessage | undefined> {
+  if (!clientMessageId) return undefined;
+  if (await d1Ready()) {
+    const row = await d1First<{ id: string; doc: string }>(
+      `SELECT id, doc FROM messages WHERE thread_id = ? AND client_message_id = ?`,
+      threadId,
+      clientMessageId,
+    );
+    return row ? parseMessageRow(row.doc, row.id, threadId) : undefined;
+  }
+  const all = await getMessages(threadId);
+  return all.find((m) => m.body?.["clientMessageId"] === clientMessageId);
+}
+
 export async function getPaginatedMessages(
   threadId: string,
-  options?: { limit?: number; before?: string; around?: string },
+  options?: { limit?: number; before?: string; around?: string; after?: string },
 ): Promise<PaginatedMessagesResult> {
   const limit = Math.min(Math.max(Number(options?.limit) || 10, 1), 50);
+
+  /*
+    Catching up: what arrived after the last message the screen holds.
+
+    A phone that slept, a stream that dropped between the Durable Object and
+    the browser — any message broadcast in that gap was simply never seen until
+    a reload. With `after` the client asks for exactly the gap. Oldest first,
+    bounded; `hasMore` means the gap is bigger than one page and the client
+    should reload the newest page instead. No COUNT(*): that reads every row of
+    the conversation, and nothing on this path needs the total.
+  */
+  if (options?.after) {
+    const cursor = parseMessageCursor(options.after);
+    if (!cursor) return { messages: [], hasMore: false, nextCursor: null, totalCount: 0 };
+    if (!(await d1Ready())) {
+      const all = await getMessages(threadId);
+      const newer = all.filter(
+        (m) =>
+          m.createdAt > cursor.createdAt || (m.createdAt === cursor.createdAt && m.id > cursor.id),
+      );
+      return {
+        messages: newer.slice(0, limit),
+        hasMore: newer.length > limit,
+        nextCursor: null,
+        totalCount: all.length,
+      };
+    }
+    const rows = await d1All<{ id: string; doc: string }>(
+      `SELECT id, doc FROM messages
+        WHERE thread_id = ? AND (created_at > ? OR (created_at = ? AND id > ?))
+        ORDER BY created_at ASC, id ASC LIMIT ?`,
+      threadId,
+      cursor.createdAt,
+      cursor.createdAt,
+      cursor.id,
+      limit + 1,
+    );
+    const hasMore = rows.length > limit;
+    const page = (hasMore ? rows.slice(0, limit) : rows).map((r) =>
+      parseMessageRow(r.doc, r.id, threadId),
+    );
+    return { messages: page, hasMore, nextCursor: null, totalCount: -1 };
+  }
 
   if (!(await d1Ready())) {
     // Fallback to memory for non-D1 environments
@@ -3248,6 +3427,22 @@ export async function appendMessage(
   threadId: string,
   message: Partial<ChatMessage> & { clientMessageId?: string },
 ): Promise<ChatMessage> {
+  return (await appendMessageOnce(threadId, message)).message;
+}
+
+/**
+ * `appendMessage`, saying whether the message was new.
+ *
+ * A retried send carries the same `clientMessageId`, and the store has always
+ * collapsed it onto the first copy — but it returned that copy looking exactly
+ * like a fresh write, so the route went on to run everything a new message
+ * triggers a second time: queue re-entry, the admin notification, another
+ * assistant answer. `duplicate` lets the caller stop.
+ */
+export async function appendMessageOnce(
+  threadId: string,
+  message: Partial<ChatMessage> & { clientMessageId?: string },
+): Promise<{ message: ChatMessage; duplicate: boolean }> {
   const clientMessageId = message.clientMessageId;
   const body = { ...(message.body || {}) };
   if (clientMessageId) {
@@ -3292,7 +3487,7 @@ export async function appendMessage(
           clientMessageId,
         );
         if (existingRow) {
-          return parseMessageRow(existingRow.doc, null, threadId);
+          return { message: parseMessageRow(existingRow.doc, null, threadId), duplicate: true };
         }
       } catch (err) {
         console.warn(`[db:appendMessage:idempotency_check_failed] threadId=${threadId}`, err);
@@ -3321,7 +3516,7 @@ export async function appendMessage(
             clientMessageId,
           );
           if (existingRow) {
-            return parseMessageRow(existingRow.doc, null, threadId);
+            return { message: parseMessageRow(existingRow.doc, null, threadId), duplicate: true };
           }
         } catch {
           // ignore
@@ -3337,13 +3532,33 @@ export async function appendMessage(
     await mutateJson<ChatMessage[]>(`messages/${threadId}.json`, [], (msgs) => [...msgs, full]);
   }
 
-  // Broadcast realtime event
+  /*
+    Broadcast realtime event — and a member-safe copy for the member.
+
+    The assistant's reply carries its reasoning trace and memory in
+    `body.support`. Every HTTP read strips it for a member; this broadcast sent
+    the stored row as it was, so the trace reached the member's browser over
+    the stream anyway. Staff subscribers still get the full row.
+
+    Awaited: a Worker may cancel what is still pending once the response is
+    sent, and a broadcast lost that way is a message nobody sees until reload.
+  */
   try {
     const { chatRealtime } = await import("./chat-realtime.server");
-    chatRealtime.broadcast(threadId, {
-      type: "message.created",
-      payload: { message: full, clientMessageId },
-    });
+    const { redactMessageForMember } = await import("./redaction");
+    const memberMessage = redactMessageForMember(full);
+    await chatRealtime.broadcast(
+      threadId,
+      { type: "message.created", payload: { message: full, clientMessageId } },
+      memberMessage === full
+        ? undefined
+        : {
+            member: {
+              type: "message.created",
+              payload: { message: memberMessage, clientMessageId },
+            },
+          },
+    );
   } catch (rtErr) {
     console.warn(`[db:appendMessage:broadcast_warning] threadId=${threadId}`, rtErr);
   }
@@ -3368,7 +3583,7 @@ export async function appendMessage(
     }
   }
 
-  return full;
+  return { message: full, duplicate: false };
 }
 
 /* ---------------------------------- wallet --------------------------------- */

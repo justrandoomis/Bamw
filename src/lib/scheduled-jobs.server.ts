@@ -8,7 +8,7 @@ import {
   createNotification,
 } from "./db.server";
 import type { BananaBot, BananaMarketOffer, Thread } from "./types";
-import { hasExpired } from "./thread-lifecycle";
+import { BOT_THREAD_TTL_MS, hasExpired } from "./thread-lifecycle";
 import { isUnderMaintenance } from "./maintenance";
 import {
   toBananaBot,
@@ -531,9 +531,25 @@ export async function processExpiredBotThreads(): Promise<{
       Bounded per run. A sweep that tries to delete everything at once on a
       backlog is a sweep that times out and deletes nothing; the next minute's
       run takes the next batch.
+
+      Narrowed to rows that *could* expire before `isExpirable` judges them.
+      This read the oldest 200 threads of any kind — and order and support
+      threads are kept for ever, so once the shop had 200 of them older than
+      any bot conversation, every run read the same 200 keepers and never
+      reached a single expired thread again. A bot thread has
+      `chatType: "AUTOMATED_SUPPORT"` in its stored document (`threadKind`
+      requires it) and a last message more than a day old (`BOT_THREAD_TTL_MS`),
+      so the filter is a necessary condition, not a second copy of the rule:
+      the function below still decides. The chatType expression is the one
+      `migrations/20261214_thread_status_index.sql` indexes.
     */
+    const cutoff = new Date(Date.now() - BOT_THREAD_TTL_MS).toISOString();
     const rows = await d1All<{ id: string; doc: string }>(
-      `SELECT id, doc FROM threads ORDER BY last_message_at ASC LIMIT 200`,
+      `SELECT id, doc FROM threads
+        WHERE (CASE WHEN json_valid(doc) THEN json_extract(doc, '$.chatType') END) = 'AUTOMATED_SUPPORT'
+          AND last_message_at < ?
+        ORDER BY last_message_at ASC LIMIT 200`,
+      cutoff,
     );
     result.scanned = rows.length;
 
