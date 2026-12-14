@@ -53,7 +53,13 @@ import Anthropic from "@anthropic-ai/sdk";
 import { BUILTIN_ARTICLES } from "./kb";
 import { supportAnswer } from "./engine";
 import { emptyMemory, type SupportContext } from "./types";
-import { customerTurn, stableSupportPrompt, understand } from "./understand.server";
+import {
+  CATALOGUE_MAX_CHARS,
+  catalogueBlock,
+  customerTurn,
+  stableSupportPrompt,
+  understand,
+} from "./understand.server";
 import {
   DEFAULT_MODEL,
   EFFORT,
@@ -186,8 +192,10 @@ describe("the request", () => {
     expect(stable).toContain("البصرة");
     // Nothing about this customer or this message is in the cached part.
     expect(stable).not.toContain("علي حسن");
-    expect(stable).not.toContain("ماريو كارت");
+    expect(stable).not.toContain("بيش ماريو كارت");
     expect(stable).not.toContain("20000");
+    // The whole public catalogue is in the cached part (owner, 2026-12-15).
+    expect(stable).toContain("p1 | ماريو كارت | Mario Kart | 45000 | account");
 
     const turn: string = body.messages[0].content[0].text;
     expect(turn).toContain("علي حسن");
@@ -277,5 +285,23 @@ describe("the answer", () => {
     expect(supportAnswer("ابي ارجع فلوسي", ctx(), hint).trace.reason).not.toBe(
       "ai_generated_response",
     );
+  });
+});
+
+describe("the catalogue in the cached part", () => {
+  it("lists every product once, one line each, and stops at the size cap", () => {
+    const many = Array.from({ length: 5000 }, (_, i) => ({
+      id: `p${i}`,
+      title: `لعبة رقم ${i} | مع فاصل`,
+      titleEn: `Game ${i}`,
+      price: 10000 + i,
+      kind: "account" as const,
+    }));
+    const block = catalogueBlock(ctx({ products: many }));
+    expect(block.length).toBeLessThanOrEqual(CATALOGUE_MAX_CHARS);
+    const lines = block.split("\n");
+    expect(lines[0]).toBe("p0 | لعبة رقم 0 مع فاصل | Game 0 | 10000 | account | ");
+    expect(new Set(lines).size).toBe(lines.length);
+    expect(lines.length).toBeGreaterThan(1000);
   });
 });

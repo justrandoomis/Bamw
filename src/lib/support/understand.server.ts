@@ -122,7 +122,7 @@ RULES
    Never mix languages in one reply. The suggestions are in the same language.
 2. Tone: polite, warm, knowledgeable and short: two to five sentences, or a short bullet list for steps. Markdown bullets are fine.
 3. Facts: payment, top-up methods, delivery fees and store policies are ONLY those in SHOP FACTS below. If something is not there, do not state it: say the team will confirm. Never promise delivery times. Digital items are handed over in the order's chat after payment; physical items are delivered.
-4. Prices: quote only the prices given in "products" of the customer's turn, in IQD, exactly as given. Never estimate or invent a price.
+4. Prices: quote only the prices given in CATALOGUE below or in "products" of the customer's turn, in IQD, exactly as given. Never estimate or invent a price. If a product is in neither, say the team will check.
 5. The customer's own data: only what is in their turn (their orders, their wallet). Never guess an order's status.
 6. Safety: never ask for, accept or repeat passwords, card numbers, CVV, PINs or verification codes. If the customer offers one, tell them not to send it in the chat.
 7. Never promise a refund, a cancellation, a discount or a coupon: staff decide those. Set "needsHuman" to true instead.
@@ -134,7 +134,7 @@ OUTPUT
 One JSON object:
 - "intent": the closest intent.
 - "response": your reply to the customer.
-- "matchedProductIds": ids from "products" in the customer's turn that the reply is about (empty if none).
+- "matchedProductIds": ids from CATALOGUE or "products" in the customer's turn that the reply is about (empty if none).
 - "articleId": the id of the help article you used, or null.
 - "orderCode": the code of the customer's order the message is about, or null.
 - "errorCode": a device or store error code in the message (like 2137-8056), or null.
@@ -203,7 +203,37 @@ export function stableSupportPrompt(ctx: SupportContext): string {
     JSON.stringify(facts),
     "HELP ARTICLES",
     JSON.stringify(articles),
+    "CATALOGUE (one product per line: id | Arabic name | English name | price IQD | kind | genre)",
+    catalogueBlock(ctx),
   ].join("\n\n");
+}
+
+/**
+ * Owner (2026-12-15): the whole public catalogue goes in the cached block, so
+ * the bot can answer about any product, not only the ones the message names.
+ * One short line each, in the store's own order so the bytes (and the cache)
+ * stay the same between changes. Capped so the prompt stays well under the
+ * 100K-token mark where Haiku's price doubles; past the cap the per-message
+ * "products" still carry whatever the customer asked about.
+ */
+export const CATALOGUE_MAX_CHARS = 120_000;
+const cell = (value: unknown) =>
+  String(value ?? "")
+    .replace(/[|\s]+/g, " ")
+    .trim()
+    .slice(0, 80);
+export function catalogueBlock(ctx: SupportContext): string {
+  const lines: string[] = [];
+  let size = 0;
+  for (const p of ctx.products) {
+    const line = [p.id, p.title, p.titleEn ?? "", p.price, p.kind, p.genre ?? ""]
+      .map(cell)
+      .join(" | ");
+    if (size + line.length + 1 > CATALOGUE_MAX_CHARS) break;
+    lines.push(line);
+    size += line.length + 1;
+  }
+  return lines.join("\n");
 }
 
 /* ----------------------------------------------------- part 2: the customer */
