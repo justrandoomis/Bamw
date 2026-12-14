@@ -193,7 +193,7 @@ export function useAuth() {
   };
 }
 
-/** Unsent admin chat replies (see inbox ActiveConversation) go with the session. */
+/** Unsent admin chat replies and recent chat searches (inbox) go with the session. */
 function clearAdminDrafts(): void {
   /* localStorage too: a draft kept there by an earlier build must not linger. */
   for (const name of ["sessionStorage", "localStorage"] as const) {
@@ -201,7 +201,8 @@ function clearAdminDrafts(): void {
       const store = window[name];
       for (let i = store.length - 1; i >= 0; i--) {
         const key = store.key(i);
-        if (key?.startsWith("bn-admin-draft:")) store.removeItem(key);
+        if (key?.startsWith("bn-admin-draft:") || key === "bn-admin-chat-search-recent")
+          store.removeItem(key);
       }
     } catch {
       /* no storage: nothing was kept */

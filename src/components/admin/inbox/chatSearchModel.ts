@@ -2,9 +2,10 @@
  * The inbox's search across every chat: what the screen sends, what it calls
  * things, and the admin's recent searches.
  *
- * Recent searches stay on this device only (localStorage) — they are an
- * admin's own shortcuts, and the server never keeps a record of what was
- * searched.
+ * Recent searches stay in this tab only (sessionStorage) and are wiped on
+ * sign-out with the reply drafts (useAuth) — a search is often a customer's
+ * email, phone or account name, so it must not outlive the admin's session.
+ * The server never keeps a record of what was searched.
  */
 import { api } from "@/lib/api";
 import type {
@@ -134,7 +135,7 @@ const RECENT_MAX = 8;
 
 export function readRecentSearches(): string[] {
   try {
-    const raw = JSON.parse(window.localStorage.getItem(RECENT_KEY) || "[]") as unknown;
+    const raw = JSON.parse(window.sessionStorage.getItem(RECENT_KEY) || "[]") as unknown;
     return Array.isArray(raw)
       ? raw
           .filter((x): x is string => typeof x === "string" && x.trim() !== "")
@@ -147,8 +148,8 @@ export function readRecentSearches(): string[] {
 
 function writeRecent(list: string[]) {
   try {
-    if (list.length) window.localStorage.setItem(RECENT_KEY, JSON.stringify(list));
-    else window.localStorage.removeItem(RECENT_KEY);
+    if (list.length) window.sessionStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    else window.sessionStorage.removeItem(RECENT_KEY);
   } catch {
     /* private mode */
   }
