@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from "react";
-import { Search, MessageSquare, Bell, BellOff, X, Keyboard } from "lucide-react";
+import { Search, MessageSquare, Bell, BellOff, X, Keyboard, TextSearch } from "lucide-react";
 import type { Thread, Order } from "@/lib/types";
 import type { InboxFilter } from "./types";
 import {
@@ -63,6 +63,8 @@ interface CustomerListProps {
   soundOn?: boolean;
   onToggleSound?: () => void;
   onShowShortcuts?: () => void;
+  /** «بحث في كل المحادثات»: every conversation ever, not only this list. */
+  onOpenGlobalSearch?: (seed?: string) => void;
 }
 
 /** A clock for the wait labels, so «٣ د» becomes «٤ د» without a refetch. */
@@ -257,6 +259,7 @@ export function CustomerList({
   soundOn = false,
   onToggleSound,
   onShowShortcuts,
+  onOpenGlobalSearch,
 }: CustomerListProps) {
   const now = useMinuteClock();
   const isQueue = activeFilter === "order_queue";
@@ -283,6 +286,17 @@ export function CustomerList({
             </span>
           )}
           <span className="ms-auto flex items-center">
+            {onOpenGlobalSearch && (
+              <button
+                type="button"
+                onClick={() => onOpenGlobalSearch(undefined)}
+                className="flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-bold text-foreground hover:bg-muted md:h-9 md:text-xs"
+                title="بحث في كل المحادثات: الحسابات والأكواد والهواتف والطلبات"
+              >
+                <TextSearch className="size-4" aria-hidden="true" />
+                بحث في كل المحادثات
+              </button>
+            )}
             {onShowShortcuts && (
               <button
                 type="button"
@@ -418,6 +432,16 @@ export function CustomerList({
                 <p className="text-[11px] text-muted-foreground/70">
                   البحث يشمل هذا التبويب فقط — جرّب «الكل» أو «مغلقة».
                 </p>
+                {onOpenGlobalSearch && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenGlobalSearch(searchTerm)}
+                    className="mx-auto mt-2 flex h-11 max-w-full items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[13px] font-bold text-foreground hover:bg-muted"
+                  >
+                    <TextSearch className="size-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">ابحث في كل المحادثات عن «{searchTerm}»</span>
+                  </button>
+                )}
               </>
             ) : activeFilter === "waiting_me" ? (
               <>

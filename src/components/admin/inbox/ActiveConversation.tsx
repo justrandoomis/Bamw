@@ -142,6 +142,12 @@ interface ActiveConversationProps {
   isLoadingOlder?: boolean;
   onLoadOlder?: (container: HTMLDivElement | null) => void;
   onBackToList?: () => void;
+  /** Opened from the search: scroll to this message and flash it (again for each new nonce). */
+  focusMessageId?: string | null;
+  focusNonce?: number;
+  /** The loaded messages stop before the conversation's newest one. */
+  hasNewer?: boolean;
+  onJumpToLatest?: () => void;
   onNavigateToOrder?: (orderId: string) => void;
   onSendMessage: (payload: SendPayload) => void;
   onSetThreadMode: (mode: ThreadMode) => void;
@@ -189,6 +195,10 @@ export function ActiveConversation({
   isLoadingOlder = false,
   onLoadOlder,
   onBackToList,
+  focusMessageId = null,
+  focusNonce = 0,
+  hasNewer = false,
+  onJumpToLatest,
   onNavigateToOrder,
   onSendMessage,
   onSetThreadMode,
@@ -972,6 +982,10 @@ export function ActiveConversation({
           onRetry={retryMessage}
           onSendOtp={sendOtp}
           onSelectSuggestion={putInComposer}
+          focusMessageId={focusMessageId}
+          focusNonce={focusNonce}
+          hasNewer={hasNewer}
+          onJumpToLatest={onJumpToLatest}
         />
 
         {/* 4. Suggestions Strip */}
@@ -1137,9 +1151,14 @@ interface MessageListProps {
     title?: string;
   }) => Promise<void>;
   onSelectSuggestion: (text: string) => void;
+  focusMessageId?: string | null;
+  focusNonce?: number;
+  hasNewer?: boolean;
+  onJumpToLatest?: (() => void) | undefined;
 }
 
 const NEAR_BOTTOM_PX = 140;
+const FLASH_MS = 2600;
 
 /**
  * The messages, and only the messages — so typing a reply does not touch them.
@@ -1162,6 +1181,10 @@ const MessageList = memo(function MessageList({
   onRetry,
   onSendOtp,
   onSelectSuggestion,
+  focusMessageId = null,
+  focusNonce = 0,
+  hasNewer = false,
+  onJumpToLatest,
 }: MessageListProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const atBottom = useRef(true);
@@ -1217,6 +1240,33 @@ const MessageList = memo(function MessageList({
     return () => observer.disconnect();
   }, []);
 
+  /*
+    Opened from a search result: once the message is on screen, put it in
+    the middle and flash it. Runs after the "open at the newest" rule above,
+    so it wins; and once per result (`focusNonce`), so later messages
+    arriving do not drag the admin back to it.
+  */
+  const focusedFor = useRef<string | null>(null);
+  const [flashId, setFlashId] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    if (!focusMessageId) return;
+    const key = `${threadId}:${focusMessageId}:${focusNonce}`;
+    if (focusedFor.current === key) return;
+    const el = containerRef.current?.querySelector<HTMLElement>(
+      `[data-message-id="${CSS.escape(focusMessageId)}"]`,
+    );
+    if (!el) return;
+    focusedFor.current = key;
+    atBottom.current = false;
+    el.scrollIntoView({ block: "center" });
+    setFlashId(focusMessageId);
+  }, [focusMessageId, focusNonce, threadId, messages]);
+  useEffect(() => {
+    if (!flashId) return;
+    const timer = window.setTimeout(() => setFlashId(null), FLASH_MS);
+    return () => window.clearTimeout(timer);
+  }, [flashId]);
+
   const onScroll = () => {
     const el = containerRef.current;
     if (!el) return;
@@ -1265,14 +1315,23 @@ const MessageList = memo(function MessageList({
                 </div>
               )}
               {messages.map((msg) => (
-                <MessageCard
+                <div
                   key={msg.id}
-                  message={msg}
-                  order={order}
-                  onRetry={onRetry}
-                  onSendOtp={onSendOtp}
-                  onSelectSuggestion={onSelectSuggestion}
-                />
+                  data-message-id={msg.id}
+                  className={
+                    flashId === msg.id
+                      ? "rounded-2xl bg-amber-400/15 ring-4 ring-amber-400/60 transition-[box-shadow,background-color] duration-500"
+                      : "rounded-2xl transition-[box-shadow,background-color] duration-700"
+                  }
+                >
+                  <MessageCard
+                    message={msg}
+                    order={order}
+                    onRetry={onRetry}
+                    onSendOtp={onSendOtp}
+                    onSelectSuggestion={onSelectSuggestion}
+                  />
+                </div>
               ))}
             </>
           )}
@@ -1302,7 +1361,17 @@ const MessageList = memo(function MessageList({
         </div>
       </div>
 
-      {unseen > 0 && (
+      {hasNewer && onJumpToLatest && (
+        <button
+          type="button"
+          onClick={onJumpToLatest}
+          className="absolute bottom-3 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground shadow-md cursor-pointer"
+        >
+          <ArrowDown className="size-4" />
+          الانتقال إلى آخر الرسائل
+        </button>
+      )}
+      {unseen > 0 && !(hasNewer && onJumpToLatest) && (
         <button
           type="button"
           onClick={() => toBottom(true)}

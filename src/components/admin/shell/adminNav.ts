@@ -337,6 +337,8 @@ export interface PaletteEntry {
   haystack: string;
 }
 
+export const CHAT_SEARCH_ENTRY = "messages:search";
+
 /** Every destination the search can reach, including each product category. */
 export function paletteEntries(categories: { id: string; title: string }[]): PaletteEntry[] {
   const entries: PaletteEntry[] = ALL_ITEMS.map(({ group, item }) => ({
@@ -348,6 +350,15 @@ export function paletteEntries(categories: { id: string; title: string }[]): Pal
     ...(item.href ? { href: item.href } : {}),
     haystack: foldArabic(`${item.label} ${group.label} ${item.keywords ?? ""}`),
   }));
+  // Not a screen: opens the inbox's search across every chat (handled in AdminShell).
+  entries.push({
+    key: CHAT_SEARCH_ENTRY,
+    tab: "messages",
+    label: "بحث في كل المحادثات",
+    group: "المحادثات",
+    icon: MessageSquare,
+    haystack: foldArabic("بحث في كل المحادثات رسائل حساب بريد ايميل هاتف رقم طلب كود search chats"),
+  });
   for (const category of categories) {
     if (!category?.id) continue;
     entries.push({
