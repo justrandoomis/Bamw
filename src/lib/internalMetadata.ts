@@ -229,6 +229,14 @@ export function customerSafeParagraph(value: unknown): string | undefined {
  * into; the rest are the spellings already present in older rows.
  */
 export const INTERNAL_FIELD_NAMES = new Set([
+  /*
+    Store settings the bot keeps for the admin only: learned answers (incl. the
+    ones still waiting for approval, with the chats they came from and who
+    reviewed them) and the learning job's position. Admins read the full store;
+    the public /api/data copy must never carry them.
+  */
+  "kbArticles",
+  "kbMiningState",
   "internalNote",
   "internal_note",
   "internalNotes",
