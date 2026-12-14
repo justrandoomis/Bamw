@@ -1,3 +1,9 @@
+import { AlertTriangle, RefreshCw } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
+import { Button } from "../kit";
+
 /**
  * The read-only notice, with the reason and a way out.
  *
@@ -21,24 +27,31 @@ export function DbErrorBanner({
 }) {
   return (
     <div
-      className={`${className} rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-[13px] text-red-700 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-bold">{message}</span>
-        <button
-          type="button"
-          onClick={onRetry}
-          disabled={isRetrying}
-          className="rounded-md border border-red-400 px-3 py-1 text-[12px] font-bold transition-colors hover:bg-red-100 disabled:opacity-50 dark:hover:bg-red-500/20"
-        >
-          {isRetrying ? "جارٍ إعادة المحاولة..." : "إعادة المحاولة"}
-        </button>
-      </div>
-      {detail && (
-        <p className="mt-1 font-mono text-[11px] opacity-80" dir="ltr">
-          {detail}
-        </p>
+      role="alert"
+      className={cn(
+        "flex items-start gap-3 rounded-xl border border-[color-mix(in_oklab,var(--adm-danger)_35%,transparent)] bg-[var(--adm-danger-tint)] p-3 text-[var(--adm-danger-ink)]",
+        className,
       )}
+    >
+      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+      <div className="min-w-0 flex-1">
+        <p className="text-[14px] font-bold leading-snug">{message}</p>
+        {detail ? (
+          <p dir="ltr" className="mt-1 break-all text-end font-mono text-[11.5px] opacity-80">
+            {detail}
+          </p>
+        ) : null}
+      </div>
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={RefreshCw}
+        loading={isRetrying}
+        onClick={onRetry}
+        className="shrink-0"
+      >
+        {isRetrying ? "جارٍ…" : "إعادة المحاولة"}
+      </Button>
     </div>
   );
 }
