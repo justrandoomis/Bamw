@@ -1,28 +1,31 @@
-import React, { useState } from "react";
-import {
-  Plus,
-  Trash2,
-  GripVertical,
-  Wrench,
-  Sparkles,
-  ChevronDown,
-  ChevronUp,
-  MessageCircle,
-  Phone,
-  Mail,
-  Send,
-  HelpCircle,
-  Clock,
-} from "lucide-react";
-import { useI18n } from "@/i18n";
-import type { SupportData, SupportService, SupportChannel } from "@/lib/content";
-import ServiceImportModal from "../ServiceImportModal";
-import { ImageUploadField } from "../../ImageUploadField";
+import { FileUp, Plus, Wrench } from "lucide-react";
+import { useMemo, useState } from "react";
+
+import type { SupportData } from "@/lib/content";
 import type {
   ContactParseResultData,
   ServiceParseResult,
   TroubleshootingItem,
 } from "@/lib/servicesImport";
+
+import {
+  Button,
+  DataList,
+  EmptyState,
+  Field,
+  FormSection,
+  Panel,
+  Segmented,
+  Sheet,
+  TextArea,
+  TextInput,
+  Toolbar,
+  useConfirm,
+} from "../../kit";
+import { ImageUploadField } from "../../ImageUploadField";
+import ServiceImportModal from "../ServiceImportModal";
+import { ItemSheetFooter, ListActions } from "./editorParts";
+import { firstLine } from "./editorText";
 
 interface SupportEditorProps {
   support: SupportData;
@@ -31,16 +34,25 @@ interface SupportEditorProps {
   onChangeKbArticles?: (articles: any[]) => void;
 }
 
+type Tab = "problems" | "channels" | "general";
+
+/**
+ * The support page in three parts: the problems the assistant and the page
+ * answer (a list, one problem per sheet), the ways to reach the shop, and
+ * the page's own words.
+ */
 export function SupportEditor({
   support,
   onChange,
   kbArticles = [],
   onChangeKbArticles,
 }: SupportEditorProps) {
-  const t = useI18n((s) => s.t);
   const [showImportModal, setShowImportModal] = useState(false);
-  const [activeTab, setActiveTab] = useState<"problems" | "channels" | "general">("problems");
-  const [expandedId, setExpandedId] = useState<string | null>(kbArticles[0]?.id || null);
+  const [activeTab, setActiveTab] = useState<Tab>("problems");
+  const [search, setSearch] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [newId, setNewId] = useState<string | null>(null);
+  const { confirm, dialog } = useConfirm();
 
   const updateField = (field: keyof SupportData, value: any) => {
     onChange({ ...support, [field]: value });
@@ -62,7 +74,8 @@ export function SupportEditor({
     if (onChangeKbArticles) {
       onChangeKbArticles([...(kbArticles || []), newProblem]);
     }
-    setExpandedId(newId);
+    setNewId(newId);
+    setOpenId(newId);
   };
 
   const updateProblem = (id: string, patch: any) => {
@@ -136,321 +149,302 @@ export function SupportEditor({
         imageUrl: item.imageUrl || "",
       }));
       onChangeKbArticles([...(kbArticles || []), ...converted]);
-      const firstConverted = converted[0];
-      if (firstConverted) {
-        setExpandedId(firstConverted.id);
-      }
     }
   };
 
+  const rows = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return kbArticles;
+    return kbArticles.filter((art) =>
+      `${art.title ?? ""} ${art.match ?? ""} ${art.errorCodes ?? ""}`.toLowerCase().includes(term),
+    );
+  }, [kbArticles, search]);
+
+  const open = kbArticles.find((art) => art.id === openId) ?? null;
+
+  const closeSheet = () => {
+    if (
+      open &&
+      open.id === newId &&
+      !String(open.title ?? "").trim() &&
+      !String(open.steps ?? "").trim()
+    ) {
+      removeProblem(open.id);
+    }
+    setOpenId(null);
+    setNewId(null);
+  };
+
+  const deleteOpen = async () => {
+    if (!open) return;
+    const ok = await confirm({
+      title: `حذف «${open.title || "مشكلة بلا عنوان"}»؟`,
+      description: "لن يقترحها المساعد ولا صفحة الدعم بعد الحفظ.",
+      confirmLabel: "حذف المشكلة",
+    });
+    if (!ok) return;
+    removeProblem(open.id);
+    setOpenId(null);
+    setNewId(null);
+  };
+
   return (
-    <div className="space-y-6">
-      {/* Top Header & Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-card border border-border p-5 rounded-2xl">
-        <div>
-          <h2 className="text-lg font-bold flex items-center gap-2">
-            <Wrench className="w-5 h-5 text-primary" />
-            {t("إعدادات الدعم وقاعدة حلول المشاكل")}
-          </h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            {t("تخصيص قنوات التواصل، أوقات العمل، ومقالات المشاكل التقنية للمساعد الآلي.")}
-          </p>
-        </div>
+    <div className="space-y-4">
+      <Segmented<Tab>
+        label="جزء الصفحة"
+        value={activeTab}
+        onChange={setActiveTab}
+        block
+        className="md:max-w-md"
+        options={[
+          { value: "problems", label: "المشاكل", count: kbArticles?.length || 0 },
+          { value: "channels", label: "التواصل" },
+          { value: "general", label: "النصوص" },
+        ]}
+      />
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-bold bg-primary/10 text-primary hover:bg-primary/20 rounded-xl transition-colors border border-primary/20"
-          >
-            <Sparkles className="w-4 h-4" />
-            {activeTab === "problems"
-              ? t("استيراد قالب حلول المشاكل")
-              : t("استيراد قالب تواصل معنا")}
-          </button>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex gap-2 border-b border-border pb-2">
-        <button
-          onClick={() => setActiveTab("problems")}
-          className={`px-4 py-2 font-bold text-sm rounded-lg transition-colors ${
-            activeTab === "problems"
-              ? "bg-primary text-primary-foreground"
-              : "hover:bg-muted text-muted-foreground"
-          }`}
-        >
-          {t("قاعدة حلول المشاكل والأخطاء")} ({kbArticles?.length || 0})
-        </button>
-        <button
-          onClick={() => setActiveTab("channels")}
-          className={`px-4 py-2 font-bold text-sm rounded-lg transition-colors ${
-            activeTab === "channels"
-              ? "bg-primary text-primary-foreground"
-              : "hover:bg-muted text-muted-foreground"
-          }`}
-        >
-          {t("قنوات الدعم والتواصل")}
-        </button>
-        <button
-          onClick={() => setActiveTab("general")}
-          className={`px-4 py-2 font-bold text-sm rounded-lg transition-colors ${
-            activeTab === "general"
-              ? "bg-primary text-primary-foreground"
-              : "hover:bg-muted text-muted-foreground"
-          }`}
-        >
-          {t("النصوص وأوقات العمل")}
-        </button>
-      </div>
-
-      {/* 1. Problems Tab */}
+      {/* 1. Problems */}
       {activeTab === "problems" && (
-        <div className="space-y-4 animate-in fade-in">
-          <div className="flex justify-between items-center">
-            <p className="text-xs text-muted-foreground">
-              {t(
-                "هذه المقالات يستخدمها المساعد الآلي للتعرف التلقائي على المشاكل ورموز الأخطاء وإرشاد العميل.",
-              )}
-            </p>
-            <button
-              onClick={addProblem}
-              className="flex items-center gap-2 text-sm bg-primary/10 text-primary px-4 py-2 rounded-xl font-bold hover:bg-primary/20 transition-colors"
-            >
-              <Plus className="w-4 h-4" /> {t("إضافة مشكلة")}
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            {kbArticles?.map((art, idx) => {
-              const isExpanded = expandedId === art.id;
-              return (
-                <div
-                  key={art.id || idx}
-                  className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm transition-all"
-                >
-                  <div
-                    onClick={() => setExpandedId(isExpanded ? null : art.id)}
-                    className="p-4 flex items-center justify-between cursor-pointer hover:bg-muted/30 select-none"
-                  >
-                    <div className="flex items-center gap-3">
-                      <GripVertical className="w-4 h-4 text-muted-foreground" />
-                      <div>
-                        <h4 className="font-bold text-sm text-foreground">
-                          {art.title || t("مشكلة بدون عنوان")}
-                        </h4>
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
-                          {art.errorCodes && (
-                            <span className="font-mono bg-muted px-1.5 py-0.5 rounded text-[10px]">
-                              {art.errorCodes}
-                            </span>
-                          )}
-                          {art.match && <span>• {art.match}</span>}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          removeProblem(art.id);
-                        }}
-                        className="p-2 text-rose-500 hover:bg-rose-500/10 rounded-lg"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                      {isExpanded ? (
-                        <ChevronUp className="w-5 h-5 text-muted-foreground" />
-                      ) : (
-                        <ChevronDown className="w-5 h-5 text-muted-foreground" />
-                      )}
-                    </div>
+        <div className="space-y-3">
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
+            يتعرّف بها المساعد الآلي وصفحة الدعم على المشكلة ورمز الخطأ ويرشدان الزبون للحل.
+          </p>
+          <ListActions
+            phone
+            addLabel="مشكلة جديدة"
+            onAdd={addProblem}
+            onImport={() => setShowImportModal(true)}
+          />
+          <Toolbar
+            search={{
+              value: search,
+              onChange: setSearch,
+              placeholder: "ابحث بالعنوان أو رمز الخطأ",
+            }}
+            actions={
+              <ListActions
+                addLabel="مشكلة جديدة"
+                onAdd={addProblem}
+                onImport={() => setShowImportModal(true)}
+              />
+            }
+          />
+          <DataList<any>
+            label="المشاكل وحلولها"
+            rows={rows}
+            rowKey={(art) => String(art.id)}
+            onRowClick={(art) => setOpenId(art.id)}
+            activeKey={openId}
+            columns={[
+              {
+                key: "title",
+                header: "المشكلة",
+                cell: (art) => (
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold">{art.title || "مشكلة بلا عنوان"}</p>
+                    <p className="truncate text-[13px] text-muted-foreground">
+                      {firstLine(art.steps) || "بلا خطوات حل"}
+                    </p>
                   </div>
-
-                  {isExpanded && (
-                    <div className="p-5 border-t border-border bg-muted/10 space-y-4 animate-in fade-in">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-bold mb-1">
-                            {t("عنوان المشكلة")} *
-                          </label>
-                          <input
-                            type="text"
-                            value={art.title || ""}
-                            onChange={(e) => updateProblem(art.id, { title: e.target.value })}
-                            placeholder={t("مثال: مشكلة تعذر الاتصال أو رمز الخطأ 2124-4508")}
-                            className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold mb-1">
-                            {t("رموز الأخطاء المرتبطة")}
-                          </label>
-                          <input
-                            type="text"
-                            value={art.errorCodes || ""}
-                            onChange={(e) => updateProblem(art.id, { errorCodes: e.target.value })}
-                            placeholder="مثال: 2124-4508, 2811-5003"
-                            className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm font-mono focus:border-primary outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold mb-1">
-                            {t("كلمات مطابقة بحث العميل")}
-                          </label>
-                          <input
-                            type="text"
-                            value={art.match || ""}
-                            onChange={(e) => updateProblem(art.id, { match: e.target.value })}
-                            placeholder="مايدخل, الباسورد غلط, خطأ اتصال"
-                            className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
-                          />
-                        </div>
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-bold mb-1">
-                            {t("سؤال توضيحي قبل الحل (اختياري)")}
-                          </label>
-                          <input
-                            type="text"
-                            value={art.ask || ""}
-                            onChange={(e) => updateProblem(art.id, { ask: e.target.value })}
-                            placeholder="هل جهازك متصل بشبكة Wi-Fi ومحدث لآخر إصدار؟"
-                            className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
-                          />
-                        </div>
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-bold mb-1">
-                            {t("خطوات الحل — خطوة في كل سطر")} *
-                          </label>
-                          <textarea
-                            value={art.steps || ""}
-                            onChange={(e) => updateProblem(art.id, { steps: e.target.value })}
-                            rows={4}
-                            placeholder={`1. أعد تشغيل الجهاز بالكامل.\n2. تأكد من ضبط الوقت تلقائياً عبر الإنترنت.\n3. أعد محاولة تسجيل الدخول.`}
-                            className="w-full bg-background border border-border rounded-xl p-3 text-xs leading-relaxed focus:border-primary outline-none"
-                          />
-                        </div>
-                        <div className="sm:col-span-2">
-                          <ImageUploadField
-                            label={t("صورة توضيحية للمشكلة أو الحل")}
-                            value={art.imageUrl || ""}
-                            onChange={(url) => updateProblem(art.id, { imageUrl: url })}
-                            folder="support"
-                            aspect="video"
-                            helperText={t("تظهر مع الحل للعميل داخل صفحة الدعم والمساعد الآلي.")}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
+                ),
+              },
+              {
+                key: "codes",
+                header: "رموز الأخطاء",
+                width: "w-[200px]",
+                hideBelow: "lg",
+                cell: (art) =>
+                  art.errorCodes ? (
+                    <span dir="ltr" className="block truncate text-[13px] text-muted-foreground">
+                      {art.errorCodes}
+                    </span>
+                  ) : (
+                    "—"
+                  ),
+              },
+              {
+                key: "cat",
+                header: "التصنيف",
+                width: "w-[160px]",
+                cell: (art) => art.category || "—",
+              },
+            ]}
+            card={(art) => ({
+              title: art.title || "مشكلة بلا عنوان",
+              subtitle: firstLine(art.steps, 70) || "بلا خطوات حل",
+              meta: art.errorCodes ? <span dir="ltr">{art.errorCodes}</span> : art.category,
             })}
-          </div>
+            empty={
+              kbArticles.length === 0 ? (
+                <EmptyState
+                  icon={Wrench}
+                  title="لا مشاكل بعد"
+                  description="أضف مشكلة وخطوات حلها، أو استورد قالباً."
+                  action={
+                    <Button variant="secondary" icon={Plus} onClick={addProblem}>
+                      مشكلة جديدة
+                    </Button>
+                  }
+                  compact
+                />
+              ) : (
+                <EmptyState title="لا نتائج" compact />
+              )
+            }
+          />
         </div>
       )}
 
-      {/* 2. Channels Tab */}
+      {/* 2. Channels */}
       {activeTab === "channels" && (
-        <div className="bg-card border border-border p-6 rounded-2xl space-y-4 animate-in fade-in">
-          <h3 className="text-base font-bold mb-3">{t("قنوات الدعم المباشر")}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold mb-1 flex items-center gap-1.5">
-                <MessageCircle className="w-3.5 h-3.5 text-emerald-500" />
-                {t("رقم الواتساب")}
-              </label>
-              <input
-                type="text"
+        <Panel
+          title="قنوات التواصل"
+          description="تظهر للزبون في صفحة الدعم."
+          actions={
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={FileUp}
+              onClick={() => setShowImportModal(true)}
+            >
+              استيراد
+            </Button>
+          }
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            <Field label="واتساب">
+              <TextInput
+                dir="ltr"
+                inputMode="tel"
                 value={support?.whatsapp || ""}
                 onChange={(e) => updateField("whatsapp", e.target.value)}
                 placeholder="+964..."
-                className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none font-mono"
               />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1 flex items-center gap-1.5">
-                <Send className="w-3.5 h-3.5 text-blue-500" />
-                {t("حساب التلغرام")}
-              </label>
-              <input
-                type="text"
+            </Field>
+            <Field label="تيليجرام">
+              <TextInput
+                dir="ltr"
                 value={support?.telegram || ""}
                 onChange={(e) => updateField("telegram", e.target.value)}
                 placeholder="@bananastore_support"
-                className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none font-mono"
               />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1 flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-amber-500" />
-                {t("البريد الإلكتروني")}
-              </label>
-              <input
+            </Field>
+            <Field label="البريد الإلكتروني">
+              <TextInput
+                dir="ltr"
                 type="email"
                 value={support?.email || ""}
                 onChange={(e) => updateField("email", e.target.value)}
                 placeholder="support@bananastore.com"
-                className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none font-mono"
               />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1 flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-purple-500" />
-                {t("رقم الهاتف")}
-              </label>
-              <input
-                type="text"
+            </Field>
+            <Field label="الهاتف">
+              <TextInput
+                dir="ltr"
+                inputMode="tel"
                 value={support?.phone || ""}
                 onChange={(e) => updateField("phone", e.target.value)}
                 placeholder="+964..."
-                className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none font-mono"
               />
-            </div>
+            </Field>
           </div>
-        </div>
+        </Panel>
       )}
 
-      {/* 3. General Tab */}
+      {/* 3. Page texts */}
       {activeTab === "general" && (
-        <div className="bg-card border border-border p-6 rounded-2xl space-y-4 animate-in fade-in">
-          <h3 className="text-base font-bold mb-3">{t("النصوص التعريفية وأوقات العمل")}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold mb-1">{t("عنوان صفحة الدعم")}</label>
-              <input
-                type="text"
+        <Panel title="نصوص الصفحة">
+          <FormSection title="الرأس">
+            <Field label="عنوان صفحة الدعم">
+              <TextInput
                 value={support?.hero_title_ar || ""}
                 onChange={(e) => updateField("hero_title_ar", e.target.value)}
-                className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
               />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-primary" />
-                {t("ساعات وأوقات العمل")}
-              </label>
-              <input
-                type="text"
+            </Field>
+            <Field label="المقدمة">
+              <TextArea
+                rows={3}
+                value={support?.support_intro_ar || ""}
+                onChange={(e) => updateField("support_intro_ar", e.target.value)}
+              />
+            </Field>
+          </FormSection>
+          <FormSection title="أوقات العمل">
+            <Field label="ساعات العمل">
+              <TextInput
                 value={support?.working_hours_ar || ""}
                 onChange={(e) => updateField("working_hours_ar", e.target.value)}
                 placeholder="يومياً من 10 صباحاً حتى 12 منتصف الليل"
-                className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
               />
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-xs font-bold mb-1">{t("مقدمة ورسالة قسم الدعم")}</label>
-              <textarea
-                value={support?.support_intro_ar || ""}
-                onChange={(e) => updateField("support_intro_ar", e.target.value)}
-                rows={3}
-                className="w-full bg-background border border-border rounded-xl p-3 text-sm focus:border-primary outline-none"
-              />
-            </div>
-          </div>
-        </div>
+            </Field>
+          </FormSection>
+        </Panel>
       )}
+
+      <Sheet
+        open={open !== null}
+        onOpenChange={(v) => (!v ? closeSheet() : undefined)}
+        title={open && open.id === newId ? "مشكلة جديدة" : "تعديل المشكلة"}
+        description="تظهر في صفحة الدعم ويستعملها المساعد الآلي."
+        size="lg"
+        footer={
+          <ItemSheetFooter
+            onDone={closeSheet}
+            onDelete={() => void deleteOpen()}
+            deleteLabel="حذف المشكلة"
+          />
+        }
+      >
+        {open ? (
+          <div className="space-y-4">
+            <Field label="عنوان المشكلة" required>
+              <TextInput
+                value={open.title || ""}
+                onChange={(e) => updateProblem(open.id, { title: e.target.value })}
+                placeholder="مثال: تعذّر الاتصال أو رمز الخطأ 2124-4508"
+              />
+            </Field>
+            <Field label="رموز الأخطاء المرتبطة" hint="افصل بينها بفاصلة.">
+              <TextInput
+                dir="ltr"
+                value={open.errorCodes || ""}
+                onChange={(e) => updateProblem(open.id, { errorCodes: e.target.value })}
+                placeholder="2124-4508, 2811-5003"
+              />
+            </Field>
+            <Field label="كلمات يكتبها الزبون" hint="افصل بينها بفاصلة.">
+              <TextInput
+                value={open.match || ""}
+                onChange={(e) => updateProblem(open.id, { match: e.target.value })}
+                placeholder="مايدخل, الباسورد غلط, خطأ اتصال"
+              />
+            </Field>
+            <Field label="سؤال قبل الحل" hint="اختياري.">
+              <TextInput
+                value={open.ask || ""}
+                onChange={(e) => updateProblem(open.id, { ask: e.target.value })}
+                placeholder="هل جهازك متصل بشبكة Wi-Fi ومحدّث لآخر إصدار؟"
+              />
+            </Field>
+            <Field label="خطوات الحل" required hint="خطوة في كل سطر.">
+              <TextArea
+                rows={6}
+                value={open.steps || ""}
+                onChange={(e) => updateProblem(open.id, { steps: e.target.value })}
+                placeholder={`1. أعد تشغيل الجهاز بالكامل.\n2. تأكد من ضبط الوقت تلقائياً.\n3. أعد محاولة تسجيل الدخول.`}
+              />
+            </Field>
+            <ImageUploadField
+              label="صورة توضيحية"
+              value={open.imageUrl || ""}
+              onChange={(url) => updateProblem(open.id, { imageUrl: url })}
+              folder="support"
+              aspect="video"
+              helperText="تظهر مع الحل في صفحة الدعم وعند المساعد."
+            />
+          </div>
+        ) : null}
+      </Sheet>
 
       {showImportModal && (
         <ServiceImportModal
@@ -461,6 +455,7 @@ export function SupportEditor({
           }
         />
       )}
+      {dialog}
     </div>
   );
 }

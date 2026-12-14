@@ -1,33 +1,51 @@
-import React, { useState } from "react";
-import {
-  Plus,
-  Trash2,
-  GripVertical,
-  Layers,
-  Sparkles,
-  ChevronDown,
-  ChevronUp,
-  FileDown,
-  BookOpen,
-  Image as ImageIcon,
-  Video,
-} from "lucide-react";
-import { useI18n } from "@/i18n";
+import { BookOpen, Plus, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
+
 import type { GuideItem, GuideStep } from "@/lib/content";
-import ServiceImportModal from "../ServiceImportModal";
-import { ImageUploadField } from "../../ImageUploadField";
-import { ImageSlotsEditor } from "../../ImageSlotsEditor";
 import type { ServiceParseResult } from "@/lib/servicesImport";
+
+import {
+  Button,
+  DataList,
+  EmptyState,
+  Field,
+  FormSection,
+  IconButton,
+  Panel,
+  Sheet,
+  Tabs,
+  tabPanelId,
+  TextArea,
+  TextInput,
+  Toolbar,
+  useConfirm,
+} from "../../kit";
+import { ImageSlotsEditor } from "../../ImageSlotsEditor";
+import { ImageUploadField } from "../../ImageUploadField";
+import ServiceImportModal from "../ServiceImportModal";
+import { ItemSheetFooter, ListActions } from "./editorParts";
+import { plural } from "./editorText";
 
 interface GuidesEditorProps {
   guides: GuideItem[];
   onChange: (guides: GuideItem[]) => void;
 }
 
+const stepsLabel = (n: number) =>
+  plural(n, { zero: "بلا خطوات", one: "خطوة واحدة", two: "خطوتان", few: "خطوات", many: "خطوة" });
+
+/**
+ * The account guides: a list of guides; one guide opens in a sheet with its
+ * details on one tab and its steps — text, pictures, note, warning — on the
+ * other. Every step's picture slots are reachable from here.
+ */
 export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
-  const t = useI18n((s) => s.t);
   const [showImportModal, setShowImportModal] = useState(false);
-  const [expandedId, setExpandedId] = useState<string | null>(guides[0]?.id || null);
+  const [search, setSearch] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [newId, setNewId] = useState<string | null>(null);
+  const [tab, setTab] = useState<"details" | "steps">("details");
+  const { confirm, dialog } = useConfirm();
 
   const addGuide = () => {
     const newId = "guide_" + Date.now().toString(36);
@@ -51,7 +69,9 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
       ],
     };
     onChange([...(guides || []), newGuide]);
-    setExpandedId(newId);
+    setNewId(newId);
+    setTab("details");
+    setOpenId(newId);
   };
 
   const updateGuide = (id: string, patch: Partial<GuideItem>) => {
@@ -92,292 +112,322 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
   const handleImportResult = (result: ServiceParseResult<GuideItem[]>) => {
     if (result.data && Array.isArray(result.data)) {
       onChange([...(guides || []), ...result.data]);
-      const first = result.data[0];
-      if (first) {
-        setExpandedId(first.id);
-      }
     }
   };
 
+  const rows = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return guides;
+    return guides.filter((g) =>
+      `${g.title_ar ?? ""} ${g.category ?? ""} ${g.slug ?? ""}`.toLowerCase().includes(term),
+    );
+  }, [guides, search]);
+
+  const guide = guides.find((g) => g.id === openId) ?? null;
+
+  const closeSheet = () => {
+    if (guide && guide.id === newId && !guide.title_ar?.trim()) {
+      const untouched = (guide.steps || []).every(
+        (s) => !s.title_ar?.trim() && !s.description_ar?.trim() && !(s.images ?? []).length,
+      );
+      if (untouched) removeGuide(guide.id);
+    }
+    setOpenId(null);
+    setNewId(null);
+  };
+
+  const deleteGuide = async () => {
+    if (!guide) return;
+    const ok = await confirm({
+      title: `حذف دليل «${guide.title_ar || "بلا عنوان"}»؟`,
+      description: `يُحذف مع ${stepsLabel(guide.steps?.length || 0)} وصورها من الصفحة عند الحفظ.`,
+      confirmLabel: "حذف الدليل",
+    });
+    if (!ok) return;
+    removeGuide(guide.id);
+    setOpenId(null);
+    setNewId(null);
+  };
+
+  const deleteStep = async (step: GuideStep, index: number) => {
+    if (!guide) return;
+    const empty =
+      !step.title_ar?.trim() && !step.description_ar?.trim() && !(step.images ?? []).length;
+    if (!empty) {
+      const ok = await confirm({
+        title: `حذف الخطوة ${index + 1}؟`,
+        description: step.title_ar || undefined,
+        confirmLabel: "حذف الخطوة",
+      });
+      if (!ok) return;
+    }
+    removeStep(guide.id, step.id);
+  };
+
+  const missingPictures = (g: GuideItem) =>
+    (g.steps || []).reduce((n, s) => n + (s.images ?? []).filter((img) => !img.url).length, 0);
+
   return (
-    <div className="space-y-6">
-      {/* Header and Quick Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-card border border-border p-5 rounded-2xl">
-        <div>
-          <h2 className="text-lg font-bold flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-primary" />
-            {t("أدلة وتعليمات التسجيل")} ({guides?.length || 0})
-          </h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            {t("إدارة الشروحات والخطوات المصورة التي تظهر للعملاء في صفحة تعليمات الحسابات.")}
-          </p>
-        </div>
+    <div className="space-y-3">
+      <ListActions
+        phone
+        addLabel="دليل جديد"
+        onAdd={addGuide}
+        onImport={() => setShowImportModal(true)}
+      />
+      <Toolbar
+        search={{ value: search, onChange: setSearch, placeholder: "ابحث في الأدلة" }}
+        actions={
+          <ListActions
+            addLabel="دليل جديد"
+            onAdd={addGuide}
+            onImport={() => setShowImportModal(true)}
+          />
+        }
+      />
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-bold bg-primary/10 text-primary hover:bg-primary/20 rounded-xl transition-colors border border-primary/20"
-          >
-            <Sparkles className="w-4 h-4" />
-            {t("استيراد من قالب")}
-          </button>
-          <button
-            onClick={addGuide}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-bold bg-primary text-primary-foreground hover:opacity-90 rounded-xl transition-all"
-          >
-            <Plus className="w-4 h-4" />
-            {t("إضافة دليل جديد")}
-          </button>
-        </div>
-      </div>
-
-      {/* Guides List */}
-      <div className="space-y-4">
-        {guides?.map((guide, gIdx) => {
-          const isExpanded = expandedId === guide.id;
-          return (
-            <div
-              key={guide.id || gIdx}
-              className="bg-card border border-border rounded-2xl overflow-hidden transition-all shadow-sm"
-            >
-              {/* Summary Bar */}
-              <div
-                onClick={() => setExpandedId(isExpanded ? null : guide.id)}
-                className="p-4 flex items-center justify-between cursor-pointer hover:bg-muted/30 select-none"
-              >
-                <div className="flex items-center gap-3">
-                  <GripVertical className="w-4 h-4 text-muted-foreground" />
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">
-                    {gIdx + 1}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-base text-foreground">
-                      {guide.title_ar || t("دليل بدون عنوان")}
-                    </h3>
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
-                      <span>{guide.category || "عام"}</span>
-                      <span>•</span>
-                      <span>
-                        {guide.steps?.length || 0} {t("خطوات")}
-                      </span>
-                      <span>•</span>
-                      <span>{guide.estimated_time || "3 دقائق"}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      removeGuide(guide.id);
-                    }}
-                    className="p-2 text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                  {isExpanded ? (
-                    <ChevronUp className="w-5 h-5 text-muted-foreground" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-muted-foreground" />
-                  )}
-                </div>
+      <DataList<GuideItem>
+        label="الأدلة"
+        rows={rows}
+        rowKey={(g) => g.id}
+        onRowClick={(g) => {
+          setTab("details");
+          setOpenId(g.id);
+        }}
+        activeKey={openId}
+        columns={[
+          {
+            key: "title",
+            header: "الدليل",
+            cell: (g) => (
+              <div className="min-w-0">
+                <p className="truncate font-semibold">{g.title_ar || "دليل بلا عنوان"}</p>
+                <p className="truncate text-[13px] text-muted-foreground">{g.category || "عام"}</p>
               </div>
+            ),
+          },
+          {
+            key: "steps",
+            header: "الخطوات",
+            width: "w-[120px]",
+            cell: (g) => stepsLabel(g.steps?.length || 0),
+          },
+          {
+            key: "missing",
+            header: "صور ناقصة",
+            width: "w-[110px]",
+            numeric: true,
+            hideBelow: "lg",
+            cell: (g) => missingPictures(g) || "—",
+          },
+          {
+            key: "time",
+            header: "المدة",
+            width: "w-[110px]",
+            hideBelow: "lg",
+            cell: (g) => g.estimated_time || "—",
+          },
+        ]}
+        card={(g) => {
+          const missing = missingPictures(g);
+          return {
+            title: g.title_ar || "دليل بلا عنوان",
+            subtitle: g.category || "عام",
+            meta: [
+              stepsLabel(g.steps?.length || 0),
+              g.estimated_time,
+              missing ? `${missing} صور ناقصة` : "",
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          };
+        }}
+        empty={
+          guides.length === 0 ? (
+            <EmptyState
+              icon={BookOpen}
+              title="لا أدلة بعد"
+              description="أنشئ دليلاً مصوراً خطوة بخطوة."
+              action={
+                <Button variant="secondary" icon={Plus} onClick={addGuide}>
+                  دليل جديد
+                </Button>
+              }
+              compact
+            />
+          ) : (
+            <EmptyState title="لا أدلة تطابق البحث" compact />
+          )
+        }
+      />
 
-              {/* Expanded Form */}
-              {isExpanded && (
-                <div className="p-6 border-t border-border bg-muted/10 space-y-6 animate-in fade-in duration-200">
-                  {/* Basic Metadata */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold mb-1">
-                        {t("عنوان الدليل (عربي)")} *
-                      </label>
-                      <input
-                        type="text"
-                        value={guide.title_ar || ""}
-                        onChange={(e) => updateGuide(guide.id, { title_ar: e.target.value })}
-                        className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-1">{t("التصنيف")}</label>
-                      <input
-                        type="text"
-                        value={guide.category || ""}
-                        onChange={(e) => updateGuide(guide.id, { category: e.target.value })}
-                        className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-1">
-                        {t("الرابط اللطيف (Slug)")}
-                      </label>
-                      <input
-                        type="text"
-                        value={guide.slug || ""}
-                        onChange={(e) => updateGuide(guide.id, { slug: e.target.value })}
-                        className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none font-mono text-xs"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-1">{t("الوقت المتوقع")}</label>
-                      <input
-                        type="text"
+      <Sheet
+        open={guide !== null}
+        onOpenChange={(v) => (!v ? closeSheet() : undefined)}
+        title={guide && guide.id === newId ? "دليل جديد" : guide?.title_ar || "دليل بلا عنوان"}
+        description="يظهر في صفحة إرشادات الحساب."
+        size="xl"
+        footer={
+          <ItemSheetFooter
+            onDone={closeSheet}
+            onDelete={() => void deleteGuide()}
+            deleteLabel="حذف الدليل"
+          />
+        }
+      >
+        {guide ? (
+          <div className="space-y-4">
+            <Tabs<"details" | "steps">
+              label="أجزاء الدليل"
+              idPrefix="guide"
+              value={tab}
+              onChange={setTab}
+              tabs={[
+                { value: "details", label: "التفاصيل" },
+                { value: "steps", label: "الخطوات", count: guide.steps?.length || 0 },
+              ]}
+            />
+
+            {tab === "details" ? (
+              <div role="tabpanel" id={tabPanelId("guide", "details")}>
+                <FormSection title="الأساسيات">
+                  <Field label="عنوان الدليل" required>
+                    <TextInput
+                      value={guide.title_ar || ""}
+                      onChange={(e) => updateGuide(guide.id, { title_ar: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="التصنيف">
+                    <TextInput
+                      value={guide.category || ""}
+                      onChange={(e) => updateGuide(guide.id, { category: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="المقدمة">
+                    <TextArea
+                      rows={3}
+                      value={guide.description_ar || ""}
+                      onChange={(e) => updateGuide(guide.id, { description_ar: e.target.value })}
+                    />
+                  </Field>
+                </FormSection>
+                <FormSection title="التفاصيل">
+                  <Field label="الرابط (Slug)" hint="يظهر في آخر رابط الدليل: /account_guides#…">
+                    <TextInput
+                      dir="ltr"
+                      value={guide.slug || ""}
+                      onChange={(e) => updateGuide(guide.id, { slug: e.target.value })}
+                    />
+                  </Field>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field label="الوقت المتوقع">
+                      <TextInput
                         value={guide.estimated_time || ""}
                         onChange={(e) => updateGuide(guide.id, { estimated_time: e.target.value })}
-                        placeholder="مثال: 3 دقائق"
-                        className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
+                        placeholder="3 دقائق"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-1">{t("مستوى الصعوبة")}</label>
-                      <input
-                        type="text"
+                    </Field>
+                    <Field label="الصعوبة">
+                      <TextInput
                         value={guide.difficulty || ""}
                         onChange={(e) => updateGuide(guide.id, { difficulty: e.target.value })}
-                        placeholder="مثال: سهل جداً"
-                        className="w-full bg-background border border-border rounded-xl px-3 py-2 text-sm focus:border-primary outline-none"
+                        placeholder="سهل جداً"
                       />
-                    </div>
-                    <div className="sm:col-span-2 lg:col-span-3">
-                      <ImageUploadField
-                        label={t("صورة توضيحية للدليل (الغلاف)")}
-                        value={guide.cover_image || ""}
-                        onChange={(url) => updateGuide(guide.id, { cover_image: url })}
+                    </Field>
+                  </div>
+                </FormSection>
+                <FormSection title="صورة الغلاف">
+                  <ImageUploadField
+                    label="صورة الغلاف"
+                    value={guide.cover_image || ""}
+                    onChange={(url) => updateGuide(guide.id, { cover_image: url })}
+                    folder="guides"
+                    aspect="banner"
+                    helperText="تظهر في أعلى الدليل."
+                  />
+                </FormSection>
+              </div>
+            ) : (
+              <div role="tabpanel" id={tabPanelId("guide", "steps")} className="space-y-3">
+                {(guide.steps || []).length === 0 ? (
+                  <EmptyState title="لا خطوات بعد" compact />
+                ) : null}
+                {(guide.steps || []).map((step, sIdx) => (
+                  <Panel
+                    key={step.id || sIdx}
+                    title={`الخطوة ${sIdx + 1}`}
+                    actions={
+                      <IconButton
+                        icon={Trash2}
+                        label={`حذف الخطوة ${sIdx + 1}`}
+                        onClick={() => void deleteStep(step, sIdx)}
+                      />
+                    }
+                  >
+                    <div className="space-y-4">
+                      <Field label="عنوان الخطوة">
+                        <TextInput
+                          value={step.title_ar || ""}
+                          onChange={(e) =>
+                            updateStep(guide.id, step.id, { title_ar: e.target.value })
+                          }
+                          placeholder="مثال: إضافة مستخدم جديد"
+                        />
+                      </Field>
+                      <Field label="الشرح">
+                        <TextArea
+                          rows={3}
+                          value={step.description_ar || ""}
+                          onChange={(e) =>
+                            updateStep(guide.id, step.id, { description_ar: e.target.value })
+                          }
+                        />
+                      </Field>
+                      {/*
+                        Slots, not one field.
+
+                        A step often needs two pictures — the button to
+                        press and the dialog it opens — and one field
+                        could hold neither with a caption nor an alt
+                        text. Each slot also carries a note saying
+                        which screenshot belongs there, which is what
+                        makes fifty-six of them fillable at all.
+                      */}
+                      <ImageSlotsEditor
+                        images={step.images}
+                        onChange={(images) => updateStep(guide.id, step.id, { images })}
                         folder="guides"
-                        aspect="banner"
-                        helperText={t("تظهر في أعلى الدليل داخل صفحة تعليمات التسجيل.")}
+                        label="صور الخطوة"
                       />
+                      <div className="grid gap-3 md:grid-cols-2">
+                        <Field label="ملاحظة" hint="اختياري.">
+                          <TextInput
+                            value={step.note_ar || ""}
+                            onChange={(e) =>
+                              updateStep(guide.id, step.id, { note_ar: e.target.value })
+                            }
+                          />
+                        </Field>
+                        <Field label="تنبيه" hint="اختياري. يظهر بلون التحذير.">
+                          <TextInput
+                            value={step.warning_ar || ""}
+                            onChange={(e) =>
+                              updateStep(guide.id, step.id, { warning_ar: e.target.value })
+                            }
+                          />
+                        </Field>
+                      </div>
                     </div>
-                    <div className="sm:col-span-2 lg:col-span-3">
-                      <label className="block text-xs font-bold mb-1">
-                        {t("وصف ومقدمة الدليل")}
-                      </label>
-                      <textarea
-                        value={guide.description_ar || ""}
-                        onChange={(e) => updateGuide(guide.id, { description_ar: e.target.value })}
-                        rows={2}
-                        className="w-full bg-background border border-border rounded-xl p-3 text-sm focus:border-primary outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Steps Editor */}
-                  <div className="space-y-3 pt-4 border-t border-border">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-primary" />
-                        {t("خطوات الدليل")} ({guide.steps?.length || 0})
-                      </h4>
-                      <button
-                        onClick={() => addStep(guide.id)}
-                        className="flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        {t("إضافة خطوة")}
-                      </button>
-                    </div>
-
-                    <div className="space-y-3">
-                      {guide.steps?.map((step, sIdx) => (
-                        <div
-                          key={step.id || sIdx}
-                          className="bg-card border border-border p-4 rounded-xl space-y-3"
-                        >
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
-                                {sIdx + 1}
-                              </span>
-                              <span className="text-xs font-bold text-muted-foreground">
-                                {t("الخطوة")} {sIdx + 1}
-                              </span>
-                            </div>
-                            <button
-                              onClick={() => removeStep(guide.id, step.id)}
-                              className="p-1 text-rose-500 hover:bg-rose-500/10 rounded"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div className="sm:col-span-2">
-                              <input
-                                type="text"
-                                value={step.title_ar || ""}
-                                onChange={(e) =>
-                                  updateStep(guide.id, step.id, { title_ar: e.target.value })
-                                }
-                                placeholder={t("عنوان الخطوة (مثال: إضافة مستخدم جديد)")}
-                                className="w-full bg-background border border-border rounded-lg px-3 py-1.5 text-sm font-bold focus:border-primary outline-none"
-                              />
-                            </div>
-                            <div className="sm:col-span-2">
-                              <textarea
-                                value={step.description_ar || ""}
-                                onChange={(e) =>
-                                  updateStep(guide.id, step.id, { description_ar: e.target.value })
-                                }
-                                placeholder={t("شرح وتفاصيل الخطوة بالتفصيل...")}
-                                rows={2}
-                                className="w-full bg-background border border-border rounded-lg p-2.5 text-xs focus:border-primary outline-none"
-                              />
-                            </div>
-                            <div className="sm:col-span-2">
-                              {/*
-                                Slots, not one field.
-
-                                A step often needs two pictures — the button to
-                                press and the dialog it opens — and one field
-                                could hold neither with a caption nor an alt
-                                text. Each slot also carries a note saying
-                                which screenshot belongs there, which is what
-                                makes fifty-six of them fillable at all.
-                              */}
-                              <ImageSlotsEditor
-                                images={step.images}
-                                onChange={(images) =>
-                                  updateStep(guide.id, step.id, { images })
-                                }
-                                folder="guides"
-                                label={t("صور الخطوة")}
-                              />
-                            </div>
-                            <div>
-                              <input
-                                type="text"
-                                value={step.note_ar || ""}
-                                onChange={(e) =>
-                                  updateStep(guide.id, step.id, { note_ar: e.target.value })
-                                }
-                                placeholder={t("ملاحظة توضيحية (اختياري)")}
-                                className="w-full bg-background border border-border rounded-lg px-3 py-1.5 text-xs text-blue-600 dark:text-blue-400 focus:border-primary outline-none"
-                              />
-                            </div>
-                            <div>
-                              <input
-                                type="text"
-                                value={step.warning_ar || ""}
-                                onChange={(e) =>
-                                  updateStep(guide.id, step.id, { warning_ar: e.target.value })
-                                }
-                                placeholder={t("تنبيه أمان (اختياري)")}
-                                className="w-full bg-background border border-border rounded-lg px-3 py-1.5 text-xs text-amber-600 dark:text-amber-400 focus:border-primary outline-none"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+                  </Panel>
+                ))}
+                <Button variant="secondary" block icon={Plus} onClick={() => addStep(guide.id)}>
+                  خطوة جديدة
+                </Button>
+              </div>
+            )}
+          </div>
+        ) : null}
+      </Sheet>
 
       {showImportModal && (
         <ServiceImportModal
@@ -386,6 +436,7 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
           onImport={handleImportResult}
         />
       )}
+      {dialog}
     </div>
   );
 }

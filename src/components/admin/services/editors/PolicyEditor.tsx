@@ -1,10 +1,27 @@
-import React, { useState } from "react";
-import { Plus, Trash2, GripVertical, Sparkles, ShieldCheck } from "lucide-react";
-import { useI18n } from "@/i18n";
-import { ImageSlotsEditor } from "../../ImageSlotsEditor";
+import { FileUp, Plus, ScrollText } from "lucide-react";
+import { useState } from "react";
+
 import type { PolicyData, PolicySection } from "@/lib/content";
-import ServiceImportModal from "../ServiceImportModal";
 import type { PolicyParseResultData, ServiceParseResult } from "@/lib/servicesImport";
+
+import {
+  Button,
+  DataList,
+  EmptyState,
+  Field,
+  Panel,
+  Section,
+  Sheet,
+  StatusBadge,
+  Switch,
+  TextArea,
+  TextInput,
+  useConfirm,
+} from "../../kit";
+import { ImageSlotsEditor } from "../../ImageSlotsEditor";
+import ServiceImportModal from "../ServiceImportModal";
+import { ItemSheetFooter } from "./editorParts";
+import { firstLine } from "./editorText";
 
 interface PolicyEditorProps {
   policy: PolicyData;
@@ -12,9 +29,18 @@ interface PolicyEditorProps {
   label: string;
 }
 
+/**
+ * One policy page: its heading and notice, then its clauses as a list —
+ * each clause opens in a sheet with its summary line, anchor, text and
+ * pictures.
+ */
 export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
-  const t = useI18n((s) => s.t);
   const [showImportModal, setShowImportModal] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [newId, setNewId] = useState<string | null>(null);
+  const { confirm, dialog } = useConfirm();
+
+  const sections = policy.sections || [];
 
   const updateField = (field: keyof PolicyData, value: any) => {
     onChange({ ...policy, [field]: value });
@@ -29,6 +55,8 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
       highlight: false,
     };
     onChange({ ...policy, sections: [...(policy.sections || []), newSection] });
+    setNewId(newSection.id);
+    setOpenId(newSection.id);
   };
 
   const updateSection = (id: string, field: keyof PolicySection, value: any) => {
@@ -63,177 +91,224 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
     }
   };
 
+  const open = sections.find((s) => s.id === openId) ?? null;
+  const openIndex = open ? sections.indexOf(open) : -1;
+
+  const closeSheet = () => {
+    if (open && open.id === newId && !open.title_ar?.trim() && !open.body_ar?.trim()) {
+      removeSection(open.id);
+    }
+    setOpenId(null);
+    setNewId(null);
+  };
+
+  const deleteOpen = async () => {
+    if (!open) return;
+    const ok = await confirm({
+      title: `حذف بند «${open.title_ar || "بلا عنوان"}»؟`,
+      description: open.anchor
+        ? "الروابط التي تشير إلى هذا البند ستفتح أعلى الصفحة."
+        : "يُحذف من الصفحة عند الحفظ.",
+      confirmLabel: "حذف البند",
+    });
+    if (!ok) return;
+    removeSection(open.id);
+    setOpenId(null);
+    setNewId(null);
+  };
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-card border border-border p-4 rounded-2xl">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-primary" />
-          <h3 className="font-bold text-base text-foreground">{label}</h3>
-        </div>
-
-        <button
-          onClick={() => setShowImportModal(true)}
-          className="flex items-center gap-2 px-4 py-2 text-sm font-bold bg-primary/10 text-primary hover:bg-primary/20 rounded-xl transition-colors border border-primary/20"
-        >
-          <Sparkles className="w-4 h-4" />
-          {t("استيراد من قالب السياسة")}
-        </button>
-      </div>
-
-      <div className="bg-card border border-border p-6 rounded-xl space-y-4">
-        <h2 className="text-lg font-bold">
-          {label} - {t("البيانات الأساسية")}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-bold mb-1">{t("العنوان")}</label>
-            <input
-              type="text"
+    <div className="space-y-8">
+      <Panel title={label} description="رأس الصفحة وما يقرؤه الزبون أولاً.">
+        <div className="space-y-4">
+          <Field label="العنوان">
+            <TextInput
               value={policy.title_ar || ""}
               onChange={(e) => updateField("title_ar", e.target.value)}
-              className="w-full border border-border rounded-lg px-3 py-2 bg-background focus:border-primary outline-none"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-bold mb-1">{t("الوصف الفرعي")}</label>
-            <input
-              type="text"
+          </Field>
+          <Field label="الوصف الفرعي">
+            <TextInput
               value={policy.subtitle_ar || ""}
               onChange={(e) => updateField("subtitle_ar", e.target.value)}
-              className="w-full border border-border rounded-lg px-3 py-2 bg-background focus:border-primary outline-none"
             />
-          </div>
-          <div className="md:col-span-2">
-            <label className="block text-sm font-bold mb-1">
-              {t("ملاحظة هامة (تظهر في البداية)")}
-            </label>
-            <textarea
+          </Field>
+          <Field label="ملاحظة مهمة" hint="تظهر في أعلى الصفحة قبل البنود.">
+            <TextArea
+              rows={3}
               value={policy.important_notices || ""}
               onChange={(e) => updateField("important_notices", e.target.value)}
-              className="w-full border border-border rounded-lg px-3 py-2 bg-background focus:border-primary outline-none min-h-[60px]"
+            />
+          </Field>
+        </div>
+      </Panel>
+
+      <Section
+        title="البنود"
+        actions={
+          <>
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={FileUp}
+              onClick={() => setShowImportModal(true)}
+            >
+              استيراد
+            </Button>
+            <Button variant="secondary" size="sm" icon={Plus} onClick={addSection}>
+              بند جديد
+            </Button>
+          </>
+        }
+      >
+        <DataList<PolicySection>
+          label={`بنود ${label}`}
+          rows={sections}
+          rowKey={(s) => s.id}
+          onRowClick={(s) => setOpenId(s.id)}
+          activeKey={openId}
+          columns={[
+            {
+              key: "n",
+              header: "#",
+              width: "w-[48px]",
+              numeric: true,
+              cell: (s) => sections.indexOf(s) + 1,
+            },
+            {
+              key: "title",
+              header: "البند",
+              cell: (s) => (
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">{s.title_ar || "بند بلا عنوان"}</p>
+                  <p className="truncate text-[13px] text-muted-foreground">
+                    {s.summary_ar || firstLine(s.body_ar) || "بلا نص"}
+                  </p>
+                </div>
+              ),
+            },
+            {
+              key: "anchor",
+              header: "الرابط",
+              width: "w-[160px]",
+              hideBelow: "lg",
+              cell: (s) =>
+                s.anchor ? (
+                  <span dir="ltr" className="text-[13px] text-muted-foreground">
+                    #{s.anchor}
+                  </span>
+                ) : (
+                  "—"
+                ),
+            },
+            {
+              key: "flag",
+              header: "",
+              width: "w-[96px]",
+              cell: (s) => (s.highlight ? <StatusBadge tone="brand">مهم</StatusBadge> : null),
+            },
+          ]}
+          card={(s) => ({
+            title: `${sections.indexOf(s) + 1}. ${s.title_ar || "بند بلا عنوان"}`,
+            subtitle: s.summary_ar || firstLine(s.body_ar, 70) || "بلا نص",
+            badge: s.highlight ? <StatusBadge tone="brand">مهم</StatusBadge> : undefined,
+          })}
+          empty={
+            <EmptyState
+              icon={ScrollText}
+              title="لا بنود بعد"
+              description="أضف بنداً للبدء."
+              action={
+                <Button variant="secondary" icon={Plus} onClick={addSection}>
+                  بند جديد
+                </Button>
+              }
+              compact
+            />
+          }
+        />
+      </Section>
+
+      <Sheet
+        open={open !== null}
+        onOpenChange={(v) => (!v ? closeSheet() : undefined)}
+        title={open && open.id === newId ? "بند جديد" : `البند ${openIndex + 1}`}
+        description={label}
+        size="lg"
+        footer={
+          <ItemSheetFooter
+            onDone={closeSheet}
+            onDelete={() => void deleteOpen()}
+            deleteLabel="حذف البند"
+          />
+        }
+      >
+        {open ? (
+          <div className="space-y-4">
+            <Field label="عنوان البند" required>
+              <TextInput
+                value={open.title_ar || ""}
+                onChange={(e) => updateSection(open.id, "title_ar", e.target.value)}
+              />
+            </Field>
+            <Field label="بند مهم" inline hint="يُميَّز في الصفحة.">
+              <Switch
+                checked={open.highlight || false}
+                onChange={(on) => updateSection(open.id, "highlight", on)}
+              />
+            </Field>
+            {/*
+              One sentence, shown in the summary at the top of the page.
+
+              The clauses that decide whether somebody keeps their game sat
+              nine screens down a wall of prose. A customer who reads only
+              the summary must still learn not to delete the account.
+            */}
+            <Field label="ملخص القسم — سطر واحد يظهر أعلى الصفحة">
+              <TextInput
+                value={open.summary_ar || ""}
+                onChange={(e) => updateSection(open.id, "summary_ar", e.target.value)}
+                placeholder="جملة واحدة تلخّص البند"
+              />
+            </Field>
+            <Field label="نص البند">
+              <TextArea
+                rows={7}
+                value={open.body_ar || ""}
+                onChange={(e) => updateSection(open.id, "body_ar", e.target.value)}
+              />
+            </Field>
+            {/*
+              The fragment an order card, a support reply or the FAQ links
+              to. Changing it breaks every link already written, so it is
+              edited deliberately rather than derived from the title.
+            */}
+            <Field
+              label="مُعرّف الرابط (Anchor)"
+              hint="تغييره يكسر الروابط القديمة. أحرف إنجليزية وأرقام وشرطة فقط."
+            >
+              <TextInput
+                dir="ltr"
+                value={open.anchor || ""}
+                onChange={(e) =>
+                  updateSection(
+                    open.id,
+                    "anchor",
+                    e.target.value.replace(/[^a-z0-9-]/gi, "").toLowerCase(),
+                  )
+                }
+                placeholder="warranty"
+              />
+            </Field>
+            <ImageSlotsEditor
+              images={open.images}
+              onChange={(images) => updateSection(open.id, "images", images)}
+              folder="pages"
+              label="صور البند (اختياري)"
             />
           </div>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold">{t("الأقسام والبنود")}</h2>
-          <button
-            onClick={addSection}
-            className="flex items-center gap-2 text-sm bg-primary/10 text-primary px-4 py-2 rounded-lg font-bold hover:bg-primary/20 transition-colors"
-          >
-            <Plus className="w-4 h-4" /> {t("إضافة قسم جديد")}
-          </button>
-        </div>
-
-        {policy.sections?.map((sec, index) => (
-          <div
-            key={sec.id}
-            className="bg-card border border-border p-4 rounded-xl flex gap-4 items-start"
-          >
-            <div className="mt-2 text-muted-foreground cursor-move">
-              <GripVertical className="w-5 h-5" />
-            </div>
-            <div className="flex-1 space-y-3">
-              <div className="flex gap-4">
-                <div className="flex-1">
-                  <label className="block text-xs font-bold mb-1">
-                    {t("عنوان القسم")} ({index + 1})
-                  </label>
-                  <input
-                    type="text"
-                    value={sec.title_ar || ""}
-                    onChange={(e) => updateSection(sec.id, "title_ar", e.target.value)}
-                    className="w-full border border-border rounded-lg px-3 py-2 bg-background focus:border-primary outline-none text-sm font-bold"
-                  />
-                </div>
-                <div className="pt-6">
-                  <label className="flex items-center gap-2 text-sm cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={sec.highlight || false}
-                      onChange={(e) => updateSection(sec.id, "highlight", e.target.checked)}
-                      className="w-4 h-4 rounded text-primary focus:ring-primary border-border"
-                    />
-                    <span>{t("تمييز (مهم)")}</span>
-                  </label>
-                </div>
-              </div>
-              <div>
-                {/*
-                  One sentence, shown in the summary at the top of the page.
-
-                  The clauses that decide whether somebody keeps their game sat
-                  nine screens down a wall of prose. A customer who reads only
-                  the summary must still learn not to delete the account.
-                */}
-                <label className="block text-xs font-bold mb-1">
-                  {t("ملخص القسم — سطر واحد يظهر أعلى الصفحة")}
-                </label>
-                <input
-                  type="text"
-                  value={sec.summary_ar || ""}
-                  onChange={(e) => updateSection(sec.id, "summary_ar", e.target.value)}
-                  placeholder={t("جملة واحدة تلخّص البند")}
-                  className="w-full border border-border rounded-lg px-3 py-2 bg-background focus:border-primary outline-none text-sm"
-                />
-              </div>
-              <div>
-                {/*
-                  The fragment an order card, a support reply or the FAQ links
-                  to. Changing it breaks every link already written, so it is
-                  edited deliberately rather than derived from the title.
-                */}
-                <label className="block text-xs font-bold mb-1">
-                  {t("مُعرّف الرابط (Anchor) — تغييره يكسر الروابط القديمة")}
-                </label>
-                <input
-                  type="text"
-                  dir="ltr"
-                  value={sec.anchor || ""}
-                  onChange={(e) =>
-                    updateSection(
-                      sec.id,
-                      "anchor",
-                      e.target.value.replace(/[^a-z0-9-]/gi, "").toLowerCase(),
-                    )
-                  }
-                  placeholder="warranty"
-                  className="w-full border border-border rounded-lg px-3 py-2 bg-background focus:border-primary outline-none text-sm font-mono"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold mb-1">{t("نص القسم")}</label>
-                <textarea
-                  value={sec.body_ar || ""}
-                  onChange={(e) => updateSection(sec.id, "body_ar", e.target.value)}
-                  className="w-full border border-border rounded-lg px-3 py-2 bg-background focus:border-primary outline-none min-h-[100px] text-sm"
-                />
-              </div>
-              <div>
-                <ImageSlotsEditor
-                  images={sec.images}
-                  onChange={(images) => updateSection(sec.id, "images", images)}
-                  folder="pages"
-                  label={t("صور البند (اختياري)")}
-                />
-              </div>
-            </div>
-            <button
-              onClick={() => removeSection(sec.id)}
-              className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors mt-6"
-            >
-              <Trash2 className="w-5 h-5" />
-            </button>
-          </div>
-        ))}
-        {(!policy.sections || policy.sections.length === 0) && (
-          <div className="text-center py-8 text-muted-foreground bg-card border border-border rounded-xl">
-            {t("لا توجد أقسام حالياً. أضف قسماً للبدء.")}
-          </div>
-        )}
-      </div>
+        ) : null}
+      </Sheet>
 
       {showImportModal && (
         <ServiceImportModal
@@ -242,6 +317,7 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
           onImport={handleImportResult}
         />
       )}
+      {dialog}
     </div>
   );
 }

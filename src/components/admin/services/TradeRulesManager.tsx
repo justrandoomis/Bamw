@@ -1,66 +1,79 @@
-import React, { useMemo, useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  SlidersHorizontal,
-  Save,
-  Plus,
-  Trash2,
-  Edit2,
-  RefreshCw,
-  RotateCcw,
-  CheckCircle2,
-  AlertTriangle,
-  Loader2,
-  Calculator,
-  Percent,
-  Coins,
-  ShieldCheck,
-  Package,
-  Layers,
-  Sparkles,
-  Check,
-  X,
-} from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Pencil, Plus, RefreshCw, RotateCcw, Sparkles, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { useI18n } from "@/i18n";
-import ServiceImportModal from "./ServiceImportModal";
+
+import {
+  Button,
+  EmptyState,
+  Field,
+  FormSection,
+  IconButton,
+  OverflowMenu,
+  Panel,
+  SaveBar,
+  Section,
+  Segmented,
+  SelectInput,
+  Sheet,
+  Skeleton,
+  Switch,
+  TextInput,
+  useConfirm,
+} from "@/components/admin/kit";
 import type { ServiceParseResult, TradeRulesParseResultData } from "@/lib/servicesImport";
 import {
   CATEGORY_LABEL_AR,
-  type TradeRule,
+  computeTradeValue,
   groupRulesByCategory,
   orderedCategories,
-  computeTradeValue,
+  type TradeRule,
 } from "@/lib/trade-calc";
+import { cn } from "@/lib/utils";
+
+import ServiceImportModal from "./ServiceImportModal";
+import { LtrInput } from "./LtrInput";
 
 interface TradeRulesManagerProps {
+  /** Rendered inside another screen (the trade prices page); the layout is the same. */
   embedded?: boolean;
 }
 
-export default function TradeRulesManager({ embedded = false }: TradeRulesManagerProps) {
-  const t = useI18n((s) => s.t);
-  const lang = useI18n((s) => s.lang);
+type RuleForm = {
+  id?: string;
+  category: string;
+  key: string;
+  label_ar: string;
+  label_en: string;
+  percent: number;
+  sort_order: number;
+  active: boolean;
+};
+
+const signed = (n: number) => (n > 0 ? `+${n}%` : `${n}%`);
+const isOn = (rule: TradeRule) => rule.active === 1 || rule.active === true;
+
+/**
+ * The percentages a disc's condition moves its trade price by, per category
+ * (box, cartridge, extras, edition, payout). Each row edits its percent and
+ * on/off in place; the changes collect under one SaveBar and are saved
+ * together, and the simulator beside the list prices a sample disc with the
+ * unsaved numbers so the effect is visible before it is live.
+ */
+export default function TradeRulesManager(_props: TradeRulesManagerProps) {
   const queryClient = useQueryClient();
+  const { confirm, dialog } = useConfirm();
 
   // Local drafts for inline percentage and active editing
   const [draftPercentages, setDraftPercentages] = useState<Record<string, number>>({});
   const [draftActive, setDraftActive] = useState<Record<string, boolean>>({});
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  // Modal State for adding/editing rule details
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [editingRule, setEditingRule] = useState<TradeRule | null>(null);
-  const [ruleForm, setRuleForm] = useState<{
-    id?: string;
-    category: string;
-    key: string;
-    label_ar: string;
-    label_en: string;
-    percent: number;
-    sort_order: number;
-    active: boolean;
-  }>({
+  const [ruleForm, setRuleForm] = useState<RuleForm>({
     category: "box_presence",
     key: "",
     label_ar: "",
@@ -70,12 +83,12 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
     active: true,
   });
 
-  // Interactive Live Simulator state
+  // Simulator
   const [simBasePrice, setSimBasePrice] = useState<number>(50000);
   const [simSelections, setSimSelections] = useState<Record<string, string>>({});
   const [simPayout, setSimPayout] = useState<"cash" | "store_credit">("store_credit");
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["trade-rules"],
     queryFn: async () => {
       const res = await fetch("/api/game-catalog?mode=rules");
@@ -84,16 +97,15 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
     },
   });
 
-  const rules = data?.rules ?? [];
+  const rules = useMemo(() => data?.rules ?? [], [data]);
   const grouped = useMemo(() => groupRulesByCategory(rules), [rules]);
   const categories = useMemo(() => orderedCategories(rules), [rules]);
 
-  // Track dirty changes
   const hasChanges =
     Object.keys(draftPercentages).length > 0 || Object.keys(draftActive).length > 0;
 
-  // Initialize simulator selections when rules load
-  React.useEffect(() => {
+  // Initialise the simulator's choices once the rules arrive.
+  useEffect(() => {
     if (rules.length > 0 && Object.keys(simSelections).length === 0) {
       const defaults: Record<string, string> = {};
       for (const cat of categories) {
@@ -102,11 +114,14 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
       }
       setSimSelections(defaults);
     }
-  }, [rules, categories, grouped]);
+  }, [rules, categories, grouped, simSelections]);
 
-  // Live simulation calculation using current drafts
+  const percentOf = (rule: TradeRule) =>
+    draftPercentages[rule.id] !== undefined ? draftPercentages[rule.id]! : Number(rule.percent);
+  const activeOf = (rule: TradeRule) =>
+    draftActive[rule.id] !== undefined ? draftActive[rule.id]! : isOn(rule);
+
   const simulatedQuote = useMemo(() => {
-    // Merge drafts into rules for live simulation
     const activeRules = rules.map((r) => {
       const dp = draftPercentages[r.id];
       const da = draftActive[r.id];
@@ -116,70 +131,48 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
         active: da !== undefined ? (da ? 1 : 0) : r.active,
       };
     });
-
-    const selectionsWithPayout = {
-      ...simSelections,
-      payout_method: simPayout,
-    };
-
-    const calc = computeTradeValue(simBasePrice, selectionsWithPayout, activeRules);
+    const calc = computeTradeValue(
+      simBasePrice,
+      { ...simSelections, payout_method: simPayout },
+      activeRules,
+    );
     const totalDiff = calc.final_iqd - calc.base_iqd;
     const totalPercent = calc.base_iqd > 0 ? Math.round((totalDiff / calc.base_iqd) * 100) : 0;
-
-    return {
-      baseIqd: calc.base_iqd,
-      lines: calc.lines,
-      finalIqd: calc.final_iqd,
-      totalDiff,
-      totalPercent,
-    };
+    return { lines: calc.lines, finalIqd: calc.final_iqd, totalPercent };
   }, [simBasePrice, simSelections, simPayout, rules, draftPercentages, draftActive]);
 
-  // Handler for inline percentage change
-  const handlePercentChange = (ruleId: string, value: number) => {
-    setDraftPercentages((prev) => ({
-      ...prev,
-      [ruleId]: value,
-    }));
+  const handlePercentChange = (ruleId: string, value: number) =>
+    setDraftPercentages((prev) => ({ ...prev, [ruleId]: value }));
+  const handleActiveChange = (ruleId: string, value: boolean) =>
+    setDraftActive((prev) => ({ ...prev, [ruleId]: value }));
+
+  const discard = () => {
+    setDraftPercentages({});
+    setDraftActive({});
+    setSaveError(null);
   };
 
-  // Handler for inline active toggle
-  const handleActiveToggle = (ruleId: string, current: boolean) => {
-    setDraftActive((prev) => ({
-      ...prev,
-      [ruleId]: !current,
-    }));
-  };
-
-  // Save all inline draft changes
   const handleSaveAll = async () => {
     setSaving(true);
+    setSaveError(null);
     try {
       const updatedRules = rules.map((r) => ({
         ...r,
         percent: draftPercentages[r.id] !== undefined ? draftPercentages[r.id] : Number(r.percent),
         active: draftActive[r.id] !== undefined ? (draftActive[r.id] ? 1 : 0) : r.active,
       }));
-
       const res = await fetch("/api/game-catalog", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "bulk_save_rules",
-          rules: updatedRules,
-        }),
+        body: JSON.stringify({ action: "bulk_save_rules", rules: updatedRules }),
       });
-
       if (!res.ok) throw new Error("Failed to save rules");
-
       setDraftPercentages({});
       setDraftActive({});
       await queryClient.invalidateQueries({ queryKey: ["trade-rules"] });
-      toast.success(
-        lang === "ar" ? "تم حفظ نسب وقواعد المقايضة بنجاح!" : "Trade percentages saved!",
-      );
-    } catch (err: any) {
-      toast.error(err.message || "Failed to save");
+      toast.success("تم حفظ نسب المقايضة");
+    } catch {
+      setSaveError("تعذّر الحفظ. حاول مرة أخرى.");
     } finally {
       setSaving(false);
     }
@@ -189,10 +182,9 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
   const handleImportRules = async (result: ServiceParseResult<TradeRulesParseResultData>) => {
     const incoming = result?.data?.rules ?? [];
     if (incoming.length === 0) {
-      toast.error(lang === "ar" ? "لا توجد بنود صالحة في القالب" : "No valid rules in template");
+      toast.error("لا بنود صالحة في القالب");
       return;
     }
-
     const existingKeys = new Set(rules.map((r) => `${r.category}::${r.key}`));
     const toSave = incoming
       .filter((r) => !existingKeys.has(`${r.category}::${r.key}`))
@@ -206,13 +198,11 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
         sort_order: r.sort_order,
         active: r.active ? 1 : 0,
       }));
-
     if (toSave.length === 0) {
-      toast.info(lang === "ar" ? "كل البنود موجودة مسبقاً" : "All rules already exist");
+      toast.info("كل البنود موجودة مسبقاً");
       setShowImportModal(false);
       return;
     }
-
     setSaving(true);
     try {
       const res = await fetch("/api/game-catalog", {
@@ -222,31 +212,22 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
       });
       if (!res.ok) throw new Error("Import failed");
       await queryClient.invalidateQueries({ queryKey: ["trade-rules"] });
-      toast.success(
-        lang === "ar"
-          ? `تمت إضافة ${toSave.length} بند مقايضة جديد`
-          : `${toSave.length} new trade rules added`,
-      );
+      toast.success(`تمت إضافة ${toSave.length} بند مقايضة جديد`);
       setShowImportModal(false);
-    } catch (err: any) {
-      toast.error(err.message || "Import failed");
+    } catch {
+      toast.error("تعذّر الاستيراد. حاول مرة أخرى.");
     } finally {
       setSaving(false);
     }
   };
 
-  // Reset to default factory rules
   const handleResetToDefault = async () => {
-    if (
-      !confirm(
-        lang === "ar"
-          ? "هل أنت متأكد من استعادة نسب وقواعد المقايضة الافتراضية الرسمية؟"
-          : "Are you sure you want to reset all trade rules to defaults?",
-      )
-    ) {
-      return;
-    }
-
+    const ok = await confirm({
+      title: "استعادة النسب الافتراضية؟",
+      description: "تُستبدل كل نسب وقواعد المقايضة بالقيم الافتراضية، وتضيع تعديلاتك عليها.",
+      confirmLabel: "استعادة الافتراضي",
+    });
+    if (!ok) return;
     setSaving(true);
     try {
       const res = await fetch("/api/game-catalog", {
@@ -258,62 +239,55 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
       setDraftPercentages({});
       setDraftActive({});
       await queryClient.invalidateQueries({ queryKey: ["trade-rules"] });
-      toast.success(
-        lang === "ar"
-          ? "تمت استعادة النسب والقواعد الافتراضية بنجاح"
-          : "Trade rules reset to defaults",
-      );
-    } catch (err: any) {
-      toast.error(err.message || "Failed to reset");
+      toast.success("تمت استعادة النسب الافتراضية");
+    } catch {
+      toast.error("تعذّرت الاستعادة. حاول مرة أخرى.");
     } finally {
       setSaving(false);
     }
   };
 
-  // Single rule save from modal
   const handleSaveSingleRule = async () => {
     if (!ruleForm.category || !ruleForm.key || !ruleForm.label_ar) {
-      toast.error("يرجى ملء جميع الحقول المطلوبة");
+      toast.error("املأ الحقول المطلوبة");
       return;
     }
-
     setSaving(true);
     try {
       const res = await fetch("/api/game-catalog", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "save_rule",
-          ...ruleForm,
-        }),
+        body: JSON.stringify({ action: "save_rule", ...ruleForm }),
       });
       if (!res.ok) throw new Error("Save rule failed");
       await queryClient.invalidateQueries({ queryKey: ["trade-rules"] });
       setIsModalOpen(false);
-      toast.success(lang === "ar" ? "تم حفظ خيار المقايضة" : "Rule saved");
-    } catch (err: any) {
-      toast.error(err.message);
+      toast.success("تم حفظ الخيار");
+    } catch {
+      toast.error("تعذّر حفظ الخيار. حاول مرة أخرى.");
     } finally {
       setSaving(false);
     }
   };
 
-  // Delete rule
-  const handleDeleteRule = async (ruleId: string) => {
-    if (!confirm(lang === "ar" ? "هل أنت متأكد من حذف هذا الخيار نهائياً؟" : "Delete this rule?")) {
-      return;
-    }
+  const handleDeleteRule = async (rule: TradeRule) => {
+    const ok = await confirm({
+      title: "حذف هذا الخيار؟",
+      description: `«${rule.label_ar}» يُحذف نهائياً ولا يظهر في نموذج المقايضة.`,
+      confirmLabel: "حذف",
+    });
+    if (!ok) return;
     try {
       const res = await fetch("/api/game-catalog", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "delete_rule", id: ruleId }),
+        body: JSON.stringify({ action: "delete_rule", id: rule.id }),
       });
       if (!res.ok) throw new Error("Delete failed");
       await queryClient.invalidateQueries({ queryKey: ["trade-rules"] });
-      toast.success(lang === "ar" ? "تم حذف الخيار" : "Rule deleted");
-    } catch (err: any) {
-      toast.error(err.message);
+      toast.success("تم حذف الخيار");
+    } catch {
+      toast.error("تعذّر الحذف. حاول مرة أخرى.");
     }
   };
 
@@ -333,545 +307,378 @@ export default function TradeRulesManager({ embedded = false }: TradeRulesManage
 
   const openEditRuleModal = (rule: TradeRule) => {
     setEditingRule(rule);
-    const dp = draftPercentages[rule.id];
-    const da = draftActive[rule.id];
-    const currPct = dp !== undefined ? dp : Number(rule.percent);
-    const currActive = da !== undefined ? da : rule.active === 1 || rule.active === true;
-
     setRuleForm({
       id: rule.id,
       category: rule.category,
       key: rule.key,
       label_ar: rule.label_ar,
       label_en: rule.label_en || "",
-      percent: currPct,
+      percent: percentOf(rule),
       sort_order: rule.sort_order,
-      active: currActive,
+      active: activeOf(rule),
     });
     setIsModalOpen(true);
   };
 
   if (isLoading) {
     return (
-      <div className="p-12 flex justify-center items-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      <div className="space-y-4" aria-busy="true">
+        <Skeleton className="h-6 w-48" />
+        <Skeleton className="h-40 w-full rounded-xl" />
+        <Skeleton className="h-40 w-full rounded-xl" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-6" dir="rtl">
-      {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-card border border-border p-5 rounded-2xl shadow-sm">
-        <div>
-          <h2 className="text-lg font-black text-foreground flex items-center gap-2.5">
-            <SlidersHorizontal className="w-5 h-5 text-primary" />
-            {lang === "ar"
-              ? "التحكم بنسب وقواعد تقييم حالة المقايضة"
-              : "Trade Condition Percentages"}
-          </h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            {lang === "ar"
-              ? "تحكم مباشرة بنسب الخصم أو الإضافة (+ / - %) لكل حالة (العلبة، الكارتريج، الملحقات، النسخة، وطريقة الدفع)."
-              : "Directly adjust percentage modifiers (+/- %) for each condition category and live evaluate quotes."}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleResetToDefault}
-            disabled={saving}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            {lang === "ar" ? "استعادة الافتراضي" : "Reset Defaults"}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 text-xs font-bold transition-colors"
-          >
-            <Sparkles className="w-4 h-4" />
-            {lang === "ar" ? "استيراد من قالب البنود" : "Import Rules Template"}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => openNewRuleModal()}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-muted hover:bg-muted/80 text-foreground text-xs font-bold transition-colors border border-border"
-          >
-            <Plus className="w-4 h-4" />
-            {lang === "ar" ? "إضافة خيار جديد" : "Add Condition Option"}
-          </button>
-
-          {hasChanges && (
-            <button
-              type="button"
-              onClick={handleSaveAll}
-              disabled={saving}
-              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:opacity-90 transition-all animate-in fade-in"
-            >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-              {lang === "ar" ? "حفظ كافة النسب المعدلة" : "Save All Changes"}
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => queryClient.invalidateQueries({ queryKey: ["trade-rules"] })}
-            className="p-2 rounded-xl border border-border hover:bg-muted text-muted-foreground hover:text-foreground"
-            title="تحديث"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Main Grid: Categories & Condition Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left 8 cols: Category Condition Rules */}
-        <div className="lg:col-span-8 space-y-6">
-          {categories.map((cat) => {
-            const catRules = rules.filter((r) => r.category === cat);
-            return (
-              <div
-                key={cat}
-                className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-4"
-              >
-                {/* Category Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-border">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-3 h-3 rounded-full bg-primary" />
-                    <h3 className="font-bold text-sm text-foreground">
-                      {CATEGORY_LABEL_AR[cat] || cat}
-                    </h3>
-                    <span className="text-[11px] text-muted-foreground font-mono">({cat})</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openNewRuleModal(cat)}
-                    className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    {lang === "ar" ? "إضافة خيار لهذا القسم" : "Add Option"}
-                  </button>
-                </div>
-
-                {/* Condition Rows */}
-                <div className="space-y-2.5">
-                  {catRules.map((rule) => {
-                    const dp = draftPercentages[rule.id];
-                    const da = draftActive[rule.id];
-                    const currentPercent = dp !== undefined ? dp : Number(rule.percent);
-                    const currentActive =
-                      da !== undefined ? da : rule.active === 1 || rule.active === true;
-                    const isDrafted = dp !== undefined || da !== undefined;
-
-                    return (
-                      <div
-                        key={rule.id}
-                        className={`flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
-                          !currentActive
-                            ? "bg-muted/20 border-dashed border-border opacity-60"
-                            : isDrafted
-                              ? "bg-primary/5 border-primary/30"
-                              : "bg-background border-border hover:border-primary/20"
-                        }`}
-                      >
-                        {/* Title & Key */}
-                        <div className="flex-1 min-w-[180px]">
-                          <div className="font-bold text-xs text-foreground flex items-center gap-2">
-                            <span>{rule.label_ar}</span>
-                            {rule.label_en && (
-                              <span className="text-[10px] text-muted-foreground font-normal">
-                                ({rule.label_en})
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-[11px] text-muted-foreground font-mono mt-0.5">
-                            المفتاح: <code className="text-primary">{rule.key}</code> • الترتيب:{" "}
-                            {rule.sort_order}
-                          </div>
-                        </div>
-
-                        {/* Interactive Direct Controls */}
-                        <div className="flex items-center gap-3">
-                          {/* Percentage Input + Badge */}
-                          <div className="flex items-center gap-1.5 bg-card border border-border rounded-xl px-2 py-1 shadow-sm">
-                            <span className="text-[11px] font-bold text-muted-foreground">
-                              النسبة:
-                            </span>
-                            <input
-                              type="number"
-                              step="1"
-                              value={currentPercent}
-                              onChange={(e) =>
-                                handlePercentChange(rule.id, Number(e.target.value) || 0)
-                              }
-                              className={`w-14 bg-transparent text-center font-black text-xs outline-none ${
-                                currentPercent > 0
-                                  ? "text-emerald-600 dark:text-emerald-400"
-                                  : currentPercent < 0
-                                    ? "text-rose-600 dark:text-rose-400"
-                                    : "text-foreground"
-                              }`}
-                            />
-                            <span className="text-xs font-bold text-muted-foreground">%</span>
-                          </div>
-
-                          {/* Quick Value Indicator Chip */}
-                          <span
-                            className={`min-w-[48px] text-center text-xs font-black px-2 py-1 rounded-lg ${
-                              currentPercent > 0
-                                ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                                : currentPercent < 0
-                                  ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
-                                  : "bg-muted text-muted-foreground border border-border"
-                            }`}
-                          >
-                            {currentPercent > 0 ? `+${currentPercent}%` : `${currentPercent}%`}
-                          </span>
-
-                          {/* Active Toggle Switch */}
-                          <button
-                            type="button"
-                            onClick={() => handleActiveToggle(rule.id, currentActive)}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
-                              currentActive
-                                ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
-                                : "bg-muted text-muted-foreground border-border"
-                            }`}
-                          >
-                            {currentActive ? "مفعل" : "معطل"}
-                          </button>
-
-                          {/* Edit Full Details */}
-                          <button
-                            type="button"
-                            onClick={() => openEditRuleModal(rule)}
-                            className="p-1.5 rounded-lg border border-border hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-                            title="تعديل تفاصيل الخيار"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </button>
-
-                          {/* Delete */}
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteRule(rule.id)}
-                            className="p-1.5 rounded-lg border border-rose-500/20 hover:bg-rose-500/10 text-rose-500 transition-colors"
-                            title="حذف الخيار"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Right 4 cols: Live Quote Simulator */}
-        <div className="lg:col-span-4 space-y-4">
-          <div className="sticky top-6 bg-card border border-border rounded-2xl p-5 shadow-sm space-y-5">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
-                <Calculator className="w-4 h-4 text-amber-500" />
-                {lang === "ar" ? "محاكي احتساب المقايضة الفوري" : "Live Quote Simulator"}
-              </h3>
-              <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-md">
-                مباشر
-              </span>
-            </div>
-
-            {/* Base Price input */}
-            <div>
-              <label className="block text-xs font-bold text-muted-foreground mb-1.5">
-                {lang === "ar" ? "السعر الأساسي للعبة (د.ع):" : "Base Trade Price (IQD):"}
-              </label>
-              <div className="relative">
-                <input
-                  type="number"
-                  step="1000"
-                  value={simBasePrice}
-                  onChange={(e) => setSimBasePrice(Number(e.target.value) || 0)}
-                  className="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 font-black text-sm text-foreground outline-none focus:border-primary"
-                />
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground font-bold">
-                  د.ع
-                </span>
-              </div>
-            </div>
-
-            {/* Category Choices in Simulator */}
-            <div className="space-y-3 pt-1 border-t border-border">
+    <div className="space-y-6">
+      <Section
+        title="نسب التقييم"
+        description="كم تُنقص أو تُضيف كل حالة (العلبة، الشريط، الملحقات، النسخة، طريقة الدفع) من سعر المقايضة."
+        actions={
+          <>
+            <Button size="sm" variant="secondary" icon={Plus} onClick={() => openNewRuleModal()}>
+              خيار جديد
+            </Button>
+            <OverflowMenu
+              actions={[
+                {
+                  label: "استيراد من قالب",
+                  icon: Sparkles,
+                  onSelect: () => setShowImportModal(true),
+                },
+                {
+                  label: "تحديث",
+                  icon: RefreshCw,
+                  onSelect: () => void queryClient.invalidateQueries({ queryKey: ["trade-rules"] }),
+                },
+                {
+                  label: "استعادة الافتراضي",
+                  icon: RotateCcw,
+                  danger: true,
+                  separated: true,
+                  disabled: saving,
+                  onSelect: () => void handleResetToDefault(),
+                },
+              ]}
+            />
+          </>
+        }
+      >
+        {isError ? (
+          <EmptyState
+            title="تعذّر تحميل النسب"
+            action={
+              <Button variant="secondary" onClick={() => void refetch()}>
+                إعادة المحاولة
+              </Button>
+            }
+          />
+        ) : rules.length === 0 ? (
+          <Panel>
+            <EmptyState
+              compact
+              title="لا خيارات بعد"
+              description="أضف خياراً أو استعد النسب الافتراضية."
+              action={
+                <Button variant="secondary" icon={Plus} onClick={() => openNewRuleModal()}>
+                  خيار جديد
+                </Button>
+              }
+            />
+          </Panel>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-8">
               {categories.map((cat) => {
-                const catRules = rules.filter(
-                  (r) =>
-                    r.category === cat &&
-                    (draftActive[r.id] !== undefined
-                      ? draftActive[r.id]
-                      : r.active === 1 || r.active === true),
-                );
-                if (catRules.length === 0) return null;
-
+                const catRules = rules.filter((r) => r.category === cat);
                 return (
-                  <div key={cat}>
-                    <label className="block text-[11px] font-bold text-muted-foreground mb-1">
-                      {CATEGORY_LABEL_AR[cat] || cat}:
-                    </label>
-                    <select
-                      value={simSelections[cat] || catRules[0]?.key}
-                      onChange={(e) =>
-                        setSimSelections((prev) => ({ ...prev, [cat]: e.target.value }))
-                      }
-                      className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs font-bold text-foreground outline-none focus:border-primary"
-                    >
-                      {catRules.map((r) => {
-                        const dp = draftPercentages[r.id];
-                        const pct = dp !== undefined ? dp : Number(r.percent);
+                  <Panel
+                    key={cat}
+                    flush
+                    title={CATEGORY_LABEL_AR[cat] || cat}
+                    actions={
+                      <IconButton
+                        icon={Plus}
+                        label={`إضافة خيار إلى ${CATEGORY_LABEL_AR[cat] || cat}`}
+                        onClick={() => openNewRuleModal(cat)}
+                      />
+                    }
+                  >
+                    <ul className="divide-y divide-border">
+                      {catRules.map((rule) => {
+                        const pct = percentOf(rule);
+                        const active = activeOf(rule);
+                        const drafted =
+                          draftPercentages[rule.id] !== undefined ||
+                          draftActive[rule.id] !== undefined;
                         return (
-                          <option key={r.key} value={r.key}>
-                            {r.label_ar} ({pct > 0 ? `+${pct}%` : `${pct}%`})
-                          </option>
+                          <li
+                            key={rule.id}
+                            className={cn(
+                              "flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3",
+                              drafted && "bg-[var(--adm-selected)]",
+                            )}
+                          >
+                            <div className={cn("min-w-[160px] flex-1", !active && "opacity-55")}>
+                              <p className="font-semibold">
+                                {rule.label_ar}
+                                {rule.label_en ? (
+                                  <span className="ms-1.5 text-[13px] font-normal text-muted-foreground">
+                                    {rule.label_en}
+                                  </span>
+                                ) : null}
+                              </p>
+                              <p className="text-[12.5px] text-muted-foreground">
+                                <span dir="ltr" className="font-mono">
+                                  {rule.key}
+                                </span>{" "}
+                                · الترتيب {rule.sort_order}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <LtrInput
+                                wrapperClassName="w-[104px] shrink-0"
+                                aria-label={`نسبة ${rule.label_ar}`}
+                                type="number"
+                                step="1"
+                                dir="ltr"
+                                inputMode="numeric"
+                                end="%"
+                                value={pct}
+                                onChange={(e) =>
+                                  handlePercentChange(rule.id, Number(e.target.value) || 0)
+                                }
+                                className={cn(
+                                  "text-center font-bold",
+                                  pct > 0 && "text-[var(--adm-success-ink)]",
+                                  pct < 0 && "text-[var(--adm-danger-ink)]",
+                                )}
+                              />
+                              <Switch
+                                checked={active}
+                                onChange={(value) => handleActiveChange(rule.id, value)}
+                                label={`تفعيل ${rule.label_ar}`}
+                              />
+                              <IconButton
+                                icon={Pencil}
+                                label="تعديل الخيار"
+                                onClick={() => openEditRuleModal(rule)}
+                              />
+                              <IconButton
+                                icon={Trash2}
+                                label="حذف الخيار"
+                                className="text-[var(--adm-danger-ink)]"
+                                onClick={() => void handleDeleteRule(rule)}
+                              />
+                            </div>
+                          </li>
                         );
                       })}
-                    </select>
-                  </div>
+                    </ul>
+                  </Panel>
                 );
               })}
             </div>
 
-            {/* Payout method choice in Simulator */}
-            <div className="pt-2 border-t border-border">
-              <label className="block text-[11px] font-bold text-muted-foreground mb-1.5">
-                {lang === "ar" ? "طريقة استلام المقابل:" : "Payout Method:"}
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSimPayout("store_credit")}
-                  className={`py-2 rounded-xl text-xs font-bold border transition-all ${
-                    simPayout === "store_credit"
-                      ? "bg-primary/10 border-primary text-primary"
-                      : "bg-background border-border text-muted-foreground"
-                  }`}
-                >
-                  💳 رصيد محفظة
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSimPayout("cash")}
-                  className={`py-2 rounded-xl text-xs font-bold border transition-all ${
-                    simPayout === "cash"
-                      ? "bg-primary/10 border-primary text-primary"
-                      : "bg-background border-border text-muted-foreground"
-                  }`}
-                >
-                  💵 نقداً
-                </button>
-              </div>
-            </div>
-
-            {/* Simulation Results Output */}
-            <div className="bg-muted/40 rounded-2xl p-4 border border-border space-y-3">
-              <div className="text-xs font-bold text-muted-foreground">تفاصيل الحسبة:</div>
-              <div className="space-y-1.5 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">السعر الأساسي:</span>
-                  <span className="font-bold">{simBasePrice.toLocaleString()} د.ع</span>
-                </div>
-
-                {simulatedQuote.lines.map((ln, idx) => (
-                  <div key={idx} className="flex justify-between items-center text-[11px]">
-                    <span className="text-muted-foreground">
-                      • {ln.label} ({ln.percent > 0 ? `+${ln.percent}%` : `${ln.percent}%`}):
-                    </span>
-                    <span
-                      className={`font-mono font-bold ${
-                        ln.amount_iqd > 0
-                          ? "text-emerald-600 dark:text-emerald-400"
-                          : ln.amount_iqd < 0
-                            ? "text-rose-600 dark:text-rose-400"
-                            : "text-muted-foreground"
-                      }`}
-                    >
-                      {ln.amount_iqd > 0
-                        ? `+${ln.amount_iqd.toLocaleString()} د.ع`
-                        : `${ln.amount_iqd.toLocaleString()} د.ع`}
-                    </span>
-                  </div>
-                ))}
-
-                <div className="flex justify-between pt-1 border-t border-border/50">
-                  <span className="text-muted-foreground">إجمالي نسبة التعديل:</span>
-                  <span
-                    className={`font-black ${
-                      simulatedQuote.totalPercent > 0
-                        ? "text-emerald-600"
-                        : simulatedQuote.totalPercent < 0
-                          ? "text-rose-600"
-                          : "text-foreground"
-                    }`}
-                  >
-                    {simulatedQuote.totalPercent > 0
-                      ? `+${simulatedQuote.totalPercent}%`
-                      : `${simulatedQuote.totalPercent}%`}
-                  </span>
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-border flex justify-between items-center">
-                <span className="font-bold text-xs text-foreground">القيمة النهائية المقدرة:</span>
-                <span className="text-base font-black text-primary">
-                  {simulatedQuote.finalIqd.toLocaleString()} د.ع
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Add / Edit Rule Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-card border border-border rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 animate-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-black text-base flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-primary" />
-                {editingRule ? "تعديل خيار المقايضة" : "إضافة خيار مقايضة جديد"}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-muted text-muted-foreground"
+            <div className="lg:col-span-4">
+              <Panel
+                title="محاكي الحساب"
+                description="يحسب بالنسب الحالية، المحفوظة وغير المحفوظة."
+                className="lg:sticky lg:top-4"
               >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block font-bold mb-1">القسم (Category)</label>
-                <select
-                  value={ruleForm.category}
-                  onChange={(e) => setRuleForm({ ...ruleForm, category: e.target.value })}
-                  className="w-full bg-background border border-border rounded-xl px-3 py-2.5 outline-none font-bold"
-                >
-                  {Object.entries(CATEGORY_LABEL_AR).map(([k, label]) => (
-                    <option key={k} value={k}>
-                      {label} ({k})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block font-bold mb-1">مفتاح الخيار (Key - English)</label>
-                  <input
-                    value={ruleForm.key}
-                    onChange={(e) => setRuleForm({ ...ruleForm, key: e.target.value })}
-                    placeholder="e.g. mint_condition"
-                    className="w-full bg-background border border-border rounded-xl px-3 py-2 outline-none font-mono"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold mb-1">نسبة التعديل (Percent ±%)</label>
-                  <input
-                    type="number"
-                    value={ruleForm.percent}
-                    onChange={(e) => setRuleForm({ ...ruleForm, percent: Number(e.target.value) })}
-                    placeholder="e.g. -15 or +10"
-                    className="w-full bg-background border border-border rounded-xl px-3 py-2 outline-none font-bold"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-bold mb-1">الاسم بالعربية</label>
-                <input
-                  value={ruleForm.label_ar}
-                  onChange={(e) => setRuleForm({ ...ruleForm, label_ar: e.target.value })}
-                  placeholder="مثلاً: حالة ممتازة مع القرطاس"
-                  className="w-full bg-background border border-border rounded-xl px-3 py-2 outline-none font-bold"
-                />
-              </div>
-
-              <div>
-                <label className="block font-bold mb-1">الاسم بالإنجليزية (اختياري)</label>
-                <input
-                  value={ruleForm.label_en}
-                  onChange={(e) => setRuleForm({ ...ruleForm, label_en: e.target.value })}
-                  placeholder="e.g. Mint with wrap"
-                  className="w-full bg-background border border-border rounded-xl px-3 py-2 outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 items-center pt-1">
-                <div>
-                  <label className="block font-bold mb-1">ترتيب العرض (Sort Order)</label>
-                  <input
-                    type="number"
-                    value={ruleForm.sort_order}
-                    onChange={(e) =>
-                      setRuleForm({ ...ruleForm, sort_order: Number(e.target.value) })
-                    }
-                    className="w-full bg-background border border-border rounded-xl px-3 py-2 outline-none"
-                  />
-                </div>
-                <div className="pt-4">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={ruleForm.active}
-                      onChange={(e) => setRuleForm({ ...ruleForm, active: e.target.checked })}
-                      className="w-4 h-4 rounded text-primary"
+                <div className="space-y-4">
+                  <Field label="السعر الأساسي للعبة">
+                    <LtrInput
+                      type="number"
+                      step="1000"
+                      dir="ltr"
+                      inputMode="numeric"
+                      end="د.ع"
+                      value={simBasePrice}
+                      onChange={(e) => setSimBasePrice(Number(e.target.value) || 0)}
                     />
-                    <span className="font-bold">مفعل ويطبق بالحساب</span>
-                  </label>
-                </div>
-              </div>
+                  </Field>
+                  {categories.map((cat) => {
+                    const catRules = rules.filter((r) => r.category === cat && activeOf(r));
+                    if (catRules.length === 0) return null;
+                    return (
+                      <Field key={cat} label={CATEGORY_LABEL_AR[cat] || cat}>
+                        <SelectInput
+                          value={simSelections[cat] || catRules[0]?.key}
+                          onChange={(e) =>
+                            setSimSelections((prev) => ({ ...prev, [cat]: e.target.value }))
+                          }
+                        >
+                          {catRules.map((r) => (
+                            <option key={r.key} value={r.key}>
+                              {r.label_ar} ({signed(percentOf(r))})
+                            </option>
+                          ))}
+                        </SelectInput>
+                      </Field>
+                    );
+                  })}
+                  <Segmented<"store_credit" | "cash">
+                    label="طريقة استلام المقابل"
+                    value={simPayout}
+                    onChange={setSimPayout}
+                    block
+                    options={[
+                      { value: "store_credit", label: "رصيد محفظة" },
+                      { value: "cash", label: "نقداً" },
+                    ]}
+                  />
 
-              <div className="flex gap-2 pt-3">
-                <button
-                  type="button"
-                  onClick={handleSaveSingleRule}
-                  disabled={saving || !ruleForm.key || !ruleForm.label_ar}
-                  className="flex-1 py-2.5 bg-primary text-primary-foreground font-bold rounded-xl flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  {saving ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Save className="w-4 h-4" />
-                  )}
-                  حفظ الخيار
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 border border-border rounded-xl font-bold hover:bg-muted"
-                >
-                  إلغاء
-                </button>
-              </div>
+                  <dl className="space-y-1.5 rounded-lg bg-muted p-3 text-[13.5px]">
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-muted-foreground">السعر الأساسي</dt>
+                      <dd className="adm-num font-semibold tabular-nums">
+                        {simBasePrice.toLocaleString("en-US")} د.ع
+                      </dd>
+                    </div>
+                    {simulatedQuote.lines.map((ln, idx) => (
+                      <div key={idx} className="flex justify-between gap-2 text-[13px]">
+                        <dt className="min-w-0 truncate text-muted-foreground">
+                          {ln.label} ({signed(ln.percent)})
+                        </dt>
+                        <dd
+                          className={cn(
+                            "adm-num shrink-0 font-semibold tabular-nums",
+                            ln.amount_iqd > 0 && "text-[var(--adm-success-ink)]",
+                            ln.amount_iqd < 0 && "text-[var(--adm-danger-ink)]",
+                          )}
+                        >
+                          {ln.amount_iqd > 0 ? "+" : ""}
+                          {ln.amount_iqd.toLocaleString("en-US")} د.ع
+                        </dd>
+                      </div>
+                    ))}
+                    <div className="flex justify-between gap-2 border-t border-border pt-1.5">
+                      <dt className="text-muted-foreground">إجمالي التعديل</dt>
+                      <dd className="adm-num font-bold tabular-nums">
+                        {signed(simulatedQuote.totalPercent)}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2 border-t border-border pt-2">
+                      <dt className="font-bold">القيمة النهائية</dt>
+                      <dd className="adm-num text-[17px] font-extrabold tabular-nums">
+                        {simulatedQuote.finalIqd.toLocaleString("en-US")} د.ع
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </Panel>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </Section>
 
-      {showImportModal && (
+      <SaveBar
+        dirty={hasChanges}
+        saving={saving}
+        error={saveError}
+        onSave={() => void handleSaveAll()}
+        onDiscard={discard}
+        message="نسب لم تُحفظ"
+      />
+
+      <Sheet
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        title={editingRule ? "تعديل الخيار" : "خيار جديد"}
+        description="يظهر للعميل في نموذج المقايضة ويعدّل السعر بنسبته."
+        dismissible={!saving}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setIsModalOpen(false)}>
+              إلغاء
+            </Button>
+            <Button
+              variant="primary"
+              block
+              loading={saving}
+              disabled={!ruleForm.key || !ruleForm.label_ar}
+              onClick={() => void handleSaveSingleRule()}
+            >
+              حفظ الخيار
+            </Button>
+          </>
+        }
+      >
+        <FormSection title="الخيار">
+          <Field label="القسم" required>
+            <SelectInput
+              value={ruleForm.category}
+              onChange={(e) => setRuleForm({ ...ruleForm, category: e.target.value })}
+            >
+              {Object.entries(CATEGORY_LABEL_AR).map(([k, label]) => (
+                <option key={k} value={k}>
+                  {label}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          <Field label="الاسم بالعربية" required>
+            <TextInput
+              value={ruleForm.label_ar}
+              onChange={(e) => setRuleForm({ ...ruleForm, label_ar: e.target.value })}
+              placeholder="مثلاً: حالة ممتازة مع الغلاف"
+            />
+          </Field>
+          <Field label="الاسم بالإنجليزية">
+            <TextInput
+              dir="ltr"
+              value={ruleForm.label_en}
+              onChange={(e) => setRuleForm({ ...ruleForm, label_en: e.target.value })}
+              placeholder="Mint with wrap"
+            />
+          </Field>
+          <Field label="المفتاح" required hint="بالإنجليزية بلا مسافات، لا يتغير بعد الاستعمال.">
+            <TextInput
+              dir="ltr"
+              className="font-mono"
+              value={ruleForm.key}
+              onChange={(e) => setRuleForm({ ...ruleForm, key: e.target.value })}
+              placeholder="mint_condition"
+            />
+          </Field>
+          <Field label="نسبة التعديل" hint="سالب يُنقص السعر، موجب يزيده.">
+            <LtrInput
+              type="number"
+              dir="ltr"
+              inputMode="numeric"
+              end="%"
+              value={ruleForm.percent}
+              onChange={(e) => setRuleForm({ ...ruleForm, percent: Number(e.target.value) })}
+            />
+          </Field>
+          <Field label="ترتيب العرض">
+            <TextInput
+              type="number"
+              dir="ltr"
+              inputMode="numeric"
+              value={ruleForm.sort_order}
+              onChange={(e) => setRuleForm({ ...ruleForm, sort_order: Number(e.target.value) })}
+            />
+          </Field>
+          <Field label="مفعّل ويدخل في الحساب" inline>
+            <Switch
+              checked={ruleForm.active}
+              onChange={(value) => setRuleForm({ ...ruleForm, active: value })}
+            />
+          </Field>
+        </FormSection>
+      </Sheet>
+
+      {showImportModal ? (
         <ServiceImportModal
           type="trade_rules"
           onClose={() => setShowImportModal(false)}
           onImport={handleImportRules as any}
         />
-      )}
+      ) : null}
+      {dialog}
     </div>
   );
 }

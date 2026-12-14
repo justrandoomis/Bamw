@@ -1,26 +1,80 @@
-import React, { useState, useEffect } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Save, Loader2, AlertCircle, FileText, CheckCircle } from "lucide-react";
-import { useI18n } from "@/i18n";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Braces, ExternalLink, PencilLine } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
+
 import type { ContentDoc } from "@/lib/content";
-import { PolicyEditor } from "./editors/PolicyEditor";
-import { FaqEditor } from "./editors/FaqEditor";
-import { GuidesEditor } from "./editors/GuidesEditor";
-import { SupportEditor } from "./editors/SupportEditor";
+import { mergeFaq, shippedFaqCategories, shippedFaqItems } from "@/lib/siteFaq";
 import { applyGuideOverrides, shippedGuides } from "@/lib/siteGuides";
 import { mergePolicySections, shippedPolicySections } from "@/lib/sitePolicy";
-import { mergeFaq, shippedFaqCategories, shippedFaqItems } from "@/lib/siteFaq";
 
+import {
+  AdminPage,
+  Button,
+  EmptyState,
+  Panel,
+  SaveBar,
+  Segmented,
+  Skeleton,
+  SkeletonText,
+  type MenuAction,
+} from "../kit";
+import { FaqEditor } from "./editors/FaqEditor";
+import { GuidesEditor } from "./editors/GuidesEditor";
+import { PolicyEditor } from "./editors/PolicyEditor";
+import { SupportEditor } from "./editors/SupportEditor";
+
+type ContentType = "services_faq" | "services_policy" | "services_support" | "services_guides";
+
+/** What each screen is called, what it is for, and the shop page it feeds. */
+const SCREENS: Record<ContentType, { title: string; subtitle: string; page: string }> = {
+  services_faq: {
+    title: "الأسئلة الشائعة",
+    subtitle: "أسئلة قصيرة وأجوبتها، مرتبة في أقسام.",
+    page: "/faq",
+  },
+  services_policy: {
+    title: "السياسات",
+    subtitle: "سياسة الشراء والضمان، وسياسة المقايضة.",
+    page: "/policy",
+  },
+  services_support: {
+    title: "إعدادات الدعم",
+    subtitle: "حلول المشاكل، قنوات التواصل وأوقات العمل.",
+    page: "/support",
+  },
+  services_guides: {
+    title: "إرشادات الحساب",
+    subtitle: "الأدلة المصورة خطوة بخطوة.",
+    page: "/account_guides",
+  },
+};
+
+const isContentType = (type: string): type is ContentType => type in SCREENS;
+
+/**
+ * The store's help pages: FAQ, policies, support, account guides.
+ *
+ * One document behind all four (`/api/content`). The screen holds an edited
+ * copy; the SaveBar appears as soon as it differs from what was loaded and
+ * sends the whole copy back, as before. «تعديل كنص JSON» in the ⋯ menu edits
+ * this screen's part of the document as text, for bulk changes.
+ */
 export default function ContentSettingsWrapper({ type }: { type: string }) {
-  const t = useI18n((s) => s.t);
   const queryClient = useQueryClient();
   const [contentState, setContentState] = useState<Partial<ContentDoc> | null>(null);
+  const [baseline, setBaseline] = useState("");
   const [jsonMode, setJsonMode] = useState(false);
   const [jsonText, setJsonText] = useState("");
+  const [jsonBaseline, setJsonBaseline] = useState("");
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
 
-  const { data: originalContent, isLoading } = useQuery({
+  const {
+    data: originalContent,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["admin_content"],
     queryFn: async () => {
       const res = await fetch("/api/content");
@@ -44,7 +98,7 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
   useEffect(() => {
     if (!originalContent) return;
     const clone = JSON.parse(JSON.stringify(originalContent)) as ContentDoc;
-    setContentState({
+    const seeded: Partial<ContentDoc> = {
       ...clone,
       guides: applyGuideOverrides(shippedGuides(), clone.guides),
       policy: {
@@ -53,7 +107,9 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
       },
       faqCategories: mergeFaq(shippedFaqCategories(), clone.faqCategories),
       faq: mergeFaq(shippedFaqItems(), clone.faq),
-    });
+    };
+    setContentState(seeded);
+    setBaseline(JSON.stringify(seeded));
   }, [originalContent]);
 
   const saveMutation = useMutation({
@@ -67,11 +123,32 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
       return res.json();
     },
     onSuccess: () => {
+      setError("");
+      setJsonMode(false);
       queryClient.invalidateQueries({ queryKey: ["admin_content"] });
-      setSaved(true);
-      setTimeout(() => setSaved(false), 3000);
+      toast.success("تم الحفظ");
     },
+    onError: () => setError("تعذّر الحفظ. حاول مرة أخرى."),
   });
+
+  const sectionJson = (state: Partial<ContentDoc>) => {
+    switch (type) {
+      case "services_faq":
+        return { faqCategories: state.faqCategories, faq: state.faq };
+      case "services_policy":
+        return { policy: state.policy, tradePolicy: state.tradePolicy };
+      case "services_support":
+        return { support: state.support, problems: state.problems };
+      case "services_guides":
+        return { guides: state.guides };
+      default:
+        return {};
+    }
+  };
+
+  const current = useMemo(() => (contentState ? JSON.stringify(contentState) : ""), [contentState]);
+  const visualDirty = Boolean(contentState) && current !== baseline;
+  const dirty = jsonMode ? jsonText !== jsonBaseline : visualDirty;
 
   const handleSave = () => {
     try {
@@ -83,156 +160,193 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
         saveMutation.mutate(contentState);
       }
     } catch (e: any) {
-      setError(e.message);
+      setError(`صيغة JSON غير صحيحة: ${e.message}`);
     }
   };
 
-  const getSectionDataJson = () => {
-    if (!contentState) return {};
-    switch (type) {
-      case "services_faq":
-        return { faqCategories: contentState.faqCategories, faq: contentState.faq };
-      case "services_policy":
-        return { policy: contentState.policy, tradePolicy: contentState.tradePolicy };
-      case "services_support":
-        return { support: contentState.support, problems: contentState.problems };
-      case "services_guides":
-        return { guides: contentState.guides };
-      default:
-        return {};
+  const handleDiscard = () => {
+    setError("");
+    if (jsonMode) {
+      setJsonText(jsonBaseline);
+      return;
     }
+    setContentState(JSON.parse(baseline) as Partial<ContentDoc>);
   };
 
-  useEffect(() => {
-    if (jsonMode && contentState) {
-      setJsonText(JSON.stringify(getSectionDataJson(), null, 2));
-    }
-  }, [jsonMode]);
-
-  const titles: Record<string, string> = {
-    services_faq: "الأسئلة الشائعة",
-    services_policy: "السياسات والشروط والضمان",
-    services_support: "الدعم وحلول المشاكل التقنية",
-    services_guides: "تعليمات وتفعيل الحسابات والأدلة",
+  const openJson = () => {
+    if (!contentState) return;
+    const text = JSON.stringify(sectionJson(contentState), null, 2);
+    setJsonText(text);
+    setJsonBaseline(text);
+    setError("");
+    setJsonMode(true);
   };
 
-  if (isLoading || !contentState)
+  const screen = isContentType(type) ? SCREENS[type] : null;
+  if (!screen) {
     return (
-      <div className="p-20 flex justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
+      <AdminPage title="المحتوى">
+        <EmptyState
+          title="اختر صفحة من القائمة"
+          description="الأسئلة الشائعة، السياسات، الدعم أو الإرشادات."
+        />
+      </AdminPage>
     );
+  }
 
-  const canUseVisualEditor =
-    type === "services_policy" ||
-    type === "services_faq" ||
-    type === "services_guides" ||
-    type === "services_support";
+  const secondaryActions: MenuAction[] = [
+    {
+      label: "فتح الصفحة في المتجر",
+      icon: ExternalLink,
+      onSelect: () => window.open(screen.page, "_blank", "noopener"),
+    },
+    jsonMode
+      ? {
+          label: "العودة للمحرر",
+          icon: PencilLine,
+          disabled: dirty,
+          onSelect: () => setJsonMode(false),
+        }
+      : {
+          label: "تعديل كنص JSON",
+          icon: Braces,
+          disabled: visualDirty || !contentState,
+          onSelect: openJson,
+        },
+  ];
+
+  const set = (patch: Partial<ContentDoc>) =>
+    setContentState((prev) => (prev ? { ...prev, ...patch } : prev));
 
   return (
-    <div className="p-8">
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-3">
-            <FileText className="w-6 h-6 text-primary" /> {titles[type] || "إدارة المحتوى"}
-          </h1>
-          <p className="text-muted-foreground mt-2 text-sm">
-            {t(
-              "قم بتعديل المحتوى، الشروحات، القوالب، والبيانات التي تظهر للعملاء في واجهة المتجر.",
-            )}
-          </p>
+    <AdminPage title={screen.title} subtitle={screen.subtitle} secondaryActions={secondaryActions}>
+      {isError ? (
+        <EmptyState
+          title="تعذّر تحميل المحتوى"
+          description="تحقق من الاتصال ثم أعد المحاولة."
+          action={
+            <Button variant="secondary" onClick={() => void refetch()}>
+              إعادة المحاولة
+            </Button>
+          }
+        />
+      ) : isLoading || !contentState ? (
+        <div className="space-y-3" aria-busy="true" aria-label="جارٍ التحميل">
+          <Skeleton className="h-11 w-full max-w-md" />
+          <Panel>
+            <SkeletonText lines={4} />
+          </Panel>
+          <Panel>
+            <SkeletonText lines={3} />
+          </Panel>
         </div>
-        <div className="flex items-center gap-3">
-          {canUseVisualEditor && (
-            <button
-              onClick={() => setJsonMode(!jsonMode)}
-              className="px-4 py-2 text-sm font-bold text-muted-foreground hover:bg-muted border border-border rounded-xl transition-colors"
-            >
-              {jsonMode ? t("العودة للمحرر البصري") : t("تعديل عبر JSON")}
-            </button>
-          )}
-          <button
-            onClick={handleSave}
-            disabled={saveMutation.isPending}
-            className={`px-6 py-2 font-bold rounded-xl flex items-center gap-2 transition-all ${saved ? "bg-emerald-500 text-white" : "bg-primary text-primary-foreground hover:opacity-90"}`}
-          >
-            {saveMutation.isPending ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
-            ) : saved ? (
-              <CheckCircle className="w-5 h-5" />
-            ) : (
-              <Save className="w-5 h-5" />
-            )}
-            {saved ? t("تم الحفظ بنجاح") : t("حفظ التغييرات")}
-          </button>
-        </div>
-      </div>
-
-      {error && (
-        <div className="bg-rose-50 dark:bg-rose-500/10 text-rose-600 p-4 rounded-xl mb-6 font-mono text-sm border border-rose-200 dark:border-rose-500/20">
-          {t("خطأ:")} {error}
-        </div>
-      )}
-
-      {!canUseVisualEditor || jsonMode ? (
-        <div className="bg-card border border-border rounded-xl overflow-hidden flex flex-col h-[calc(100vh-200px)]">
-          <div className="bg-muted p-4 border-b border-border text-sm text-muted-foreground flex items-center gap-2">
-            <AlertCircle className="w-4 h-4" />
-            {t("أنت الآن تستخدم محرر المطورين (JSON). يرجى التأكد من صحة الصيغة.")}
-          </div>
+      ) : jsonMode ? (
+        <Panel
+          title="تعديل كنص JSON"
+          description="للتعديلات الكبيرة. يُحفظ هذا الجزء فقط، فتأكد من صحة الصيغة."
+          flush
+        >
           <textarea
             value={jsonText}
             onChange={(e) => setJsonText(e.target.value)}
             spellCheck={false}
-            className="flex-1 w-full p-4 bg-zinc-950 text-zinc-300 font-mono text-sm focus:outline-none resize-none"
+            dir="ltr"
+            aria-label="محتوى الصفحة بصيغة JSON"
+            className="block h-[60dvh] w-full resize-none border-0 bg-muted p-4 font-mono text-[13px] leading-relaxed text-foreground outline-none"
             style={{ tabSize: 2 }}
           />
-        </div>
+        </Panel>
       ) : (
-        <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <>
           {type === "services_policy" && (
-            <>
-              <PolicyEditor
-                policy={contentState.policy as any}
-                label={t("سياسة الشراء والضمان الذهبي")}
-                onChange={(p) => setContentState({ ...contentState, policy: p })}
-              />
-              <div className="h-px bg-border my-8" />
-              <PolicyEditor
-                policy={contentState.tradePolicy as any}
-                label={t("سياسة المقايضة والاستبدال")}
-                onChange={(p) => setContentState({ ...contentState, tradePolicy: p })}
-              />
-            </>
+            <PolicyPair
+              policy={contentState.policy as any}
+              tradePolicy={contentState.tradePolicy as any}
+              onChangePolicy={(p) => set({ policy: p })}
+              onChangeTradePolicy={(p) => set({ tradePolicy: p })}
+            />
           )}
 
           {type === "services_faq" && (
             <FaqEditor
-              categories={contentState.faqCategories as any}
-              faq={contentState.faq as any}
-              onChangeCategories={(cats) =>
-                setContentState({ ...contentState, faqCategories: cats })
-              }
-              onChangeFaq={(faqs) => setContentState({ ...contentState, faq: faqs })}
+              categories={(contentState.faqCategories ?? []) as any}
+              faq={(contentState.faq ?? []) as any}
+              onChangeCategories={(cats) => set({ faqCategories: cats })}
+              onChangeFaq={(faqs) => set({ faq: faqs })}
             />
           )}
 
           {type === "services_guides" && (
             <GuidesEditor
-              guides={contentState.guides as any}
-              onChange={(guides) => setContentState({ ...contentState, guides })}
+              guides={(contentState.guides ?? []) as any}
+              onChange={(guides) => set({ guides })}
             />
           )}
 
           {type === "services_support" && (
             <SupportEditor
-              support={contentState.support as any}
-              onChange={(support) => setContentState({ ...contentState, support })}
-              kbArticles={contentState.problems as any}
-              onChangeKbArticles={(problems) => setContentState({ ...contentState, problems })}
+              support={(contentState.support ?? {}) as any}
+              onChange={(support) => set({ support })}
+              kbArticles={(contentState.problems ?? []) as any}
+              onChangeKbArticles={(problems) => set({ problems })}
             />
           )}
-        </div>
+        </>
+      )}
+
+      <SaveBar
+        dirty={dirty || Boolean(error)}
+        saving={saveMutation.isPending}
+        error={error || null}
+        onSave={handleSave}
+        onDiscard={handleDiscard}
+      />
+    </AdminPage>
+  );
+}
+
+type PolicyKey = "purchase" | "trade";
+
+/** The two policies the store publishes, one at a time. */
+function PolicyPair({
+  policy,
+  tradePolicy,
+  onChangePolicy,
+  onChangeTradePolicy,
+}: {
+  policy: any;
+  tradePolicy: any;
+  onChangePolicy: (p: any) => void;
+  onChangeTradePolicy: (p: any) => void;
+}) {
+  const [which, setWhich] = useState<PolicyKey>("purchase");
+  return (
+    <div className="space-y-4">
+      <Segmented<PolicyKey>
+        label="السياسة"
+        value={which}
+        onChange={setWhich}
+        block
+        className="md:max-w-md"
+        options={[
+          { value: "purchase", label: "الشراء والضمان" },
+          { value: "trade", label: "المقايضة" },
+        ]}
+      />
+      {which === "purchase" ? (
+        <PolicyEditor
+          key="purchase"
+          policy={policy ?? {}}
+          label="سياسة الشراء والضمان"
+          onChange={onChangePolicy}
+        />
+      ) : (
+        <PolicyEditor
+          key="trade"
+          policy={tradePolicy ?? {}}
+          label="سياسة المقايضة والاستبدال"
+          onChange={onChangeTradePolicy}
+        />
       )}
     </div>
   );
