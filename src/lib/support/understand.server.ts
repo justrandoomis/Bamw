@@ -187,10 +187,13 @@ export function stableSupportPrompt(ctx: SupportContext): string {
     })),
   };
 
-  const articles = ctx.articles.slice(0, 15).map((article) => ({
+  // Every approved answer should reach the model: this block is cached, so a
+  // longer list costs little. Steps are capped so one long answer can't crowd
+  // out the rest.
+  const articles = ctx.articles.slice(0, 100).map((article) => ({
     id: article.id,
     title: article.title,
-    steps: article.steps,
+    steps: article.steps.map((step) => step.slice(0, 600)),
     errorCodes: article.errorCodes ?? [],
   }));
 
