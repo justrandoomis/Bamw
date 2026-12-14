@@ -1,5 +1,6 @@
 import { cfEnv } from "./d1.server";
-import type { ChatRealtimeEvent, TypingParticipant, PresenceParticipant } from "./types";
+import type { ChatRealtimeEvent, TypingParticipant, PresenceParticipant, Thread } from "./types";
+import { memberSafeThread } from "./chat-thread-state";
 
 export type ChatEvent = ChatRealtimeEvent & {
   threadId: string;
@@ -7,6 +8,36 @@ export type ChatEvent = ChatRealtimeEvent & {
 };
 
 type Listener = (event: ChatEvent) => void;
+
+/**
+ * Who is watching a stream: staff, or the member whose conversation it is.
+ *
+ * The same event is not always fit for both. An assistant reply carries its
+ * reasoning trace for staff; the member must get the copy without it.
+ */
+export type ChatViewer = "admin" | "member";
+
+/**
+ * A second form of an event, for members.
+ *
+ * `member` is the copy members receive instead of the event itself; `null`
+ * means members receive nothing (a staff-only event). Absent, everyone gets
+ * the same event.
+ */
+export interface BroadcastVariants {
+  member?: Omit<ChatEvent, "threadId" | "timestamp"> | null;
+}
+
+/** The wire form a broadcast takes to the Durable Object. */
+interface FanoutEnvelope {
+  __fanout: 1;
+  event: ChatEvent;
+  /** The member copy; null for staff-only; absent for "same as event". */
+  member?: ChatEvent | null;
+}
+
+/** How often an open stream is sent something, so no proxy closes it as idle. */
+export const KEEPALIVE_MS = 25_000;
 
 /**
  * Fan-out for live chat events.
@@ -19,7 +50,7 @@ type Listener = (event: ChatEvent) => void;
  * message send, and part of order creation into a 500.
  */
 class ChatRealtimeHub {
-  private listeners: Map<string, Set<Listener>> = new Map();
+  private listeners: Map<string, Map<Listener, ChatViewer>> = new Map();
   private typingMap: Map<string, Map<string, TypingParticipant & { expiresAt: number }>> =
     new Map();
   private presenceMap: Map<string, Map<string, PresenceParticipant>> = new Map();
@@ -60,8 +91,12 @@ class ChatRealtimeHub {
     }
   }
 
-  async getStreamResponse(threadId: string, request: Request): Promise<Response | null> {
-    const response = await this.callDO(threadId, "subscribe", {
+  async getStreamResponse(
+    threadId: string,
+    request: Request,
+    viewer: ChatViewer = "member",
+  ): Promise<Response | null> {
+    const response = await this.callDO(threadId, `subscribe?viewer=${viewer}`, {
       method: "GET",
       headers: request.headers,
       signal: request.signal,
@@ -71,12 +106,12 @@ class ChatRealtimeHub {
   }
 
   /** Subscribe to events for a specific thread (in-isolate fallback transport) */
-  subscribe(threadId: string, listener: Listener): () => void {
+  subscribe(threadId: string, listener: Listener, viewer: ChatViewer = "member"): () => void {
     if (!this.listeners.has(threadId)) {
-      this.listeners.set(threadId, new Set());
+      this.listeners.set(threadId, new Map());
     }
     const set = this.listeners.get(threadId)!;
-    set.add(listener);
+    set.set(listener, viewer);
 
     return () => {
       set.delete(listener);
@@ -87,29 +122,70 @@ class ChatRealtimeHub {
   }
 
   /** Broadcast event to all subscribers of a thread */
-  async broadcast(threadId: string, event: Omit<ChatEvent, "threadId" | "timestamp">) {
-    const fullEvent = {
-      ...event,
-      threadId,
-      timestamp: new Date().toISOString(),
-    } as ChatEvent;
+  async broadcast(
+    threadId: string,
+    event: Omit<ChatEvent, "threadId" | "timestamp">,
+    variants?: BroadcastVariants,
+  ) {
+    const timestamp = new Date().toISOString();
+    const fullEvent = { ...event, threadId, timestamp } as ChatEvent;
+    const memberEvent: ChatEvent | null | undefined =
+      variants?.member === undefined
+        ? undefined
+        : variants.member === null
+          ? null
+          : ({ ...variants.member, threadId, timestamp } as ChatEvent);
+
+    const envelope: FanoutEnvelope | ChatEvent =
+      memberEvent === undefined
+        ? fullEvent
+        : { __fanout: 1, event: fullEvent, member: memberEvent };
 
     const delivered = await this.callDO(threadId, "broadcast", {
       method: "POST",
-      body: JSON.stringify(fullEvent),
+      body: JSON.stringify(envelope),
     });
     if (delivered) return;
 
     const threadListeners = this.listeners.get(threadId);
     if (threadListeners) {
-      for (const listener of threadListeners) {
+      for (const [listener, viewer] of threadListeners) {
+        const chosen = viewer === "admin" || memberEvent === undefined ? fullEvent : memberEvent;
+        if (!chosen) continue;
         try {
-          listener(fullEvent);
+          listener(chosen);
         } catch {
           // ignore subscriber error
         }
       }
     }
+  }
+
+  /**
+   * Tell both sides a conversation changed.
+   *
+   * The payload carries both shapes the clients read: the flat
+   * `{threadId, status, mode, queueStatus}` the admin inbox and older code
+   * use, and `thread`, which the store chat reads (`payload.thread`) and was
+   * never sent — so a member's screen never heard that their conversation
+   * was closed, reopened or handed to a person. Staff get the whole thread;
+   * members get `memberSafeThread`.
+   */
+  async broadcastThread(thread: Thread, extra: Record<string, unknown> = {}) {
+    const flat = {
+      threadId: thread.id,
+      status: thread.status,
+      ...(thread.mode ? { mode: thread.mode } : {}),
+      ...(thread.queueStatus ? { queueStatus: thread.queueStatus } : {}),
+      ...extra,
+    };
+    await this.broadcast(
+      thread.id,
+      { type: "thread.updated", payload: { ...flat, thread } },
+      {
+        member: { type: "thread.updated", payload: { ...flat, thread: memberSafeThread(thread) } },
+      },
+    );
   }
 
   /** Set user typing status (expires in 4 seconds) */
@@ -244,7 +320,8 @@ export const chatRealtime = new ChatRealtimeHub();
 export class ChatRealtimeDO {
   state: any;
   env: any;
-  private subscribers: Set<ReadableStreamDefaultController> = new Set();
+  private subscribers: Map<ReadableStreamDefaultController, ChatViewer> = new Map();
+  private keepalive: ReturnType<typeof setInterval> | null = null;
   private typingMap: Map<string, TypingParticipant & { expiresAt: number }> = new Map();
   private presenceMap: Map<string, PresenceParticipant> = new Map();
 
@@ -258,14 +335,22 @@ export class ChatRealtimeDO {
     const path = url.pathname.replace(/^\/+/, "");
 
     if (path === "subscribe") {
+      /*
+        Only "admin" is ever trusted to mean staff, and only because the route
+        that calls this has already checked the session: the Durable Object is
+        not reachable from the internet. Anything else is a member.
+      */
+      const viewer: ChatViewer = url.searchParams.get("viewer") === "admin" ? "admin" : "member";
       let controller: ReadableStreamDefaultController;
       const stream = new ReadableStream({
         start: (streamController) => {
           controller = streamController;
-          this.subscribers.add(streamController);
+          this.subscribers.set(streamController, viewer);
+          this.startKeepalive();
         },
         cancel: () => {
           if (controller) this.subscribers.delete(controller);
+          this.stopKeepaliveIfIdle();
         },
       });
 
@@ -280,7 +365,7 @@ export class ChatRealtimeDO {
 
     if (path === "broadcast" && request.method === "POST") {
       const data = await request.text();
-      this.pushEvent(data);
+      this.pushFanout(data);
       return jsonResponse({ ok: true });
     }
 
@@ -351,28 +436,71 @@ export class ChatRealtimeDO {
    * already sets, and falls back to "message" — the default the spec would
    * have used anyway — rather than dropping an event this cannot name.
    */
-  private pushEvent(data: string) {
-    let name = "message";
+  private pushEvent(data: string, only?: ChatViewer) {
+    const encoded = encodeFrame(data);
+    for (const [subscriber, viewer] of this.subscribers) {
+      if (only && viewer !== only) continue;
+      this.send(subscriber, encoded);
+    }
+  }
+
+  /**
+   * A broadcast that may carry a separate copy for members.
+   *
+   * A plain event goes to everyone, as before. A fan-out envelope sends its
+   * `event` to staff and its `member` copy — or nothing, when that is null —
+   * to members.
+   */
+  private pushFanout(data: string) {
+    let envelope: Partial<FanoutEnvelope> | null = null;
     try {
-      const parsed = JSON.parse(data) as { type?: unknown };
-      if (typeof parsed?.type === "string" && parsed.type.trim()) {
-        /*
-          An event name may not contain a newline: one would end the field and
-          let a crafted `type` inject frames of its own.
-        */
-        name = parsed.type.replace(/[\r\n]/g, "").slice(0, 64);
-      }
+      const parsed = JSON.parse(data) as Partial<FanoutEnvelope>;
+      if (parsed && parsed.__fanout === 1 && parsed.event) envelope = parsed;
     } catch {
-      /* Not JSON: send it as the default event rather than losing it. */
+      /* not JSON: sent as it came, below */
     }
-    const encoded = new TextEncoder().encode(`event: ${name}\ndata: ${data}\n\n`);
-    for (const subscriber of this.subscribers) {
-      try {
-        subscriber.enqueue(encoded);
-      } catch {
-        this.subscribers.delete(subscriber);
+    if (!envelope) {
+      this.pushEvent(data);
+      return;
+    }
+    this.pushEvent(JSON.stringify(envelope.event), "admin");
+    if (envelope.member) this.pushEvent(JSON.stringify(envelope.member), "member");
+  }
+
+  private send(subscriber: ReadableStreamDefaultController, encoded: Uint8Array) {
+    try {
+      subscriber.enqueue(encoded);
+    } catch {
+      this.subscribers.delete(subscriber);
+      this.stopKeepaliveIfIdle();
+    }
+  }
+
+  /**
+   * A ping every 25 seconds while anyone is listening.
+   *
+   * An SSE stream that says nothing for a minute or two is closed by phones,
+   * carriers and proxies as idle, and the browser's reconnect then misses
+   * whatever was broadcast in between. The in-process fallback stream in
+   * `api/chat.ts` always pinged; the Durable Object, the one production uses,
+   * never did. One timer per object, stopped when the last listener leaves.
+   */
+  private startKeepalive() {
+    if (this.keepalive) return;
+    this.keepalive = setInterval(() => {
+      if (this.subscribers.size === 0) {
+        this.stopKeepaliveIfIdle();
+        return;
       }
-    }
+      const ping = encodeFrame(JSON.stringify({ type: "ping", time: Date.now() }));
+      for (const subscriber of [...this.subscribers.keys()]) this.send(subscriber, ping);
+    }, KEEPALIVE_MS);
+  }
+
+  private stopKeepaliveIfIdle() {
+    if (this.subscribers.size > 0 || !this.keepalive) return;
+    clearInterval(this.keepalive);
+    this.keepalive = null;
   }
 
   private activeTypers() {
@@ -389,6 +517,28 @@ export class ChatRealtimeDO {
       if (item.expiresAt < now) this.typingMap.delete(userId);
     }
   }
+}
+
+/**
+ * One SSE frame, named from the payload's own `type`.
+ *
+ * This wrote `data: …` with no `event:` line once, and per the SSE spec such a
+ * frame is dispatched as "message" — which no client listener is registered
+ * for. An event name may not contain a newline: one would end the field and
+ * let a crafted `type` inject frames of its own. Not JSON: sent as the default
+ * event rather than lost.
+ */
+function encodeFrame(data: string): Uint8Array {
+  let name = "message";
+  try {
+    const parsed = JSON.parse(data) as { type?: unknown };
+    if (typeof parsed?.type === "string" && parsed.type.trim()) {
+      name = parsed.type.replace(/[\r\n]/g, "").slice(0, 64);
+    }
+  } catch {
+    /* default name */
+  }
+  return new TextEncoder().encode(`event: ${name}\ndata: ${data}\n\n`);
 }
 
 function jsonResponse(value: unknown): Response {
