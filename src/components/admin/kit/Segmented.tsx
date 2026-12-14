@@ -69,7 +69,8 @@ export function Segmented<T extends string>({
       onKeyDown={(event) => moveFocus(event, options, value, onChange, ref.current)}
       className={cn(
         "inline-flex rounded-lg border border-border bg-muted p-0.5",
-        block && "flex w-full",
+        /* Full width on a phone; on a desk it keeps its own size. */
+        block && "flex w-full lg:inline-flex lg:w-auto",
         className,
       )}
     >

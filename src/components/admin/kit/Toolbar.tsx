@@ -200,8 +200,9 @@ export function Toolbar({
           </Button>
         ) : null}
         {viewToggle}
-        {actions}
       </div>
+      {/* On a phone the actions get their own row, so the search keeps its width. */}
+      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
       {summary ? <p className="text-[13px] text-muted-foreground">{summary}</p> : null}
 
       {hasSheetContent ? (
