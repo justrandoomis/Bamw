@@ -726,6 +726,7 @@ export default function AdminDashboard() {
             pageInfo={productPage}
             facets={productFacets}
             isRefreshing={isRefreshingProducts}
+            changeTab={openSection}
           />
         );
       }
