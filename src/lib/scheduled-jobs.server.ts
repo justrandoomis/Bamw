@@ -374,6 +374,15 @@ export async function processAutoScheduledTasks(options: { slowSweeps?: boolean 
   } catch (err) {
     console.error("[scheduled-jobs] asking sellers about sales failed:", err);
   }
+
+  // 6. Learn answers from staff chats (pending an admin). Not due: one cursor read.
+  try {
+    const { runScheduledKbMining } = await import("./support/kb-mining.server");
+    const mined = await runScheduledKbMining();
+    if (mined?.added || mined?.merged) console.log("[scheduled-jobs:kb-mining]", mined);
+  } catch (err) {
+    console.error("[scheduled-jobs] learning answers from chats failed:", err);
+  }
 }
 
 /**
