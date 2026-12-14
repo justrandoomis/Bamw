@@ -1,9 +1,86 @@
-import React, { useState } from "react";
-import { Plus, Edit, Trash2, ChevronDown, Upload, Link, Clock, ChevronUp } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ChevronDown, ChevronUp, ImageOff, Plus, RotateCcw, Trash2, Upload } from "lucide-react";
+import React, { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
+
 import { adminApi } from "@/lib/api";
+import { isUnderMaintenance } from "@/lib/maintenance";
+import { normalizePromotions } from "@/lib/promotions";
+import { cn } from "@/lib/utils";
+
+import {
+  AdminPage,
+  Button,
+  EmptyState,
+  Field,
+  IconButton,
+  Panel,
+  Segmented,
+  Sheet,
+  StatusBadge,
+  TextInput,
+  useConfirm,
+  useCreateIntent,
+} from "../kit";
+import { Note, SheetSection } from "../marketing/parts";
+import { WINDOW_LABEL, wallClockTime, windowShort, windowState } from "../marketing/time";
 import type { BannerDraft } from "./types";
 
+const EMPTY: BannerDraft = {
+  imageUrl: "",
+  targetUrl: "",
+  startDate: "",
+  endDate: "",
+  posX: 0,
+  posY: 0,
+  scale: 1,
+  bgColor: "transparent",
+};
+
+type Device = "mobile" | "tablet" | "desktop";
+const DEVICE_WIDTH: Record<Device, string> = {
+  mobile: "max-w-sm",
+  tablet: "max-w-2xl",
+  desktop: "max-w-none",
+};
+
+const stateOf = (b: any) =>
+  windowState({ startMs: wallClockTime(b.startDate), endMs: wallClockTime(b.endDate) });
+
+/** The banner as the shop draws it: the picture moved and zoomed inside its frame. */
+function BannerPicture({ banner, className }: { banner: any; className?: string }) {
+  return (
+    <div
+      className={cn("relative overflow-hidden", className)}
+      style={{ backgroundColor: banner.bgColor || "transparent" }}
+    >
+      {banner.imageUrl ? (
+        <img
+          src={banner.imageUrl}
+          alt=""
+          className="pointer-events-none h-full w-full select-none object-contain"
+          style={{
+            transform: `translate(${banner.posX ?? 0}px, ${banner.posY ?? 0}px) scale(${banner.scale ?? 1})`,
+          }}
+        />
+      ) : (
+        <div className="grid h-full w-full place-items-center bg-muted text-muted-foreground">
+          <ImageOff className="h-5 w-5" aria-hidden="true" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * «البنرات» — the picture banners of the home page.
+ *
+ * The list is the order the home page shows them in (move with the arrows);
+ * a banner opens in a sheet with the picture, its link, its dates and the
+ * frame preview (drag to place, wheel or slider to zoom). Saving is the
+ * dashboard's: `setBanners` changes the list and the dashboard writes
+ * `banners` to the store, exactly as before.
+ */
 export function BannersView({
   banners,
   setBanners,
@@ -13,43 +90,51 @@ export function BannersView({
   setBanners: any;
   products: any[];
 }) {
-  const [newBanner, setNewBanner] = useState<BannerDraft>({
-    imageUrl: "",
-    targetUrl: "",
-    startDate: "",
-    endDate: "",
-    posX: 0,
-    posY: 0,
-    scale: 1,
-    bgColor: "transparent",
-  });
-  const [showDropdown, setShowDropdown] = useState(false);
-  const [isResizing, setIsResizing] = useState(false);
+  const { confirm, dialog } = useConfirm();
+  const [open, setOpen] = useState(false);
+  const [newBanner, setNewBanner] = useState<BannerDraft>(EMPTY);
   const [editingBannerId, setEditingBannerId] = useState<string | null>(null);
-  const [previewDevice, setPreviewDevice] = useState<"mobile" | "tablet" | "desktop">("desktop");
-  const dropdownRef = React.useRef<HTMLDivElement>(null);
+  const [isPanning, setIsPanning] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [linkFocused, setLinkFocused] = useState(false);
+  const [previewDevice, setPreviewDevice] = useState<Device>("mobile");
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  React.useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setShowDropdown(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  /* Whether the home page shows picture banners at all right now. */
+  const { data: promotions } = useQuery({
+    queryKey: ["admin", "promotions"],
+    queryFn: async () => {
+      const res = await fetch("/api/promotions", { credentials: "include", cache: "no-store" });
+      return normalizePromotions(res.ok ? await res.json() : undefined);
+    },
+    staleTime: 30_000,
+  });
+  const drawnSlides = [
+    promotions?.buy3get1.enabled ? "عرض 3+1" : "",
+    !isUnderMaintenance("roulette") ? "عجلة الموز" : "",
+  ].filter(Boolean);
 
-  const options = [
-    { label: "الصفحة الرئيسية", value: "/" },
-    { label: "صفحة المتجر", value: "/shop" },
-    ...products.map((p) => ({ label: p.title, value: `/product/${p.id}` })),
-  ];
+  const startNew = () => {
+    setEditingBannerId(null);
+    setNewBanner(EMPTY);
+    setOpen(true);
+  };
+  useCreateIntent(startNew, ["banners"]);
 
-  const filteredOptions = options.filter(
-    (opt) =>
-      opt.label.toLowerCase().includes(newBanner.targetUrl.toLowerCase()) ||
-      opt.value.toLowerCase().includes(newBanner.targetUrl.toLowerCase()),
+  const options = useMemo(
+    () => [
+      { label: "الصفحة الرئيسية", value: "/" },
+      { label: "صفحة المتجر", value: "/shop" },
+      ...(products ?? []).map((p) => ({ label: String(p.title ?? ""), value: `/product/${p.id}` })),
+    ],
+    [products],
   );
+  const needle = (newBanner.targetUrl || "").toLowerCase();
+  const suggestions = options
+    .filter(
+      (opt) => opt.label.toLowerCase().includes(needle) || opt.value.toLowerCase().includes(needle),
+    )
+    .slice(0, 8);
 
   const extractColor = (url: string) => {
     try {
@@ -83,36 +168,29 @@ export function BannersView({
   const startPan = (e: React.PointerEvent<HTMLDivElement>) => {
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    setIsResizing(true);
+    setIsPanning(true);
     const startX = e.clientX;
     const startY = e.clientY;
-
     const startPosX = newBanner.posX ?? 0;
     const startPosY = newBanner.posY ?? 0;
 
     const onPointerMove = (moveEvent: PointerEvent) => {
-      const deltaX = moveEvent.clientX - startX;
-      const deltaY = moveEvent.clientY - startY;
-
       setNewBanner((prev: BannerDraft) => ({
         ...prev,
-        posX: startPosX + deltaX,
-        posY: startPosY + deltaY,
+        posX: startPosX + (moveEvent.clientX - startX),
+        posY: startPosY + (moveEvent.clientY - startY),
       }));
     };
-
     const onPointerUp = () => {
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerup", onPointerUp);
-      setIsResizing(false);
+      setIsPanning(false);
     };
-
     document.addEventListener("pointermove", onPointerMove);
     document.addEventListener("pointerup", onPointerUp);
   };
 
   const handleZoom = (e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
     const zoomFactor = -e.deltaY * 0.002;
     setNewBanner((prev: BannerDraft) => ({
       ...prev,
@@ -122,277 +200,246 @@ export function BannersView({
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = async () => {
-        const result = reader.result as string;
-        try {
-          const res = await adminApi.upload(result, "banners");
-          if (res?.url) {
-            setNewBanner({ ...newBanner, imageUrl: res.url });
-            extractColor(res.url); // Use remote URL or local base64 to extract color? extractColor works on URL
-          } else {
-            toast.error("فشل رفع الصورة: لم يتم إرجاع رابط.");
-          }
-        } catch (err: any) {
-          console.error("Banner upload error:", err);
-          toast.error("فشل رفع البانر: " + (err.message || "خطأ غير معروف"));
+    e.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = async () => {
+      const result = reader.result as string;
+      setUploading(true);
+      try {
+        const res = await adminApi.upload(result, "banners");
+        if (res?.url) {
+          setNewBanner((prev) => ({ ...prev, imageUrl: res.url }));
+          extractColor(res.url);
+        } else {
+          toast.error("تعذّر رفع الصورة: لم يرجع رابط.");
         }
-      };
-      reader.readAsDataURL(file);
-    }
+      } catch (err: any) {
+        console.error("Banner upload error:", err);
+        toast.error("تعذّر رفع الصورة: " + (err?.message || "خطأ غير معروف"));
+      } finally {
+        setUploading(false);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const close = () => {
+    setOpen(false);
+    setEditingBannerId(null);
+    setNewBanner(EMPTY);
   };
 
   const handleAdd = () => {
-    if (newBanner.imageUrl) {
-      const finalWidth = newBanner.width || "100%";
-      const finalHeight = newBanner.height || "200px";
-
-      if (editingBannerId) {
-        setBanners(
-          banners.map((b) =>
-            b.id === editingBannerId ? { ...newBanner, id: editingBannerId } : b,
-          ),
-        );
-        setEditingBannerId(null);
-      } else {
-        setBanners([{ ...newBanner, id: Date.now().toString() }, ...banners]);
-      }
-      setNewBanner({
-        imageUrl: "",
-        targetUrl: "",
-        startDate: "",
-        endDate: "",
-        posX: 0,
-        posY: 0,
-        scale: 1,
-        bgColor: "transparent",
-      });
+    if (!newBanner.imageUrl) return;
+    if (editingBannerId) {
+      setBanners(
+        banners.map((b) => (b.id === editingBannerId ? { ...newBanner, id: editingBannerId } : b)),
+      );
+    } else {
+      setBanners([{ ...newBanner, id: Date.now().toString() }, ...banners]);
     }
+    close();
   };
 
   const handleEdit = (banner: any) => {
     setNewBanner(banner);
     setEditingBannerId(banner.id);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setOpen(true);
   };
 
-  const cancelEdit = () => {
-    setEditingBannerId(null);
-    setNewBanner({
-      imageUrl: "",
-      targetUrl: "",
-      startDate: "",
-      endDate: "",
-      posX: 0,
-      posY: 0,
-      scale: 1,
-      bgColor: "transparent",
+  const handleDelete = async () => {
+    if (!editingBannerId) return;
+    const ok = await confirm({
+      title: "حذف البنر؟",
+      description: "يختفي من الرئيسية. لا يمكن التراجع.",
+      confirmLabel: "حذف البنر",
     });
+    if (!ok) return;
+    setBanners(banners.filter((x: any) => x.id !== editingBannerId));
+    close();
   };
 
   const moveBanner = (index: number, direction: "up" | "down") => {
-    const newBanners = [...banners];
+    const next = [...banners];
     if (direction === "up" && index > 0) {
-      [newBanners[index - 1], newBanners[index]] = [newBanners[index], newBanners[index - 1]];
-      setBanners(newBanners);
+      [next[index - 1], next[index]] = [next[index], next[index - 1]];
+      setBanners(next);
     } else if (direction === "down" && index < banners.length - 1) {
-      [newBanners[index + 1], newBanners[index]] = [newBanners[index], newBanners[index + 1]];
-      setBanners(newBanners);
+      [next[index + 1], next[index]] = [next[index], next[index + 1]];
+      setBanners(next);
     }
   };
 
+  const datesError =
+    newBanner.startDate &&
+    newBanner.endDate &&
+    wallClockTime(newBanner.endDate) <= wallClockTime(newBanner.startDate)
+      ? "الانتهاء قبل البداية."
+      : undefined;
+
   return (
-    <div className="animate-in fade-in duration-300 pb-10">
-      <h1 className="text-[22px] font-bold text-[var(--admin-ink)] mb-6">البنرات الإعلانية</h1>
-      <div className="bg-card border border-border rounded-lg p-6 mb-8 shadow-sm">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-[16px] font-bold">
-            {editingBannerId ? "تعديل البنر" : "إضافة بنر جديد"}
-          </h2>
-          {editingBannerId && (
-            <button
-              onClick={cancelEdit}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              إلغاء التعديل
-            </button>
-          )}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label className="block text-[13px] text-muted-foreground mb-1">
-              صورة البنر (Image/GIF)
-            </label>
-            <div className="flex items-center gap-2 w-full border border-border focus-within:border-black rounded-lg px-3 py-2 text-sm bg-card overflow-hidden">
-              <Upload className="w-4 h-4 text-muted-foreground shrink-0" />
-              <input
-                type="file"
-                accept="image/*"
-                className="w-full outline-none text-[13px] file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-muted file:text-foreground hover:file:bg-muted"
-                onChange={handleFileChange}
-              />
-            </div>
-          </div>
-          <div className="relative" ref={dropdownRef}>
-            <label className="block text-[13px] text-muted-foreground mb-1">
-              رابط التوجيه (اختياري)
-            </label>
-            <input
-              type="text"
-              className="w-full border border-border focus:border-black rounded-lg px-3 py-2 text-sm outline-none"
-              value={newBanner.targetUrl}
-              onChange={(e) => setNewBanner({ ...newBanner, targetUrl: e.target.value })}
-              onFocus={() => setShowDropdown(true)}
-              placeholder="رابط مباشر أو ابحث عن صفحة..."
-              dir="ltr"
+    <AdminPage
+      title="البنرات"
+      count={banners.length}
+      subtitle="صور الشريط في أعلى الصفحة الرئيسية، بهذا الترتيب."
+      primaryAction={{ label: "بنر جديد", icon: Plus, onClick: startNew }}
+    >
+      <div className="space-y-4">
+        {drawnSlides.length ? (
+          <Note tone="warning">
+            لا تظهر البنرات الآن: الرئيسية تعرض شرائح {drawnSlides.join(" و")}. تعود البنرات عند
+            إيقافها كلها.
+          </Note>
+        ) : null}
+
+        {banners.length === 0 ? (
+          <Panel>
+            <EmptyState
+              title="لا بنرات بعد"
+              description="أضف صورة بنر ورابطاً يفتح عند الضغط عليها."
+              compact
             />
-            {showDropdown && (
-              <div className="absolute z-10 w-full mt-1 bg-card border border-border rounded-lg shadow-lg max-h-48 overflow-y-auto">
-                {filteredOptions.length > 0 ? (
-                  filteredOptions.map((opt, i) => (
-                    <div
-                      key={i}
-                      className="px-3 py-2 text-sm hover:bg-muted cursor-pointer flex justify-between"
-                      onClick={() => {
-                        setNewBanner({ ...newBanner, targetUrl: opt.value });
-                        setShowDropdown(false);
-                      }}
+          </Panel>
+        ) : (
+          <Panel flush>
+            <ul aria-label="البنرات" className="divide-y divide-border">
+              {banners.map((b: any, index: number) => {
+                const state = stateOf(b);
+                return (
+                  <li key={b.id} className="flex items-center gap-1 pe-2">
+                    <button
+                      type="button"
+                      onClick={() => handleEdit(b)}
+                      className={cn(
+                        "flex min-h-[72px] min-w-0 flex-1 items-center gap-3 py-2.5 ps-4 text-start transition-colors hover:bg-[var(--adm-hover)]",
+                        open && editingBannerId === b.id && "bg-[var(--adm-selected)]",
+                      )}
                     >
-                      <span>{opt.label}</span>
-                      <span className="text-muted-foreground text-xs" dir="ltr">
-                        {opt.value}
+                      <BannerPicture
+                        banner={{ ...b, posX: 0, posY: 0, scale: 1 }}
+                        className="aspect-[21/9] w-24 shrink-0 rounded-md border border-border sm:w-36"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[14.5px] font-semibold" dir="ltr">
+                          {b.targetUrl || "بلا رابط"}
+                        </span>
+                        <span className="block truncate text-[12.5px] text-muted-foreground">
+                          {windowShort(
+                            state,
+                            wallClockTime(b.startDate),
+                            wallClockTime(b.endDate),
+                            "بلا موعد",
+                          )}
+                        </span>
+                        <StatusBadge tone={WINDOW_LABEL[state].tone} dot className="mt-1">
+                          {WINDOW_LABEL[state].label}
+                        </StatusBadge>
                       </span>
-                    </div>
-                  ))
-                ) : (
-                  <div className="px-3 py-2 text-sm text-muted-foreground text-center">
-                    لا توجد نتائج
-                  </div>
-                )}
-              </div>
+                    </button>
+                    <span className="flex shrink-0 flex-col sm:flex-row">
+                      <IconButton
+                        icon={ChevronUp}
+                        label="تقديم"
+                        disabled={index === 0}
+                        onClick={() => moveBanner(index, "up")}
+                      />
+                      <IconButton
+                        icon={ChevronDown}
+                        label="تأخير"
+                        disabled={index === banners.length - 1}
+                        onClick={() => moveBanner(index, "down")}
+                      />
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </Panel>
+        )}
+      </div>
+
+      <Sheet
+        open={open}
+        onOpenChange={(next) => (next ? setOpen(true) : close())}
+        title={editingBannerId ? "تعديل البنر" : "بنر جديد"}
+        description="الأوقات بتوقيت بغداد."
+        size="lg"
+        dismissible={!uploading && !isPanning}
+        footer={
+          <>
+            {editingBannerId ? (
+              <Button variant="dangerQuiet" icon={Trash2} onClick={() => void handleDelete()}>
+                حذف
+              </Button>
+            ) : (
+              <Button variant="ghost" onClick={close}>
+                إلغاء
+              </Button>
             )}
-          </div>
-          <div>
-            <label className="block text-[13px] text-muted-foreground mb-1">
-              تاريخ البدء (اختياري)
-            </label>
-            <input
-              type="datetime-local"
-              className="w-full border border-border focus:border-black rounded-lg px-3 py-2 text-sm outline-none"
-              value={newBanner.startDate}
-              onChange={(e) => setNewBanner({ ...newBanner, startDate: e.target.value })}
-            />
-          </div>
-          <div>
-            <label className="block text-[13px] text-muted-foreground mb-1">
-              تاريخ الانتهاء (اختياري)
-            </label>
-            <input
-              type="datetime-local"
-              className="w-full border border-border focus:border-black rounded-lg px-3 py-2 text-sm outline-none"
-              value={newBanner.endDate}
-              onChange={(e) => setNewBanner({ ...newBanner, endDate: e.target.value })}
-            />
-          </div>
-        </div>
-
-        {newBanner.imageUrl && (
-          <div className="mb-4">
-            <label className="block text-[13px] text-muted-foreground mb-2 flex justify-between items-center">
-              <span>معاينة البنر (اسحب الصورة لضبط مكانها داخل الإطار)</span>
-              <div className="flex items-center gap-2">
-                <div className="flex bg-muted p-1 rounded-md">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewDevice("desktop")}
-                    className={`px-2 py-1 text-[11px] rounded ${previewDevice === "desktop" ? "bg-card shadow-sm font-bold" : "text-muted-foreground"}`}
-                  >
-                    سطح المكتب
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewDevice("tablet")}
-                    className={`px-2 py-1 text-[11px] rounded ${previewDevice === "tablet" ? "bg-card shadow-sm font-bold" : "text-muted-foreground"}`}
-                  >
-                    جهاز لوحي
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewDevice("mobile")}
-                    className={`px-2 py-1 text-[11px] rounded ${previewDevice === "mobile" ? "bg-card shadow-sm font-bold" : "text-muted-foreground"}`}
-                  >
-                    جوال
-                  </button>
-                </div>
-                <span className="text-muted-foreground font-mono text-xs" dir="ltr">
-                  X: {Math.round(newBanner.posX ?? 0)} | Y: {Math.round(newBanner.posY ?? 0)}
-                </span>
-              </div>
-            </label>
-            <div
-              className="relative rounded-lg overflow-hidden flex flex-col items-center justify-center p-8 min-h-[300px]"
-              dir="ltr"
+            <Button
+              variant="primary"
+              block
+              disabled={!newBanner.imageUrl || uploading}
+              onClick={handleAdd}
             >
-              {/* Pattern Background */}
-              <div
-                className="absolute inset-0 z-0 pointer-events-none opacity-50 bg-[#f8f9fa]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(var(--line-3) 1px, transparent 1px), linear-gradient(90deg, var(--line-3) 1px, transparent 1px)",
-                  backgroundSize: "20px 20px",
-                }}
+              {editingBannerId ? "حفظ التعديلات" : "إضافة البنر"}
+            </Button>
+          </>
+        }
+      >
+        <SheetSection title="الصورة" description="صورة أو GIF. اسحبها داخل الإطار لضبط مكانها.">
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            tabIndex={-1}
+            onChange={handleFileChange}
+          />
+          <Button icon={Upload} loading={uploading} onClick={() => fileRef.current?.click()}>
+            {newBanner.imageUrl ? "تغيير الصورة" : "رفع صورة"}
+          </Button>
+
+          {newBanner.imageUrl ? (
+            <div className="space-y-3">
+              <Segmented<Device>
+                label="المعاينة على"
+                block
+                value={previewDevice}
+                onChange={setPreviewDevice}
+                options={[
+                  { value: "mobile", label: "جوال" },
+                  { value: "tablet", label: "لوحي" },
+                  { value: "desktop", label: "حاسوب" },
+                ]}
               />
-
-              <div
-                className={`relative shadow-lg w-full ${previewDevice === "mobile" ? "max-w-sm" : previewDevice === "tablet" ? "max-w-2xl" : "max-w-4xl"} aspect-[16/9] z-10 overflow-hidden touch-none ${isResizing ? "cursor-grabbing" : "cursor-grab"} border-2 ${isResizing ? "border-[var(--admin-ink)]" : "border-transparent hover:border-[var(--admin-ink)]/20"} rounded-lg group transition-all duration-200`}
-                style={{ backgroundColor: newBanner.bgColor || "transparent" }}
-                onPointerDown={startPan}
-                onWheel={handleZoom}
-                onDoubleClick={() =>
-                  setNewBanner((prev: BannerDraft) => ({ ...prev, posX: 0, posY: 0, scale: 1 }))
-                }
-                title="اسحب الصورة لضبط مكانها أو استخدم عجلة الماوس للتكبير (انقر مرتين لإعادة الضبط)"
-              >
-                <img
-                  src={newBanner.imageUrl}
-                  alt="معاينة"
-                  className={`w-full h-full object-contain pointer-events-none select-none transition-transform duration-200`}
-                  style={{
-                    transform: `translate(${newBanner.posX ?? 0}px, ${newBanner.posY ?? 0}px) scale(${newBanner.scale ?? 1})`,
-                  }}
-                />
-
-                {/* Grid Overlay while dragging */}
+              <div className="rounded-lg border border-border bg-muted p-3" dir="ltr">
                 <div
-                  className={`absolute inset-0 pointer-events-none transition-opacity duration-200 ${isResizing ? "opacity-100" : "opacity-0"}`}
+                  className={cn(
+                    "relative mx-auto aspect-[16/9] w-full touch-none overflow-hidden rounded-md border",
+                    DEVICE_WIDTH[previewDevice],
+                    isPanning ? "cursor-grabbing border-foreground" : "cursor-grab border-border",
+                  )}
+                  style={{ backgroundColor: newBanner.bgColor || "transparent" }}
+                  onPointerDown={startPan}
+                  onWheel={handleZoom}
+                  onDoubleClick={() =>
+                    setNewBanner((prev: BannerDraft) => ({ ...prev, posX: 0, posY: 0, scale: 1 }))
+                  }
+                  title="اسحب الصورة لضبط مكانها، والعجلة للتكبير. نقرتان لإعادة الضبط."
                 >
-                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 mix-blend-overlay border border-white/40">
-                    <div className="border-b border-r border-white/40"></div>
-                    <div className="border-b border-r border-white/40"></div>
-                    <div className="border-b border-white/40"></div>
-                    <div className="border-b border-r border-white/40"></div>
-                    <div className="border-b border-r border-white/40"></div>
-                    <div className="border-b border-white/40"></div>
-                    <div className="border-r border-white/40"></div>
-                    <div className="border-r border-white/40"></div>
-                    <div className=""></div>
-                  </div>
-                </div>
-
-                {/* Overlay position */}
-                <div
-                  className={`absolute inset-0 bg-black/5 transition-opacity flex items-center justify-center pointer-events-none z-10 ${isResizing ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
-                >
-                  <span className="text-white font-mono text-xs font-medium bg-black/70 px-3 py-1.5 rounded-full shadow-sm backdrop-blur-md">
-                    X: {Math.round(newBanner.posX ?? 0)} | Y: {Math.round(newBanner.posY ?? 0)} |
-                    Zoom: {Math.round((newBanner.scale ?? 1) * 100)}%
-                  </span>
+                  <img
+                    src={newBanner.imageUrl}
+                    alt="معاينة البنر"
+                    className="pointer-events-none h-full w-full select-none object-contain"
+                    style={{
+                      transform: `translate(${newBanner.posX ?? 0}px, ${newBanner.posY ?? 0}px) scale(${newBanner.scale ?? 1})`,
+                    }}
+                  />
                 </div>
               </div>
-
-              <div className="w-full max-w-sm mt-6 flex items-center gap-3 z-10 bg-card px-4 py-2 rounded-full shadow-sm border border-border">
-                <span className="text-xs font-medium text-muted-foreground">تصغير</span>
+              <Field label="التكبير" hint={`${Math.round((newBanner.scale ?? 1) * 100)}%`}>
                 <input
                   type="range"
                   min="0.5"
@@ -402,109 +449,82 @@ export function BannersView({
                   onChange={(e) =>
                     setNewBanner({ ...newBanner, scale: parseFloat(e.target.value) })
                   }
-                  className="flex-1 h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-[var(--admin-ink)]"
+                  className="h-11 w-full cursor-pointer accent-[var(--foreground)]"
                 />
-                <span className="text-xs font-medium text-muted-foreground">تكبير</span>
-              </div>
+              </Field>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={RotateCcw}
+                onClick={() => setNewBanner((prev) => ({ ...prev, posX: 0, posY: 0, scale: 1 }))}
+              >
+                إعادة الضبط
+              </Button>
             </div>
-          </div>
-        )}
+          ) : null}
+        </SheetSection>
 
-        <button
-          onClick={handleAdd}
-          className="bg-[var(--admin-ink)] text-white px-5 py-2 rounded-lg text-sm font-bold hover:bg-black transition-colors flex items-center gap-2"
+        <SheetSection title="الرابط" description="ما يفتح عند الضغط على البنر. اختياري.">
+          <div className="space-y-2">
+            <TextInput
+              aria-label="رابط البنر"
+              dir="ltr"
+              value={newBanner.targetUrl}
+              onChange={(e) => setNewBanner({ ...newBanner, targetUrl: e.target.value })}
+              onFocus={() => setLinkFocused(true)}
+              onBlur={() => setTimeout(() => setLinkFocused(false), 150)}
+              placeholder="/product/… أو رابط كامل"
+            />
+            {linkFocused && suggestions.length ? (
+              <ul className="max-h-60 divide-y divide-border overflow-y-auto rounded-lg border border-border">
+                {suggestions.map((opt) => (
+                  <li key={opt.value}>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setNewBanner({ ...newBanner, targetUrl: opt.value });
+                        setLinkFocused(false);
+                      }}
+                      className="flex min-h-11 w-full items-center justify-between gap-3 px-3 text-start text-[14px] hover:bg-[var(--adm-hover)]"
+                    >
+                      <span className="min-w-0 truncate">{opt.label}</span>
+                      <span className="shrink-0 text-[12px] text-muted-foreground" dir="ltr">
+                        {opt.value.length > 24 ? `${opt.value.slice(0, 24)}…` : opt.value}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </SheetSection>
+
+        <SheetSection
+          title="المدة"
+          description="اختياري. تبقى للتنظيم: المتجر لا يخفي البنر تلقائياً عند انتهائها."
         >
-          <Plus className="w-4 h-4" /> {editingBannerId ? "حفظ التعديلات" : "إضافة بنر"}
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {banners.map((b: any, index: number) => (
-          <div
-            key={b.id}
-            className="border border-border rounded-lg overflow-hidden bg-card shadow-sm relative group flex flex-col"
-          >
-            <div className="relative overflow-hidden rounded-t-lg">
-              {b.imageUrl ? (
-                <div
-                  className="w-full aspect-[21/9]"
-                  style={{ backgroundColor: b.bgColor || "transparent" }}
-                >
-                  <img
-                    src={b.imageUrl}
-                    alt="Banner"
-                    className="w-full h-full object-contain"
-                    style={{
-                      transform: `translate(${b.posX ?? 0}px, ${b.posY ?? 0}px) scale(${b.scale ?? 1})`,
-                    }}
-                  />
-                </div>
-              ) : (
-                <div className="w-full aspect-[21/9] bg-muted flex items-center justify-center text-muted-foreground">
-                  بدون صورة
-                </div>
-              )}
-            </div>
-            <div className="p-4 border-t border-border flex-1">
-              <p className="text-[13px] text-muted-foreground mb-1 flex items-center gap-2">
-                <Link className="w-3 h-3" /> {b.targetUrl || "بدون رابط"}
-              </p>
-              <div className="flex gap-4 text-[12px] text-muted-foreground mb-4">
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> البدء:{" "}
-                  {b.startDate ? new Date(b.startDate).toLocaleString("ar-EG") : "فوراً"}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> الانتهاء:{" "}
-                  {b.endDate ? new Date(b.endDate).toLocaleString("ar-EG") : "مفتوح"}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between pt-3 border-t border-border">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleEdit(b)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors"
-                    title="تعديل"
-                  >
-                    <Edit className="w-3.5 h-3.5" /> تعديل
-                  </button>
-                  <button
-                    onClick={() => setBanners(banners.filter((x: any) => x.id !== b.id))}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-md transition-colors"
-                    title="حذف"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" /> حذف
-                  </button>
-                </div>
-                <div className="flex items-center gap-1 bg-muted rounded-md p-0.5 border border-border">
-                  <button
-                    onClick={() => moveBanner(index, "up")}
-                    disabled={index === 0}
-                    className={`p-1.5 rounded ${index === 0 ? "text-muted-foreground" : "text-muted-foreground hover:bg-card hover:shadow-sm"} transition-all`}
-                    title="تحريك لأعلى"
-                  >
-                    <ChevronUp className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => moveBanner(index, "down")}
-                    disabled={index === banners.length - 1}
-                    className={`p-1.5 rounded ${index === banners.length - 1 ? "text-muted-foreground" : "text-muted-foreground hover:bg-card hover:shadow-sm"} transition-all`}
-                    title="تحريك لأسفل"
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="يبدأ">
+              <TextInput
+                type="datetime-local"
+                dir="ltr"
+                value={newBanner.startDate}
+                onChange={(e) => setNewBanner({ ...newBanner, startDate: e.target.value })}
+              />
+            </Field>
+            <Field label="ينتهي" error={datesError}>
+              <TextInput
+                type="datetime-local"
+                dir="ltr"
+                value={newBanner.endDate}
+                onChange={(e) => setNewBanner({ ...newBanner, endDate: e.target.value })}
+              />
+            </Field>
           </div>
-        ))}
-        {banners.length === 0 && (
-          <div className="col-span-full py-10 text-center text-muted-foreground text-sm bg-muted rounded-lg border border-border">
-            لا توجد بنرات حالياً
-          </div>
-        )}
-      </div>
-    </div>
+        </SheetSection>
+      </Sheet>
+      {dialog}
+    </AdminPage>
   );
 }

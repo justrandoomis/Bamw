@@ -1,6 +1,49 @@
-import { useState } from "react";
-import { Trash2, Bell } from "lucide-react";
+import { Bell, Plus, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
 
+import {
+  AdminPage,
+  Button,
+  DataList,
+  EmptyState,
+  Field,
+  KeyValue,
+  Sheet,
+  StatusBadge,
+  TextArea,
+  TextInput,
+  useConfirm,
+  useCreateIntent,
+} from "../kit";
+import { Note } from "../marketing/parts";
+import { formatWhen, wallClockTime } from "../marketing/time";
+
+type Notice = {
+  id: string;
+  title: string;
+  message: string;
+  scheduledDate?: string;
+  status?: string;
+};
+
+const EMPTY = { title: "", message: "", scheduledDate: "" };
+
+/** «مجدول» while its time is ahead, otherwise what was stored. */
+function stateOf(n: Notice, now: number) {
+  const at = wallClockTime(n.scheduledDate);
+  if (Number.isFinite(at) && at > now) return { label: "مجدول", tone: "info" as const };
+  if (n.status === "مجدول") return { label: "حان وقته", tone: "neutral" as const };
+  return { label: n.status || "محفوظ", tone: "neutral" as const };
+}
+
+/**
+ * «الإشعارات» — notices written by the admin, kept in the store document.
+ *
+ * Saving is the dashboard's: `setNotifications` updates the list and the
+ * dashboard writes `notifications` to the store, exactly as before. The
+ * stored shape (`title`, `message`, `scheduledDate` as typed, `status`) is
+ * unchanged.
+ */
 export function NotificationsView({
   notifications,
   setNotifications,
@@ -8,7 +51,22 @@ export function NotificationsView({
   notifications: any[];
   setNotifications: any;
 }) {
-  const [newNotif, setNewNotif] = useState({ title: "", message: "", scheduledDate: "" });
+  const { confirm, dialog } = useConfirm();
+  const [creating, setCreating] = useState(false);
+  const [viewing, setViewing] = useState<Notice | null>(null);
+  const [newNotif, setNewNotif] = useState(EMPTY);
+  const now = Date.now();
+
+  const startNew = () => {
+    setNewNotif(EMPTY);
+    setCreating(true);
+  };
+  useCreateIntent(startNew, ["notifications"]);
+
+  const list = useMemo(
+    () => (Array.isArray(notifications) ? (notifications as Notice[]).filter(Boolean) : []),
+    [notifications],
+  );
 
   const handleAdd = () => {
     if (newNotif.title && newNotif.message) {
@@ -20,107 +78,160 @@ export function NotificationsView({
         },
         ...notifications,
       ]);
-      setNewNotif({ title: "", message: "", scheduledDate: "" });
+      setNewNotif(EMPTY);
+      setCreating(false);
     }
   };
 
-  return (
-    <div className="animate-in fade-in duration-300 pb-10">
-      <h1 className="text-[22px] font-bold text-[var(--admin-ink)] mb-6">الإشعارات</h1>
+  const remove = async (n: Notice) => {
+    const ok = await confirm({
+      title: "حذف الإشعار؟",
+      description: `«${n.title}» يُحذف من القائمة. لا يمكن التراجع.`,
+      confirmLabel: "حذف",
+    });
+    if (!ok) return;
+    setNotifications(notifications.filter((x: any) => x.id !== n.id));
+    setViewing(null);
+  };
 
-      <div className="bg-card border border-border rounded-lg p-6 mb-8 shadow-sm">
-        <h2 className="text-[16px] font-bold mb-4">إرسال / جدولة إشعار جديد</h2>
-        <div className="space-y-4 mb-4">
-          <div>
-            <label className="block text-[13px] text-muted-foreground mb-1">عنوان الإشعار</label>
-            <input
-              type="text"
-              className="w-full border border-border focus:border-black rounded-lg px-3 py-2 text-sm outline-none"
+  const when = (n: Notice) =>
+    n.scheduledDate ? formatWhen(wallClockTime(n.scheduledDate)) || n.scheduledDate : "فوري";
+
+  return (
+    <AdminPage
+      title="الإشعارات"
+      count={list.length}
+      primaryAction={{ label: "إشعار جديد", icon: Plus, onClick: startNew }}
+    >
+      <div className="space-y-4">
+        <Note>تُحفظ هنا كسجل. لا يرسلها المتجر إلى الأعضاء تلقائياً بعد.</Note>
+        <DataList<Notice>
+          label="الإشعارات"
+          rows={list}
+          rowKey={(n) => String(n.id)}
+          onRowClick={setViewing}
+          activeKey={viewing ? String(viewing.id) : null}
+          empty={
+            <EmptyState
+              icon={Bell}
+              title="لا إشعارات بعد"
+              description="اكتب إشعاراً واختر وقته إن أردت جدولته."
+              compact
+            />
+          }
+          columns={[
+            {
+              key: "title",
+              header: "الإشعار",
+              cell: (n) => (
+                <span className="block min-w-0">
+                  <span className="block truncate font-semibold">{n.title}</span>
+                  <span className="block truncate text-[12.5px] text-muted-foreground">
+                    {n.message}
+                  </span>
+                </span>
+              ),
+            },
+            { key: "when", header: "الوقت", cell: (n) => when(n) },
+            {
+              key: "status",
+              header: "الحالة",
+              cell: (n) => (
+                <StatusBadge tone={stateOf(n, now).tone} dot>
+                  {stateOf(n, now).label}
+                </StatusBadge>
+              ),
+            },
+          ]}
+          card={(n) => ({
+            title: n.title,
+            subtitle: n.message,
+            meta: when(n),
+            badge: <StatusBadge tone={stateOf(n, now).tone}>{stateOf(n, now).label}</StatusBadge>,
+          })}
+        />
+      </div>
+
+      <Sheet
+        open={creating}
+        onOpenChange={setCreating}
+        title="إشعار جديد"
+        description="الوقت بتوقيت بغداد. فارغ = الآن."
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setCreating(false)}>
+              إلغاء
+            </Button>
+            <Button
+              variant="primary"
+              block
+              disabled={!newNotif.title || !newNotif.message}
+              onClick={handleAdd}
+            >
+              {newNotif.scheduledDate ? "جدولة الإشعار" : "حفظ الإشعار"}
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4 py-2">
+          <Field label="العنوان" required>
+            <TextInput
               value={newNotif.title}
               onChange={(e) => setNewNotif({ ...newNotif, title: e.target.value })}
-              placeholder="عرض خاص..."
+              placeholder="عرض خاص"
             />
-          </div>
-          <div>
-            <label className="block text-[13px] text-muted-foreground mb-1">نص الإشعار</label>
-            <textarea
-              className="w-full border border-border focus:border-black rounded-lg px-3 py-2 text-sm outline-none resize-none"
-              rows={3}
+          </Field>
+          <Field label="النص" required>
+            <TextArea
+              rows={4}
               value={newNotif.message}
               onChange={(e) => setNewNotif({ ...newNotif, message: e.target.value })}
-              placeholder="تفاصيل الإشعار..."
-            ></textarea>
-          </div>
-          <div>
-            <label className="block text-[13px] text-muted-foreground mb-1">
-              تاريخ ووقت الجدولة (اختياري)
-            </label>
-            <input
+              placeholder="تفاصيل الإشعار"
+            />
+          </Field>
+          <Field label="وقت الجدولة" hint="اختياري.">
+            <TextInput
               type="datetime-local"
-              className="w-full border border-border focus:border-black rounded-lg px-3 py-2 text-sm outline-none max-w-sm"
+              dir="ltr"
               value={newNotif.scheduledDate}
               onChange={(e) => setNewNotif({ ...newNotif, scheduledDate: e.target.value })}
             />
-          </div>
+          </Field>
         </div>
-        <button
-          onClick={handleAdd}
-          className="bg-[var(--admin-ink)] text-white px-5 py-2 rounded-lg text-sm font-bold hover:bg-black transition-colors flex items-center gap-2"
-        >
-          <Bell className="w-4 h-4" /> إرسال الإشعار
-        </button>
-      </div>
+      </Sheet>
 
-      <div className="bg-card border border-border rounded-lg shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-right">
-            <thead className="bg-muted text-foreground font-semibold border-b border-border">
-              <tr>
-                <th className="px-4 py-3">العنوان</th>
-                <th className="px-4 py-3">الرسالة</th>
-                <th className="px-4 py-3">التاريخ المجدول</th>
-                <th className="px-4 py-3">الحالة</th>
-                <th className="px-4 py-3">إجراءات</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {notifications.map((n: any) => (
-                <tr key={n.id} className="hover:bg-muted">
-                  <td className="px-4 py-3 font-medium">{n.title}</td>
-                  <td className="px-4 py-3 text-muted-foreground max-w-xs truncate">{n.message}</td>
-                  <td className="px-4 py-3 text-muted-foreground" dir="ltr">
-                    {n.scheduledDate ? new Date(n.scheduledDate).toLocaleString("ar-EG") : "فوري"}
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={`px-2 py-0.5 rounded-md text-[12px] font-medium ${n.status === "تم الإرسال" ? "bg-[var(--ok-bg)] text-[var(--ok-ink)]" : "bg-orange-100 text-orange-700"}`}
-                    >
-                      {n.status}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() =>
-                        setNotifications(notifications.filter((x: any) => x.id !== n.id))
-                      }
-                      className="text-muted-foreground hover:text-red-600 transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-              {notifications.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
-                    لا توجد إشعارات
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+      <Sheet
+        open={viewing !== null}
+        onOpenChange={(open) => (open ? null : setViewing(null))}
+        title={viewing?.title ?? ""}
+        footer={
+          viewing ? (
+            <Button variant="dangerQuiet" block icon={Trash2} onClick={() => void remove(viewing)}>
+              حذف الإشعار
+            </Button>
+          ) : undefined
+        }
+      >
+        {viewing ? (
+          <div className="space-y-3 py-2">
+            <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{viewing.message}</p>
+            <KeyValue
+              items={[
+                { label: "الوقت", value: when(viewing) },
+                {
+                  label: "الحالة",
+                  value: (
+                    <StatusBadge tone={stateOf(viewing, now).tone}>
+                      {stateOf(viewing, now).label}
+                    </StatusBadge>
+                  ),
+                },
+              ]}
+            />
+          </div>
+        ) : null}
+      </Sheet>
+      {dialog}
+    </AdminPage>
   );
 }
