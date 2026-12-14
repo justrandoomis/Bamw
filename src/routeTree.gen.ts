@@ -90,6 +90,7 @@ import { Route as ApiAdminAssetsRouteImport } from './routes/api/admin/assets'
 import { Route as ApiAdminBananaRouteImport } from './routes/api/admin/banana'
 import { Route as ApiAdminBinanceTopupsRouteImport } from './routes/api/admin/binance-topups'
 import { Route as ApiAdminCatalogueImportRouteImport } from './routes/api/admin/catalogue-import'
+import { Route as ApiAdminChatSearchRouteImport } from './routes/api/admin/chat-search'
 import { Route as ApiAdminContestsRouteImport } from './routes/api/admin/contests'
 import { Route as ApiAdminCouponsRouteImport } from './routes/api/admin/coupons'
 import { Route as ApiAdminDebugImageFetchRouteImport } from './routes/api/admin/debug-image-fetch'
@@ -552,6 +553,11 @@ const ApiAdminCatalogueImportRoute = ApiAdminCatalogueImportRouteImport.update({
   path: '/api/admin/catalogue-import',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminChatSearchRoute = ApiAdminChatSearchRouteImport.update({
+  id: '/api/admin/chat-search',
+  path: '/api/admin/chat-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminContestsRoute = ApiAdminContestsRouteImport.update({
   id: '/api/admin/contests',
   path: '/api/admin/contests',
@@ -933,6 +939,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/banana': typeof ApiAdminBananaRoute
   '/api/admin/binance-topups': typeof ApiAdminBinanceTopupsRoute
   '/api/admin/catalogue-import': typeof ApiAdminCatalogueImportRoute
+  '/api/admin/chat-search': typeof ApiAdminChatSearchRoute
   '/api/admin/contests': typeof ApiAdminContestsRoute
   '/api/admin/coupons': typeof ApiAdminCouponsRoute
   '/api/admin/debug-image-fetch': typeof ApiAdminDebugImageFetchRoute
@@ -1072,6 +1079,7 @@ export interface FileRoutesByTo {
   '/api/admin/banana': typeof ApiAdminBananaRoute
   '/api/admin/binance-topups': typeof ApiAdminBinanceTopupsRoute
   '/api/admin/catalogue-import': typeof ApiAdminCatalogueImportRoute
+  '/api/admin/chat-search': typeof ApiAdminChatSearchRoute
   '/api/admin/contests': typeof ApiAdminContestsRoute
   '/api/admin/coupons': typeof ApiAdminCouponsRoute
   '/api/admin/debug-image-fetch': typeof ApiAdminDebugImageFetchRoute
@@ -1212,6 +1220,7 @@ export interface FileRoutesById {
   '/api/admin/banana': typeof ApiAdminBananaRoute
   '/api/admin/binance-topups': typeof ApiAdminBinanceTopupsRoute
   '/api/admin/catalogue-import': typeof ApiAdminCatalogueImportRoute
+  '/api/admin/chat-search': typeof ApiAdminChatSearchRoute
   '/api/admin/contests': typeof ApiAdminContestsRoute
   '/api/admin/coupons': typeof ApiAdminCouponsRoute
   '/api/admin/debug-image-fetch': typeof ApiAdminDebugImageFetchRoute
@@ -1353,6 +1362,7 @@ export interface FileRouteTypes {
     | '/api/admin/banana'
     | '/api/admin/binance-topups'
     | '/api/admin/catalogue-import'
+    | '/api/admin/chat-search'
     | '/api/admin/contests'
     | '/api/admin/coupons'
     | '/api/admin/debug-image-fetch'
@@ -1492,6 +1502,7 @@ export interface FileRouteTypes {
     | '/api/admin/banana'
     | '/api/admin/binance-topups'
     | '/api/admin/catalogue-import'
+    | '/api/admin/chat-search'
     | '/api/admin/contests'
     | '/api/admin/coupons'
     | '/api/admin/debug-image-fetch'
@@ -1631,6 +1642,7 @@ export interface FileRouteTypes {
     | '/api/admin/banana'
     | '/api/admin/binance-topups'
     | '/api/admin/catalogue-import'
+    | '/api/admin/chat-search'
     | '/api/admin/contests'
     | '/api/admin/coupons'
     | '/api/admin/debug-image-fetch'
@@ -1771,6 +1783,7 @@ export interface RootRouteChildren {
   ApiAdminBananaRoute: typeof ApiAdminBananaRoute
   ApiAdminBinanceTopupsRoute: typeof ApiAdminBinanceTopupsRoute
   ApiAdminCatalogueImportRoute: typeof ApiAdminCatalogueImportRoute
+  ApiAdminChatSearchRoute: typeof ApiAdminChatSearchRoute
   ApiAdminContestsRoute: typeof ApiAdminContestsRoute
   ApiAdminCouponsRoute: typeof ApiAdminCouponsRoute
   ApiAdminDebugImageFetchRoute: typeof ApiAdminDebugImageFetchRoute
@@ -2385,6 +2398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminCatalogueImportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/chat-search': {
+      id: '/api/admin/chat-search'
+      path: '/api/admin/chat-search'
+      fullPath: '/api/admin/chat-search'
+      preLoaderRoute: typeof ApiAdminChatSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/contests': {
       id: '/api/admin/contests'
       path: '/api/admin/contests'
@@ -2936,6 +2956,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminBananaRoute: ApiAdminBananaRoute,
   ApiAdminBinanceTopupsRoute: ApiAdminBinanceTopupsRoute,
   ApiAdminCatalogueImportRoute: ApiAdminCatalogueImportRoute,
+  ApiAdminChatSearchRoute: ApiAdminChatSearchRoute,
   ApiAdminContestsRoute: ApiAdminContestsRoute,
   ApiAdminCouponsRoute: ApiAdminCouponsRoute,
   ApiAdminDebugImageFetchRoute: ApiAdminDebugImageFetchRoute,
