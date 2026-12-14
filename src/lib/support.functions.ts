@@ -222,6 +222,8 @@ export const sendMessage = createServerFn({ method: "POST" })
     if (isAdmin) {
       thread.mode = "ADMIN_ACTIVE";
       thread.needsAdmin = false;
+      // Answered: the request for a person is met (same rule as /api/chat).
+      thread.humanRequested = false;
     } else if (thread.mode === "WAITING_FOR_USER") {
       thread.mode = "ADMIN_ACTIVE";
     }

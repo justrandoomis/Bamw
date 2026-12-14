@@ -988,6 +988,13 @@ export const Route = createFileRoute("/api/chat")({
               mode: "ADMIN_ACTIVE",
               aiPaused: true,
               needsAdmin: false,
+              /*
+                The person the customer asked for has answered. Left set, the
+                request outlived the reply: an escalated conversation stayed on
+                the admin's «بانتظاري» list (and in the sidebar badge) after
+                every answer until someone closed it.
+              */
+              humanRequested: false,
               lastAdminMessageAt: message.createdAt,
               inactivityReminders: [],
             });
