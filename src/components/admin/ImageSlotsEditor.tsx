@@ -1,6 +1,14 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import { ImageUploadField } from "./ImageUploadField";
+
+import { Button, CONTROL } from "@/components/admin/kit";
 import type { ContentImage } from "@/lib/content";
+import { cn } from "@/lib/utils";
+
+import { ImageUploadField } from "./ImageUploadField";
+
+/** 44 px square icon button; the aria-label is written at each call site. */
+const SLOT_ICON =
+  "grid h-11 w-11 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-[var(--adm-hover)] disabled:opacity-30 lg:h-9 lg:w-9";
 
 /**
  * The picture slots of one step, section or problem.
@@ -51,10 +59,12 @@ export function ImageSlotsEditor({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-foreground">{label}</span>
-        <button
-          type="button"
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[14px] font-bold text-foreground">{label}</span>
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={Plus}
           onClick={() =>
             write([
               ...slots,
@@ -68,51 +78,50 @@ export function ImageSlotsEditor({
               },
             ])
           }
-          className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-bold text-foreground hover:bg-muted"
         >
-          <Plus className="h-3 w-3" /> إضافة خانة صورة
-        </button>
+          إضافة خانة صورة
+        </Button>
       </div>
 
       {slots.length === 0 && (
-        <p className="text-[11px] text-muted-foreground">
-          لا توجد خانات صور لهذه الخطوة. أضف خانة ثم ارفع الصورة.
+        <p className="text-[13px] text-muted-foreground">
+          لا خانات صور هنا. أضف خانة ثم ارفع الصورة.
         </p>
       )}
 
       {slots.map((slot, index) => (
-        <div key={slot.id} className="rounded-xl border border-border bg-background p-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold text-muted-foreground">
+        <div key={slot.id} className="space-y-3 rounded-lg border border-border p-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[13px] font-bold text-muted-foreground">
               خانة {index + 1}
               {slot.url ? "" : " — فارغة، لا تظهر للمستخدم"}
             </span>
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center">
               <button
                 type="button"
                 onClick={() => move(index, -1)}
                 disabled={index === 0}
                 aria-label="أعلى"
-                className="rounded p-1 text-muted-foreground hover:bg-muted disabled:opacity-30"
+                className={SLOT_ICON}
               >
-                <ArrowUp className="h-3.5 w-3.5" />
+                <ArrowUp className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => move(index, 1)}
                 disabled={index === slots.length - 1}
                 aria-label="أسفل"
-                className="rounded p-1 text-muted-foreground hover:bg-muted disabled:opacity-30"
+                className={SLOT_ICON}
               >
-                <ArrowDown className="h-3.5 w-3.5" />
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => write(slots.filter((entry) => entry.id !== slot.id))}
                 aria-label="حذف الخانة"
-                className="rounded p-1 text-destructive hover:bg-destructive/10"
+                className={cn(SLOT_ICON, "text-[var(--adm-danger-ink)]")}
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -126,7 +135,8 @@ export function ImageSlotsEditor({
             value={slot.hint ?? ""}
             onChange={(event) => update(slot.id, { hint: event.target.value })}
             placeholder="ما الصورة المطلوبة هنا؟ (للأدمن فقط)"
-            className="mb-2 w-full rounded-lg border border-dashed border-border bg-muted/40 px-2 py-1.5 text-[11px] outline-none focus:border-primary"
+            aria-label="ما الصورة المطلوبة هنا؟"
+            className={cn(CONTROL, "h-11 border-dashed px-3 text-[13px] lg:h-10")}
           />
 
           <ImageUploadField
@@ -138,27 +148,32 @@ export function ImageSlotsEditor({
             helperText={slot.hint || "ارفع صورة الخطوة"}
           />
 
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             <input
               type="text"
               value={slot.alt}
               onChange={(event) => update(slot.id, { alt: event.target.value })}
               placeholder="وصف الصورة لقارئ الشاشة (مطلوب)"
-              className={`w-full rounded-lg border bg-background px-2 py-1.5 text-xs outline-none focus:border-primary ${
-                slot.url && !slot.alt.trim() ? "border-amber-500" : "border-border"
-              }`}
+              aria-label="وصف الصورة لقارئ الشاشة"
+              aria-invalid={slot.url && !slot.alt.trim() ? true : undefined}
+              className={cn(
+                CONTROL,
+                "h-11 px-3 text-[13.5px] lg:h-10",
+                slot.url && !slot.alt.trim() && "border-[var(--adm-warning-ink)]",
+              )}
             />
             <input
               type="text"
               value={slot.caption ?? ""}
               onChange={(event) => update(slot.id, { caption: event.target.value })}
               placeholder="تعليق تحت الصورة (اختياري)"
-              className="w-full rounded-lg border border-border bg-background px-2 py-1.5 text-xs outline-none focus:border-primary"
+              aria-label="تعليق تحت الصورة"
+              className={cn(CONTROL, "h-11 px-3 text-[13.5px] lg:h-10")}
             />
           </div>
 
           {slot.url && !slot.alt.trim() && (
-            <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
+            <p className="text-[12.5px] text-[var(--adm-warning-ink)]">
               أضف وصفاً للصورة — بدونه تكون الخطوة فارغة تماماً لمن يستخدم قارئ شاشة.
             </p>
           )}
