@@ -1,52 +1,111 @@
-import React, { useState } from "react";
-import { Sparkles, CheckCircle, RefreshCw, Send, DollarSign, Check } from "lucide-react";
-import { safeStringify } from "@/utils/safeJson";
+import { RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
+
 import { isValidUsdIqdRate, resolveUsdIqdRate, usdIqdRateSettings } from "@/lib/exchange-rate";
 import {
   TELEGRAM_NOTICE_KINDS,
   TELEGRAM_NOTICE_LABELS,
   deliverySettings,
+  type AdminDelivery,
 } from "@/lib/telegram-destinations";
+import { safeStringify } from "@/utils/safeJson";
 
+import {
+  AdminPage,
+  Button,
+  EmptyState,
+  Field,
+  FormSection,
+  formatMoney,
+  Panel,
+  SaveBar,
+  Segmented,
+  SkeletonText,
+  TextInput,
+} from "../kit";
+
+interface SettingsForm {
+  aiKey: string;
+  aiBaseUrl: string;
+  storeName: string;
+  /** As typed; read with `parseFloat` on save, exactly as before. */
+  usdIqdRate: string;
+  exchangeRatesApiKey: string;
+  telegramDelivery: ReturnType<typeof deliverySettings>;
+}
+
+const DEFAULTS: SettingsForm = {
+  aiKey: "",
+  aiBaseUrl: "https://gateway.lovable.ai/api/v1",
+  storeName: "Banana eShop",
+  usdIqdRate: "1320",
+  exchangeRatesApiKey: "",
+  telegramDelivery: deliverySettings(undefined),
+};
+
+function fromSettings(settings: Record<string, any> | undefined): SettingsForm {
+  return {
+    aiKey: settings?.ai_key || DEFAULTS.aiKey,
+    aiBaseUrl: settings?.ai_base_url || DEFAULTS.aiBaseUrl,
+    storeName: settings?.storeName || DEFAULTS.storeName,
+    // The rate the whole shop uses (cards, game pages, cart, wallet).
+    usdIqdRate: String(resolveUsdIqdRate(settings)),
+    exchangeRatesApiKey: settings?.exchange_rates_api_key || DEFAULTS.exchangeRatesApiKey,
+    telegramDelivery: deliverySettings(settings),
+  };
+}
+
+const same = (a: SettingsForm, b: SettingsForm) => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * The shop's general settings: the dollar rate, where Telegram notices go,
+ * the AI gateway, the store's name. One form, one save — the SaveBar appears
+ * as soon as something differs from what was loaded.
+ *
+ * The save posts the same `settings` object to `/api/data` as always (the
+ * server merges it by key), including the exchange-rates key this screen
+ * carries without showing. Saving waits for the load: a form that never
+ * loaded would otherwise write its placeholders over the real values.
+ */
 export function SettingsView() {
-  const [aiKey, setAiKey] = useState("");
-  const [aiBaseUrl, setAiBaseUrl] = useState("https://gateway.lovable.ai/api/v1");
-  const [storeName, setStoreName] = useState("Banana eShop");
-  const [usdIqdRate, setUsdIqdRate] = useState<number>(1320);
-  const [exchangeRatesApiKey, setExchangeRatesApiKey] = useState("");
-  const [telegramDelivery, setTelegramDelivery] = useState(() => deliverySettings(undefined));
+  const [saved, setSaved] = useState<SettingsForm | null>(null);
+  const [form, setForm] = useState<SettingsForm>(DEFAULTS);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [savedSuccess, setSavedSuccess] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
-  React.useEffect(() => {
+  const load = useCallback(() => {
+    setLoadFailed(false);
     fetch("/api/data")
       .then((res) => res.json())
       .then((data) => {
-        if (data.settings?.ai_key) {
-          setAiKey(data.settings.ai_key);
-        }
-        if (data.settings?.ai_base_url) {
-          setAiBaseUrl(data.settings.ai_base_url);
-        }
-        if (data.settings?.storeName) {
-          setStoreName(data.settings.storeName);
-        }
-        // The rate the whole shop uses (cards, game pages, cart, wallet) —
-        // this screen used to show and save a key nothing read.
-        setUsdIqdRate(resolveUsdIqdRate(data.settings));
-        if (data.settings?.exchange_rates_api_key) {
-          setExchangeRatesApiKey(data.settings.exchange_rates_api_key);
-        }
-        setTelegramDelivery(deliverySettings(data.settings));
+        const next = fromSettings(data?.settings);
+        setSaved(next);
+        setForm(next);
       })
-      .catch(console.error);
+      .catch((error) => {
+        console.error(error);
+        setLoadFailed(true);
+      });
   }, []);
+  useEffect(load, [load]);
 
-  const [saveError, setSaveError] = useState("");
+  const set = <K extends keyof SettingsForm>(key: K, value: SettingsForm[K]) => {
+    setSaveError("");
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const rate = parseFloat(form.usdIqdRate) || 0;
+  const rateError =
+    form.usdIqdRate.trim() && !isValidUsdIqdRate(rate)
+      ? "اكتب عدد الدنانير مقابل دولار واحد، بين 100 و100,000."
+      : undefined;
+  const previewRate = rate || 1320;
 
   const handleSave = async () => {
-    if (!isValidUsdIqdRate(usdIqdRate)) {
-      setSaveError("سعر الصرف غير صحيح: أدخل عدد الدنانير مقابل دولار واحد (بين 100 و100000)");
+    if (!isValidUsdIqdRate(rate)) {
+      setSaveError("سعر الصرف غير صحيح.");
       return;
     }
     setIsSaving(true);
@@ -57,231 +116,149 @@ export function SettingsView() {
         headers: { "Content-Type": "application/json" },
         body: safeStringify({
           settings: {
-            ai_key: aiKey,
-            ai_base_url: aiBaseUrl,
-            storeName,
+            ai_key: form.aiKey,
+            ai_base_url: form.aiBaseUrl,
+            storeName: form.storeName,
             // Both spellings, one number: this screen and «إعدادات السعر» now
             // edit the same rate (src/lib/exchange-rate.ts).
-            ...usdIqdRateSettings(usdIqdRate),
-            exchange_rates_api_key: exchangeRatesApiKey,
-            telegramDelivery,
+            ...usdIqdRateSettings(rate),
+            exchange_rates_api_key: form.exchangeRatesApiKey,
+            telegramDelivery: form.telegramDelivery,
           },
         }),
       });
       if (res.ok) {
-        setSavedSuccess(true);
-        setTimeout(() => setSavedSuccess(false), 3000);
+        setSaved(form);
+        toast.success("حُفظت الإعدادات.");
       } else {
-        setSaveError("حدث خطأ أثناء حفظ الإعدادات");
+        setSaveError("تعذّر الحفظ. حاول مرة أخرى.");
       }
     } catch (e) {
       console.error(e);
-      setSaveError("حدث خطأ أثناء حفظ الإعدادات");
+      setSaveError("تعذّر الحفظ. حاول مرة أخرى.");
     } finally {
       setIsSaving(false);
     }
   };
 
+  const dirty = saved !== null && !same(form, saved);
+
   return (
-    <div className="w-full animate-in fade-in duration-300" dir="rtl">
-      <h1 className="text-[22px] font-bold text-[var(--admin-ink)] mb-6">
-        الإعدادات العامة وإعدادات العملة
-      </h1>
-
-      <div className="bg-card border border-border rounded-xl p-6 shadow-sm mb-6 space-y-6">
-        {/* Currency & Exchange Rate Section */}
-        <div>
-          <h2 className="text-base font-bold text-foreground mb-1 flex items-center gap-2">
-            <DollarSign className="w-5 h-5 text-emerald-600" />
-            إعدادات العملة وسعر الصرف (الدينار العراقي IQD والدولار الأمريكي $)
-          </h2>
-          <p className="text-xs text-muted-foreground mb-4">
-            العملة الأساسية لإدخال أسعار المنتجات في المتجر هي{" "}
-            <span className="font-bold text-foreground">الدينار العراقي (IQD)</span>. يتم تحويل
-            الدينار إلى الدولار الأمريكي وباقي العملات العالمية تلقائياً بدقة بناءً على سعر الصرف
-            المحدد أدناه.
-          </p>
-
-          <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4 space-y-3">
-            <div>
-              <label className="block text-xs font-bold text-emerald-950 mb-1">
-                سعر صرف 1 دولار أمريكي ($1) بالدينار العراقي (IQD):
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  step="1"
-                  min="1"
-                  dir="ltr"
-                  className="w-full bg-card border border-emerald-300 focus:border-emerald-600 rounded-lg px-3.5 py-2.5 text-base font-bold text-foreground outline-none transition-colors"
-                  value={usdIqdRate}
-                  onChange={(e) => setUsdIqdRate(parseFloat(e.target.value) || 0)}
-                  placeholder="1320"
-                />
-                <span className="text-xs font-bold text-emerald-800 shrink-0 bg-emerald-100 px-3 py-2.5 rounded-lg border border-emerald-300">
-                  د.ع / $1
-                </span>
-              </div>
-            </div>
-
-            <div className="text-xs text-emerald-900 bg-card/80 p-3 rounded-lg border border-emerald-100 space-y-1">
-              <div className="flex justify-between items-center font-semibold">
-                <span>معاينة التحويل الفوري:</span>
-                <span className="font-bold font-mono text-foreground">
-                  100$ = {(100 * (Number(usdIqdRate) || 1320)).toLocaleString()} د.ع
-                </span>
-              </div>
-              <div className="flex justify-between items-center text-[11px] text-muted-foreground">
-                <span>منتج بسعر 25,000 د.ع:</span>
-                <span className="font-mono text-foreground font-bold">
-                  ${(25000 / (Number(usdIqdRate) || 1320)).toFixed(2)} USD
-                </span>
-              </div>
-            </div>
-
-            <p className="pt-2 border-t border-emerald-200/60 text-[11px] text-emerald-800/80">
-              هذا هو السعر الوحيد الذي يعتمده المتجر للدولار: البطاقات، صفحات الألعاب، السلة،
-              المحفظة وشحن Binance. نفس الرقم يظهر في «إعدادات السعر».
-            </p>
-          </div>
-        </div>
-
-        <hr className="border-border" />
-
-        {/* Telegram delivery — where each kind of admin notification arrives. */}
-        <div>
-          <h2 className="text-base font-bold text-foreground mb-1 flex items-center gap-2">
-            <Send className="w-5 h-5 text-sky-500" />
-            إشعارات تيليجرام
-          </h2>
-          <p className="text-xs text-muted-foreground mb-4">
-            «رسالة خاصة من البوت» تصلك أنت مباشرة: رسالة واحدة لكل طلب، وتردّ على الزبون بالضغط على
-            «رد» على الرسالة. «مجموعة الإدارة» ترسلها إلى المجموعة المربوطة. إذا فشل الإرسال إلى
-            وجهة، يُجرَّب الإرسال إلى الأخرى تلقائياً.
-          </p>
-          <div className="space-y-2">
-            {TELEGRAM_NOTICE_KINDS.map((kind) => (
-              <div
-                key={kind}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2"
-              >
-                <span className="text-sm font-semibold text-foreground">
-                  {TELEGRAM_NOTICE_LABELS[kind]}
-                </span>
-                <div
-                  className="flex gap-1"
-                  role="radiogroup"
-                  aria-label={TELEGRAM_NOTICE_LABELS[kind]}
-                >
-                  {(["private", "group"] as const).map((choice) => {
-                    const active = telegramDelivery[kind] === choice;
-                    return (
-                      <button
-                        key={choice}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => setTelegramDelivery((prev) => ({ ...prev, [kind]: choice }))}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                          active
-                            ? "bg-sky-600 text-white"
-                            : "bg-card text-muted-foreground border border-border hover:text-foreground"
-                        }`}
-                      >
-                        {choice === "private" ? "رسالة خاصة من البوت" : "مجموعة الإدارة"}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <hr className="border-border" />
-
-        <div>
-          <h2 className="text-base font-bold text-foreground mb-1 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-500" />
-            إعدادات الذكاء الاصطناعي (AI Gateway)
-          </h2>
-          <p className="text-xs text-muted-foreground mb-4">
-            يتم استخدام مفتاح{" "}
-            <code className="bg-muted px-1 py-0.5 rounded text-amber-700 font-mono">ai_key</code>{" "}
-            والرابط المباشر لاستخراج بيانات المنتجات تلقائياً وتفعيل خدمات مستشار المتجر.
-          </p>
-
-          <div className="space-y-3">
-            <div>
-              <label className="block text-xs font-semibold text-foreground mb-1">
-                رابط الخدمة الأساسي (Base URL):
-              </label>
-              <input
-                type="text"
+    <AdminPage title="الإعدادات" subtitle="سعر الدولار والإشعارات واسم المتجر." width="narrow">
+      {loadFailed ? (
+        <Panel>
+          <EmptyState
+            title="تعذّر تحميل الإعدادات."
+            description="لن يُحفظ شيء قبل أن تُحمَّل القيم الحالية."
+            action={
+              <Button variant="secondary" icon={RefreshCw} onClick={load}>
+                إعادة المحاولة
+              </Button>
+            }
+            compact
+          />
+        </Panel>
+      ) : saved === null ? (
+        <Panel>
+          <SkeletonText lines={6} />
+        </Panel>
+      ) : (
+        <Panel>
+          <FormSection
+            title="سعر الدولار"
+            description="السعر الوحيد الذي يعتمده المتجر: البطاقات، صفحات الألعاب، السلة، المحفظة وشحن Binance. هو نفسه في «إعدادات السعر»."
+          >
+            <Field
+              label="دولار واحد بالدينار (د.ع)"
+              required
+              error={rateError}
+              hint={
+                rateError ? undefined : (
+                  <>
+                    100 دولار = {formatMoney(100 * previewRate)}، ومنتج بـ {formatMoney(25000)} ={" "}
+                    {(25000 / previewRate).toFixed(2)} دولار.
+                  </>
+                )
+              }
+            >
+              <TextInput
                 dir="ltr"
-                placeholder="https://gateway.lovable.ai/api/v1"
-                className="w-full border border-border focus:border-black rounded-lg px-3.5 py-2.5 text-sm outline-none font-mono transition-colors"
-                value={aiBaseUrl}
-                onChange={(e) => setAiBaseUrl(e.target.value)}
+                inputMode="decimal"
+                value={form.usdIqdRate}
+                onChange={(event) => set("usdIqdRate", event.target.value)}
+                placeholder="1320"
               />
-            </div>
+            </Field>
+          </FormSection>
 
-            <div>
-              <label className="block text-xs font-semibold text-foreground mb-1">
-                مفتاح API الخاص بك (API Key / ai_key):
-              </label>
-              <input
+          <FormSection
+            title="إشعارات تيليجرام"
+            description="«خاص» تصلك من البوت مباشرة، وتردّ على الزبون بالرد على الرسالة. «المجموعة» تذهب لمجموعة الإدارة. إن فشلت وجهة جُرّبت الأخرى."
+          >
+            {TELEGRAM_NOTICE_KINDS.map((kind) => (
+              <Field key={kind} label={TELEGRAM_NOTICE_LABELS[kind]}>
+                <Segmented<AdminDelivery>
+                  label={TELEGRAM_NOTICE_LABELS[kind]}
+                  value={form.telegramDelivery[kind]}
+                  onChange={(choice) =>
+                    set("telegramDelivery", { ...form.telegramDelivery, [kind]: choice })
+                  }
+                  block
+                  options={[
+                    { value: "private", label: "خاص من البوت" },
+                    { value: "group", label: "مجموعة الإدارة" },
+                  ]}
+                />
+              </Field>
+            ))}
+          </FormSection>
+
+          <FormSection
+            title="الذكاء الاصطناعي"
+            description="يُستخدم لاستخراج بيانات المنتجات ولمستشار المتجر."
+          >
+            <Field label="رابط الخدمة">
+              <TextInput
+                dir="ltr"
+                value={form.aiBaseUrl}
+                onChange={(event) => set("aiBaseUrl", event.target.value)}
+                placeholder="https://gateway.lovable.ai/api/v1"
+                autoComplete="off"
+              />
+            </Field>
+            <Field label="المفتاح" hint="يُحفظ باسم ai_key.">
+              <TextInput
                 type="password"
                 dir="ltr"
-                placeholder="أدخل مفتاح ai_key هنا..."
-                className="w-full border border-border focus:border-black rounded-lg px-3.5 py-2.5 text-sm outline-none font-mono transition-colors"
-                value={aiKey}
-                onChange={(e) => setAiKey(e.target.value)}
+                value={form.aiKey}
+                onChange={(event) => set("aiKey", event.target.value)}
+                placeholder="ai_key"
+                autoComplete="off"
               />
-            </div>
-          </div>
-        </div>
+            </Field>
+          </FormSection>
 
-        <hr className="border-border" />
+          <FormSection title="المتجر">
+            <Field label="اسم المتجر">
+              <TextInput
+                value={form.storeName}
+                onChange={(event) => set("storeName", event.target.value)}
+              />
+            </Field>
+          </FormSection>
+        </Panel>
+      )}
 
-        <div>
-          <label className="block text-xs font-semibold text-foreground mb-1">اسم المتجر:</label>
-          <input
-            type="text"
-            className="w-full border border-border focus:border-black rounded-lg px-3.5 py-2.5 text-sm outline-none transition-colors"
-            value={storeName}
-            onChange={(e) => setStoreName(e.target.value)}
-          />
-        </div>
-
-        <div className="flex items-center gap-3 pt-2">
-          <button
-            onClick={handleSave}
-            disabled={isSaving}
-            className="bg-black text-white hover:bg-foreground font-bold text-sm px-5 py-2.5 rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50"
-          >
-            {isSaving ? (
-              <>
-                <RefreshCw className="w-4 h-4 animate-spin" /> جاري الحفظ...
-              </>
-            ) : (
-              <>
-                <Check className="w-4 h-4" /> حفظ الإعدادات
-              </>
-            )}
-          </button>
-          {savedSuccess && (
-            <span className="text-xs text-emerald-600 font-semibold flex items-center gap-1">
-              <CheckCircle className="w-4 h-4" /> تم الحفظ بنجاح!
-            </span>
-          )}
-          {saveError && (
-            <span className="text-xs text-red-600 font-semibold flex items-center gap-1">
-              {saveError}
-            </span>
-          )}
-        </div>
-      </div>
-    </div>
+      <SaveBar
+        dirty={dirty}
+        saving={isSaving}
+        error={saveError || null}
+        onSave={() => void handleSave()}
+        onDiscard={() => {
+          setSaveError("");
+          if (saved) setForm(saved);
+        }}
+      />
+    </AdminPage>
   );
 }
