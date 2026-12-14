@@ -13,6 +13,7 @@ const db = vi.hoisted(() => ({
 }));
 vi.mock("../db.server", () => ({
   getMessages: async () => db.messages,
+  getRecentMessages: async () => db.messages,
   getStore: async () => db.store,
   updateStore: async (fn: (doc: Record<string, unknown>) => unknown) => {
     db.saved = fn(db.store);
