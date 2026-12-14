@@ -41,6 +41,63 @@ const MIME_EXT: Record<string, string> = {
 /** Largest voice note accepted: about ten minutes of Opus, several of AAC. */
 const MAX_AUDIO_BYTES = 12 * 1024 * 1024;
 
+/*
+  Size caps, checked on what arrived, before any conversion.
+
+  A member's photo is prepared on the phone first (`imageForUpload.ts`) and a
+  clip is refused by the chat over 50 MB, so these only stop what no screen of
+  the shop would send: the 20 MB matches the JSON body reader's own limit,
+  which the data-URL path already met. Staff upload catalogue art and 3D
+  textures, so theirs are wider.
+*/
+const MAX_IMAGE_BYTES = { member: 20 * 1024 * 1024, admin: 60 * 1024 * 1024 };
+const MAX_VIDEO_BYTES = { member: 50 * 1024 * 1024, admin: 200 * 1024 * 1024 };
+
+/*
+  Where a member may upload: their own folders, all filed under their id (or
+  under a conversation of theirs). Everything else — the product, banner,
+  card, guide and page folders — is the shop's public catalogue, served with a
+  year-long public cache, and a member writing there was publishing under the
+  shop's name. Those are staff-only now.
+
+  The callers, so nothing a member does is refused: chat photos, clips and
+  voice notes (`chat`), proof of a delivered account (`orders`), payment
+  receipts (`receipts`), top-up proof (`wallets`), review photos (`reviews`),
+  the profile picture (`avatars`, or no folder at all — `uploads`), trade-in
+  and used-listing photos (`uploads`).
+*/
+const MEMBER_UPLOAD_ROOTS = new Set([
+  "uploads",
+  "chat",
+  "orders",
+  "receipts",
+  "wallets",
+  "reviews",
+  "avatars",
+  "support",
+  "documents",
+]);
+
+/** Formats with a byte signature this route can check. */
+const SIGNED_MIMES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/avif",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/quicktime",
+  "video/webm",
+  "audio/webm",
+  "audio/ogg",
+  "audio/opus",
+]);
+
 function isVideo(mime: string): boolean {
   return mime.startsWith("video/");
 }
@@ -90,11 +147,45 @@ function matchesMagic(bytes: Uint8Array, mime: string): boolean {
     // HEIC and HEIF are the same container; the brand table reports both as heic.
     return mime === "image/heif" ? brand === "image/heic" : brand === mime;
   }
-  // WebM/Matroska EBML header.
-  if (mime === "video/webm") {
+  // WebM/Matroska EBML header — a WebM voice note is the same container.
+  if (mime === "video/webm" || mime === "audio/webm") {
     return bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3;
   }
+  // Ogg pages begin "OggS"; Opus from Firefox comes in one.
+  if (mime === "audio/ogg" || mime === "audio/opus") {
+    return new TextDecoder().decode(bytes.slice(0, 4)) === "OggS";
+  }
   return true;
+}
+
+/**
+ * The type to store a file as, judged by its bytes as well as its label.
+ *
+ * The declared type was taken on trust: the magic-byte check only ran when the
+ * browser sent no type at all. A file labelled `image/png` was stored and
+ * served as one whatever it held. Now a labelled type with a known signature
+ * must match it. When it does not, the bytes decide — a phone that calls a
+ * PNG `image/jpeg` still gets its photo through — and when they match nothing
+ * the shop accepts, the upload is refused.
+ *
+ * Exported for the test that pins it.
+ */
+export function verifiedUploadMime(bytes: Uint8Array, declared: string): string | null {
+  const label = declared === "image/jpg" ? "image/jpeg" : declared;
+  if (!SIGNED_MIMES.has(label)) return label;
+  if (matchesMagic(bytes, label)) return label;
+  // Audio is only ever re-judged as audio: a "voice note" that is really a video is not one.
+  if (label.startsWith("audio/")) return null;
+  const sniffed = sniffUploadMime(bytes);
+  if (!sniffed) return null;
+  /*
+    An MP4 labelled QuickTime or the other way round is the same clip to every
+    player the shop serves it to; keep the extension the phone asked for.
+  */
+  if (ISO_BMFF_MIMES.has(label) && label.startsWith("video/") && sniffed.startsWith("video/")) {
+    return label;
+  }
+  return sniffed;
 }
 
 /**
@@ -268,6 +359,55 @@ export const Route = createFileRoute("/api/upload")({
             }
           }
 
+          /* The bytes, not the label, decide what this file is. */
+          const verifiedMime = verifiedUploadMime(bytes, mime);
+          if (!verifiedMime) {
+            return json(
+              {
+                error: "invalid_image",
+                message: "محتوى الملف لا يطابق نوعه. أرسله بصيغة JPG أو PNG.",
+              },
+              { status: 415 },
+            );
+          }
+          mime = verifiedMime;
+
+          /*
+            Only types the shop stores and serves. Anything else got the
+            extension `.bin` and was stored with whatever content type it
+            claimed. (Images are judged after conversion, below.)
+          */
+          if (!mime.startsWith("image/") && !MIME_EXT[mime]) {
+            return json({ error: "unsupported_file_type" }, { status: 415 });
+          }
+          const role = user.isAdmin ? "admin" : "member";
+          if (mime.startsWith("image/") && bytes.length > MAX_IMAGE_BYTES[role]) {
+            return json(
+              { error: "file_too_large", message: "الصورة كبيرة جداً. أرسل صورة أصغر." },
+              { status: 413 },
+            );
+          }
+          if (isVideo(mime) && bytes.length > MAX_VIDEO_BYTES[role]) {
+            return json(
+              { error: "file_too_large", message: "المقطع كبير جداً. أرسل مقطعاً أقصر." },
+              { status: 413 },
+            );
+          }
+
+          const rawFolder = targetFolder.replace(/[^a-z0-9/_-]/gi, "");
+          const rootMatch =
+            /^(uploads|products|cartridges|covers|banners|cards|hardware|amiibo|accessories|bundles|used|giftcards|guides|wallets|chat|avatars|orders|support|receipts|documents|reviews|categories|music|audio|assets|pages)/i.exec(
+              rawFolder,
+            );
+          if (!rootMatch) {
+            return json({ error: "invalid_upload_folder" }, { status: 400 });
+          }
+
+          const root = rootMatch[1]!.toLowerCase();
+          if (!user.isAdmin && !MEMBER_UPLOAD_ROOTS.has(root)) {
+            return json({ error: "forbidden_upload_folder" }, { status: 403 });
+          }
+
           const isHighQuality =
             imageType === "3d-texture" ||
             imageType === "coverHiResImage" ||
@@ -289,17 +429,6 @@ export const Route = createFileRoute("/api/upload")({
               mime = "image/webp";
             }
           }
-
-          const rawFolder = targetFolder.replace(/[^a-z0-9/_-]/gi, "");
-          const rootMatch =
-            /^(uploads|products|cartridges|covers|banners|cards|hardware|amiibo|accessories|bundles|used|giftcards|guides|wallets|chat|avatars|orders|support|receipts|documents|reviews|categories|music|audio|assets|pages)/i.exec(
-              rawFolder,
-            );
-          if (!rootMatch) {
-            return json({ error: "invalid_upload_folder" }, { status: 400 });
-          }
-
-          const root = rootMatch[1]!.toLowerCase();
 
           /* Audio only as a chat voice note, and not an hour of it. */
           if (mime.startsWith("audio/")) {
