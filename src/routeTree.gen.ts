@@ -22,6 +22,7 @@ import { Route as ChatRouteImport } from './routes/chat'
 import { Route as Disc_tradeRouteImport } from './routes/disc_trade'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PolicyRouteImport } from './routes/policy'
 import { Route as ProblemRouteImport } from './routes/problem'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -50,6 +51,7 @@ import { Route as ApiGameRequestsRouteImport } from './routes/api/game-requests'
 import { Route as ApiGamesDbRouteImport } from './routes/api/games-db'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiImgRouteImport } from './routes/api/img'
+import { Route as ApiMyPurchasesRouteImport } from './routes/api/my-purchases'
 import { Route as ApiNotificationsRouteImport } from './routes/api/notifications'
 import { Route as ApiOrderReviewRouteImport } from './routes/api/order-review'
 import { Route as ApiOrdersRouteImport } from './routes/api/orders'
@@ -212,6 +214,11 @@ const GamesRoute = GamesRouteImport.update({
   path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PolicyRoute = PolicyRouteImport.update({
   id: '/policy',
   path: '/policy',
@@ -350,6 +357,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
 const ApiImgRoute = ApiImgRouteImport.update({
   id: '/api/img',
   path: '/api/img',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMyPurchasesRoute = ApiMyPurchasesRouteImport.update({
+  id: '/api/my-purchases',
+  path: '/api/my-purchases',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiNotificationsRoute = ApiNotificationsRouteImport.update({
@@ -865,6 +877,7 @@ export interface FileRoutesByFullPath {
   '/disc_trade': typeof Disc_tradeRoute
   '/faq': typeof FaqRoute
   '/games': typeof GamesRoute
+  '/library': typeof LibraryRoute
   '/policy': typeof PolicyRoute
   '/problem': typeof ProblemRoute
   '/profile': typeof ProfileRoute
@@ -892,6 +905,7 @@ export interface FileRoutesByFullPath {
   '/api/games-db': typeof ApiGamesDbRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/api/img': typeof ApiImgRoute
+  '/api/my-purchases': typeof ApiMyPurchasesRoute
   '/api/notifications': typeof ApiNotificationsRoute
   '/api/order-review': typeof ApiOrderReviewRoute
   '/api/orders': typeof ApiOrdersRoute
@@ -1004,6 +1018,7 @@ export interface FileRoutesByTo {
   '/disc_trade': typeof Disc_tradeRoute
   '/faq': typeof FaqRoute
   '/games': typeof GamesRoute
+  '/library': typeof LibraryRoute
   '/policy': typeof PolicyRoute
   '/problem': typeof ProblemRoute
   '/profile': typeof ProfileRoute
@@ -1031,6 +1046,7 @@ export interface FileRoutesByTo {
   '/api/games-db': typeof ApiGamesDbRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/api/img': typeof ApiImgRoute
+  '/api/my-purchases': typeof ApiMyPurchasesRoute
   '/api/notifications': typeof ApiNotificationsRoute
   '/api/order-review': typeof ApiOrderReviewRoute
   '/api/orders': typeof ApiOrdersRoute
@@ -1144,6 +1160,7 @@ export interface FileRoutesById {
   '/disc_trade': typeof Disc_tradeRoute
   '/faq': typeof FaqRoute
   '/games': typeof GamesRoute
+  '/library': typeof LibraryRoute
   '/policy': typeof PolicyRoute
   '/problem': typeof ProblemRoute
   '/profile': typeof ProfileRoute
@@ -1171,6 +1188,7 @@ export interface FileRoutesById {
   '/api/games-db': typeof ApiGamesDbRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/api/img': typeof ApiImgRoute
+  '/api/my-purchases': typeof ApiMyPurchasesRoute
   '/api/notifications': typeof ApiNotificationsRoute
   '/api/order-review': typeof ApiOrderReviewRoute
   '/api/orders': typeof ApiOrdersRoute
@@ -1285,6 +1303,7 @@ export interface FileRouteTypes {
     | '/disc_trade'
     | '/faq'
     | '/games'
+    | '/library'
     | '/policy'
     | '/problem'
     | '/profile'
@@ -1312,6 +1331,7 @@ export interface FileRouteTypes {
     | '/api/games-db'
     | '/api/health'
     | '/api/img'
+    | '/api/my-purchases'
     | '/api/notifications'
     | '/api/order-review'
     | '/api/orders'
@@ -1424,6 +1444,7 @@ export interface FileRouteTypes {
     | '/disc_trade'
     | '/faq'
     | '/games'
+    | '/library'
     | '/policy'
     | '/problem'
     | '/profile'
@@ -1451,6 +1472,7 @@ export interface FileRouteTypes {
     | '/api/games-db'
     | '/api/health'
     | '/api/img'
+    | '/api/my-purchases'
     | '/api/notifications'
     | '/api/order-review'
     | '/api/orders'
@@ -1563,6 +1585,7 @@ export interface FileRouteTypes {
     | '/disc_trade'
     | '/faq'
     | '/games'
+    | '/library'
     | '/policy'
     | '/problem'
     | '/profile'
@@ -1590,6 +1613,7 @@ export interface FileRouteTypes {
     | '/api/games-db'
     | '/api/health'
     | '/api/img'
+    | '/api/my-purchases'
     | '/api/notifications'
     | '/api/order-review'
     | '/api/orders'
@@ -1703,6 +1727,7 @@ export interface RootRouteChildren {
   Disc_tradeRoute: typeof Disc_tradeRoute
   FaqRoute: typeof FaqRoute
   GamesRoute: typeof GamesRoute
+  LibraryRoute: typeof LibraryRoute
   PolicyRoute: typeof PolicyRoute
   ProblemRoute: typeof ProblemRoute
   ProfileRoute: typeof ProfileRoute
@@ -1730,6 +1755,7 @@ export interface RootRouteChildren {
   ApiGamesDbRoute: typeof ApiGamesDbRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
   ApiImgRoute: typeof ApiImgRoute
+  ApiMyPurchasesRoute: typeof ApiMyPurchasesRoute
   ApiNotificationsRoute: typeof ApiNotificationsRoute
   ApiOrderReviewRoute: typeof ApiOrderReviewRoute
   ApiOrdersRoute: typeof ApiOrdersRoute
@@ -1907,6 +1933,13 @@ declare module '@tanstack/react-router' {
       path: '/games'
       fullPath: '/games'
       preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/policy': {
@@ -2103,6 +2136,13 @@ declare module '@tanstack/react-router' {
       path: '/api/img'
       fullPath: '/api/img'
       preLoaderRoute: typeof ApiImgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/my-purchases': {
+      id: '/api/my-purchases'
+      path: '/api/my-purchases'
+      fullPath: '/api/my-purchases'
+      preLoaderRoute: typeof ApiMyPurchasesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/notifications': {
@@ -2868,6 +2908,7 @@ const rootRouteChildren: RootRouteChildren = {
   Disc_tradeRoute: Disc_tradeRoute,
   FaqRoute: FaqRoute,
   GamesRoute: GamesRoute,
+  LibraryRoute: LibraryRoute,
   PolicyRoute: PolicyRoute,
   ProblemRoute: ProblemRoute,
   ProfileRoute: ProfileRoute,
@@ -2895,6 +2936,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGamesDbRoute: ApiGamesDbRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
   ApiImgRoute: ApiImgRoute,
+  ApiMyPurchasesRoute: ApiMyPurchasesRoute,
   ApiNotificationsRoute: ApiNotificationsRoute,
   ApiOrderReviewRoute: ApiOrderReviewRoute,
   ApiOrdersRoute: ApiOrdersRoute,

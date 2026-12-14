@@ -626,6 +626,18 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  /** «مشترياتي»: a page of the member's purchased items, newest first. */
+  myPurchases: (before?: string | null) =>
+    request<import("./purchases").PurchasesPage>(
+      `/api/my-purchases${before ? `?before=${encodeURIComponent(before)}` : ""}`,
+    ),
+  /** The account data handed over for one purchased line, for its owner. */
+  purchaseAccount: (orderId: string, itemId: string) =>
+    request<import("./purchases").PurchaseAccountResponse>("/api/my-purchases", {
+      method: "POST",
+      body: JSON.stringify({ action: "account", orderId, itemId }),
+    }),
+
   revealPassword: (orderId: string, itemId: string) =>
     request<{ password: string }>("/api/reveal-password", {
       method: "POST",

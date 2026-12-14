@@ -97,6 +97,12 @@ describe("no statement can outgrow D1's parameter limit", () => {
       // shelf (sports: six), sliced to MAX_GENRE_IDS (twelve) in the source.
       // Derived from the genres the table holds, not from what a visitor sends.
       "src/lib/games-db.sql.ts:ids": "sliced to a constant",
+      // «مشترياتي»: the orders on one page of a member's purchases, sliced to
+      // MAX_PURCHASE_PAGE (thirty), and the distinct products on that page,
+      // sliced to MAX_CATALOGUE_LOOKUPS (sixty), in the source.
+      "src/lib/purchases.server.ts:ids": "sliced to a constant",
+      "src/lib/purchases.server.ts:issueIds": "sliced to a constant",
+      "src/lib/purchases.server.ts:lookups": "sliced to a constant",
     };
 
     const unknown = found.filter((entry) => !(`${entry.file}:${entry.source}` in KNOWN));
