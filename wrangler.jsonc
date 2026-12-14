@@ -15,7 +15,9 @@
   //   bunx wrangler secret put OTPIQ_API_KEY       (WhatsApp codes)
   //   bunx wrangler secret put WASENDER_API_KEY    (other WhatsApp messages)
   //   bunx wrangler secret put OTP_HASH_SECRET
-  //   bunx wrangler secret put LOVABLE_API_KEY
+  //   bunx wrangler secret put ANTHROPIC_API_KEY   (support chat assistant, Claude;
+  //                                                 without it the scripted answers run)
+  //   bunx wrangler secret put GEMINI_API_KEY      (the store advisor only)
   //   bunx wrangler secret put GOOGLE_CLIENT_ID
   //   bunx wrangler secret put GOOGLE_CLIENT_SECRET
   //   bunx wrangler secret put APPLE_CLIENT_ID
@@ -147,6 +149,10 @@
     // only in the dashboard: a deploy replaces dashboard text variables with
     // this list, which would switch email off. The key stays a secret.
     "EMAIL_FROM": "بنانا ستور <no-reply@banan.to>",
+    // The support assistant's model (src/lib/support/claude.server.ts). The
+    // cheapest Claude; change it here, not in the dashboard, for the same
+    // reason as EMAIL_FROM. The key is the ANTHROPIC_API_KEY secret.
+    "ANTHROPIC_MODEL": "claude-haiku-5-5",
   },
 
   "triggers": {

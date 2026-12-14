@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /*
   The storage and the model are replaced: these tests are about what leaves
-  this code — to Gemini, into the knowledge base, into the assistant's context.
+  this code — to Claude, into the knowledge base, into the assistant's context.
 */
 const db = vi.hoisted(() => ({
   messages: [] as unknown[],
@@ -24,17 +24,30 @@ vi.mock("../db.server", () => ({
 }));
 vi.mock("../d1.server", () => ({ d1All: async () => [] }));
 
-const gemini = vi.hoisted(() => ({ calls: [] as Record<string, unknown>[], reply: "" }));
-vi.mock("@google/genai", () => ({
-  GoogleGenAI: class {
-    models = {
-      generateContent: async (request: Record<string, unknown>) => {
-        gemini.calls.push(request);
-        return { text: gemini.reply };
+const claude = vi.hoisted(() => ({ calls: [] as Record<string, unknown>[], reply: "" }));
+vi.mock("@anthropic-ai/sdk", () => {
+  class APIError extends Error {
+    status?: number;
+  }
+  class Anthropic {
+    static APIError = APIError;
+    static AuthenticationError = class extends APIError {};
+    static PermissionDeniedError = class extends APIError {};
+    static BadRequestError = class extends APIError {};
+    static NotFoundError = class extends APIError {};
+    messages = {
+      create: async (request: Record<string, unknown>) => {
+        claude.calls.push(request);
+        return {
+          stop_reason: "end_turn",
+          content: [{ type: "text", text: claude.reply }],
+          usage: { input_tokens: 1, output_tokens: 1 },
+        };
       },
     };
-  },
-}));
+  }
+  return { default: Anthropic };
+});
 
 import {
   mineAllResolvedThreads,
@@ -101,48 +114,62 @@ describe("a secret in a message is recognised", () => {
 describe("the AI model", () => {
   const saved = { ...process.env };
   beforeEach(() => {
-    gemini.calls.length = 0;
-    gemini.reply = JSON.stringify({ intent: "greeting", response: "أهلاً", needsHuman: false });
+    claude.calls.length = 0;
+    claude.reply = JSON.stringify({
+      intent: "greeting",
+      response: "أهلاً",
+      matchedProductIds: [],
+      articleId: null,
+      orderCode: null,
+      errorCode: null,
+      suggestions: [],
+      needsHuman: false,
+    });
   });
   afterEach(() => {
     process.env = { ...saved };
   });
 
   it("is not called with another provider's key", async () => {
-    delete process.env.GEMINI_API_KEY;
+    delete process.env.ANTHROPIC_API_KEY;
+    process.env.GEMINI_API_KEY = "gemini-key";
     process.env.LOVABLE_API_KEY = "lovable-key";
     expect(await understand("مرحبا", ctx(), [])).toBeUndefined();
-    expect(gemini.calls).toHaveLength(0);
+    expect(claude.calls).toHaveLength(0);
   });
 
   it("never receives a message carrying a secret", async () => {
-    process.env.GEMINI_API_KEY = "test-key";
+    process.env.ANTHROPIC_API_KEY = "test-key";
     expect(await understand("الباسورد مالتي Ahmed@2024", ctx(), [])).toBeUndefined();
-    expect(gemini.calls).toHaveLength(0);
+    expect(claude.calls).toHaveLength(0);
   });
 
-  it("gets a time limit, a token cap, the message once and no hard-coded shop facts", async () => {
-    process.env.GEMINI_API_KEY = "test-key";
+  it("gets a token cap, the message once and no hard-coded shop facts", async () => {
+    process.env.ANTHROPIC_API_KEY = "test-key";
     const hint = await understand("مرحبا", ctx(), [
       { role: "user", text: "رقم البطاقة 4111-1111-1111-1111" },
       { role: "assistant", text: "لا ترسل" },
       { role: "user", text: "مرحبا" },
     ]);
     expect(hint?.intent).toBe("greeting");
-    const call = gemini.calls[0] as { contents: string; config: Record<string, unknown> };
-    expect(call.config["abortSignal"]).toBeInstanceOf(AbortSignal);
-    expect(call.config["maxOutputTokens"]).toBeGreaterThan(0);
+    const call = claude.calls[0] as {
+      max_tokens: number;
+      system: { text: string }[];
+      messages: { content: { text: string }[] }[];
+    };
+    expect(call.max_tokens).toBeGreaterThan(0);
 
-    const payload = JSON.parse(call.contents) as { conversationHistory: { text: string }[] };
-    expect(payload.conversationHistory.map((item) => item.text)).toEqual([
-      "رقم البطاقة •••",
-      "لا ترسل",
-    ]);
-    expect(JSON.stringify(payload)).not.toContain("4111");
+    const turn = call.messages[0]!.content[0]!.text;
+    const customer = JSON.parse(turn.slice("CUSTOMER\n".length, turn.indexOf("\n\nMESSAGE\n"))) as {
+      conversation: { text: string }[];
+    };
+    expect(customer.conversation.map((item) => item.text)).toEqual(["رقم البطاقة •••", "لا ترسل"]);
+    expect(JSON.stringify(call)).not.toContain("4111");
 
-    const system = String(call.config["systemInstruction"]);
-    expect(system).not.toMatch(/24-48h|lifetime|ZainCash|AsiaPay|Visa/);
-    expect(system).toMatch(/NEVER ask for/);
+    // The shop's facts come from its settings, never from the instructions.
+    const instructions = call.system[0]!.text.split("\n\nSHOP FACTS\n\n")[0]!;
+    expect(instructions).not.toMatch(/24-48h|lifetime|ZainCash|AsiaPay|Visa/);
+    expect(instructions).toMatch(/never ask for/i);
   });
 
   it("history keeps earlier turns and drops only the repeated current message", () => {

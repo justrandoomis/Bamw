@@ -606,7 +606,7 @@ export function supportAnswer(
       cards,
       suggestions,
       escalate: Boolean(hint.needsHuman),
-      reason: "gemini_ai_generated_response",
+      reason: "ai_generated_response",
     });
   }
 

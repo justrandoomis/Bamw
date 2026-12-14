@@ -19,7 +19,7 @@
 - Database: Cloudflare D1
 - Storage: Cloudflare R2
 - Auth: Cookie-based auth implemented in the Worker
-- AI: Google Gemini API (direct)
+- AI: Claude API (`claude-haiku-5-5`) لمساعد الدعم في المحادثة — راجع [docs/support-assistant.md](./docs/support-assistant.md)؛ Google Gemini لمستشار المتجر فقط
 
 ## التطوير
 
