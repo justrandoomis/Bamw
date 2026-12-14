@@ -1369,7 +1369,7 @@ export async function completeDigitalOrderAndNext(input: {
     by: input.adminId,
     role: "ADMIN",
     note: "تم إكمال الطلب الرقمي بعد تسليم جميع العناصر",
-    message: `✅ تم تسليم وإكمال الطلب بنجاح بواسطة ${input.adminName || "الإدارة"}.`,
+    message: "✅ تم تسليم وإكمال الطلب بنجاح بواسطة فريق بنانا ستور.",
     now,
   });
   order = completed.order;
