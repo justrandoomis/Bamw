@@ -1,15 +1,5 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle,
-  Copy,
-  Download,
-  FileArchive,
-  Loader2,
-  Play,
-  Search,
-  X,
-} from "lucide-react";
+import { Download, Play, Search } from "lucide-react";
 import { toast } from "sonner";
 
 import { buildBatchGameImport, buildBatchSchemaImport } from "@/lib/gameImportForm";
@@ -31,6 +21,19 @@ import {
   type ZipEntry,
 } from "@/lib/zipReader";
 import { safeStringify } from "@/utils/safeJson";
+
+import {
+  Button,
+  Count,
+  Field,
+  Panel,
+  SelectInput,
+  Sheet,
+  StatRow,
+  StatTile,
+  formatCount,
+} from "./kit";
+import { FilePick, Notice, ProgressBar, Steps } from "./catalog/parts";
 
 /**
  * Batch import of products from a ZIP of template files.
@@ -330,39 +333,62 @@ export default function AdminZipImportModal({
   }, [entries, isRunning, onProductSaved, prepareOne]);
 
   const busy = isRunning || isChecking;
+  const finished = !isRunning && outcomes.length > 0;
+  const step = finished ? 3 : isRunning || prepared ? 2 : entries.length > 0 ? 1 : 0;
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4"
-      dir="rtl"
-    >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
-        <div className="flex items-center justify-between border-b border-border bg-muted/30 p-4">
-          <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-amber-100 p-2 dark:bg-amber-500/20">
-              <FileArchive className="h-5 w-5 text-amber-600" />
-            </div>
-            <div>
-              <h2 className="text-lg font-bold">استيراد مجموعة منتجات</h2>
-              <p className="text-[11px] text-muted-foreground">
-                ملف ZIP يحتوي ملفات TXT بقالب {target.label} — يُحفظ كل منتج مخفياً.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={busy}
-            className="rounded-full p-2 transition-colors hover:bg-muted disabled:opacity-40"
+    <Sheet
+      open
+      onOpenChange={(open) => {
+        if (!open && !busy) onClose();
+      }}
+      title="استيراد مجموعة منتجات"
+      description={`ملف ZIP فيه ملفات TXT بقالب ${target.label} — يُحفظ كل منتج مخفياً، ملفاً بعد ملف.`}
+      size="lg"
+      dismissible={!busy}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose} disabled={busy}>
+            إغلاق
+          </Button>
+          <Button
+            icon={Search}
+            loading={isChecking}
+            onClick={() => void dryRun()}
+            disabled={busy || entries.length === 0}
           >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+            فحص بدون حفظ
+          </Button>
+          <Button
+            variant="primary"
+            block
+            icon={Play}
+            loading={isRunning}
+            onClick={() => void runImport()}
+            disabled={busy || entries.length === 0}
+          >
+            بدء الاستيراد
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-5">
+        <Steps
+          current={step}
+          steps={[
+            { label: "الملف" },
+            { label: "الفحص" },
+            { label: "الاستيراد" },
+            { label: "النتيجة" },
+          ]}
+        />
 
-        <div className="flex-1 space-y-4 overflow-y-auto p-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="text-xs font-bold">القالب</label>
-            <select
+        <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto]">
+          <Field
+            label="القالب"
+            hint="يُختار من القسم الذي فتحت منه الاستيراد. غيّره إذا جُهّز الملف لقسم آخر."
+          >
+            <SelectInput
               value={schemaId}
               disabled={busy}
               onChange={(event) => {
@@ -370,7 +396,6 @@ export default function AdminZipImportModal({
                 setPrepared(null);
                 setOutcomes([]);
               }}
-              className="rounded-lg border border-border bg-background px-3 py-2 text-xs disabled:opacity-40"
             >
               <option value="">{NINTENDO.label}</option>
               {PRODUCT_SCHEMAS.map((schema) => (
@@ -378,199 +403,144 @@ export default function AdminZipImportModal({
                   {schema.label}
                 </option>
               ))}
-            </select>
-            <button
-              type="button"
-              onClick={() =>
-                void downloadTemplateFile(
-                  target.schema?.templateFile ?? "nintendo-switch-game-template.txt",
-                  target.schema,
-                )
-              }
-              className="rounded-lg border border-border px-3 py-2 text-xs font-bold transition-colors hover:bg-muted"
-            >
-              <Download className="inline h-3.5 w-3.5 ms-1" />
-              تحميل القالب
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <input
-              type="file"
-              accept=".zip,application/zip"
-              id="zip-import-file"
-              className="hidden"
-              disabled={busy}
-              onChange={(event) => void handleFile(event)}
-            />
-            <label
-              htmlFor="zip-import-file"
-              className={`cursor-pointer rounded-lg border border-border px-3 py-2 text-xs font-bold transition-colors hover:bg-muted ${busy ? "pointer-events-none opacity-40" : ""}`}
-            >
-              اختيار ملف ZIP
-            </label>
-            <span className="text-xs text-muted-foreground">{fileName || "لم يتم اختيار ملف"}</span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat label="ملفات TXT" value={entries.length} />
-            <Stat
-              label="التقدم"
-              value={entries.length ? `${current} / ${entries.length}` : "0 / 0"}
-            />
-            <Stat label="محفوظة" value={savedCount} tone="ok" />
-            <Stat label="فشلت" value={failures.length} tone={failures.length ? "bad" : undefined} />
-          </div>
-
-          {prepared && outcomes.length === 0 && (
-            <div className="rounded-xl border border-border bg-card p-3">
-              <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold">
-                <Search className="h-3.5 w-3.5" /> نتيجة الفحص — لم يُكتب أي شيء ({readyCount}{" "}
-                جاهزة، {prepFailures.length} فشلت)
-              </h3>
-              <div className="max-h-56 space-y-1 overflow-y-auto">
-                {prepared.map((item) =>
-                  item.state === "ready" ? (
-                    <div key={item.file} className="text-[11px]">
-                      <span className="font-bold">{item.title}</span>
-                      {typeof item.completeness === "number" && (
-                        <span className="text-muted-foreground">
-                          {" "}
-                          — اكتمال {Math.round(item.completeness)}%
-                        </span>
-                      )}
-                      {item.missingRequired.length > 0 && (
-                        <span className="text-[var(--brand-red-dark)]">
-                          {" "}
-                          — ينقص: {item.missingRequired.join("، ")}
-                        </span>
-                      )}
-                      {item.duplicateOf && (
-                        <span className="text-amber-600"> — مكرر مع {item.duplicateOf}</span>
-                      )}
-                    </div>
-                  ) : (
-                    <div key={item.file} className="text-[11px] text-red-600 dark:text-red-300">
-                      <span className="font-bold">{item.file}</span> — {item.reason}
-                    </div>
-                  ),
-                )}
-              </div>
-            </div>
-          )}
-
-          {duplicateCount > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-500/30 dark:bg-amber-500/10">
-              <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-amber-700 dark:text-amber-300">
-                <Copy className="h-3.5 w-3.5" /> مكررة ({duplicateCount})
-              </h3>
-              <div className="space-y-1">
-                {duplicates.map((item) => (
-                  <div key={item.file} className="text-[11px] text-amber-700 dark:text-amber-300">
-                    <span className="font-bold">{item.file}</span> — نفس الـslug ({item.slug})،
-                    حُفظت نسخة مخفية ومعلّمة كمكرر دون المساس بالمنتج القديم.
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {textureFailures.length > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-500/30 dark:bg-amber-500/10">
-              <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-amber-700 dark:text-amber-300">
-                <AlertTriangle className="h-3.5 w-3.5" /> {COVER_TEXTURE_FETCH_FAILED} (
-                {textureFailures.length})
-              </h3>
-              <p className="text-[11px] text-amber-700 dark:text-amber-300">
-                {textureFailures.join("، ")} — حُفظت المنتجات بدون صورة المجسم؛ أضفها يدوياً من محرر
-                المنتج.
-              </p>
-            </div>
-          )}
-
-          {failures.length > 0 && (
-            <div className="rounded-xl border border-red-100 bg-red-50 p-3 dark:border-red-500/30 dark:bg-red-500/10">
-              <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-red-700 dark:text-red-300">
-                <AlertTriangle className="h-3.5 w-3.5" /> ملفات فشلت ({failures.length})
-              </h3>
-              <div className="space-y-1">
-                {failures.map((item) => (
-                  <div key={item.file} className="text-[11px] text-red-600 dark:text-red-300">
-                    <span className="font-bold">{item.file}</span> — {item.reason}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!isRunning && outcomes.length > 0 && failures.length === 0 && (
-            <div className="flex items-center gap-2 rounded-xl border border-green-100 bg-green-50 p-3 text-[12px] font-bold text-green-700 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-300">
-              <CheckCircle className="h-4 w-4" /> تم استيراد كل الملفات بنجاح.
-            </div>
-          )}
+            </SelectInput>
+          </Field>
+          <Button
+            icon={Download}
+            className="sm:mb-[26px]"
+            onClick={() =>
+              void downloadTemplateFile(
+                target.schema?.templateFile ?? "nintendo-switch-game-template.txt",
+                target.schema,
+              )
+            }
+          >
+            تحميل القالب
+          </Button>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border bg-muted/30 px-6 py-4">
-          <span className="text-[11px] text-muted-foreground">
-            يتم الاستيراد ملفاً بعد ملف بالتتابع.
-          </span>
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={busy}
-              className="rounded-xl px-6 py-2 text-sm font-bold transition-colors hover:bg-muted disabled:opacity-40"
-            >
-              إغلاق
-            </button>
-            <button
-              type="button"
-              onClick={() => void dryRun()}
-              disabled={busy || entries.length === 0}
-              className="flex items-center gap-2 rounded-xl border border-border px-6 py-2 text-sm font-bold transition-colors hover:bg-muted disabled:opacity-40"
-            >
-              {isChecking ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Search className="h-4 w-4" />
+        <FilePick
+          id="zip-import-file"
+          accept=".zip,application/zip"
+          disabled={busy}
+          fileName={fileName}
+          prompt="اختيار ملف ZIP"
+          hint={
+            fileName ? `${formatCount(entries.length)} ملف TXT داخل الأرشيف` : "لم يتم اختيار ملف"
+          }
+          onFile={(_file, event) => void handleFile(event)}
+        />
+
+        {isRunning || outcomes.length > 0 ? (
+          <>
+            <ProgressBar
+              value={current}
+              total={entries.length}
+              label={`${isRunning ? "جارٍ الاستيراد" : "انتهى"} — ${formatCount(current)} من ${formatCount(entries.length)}`}
+            />
+            <StatRow columns={3}>
+              <StatTile label="محفوظة" value={<Count value={savedCount} />} tone="success" />
+              <StatTile label="مكررة" value={<Count value={duplicateCount} />} />
+              <StatTile
+                label="فشلت"
+                value={<Count value={failures.length} />}
+                tone={failures.length ? "danger" : undefined}
+              />
+            </StatRow>
+          </>
+        ) : null}
+
+        {prepared && outcomes.length === 0 ? (
+          <Panel
+            title="نتيجة الفحص — لم يُكتب أي شيء"
+            description={`${formatCount(readyCount)} جاهزة، ${formatCount(prepFailures.length)} فشلت`}
+            flush
+          >
+            <ul className="max-h-64 divide-y divide-border overflow-y-auto">
+              {prepared.map((item) =>
+                item.state === "ready" ? (
+                  <li key={item.file} className="px-4 py-2.5 text-[13px]">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 truncate font-bold" dir="auto">
+                        {item.title}
+                      </span>
+                      {typeof item.completeness === "number" ? (
+                        <span className="adm-num shrink-0 text-[12px] text-muted-foreground">
+                          اكتمال {Math.round(item.completeness)}%
+                        </span>
+                      ) : null}
+                    </span>
+                    {item.missingRequired.length > 0 ? (
+                      <span className="block text-[12px] text-[var(--adm-danger-ink)]">
+                        ينقص: {item.missingRequired.join("، ")}
+                      </span>
+                    ) : null}
+                    {item.duplicateOf ? (
+                      <span className="block text-[12px] text-[var(--adm-warning-ink)]">
+                        مكرر مع <span dir="auto">{item.duplicateOf}</span>
+                      </span>
+                    ) : null}
+                  </li>
+                ) : (
+                  <li key={item.file} className="px-4 py-2.5 text-[13px]">
+                    <span className="block truncate font-bold" dir="auto">
+                      {item.file}
+                    </span>
+                    <span className="block text-[12px] text-[var(--adm-danger-ink)]">
+                      {item.reason}
+                    </span>
+                  </li>
+                ),
               )}
-              فحص بدون حفظ
-            </button>
-            <button
-              type="button"
-              onClick={() => void runImport()}
-              disabled={busy || entries.length === 0}
-              className="flex items-center gap-2 rounded-xl bg-[var(--admin-ink)] px-8 py-2 text-sm font-bold text-white transition-all hover:bg-black disabled:opacity-50"
-            >
-              {isRunning ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Play className="h-4 w-4" />
-              )}
-              بدء الاستيراد
-            </button>
-          </div>
-        </div>
+            </ul>
+          </Panel>
+        ) : null}
+
+        {duplicateCount > 0 ? (
+          <Notice tone="warning" title={`مكررة (${formatCount(duplicateCount)})`}>
+            <ul className="space-y-1">
+              {duplicates.map((item) => (
+                <li key={item.file}>
+                  <span className="font-bold" dir="auto">
+                    {item.file}
+                  </span>{" "}
+                  — نفس الـslug ({item.slug})، حُفظت نسخة مخفية ومعلّمة كمكرر دون المساس بالمنتج
+                  القديم.
+                </li>
+              ))}
+            </ul>
+          </Notice>
+        ) : null}
+
+        {textureFailures.length > 0 ? (
+          <Notice
+            tone="warning"
+            title={`${COVER_TEXTURE_FETCH_FAILED} (${formatCount(textureFailures.length)})`}
+          >
+            {textureFailures.join("، ")} — حُفظت المنتجات بدون صورة المجسم؛ أضفها يدوياً من محرر
+            المنتج.
+          </Notice>
+        ) : null}
+
+        {failures.length > 0 ? (
+          <Notice tone="danger" title={`ملفات فشلت (${formatCount(failures.length)})`}>
+            <ul className="space-y-1">
+              {failures.map((item) => (
+                <li key={item.file} className="[overflow-wrap:anywhere]">
+                  <span className="font-bold" dir="auto">
+                    {item.file}
+                  </span>{" "}
+                  — {item.reason}
+                </li>
+              ))}
+            </ul>
+          </Notice>
+        ) : null}
+
+        {finished && failures.length === 0 ? (
+          <Notice tone="success">تم استيراد كل الملفات بنجاح.</Notice>
+        ) : null}
       </div>
-    </div>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: number | string;
-  tone?: "ok" | "bad";
-}) {
-  const color =
-    tone === "ok" ? "text-green-600" : tone === "bad" ? "text-[var(--brand-red-dark)]" : "";
-  return (
-    <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
-      <div className="mb-1 text-[10px] font-bold uppercase text-muted-foreground">{label}</div>
-      <div className={`text-lg font-bold ${color}`}>{value}</div>
-    </div>
+    </Sheet>
   );
 }
