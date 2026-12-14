@@ -36,6 +36,7 @@ import { safeStringify } from "../utils/safeJson";
 import { lazyWithRetry } from "@/lib/lazyRetry";
 import { DbErrorBanner } from "./admin/sections/DbErrorBanner";
 import type { NewGameRequest, ProblemSolution } from "./admin/sections/types";
+import { pushAdminUrl, useAdminPopState } from "./admin/kit/useBackToClose";
 
 /*
   Every screen that used to be written inline in this file lives in
@@ -103,6 +104,8 @@ const ADMIN_PAGE_SIZE = 50;
 export default function AdminDashboard() {
   const [activeSidebar, setActiveSidebar] = useState("dashboard");
   const [selectedChatThreadId, setSelectedChatThreadId] = useState<string | null>(null);
+  /** The order a chat asked to open («فتح الطلب»), handed to the orders screen. */
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const navigate = useNavigate();
 
   // Read URL query parameters on mount
@@ -122,21 +125,36 @@ export default function AdminDashboard() {
 
   /*
     The section is in the address, so a refresh, a bookmark or a link pasted
-    to another admin opens the same screen. Replaced rather than pushed: the
-    router owns the history stack, and this only keeps the address honest.
+    to another admin opens the same screen. Moving to another screen pushes a
+    history entry (the phone's back button returns to the previous screen
+    instead of leaving the admin); a change within the same screen replaces.
   */
   const openSection = React.useCallback((tab: string) => {
     setActiveSidebar(tab);
+    if (tab !== "orders") setSelectedOrderId(null);
     if (typeof window === "undefined") return;
+    const tabNow = new URLSearchParams(window.location.search).get("tab") || "dashboard";
     const url = new URL(window.location.href);
     if (tab === "dashboard") url.searchParams.delete("tab");
     else url.searchParams.set("tab", tab);
     if (tab !== "messages") url.searchParams.delete("thread");
+    // `new=1` belongs to the screen the «إضافة» menu opened, not to the next one.
+    url.searchParams.delete("new");
     if (url.href !== window.location.href) {
-      window.history.replaceState(window.history.state, "", url);
+      if (tabNow !== tab) pushAdminUrl(url);
+      else window.history.replaceState(window.history.state, "", url);
     }
     document.getElementById("admin-main")?.scrollTo({ top: 0 });
   }, []);
+
+  /* «Back» to an earlier admin screen: the address says which. */
+  useAdminPopState(() => {
+    const params = new URLSearchParams(window.location.search);
+    setActiveSidebar(params.get("tab") || "dashboard");
+    const thread = params.get("thread");
+    if (thread) setSelectedChatThreadId(thread);
+    document.getElementById("admin-main")?.scrollTo({ top: 0 });
+  });
 
   const [isLoaded, setIsLoaded] = useState(false);
   const [productLoadStatus, setProductLoadStatus] = useState<
@@ -754,14 +772,16 @@ export default function AdminDashboard() {
         return (
           <AdminInboxView
             initialThreadId={selectedChatThreadId}
-            onNavigateToOrder={() => {
+            onNavigateToOrder={(orderId) => {
               openSection("orders");
+              setSelectedOrderId(orderId || null);
             }}
           />
         );
       case "orders":
         return (
           <OrdersManagerView
+            initialOrderId={selectedOrderId}
             onNavigateToChat={(threadId) => {
               setSelectedChatThreadId(threadId);
               openSection("messages");

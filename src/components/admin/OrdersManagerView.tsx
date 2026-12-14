@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   ShoppingBag,
@@ -30,6 +30,8 @@ import { Order, OrderStatus, PaymentStatus } from "@/lib/types";
 
 interface OrdersManagerViewProps {
   onNavigateToChat?: (threadId: string) => void;
+  /** Open this order's details once the list has it (a chat's «فتح الطلب»). Id or code. */
+  initialOrderId?: string | null;
 }
 
 const statusLabels: Record<OrderStatus, { label: string; color: string; icon: any }> = {
@@ -92,7 +94,10 @@ function getAutoDeleteNotice(order: Order): string | null {
   }
 }
 
-export function OrdersManagerView({ onNavigateToChat }: OrdersManagerViewProps) {
+export function OrdersManagerView({
+  onNavigateToChat,
+  initialOrderId = null,
+}: OrdersManagerViewProps) {
   const queryClient = useQueryClient();
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>("all");
   const [selectedPaymentFilter, setSelectedPaymentFilter] = useState<string>("all");
@@ -117,6 +122,18 @@ export function OrdersManagerView({ onNavigateToChat }: OrdersManagerViewProps) 
   });
 
   const orders = data?.orders || [];
+
+  /* Opens the order a chat pointed at, once, as soon as the list holds it. */
+  const openedInitial = useRef<string | null>(null);
+  useEffect(() => {
+    if (!initialOrderId || openedInitial.current === initialOrderId) return;
+    const match = (data?.orders || []).find(
+      (order) => order.id === initialOrderId || order.code === initialOrderId,
+    );
+    if (!match) return;
+    openedInitial.current = initialOrderId;
+    setSelectedOrder(match);
+  }, [initialOrderId, data?.orders]);
 
   // Update order status mutation
   const updateStatusMutation = useMutation({
