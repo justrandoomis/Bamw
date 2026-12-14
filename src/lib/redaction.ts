@@ -1,5 +1,38 @@
 /**
- * Remove internal assistant reasoning/memory before returning a chat message.
+ * The one name a member sees on every reply from the shop.
+ *
+ * Staff replies are stored with the real staff name (`senderName`: the
+ * admin's account name, or their Telegram first name), so the inbox still
+ * shows who answered. A member is never shown that name: every member copy
+ * of a staff message goes through `redactSenderForMember`, which puts the
+ * team's name in its place — whichever writer stored it (the inbox, the
+ * delivery tools, Telegram, a reminder). The assistant keeps «الدعم الآلي».
+ */
+export const STAFF_TEAM_NAME = "فريق بنانا ستور";
+
+/**
+ * A row that names who wrote or is doing something — a message, a search
+ * hit, a typing indicator — as a member may see it: a staff author becomes
+ * the team. Returns the same object when nothing changes.
+ */
+export function redactSenderForMember<
+  T extends { senderRole?: string | undefined; senderName?: string | undefined },
+>(row: T): T {
+  if (row?.senderRole !== "admin" || row.senderName === STAFF_TEAM_NAME) return row;
+  return { ...row, senderName: STAFF_TEAM_NAME };
+}
+
+/** The typing indicator's row: `userName` is the name it shows. */
+export function redactTyperForMember<
+  T extends { senderRole?: string | undefined; userName?: string | undefined },
+>(typer: T): T {
+  if (typer?.senderRole !== "admin" || typer.userName === STAFF_TEAM_NAME) return typer;
+  return { ...typer, userName: STAFF_TEAM_NAME };
+}
+
+/**
+ * A chat message as a member may receive it: no assistant reasoning or
+ * memory (`body.support`), and a staff author shown as the team.
  *
  * Fails closed on a body that is not an object. A corrupt stored document used
  * to arrive here with `body === undefined`, and `"support" in undefined` throws
@@ -7,15 +40,25 @@
  * conversation while staff, who skip redaction, saw nothing wrong. Returning an
  * empty body is both crash-proof and the safe direction: an unrecognisable
  * shape cannot be proven free of internal fields, so none of it is forwarded.
+ *
+ * Returns the very same object when there is nothing to remove, which is how
+ * the realtime broadcast knows a member copy is not needed.
  */
-export function redactMessageForMember<T extends { body: Record<string, unknown> }>(message: T): T {
-  const body = message?.body;
+export function redactMessageForMember<
+  T extends {
+    body: Record<string, unknown>;
+    senderRole?: string | undefined;
+    senderName?: string | undefined;
+  },
+>(message: T): T {
+  const named = redactSenderForMember(message);
+  const body = named?.body;
   if (!body || typeof body !== "object") {
-    return { ...message, body: {} as Record<string, unknown> };
+    return { ...named, body: {} as Record<string, unknown> };
   }
-  if (!("support" in body)) return message;
+  if (!("support" in body)) return named;
   const { support: _support, ...rest } = body;
-  return { ...message, body: rest };
+  return { ...named, body: rest };
 }
 
 /** Remove staff identity and private notes from an order status audit row. */

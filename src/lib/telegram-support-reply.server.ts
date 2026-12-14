@@ -293,6 +293,10 @@ async function deliverClaimedReply(
       */
       ...(imageUrl ? { imageUrl } : {}),
     },
+    /*
+      Who answered, for the inbox. The member never sees it: every member
+      copy shows «فريق بنانا ستور» instead (`redactSenderForMember`).
+    */
     senderName: text(msg?.from?.first_name) || "الإدارة",
   });
 

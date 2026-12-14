@@ -37,6 +37,7 @@ import { findUserById, getThread } from "./db.server";
 import { supportReplyEmail } from "./member-reply-email";
 import { memberMessagePreview } from "./memberMessagePreview";
 import { enqueueNotification } from "./notification-outbox.server";
+import { STAFF_TEAM_NAME } from "./redaction";
 import { allowsNotification, type NotificationChannel } from "./notification-preferences";
 import { pushToMember, webPushConfigured } from "./push-subscriptions.server";
 import { joinShared, SCHEMA_WAIT_MS, trackShared } from "./shared-wait.server";
@@ -317,12 +318,13 @@ async function deliverTelegram(notice: ReplyNotice): Promise<void> {
   const chatId = await getUserTelegramChatId(notice.userId);
   if (!chatId) return;
   /*
-    The text and the button `appendMessage` sent before this moved here,
-    unchanged: one message, with a way back into the conversation.
+    The text and the button `appendMessage` sent before this moved here:
+    one message, with a way back into the conversation. It is from the team,
+    never from the staff member who wrote the reply.
   */
   const result = await sendTelegramMessage(
     chatId,
-    `💬 <b>رسالة جديدة من الدعم</b>\n\nفي محادثة: ${escapeHtml(notice.subject)}\n\n${escapeHtml(notice.preview)}`,
+    `💬 <b>رسالة جديدة من ${STAFF_TEAM_NAME}</b>\n\nفي محادثة: ${escapeHtml(notice.subject)}\n\n${escapeHtml(notice.preview)}`,
     {
       parse_mode: "HTML",
       reply_markup: {
@@ -366,7 +368,7 @@ async function deliverBrowser(notice: ReplyNotice): Promise<void> {
   const tally = await pushToMember(
     notice.userId,
     {
-      title: "رد جديد من الدعم",
+      title: `رد جديد من ${STAFF_TEAM_NAME}`,
       body: notice.preview,
       tag: `chat-${notice.threadId}`,
       url: chatPathFor(notice),

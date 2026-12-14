@@ -50,7 +50,12 @@ import type {
 } from "@/lib/types";
 import { randomId } from "@/lib/crypto.server";
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
-import { redactMessageForMember } from "@/lib/redaction";
+import {
+  redactMessageForMember,
+  redactSenderForMember,
+  redactTyperForMember,
+  STAFF_TEAM_NAME,
+} from "@/lib/redaction";
 import { canAccessThread } from "@/lib/thread-access";
 import {
   isConversationVoiceUrl,
@@ -394,7 +399,10 @@ export const Route = createFileRoute("/api/chat")({
             const q = url.searchParams.get("q") || "";
             try {
               const results = await searchMessagesInThread(thread.id, q, 30);
-              return json({ results });
+              // A member's search shows staff hits as the team, like the messages.
+              return json({
+                results: user.isAdmin ? results : results.map(redactSenderForMember),
+              });
             } catch (sErr) {
               console.error(
                 `[chat:GET:search_failed] conversation_id=${thread.id} user_id=${user.id}`,
@@ -515,9 +523,9 @@ export const Route = createFileRoute("/api/chat")({
 
           let typers: any[] = [];
           try {
-            typers = (await chatRealtime.getActiveTypers(thread.id)).filter(
-              (t) => t.userId !== user.id,
-            );
+            typers = (await chatRealtime.getActiveTypers(thread.id))
+              .filter((t) => t.userId !== user.id)
+              .map((t) => (user.isAdmin ? t : redactTyperForMember(t)));
           } catch (typerErr) {
             console.warn("[chat:GET:typers_failed]", typerErr);
           }
@@ -638,7 +646,12 @@ export const Route = createFileRoute("/api/chat")({
             }
             await chatRealtime.setTyping(
               data.threadId,
-              { id: user.id, name: user.name, role: user.isAdmin ? "admin" : "user" },
+              {
+                id: user.id,
+                // The typing event goes to the member as it is: staff type as the team.
+                name: user.isAdmin ? STAFF_TEAM_NAME : user.name,
+                role: user.isAdmin ? "admin" : "user",
+              },
               Boolean(data.isTyping),
             );
             return json({ success: true });
@@ -677,7 +690,9 @@ export const Route = createFileRoute("/api/chat")({
               return json({ error: "not_found" }, { status: 404 });
             }
             const results = await searchMessagesInThread(data.threadId, data.q, 30);
-            return json({ results });
+            return json({
+              results: user.isAdmin ? results : results.map(redactSenderForMember),
+            });
           }
 
           // Mark thread as read
@@ -1038,7 +1053,11 @@ export const Route = createFileRoute("/api/chat")({
               });
             }
 
-            return json({ thread: created, messages: await getRecentMessages(created.id, 20) });
+            const opened = await getRecentMessages(created.id, 20);
+            return json({
+              thread: created,
+              messages: user.isAdmin ? opened : opened.map(redactMessageForMember),
+            });
           }
 
           const thread = data.threadId ? await getThread(data.threadId) : undefined;
@@ -1167,7 +1186,12 @@ export const Route = createFileRoute("/api/chat")({
           // Reset user typing on send
           await chatRealtime.setTyping(
             current.id,
-            { id: user.id, name: user.name, role: user.isAdmin ? "admin" : "user" },
+            {
+              id: user.id,
+              // The typing event goes to the member as it is: staff type as the team.
+              name: user.isAdmin ? STAFF_TEAM_NAME : user.name,
+              role: user.isAdmin ? "admin" : "user",
+            },
             false,
           );
 

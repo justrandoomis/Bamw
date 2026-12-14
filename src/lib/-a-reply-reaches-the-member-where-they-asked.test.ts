@@ -167,12 +167,16 @@ describe("the dispatcher", () => {
 
     const [chatId, text, options] = sendTelegramMessage.mock.calls[0]!;
     expect(chatId).toBe("5551");
-    expect(text).toContain("رسالة جديدة من الدعم");
+    expect(text).toContain("رسالة جديدة من فريق بنانا ستور");
     expect(text).toContain("&lt;مستعجل>"); // the customer-chosen subject is escaped
     expect(JSON.stringify(options)).toContain("chat_thr_1");
 
     const [, push] = pushToMember.mock.calls[0]!;
-    expect(push).toMatchObject({ title: "رد جديد من الدعم", tag: "chat-thr_1", url: "/chat" });
+    expect(push).toMatchObject({
+      title: "رد جديد من فريق بنانا ستور",
+      tag: "chat-thr_1",
+      url: "/chat",
+    });
   });
 
   it("sends nothing when support replies are switched off", async () => {
@@ -348,5 +352,26 @@ describe("appendMessage", () => {
     expect(block).toContain("catch (notifyErr)");
     // The Telegram send is the dispatcher's now; the old inline copy is gone.
     expect(block).not.toContain("sendTelegramMessage(");
+  });
+});
+
+describe("who the reply is from", () => {
+  it("is the team on every channel, never the staff member who wrote it", async () => {
+    const staffName = "سارة الموظفة";
+    const message = {
+      ...reply({ text: "حسابك جاهز" }),
+      senderRole: "admin",
+      senderName: staffName,
+    };
+    await notify.notifyMemberOfReply({ ...thread, id: "thr_staff_name" }, message);
+
+    const [, text] = sendTelegramMessage.mock.calls[0]! as [string, string];
+    const [, push] = pushToMember.mock.calls[0]! as [string, Record<string, string>];
+    const [sent] = sendEmail.mock.calls[0]! as [Record<string, string>];
+    expect(text).toContain("فريق بنانا ستور");
+    expect(push["title"]).toContain("فريق بنانا ستور");
+    for (const out of [text, JSON.stringify(push), JSON.stringify(sent)]) {
+      expect(out).not.toContain(staffName);
+    }
   });
 });
