@@ -9,7 +9,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { m } from "motion/react";
 import { FileText, MapPin, Plus, Search, Send, ShoppingBag, Wallet, X } from "lucide-react";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { useCurrency } from "@/context/CurrencyContext";
@@ -18,7 +18,14 @@ import { tr } from "@/i18n";
 import { walletApi } from "@/lib/api";
 import { cdnImage } from "@/lib/img";
 import { lazyWithRetry } from "@/lib/lazyRetry";
-import { buildProductIndex, searchProducts } from "@/lib/search/products";
+/*
+  The search engine is loaded on demand, the way the header loads it: a static
+  import here made the bundler move it (and its name tables) into the chunk
+  every page loads, adding ~12 KB gzip to the whole shop for a sheet few open.
+*/
+type SearchEngine = typeof import("@/lib/search/products");
+let searchEngine: Promise<SearchEngine> | undefined;
+const loadSearchEngine = () => (searchEngine ??= import("@/lib/search/products"));
 import type { Address, Order, Product } from "@/lib/types";
 
 /*
@@ -130,9 +137,20 @@ export function ProductSelectionView({
     Arabic name is in `titleAr`. Same engine as the storefront's search now,
     which is where the folding, the typo tolerance and the Arabic live.
   */
+  const [engine, setEngine] = useState<SearchEngine | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void loadSearchEngine().then((loaded) => {
+      if (alive) setEngine(loaded);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const productIndex = useMemo(
-    () => buildProductIndex(products as unknown as Record<string, unknown>[]),
-    [products],
+    () =>
+      engine ? engine.buildProductIndex(products as unknown as Record<string, unknown>[]) : null,
+    [engine, products],
   );
 
   const getProducts = () => {
@@ -140,9 +158,21 @@ export function ProductSelectionView({
       // An empty box browses, as it did before: the tab is a list first and a
       // search second.
       if (!searchQuery.trim()) return products.slice(0, 30);
-      return searchProducts(productIndex, searchQuery, { limit: 30 }).map(
-        (row) => row.product as unknown as Product,
-      );
+      // Until the engine arrives (a moment after the sheet opens) the box
+      // filters by plain text so typing is never ignored.
+      if (!engine || !productIndex) {
+        const q = searchQuery.trim().toLowerCase();
+        return products
+          .filter((product) =>
+            [product.title, (product as { titleEn?: string }).titleEn]
+              .filter(Boolean)
+              .some((t) => String(t).toLowerCase().includes(q)),
+          )
+          .slice(0, 30);
+      }
+      return engine
+        .searchProducts(productIndex, searchQuery, { limit: 30 })
+        .map((row) => row.product as unknown as Product);
     }
     if (tab === "fav")
       return products.filter((product) =>

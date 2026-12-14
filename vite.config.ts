@@ -119,6 +119,19 @@ export default defineConfig({
                   test: /node_modules[\\/]lucide-react[\\/]/,
                   priority: 2,
                 },
+                /*
+                  The pop-up positioning code (Radix popper + floating-ui) on
+                  its own as well. On 2026-12-15 the merge below packed it with
+                  src/lib/bundles.ts, which the price helpers every page loads
+                  import, so ~12 KB gzip of pop-up code reached every page.
+                  These packages import only React and each other, so like the
+                  icons their chunk can never sit in a circle of ours.
+                */
+                {
+                  name: "shared-popper",
+                  test: /node_modules[\\/](@floating-ui|@radix-ui[\\/]react-(popper|collection|use-size|direction))[\\/]/,
+                  priority: 2,
+                },
                 {
                   name: "shared",
                   minShareCount: 2,
