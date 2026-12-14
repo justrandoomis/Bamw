@@ -2,23 +2,35 @@
  * Knowledge-base editor — the articles the automated support engine answers
  * from. Stored in `settings.kbArticles` and merged on top of the built-in set
  * (an admin article with the same error code always wins).
+ *
+ * Not mounted by any admin screen at the moment: the support page's
+ * problems are edited in «صفحة الدعم» (services/editors/SupportEditor).
  */
 
-import { useEffect, useState } from "react";
-import {
-  Plus,
-  Save,
-  Trash2,
-  Sparkles,
-  Wrench,
-  BrainCircuit,
-  CheckCircle2,
-  RefreshCw,
-} from "lucide-react";
+import { BrainCircuit, FileUp, Plus, Wrench } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import ServiceImportModal from "./services/ServiceImportModal";
-import { ImageUploadField } from "./ImageUploadField";
+
 import type { ServiceParseResult, TroubleshootingItem } from "@/lib/servicesImport";
+
+import { ImageUploadField } from "./ImageUploadField";
+import {
+  AdminPage,
+  Button,
+  DataList,
+  EmptyState,
+  Field,
+  SaveBar,
+  Sheet,
+  StatusBadge,
+  TextArea,
+  TextInput,
+  Toolbar,
+  useConfirm,
+} from "./kit";
+import { ItemSheetFooter } from "./services/editors/editorParts";
+import { firstLine } from "./services/editors/editorText";
+import ServiceImportModal from "./services/ServiceImportModal";
 
 type KbRow = {
   id: string;
@@ -43,28 +55,35 @@ const emptyRow = (): KbRow => ({
   source: "manual",
 });
 
-const field =
-  "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-[var(--brand-red)]";
-
 export default function KbEditor() {
   const [rows, setRows] = useState<KbRow[]>([]);
+  const [baseline, setBaseline] = useState("[]");
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [isMining, setIsMining] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
+  const [search, setSearch] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const { confirm, dialog } = useConfirm();
 
   useEffect(() => {
     fetch("/api/data")
       .then((res) => res.json())
       .then((data) => {
         const list = (data?.settings?.kbArticles ?? []) as Partial<KbRow>[];
-        setRows(list.map((row) => ({ ...emptyRow(), ...row })));
+        const loaded = list.map((row) => ({ ...emptyRow(), ...row }));
+        setRows(loaded);
+        setBaseline(JSON.stringify(loaded));
       })
-      .catch(console.error);
+      .catch(console.error)
+      .finally(() => setLoading(false));
   }, []);
 
-  const update = (index: number, patch: Partial<KbRow>) =>
-    setRows((current) => current.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  const dirty = JSON.stringify(rows) !== baseline;
+
+  const update = (id: string, patch: Partial<KbRow>) =>
+    setRows((current) => current.map((row) => (row.id === id ? { ...row, ...patch } : row)));
 
   const handleImportResult = (result: ServiceParseResult<TroubleshootingItem[]>) => {
     if (result.data && Array.isArray(result.data)) {
@@ -79,7 +98,6 @@ export default function KbEditor() {
         source: "imported",
       }));
       setRows((current) => [...current, ...converted]);
-      toast.success(`تم استيراد ${converted.length} حلول بنجاح`);
     }
   };
 
@@ -92,15 +110,15 @@ export default function KbEditor() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.articles) {
+        // The server stored them already: this is the saved state now.
         setRows(data.articles);
-        toast.success(
-          `تم استخراج ${data.minedCount || 0} حل جديد من ردود المشرفين المعتمدة وتحديث القاعدة!`,
-        );
+        setBaseline(JSON.stringify(data.articles));
+        toast.success(`أُضيف ${data.minedCount || 0} حل من ردود المشرفين`);
       } else {
-        toast.error(data.error || "تعذر استخراج المعرفة من المحادثات حالياً");
+        toast.error(data.error || "تعذّر التعلم من المحادثات الآن");
       }
-    } catch (err: any) {
-      toast.error("خطأ أثناء استخراج المعرفة");
+    } catch {
+      toast.error("تعذّر التعلم من المحادثات. حاول مرة أخرى.");
     } finally {
       setIsMining(false);
     }
@@ -108,6 +126,7 @@ export default function KbEditor() {
 
   const save = async () => {
     setSaving(true);
+    setSaveError(null);
     try {
       const res = await fetch("/api/data", {
         method: "POST",
@@ -117,144 +136,199 @@ export default function KbEditor() {
         }),
       });
       if (res.ok) {
-        setSaved(true);
-        toast.success("تم حفظ قاعدة المعرفة بنجاح");
-        setTimeout(() => setSaved(false), 2500);
+        const kept = rows.filter((row) => row.title.trim());
+        setRows(kept);
+        setBaseline(JSON.stringify(kept));
+        toast.success("تم الحفظ");
       } else {
-        toast.error("فشل حفظ التعديلات");
+        setSaveError("تعذّر الحفظ. حاول مرة أخرى.");
       }
     } catch {
-      toast.error("خطأ أثناء الاتصال بالخادم");
+      setSaveError("تعذّر الاتصال بالخادم. حاول مرة أخرى.");
     } finally {
       setSaving(false);
     }
   };
 
+  const addRow = () => {
+    const row = emptyRow();
+    setRows((current) => [...current, row]);
+    setOpenId(row.id);
+  };
+
+  const visible = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return rows;
+    return rows.filter((row) =>
+      `${row.title} ${row.match} ${row.errorCodes}`.toLowerCase().includes(term),
+    );
+  }, [rows, search]);
+
+  const open = rows.find((row) => row.id === openId) ?? null;
+
+  const deleteOpen = async () => {
+    if (!open) return;
+    const ok = await confirm({
+      title: `حذف «${open.title || "مشكلة بلا عنوان"}»؟`,
+      description: "لن يقترحها المساعد بعد الحفظ.",
+      confirmLabel: "حذف المشكلة",
+    });
+    if (!ok) return;
+    setRows((current) => current.filter((row) => row.id !== open.id));
+    setOpenId(null);
+  };
+
   return (
-    <div className="w-full animate-in fade-in duration-300" dir="rtl">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h1 className="mb-1 text-[22px] font-bold text-[var(--admin-ink)] flex items-center gap-2">
-            <Wrench className="w-5 h-5 text-[var(--brand-red)]" />
-            قاعدة المشاكل والحلول المعتمدة
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            المساعد الآلي يتعلم حصرياً من ردود المشرفين المعتمدة بعد إغلاق التذاكر، مع تنظيف تام
-            لكافة البيانات الحساسة وأكواد OTP.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            type="button"
-            onClick={mineFromResolvedChats}
-            disabled={isMining}
-            className="flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-primary/10 text-primary hover:bg-primary/20 rounded-xl transition-all border border-primary/20 cursor-pointer disabled:opacity-60"
-            title="فحص المحادثات المحلولة واستخراج حلول المشرفين الموثوقة تلقائياً"
-          >
-            {isMining ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <BrainCircuit className="w-3.5 h-3.5" />
-            )}
-            <span>
-              {isMining ? "جاري التعلم من المحادثات..." : "تغذية المعرفة من ردود المشرفين"}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 rounded-xl transition-colors border border-amber-500/20 cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>استيراد قالب</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        {rows.map((row, index) => (
-          <div
-            key={row.id}
-            className="space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm"
-          >
-            <div className="flex items-center gap-2">
-              <input
-                className={field}
-                placeholder="عنوان المشكلة (مثال: الحساب لا يقبل تسجيل الدخول)"
-                value={row.title}
-                onChange={(event) => update(index, { title: event.target.value })}
-              />
-              {row.source === "admin_chat" && (
-                <span className="shrink-0 px-2 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 rounded-lg text-[10px] font-bold">
-                  🤖 مستخرج من رد مشرف
+    <AdminPage
+      title="قاعدة الحلول"
+      count={rows.length}
+      subtitle="ما يجيب منه المساعد الآلي. يتعلم فقط من ردود المشرفين بعد إغلاق المحادثة، بلا بيانات حساسة."
+      primaryAction={dirty ? undefined : { label: "مشكلة جديدة", icon: Plus, onClick: addRow }}
+      secondaryActions={[
+        {
+          label: isMining ? "جارٍ التعلم من المحادثات…" : "تعلّم من ردود المشرفين",
+          icon: BrainCircuit,
+          disabled: isMining || dirty,
+          onSelect: () => void mineFromResolvedChats(),
+        },
+        { label: "استيراد قالب", icon: FileUp, onSelect: () => setShowImportModal(true) },
+      ]}
+      toolbar={
+        <Toolbar
+          search={{ value: search, onChange: setSearch, placeholder: "ابحث بالعنوان أو رمز الخطأ" }}
+        />
+      }
+    >
+      <DataList<KbRow>
+        label="قاعدة الحلول"
+        rows={visible}
+        loading={loading}
+        rowKey={(row) => row.id}
+        onRowClick={(row) => setOpenId(row.id)}
+        activeKey={openId}
+        columns={[
+          {
+            key: "title",
+            header: "المشكلة",
+            cell: (row) => (
+              <div className="min-w-0">
+                <p className="truncate font-semibold">{row.title || "مشكلة بلا عنوان"}</p>
+                <p className="truncate text-[13px] text-muted-foreground">
+                  {firstLine(row.steps) || "بلا خطوات حل"}
+                </p>
+              </div>
+            ),
+          },
+          {
+            key: "codes",
+            header: "رموز الأخطاء",
+            width: "w-[200px]",
+            hideBelow: "lg",
+            cell: (row) =>
+              row.errorCodes ? (
+                <span dir="ltr" className="text-[13px] text-muted-foreground">
+                  {row.errorCodes}
                 </span>
-              )}
-              <button
-                type="button"
-                onClick={() => setRows((current) => current.filter((_, i) => i !== index))}
-                className="rounded-lg border border-border p-2 text-red-600 hover:bg-red-500/10 transition-colors cursor-pointer"
-                aria-label="حذف المقال"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </div>
-            <input
-              className={field}
-              placeholder="كلمات المستخدم التي تدل على المشكلة، مفصولة بفاصلة (مايدخل، الباس غلط، cant login)"
-              value={row.match}
-              onChange={(event) => update(index, { match: event.target.value })}
+              ) : (
+                "—"
+              ),
+          },
+          {
+            key: "source",
+            header: "المصدر",
+            width: "w-[150px]",
+            cell: (row) =>
+              row.source === "admin_chat" ? (
+                <StatusBadge tone="info">من رد مشرف</StatusBadge>
+              ) : row.source === "imported" ? (
+                <StatusBadge tone="neutral">مستورد</StatusBadge>
+              ) : (
+                <StatusBadge tone="neutral">يدوي</StatusBadge>
+              ),
+          },
+        ]}
+        card={(row) => ({
+          title: row.title || "مشكلة بلا عنوان",
+          subtitle: firstLine(row.steps, 70) || "بلا خطوات حل",
+          meta: row.errorCodes ? <span dir="ltr">{row.errorCodes}</span> : undefined,
+          badge:
+            row.source === "admin_chat" ? (
+              <StatusBadge tone="info">من رد مشرف</StatusBadge>
+            ) : undefined,
+        })}
+        empty={
+          rows.length === 0 ? (
+            <EmptyState
+              icon={Wrench}
+              title="لا حلول بعد"
+              description="أضف مشكلة وحلها، أو تعلّم من ردود المشرفين."
             />
-            <input
-              className={field}
-              placeholder="سؤال توضيحي واحد قبل الحل (اختياري)"
-              value={row.ask}
-              onChange={(event) => update(index, { ask: event.target.value })}
-            />
-            <textarea
-              className={`${field} min-h-28`}
-              placeholder="خطوات الحل — خطوة في كل سطر"
-              value={row.steps}
-              onChange={(event) => update(index, { steps: event.target.value })}
-            />
-            <div className="grid gap-3 md:grid-cols-2">
-              <input
-                className={field}
-                placeholder="رموز الأخطاء المرتبطة (2124-4508، 2137-8056)"
-                value={row.errorCodes}
-                onChange={(event) => update(index, { errorCodes: event.target.value })}
-              />
-              <ImageUploadField
-                label="صورة توضيحية (اختياري)"
-                value={row.imageUrl}
-                onChange={(url) => update(index, { imageUrl: url })}
-                folder="support"
-                aspect="video"
-              />
-            </div>
-          </div>
-        ))}
-      </div>
+          ) : (
+            <EmptyState title="لا نتائج" compact />
+          )
+        }
+      />
 
-      <div className="mt-5 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => setRows((current) => [...current, emptyRow()])}
-          className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-bold text-foreground hover:bg-muted transition-colors cursor-pointer"
-        >
-          <Plus className="h-4 w-4" /> إضافة مشكلة
-        </button>
-        <button
-          type="button"
-          onClick={() => void save()}
-          disabled={saving}
-          className="flex items-center gap-2 rounded-lg bg-[var(--brand-red)] px-5 py-2 text-sm font-bold text-white disabled:opacity-60 hover:opacity-90 transition-opacity cursor-pointer"
-        >
-          <Save className="h-4 w-4" /> {saving ? "جارٍ الحفظ..." : "حفظ التغييرات"}
-        </button>
-        {saved && <span className="text-xs font-bold text-emerald-600">تم الحفظ بنجاح ✓</span>}
-      </div>
+      <Sheet
+        open={open !== null}
+        onOpenChange={(v) => (!v ? setOpenId(null) : undefined)}
+        title={open?.title || "مشكلة جديدة"}
+        size="lg"
+        footer={
+          <ItemSheetFooter
+            onDone={() => setOpenId(null)}
+            onDelete={() => void deleteOpen()}
+            deleteLabel="حذف المشكلة"
+          />
+        }
+      >
+        {open ? (
+          <div className="space-y-4">
+            <Field label="عنوان المشكلة" required hint="مشكلة بلا عنوان لا تُحفظ.">
+              <TextInput
+                value={open.title}
+                onChange={(e) => update(open.id, { title: e.target.value })}
+                placeholder="مثال: الحساب لا يقبل تسجيل الدخول"
+              />
+            </Field>
+            <Field label="كلمات يكتبها الزبون" hint="افصل بينها بفاصلة.">
+              <TextInput
+                value={open.match}
+                onChange={(e) => update(open.id, { match: e.target.value })}
+                placeholder="مايدخل، الباس غلط، cant login"
+              />
+            </Field>
+            <Field label="سؤال قبل الحل" hint="اختياري.">
+              <TextInput
+                value={open.ask}
+                onChange={(e) => update(open.id, { ask: e.target.value })}
+              />
+            </Field>
+            <Field label="خطوات الحل" hint="خطوة في كل سطر.">
+              <TextArea
+                rows={6}
+                value={open.steps}
+                onChange={(e) => update(open.id, { steps: e.target.value })}
+              />
+            </Field>
+            <Field label="رموز الأخطاء" hint="افصل بينها بفاصلة.">
+              <TextInput
+                dir="ltr"
+                value={open.errorCodes}
+                onChange={(e) => update(open.id, { errorCodes: e.target.value })}
+                placeholder="2124-4508, 2137-8056"
+              />
+            </Field>
+            <ImageUploadField
+              label="صورة توضيحية (اختياري)"
+              value={open.imageUrl}
+              onChange={(url) => update(open.id, { imageUrl: url })}
+              folder="support"
+              aspect="video"
+            />
+          </div>
+        ) : null}
+      </Sheet>
 
       {showImportModal && (
         <ServiceImportModal
@@ -266,6 +340,18 @@ export default function KbEditor() {
           }}
         />
       )}
-    </div>
+
+      <SaveBar
+        dirty={dirty}
+        saving={saving}
+        error={saveError}
+        onSave={() => void save()}
+        onDiscard={() => {
+          setSaveError(null);
+          setRows(JSON.parse(baseline) as KbRow[]);
+        }}
+      />
+      {dialog}
+    </AdminPage>
   );
 }
