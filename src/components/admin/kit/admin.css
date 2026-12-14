@@ -1,0 +1,239 @@
+/*
+ * The admin's material: a clean work tool, not clay.
+ *
+ * The shop is soft clay everywhere (src/styles.css, «Claymorphism»): every
+ * shadow step is a clay recipe, a bordered card grows a rim of light, a field
+ * is a pressed well and a filled button squashes when pressed. That is right
+ * for a shop and wrong for a tool an admin reads all day on a phone, so the
+ * admin re-points those same variables at flat values inside its own scope:
+ *
+ *  - cards and panels are a hairline border on a plain surface, no shadow;
+ *  - only what floats (sheets, menus, dialogs) keeps a faint shadow;
+ *  - fields lose the well (the kit's fields draw their own border);
+ *  - nothing squashes on press.
+ *
+ * The scope is `.admin-flat`. The shell puts it on its root (first paint) and
+ * on <html> while the admin is mounted, so Radix portals (menus, dialogs,
+ * sheets) that render into <body> are flat too. It is removed again when the
+ * admin unmounts, so the storefront never sees any of this. This file is
+ * imported by the admin bundle only.
+ *
+ * The admin also has its own neutral surfaces. The shop's packs (cream,
+ * banana, midnight, space, cyber) are a member's choice of decoration; in the
+ * admin only light or dark carries over, so a banana-yellow pack does not turn
+ * every table yellow. Every existing screen token (--page, --surface*, --line*,
+ * --ink*) is re-pointed at the neutral set, so screens that have not been
+ * rebuilt yet read calmly too.
+ */
+
+html.admin-flat,
+.admin-flat {
+  /* ---- Neutral surfaces (light) ---- */
+  color-scheme: light;
+  --background: oklch(0.975 0.002 260);
+  --foreground: oklch(0.21 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.01 260);
+  --primary: oklch(0.21 0.01 260);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.003 260);
+  --secondary-foreground: oklch(0.21 0.01 260);
+  --muted: oklch(0.955 0.003 260);
+  --muted-foreground: oklch(0.47 0.012 260);
+  --accent: oklch(0.945 0.004 260);
+  --accent-foreground: oklch(0.21 0.01 260);
+  --destructive: oklch(0.55 0.21 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.004 260);
+  --input: oklch(0.86 0.006 260);
+  --ring: oklch(0.55 0.14 255);
+
+  /* The shop's screen tokens, pointed at the neutral set. */
+  --page: var(--background);
+  --page-2: var(--card);
+  --page-3: var(--card);
+  --surface: var(--card);
+  --surface-2: var(--card);
+  --surface-3: var(--muted);
+  --surface-4: var(--muted);
+  --surface-5: var(--muted);
+  --line: var(--border);
+  --line-2: var(--border);
+  --line-3: var(--border);
+  --cream-line: var(--border);
+  --ink: var(--foreground);
+  --ink-strong: var(--foreground);
+  --ink-soft: var(--foreground);
+  --ink-mute: var(--muted-foreground);
+  --muted-ink: var(--muted-foreground);
+  --admin-ink: var(--foreground);
+  --gray-1: var(--muted);
+  --gray-2: var(--border);
+  --gray-3: var(--muted-foreground);
+  --gray-4: var(--muted-foreground);
+
+  /* Brand red: the one main action on a screen, and nothing else. */
+  --brand-red: #d70015;
+  --brand-red-deep: #a8000f;
+  --brand-red-dark: #a8000f;
+
+  /* ---- Admin tokens (the kit reads these) ---- */
+  --adm-accent: var(--brand-red);
+  --adm-accent-fg: #ffffff;
+  --adm-hover: oklch(0.21 0.01 260 / 0.05);
+  --adm-selected: oklch(0.21 0.01 260 / 0.07);
+  --adm-overlay: rgb(10 12 16 / 0.42);
+  --adm-float: 0 16px 40px -16px rgb(16 18 24 / 0.22), 0 2px 8px -2px rgb(16 18 24 / 0.08);
+
+  /* Status tones: a solid (dots, bars), a tint (badge fill), an ink (text on the tint). */
+  --adm-neutral: oklch(0.55 0.01 260);
+  --adm-neutral-tint: oklch(0.21 0.01 260 / 0.07);
+  --adm-neutral-ink: oklch(0.38 0.01 260);
+  --adm-info: oklch(0.58 0.15 250);
+  --adm-info-tint: oklch(0.58 0.15 250 / 0.12);
+  --adm-info-ink: oklch(0.42 0.14 252);
+  --adm-success: oklch(0.6 0.14 155);
+  --adm-success-tint: oklch(0.6 0.14 155 / 0.14);
+  --adm-success-ink: oklch(0.4 0.11 155);
+  --adm-warning: oklch(0.75 0.16 70);
+  --adm-warning-tint: oklch(0.75 0.16 70 / 0.18);
+  --adm-warning-ink: oklch(0.45 0.11 60);
+  --adm-danger: oklch(0.58 0.21 27);
+  --adm-danger-tint: oklch(0.58 0.21 27 / 0.11);
+  --adm-danger-ink: oklch(0.47 0.19 27);
+  /* A red that carries white words (buttons). */
+  --adm-danger-fill: oklch(0.55 0.21 27);
+  --adm-brand: var(--brand-red);
+  --adm-brand-tint: color-mix(in oklab, var(--brand-red) 11%, transparent);
+  --adm-brand-ink: var(--brand-red-deep);
+
+  /* ---- Clay, flattened ---- */
+  --clay-rim: var(--border);
+  --clay-1: 0 0 #0000;
+  --clay-2: 0 0 #0000;
+  --clay-3: var(--adm-float);
+  --clay-btn: 0 0 #0000;
+  --clay-pressed: 0 0 #0000;
+  --clay-well: 0 0 #0000;
+}
+
+/* Dark: the same set on a near-black, never a pack's navy or purple. */
+html.admin-flat:is(.dark, [data-theme="midnight"], [data-theme="space"], [data-theme="cyber"]),
+:is(.dark, [data-theme="midnight"], [data-theme="space"], [data-theme="cyber"]) .admin-flat {
+  color-scheme: dark;
+  --background: oklch(0.165 0.004 260);
+  --foreground: oklch(0.95 0.003 260);
+  --card: oklch(0.205 0.005 260);
+  --card-foreground: oklch(0.95 0.003 260);
+  --popover: oklch(0.23 0.005 260);
+  --popover-foreground: oklch(0.95 0.003 260);
+  --primary: oklch(0.95 0.003 260);
+  --primary-foreground: oklch(0.18 0.004 260);
+  --secondary: oklch(0.255 0.005 260);
+  --secondary-foreground: oklch(0.95 0.003 260);
+  --muted: oklch(0.255 0.005 260);
+  --muted-foreground: oklch(0.73 0.01 260);
+  --accent: oklch(0.27 0.006 260);
+  --accent-foreground: oklch(0.95 0.003 260);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 0.09);
+  --input: oklch(1 0 0 / 0.16);
+  --ring: oklch(0.7 0.13 255);
+
+  --brand-red: #d93a40;
+  --brand-red-deep: #ff6369;
+  --brand-red-dark: #ff6369;
+
+  --adm-hover: oklch(1 0 0 / 0.05);
+  --adm-selected: oklch(1 0 0 / 0.08);
+  --adm-overlay: rgb(0 0 0 / 0.6);
+  --adm-float: 0 18px 44px -14px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  --adm-neutral: oklch(0.65 0.01 260);
+  --adm-neutral-tint: oklch(1 0 0 / 0.08);
+  --adm-neutral-ink: oklch(0.85 0.006 260);
+  --adm-info: oklch(0.7 0.13 250);
+  --adm-info-tint: oklch(0.7 0.13 250 / 0.16);
+  --adm-info-ink: oklch(0.82 0.09 250);
+  --adm-success: oklch(0.72 0.14 155);
+  --adm-success-tint: oklch(0.72 0.14 155 / 0.15);
+  --adm-success-ink: oklch(0.83 0.12 155);
+  --adm-warning: oklch(0.8 0.15 75);
+  --adm-warning-tint: oklch(0.8 0.15 75 / 0.15);
+  --adm-warning-ink: oklch(0.86 0.12 80);
+  --adm-danger: oklch(0.68 0.19 25);
+  --adm-danger-tint: oklch(0.68 0.19 25 / 0.16);
+  --adm-danger-ink: oklch(0.8 0.12 25);
+  --adm-danger-fill: oklch(0.56 0.19 25);
+  --adm-brand-ink: var(--brand-red-deep);
+}
+
+/* Type: Cairo at a size Arabic reads comfortably on a phone; a little denser on a desk. */
+.admin-flat {
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 1024px) {
+  .admin-flat {
+    font-size: 14px;
+  }
+}
+
+/*
+  Nothing squashes when pressed: a work tool answers with colour, not motion.
+  This covers every screen under the shell, the inbox included — its bubbles,
+  send button and filled buttons take the flat clay variables above, and the
+  shop's named recipes (.btn, .bn-btn, .clay-press) lose their lift and press.
+*/
+html.admin-flat :is(button, a, summary, [role="button"], .btn, .bn-btn, .clay-press):active,
+.admin-flat :is(button, a, summary, [role="button"], .btn, .bn-btn, .clay-press):active {
+  scale: none;
+}
+html.admin-flat :is(.bn-btn, .bn-btn-primary, .bn-btn-ghost, .bn-chip):is(:hover, :active),
+.admin-flat :is(.bn-btn, .bn-btn-primary, .bn-btn-ghost, .bn-chip):is(:hover, :active) {
+  transform: none;
+}
+
+/*
+  An open conversation on a phone: the inbox sets data-admin-chat-open="1" on
+  <html> and draws itself full-screen. The shell's top bar and bottom bar step
+  aside (and the sticky bars stop leaving room for the bottom bar).
+*/
+@media (max-width: 1023.98px) {
+  html[data-admin-chat-open="1"] .adm-phone-chrome {
+    display: none;
+  }
+  html[data-admin-chat-open="1"] .adm-shell {
+    --adm-dock-h: 0px;
+  }
+}
+
+/*
+  White words on the brand colour stay white. The shop's dark packs swap them
+  for the pack's ink (its brand colour is banana yellow there); the admin's
+  brand colour is red in both modes, so white is the right ink.
+*/
+html.admin-flat .bg-\[var\(--brand-red\)\].text-white,
+.admin-flat .bg-\[var\(--brand-red\)\].text-white {
+  color: #fff;
+}
+
+/* Numbers that line up: money, counts, codes. */
+.admin-flat .adm-num {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+/* DataList's refresh line. */
+@keyframes adm-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
