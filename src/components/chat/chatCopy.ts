@@ -19,7 +19,11 @@ export function say(copy: Copy): string {
 
 export const CHAT_COPY = {
   bot: { ar: "الدعم الآلي", en: "Automated support" },
-  team: { ar: "فريق الدعم", en: "Support team" },
+  /*
+    Every staff reply is signed by the team, never by the staff member
+    (owner, 2026-12-15); the assistant keeps «الدعم الآلي».
+  */
+  team: { ar: "فريق بنانا ستور", en: "Bananto team" },
   reconnecting: { ar: "جاري إعادة الاتصال…", en: "Reconnecting…" },
   waitingForAdmin: { ar: "بانتظار المشرف", en: "Waiting for an agent" },
   replyHere: { ar: "سيصلك الرد هنا", en: "The reply will arrive here" },
