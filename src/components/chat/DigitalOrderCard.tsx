@@ -19,6 +19,8 @@ import {
 import { tr } from "@/i18n";
 import { m, AnimatePresence } from "motion/react";
 
+import type { PaymentSummary } from "./chatMessages";
+
 export interface DigitalOrderItem {
   id?: string;
   productId?: string;
@@ -35,8 +37,11 @@ export interface DigitalOrderCardProps {
   items?: DigitalOrderItem[];
   total?: number;
   currency?: string;
-  paymentStatus?: string;
-  paymentMethod?: string;
+  /**
+   * What may be said about payment, read from the order itself — see
+   * `paymentSummary`. Absent means nothing is known, and nothing is claimed.
+   */
+  payment?: PaymentSummary;
   status?: string;
   createdAt?: string;
   text?: string;
@@ -60,8 +65,7 @@ export function DigitalOrderCard({
   items = [],
   total,
   currency = "د.ع",
-  paymentStatus = "paid",
-  paymentMethod = "محفظة بنانا",
+  payment,
   status = "processing",
   createdAt,
   text,
@@ -69,7 +73,7 @@ export function DigitalOrderCard({
   queuePosition,
   aheadCount,
   estimatedMinutes,
-  adminStatus = "available",
+  adminStatus,
   workingHoursText,
   canConfirmReceived = false,
   onConfirmReceived,
@@ -82,7 +86,15 @@ export function DigitalOrderCard({
   const [showInvoiceModal, setShowInvoiceModal] = useState(false);
 
   const isAr = locale === "ar";
-  const isPaid = paymentStatus === "paid";
+  const isPaid = payment?.isPaid ?? false;
+  const paymentTone =
+    payment?.tone === "paid"
+      ? "text-emerald-700 dark:text-emerald-400"
+      : payment?.tone === "waiting"
+        ? "text-amber-700 dark:text-amber-400"
+        : payment?.tone === "problem"
+          ? "text-red-700 dark:text-red-400"
+          : "text-[var(--muted-ink)]";
   const isCompleted = status === "completed";
   const isAwaitingConfirmation = status === "awaiting_customer_confirmation";
   const isDeliveryIssue = status === "delivery_issue";
@@ -152,7 +164,7 @@ export function DigitalOrderCard({
         ? `أمامك ${aheadCount} أشخاص • الدور #${queuePosition || aheadCount + 1}`
         : `${aheadCount} ahead in line • #${queuePosition || aheadCount + 1}`;
     }
-    if (queuePosition !== undefined && queuePosition !== null) {
+    if (queuePosition !== undefined && queuePosition !== null && queuePosition > 0) {
       if (queuePosition <= 1) {
         return isAr ? "دورك الآن - قيد التجهيز المباشر ⚡" : "Your turn - Preparing now ⚡";
       }
@@ -160,7 +172,11 @@ export function DigitalOrderCard({
         ? `أمامك ${queuePosition - 1} أشخاص • الدور #${queuePosition}`
         : `${queuePosition - 1} ahead in line • #${queuePosition}`;
     }
-    return isAr ? "دورك الآن - قيد التجهيز المباشر ⚡" : "Preparing now ⚡";
+    /*
+      No queue numbers yet. This said «دورك الآن» on no evidence at all, so a
+      member twentieth in line was told the admin was on their order.
+    */
+    return isAr ? "طلبك قيد التجهيز" : "Your order is being prepared";
   }, [
     isCompleted,
     isAwaitingConfirmation,
@@ -179,13 +195,13 @@ export function DigitalOrderCard({
     if (adminStatus === "offline") {
       return isAr ? "سيتم التجهيز فور بدء ساعات العمل" : "Will prepare at opening";
     }
-    if (queuePosition !== undefined && queuePosition !== null) {
+    if (queuePosition !== undefined && queuePosition !== null && queuePosition > 0) {
       if (queuePosition <= 1) return isAr ? "3 - 7 دقائق" : "3 - 7 mins";
       const minEst = Math.max(5, (queuePosition - 1) * 5 + 3);
       const maxEst = Math.max(8, queuePosition * 7 + 4);
       return isAr ? `${minEst} - ${maxEst} دقيقة` : `${minEst} - ${maxEst} mins`;
     }
-    return isAr ? "5 - 12 دقيقة" : "5 - 12 mins";
+    return null;
   }, [
     isCompleted,
     isAwaitingConfirmation,
@@ -288,32 +304,36 @@ export function DigitalOrderCard({
             <div className="min-w-0 flex-1">
               <div className="truncate text-[12.5px] font-bold text-[var(--ink)]">{queueLabel}</div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[var(--muted-ink)]">
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3 w-3" />
-                  {estimatedTimeLabel}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      adminStatus === "available"
-                        ? "bg-emerald-500"
-                        : adminStatus === "busy"
-                          ? "bg-amber-500"
-                          : "bg-stone-400"
-                    }`}
-                  />
-                  {adminStatus === "available"
-                    ? isAr
-                      ? "المشرف متاح"
-                      : "Admin online"
-                    : adminStatus === "busy"
+                {estimatedTimeLabel && (
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    {estimatedTimeLabel}
+                  </span>
+                )}
+                {adminStatus && (
+                  <span className="inline-flex items-center gap-1">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        adminStatus === "available"
+                          ? "bg-emerald-500"
+                          : adminStatus === "busy"
+                            ? "bg-amber-500"
+                            : "bg-stone-400"
+                      }`}
+                    />
+                    {adminStatus === "available"
                       ? isAr
-                        ? "المشرف مشغول بالتجهيز"
-                        : "Admin busy"
-                      : isAr
-                        ? "خارج أوقات العمل"
-                        : "Admin offline"}
-                </span>
+                        ? "المشرف متاح"
+                        : "Admin online"
+                      : adminStatus === "busy"
+                        ? isAr
+                          ? "المشرف مشغول بالتجهيز"
+                          : "Admin busy"
+                        : isAr
+                          ? "خارج أوقات العمل"
+                          : "Admin offline"}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -444,11 +464,13 @@ export function DigitalOrderCard({
 
         {/* Paid how, how much, and the invoice. */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2.5 text-xs">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
-            <Wallet className="h-3.5 w-3.5" />
-            {paymentMethod}
-            {isPaid && <Check className="h-3 w-3" />}
-          </span>
+          {(payment?.method || payment?.status) && (
+            <span className={`inline-flex items-center gap-1 text-[11px] font-bold ${paymentTone}`}>
+              <Wallet className="h-3.5 w-3.5" />
+              {[payment.method, payment.status].filter(Boolean).join(" · ")}
+              {isPaid && <Check className="h-3 w-3" />}
+            </span>
+          )}
           <span className="inline-flex items-baseline gap-1">
             <span className="text-[11px] text-[var(--muted-ink)]">
               {isAr ? "المجموع" : "Total"}
@@ -520,9 +542,11 @@ export function DigitalOrderCard({
                     <span className="text-[10px] text-[var(--muted-ink)] block">
                       {isAr ? "حالة الدفع" : "Payment Status"}
                     </span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400 text-[11px] flex items-center gap-1">
-                      <Check className="h-3 w-3" />
-                      {isAr ? "مدفوع من المحفظة" : "Paid via Wallet"}
+                    <span
+                      className={`font-bold text-[11px] flex items-center gap-1 ${paymentTone}`}
+                    >
+                      {isPaid && <Check className="h-3 w-3" />}
+                      {payment?.status ?? "—"}
                     </span>
                   </div>
                   <div>
@@ -593,7 +617,15 @@ export function DigitalOrderCard({
                     </span>
                   </div>
                   <div className="pt-2 border-t border-[var(--line)] flex justify-between items-baseline font-bold text-[var(--ink)] text-sm">
-                    <span>{isAr ? "المجموع النهائي المدفوع:" : "Total Paid:"}</span>
+                    <span>
+                      {isPaid
+                        ? isAr
+                          ? "المجموع النهائي المدفوع:"
+                          : "Total Paid:"
+                        : isAr
+                          ? "المجموع النهائي:"
+                          : "Total:"}
+                    </span>
                     <span className="text-base font-black font-mono text-amber-600 dark:text-amber-400">
                       {calculatedItemsTotal.toLocaleString()} {currency}
                     </span>

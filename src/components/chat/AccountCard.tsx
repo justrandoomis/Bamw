@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   AlertCircle,
-  ArrowLeft,
+  ArrowRight,
   BookOpen,
   Camera,
   Check,
@@ -413,8 +413,13 @@ export function AccountCard({
               }
               className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card hover:bg-muted px-3 py-2 text-xs font-bold disabled:opacity-40 transition-transform active:scale-95 cursor-pointer text-foreground"
             >
-              <ArrowLeft className="h-3.5 w-3.5 rtl:-scale-x-100" />
               {tr("التالي")}
+              {/*
+                Forward is the way the line reads, at the end of the word: right
+                in English, left in Arabic. It was a left arrow mirrored in
+                Arabic, so it pointed backwards in both languages.
+              */}
+              <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
             </button>
           </div>
         </div>

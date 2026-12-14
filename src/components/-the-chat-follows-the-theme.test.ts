@@ -12,6 +12,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { bubbleTextDir } from "./chat/chatMessages";
+
 const source = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
 const chat = source("src/components/ChatView.tsx");
 const card = source("src/components/chat/DigitalOrderCard.tsx");
@@ -42,8 +44,24 @@ describe("the chat follows the theme, light or dark", () => {
 });
 
 describe("messages read right to left", () => {
+  /*
+    This pinned the literal `dir={isRtl ? "rtl" : "auto"}`. The direction now
+    comes from one helper (pure-Latin text such as an email is left to right),
+    so the rule is checked on the helper and the bubble is checked to use it.
+  */
   it("in Arabic, whatever the first word of the message is", () => {
-    expect(chat).toContain('dir={isRtl ? "rtl" : "auto"}');
+    expect(chat).toContain("dir={bubbleTextDir(msg.text, isRtl)}");
+    expect(bubbleTextDir("Mario Kart World اشتغل عندي", true)).toBe("rtl");
+    expect(bubbleTextDir("شكراً", true)).toBe("rtl");
+  });
+
+  it("but an email, a password or a code with no Arabic in it reads left to right", () => {
+    expect(bubbleTextDir("user@mail.com", true)).toBe("ltr");
+    expect(bubbleTextDir("Pa$$w0rd!", true)).toBe("ltr");
+  });
+
+  it("and other languages keep the browser's own choice", () => {
+    expect(bubbleTextDir("hello", false)).toBe("auto");
   });
 });
 
