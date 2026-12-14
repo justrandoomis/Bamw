@@ -1,8 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { json, body, guard } from "@/lib/http.server";
 import { requireAdmin } from "@/lib/session.server";
-import { getStore, updateStore } from "@/lib/db.server";
-import { mineAllResolvedThreads, sanitizeTextForKnowledge } from "@/lib/support/kb-mining.server";
+import { getStoreSettings, updateStore } from "@/lib/db.server";
+import {
+  applyKbAction,
+  checkDraft,
+  countKb,
+  parseKbAction,
+  readKbList,
+  type StoredKbArticle,
+} from "@/lib/support/kb-articles";
+import { describeMining, readMiningState, runKbMining } from "@/lib/support/kb-mining.server";
+
+/**
+ * «إجابات تعلّمها البوت» — the shop's own knowledge-base articles.
+ *
+ * GET: the list, the counts per state and where the learning job has got to
+ * (`?summary=1`: the counts only, for the menu's badge).
+ *
+ * POST, one action per request, each naming the article(s) it changes:
+ * `mine` (learn from the chats now), `create`, `update` (optionally
+ * `approve`), `approve`, `reject`, `delete`, `bulk` (`op` + `ids`). Every
+ * change is applied inside the store's read-modify-write to the list as it is
+ * at that moment — there is no "save the whole list" any more, so a screen
+ * opened an hour ago cannot erase what the job or another admin did since.
+ */
+
+class Refused extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    readonly field?: string,
+  ) {
+    super(code);
+  }
+}
+
+const newId = () => `kb_admin_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 export const Route = createFileRoute("/api/admin/knowledge-base")({
   server: {
@@ -10,97 +44,74 @@ export const Route = createFileRoute("/api/admin/knowledge-base")({
       GET: async ({ request }) =>
         guard(async () => {
           await requireAdmin(request);
-          const url = new URL(request.url);
-          const search = url.searchParams.get("q")?.toLowerCase() || "";
-
-          const store = await getStore();
-          const settings = (store.settings ?? {}) as Record<string, unknown>;
-          let kbArticles = (settings["kbArticles"] as any[]) ?? [];
-
-          if (search) {
-            kbArticles = kbArticles.filter(
-              (a) =>
-                a.title?.toLowerCase().includes(search) ||
-                a.match?.toLowerCase().includes(search) ||
-                a.steps?.toLowerCase().includes(search),
-            );
-          }
-
+          const settings = await getStoreSettings();
+          const articles = readKbList(settings["kbArticles"]);
+          const counts = countKb(articles);
+          if (new URL(request.url).searchParams.get("summary") === "1") return json({ counts });
           return json({
-            articles: kbArticles,
-            total: kbArticles.length,
-            approvedCount: kbArticles.filter((a) => a.status !== "disabled").length,
+            articles,
+            counts,
+            mining: describeMining(await readMiningState()),
           });
         }),
       POST: async ({ request }) =>
         guard(async () => {
-          await requireAdmin(request);
-          const data = await body<{
-            action?: "mine" | "save" | "delete" | "toggle";
-            articles?: any[];
-            article?: any;
-            articleId?: string;
-          }>(request);
+          const admin = await requireAdmin(request);
+          const data = await body<Record<string, unknown>>(request);
 
-          if (data.action === "mine") {
-            const result = await mineAllResolvedThreads();
-            const store = await getStore();
-            const settings = (store.settings ?? {}) as Record<string, unknown>;
+          if (data["action"] === "mine") {
+            const result = await runKbMining({ batches: 3 });
+            const counts =
+              result.counts ?? countKb(readKbList((await getStoreSettings())["kbArticles"]));
             return json({
-              success: true,
+              ok: true,
               ...result,
-              articles: (settings["kbArticles"] as any[]) ?? [],
+              counts,
+              mining: describeMining(await readMiningState()),
             });
           }
 
-          const store = await getStore();
-          const settings = (store.settings ?? {}) as Record<string, unknown>;
-          let currentKb = ((settings["kbArticles"] as any[]) ?? []) as any[];
+          const action = parseKbAction(data);
+          if ("error" in action) return json({ error: action.error }, { status: 400 });
 
-          if (data.action === "delete" && data.articleId) {
-            currentKb = currentKb.filter((a) => a.id !== data.articleId);
-          } else if (data.action === "toggle" && data.articleId) {
-            currentKb = currentKb.map((a) =>
-              a.id === data.articleId
-                ? { ...a, status: a.status === "disabled" ? "approved" : "disabled" }
-                : a,
-            );
-          } else if (data.action === "save" && data.article) {
-            const item = data.article;
-            const cleanTitle = sanitizeTextForKnowledge(item.title || "");
-            const cleanSteps = sanitizeTextForKnowledge(item.steps || "");
-            const cleanMatch = sanitizeTextForKnowledge(item.match || "");
-
-            const existingIdx = currentKb.findIndex((a) => a.id === item.id);
-            const updatedItem = {
-              ...item,
-              title: cleanTitle,
-              steps: cleanSteps,
-              match: cleanMatch,
-              updatedAt: new Date().toISOString(),
-            };
-
-            if (existingIdx !== -1) {
-              currentKb[existingIdx] = updatedItem;
-            } else {
-              currentKb.unshift({
-                id: item.id || `kb_admin_${Math.random().toString(36).slice(2, 9)}`,
-                ...updatedItem,
-                createdAt: new Date().toISOString(),
-                status: item.status || "approved",
-                usageCount: item.usageCount || 1,
-              });
-            }
-          } else if (Array.isArray(data.articles)) {
-            currentKb = data.articles;
+          // Wording mistakes are refused before anything is read or written.
+          if (action.action === "create" || action.action === "update") {
+            const checked = checkDraft(action.article);
+            if (!checked.ok)
+              return json(
+                { error: "invalid", message: checked.error, field: checked.field },
+                { status: 400 },
+              );
           }
 
-          await updateStore((doc) => ({
-            ...doc,
-            settings: { ...(doc.settings || {}), kbArticles: currentKb },
-          }));
+          const now = new Date().toISOString();
+          const by = String(admin?.name || admin?.id || "admin");
+          let list: StoredKbArticle[] = [];
+          let touched: string[] = [];
+          try {
+            await updateStore((doc) => {
+              const settings = (doc.settings ?? {}) as Record<string, unknown>;
+              const outcome = applyKbAction(readKbList(settings["kbArticles"]), action, {
+                now,
+                by,
+                makeId: newId,
+              });
+              // Thrown, not returned: the store is then not rewritten at all.
+              if (!outcome.ok) throw new Refused(outcome.status, outcome.error, outcome.field);
+              list = outcome.list;
+              touched = outcome.touched;
+              return { ...doc, settings: { ...settings, kbArticles: outcome.list } };
+            });
+          } catch (error) {
+            if (error instanceof Refused)
+              return json(
+                { error: error.code, ...(error.field ? { field: error.field } : {}) },
+                { status: error.status },
+              );
+            throw error;
+          }
 
-          return json({ success: true, articles: currentKb });
+          return json({ ok: true, touched, articles: list, counts: countKb(list) });
         }),
     },
   },

@@ -37,6 +37,7 @@ import { lazyWithRetry } from "@/lib/lazyRetry";
 import { DbErrorBanner } from "./admin/sections/DbErrorBanner";
 import type { NewGameRequest, ProblemSolution } from "./admin/sections/types";
 import { pushAdminUrl, useAdminPopState } from "./admin/kit/useBackToClose";
+import { usePendingLearnedCount } from "./admin/learned/learnedApi";
 
 /*
   Every screen that used to be written inline in this file lives in
@@ -83,6 +84,7 @@ const WalletManagementView = lazyWithRetry(() =>
 const BananCodesView = lazyWithRetry(() =>
   import("./admin/sections/BananCodesView").then((m) => ({ default: m.BananCodesView })),
 );
+const LearnedAnswersView = lazyWithRetry(() => import("./admin/learned/LearnedAnswersView"));
 const BinanceManagementView = lazyWithRetry(() =>
   import("./admin/sections/BinanceManagementView").then((m) => ({
     default: m.BinanceManagementView,
@@ -778,6 +780,15 @@ export default function AdminDashboard() {
             }}
           />
         );
+      case "learned_answers":
+        return (
+          <LearnedAnswersView
+            onOpenThread={(threadId) => {
+              setSelectedChatThreadId(threadId);
+              openSection("messages");
+            }}
+          />
+        );
       case "orders":
         return (
           <OrdersManagerView
@@ -835,10 +846,12 @@ export default function AdminDashboard() {
     }
   };
 
+  const learnedPending = usePendingLearnedCount();
   const badges = {
     orders: effectiveOrders.filter(orderNeedsAction).length,
     chats: effectiveMessages.filter(threadWaitsForAdmin).length,
     gameRequests: gameRequests.filter((request) => request?.status === "pending").length,
+    learnedAnswers: learnedPending,
   };
   const navCategories = (Array.isArray(categories) ? categories : [])
     .filter((category: any) => category && category.id)

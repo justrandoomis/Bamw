@@ -15,6 +15,7 @@ import {
   Layers,
   LifeBuoy,
   MessageSquare,
+  MessageSquareText,
   Music,
   Package,
   PercentCircle,
@@ -56,7 +57,7 @@ import {
  * a screen. An item with `href` is a page of its own.
  */
 
-export type AdminBadge = "orders" | "chats" | "gameRequests";
+export type AdminBadge = "orders" | "chats" | "gameRequests" | "learnedAnswers";
 
 export interface AdminNavItem {
   id: string;
@@ -95,6 +96,13 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         icon: MessageSquare,
         badge: "chats",
         keywords: "رسائل شات دعم الدعم inbox chat",
+      },
+      {
+        id: "learned_answers",
+        label: "إجابات البوت",
+        icon: MessageSquareText,
+        badge: "learnedAnswers",
+        keywords: "تعلم البوت المساعد قاعدة المعرفة موافقة اجابات knowledge base bot",
       },
       {
         id: "game_requests",

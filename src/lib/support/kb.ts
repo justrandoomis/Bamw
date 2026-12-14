@@ -154,7 +154,11 @@ export function articlesFromAdmin(
         title: String(row.title),
         match: [...split(row.match), String(row.title)],
         ...(row.ask?.trim() ? { ask: row.ask.trim() } : {}),
-        steps: split(row.steps),
+        // One step per line: a comma inside a step («افتح الإعدادات، ثم…») is not a new step.
+        steps: String(row.steps ?? "")
+          .split(/\n+/)
+          .map((step) => step.trim())
+          .filter(Boolean),
         ...(split(row.errorCodes).length ? { errorCodes: split(row.errorCodes) } : {}),
         ...(row.imageUrl?.trim() ? { imageUrl: row.imageUrl.trim() } : {}),
         ...(row.escalate ? { escalate: true } : {}),
