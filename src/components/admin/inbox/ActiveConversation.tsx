@@ -1321,18 +1321,23 @@ interface ComposerProps {
   tools?: ReactNode;
 }
 
+/*
+  Drafts live in sessionStorage, not localStorage: they hold customer
+  details, and an admin on a shared machine should not leave them behind
+  once the tab is closed. Signing out clears them too (useAuth logout).
+*/
 const DRAFT_PREFIX = "bn-admin-draft:";
 const readDraft = (threadId: string) => {
   try {
-    return window.localStorage.getItem(DRAFT_PREFIX + threadId) ?? "";
+    return window.sessionStorage.getItem(DRAFT_PREFIX + threadId) ?? "";
   } catch {
     return "";
   }
 };
 const writeDraft = (threadId: string, text: string) => {
   try {
-    if (text.trim()) window.localStorage.setItem(DRAFT_PREFIX + threadId, text);
-    else window.localStorage.removeItem(DRAFT_PREFIX + threadId);
+    if (text.trim()) window.sessionStorage.setItem(DRAFT_PREFIX + threadId, text);
+    else window.sessionStorage.removeItem(DRAFT_PREFIX + threadId);
   } catch {
     /* storage full or private mode: the draft lives for this visit only */
   }

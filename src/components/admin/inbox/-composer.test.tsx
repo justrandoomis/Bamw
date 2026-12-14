@@ -42,6 +42,7 @@ function renderComposer(threadId: string, onSend = vi.fn()) {
 
 beforeEach(() => {
   window.localStorage.clear();
+  window.sessionStorage.clear();
   // A desktop: a fine pointer, so Enter sends.
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: false,
@@ -78,7 +79,7 @@ describe("the reply box", () => {
     act(() => {
       vi.advanceTimersByTime(1000);
     });
-    expect(window.localStorage.getItem("bn-admin-draft:thr_a")).toBeNull();
+    expect(window.sessionStorage.getItem("bn-admin-draft:thr_a")).toBeNull();
   });
 
   it("on a phone, Enter is a new line and the button sends", () => {

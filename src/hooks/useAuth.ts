@@ -130,6 +130,7 @@ export function useAuth() {
     */
     onSettled: () => {
       clearCatalogSnapshot();
+      clearAdminDrafts();
       queryClient.removeQueries({ queryKey: ["store"] });
     },
   });
@@ -190,4 +191,17 @@ export function useAuth() {
     verifyOtp,
     refetch: invalidate,
   };
+}
+
+/** Unsent admin chat replies (see inbox ActiveConversation) go with the session. */
+function clearAdminDrafts(): void {
+  try {
+    const store = window.sessionStorage;
+    for (let i = store.length - 1; i >= 0; i--) {
+      const key = store.key(i);
+      if (key?.startsWith("bn-admin-draft:")) store.removeItem(key);
+    }
+  } catch {
+    /* no storage: nothing was kept */
+  }
 }
