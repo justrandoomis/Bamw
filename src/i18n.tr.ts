@@ -169,6 +169,7 @@ export const LEGACY_TR: Record<string, string> = {
   "جاري الإرسال...": "Gönderiliyor...",
   "جاري الرفع...": "Yükleniyor...",
   "الدعم الآلي": "Otomatik Destek",
+  "فريق بنانا ستور": "Bananto ekibi",
   "محادثة الإدارة": "Yönetim Desteği",
   "المبلغ المحول": "Aktarılan tutar",
 

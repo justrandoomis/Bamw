@@ -15,7 +15,17 @@ import { resolve } from "node:path";
 import { bubbleTextDir } from "./chat/chatMessages";
 
 const source = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
-const chat = source("src/components/ChatView.tsx");
+/*
+  The conversation is drawn by ChatView and, since the chat was split for
+  speed (2026-12-15), by the message list and bubble beside it: the rules are
+  checked across all of them.
+*/
+const chat = [
+  "src/components/ChatView.tsx",
+  "src/components/chat/MessageList.tsx",
+  "src/components/chat/MessageBubble.tsx",
+  "src/components/chat/threadLayout.ts",
+].map(source).join("\n");
 const card = source("src/components/chat/DigitalOrderCard.tsx");
 
 const classNamesWith = (text: string, needle: string) =>

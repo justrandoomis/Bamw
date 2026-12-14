@@ -93,7 +93,15 @@ describe("the chat around them", () => {
   });
 
   it("stops the countdown when the chat is left", () => {
-    expect(chat).toMatch(/useEffect\(\s*\(\) => \(\) => \{\s*if \(supportCountdownTimerRef\.current\)/);
+    /*
+      The countdown is its own strip now, mounted only while it runs; leaving
+      the chat unmounts it, and unmounting clears its timer (the behaviour
+      itself is tested in -a-person-is-asked-after-ten-seconds).
+    */
+    expect(chat).toContain("{handoffPending && (");
+    expect(source("src/components/chat/HandoffCountdown.tsx")).toContain(
+      "return () => clearInterval(timer);",
+    );
   });
 
   it("does not show a made-up «متصل الآن»", () => {

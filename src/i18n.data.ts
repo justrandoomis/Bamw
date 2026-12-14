@@ -460,6 +460,7 @@ export const translations: Record<string, LegacyEntry> = {
   "جاري الإرسال...": { en: "Sending...", ku: "Tê şandin..." },
   "جاري الرفع...": { en: "Uploading...", ku: "Tê barkirin..." },
   "الدعم الآلي": { en: "Automated Support", ku: "Piştgiriya Xweser" },
+  "فريق بنانا ستور": { en: "Bananto team", ku: "Tîma Bananto" },
   "محادثة الإدارة": { en: "Admin Support", ku: "Piştgiriya Rêveberiyê" },
   "المبلغ المحول": { en: "Transferred amount", ku: "Mîqdara veguhastî" },
 

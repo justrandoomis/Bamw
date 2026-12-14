@@ -193,7 +193,8 @@ describe("what the shop sends reaches the member", () => {
     const composer = source("src/components/admin/inbox/ActiveConversation.tsx");
     expect(composer).toContain("useVoiceRecorder()");
     expect(source("src/components/admin/inbox/MessageCard.tsx")).toContain("<VoiceNotePlayer");
-    expect(source("src/components/ChatView.tsx")).toContain("<VoiceNotePlayer");
+    // The bubbles are drawn by MessageBubble since the chat was split for speed.
+    expect(source("src/components/chat/MessageBubble.tsx")).toContain("<VoiceNotePlayer");
   });
 
   it("records for real on the member's side, instead of sending a label", () => {

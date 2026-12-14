@@ -23,7 +23,19 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const chat = readFileSync(resolve(process.cwd(), "src/components/ChatView.tsx"), "utf8");
+/*
+  The conversation is drawn by ChatView and, since the chat was split for
+  speed (2026-12-15), by the message list and bubble beside it: the rules are
+  checked across all of them.
+*/
+const chat = [
+  "src/components/ChatView.tsx",
+  "src/components/chat/MessageList.tsx",
+  "src/components/chat/MessageBubble.tsx",
+  "src/components/chat/threadLayout.ts",
+]
+  .map((file) => readFileSync(resolve(process.cwd(), file), "utf8"))
+  .join("\n");
 
 /** The lines that decide which side of the conversation a message sits on. */
 function linesMatching(pattern: RegExp): string[] {
