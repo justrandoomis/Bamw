@@ -1,17 +1,9 @@
-import React from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  ClipboardList,
-  Clock,
-  CheckCircle2,
-  User,
-  ArrowRight,
-  ExternalLink,
-  ShieldCheck,
-  Timer,
-} from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckCircle2, ExternalLink, Inbox } from "lucide-react";
+import type { ReactNode } from "react";
 import { toast } from "sonner";
-import { adminApi } from "@/lib/api";
+
+import { AdminPage, Button, EmptyState, Panel, Section, Skeleton, StatRow, StatTile } from "./kit";
 
 interface QueueItem {
   id: string;
@@ -24,6 +16,27 @@ interface QueueItem {
   userName?: string;
 }
 
+async function patchOrder(orderId: string, action: "claim" | "complete", fallback: string) {
+  const res = await fetch("/api/orders", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId, action }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || fallback);
+  }
+  return res.json();
+}
+
+/**
+ * The digital hand-over queue: new orders to take, and the ones you took and
+ * have yet to finish. Taking an order (`claim`) and finishing it (`complete`)
+ * are the same PATCH calls as before; the list refreshes every 10 seconds.
+ *
+ * Not mounted by the dashboard today — the orders screen and the inbox's
+ * delivery tool cover this work — but kept working for whoever mounts it.
+ */
 export default function OrderQueueView() {
   const queryClient = useQueryClient();
 
@@ -34,169 +47,142 @@ export default function OrderQueueView() {
       if (!res.ok) throw new Error("Failed to fetch queue");
       return res.json() as Promise<QueueItem[]>;
     },
-    refetchInterval: 10000, // Poll every 10s
+    refetchInterval: 10000,
   });
 
-  const claimMutation = useMutation({
-    mutationFn: async (orderId: string) => {
-      const res = await fetch("/api/orders", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId, action: "claim" }),
-      });
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || "Failed to claim");
-      }
-      return res.json();
-    },
+  const claim = useMutation({
+    mutationFn: (orderId: string) => patchOrder(orderId, "claim", "تعذّر استلام الطلب"),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["order-queue"] });
-      toast.success("تم استلام الطلب بنجاح");
+      void queryClient.invalidateQueries({ queryKey: ["order-queue"] });
+      toast.success("استلمت الطلب.");
     },
-    onError: (err: Error) => {
-      toast.error(err.message);
-    },
+    onError: (err: Error) => toast.error(err.message),
   });
 
-  const completeMutation = useMutation({
-    mutationFn: async (orderId: string) => {
-      const res = await fetch("/api/orders", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId, action: "complete" }),
-      });
-      if (!res.ok) throw new Error("Failed to complete");
-      return res.json();
-    },
+  const complete = useMutation({
+    mutationFn: (orderId: string) => patchOrder(orderId, "complete", "تعذّر إكمال الطلب"),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["order-queue"] });
-      toast.success("تم إكمال الطلب بنجاح");
+      void queryClient.invalidateQueries({ queryKey: ["order-queue"] });
+      toast.success("اكتمل التسليم.");
     },
+    onError: (err: Error) => toast.error(err.message),
   });
 
-  if (isLoading) return <div className="p-8 text-center">جاري التحميل...</div>;
-
-  const waiting = queue?.filter((i) => i.status === "waiting") || [];
-  const processing = queue?.filter((i) => i.status === "processing") || [];
+  const waiting = queue?.filter((i) => i.status === "waiting") ?? [];
+  const processing = queue?.filter((i) => i.status === "processing") ?? [];
+  const codeOf = (item: QueueItem) => item.orderCode || item.order_id.slice(-6);
 
   return (
-    <div className="p-6 space-y-8 animate-in fade-in duration-500 overflow-y-auto max-h-full">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <ClipboardList className="text-blue-500" />
-            طابور تسليم الطلبات الرقمية
-          </h1>
-          <p className="text-muted-foreground mt-1">إدارة وتسليم الحسابات والأكواد للعملاء</p>
-        </div>
-        <div className="flex gap-4">
-          <div className="bg-blue-500/10 text-blue-500 px-4 py-2 rounded-lg flex items-center gap-2">
-            <Timer className="w-4 h-4" />
-            <span>{waiting.length} في الانتظار</span>
-          </div>
-          <div className="bg-amber-500/10 text-amber-500 px-4 py-2 rounded-lg flex items-center gap-2">
-            <Clock className="w-4 h-4" />
-            <span>{processing.length} قيد التنفيذ</span>
-          </div>
+    <AdminPage title="طابور التسليم" subtitle="حسابات وأكواد تنتظر التسليم للزبائن.">
+      <div className="space-y-8">
+        <StatRow columns={2}>
+          <StatTile
+            label="جديدة"
+            value={waiting.length}
+            tone={waiting.length ? "warning" : undefined}
+            loading={isLoading}
+          />
+          <StatTile label="قيد التنفيذ" value={processing.length} loading={isLoading} />
+        </StatRow>
+
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-6">
+          <Section title="جديدة">
+            <QueueList
+              loading={isLoading}
+              items={waiting}
+              empty="لا طلبات تنتظر."
+              render={(item) => (
+                <QueueRow code={codeOf(item)} name={item.userName}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    loading={claim.isPending && claim.variables === item.order_id}
+                    disabled={claim.isPending}
+                    onClick={() => claim.mutate(item.order_id)}
+                  >
+                    استلام
+                  </Button>
+                </QueueRow>
+              )}
+            />
+          </Section>
+
+          <Section title="قيد التنفيذ">
+            <QueueList
+              loading={isLoading}
+              items={processing}
+              empty="لا طلبات قيد التنفيذ."
+              render={(item) => (
+                <QueueRow code={codeOf(item)} name={item.userName}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={ExternalLink}
+                    onClick={() => window.open(`/chat/${item.order_id}`, "_blank")}
+                  >
+                    المحادثة
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon={CheckCircle2}
+                    loading={complete.isPending && complete.variables === item.order_id}
+                    disabled={complete.isPending}
+                    onClick={() => complete.mutate(item.order_id)}
+                  >
+                    إكمال
+                  </Button>
+                </QueueRow>
+              )}
+            />
+          </Section>
         </div>
       </div>
+    </AdminPage>
+  );
+}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Waiting List */}
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold flex items-center gap-2 px-1">
-            <Timer className="w-5 h-5 text-blue-500" />
-            طلبات جديدة (انتظار)
-          </h2>
-          <div className="space-y-3">
-            {waiting.length === 0 ? (
-              <div className="border border-dashed rounded-xl p-12 text-center text-muted-foreground">
-                لا توجد طلبات في الانتظار حالياً
-              </div>
-            ) : (
-              waiting.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-card border rounded-xl p-4 flex items-center justify-between hover:border-blue-500/50 transition-colors shadow-sm"
-                >
-                  <div className="space-y-1">
-                    <div className="font-bold text-lg">
-                      طلب #{item.orderCode || item.order_id.slice(-6)}
-                    </div>
-                    <div className="text-sm text-muted-foreground flex items-center gap-2">
-                      <User className="w-3 h-3" />
-                      {item.userName || "عميل"}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => claimMutation.mutate(item.order_id)}
-                      disabled={claimMutation.isPending}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 disabled:opacity-50"
-                    >
-                      استلام الطلب
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </section>
+function QueueList({
+  loading,
+  items,
+  empty,
+  render,
+}: {
+  loading: boolean;
+  items: QueueItem[];
+  empty: string;
+  render: (item: QueueItem) => ReactNode;
+}) {
+  return (
+    <Panel flush>
+      {loading ? (
+        <div className="space-y-3 p-4">
+          <Skeleton className="h-4 w-2/3" />
+          <Skeleton className="h-4 w-1/2" />
+        </div>
+      ) : items.length === 0 ? (
+        <EmptyState icon={Inbox} title={empty} compact />
+      ) : (
+        <ul className="divide-y divide-border">
+          {items.map((item) => (
+            <li key={item.id}>{render(item)}</li>
+          ))}
+        </ul>
+      )}
+    </Panel>
+  );
+}
 
-        {/* Processing List */}
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold flex items-center gap-2 px-1">
-            <Clock className="w-5 h-5 text-amber-500" />
-            طلبات قيد التنفيذ (خاصتك)
-          </h2>
-          <div className="space-y-3">
-            {processing.length === 0 ? (
-              <div className="border border-dashed rounded-xl p-12 text-center text-muted-foreground">
-                لا توجد طلبات قيد التنفيذ حالياً
-              </div>
-            ) : (
-              processing.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-card border border-amber-500/30 rounded-xl p-4 space-y-4 shadow-sm"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-1">
-                      <div className="font-bold text-lg">
-                        طلب #{item.orderCode || item.order_id.slice(-6)}
-                      </div>
-                      <div className="text-sm text-muted-foreground">{item.userName}</div>
-                    </div>
-                    <div className="bg-amber-500/10 text-amber-500 text-xs px-2 py-1 rounded-full border border-amber-500/20">
-                      جاري المعالجة
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => window.open(`/chat/${item.order_id}`, "_blank")}
-                      className="flex-1 bg-secondary hover:bg-secondary/80 text-secondary-foreground py-2 rounded-lg flex items-center justify-center gap-2 transition-colors"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      فتح المحادثة
-                    </button>
-                    <button
-                      onClick={() => completeMutation.mutate(item.order_id)}
-                      disabled={completeMutation.isPending}
-                      className="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      إكمال التسليم
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </section>
+function QueueRow({ code, name, children }: { code: string; name?: string; children: ReactNode }) {
+  return (
+    <div className="flex min-h-[60px] flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+      <div className="min-w-0">
+        <div dir="ltr" className="adm-num text-end font-bold tabular-nums">
+          {code}
+        </div>
+        <div className="truncate text-[13px] text-muted-foreground">{name || "زبون"}</div>
       </div>
+      <div className="flex items-center gap-2">{children}</div>
     </div>
   );
 }
