@@ -27,12 +27,12 @@ describe("the hand-over to a person", () => {
   it("counts down from ten and asks once, at ten seconds", () => {
     const onDone = vi.fn();
     render(<HandoffCountdown onDone={onDone} onCancel={() => {}} />);
-    expect(screen.getByTestId("handoff-seconds").textContent).toBe("10s");
+    expect(screen.getByTestId("handoff-seconds").textContent).toBe("10 ث");
 
     act(() => {
       vi.advanceTimersByTime(3_000);
     });
-    expect(screen.getByTestId("handoff-seconds").textContent).toBe("7s");
+    expect(screen.getByTestId("handoff-seconds").textContent).toBe("7 ث");
 
     act(() => {
       vi.advanceTimersByTime(6_700);

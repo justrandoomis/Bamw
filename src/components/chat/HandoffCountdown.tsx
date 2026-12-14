@@ -1,7 +1,7 @@
 import { m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { tr } from "@/i18n";
+import { currentLang, tr } from "@/i18n";
 
 import { POP_SPRING } from "./chatMotion";
 
@@ -57,14 +57,15 @@ export function HandoffCountdown({
       transition={POP_SPRING}
       role="status"
       className="relative z-20 flex items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 shadow-sm"
-      dir="rtl"
+      dir={currentLang() === "en" || currentLang() === "tr" ? "ltr" : "rtl"}
     >
       <div className="flex items-center gap-3">
         <div
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white font-mono font-black text-xs shadow-xs tabular-nums"
           data-testid="handoff-seconds"
         >
-          {remaining}s
+          {/* Owner (2026-12-15): Arabic and English for now — «10 ث» or "10s". */}
+          {currentLang() === "ar" ? `${remaining} ث` : `${remaining}s`}
         </div>
         <div>
           <p className="text-xs font-black text-amber-950 dark:text-amber-200">
