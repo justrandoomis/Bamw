@@ -1,155 +1,91 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  BadgeCheck,
-  Check,
-  Clock,
-  ExternalLink,
-  ImageOff,
-  Loader2,
-  ShieldCheck,
-  User as UserIcon,
-  X,
-} from "lucide-react";
+import { Check, CheckCircle2, ExternalLink, ImageOff, Wallet, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { adminApi } from "@/lib/api";
 import type { RechargeRequestWithUser } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-const METHOD_LABEL: Record<string, string> = {
-  zain_cash: "زين كاش",
-  rafidain: "ماستركارد الرافدين",
-  crypto: "عملات رقمية",
-  eshop_card: "بطاقة Nintendo",
-  banan_code: "كود بنانتو",
-};
+import {
+  Button,
+  DataList,
+  EmptyState,
+  formatMoney,
+  formatRelative,
+  KeyValue,
+  Money,
+  Panel,
+  Section,
+  Sheet,
+  StatusBadge,
+  TextInput,
+  useConfirm,
+} from "./kit";
+import { methodLabel } from "./rechargeMethods";
 
-const IQD = new Intl.NumberFormat("en-US");
-
-function money(amount: number | undefined): string {
-  return `${IQD.format(Math.round(Number(amount ?? 0)))} د.ع`;
-}
-
-function when(value: string | undefined): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString("ar-EG", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
+const memberName = (request: RechargeRequestWithUser) =>
+  request.user?.name || request.userName || "عضو غير معروف";
 
 /**
- * Proof of payment, shown rather than linked.
- *
- * The receipt is the whole basis for the decision, so it belongs on screen
- * next to the request. It is served from the private files route, which only
- * an administrator can read, and it opens full size on click.
+ * Proof of payment, shown rather than linked: the receipt is the whole basis
+ * for the decision. Served from the private files route, which only an
+ * administrator can read. A picture that does not load becomes a link.
  */
-function ProofThumbnail({ url }: { url: string }) {
+function ProofImage({
+  url,
+  onOpen,
+  className,
+}: {
+  url: string;
+  onOpen: () => void;
+  className?: string;
+}) {
   const [failed, setFailed] = useState(false);
-  const [zoomed, setZoomed] = useState(false);
-
   if (failed) {
     return (
       <a
         href={url}
         target="_blank"
         rel="noreferrer"
-        className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-muted/40 text-[10px] font-bold text-muted-foreground"
+        className={cn(
+          "flex flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border bg-muted text-[13px] font-semibold text-muted-foreground",
+          className,
+        )}
       >
-        <ImageOff className="h-4 w-4" />
+        <ImageOff className="h-5 w-5" aria-hidden="true" />
         فتح الإثبات
       </a>
     );
   }
-
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setZoomed(true)}
-        className="group relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-border bg-muted"
-        title="اضغط لتكبير الإثبات"
-      >
-        <img
-          src={url}
-          alt="إثبات الدفع"
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="h-full w-full object-cover transition-transform group-hover:scale-105"
-        />
-        <span className="absolute inset-x-0 bottom-0 bg-black/55 py-0.5 text-center text-[9px] font-bold text-white">
-          الإثبات
-        </span>
-      </button>
-
-      {zoomed && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4"
-          onClick={() => setZoomed(false)}
-        >
-          <div className="max-h-full max-w-3xl overflow-auto" onClick={(e) => e.stopPropagation()}>
-            <img src={url} alt="إثبات الدفع" className="w-full rounded-xl" />
-            <div className="mt-3 flex justify-center gap-2">
-              <a
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-black"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                فتح في تبويب جديد
-              </a>
-              <button
-                type="button"
-                onClick={() => setZoomed(false)}
-                className="rounded-xl bg-white/15 px-4 py-2 text-xs font-bold text-white"
-              >
-                إغلاق
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label="تكبير صورة الإثبات"
+      className={cn("overflow-clip rounded-lg border border-border bg-muted", className)}
+    >
+      <img
+        src={url}
+        alt="إثبات الدفع"
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-contain"
+      />
+    </button>
   );
 }
 
-function MemberCard({ request }: { request: RechargeRequestWithUser }) {
-  const user = request.user;
+function NoProof({ className }: { className?: string }) {
   return (
-    <div className="min-w-0 flex-1 space-y-1">
-      <div className="flex flex-wrap items-center gap-2">
-        <UserIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
-        <span className="font-black">{user?.name || "عضو غير معروف"}</span>
-        {user?.username && (
-          <span className="text-[11px] text-muted-foreground" dir="ltr">
-            @{user.username}
-          </span>
-        )}
-        {user?.isAdmin && (
-          <span className="rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-bold text-blue-600">
-            مشرف
-          </span>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-        {user?.phone && <span dir="ltr">{user.phone}</span>}
-        {user?.email && (
-          <span className="truncate" dir="ltr">
-            {user.email}
-          </span>
-        )}
-        <span dir="ltr">{request.userId}</span>
-      </div>
-      <p className="text-[11px] font-bold text-muted-foreground">
-        الرصيد الحالي: {money(user?.walletBalance)}
-      </p>
+    <div
+      className={cn(
+        "flex flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border bg-muted text-[13px] font-semibold text-muted-foreground",
+        className,
+      )}
+    >
+      <ImageOff className="h-5 w-5" aria-hidden="true" />
+      بلا إثبات
     </div>
   );
 }
@@ -158,7 +94,10 @@ function MemberCard({ request }: { request: RechargeRequestWithUser }) {
  * Review queue for wallet top-ups, plus the log of everything already settled.
  *
  * Approving moves real money, so the decision is made with the receipt and the
- * member's identity both in view, and every settled request keeps who decided
+ * member's identity both in view, and it is confirmed with the amount and the
+ * name spelled out. The queue shows one request at a time — its proof large,
+ * reject and approve under the thumb — and the rest wait in a short list
+ * underneath; tap one to bring it up. Every settled request keeps who decided
  * it, when, and how much actually reached the wallet.
  */
 export function RechargeReviewPanel({
@@ -171,11 +110,22 @@ export function RechargeReviewPanel({
   compact?: boolean;
 }) {
   const queryClient = useQueryClient();
+  const { confirm, dialog } = useConfirm();
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [proofUrl, setProofUrl] = useState<string | null>(null);
+  const [openSettled, setOpenSettled] = useState<RechargeRequestWithUser | null>(null);
 
-  const pending = requests.filter((r) => r.status === "pending");
+  /* The queue is fair: the request that has waited longest comes up first. */
+  const waitedSince = (r: RechargeRequestWithUser) => Date.parse(String(r.createdAt ?? "")) || 0;
+  const pending = requests
+    .filter((r) => r.status === "pending")
+    .sort((a, b) => waitedSince(a) - waitedSince(b));
   const settled = requests.filter((r) => r.status !== "pending");
+
+  const current = pending.find((r) => r.id === focusedId) ?? pending[0] ?? null;
+  const others = pending.filter((r) => r !== current);
 
   const afterSettle = () => {
     void queryClient.invalidateQueries({ queryKey: ["admin-users"] });
@@ -192,12 +142,13 @@ export function RechargeReviewPanel({
     onSuccess: (result: any, variables) => {
       if (variables.approve) {
         toast.success(
-          `تمت الموافقة وإضافة ${money(result?.creditedAmount)} — الرصيد الآن ${money(result?.balance)}`,
+          `تمت الموافقة وإضافة ${formatMoney(result?.creditedAmount)} — الرصيد الآن ${formatMoney(result?.balance)}`,
         );
       } else {
         toast.success("تم رفض الطلب");
       }
       setNotes((prev) => ({ ...prev, [variables.id]: "" }));
+      setFocusedId(null);
       afterSettle();
     },
     onError: (error: any) => {
@@ -218,185 +169,310 @@ export function RechargeReviewPanel({
     onSettled: () => setBusyId(null),
   });
 
+  const decide = async (request: RechargeRequestWithUser, approve: boolean) => {
+    const ok = await confirm(
+      approve
+        ? {
+            title: `إضافة ${formatMoney(request.amount)} إلى محفظة ${memberName(request)}؟`,
+            description: `${methodLabel(request.method)} · الرصيد الآن ${formatMoney(request.user?.walletBalance)}. تأكد من الإثبات قبل الموافقة.`,
+            confirmLabel: "موافقة وإضافة الرصيد",
+            tone: "default",
+          }
+        : {
+            title: "رفض طلب الشحن؟",
+            description: `لن يُضاف شيء إلى محفظة ${memberName(request)}.`,
+            confirmLabel: "رفض الطلب",
+          },
+    );
+    if (ok) review.mutate({ id: request.id, approve });
+  };
+
   return (
-    <div className="space-y-6">
-      <section className="space-y-3">
-        <h2 className="flex items-center gap-2 text-lg font-black">
-          <Clock className="h-5 w-5 text-amber-500" />
-          طلبات التعبئة المعلقة
-          {pending.length > 0 && (
-            <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-700">
-              {pending.length}
-            </span>
-          )}
-        </h2>
-
-        {pending.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center text-sm font-bold text-muted-foreground">
-            لا يوجد طلبات معلقة
-          </div>
+    <div className="space-y-8">
+      <Section
+        title="بانتظار المراجعة"
+        description={
+          pending.length > 1 ? `${pending.length} طلبات تنتظر — تبدأ بالأقدم.` : undefined
+        }
+      >
+        {!current ? (
+          <Panel flush>
+            <EmptyState icon={CheckCircle2} compact title="لا طلبات تنتظر المراجعة." />
+          </Panel>
         ) : (
-          <div className="space-y-3">
-            {pending.map((request) => (
-              <div
-                key={request.id}
-                className="rounded-2xl border border-border bg-card p-4 shadow-sm"
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-                  {request.proofUrl ? (
-                    <ProofThumbnail url={request.proofUrl} />
-                  ) : (
-                    <div className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-muted/40 text-[10px] font-bold text-muted-foreground">
-                      <ImageOff className="h-4 w-4" />
-                      بلا إثبات
-                    </div>
-                  )}
-
-                  <MemberCard request={request} />
-
-                  <div className="shrink-0 text-left sm:text-right">
-                    <p className="text-lg font-black">{money(request.amount)}</p>
-                    <p className="text-[11px] font-bold text-muted-foreground">
-                      {METHOD_LABEL[request.method] ?? request.method}
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">{when(request.createdAt)}</p>
-                    {request.eshopCode && (
-                      <p className="mt-1 font-mono text-[10px]" dir="ltr">
-                        {request.eshopCode}
+          <>
+            <Panel flush>
+              <article aria-label={`طلب شحن من ${memberName(current)}`}>
+                <div className="grid gap-4 p-4 md:grid-cols-[11rem_1fr]">
+                  <div className="flex items-start justify-between gap-3 md:col-start-2 md:row-start-1">
+                    <div className="min-w-0">
+                      <p className="truncate text-[16px] font-bold">{memberName(current)}</p>
+                      <p className="truncate text-[13px] text-muted-foreground" dir="ltr">
+                        {current.user?.phone ||
+                          (current.user?.username ? `@${current.user.username}` : current.userId)}
                       </p>
-                    )}
+                    </div>
+                    <div className="shrink-0 text-end">
+                      <Money value={current.amount} className="text-[22px] font-extrabold" />
+                      <p className="text-[13px] text-muted-foreground">
+                        {methodLabel(current.method)}
+                      </p>
+                    </div>
+                  </div>
+                  {current.proofUrl ? (
+                    <ProofImage
+                      key={current.id}
+                      url={current.proofUrl}
+                      onOpen={() => setProofUrl(current.proofUrl!)}
+                      className="h-44 w-full md:col-start-1 md:row-span-2 md:row-start-1 md:h-44"
+                    />
+                  ) : (
+                    <NoProof className="h-16 w-full md:col-start-1 md:row-span-2 md:row-start-1 md:h-44" />
+                  )}
+                  <div className="min-w-0 space-y-3 md:col-start-2 md:row-start-2">
+                    <KeyValue
+                      items={[
+                        {
+                          label: "الرصيد الحالي",
+                          value: <Money value={current.user?.walletBalance} />,
+                        },
+                        { label: "وقت الطلب", value: formatRelative(current.createdAt) || "—" },
+                        ...(current.eshopCode
+                          ? [
+                              {
+                                label: "الكود",
+                                value: current.eshopCode,
+                                ltr: true,
+                                copy: current.eshopCode,
+                              },
+                            ]
+                          : []),
+                        ...(current.user?.email
+                          ? [{ label: "البريد", value: current.user.email, ltr: true }]
+                          : []),
+                        ...(current.user?.isAdmin
+                          ? [{ label: "الحساب", value: <StatusBadge tone="info">مشرف</StatusBadge> }]
+                          : []),
+                      ]}
+                    />
+                    <TextInput
+                      aria-label="ملاحظة مع القرار"
+                      placeholder="ملاحظة تُحفظ مع القرار (اختياري)"
+                      value={notes[current.id] ?? ""}
+                      onChange={(e) =>
+                        setNotes((prev) => ({ ...prev, [current.id]: e.target.value }))
+                      }
+                    />
                   </div>
                 </div>
-
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <input
-                    value={notes[request.id] ?? ""}
-                    onChange={(e) =>
-                      setNotes((prev) => ({ ...prev, [request.id]: e.target.value }))
-                    }
-                    placeholder="ملاحظة تُحفظ مع القرار (اختياري)"
-                    className="flex-1 rounded-xl border border-border bg-muted/40 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-blue-500/20"
-                  />
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      disabled={busyId === request.id}
-                      onClick={() => review.mutate({ id: request.id, approve: true })}
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50 sm:flex-none"
-                    >
-                      {busyId === request.id ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Check className="h-4 w-4" />
-                      )}
-                      موافقة وإضافة الرصيد
-                    </button>
-                    <button
-                      type="button"
-                      disabled={busyId === request.id}
-                      onClick={() => review.mutate({ id: request.id, approve: false })}
-                      className="flex items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700 disabled:opacity-50"
-                    >
-                      <X className="h-4 w-4" />
-                      رفض
-                    </button>
-                  </div>
+                <div className="flex gap-2 border-t border-border p-3 md:justify-end">
+                  <Button
+                    variant="dangerQuiet"
+                    icon={X}
+                    disabled={busyId === current.id}
+                    onClick={() => void decide(current, false)}
+                  >
+                    رفض
+                  </Button>
+                  <Button
+                    variant="primary"
+                    block
+                    className="md:w-auto md:max-w-[280px] md:px-8"
+                    icon={Check}
+                    loading={busyId === current.id}
+                    onClick={() => void decide(current, true)}
+                  >
+                    موافقة وإضافة الرصيد
+                  </Button>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+              </article>
+            </Panel>
 
-      <section className="space-y-3">
-        <h2 className="flex items-center gap-2 text-lg font-black">
-          <ShieldCheck className="h-5 w-5 text-emerald-600" />
-          سجل العمليات
-        </h2>
-
-        {settled.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-muted/30 p-6 text-center text-sm font-bold text-muted-foreground">
-            لا توجد عمليات سابقة بعد
-          </div>
-        ) : (
-          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-            <table className="w-full min-w-[640px] text-right text-xs">
-              <thead className="bg-muted/50 text-[11px] text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-3 font-bold">العضو</th>
-                  <th className="px-4 py-3 font-bold">المبلغ</th>
-                  <th className="px-4 py-3 font-bold">الطريقة</th>
-                  <th className="px-4 py-3 font-bold">القرار</th>
-                  <th className="px-4 py-3 font-bold">بواسطة</th>
-                  <th className="px-4 py-3 font-bold">التاريخ</th>
-                  <th className="px-4 py-3 font-bold">الإثبات</th>
-                </tr>
-              </thead>
-              <tbody>
-                {settled.slice(0, compact ? 10 : 100).map((request) => (
-                  <tr key={request.id} className="border-t border-border/60">
-                    <td className="px-4 py-3">
-                      <span className="font-bold">{request.user?.name || request.userId}</span>
-                      {request.adminNotes && (
-                        <p className="text-[10px] text-muted-foreground">{request.adminNotes}</p>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 font-bold">
-                      {money(request.creditedAmount ?? request.amount)}
-                      {request.creditedAmount != null &&
-                        request.creditedAmount !== request.amount && (
-                          <span className="mr-1 text-[10px] font-bold text-emerald-600">
-                            (+مكافأة)
+            {others.length ? (
+              <Panel title="تنتظر بعده" flush>
+                <ul className="divide-y divide-border">
+                  {others.map((request) => (
+                    <li key={request.id}>
+                      <button
+                        type="button"
+                        onClick={() => setFocusedId(request.id)}
+                        className="flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-[var(--adm-hover)]"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-semibold">
+                            {memberName(request)}
                           </span>
-                        )}
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">
-                      {METHOD_LABEL[request.method] ?? request.method}
-                    </td>
-                    <td className="px-4 py-3">
-                      {request.status === "approved" ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-700">
-                          <BadgeCheck className="h-3 w-3" />
-                          مقبول
+                          <span className="block truncate text-[12.5px] text-muted-foreground">
+                            {methodLabel(request.method)} · {formatRelative(request.createdAt)}
+                            {request.proofUrl ? "" : " · بلا إثبات"}
+                          </span>
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2 py-0.5 font-bold text-rose-700">
-                          <X className="h-3 w-3" />
-                          مرفوض
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">
-                      {request.reviewedByName || request.reviewedBy || "—"}
-                      {request.reviewSource === "telegram" && (
-                        <span className="mr-1 text-[10px]">(تليجرام)</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-[11px] text-muted-foreground">
-                      {when(request.reviewedAt || request.updatedAt)}
-                    </td>
-                    <td className="px-4 py-3">
-                      {request.proofUrl ? (
-                        <a
-                          href={request.proofUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-blue-600 hover:underline"
-                        >
-                          عرض <ExternalLink className="h-3 w-3" />
-                        </a>
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                        <Money value={request.amount} className="font-bold" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            ) : null}
+          </>
         )}
-      </section>
+      </Section>
+
+      <Section title="سجل العمليات">
+        <DataList<RechargeRequestWithUser>
+          label="سجل الشحن"
+          rows={settled.slice(0, compact ? 10 : 100)}
+          rowKey={(r) => r.id}
+          onRowClick={setOpenSettled}
+          activeKey={openSettled?.id}
+          columns={[
+            {
+              key: "member",
+              header: "العضو",
+              cell: (r) => (
+                <div className="min-w-0">
+                  <div className="truncate font-semibold">{r.user?.name || r.userId}</div>
+                  {r.adminNotes ? (
+                    <div className="truncate text-[12.5px] text-muted-foreground">
+                      {r.adminNotes}
+                    </div>
+                  ) : null}
+                </div>
+              ),
+            },
+            {
+              key: "amount",
+              header: "المبلغ",
+              numeric: true,
+              cell: (r) => <CreditedAmount request={r} />,
+            },
+            {
+              key: "method",
+              header: "الطريقة",
+              hideBelow: "lg",
+              cell: (r) => <span className="text-muted-foreground">{methodLabel(r.method)}</span>,
+            },
+            { key: "decision", header: "القرار", cell: (r) => <Decision request={r} /> },
+            {
+              key: "by",
+              header: "بواسطة",
+              hideBelow: "lg",
+              cell: (r) => <span className="text-muted-foreground">{reviewer(r)}</span>,
+            },
+            {
+              key: "at",
+              header: "التاريخ",
+              hideBelow: "xl",
+              cell: (r) => (
+                <span className="text-muted-foreground">
+                  {formatRelative(r.reviewedAt || r.updatedAt)}
+                </span>
+              ),
+            },
+          ]}
+          card={(r) => ({
+            title: r.user?.name || r.userId,
+            subtitle: `${methodLabel(r.method)} · ${reviewer(r)}`,
+            meta: formatRelative(r.reviewedAt || r.updatedAt),
+            trailing: <CreditedAmount request={r} />,
+            badge: <Decision request={r} />,
+          })}
+          empty={<EmptyState icon={Wallet} compact title="لا عمليات سابقة بعد." />}
+        />
+      </Section>
+
+      <Sheet
+        open={proofUrl !== null}
+        onOpenChange={(open) => (open ? null : setProofUrl(null))}
+        title="إثبات الدفع"
+        size="xl"
+        footer={
+          proofUrl ? (
+            <a
+              href={proofUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card font-bold hover:bg-[var(--adm-hover)] lg:h-10"
+            >
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              فتح في تبويب جديد
+            </a>
+          ) : undefined
+        }
+      >
+        {proofUrl ? (
+          <img src={proofUrl} alt="إثبات الدفع" className="mx-auto w-full max-w-3xl rounded-lg" />
+        ) : null}
+      </Sheet>
+
+      <Sheet
+        open={openSettled !== null}
+        onOpenChange={(open) => (open ? null : setOpenSettled(null))}
+        title={openSettled ? `شحن ${memberName(openSettled)}` : ""}
+        description={openSettled ? methodLabel(openSettled.method) : undefined}
+      >
+        {openSettled ? (
+          <div className="space-y-4">
+            <KeyValue
+              items={[
+                { label: "القرار", value: <Decision request={openSettled} /> },
+                { label: "المطلوب", value: <Money value={openSettled.amount} /> },
+                { label: "وصل إلى المحفظة", value: <CreditedAmount request={openSettled} /> },
+                { label: "بواسطة", value: reviewer(openSettled) },
+                {
+                  label: "التاريخ",
+                  value: formatRelative(openSettled.reviewedAt || openSettled.updatedAt) || "—",
+                },
+                ...(openSettled.adminNotes
+                  ? [{ label: "ملاحظة", value: openSettled.adminNotes }]
+                  : []),
+                {
+                  label: "العضو",
+                  value: openSettled.user?.name || "—",
+                  hint: <span dir="ltr">{openSettled.userId}</span>,
+                },
+              ]}
+            />
+            {openSettled.proofUrl ? (
+              <ProofImage
+                key={openSettled.id}
+                url={openSettled.proofUrl}
+                onOpen={() => setProofUrl(openSettled.proofUrl!)}
+                className="h-64 w-full"
+              />
+            ) : (
+              <NoProof className="h-20 w-full" />
+            )}
+          </div>
+        ) : null}
+      </Sheet>
+      {dialog}
     </div>
+  );
+}
+
+function reviewer(request: RechargeRequestWithUser) {
+  const name = request.reviewedByName || request.reviewedBy || "—";
+  return request.reviewSource === "telegram" ? `${name} (تليجرام)` : name;
+}
+
+function Decision({ request }: { request: RechargeRequestWithUser }) {
+  return request.status === "approved" ? (
+    <StatusBadge tone="success">مقبول</StatusBadge>
+  ) : (
+    <StatusBadge tone="danger">مرفوض</StatusBadge>
+  );
+}
+
+function CreditedAmount({ request }: { request: RechargeRequestWithUser }) {
+  const bonus = request.creditedAmount != null && request.creditedAmount !== request.amount;
+  return (
+    <span className="inline-flex items-baseline gap-1.5">
+      <Money value={request.creditedAmount ?? request.amount} />
+      {bonus ? (
+        <span className="text-[12px] font-bold text-[var(--adm-success-ink)]">+مكافأة</span>
+      ) : null}
+    </span>
   );
 }
 

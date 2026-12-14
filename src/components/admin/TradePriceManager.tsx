@@ -1,33 +1,42 @@
-import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Loader2,
-  Search,
-  Save,
-  RefreshCw,
   AlertTriangle,
-  Percent,
-  Download,
-  Lock,
-  Unlock,
-  CheckCircle2,
-  Gift,
   Coins,
-  ShieldCheck,
-  X,
   FileSpreadsheet,
-  Plus,
-  Trash2,
-  Edit2,
-  SlidersHorizontal,
-  Check,
+  Lock,
+  Percent,
+  RefreshCw,
+  Unlock,
 } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { cn } from "@/lib/utils";
+
 import {
-  CATEGORY_LABEL_AR,
-  type TradeRule,
-  groupRulesByCategory,
-  orderedCategories,
-} from "@/lib/trade-calc";
+  AdminPage,
+  Button,
+  Checkbox,
+  Count,
+  DataList,
+  EmptyState,
+  Field,
+  formatCount,
+  KeyValue,
+  Money,
+  SaveBar,
+  SelectInput,
+  Sheet,
+  StatRow,
+  StatTile,
+  StatusBadge,
+  Switch,
+  tabPanelId,
+  Tabs,
+  TextInput,
+  Toolbar,
+  useIsTableWidth,
+} from "./kit";
 import TradeRulesManager from "./services/TradeRulesManager";
 
 interface CatalogRow {
@@ -55,28 +64,40 @@ interface ImportReport {
   errors: string[];
 }
 
-const money = (n: number) => Math.round(n).toLocaleString("en-US");
+type Draft = { base?: string; bonus?: string; locked?: boolean; enabled?: boolean };
+type Tab = "catalog" | "rules";
 
+const PLATFORM: Record<string, string> = { switch2: "Switch 2", both: "Switch 1+2" };
+const platformOf = (g: CatalogRow) => PLATFORM[String(g.switch_version)] ?? "Switch 1";
+
+const STATUS_FILTERS = [
+  { id: "no_price", label: "بدون سعر" },
+  { id: "stale", label: "سعر قديم (+90 يوم)" },
+  { id: "needs_review", label: "تحتاج مراجعة" },
+  { id: "incomplete", label: "بيانات ناقصة" },
+];
+
+/**
+ * Trade-in prices for Nintendo games: what the shop pays (base) and the store
+ * credit bonus on top, per game — plus the calculation rules on a second tab.
+ *
+ * Prices are edited in place (a table on a desk, a sheet per game on a
+ * phone) and saved together with the SaveBar, exactly as one `bulk_price`
+ * write, as before.
+ */
 export default function TradePriceManager() {
   const qc = useQueryClient();
-  const [activeTab, setActiveTab] = useState<"catalog" | "rules">("catalog");
+  const wide = useIsTableWidth();
+  const [activeTab, setActiveTab] = useState<Tab>("catalog");
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("");
   const [version, setVersion] = useState("");
   const [sort, setSort] = useState("updated");
-  const [drafts, setDrafts] = useState<
-    Record<
-      string,
-      {
-        base?: string;
-        bonus?: string;
-        locked?: boolean;
-        enabled?: boolean;
-      }
-    >
-  >({});
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [bulkPercent, setBulkPercent] = useState("");
+  const [percentOpen, setPercentOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [editing, setEditing] = useState<CatalogRow | null>(null);
 
   // Batch Import state
   const [importing, setImporting] = useState(false);
@@ -93,29 +114,7 @@ export default function TradePriceManager() {
   const [showImportModal, setShowImportModal] = useState(false);
   const [overwriteLockedOnImport, setOverwriteLockedOnImport] = useState(false);
 
-  // Rule Editing state
-  const [editingRule, setEditingRule] = useState<TradeRule | null>(null);
-  const [isRuleModalOpen, setIsRuleModalOpen] = useState(false);
-  const [ruleForm, setRuleForm] = useState<{
-    id?: string;
-    category: string;
-    key: string;
-    label_ar: string;
-    label_en: string;
-    percent: number;
-    sort_order: number;
-    active: boolean;
-  }>({
-    category: "box_presence",
-    key: "",
-    label_ar: "",
-    label_en: "",
-    percent: 0,
-    sort_order: 1,
-    active: true,
-  });
-
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetching } = useQuery({
     queryKey: ["admin-trade-catalog", q, filter, version, sort],
     queryFn: async () => {
       const params = new URLSearchParams({ q, filter, version, sort, limit: "150" });
@@ -124,19 +123,6 @@ export default function TradePriceManager() {
       return (await res.json()) as { items: CatalogRow[]; stats: Record<string, number> };
     },
   });
-
-  const { data: rulesData } = useQuery({
-    queryKey: ["trade-rules"],
-    queryFn: async () => {
-      const res = await fetch("/api/game-catalog?mode=rules");
-      if (!res.ok) return { rules: [] as TradeRule[] };
-      return (await res.json()) as { rules: TradeRule[] };
-    },
-    staleTime: 5 * 60 * 1000,
-  });
-  const rules = rulesData?.rules ?? [];
-  const grouped = useMemo(() => groupRulesByCategory(rules), [rules]);
-  const categories = useMemo(() => orderedCategories(rules), [rules]);
 
   const items = data?.items ?? [];
   const stats = data?.stats ?? {};
@@ -245,6 +231,9 @@ export default function TradePriceManager() {
     }
   };
 
+  /* Games the percentage would touch: the ones on screen that have a price. */
+  const pricedOnScreen = items.filter((g) => Number(g.trade_value_iqd || 0) > 0).length;
+
   const applyPercent = () => {
     const pct = Number(bulkPercent);
     if (!pct) return;
@@ -284,573 +273,470 @@ export default function TradePriceManager() {
     }));
   };
 
-  // Rule CRUD handlers
-  const openNewRuleModal = (category = "box_presence") => {
-    setEditingRule(null);
-    setRuleForm({
-      category,
-      key: "",
-      label_ar: "",
-      label_en: "",
-      percent: 0,
-      sort_order: 10,
-      active: true,
-    });
-    setIsRuleModalOpen(true);
+  const setDraftField = (g: CatalogRow, patch: Partial<Draft>) =>
+    setDrafts((d) => ({ ...d, [g.game_id]: { ...(d[g.game_id] || {}), ...patch } }));
+
+  /* One game as the screen shows it: the draft over the saved row. */
+  const view = (g: CatalogRow) => {
+    const draft = drafts[g.game_id] || {};
+    const baseValStr = draft.base ?? String(g.trade_value_iqd ?? 0);
+    const bonusValStr = draft.bonus ?? String(g.store_offer_bonus_iqd ?? 0);
+    const baseNum = Number(baseValStr) || 0;
+    const bonusNum = Number(bonusValStr) || 0;
+    return {
+      edited: Boolean(drafts[g.game_id]),
+      baseValStr,
+      bonusValStr,
+      bonusNum,
+      total: baseNum + bonusNum,
+      locked: draft.locked !== undefined ? draft.locked : g.trade_value_locked === 1,
+      enabled: draft.enabled !== undefined ? draft.enabled : g.trade_enabled !== 0,
+    };
   };
 
-  const openEditRuleModal = (rule: TradeRule) => {
-    setEditingRule(rule);
-    setRuleForm({
-      id: rule.id,
-      category: rule.category,
-      key: rule.key,
-      label_ar: rule.label_ar,
-      label_en: rule.label_en || "",
-      percent: Number(rule.percent),
-      sort_order: rule.sort_order,
-      active: rule.active === 1 || rule.active === true,
-    });
-    setIsRuleModalOpen(true);
+  const openImport = () => {
+    setShowImportModal(true);
+    setImportReport(null);
   };
-
-  const handleSaveRule = async () => {
-    if (!ruleForm.category || !ruleForm.key || !ruleForm.label_ar) return;
-    setSaving(true);
-    try {
-      await fetch("/api/game-catalog", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          action: "save_rule",
-          ...ruleForm,
-        }),
-      });
-      await qc.invalidateQueries({ queryKey: ["trade-rules"] });
-      setIsRuleModalOpen(false);
-    } finally {
-      setSaving(false);
+  const closeImport = () => {
+    if (!importing) {
+      setShowImportModal(false);
+      setImportReport(null);
     }
   };
 
-  const handleToggleRule = async (ruleId: string) => {
-    await fetch("/api/game-catalog", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "toggle_rule", id: ruleId }),
-    });
-    await qc.invalidateQueries({ queryKey: ["trade-rules"] });
-  };
-
-  const handleDeleteRule = async (ruleId: string) => {
-    if (!confirm("هل أنت متأكد من حذف هذه القاعدة نهائياً؟")) return;
-    await fetch("/api/game-catalog", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "delete_rule", id: ruleId }),
-    });
-    await qc.invalidateQueries({ queryKey: ["trade-rules"] });
-  };
+  const editingView = editing ? view(editing) : null;
 
   return (
-    <div className="space-y-6" dir="rtl">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-black flex items-center gap-2">
-            <Coins className="w-5 h-5 text-amber-500" />
-            محرك تسعير وقواعد استبدال ألعاب نينتندو
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            إدارة الكتالوج الرسمي، مكافآت رصيد المتجر، وقواعد نسب وفحص المقايضة.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Tab Switcher */}
-          <div className="bg-muted p-1 rounded-xl flex items-center gap-1 border border-border">
-            <button
-              onClick={() => setActiveTab("catalog")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                activeTab === "catalog"
-                  ? "bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              🎮 تسعير ألعاب الكتالوج
-            </button>
-            <button
-              onClick={() => setActiveTab("rules")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                activeTab === "rules"
-                  ? "bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              ⚙️ قواعد ونسب الحساب
-            </button>
-          </div>
+    <AdminPage
+      title="أسعار المقايضة"
+      subtitle="كم يدفع المتجر لكل لعبة، ومكافأة رصيد المتجر فوقها."
+      secondaryActions={[
+        { label: "استيراد تسعيرة العراق", icon: FileSpreadsheet, onSelect: openImport },
+        {
+          label: "تعديل الأسعار بنسبة",
+          icon: Percent,
+          onSelect: () => {
+            setActiveTab("catalog");
+            setPercentOpen(true);
+          },
+        },
+        {
+          label: "تحديث",
+          icon: RefreshCw,
+          onSelect: () => {
+            qc.invalidateQueries({ queryKey: ["admin-trade-catalog"] });
+            qc.invalidateQueries({ queryKey: ["trade-rules"] });
+          },
+        },
+      ]}
+    >
+      <Tabs<Tab>
+        label="أقسام المقايضة"
+        idPrefix="trade"
+        value={activeTab}
+        onChange={setActiveTab}
+        className="mb-6"
+        tabs={[
+          { value: "catalog", label: "أسعار الألعاب" },
+          { value: "rules", label: "قواعد الحساب" },
+        ]}
+      />
 
-          <button
-            onClick={() => {
-              setShowImportModal(true);
-              setImportReport(null);
-            }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-all"
-          >
-            <FileSpreadsheet className="w-4 h-4" />
-            استيراد تسعيرة العراق
-          </button>
-          {dirty > 0 && activeTab === "catalog" && (
-            <button
-              onClick={saveAll}
-              disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md animate-in fade-in"
-            >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-              حفظ {dirty} تعديل
-            </button>
-          )}
-          <button
-            onClick={() => {
-              qc.invalidateQueries({ queryKey: ["admin-trade-catalog"] });
-              qc.invalidateQueries({ queryKey: ["trade-rules"] });
-            }}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl border border-border bg-card hover:bg-muted font-bold text-sm"
-          >
-            <RefreshCw className="w-4 h-4" />
-            تحديث
-          </button>
-        </div>
-      </div>
+      <div role="tabpanel" id={tabPanelId("trade", activeTab)} aria-labelledby={`trade-tab-${activeTab}`}>
+        {activeTab === "catalog" ? (
+          <div className="space-y-6">
+            <StatRow columns={3}>
+              <StatTile label="كل الألعاب" value={<Count value={stats["total"]} />} loading={isLoading} />
+              <StatTile
+                label="بدون سعر"
+                value={<Count value={stats["no_price"]} />}
+                tone={Number(stats["no_price"] || 0) > 0 ? "warning" : undefined}
+                loading={isLoading}
+                onClick={() => setFilter("no_price")}
+              />
+              <StatTile label="استبدال مفعّل" value={<Count value={stats["trade_enabled_count"]} />} loading={isLoading} />
+              <StatTile label="أسعار مقفلة" value={<Count value={stats["locked_count"]} />} loading={isLoading} />
+              <StatTile label="فيها مكافأة" value={<Count value={stats["with_bonus"]} />} loading={isLoading} />
+              <StatTile label="ألعاب Switch 2" value={<Count value={stats["switch2"]} />} loading={isLoading} />
+            </StatRow>
 
-      {activeTab === "catalog" ? (
-        <>
-          {/* Stats Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-            {[
-              { label: "إجمالي الألعاب", value: stats["total"] ?? 0, color: "text-foreground" },
-              { label: "ألعاب Switch 2", value: stats["switch2"] ?? 0, color: "text-red-500" },
-              { label: "تحتوي مكافأة", value: stats["with_bonus"] ?? 0, color: "text-emerald-500" },
-              {
-                label: "استبدال مفعّل",
-                value: stats["trade_enabled_count"] ?? 0,
-                color: "text-blue-500",
-              },
-              { label: "أسعار مقفلة", value: stats["locked_count"] ?? 0, color: "text-amber-500" },
-              { label: "بدون تسعير", value: stats["no_price"] ?? 0, color: "text-rose-500" },
-            ].map((s) => (
-              <div
-                key={s.label}
-                className="bg-card border border-border rounded-2xl p-3.5 shadow-sm"
-              >
-                <div className="text-[11px] text-muted-foreground font-bold">{s.label}</div>
-                <div className={`text-xl font-black mt-1 ${s.color}`}>
-                  {money(Number(s.value || 0))}
-                </div>
-              </div>
-            ))}
-          </div>
+            <div>
+              <Toolbar
+                search={{ value: q, onChange: setQ, placeholder: "ابحث باسم اللعبة" }}
+                filters={{
+                  label: "الحالة",
+                  single: true,
+                  value: filter ? [filter] : [],
+                  onChange: (next) => setFilter(next[0] ?? ""),
+                  options: STATUS_FILTERS,
+                }}
+                extra={
+                  <label className="flex items-center gap-2">
+                    <span className="shrink-0 text-[13px] font-semibold text-muted-foreground">الجهاز</span>
+                    <SelectInput value={version} onChange={(e) => setVersion(e.target.value)} className="min-w-[150px]">
+                      <option value="">كل الأجهزة</option>
+                      <option value="switch1">Nintendo Switch 1</option>
+                      <option value="switch2">Nintendo Switch 2</option>
+                      <option value="both">كلا الجيلين</option>
+                    </SelectInput>
+                  </label>
+                }
+                sort={{
+                  value: sort,
+                  onChange: setSort,
+                  options: [
+                    { id: "updated", label: "الأحدث تعديلاً" },
+                    { id: "price", label: "الأعلى سعراً" },
+                    { id: "title", label: "أبجدياً (A-Z)" },
+                  ],
+                }}
+                summary={items.length >= 150 ? "يُعرض أول 150 لعبة — ضيّق البحث لترى غيرها." : undefined}
+              />
 
-          {/* Filter and Search Bar */}
-          <div className="bg-card border border-border rounded-2xl p-4 flex flex-wrap gap-3 items-center shadow-sm">
-            <div className="relative flex-1 min-w-[220px]">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="بحث باسم اللعبة أو الكتالوج..."
-                className="w-full bg-background border border-border rounded-xl py-2 pr-9 pl-3 text-sm outline-none focus:border-primary"
+              <DataList<CatalogRow>
+                label="أسعار المقايضة"
+                rows={items}
+                rowKey={(g) => g.game_id}
+                loading={isLoading || isFetching}
+                onRowClick={wide ? undefined : setEditing}
+                activeKey={editing?.game_id}
+                columns={[
+                  {
+                    key: "title",
+                    header: "اللعبة",
+                    cell: (g) => (
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 font-semibold">
+                          {g.needs_review ? (
+                            <AlertTriangle
+                              className="h-4 w-4 shrink-0 text-[var(--adm-warning)]"
+                              aria-label="تحتاج مراجعة"
+                            />
+                          ) : null}
+                          <span className="truncate">{g.title}</span>
+                        </div>
+                        <div className="text-[12.5px] text-muted-foreground">
+                          {platformOf(g)} · {g.publisher || "Nintendo"} · اكتمال{" "}
+                          <span className="adm-num">{Number(g.completeness || 0)}%</span>
+                        </div>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: "base",
+                    header: "القيمة الأساسية",
+                    width: "w-[132px]",
+                    cell: (g) => (
+                      <TextInput
+                        aria-label={`القيمة الأساسية لـ ${g.title}`}
+                        dir="ltr"
+                        inputMode="numeric"
+                        value={view(g).baseValStr}
+                        onChange={(e) => setDraftField(g, { base: e.target.value })}
+                        className="h-9 font-bold lg:h-9"
+                      />
+                    ),
+                  },
+                  {
+                    key: "bonus",
+                    header: "مكافأة المتجر",
+                    width: "w-[132px]",
+                    cell: (g) => (
+                      <TextInput
+                        aria-label={`مكافأة المتجر لـ ${g.title}`}
+                        dir="ltr"
+                        inputMode="numeric"
+                        value={view(g).bonusValStr}
+                        onChange={(e) => setDraftField(g, { bonus: e.target.value })}
+                        className={cn("h-9 font-bold lg:h-9", view(g).bonusNum > 0 && "text-[var(--adm-success-ink)]")}
+                      />
+                    ),
+                  },
+                  {
+                    key: "total",
+                    header: "رصيد المتجر",
+                    numeric: true,
+                    cell: (g) => <Money value={view(g).total} className="font-bold" />,
+                  },
+                  {
+                    key: "lock",
+                    header: "القفل",
+                    align: "center",
+                    width: "w-[64px]",
+                    cell: (g) => {
+                      const locked = view(g).locked;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => toggleLock(g)}
+                          aria-pressed={locked}
+                          aria-label={locked ? `فك قفل سعر ${g.title}` : `قفل سعر ${g.title}`}
+                          title={locked ? "السعر مقفل ضد التحديث التلقائي" : "السعر قابل للتحديث"}
+                          className={cn(
+                            "grid h-9 w-9 place-items-center rounded-lg border transition-colors",
+                            locked
+                              ? "border-[color-mix(in_oklab,var(--adm-warning)_45%,transparent)] bg-[var(--adm-warning-tint)] text-[var(--adm-warning-ink)]"
+                              : "border-border text-muted-foreground hover:text-foreground",
+                          )}
+                        >
+                          {locked ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
+                        </button>
+                      );
+                    },
+                  },
+                  {
+                    key: "enabled",
+                    header: "مفعّل",
+                    align: "center",
+                    width: "w-[72px]",
+                    cell: (g) => (
+                      <Switch
+                        checked={view(g).enabled}
+                        label={`استبدال ${g.title}`}
+                        onChange={() => toggleEnabled(g)}
+                      />
+                    ),
+                  },
+                  {
+                    key: "updated",
+                    header: "آخر تحديث",
+                    hideBelow: "xl",
+                    cell: (g) => (
+                      <span className="adm-num whitespace-nowrap text-muted-foreground">
+                        {g.trade_value_updated_at ? g.trade_value_updated_at.slice(0, 10) : "—"}
+                      </span>
+                    ),
+                  },
+                ]}
+                card={(g) => {
+                  const v = view(g);
+                  const flags = [
+                    g.needs_review ? "تحتاج مراجعة" : "",
+                    v.locked ? "مقفل" : "",
+                    v.bonusNum > 0 ? `+${formatCount(v.bonusNum)} مكافأة` : "",
+                  ].filter(Boolean);
+                  return {
+                    title: g.title,
+                    subtitle: `${platformOf(g)} · ${g.publisher || "Nintendo"}`,
+                    meta: flags.join(" · ") || undefined,
+                    trailing: <Money value={v.total} />,
+                    badge: v.edited ? (
+                      <StatusBadge tone="warning">معدّل</StatusBadge>
+                    ) : v.enabled ? undefined : (
+                      <StatusBadge tone="neutral">معطّل</StatusBadge>
+                    ),
+                  };
+                }}
+                empty={
+                  <EmptyState
+                    icon={Coins}
+                    compact
+                    title="لا ألعاب مطابقة."
+                    description={q || filter || version ? "غيّر البحث أو التصفية." : "استورد تسعيرة نينتندو العراق لتبدأ."}
+                    action={
+                      q || filter || version ? undefined : (
+                        <Button variant="secondary" icon={FileSpreadsheet} onClick={openImport}>
+                          استيراد التسعيرة
+                        </Button>
+                      )
+                    }
+                  />
+                }
               />
             </div>
-            <select
-              value={version}
-              onChange={(e) => setVersion(e.target.value)}
-              className="bg-background border border-border rounded-xl px-3 py-2 text-sm font-medium"
-            >
-              <option value="">كل الأجهزة</option>
-              <option value="switch1">Nintendo Switch 1</option>
-              <option value="switch2">Nintendo Switch 2</option>
-              <option value="both">كلا الجيلين</option>
-            </select>
-            <select
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              className="bg-background border border-border rounded-xl px-3 py-2 text-sm font-medium"
-            >
-              <option value="">كل الحالات</option>
-              <option value="no_price">بدون سعر</option>
-              <option value="stale">سعر قديم (+90 يوم)</option>
-              <option value="needs_review">تحتاج مراجعة</option>
-              <option value="incomplete">بيانات ناقصة</option>
-            </select>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="bg-background border border-border rounded-xl px-3 py-2 text-sm font-medium"
-            >
-              <option value="updated">الأحدث تعديلاً</option>
-              <option value="price">الأعلى سعراً</option>
-              <option value="title">أبجدياً (A-Z)</option>
-            </select>
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <Percent className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                <input
-                  value={bulkPercent}
-                  onChange={(e) => setBulkPercent(e.target.value)}
-                  placeholder="±%"
-                  className="w-20 bg-background border border-border rounded-xl py-2 pr-7 pl-2 text-sm outline-none focus:border-primary"
+
+            <SaveBar
+              dirty={dirty > 0}
+              saving={saving}
+              message={`${formatCount(dirty)} لعبة معدّلة`}
+              saveLabel="حفظ الأسعار"
+              onSave={() => void saveAll().then(() => toast.success("تم حفظ الأسعار"))}
+              onDiscard={() => setDrafts({})}
+            />
+          </div>
+        ) : (
+          <TradeRulesManager embedded />
+        )}
+      </div>
+
+      {/* One game, on a phone: the same draft the desk table edits. */}
+      <Sheet
+        open={editing !== null}
+        onOpenChange={(open) => (open ? null : setEditing(null))}
+        title={editing?.title ?? ""}
+        description={editing ? `${platformOf(editing)} · ${editing.publisher || "Nintendo"}` : undefined}
+        footer={
+          <Button variant="secondary" block onClick={() => setEditing(null)}>
+            تم
+          </Button>
+        }
+      >
+        {editing && editingView ? (
+          <div className="space-y-5">
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="القيمة الأساسية">
+                <TextInput
+                  inputMode="numeric"
+                  end="د.ع"
+                  value={editingView.baseValStr}
+                  onChange={(e) => setDraftField(editing, { base: e.target.value })}
                 />
-              </div>
-              <button
-                onClick={applyPercent}
-                disabled={saving || !bulkPercent}
-                className="px-3 py-2 rounded-xl border border-border bg-muted/40 hover:bg-muted text-sm font-bold disabled:opacity-40"
-              >
-                تعديل النسبة
-              </button>
+              </Field>
+              <Field label="مكافأة المتجر">
+                <TextInput
+                  inputMode="numeric"
+                  end="د.ع"
+                  value={editingView.bonusValStr}
+                  onChange={(e) => setDraftField(editing, { bonus: e.target.value })}
+                />
+              </Field>
             </div>
+            <KeyValue
+              items={[
+                { label: "رصيد المتجر للزبون", value: <Money value={editingView.total} className="font-bold" /> },
+                { label: "اكتمال البيانات", value: `${Number(editing.completeness || 0)}%`, ltr: true },
+                {
+                  label: "آخر تحديث",
+                  value: editing.trade_value_updated_at ? editing.trade_value_updated_at.slice(0, 10) : "—",
+                  ltr: true,
+                },
+              ]}
+            />
+            <Field label="قفل السعر" inline hint="لا يغيّره الاستيراد التلقائي.">
+              <Switch checked={editingView.locked} onChange={() => toggleLock(editing)} />
+            </Field>
+            <Field label="الاستبدال مفعّل" inline hint="عند الإيقاف لا تُقبل اللعبة للمقايضة.">
+              <Switch checked={editingView.enabled} onChange={() => toggleEnabled(editing)} />
+            </Field>
+            <p className="text-[13px] text-muted-foreground">التعديلات تُحفظ من شريط الحفظ أسفل الشاشة.</p>
           </div>
+        ) : null}
+      </Sheet>
 
-          {/* Catalog Table */}
-          <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
-            {isLoading ? (
-              <div className="p-16 text-center text-muted-foreground">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto text-primary mb-2" />
-                <span className="text-sm">جاري تحميل كتالوج الاستبدال...</span>
-              </div>
-            ) : items.length === 0 ? (
-              <div className="p-16 text-center text-muted-foreground text-sm space-y-3">
-                <Coins className="w-10 h-10 mx-auto opacity-30" />
-                <p>لا توجد نتائج مطابقة لبحثك.</p>
-                <button
-                  onClick={() => setShowImportModal(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs"
-                >
-                  استيراد كتالوج نينتندو العراق الآن
-                </button>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="bg-muted/50 text-xs text-muted-foreground border-b border-border">
-                    <tr>
-                      <th className="text-right p-3 font-bold">اللعبة</th>
-                      <th className="text-right p-3 font-bold">المنصة</th>
-                      <th className="text-right p-3 font-bold">القيمة الأساسية (د.ع)</th>
-                      <th className="text-right p-3 font-bold">مكافأة المتجر (د.ع)</th>
-                      <th className="text-right p-3 font-bold">إجمالي رصيد المتجر</th>
-                      <th className="text-center p-3 font-bold">القفل</th>
-                      <th className="text-center p-3 font-bold">التفعيل</th>
-                      <th className="text-right p-3 font-bold">آخر تحديث</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {items.map((g) => {
-                      const draft = drafts[g.game_id] || {};
-                      const baseValStr = draft.base ?? String(g.trade_value_iqd ?? 0);
-                      const bonusValStr = draft.bonus ?? String(g.store_offer_bonus_iqd ?? 0);
-                      const baseNum = Number(baseValStr) || 0;
-                      const bonusNum = Number(bonusValStr) || 0;
-                      const totalStoreCredit = baseNum + bonusNum;
-
-                      const isLocked =
-                        draft.locked !== undefined ? draft.locked : g.trade_value_locked === 1;
-                      const isEnabled =
-                        draft.enabled !== undefined ? draft.enabled : g.trade_enabled !== 0;
-
-                      return (
-                        <tr key={g.game_id} className="hover:bg-muted/30 transition-colors">
-                          <td className="p-3 font-bold">
-                            <div className="flex items-center gap-2">
-                              {g.needs_review ? (
-                                <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                              ) : null}
-                              <span className="text-foreground">{g.title}</span>
-                            </div>
-                            <div className="text-[11px] font-normal text-muted-foreground mt-0.5">
-                              {g.publisher || "Nintendo"} • اكتمال {Number(g.completeness || 0)}%
-                            </div>
-                          </td>
-                          <td className="p-3">
-                            <span
-                              className={`text-xs px-2 py-0.5 rounded-full font-bold inline-block ${
-                                g.switch_version === "switch2"
-                                  ? "bg-red-500/10 text-red-600 dark:text-red-400"
-                                  : g.switch_version === "both"
-                                    ? "bg-purple-500/10 text-purple-600 dark:text-purple-400"
-                                    : "bg-muted text-muted-foreground"
-                              }`}
-                            >
-                              {g.switch_version === "switch2"
-                                ? "Switch 2"
-                                : g.switch_version === "both"
-                                  ? "Dual 1+2"
-                                  : "Switch 1"}
-                            </span>
-                          </td>
-                          <td className="p-3">
-                            <div className="relative w-28">
-                              <input
-                                value={baseValStr}
-                                onChange={(e) =>
-                                  setDrafts((d) => ({
-                                    ...d,
-                                    [g.game_id]: {
-                                      ...(d[g.game_id] || {}),
-                                      base: e.target.value,
-                                    },
-                                  }))
-                                }
-                                inputMode="numeric"
-                                className="w-full bg-background border border-border focus:border-primary rounded-lg px-2.5 py-1.5 text-sm font-bold outline-none"
-                              />
-                            </div>
-                          </td>
-                          <td className="p-3">
-                            <div className="relative w-28">
-                              <input
-                                value={bonusValStr}
-                                onChange={(e) =>
-                                  setDrafts((d) => ({
-                                    ...d,
-                                    [g.game_id]: {
-                                      ...(d[g.game_id] || {}),
-                                      bonus: e.target.value,
-                                    },
-                                  }))
-                                }
-                                inputMode="numeric"
-                                className={`w-full bg-background border rounded-lg px-2.5 py-1.5 text-sm font-bold outline-none ${
-                                  bonusNum > 0
-                                    ? "border-emerald-500/50 text-emerald-600 dark:text-emerald-400"
-                                    : "border-border"
-                                }`}
-                              />
-                            </div>
-                          </td>
-                          <td className="p-3">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-black text-sm text-foreground">
-                                {money(totalStoreCredit)}
-                              </span>
-                              <span className="text-[11px] text-muted-foreground">د.ع</span>
-                              {bonusNum > 0 && (
-                                <span className="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-1.5 py-0.5 rounded font-bold">
-                                  +{money(bonusNum)}
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="p-3 text-center">
-                            <button
-                              type="button"
-                              onClick={() => toggleLock(g)}
-                              title={
-                                isLocked ? "السعر مقفل ضد التحديث التلقائي" : "السعر قابل للتحديث"
-                              }
-                              className={`p-1.5 rounded-lg border transition-colors ${
-                                isLocked
-                                  ? "bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400"
-                                  : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
-                              }`}
-                            >
-                              {isLocked ? (
-                                <Lock className="w-4 h-4" />
-                              ) : (
-                                <Unlock className="w-4 h-4" />
-                              )}
-                            </button>
-                          </td>
-                          <td className="p-3 text-center">
-                            <button
-                              type="button"
-                              onClick={() => toggleEnabled(g)}
-                              className={`text-xs px-2.5 py-1 rounded-full font-bold transition-colors ${
-                                isEnabled
-                                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
-                                  : "bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20"
-                              }`}
-                            >
-                              {isEnabled ? "مفعّل" : "معطّل"}
-                            </button>
-                          </td>
-                          <td className="p-3 text-xs text-muted-foreground whitespace-nowrap">
-                            {g.trade_value_updated_at ? g.trade_value_updated_at.slice(0, 10) : "—"}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </>
-      ) : (
-        /* Rules Management Tab */
-        <TradeRulesManager embedded />
-      )}
-
-      {/* Batch Import Modal */}
-      {showImportModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-card border border-border rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-5 animate-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-black text-lg flex items-center gap-2">
-                <FileSpreadsheet className="w-5 h-5 text-emerald-500" />
-                استيراد وتحديث تسعيرة نينتندو العراق (بالدفعات)
-              </h3>
-              <button
-                onClick={() => {
-                  if (!importing) {
-                    setShowImportModal(false);
-                    setImportReport(null);
-                  }
-                }}
-                disabled={importing}
-                className="p-1 rounded-lg hover:bg-muted text-muted-foreground disabled:opacity-40"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {!importReport ? (
-              <div className="space-y-4">
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  يقوم هذا الإجراء بقراءة جدول أسعار الاستبدال ومكافآت رصيد المتجر لجميع ألعاب
-                  Nintendo Switch 1 و Switch 2 في العراق، ومطابقتها برمجياً بالدفعات (50 لعبة لكل
-                  دفعة) لتفادي انقطاع الاتصال أو تجاوز وقت المعالجة.
-                </p>
-
-                <div className="bg-muted/40 p-4 rounded-2xl space-y-2 text-xs">
-                  <div className="flex items-center gap-2 font-bold text-foreground">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    تحديث القيمة الأساسية (Trade Price) ومكافأة رصيد المتجر (Store Offer Bonus).
-                  </div>
-                  <div className="flex items-center gap-2 font-bold text-foreground">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    إضافة ألعاب جديدة تلقائياً إذا لم تكن مسجلة بالكتالوج.
-                  </div>
-                  <div className="flex items-center gap-2 font-bold text-foreground">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    معالجة تسلسلية سلسة مع شريط تقدم مباشر.
-                  </div>
-                </div>
-
-                <label className="flex items-center gap-3 p-3 bg-muted/20 border border-border rounded-xl cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={overwriteLockedOnImport}
-                    onChange={(e) => setOverwriteLockedOnImport(e.target.checked)}
-                    disabled={importing}
-                    className="w-4 h-4 rounded text-primary"
-                  />
-                  <span className="text-xs font-bold text-foreground">
-                    الكتابة فوق الأسعار المقفلة يدوياً (Overwrite Locked Prices)
-                  </span>
-                </label>
-
-                {importing && (
-                  <div className="space-y-2 p-4 bg-muted/50 rounded-2xl border border-primary/20 animate-in fade-in">
-                    <div className="flex justify-between text-xs font-bold">
-                      <span className="flex items-center gap-1.5 text-primary">
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        جاري معالجة الكتالوج بالدفعات...
-                      </span>
-                      <span>
-                        {importProgress.current} / {importProgress.total} ({importProgress.percent}
-                        %)
-                      </span>
-                    </div>
-                    <div className="w-full bg-border h-2.5 rounded-full overflow-hidden">
-                      <div
-                        className="bg-emerald-500 h-full transition-all duration-300 rounded-full"
-                        style={{ width: `${importProgress.percent}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex gap-3 pt-2">
-                  <button
-                    onClick={handleImportCatalog}
-                    disabled={importing}
-                    className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 disabled:opacity-50"
-                  >
-                    {importing ? (
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                    ) : (
-                      <>
-                        <Download className="w-4 h-4" />
-                        بدء الاستيراد بالدفعات الآن
-                      </>
-                    )}
-                  </button>
-                  <button
-                    onClick={() => setShowImportModal(false)}
-                    disabled={importing}
-                    className="px-5 py-3 border border-border rounded-xl font-bold text-sm hover:bg-muted disabled:opacity-40"
-                  >
-                    إلغاء
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl text-center">
-                  <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-                  <h4 className="font-black text-foreground">اكتمل الاستيراد والتحديث بنجاح!</h4>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="bg-muted p-3 rounded-xl">
-                    <span className="text-muted-foreground block">إجمالي المعالجة</span>
-                    <span className="text-base font-black">{importReport.totalProcessed}</span>
-                  </div>
-                  <div className="bg-muted p-3 rounded-xl">
-                    <span className="text-muted-foreground block">تم تحديث أسعارها</span>
-                    <span className="text-base font-black text-emerald-600">
-                      {importReport.updatedPrices}
-                    </span>
-                  </div>
-                  <div className="bg-muted p-3 rounded-xl">
-                    <span className="text-muted-foreground block">ألعاب جديدة أُنشئت</span>
-                    <span className="text-base font-black text-blue-600">
-                      {importReport.createdNew}
-                    </span>
-                  </div>
-                  <div className="bg-muted p-3 rounded-xl">
-                    <span className="text-muted-foreground block">تخطى (مقفلة)</span>
-                    <span className="text-base font-black text-amber-600">
-                      {importReport.skippedLocked}
-                    </span>
-                  </div>
-                </div>
-
-                {importReport.errors.length > 0 && (
-                  <div className="max-h-32 overflow-y-auto bg-rose-500/10 p-3 rounded-xl text-[11px] text-rose-600 space-y-1">
-                    <div className="font-bold">تنبيهات أثناء الاستيراد:</div>
-                    {importReport.errors.map((e, idx) => (
-                      <div key={idx}>• {e}</div>
-                    ))}
-                  </div>
-                )}
-
-                <button
-                  onClick={() => {
-                    setShowImportModal(false);
-                    setImportReport(null);
-                  }}
-                  className="w-full py-3 bg-primary text-primary-foreground font-bold rounded-xl"
-                >
-                  إغلاق وتحديث القائمة
-                </button>
-              </div>
-            )}
-          </div>
+      {/* Every priced game on screen, up or down by a percentage. */}
+      <Sheet
+        open={percentOpen}
+        onOpenChange={setPercentOpen}
+        title="تعديل الأسعار بنسبة"
+        description={`يطبَّق على ${formatCount(pricedOnScreen)} لعبة لها سعر في القائمة الظاهرة.`}
+        dismissible={!saving}
+        footer={
+          <Button
+            variant="primary"
+            block
+            loading={saving}
+            disabled={!Number(bulkPercent) || pricedOnScreen === 0}
+            onClick={() => {
+              applyPercent();
+              setPercentOpen(false);
+            }}
+          >
+            تطبيق النسبة
+          </Button>
+        }
+      >
+        <div className="space-y-4">
+          <Field label="النسبة" hint="موجبة للرفع، سالبة للخفض: 10 أو ‎-5">
+            <TextInput
+              inputMode="decimal"
+              end="%"
+              value={bulkPercent}
+              onChange={(e) => setBulkPercent(e.target.value)}
+              placeholder="±%"
+            />
+          </Field>
+          {dirty > 0 ? (
+            <p className="rounded-lg bg-[var(--adm-warning-tint)] px-3 py-2 text-[13px] font-semibold text-[var(--adm-warning-ink)]">
+              لديك {formatCount(dirty)} تعديل غير محفوظ سيُلغى عند تطبيق النسبة.
+            </p>
+          ) : null}
         </div>
-      )}
-    </div>
+      </Sheet>
+
+      {/* Batch import */}
+      <Sheet
+        open={showImportModal}
+        onOpenChange={(open) => (open ? setShowImportModal(true) : closeImport())}
+        title="استيراد تسعيرة نينتندو العراق"
+        description="بالدفعات، 50 لعبة في كل دفعة."
+        dismissible={!importing}
+        footer={
+          importReport ? (
+            <Button variant="secondary" block onClick={closeImport}>
+              إغلاق
+            </Button>
+          ) : (
+            <>
+              <Button variant="ghost" onClick={closeImport} disabled={importing}>
+                إلغاء
+              </Button>
+              <Button
+                variant="primary"
+                block
+                icon={FileSpreadsheet}
+                loading={importing}
+                onClick={() => void handleImportCatalog()}
+              >
+                بدء الاستيراد
+              </Button>
+            </>
+          )
+        }
+      >
+        {!importReport ? (
+          <div className="space-y-5">
+            <ul className="list-disc space-y-1.5 ps-5 text-[14px] leading-relaxed text-muted-foreground">
+              <li>يحدّث القيمة الأساسية ومكافأة رصيد المتجر لألعاب Switch 1 و Switch 2.</li>
+              <li>يضيف الألعاب غير المسجلة في الكتالوج.</li>
+              <li>يعمل بالدفعات حتى لا ينقطع الاتصال، مع شريط تقدم.</li>
+            </ul>
+            <label className="flex items-center gap-1 rounded-lg border border-border pe-3">
+              <Checkbox
+                checked={overwriteLockedOnImport}
+                onChange={setOverwriteLockedOnImport}
+                disabled={importing}
+              />
+              <span className="text-[14px] font-semibold">الكتابة فوق الأسعار المقفلة يدوياً</span>
+            </label>
+
+            {importing && (
+              <div className="space-y-2" role="status" aria-live="polite">
+                <div className="flex justify-between text-[13px] font-semibold">
+                  <span>جارٍ المعالجة…</span>
+                  <span className="adm-num">
+                    {importProgress.current} / {importProgress.total} ({importProgress.percent}%)
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full rounded-full bg-foreground transition-all duration-300"
+                    style={{ width: `${importProgress.percent}%` }}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <p className="text-[15px] font-bold">اكتمل الاستيراد.</p>
+            <StatRow>
+              <StatTile label="عولجت" value={<Count value={importReport.totalProcessed} />} />
+              <StatTile label="حُدّث سعرها" value={<Count value={importReport.updatedPrices} />} />
+              <StatTile label="ألعاب جديدة" value={<Count value={importReport.createdNew} />} />
+              <StatTile label="تخطّاها (مقفلة)" value={<Count value={importReport.skippedLocked} />} />
+            </StatRow>
+            {importReport.errors.length > 0 && (
+              <div className="max-h-40 space-y-1 overflow-y-auto rounded-lg bg-[var(--adm-danger-tint)] p-3 text-[13px] text-[var(--adm-danger-ink)]">
+                <div className="font-bold">تنبيهات:</div>
+                {importReport.errors.map((e, idx) => (
+                  <div key={idx}>• {e}</div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </Sheet>
+    </AdminPage>
   );
 }

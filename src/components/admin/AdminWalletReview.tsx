@@ -1,9 +1,12 @@
-import { useState } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { Check, X, Loader2, ArrowUpRight, DollarSign, AlertCircle } from "lucide-react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { AlertCircle, Check, CheckCircle2, ExternalLink, ImageOff, Loader2, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import type { RechargeRequestWithUser } from "@/lib/types";
+
+import { Button, formatMoney, KeyValue, Money } from "./kit";
+import { methodLabel } from "./rechargeMethods";
 
 /**
  * Top-up review inside the Telegram Mini App.
@@ -13,6 +16,10 @@ import type { RechargeRequestWithUser } from "@/lib/types";
  * no site session, so every call failed. It now talks to the Mini App endpoint,
  * which authenticates the signed Telegram launch itself and checks the operator
  * id server-side, and the receipt is fetched the same way.
+ *
+ * One request, one decision: amount and member at the top, the receipt large,
+ * and approve / reject under the thumb. Each asks once more in place — no
+ * dialog, the Mini App is already a small window.
  */
 function launchInitData(): string {
   if (typeof window === "undefined") return "";
@@ -35,6 +42,17 @@ function haptic() {
   (window as any).Telegram?.WebApp?.HapticFeedback?.impactOccurred?.("medium");
 }
 
+function Centered({ children }: { children: ReactNode }) {
+  return (
+    <div
+      className="admin-flat flex min-h-[50vh] flex-col items-center justify-center gap-4 p-6 text-center"
+      dir="rtl"
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function AdminWalletReview({ id }: { id: string }) {
   const { data, isLoading } = useQuery({
     queryKey: ["tg_wallet_review", id],
@@ -44,6 +62,8 @@ export default function AdminWalletReview({ id }: { id: string }) {
   });
 
   const [finished, setFinished] = useState(false);
+  const [asking, setAsking] = useState<"approve" | "reject" | null>(null);
+  const [proofFailed, setProofFailed] = useState(false);
 
   const req = data?.request;
   const proofSrc = `/api/public/telegram/wallet-review?requestId=${encodeURIComponent(id)}&initData=${encodeURIComponent(launchInitData())}`;
@@ -72,111 +92,145 @@ export default function AdminWalletReview({ id }: { id: string }) {
 
   const approveRecharge = useMutation(settle("approve"));
   const rejectRecharge = useMutation(settle("reject"));
+  const busy = approveRecharge.isPending || rejectRecharge.isPending;
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4 p-6">
-        <Loader2 className="h-10 w-10 animate-spin text-[var(--brand-red)]" />
-        <p className="font-bold">جاري تحميل الطلب...</p>
-      </div>
+      <Centered>
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" aria-hidden="true" />
+        <p role="status" className="font-semibold text-muted-foreground">
+          جارٍ تحميل الطلب…
+        </p>
+      </Centered>
     );
   }
 
   if (!req && !finished) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4 p-6 text-center">
-        <AlertCircle className="w-16 h-16 text-rose-500" />
-        <p className="font-bold text-lg">الطلب غير موجود أو تمت معالجته مسبقاً</p>
-      </div>
+      <Centered>
+        <AlertCircle className="h-10 w-10 text-[var(--adm-danger)]" aria-hidden="true" />
+        <p className="text-[16px] font-bold">الطلب غير موجود أو تمت معالجته مسبقاً</p>
+      </Centered>
     );
   }
 
   if (finished || req?.status !== "pending") {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4 p-6 text-center">
-        <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-          <Check className="w-10 h-10" />
-        </div>
-        <p className="font-bold text-xl text-[var(--ink)]">تمت معالجة الطلب</p>
-        <button
-          onClick={() => window.Telegram?.WebApp?.close()}
-          className="mt-6 px-8 py-3 bg-[var(--brand-red)] text-white rounded-2xl font-bold active:scale-95 transition-all"
-        >
+      <Centered>
+        <CheckCircle2 className="h-12 w-12 text-[var(--adm-success)]" aria-hidden="true" />
+        <p className="text-[17px] font-bold">تمت معالجة الطلب</p>
+        <Button variant="secondary" onClick={() => window.Telegram?.WebApp?.close()}>
           إغلاق النافذة
-        </button>
-      </div>
+        </Button>
+      </Centered>
     );
   }
 
+  const name = req.user?.name || req.userName || req.userId;
+  const amount = Math.round(Number(req.amount));
+
   return (
-    <div className="p-6 max-w-md mx-auto" dir="rtl">
-      <div className="bg-card rounded-[2rem] p-6 shadow-xl border border-border">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center shrink-0">
-            <DollarSign className="w-6 h-6" />
-          </div>
-          <div>
-            <h2 className="font-black text-xl text-gray-900">مراجعة طلب تعبئة</h2>
-            <p className="text-sm text-gray-500">
-              من {req.user?.name || req.userName || req.userId}
-            </p>
-          </div>
+    <div className="admin-flat mx-auto max-w-md space-y-4 p-4" dir="rtl">
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[13px] font-semibold text-muted-foreground">مراجعة طلب تعبئة</p>
+          <h1 className="truncate text-[18px] font-bold">{name}</h1>
         </div>
+        <div className="shrink-0 text-end">
+          <Money value={amount} className="text-[22px] font-extrabold" />
+          <p className="text-[13px] text-muted-foreground">{methodLabel(req.method)}</p>
+        </div>
+      </header>
 
-        <div className="space-y-4 mb-8">
-          <div className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
-            <span className="text-sm font-bold text-gray-500">المبلغ المطلوب:</span>
-            <span className="font-black text-lg text-emerald-600">
-              {Math.round(Number(req.amount)).toLocaleString("en-US")} د.ع
+      {req.proofUrl ? (
+        proofFailed ? (
+          <a
+            href={proofSrc}
+            target="_blank"
+            rel="noreferrer"
+            className="flex h-32 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-muted text-[14px] font-semibold text-muted-foreground"
+          >
+            <ImageOff className="h-5 w-5" aria-hidden="true" />
+            فتح صورة الإثبات
+          </a>
+        ) : (
+          <a
+            href={proofSrc}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="عرض الإثبات بالحجم الكامل"
+            className="relative block overflow-clip rounded-xl border border-border bg-muted"
+          >
+            <img
+              src={proofSrc}
+              alt="إثبات الدفع"
+              onError={() => setProofFailed(true)}
+              className="max-h-[55vh] w-full object-contain"
+            />
+            <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-[12px] font-semibold text-white">
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              الحجم الكامل
             </span>
-          </div>
-
-          <div className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
-            <span className="text-sm font-bold text-gray-500">الطريقة:</span>
-            <span className="font-bold text-gray-700">{req.method}</span>
-          </div>
-
-          {req.proofUrl && (
-            <div className="bg-gray-50 p-4 rounded-2xl">
-              <span className="text-sm font-bold text-gray-500 block mb-2">
-                إثبات الدفع (الصورة):
-              </span>
-              <a
-                href={proofSrc}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full aspect-[4/3] bg-gray-200 rounded-xl overflow-hidden block relative group"
-              >
-                <img src={proofSrc} alt="Proof" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="text-white font-bold flex items-center gap-1">
-                    عرض بالحجم الكامل <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </a>
-            </div>
-          )}
+          </a>
+        )
+      ) : (
+        <div className="flex h-20 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-muted text-[14px] font-semibold text-muted-foreground">
+          <ImageOff className="h-5 w-5" aria-hidden="true" />
+          بلا إثبات
         </div>
+      )}
 
-        <div className="flex gap-3">
-          <button
-            onClick={() => approveRecharge.mutate(req.id)}
-            disabled={approveRecharge.isPending || rejectRecharge.isPending}
-            className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white py-4 rounded-2xl font-bold flex flex-col items-center justify-center gap-1 transition-colors disabled:opacity-50"
-          >
-            <Check className="w-6 h-6" />
-            <span>موافقة</span>
-          </button>
-          <button
-            onClick={() => rejectRecharge.mutate(req.id)}
-            disabled={approveRecharge.isPending || rejectRecharge.isPending}
-            className="flex-1 bg-rose-500 hover:bg-rose-600 text-white py-4 rounded-2xl font-bold flex flex-col items-center justify-center gap-1 transition-colors disabled:opacity-50"
-          >
-            <X className="w-6 h-6" />
-            <span>رفض</span>
-          </button>
+      <KeyValue
+        items={[
+          { label: "رقم الطلب", value: req.id, ltr: true },
+          ...(req.eshopCode ? [{ label: "الكود", value: req.eshopCode, ltr: true }] : []),
+        ]}
+      />
+
+      {asking ? (
+        <div
+          role="group"
+          aria-label={asking === "approve" ? "تأكيد الموافقة" : "تأكيد الرفض"}
+          className="space-y-3 rounded-xl border border-border bg-card p-4"
+        >
+          <p className="text-[15px] font-bold">
+            {asking === "approve"
+              ? `إضافة ${formatMoney(amount)} إلى محفظة ${name}؟`
+              : `رفض طلب ${name}؟ لن يُضاف شيء إلى محفظته.`}
+          </p>
+          <div className="flex gap-2">
+            <Button variant="ghost" disabled={busy} onClick={() => setAsking(null)}>
+              رجوع
+            </Button>
+            <Button
+              variant={asking === "approve" ? "primary" : "danger"}
+              block
+              loading={busy}
+              icon={asking === "approve" ? Check : X}
+              onClick={() =>
+                asking === "approve" ? approveRecharge.mutate(req.id) : rejectRecharge.mutate(req.id)
+              }
+            >
+              {asking === "approve" ? "نعم، أضف الرصيد" : "نعم، ارفض"}
+            </Button>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="flex gap-2">
+          <Button variant="dangerQuiet" icon={X} disabled={busy} onClick={() => setAsking("reject")}>
+            رفض
+          </Button>
+          <Button
+            variant="primary"
+            block
+            icon={Check}
+            disabled={busy}
+            onClick={() => setAsking("approve")}
+          >
+            موافقة
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

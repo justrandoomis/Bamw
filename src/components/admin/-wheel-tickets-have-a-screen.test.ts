@@ -10,7 +10,7 @@
  * What is pinned here is the wiring, because it is the kind that rots quietly:
  * a screen that stops sending one of two writes still renders perfectly.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -25,18 +25,28 @@ const code = (file: string) =>
     .replace(/\/\*[\s\S]*?\*\//g, " ")
     .replace(/^\s*\/\/.*$/gm, " ");
 
-const VIEW = "src/components/admin/BananaManagementView.tsx";
+/*
+  The banana screen is a hub with one file per sub-screen in ./bananas; the
+  wiring is pinned across all of them, wherever the form that sends it lives.
+*/
+const VIEW_FILES = [
+  "src/components/admin/BananaManagementView.tsx",
+  ...readdirSync(resolve(process.cwd(), "src/components/admin/bananas"))
+    .filter((file) => file.endsWith(".tsx"))
+    .map((file) => `src/components/admin/bananas/${file}`),
+];
+const viewCode = () => VIEW_FILES.map(code).join("\n");
 const SERVER = "src/lib/banana.server.ts";
 const API = "src/lib/api.ts";
 const ROUTE = "src/routes/api/admin/banana.ts";
 
 describe("the banana screen can reach both ticket actions", () => {
   it("sends the ticket count when a reward is saved", () => {
-    expect(code(VIEW)).toContain("setBananaRewardTickets");
+    expect(viewCode()).toContain("setBananaRewardTickets");
   });
 
   it("can hand a member tickets directly", () => {
-    expect(code(VIEW)).toContain("grantWheelTickets");
+    expect(viewCode()).toContain("grantWheelTickets");
   });
 
   it("both helpers post the actions the route actually branches on", () => {
@@ -57,7 +67,7 @@ describe("saving a reward cannot silently un-make a ticket offer", () => {
       before the server learned to return `ticketQuantity` — which is exactly
       what happens for the minutes between a deploy and a reload.
     */
-    const view = code(VIEW);
+    const view = viewCode();
     expect(view).toMatch(/after\s*!==\s*before/);
     expect(view).toMatch(/if\s*\(offerId\s*&&\s*after\s*!==\s*before\)/);
   });
@@ -75,6 +85,6 @@ describe("a hand-out that is pressed twice", () => {
       reference every press is a fresh grant, and a double-click is two
       tickets given away.
     */
-    expect(code(VIEW)).toContain("referenceId");
+    expect(viewCode()).toContain("referenceId");
   });
 });

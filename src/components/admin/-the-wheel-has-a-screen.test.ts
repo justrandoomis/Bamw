@@ -12,14 +12,26 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
-const PANEL = readFileSync("src/components/admin/BananaManagementView.tsx", "utf8");
+/*
+  The banana screen is a hub with one file per sub-screen in ./bananas, so the
+  panel is read as all of them together: what is pinned is that the owner can
+  reach these controls, not which file draws them.
+*/
+const PANEL = [
+  "src/components/admin/BananaManagementView.tsx",
+  ...readdirSync("src/components/admin/bananas")
+    .filter((file) => file.endsWith(".tsx"))
+    .map((file) => `src/components/admin/bananas/${file}`),
+]
+  .map((file) => readFileSync(file, "utf8"))
+  .join("\n");
 const TIGHT = PANEL.replace(/\s+/g, "");
 const API = readFileSync("src/lib/api.ts", "utf8").replace(/\s+/g, "");
 
 describe("the owner can reach the wheel", () => {
-  it("has a tab of its own", () => {
+  it("has a screen of its own", () => {
     expect(TIGHT).toContain('setActiveTab("wheel")');
     expect(PANEL).toContain("عجلة الحظ — النسب وسعر التذكرة");
   });
