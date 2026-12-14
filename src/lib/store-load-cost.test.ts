@@ -150,7 +150,7 @@ describe("what the admin endpoints read", () => {
         SELECT»), which SQLite here accepts — so this read must not lean on one.
         It did on 2026-12-04, and every settings read on banan.to failed.
       */
-      for (const sql of readSql) expect(sql.split(/UNION/i).length).toBeLessThanOrEqual(2);
+      for (const sql of readSql) expect(sql.split(/\bUNION\b/i).length).toBeLessThanOrEqual(2);
     });
   }
 });

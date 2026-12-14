@@ -101,7 +101,7 @@ export default defineConfig({
                 */
                 {
                   name: "shared-zustand",
-                  test: /node_modules[\/]zustand[\/]/,
+                  test: /node_modules[\\/]zustand[\\/]/,
                   priority: 2,
                 },
                 /*

@@ -53,11 +53,11 @@ const PREFIXES = ["/api/files/", "files/", ""] as const;
 */
 const PUBLIC_MEDIA = "(?:products|covers|cartridges|images)";
 const AVIF_NAME = new RegExp(
-  `^(${PUBLIC_MEDIA}\/(?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.avif$`,
+  `^(${PUBLIC_MEDIA}/(?:[a-z0-9_-]{1,160}/)*)([a-z0-9_-]{1,96})\\.avif$`,
   "i",
 );
 const COPY_PATH = new RegExp(
-  `^avif-webp\/(${PUBLIC_MEDIA}\/(?:[a-z0-9_-]{1,160}\/)*)([a-z0-9_-]{1,96})\.webp$`,
+  `^avif-webp/(${PUBLIC_MEDIA}/(?:[a-z0-9_-]{1,160}/)*)([a-z0-9_-]{1,96})\\.webp$`,
   "i",
 );
 /** The same private folders `/api/files` asks a sign-in for. */
