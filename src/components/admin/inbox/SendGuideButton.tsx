@@ -66,9 +66,10 @@ export function SendGuideButton({ orderId, threadId, onSent }: SendGuideButtonPr
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
-        className="flex items-center gap-1 px-2.5 py-1.5 bg-muted/50 hover:bg-muted text-foreground border border-border rounded-xl text-xs font-bold transition-colors cursor-pointer"
+        className="flex h-9 shrink-0 items-center gap-1 rounded-lg border border-border px-3 text-xs font-bold text-foreground transition-colors hover:bg-muted md:h-8 cursor-pointer"
+        aria-expanded={isOpen}
       >
-        <BookOpen className="w-3.5 h-3.5 text-primary" />
+        <BookOpen className="w-3.5 h-3.5 text-muted-foreground" />
         <span>أرسل شرح طريقة</span>
       </button>
 
@@ -100,7 +101,7 @@ export function SendGuideButton({ orderId, threadId, onSent }: SendGuideButtonPr
                   type="button"
                   disabled={Boolean(sendingId)}
                   onClick={() => void send(guide.id)}
-                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-right text-[11.5px] font-bold text-foreground transition-colors hover:bg-muted/60 disabled:opacity-50 cursor-pointer"
+                  className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-right text-[11.5px] font-bold text-foreground transition-colors hover:bg-muted/60 disabled:opacity-50 cursor-pointer"
                 >
                   {sendingId === guide.id ? (
                     <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-primary" />

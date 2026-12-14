@@ -3,6 +3,11 @@ import React, {
   useRef,
   useEffect,
   useMemo,
+  useCallback,
+  useImperativeHandle,
+  useLayoutEffect,
+  forwardRef,
+  memo,
   Component,
   type ErrorInfo,
   type ReactNode,
@@ -16,19 +21,22 @@ import {
   AlertCircle,
   User,
   ShoppingBag,
-  Info,
-  ChevronDown,
   RefreshCw,
   ArrowRight,
+  ArrowDown,
   Sparkles,
-  Lock,
-  FileText,
   ExternalLink,
   Bot,
   Headphones,
   ShieldCheck,
   Mic,
   Trash2,
+  MoreVertical,
+  Copy,
+  Check,
+  SkipForward,
+  RotateCcw,
+  Zap,
 } from "lucide-react";
 import { useVoiceRecorder } from "@/hooks/useVoiceRecorder";
 import { prepareServableImage } from "@/lib/imageForUpload";
@@ -41,10 +49,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { MessageCard } from "./MessageCard";
 import { AccountToolsModal } from "./AccountToolsModal";
 import { QuickRepliesModal } from "./QuickRepliesModal";
+import { DEFAULT_QUICK_REPLIES } from "./QuickRepliesData";
 import { SendGuideButton } from "./SendGuideButton";
 import { CustomerDetailsDrawer } from "./CustomerDetailsDrawer";
 import { OrderPreviewDrawer } from "./OrderPreviewDrawer";
-import type { ManualCompletionRequest } from "./types";
+import type { ManualCompletionRequest, QuickReply } from "./types";
+import { fillReplyTemplate, formatWait, waitLevel, waitingSince } from "./inboxModel";
+import { foldArabic } from "../shell/adminNav";
 import { toast } from "sonner";
 import {
   normalizeMessage,
@@ -110,6 +121,15 @@ export class ConversationErrorBoundary extends Component<ErrorBoundaryProps, Err
   }
 }
 
+type SendPayload = {
+  text?: string;
+  kind?: string;
+  body?: any;
+  imageUrl?: string;
+  audioUrl?: string;
+  durationMs?: number;
+};
+
 interface ActiveConversationProps {
   thread: Thread | null;
   messages: ChatMessage[];
@@ -123,14 +143,7 @@ interface ActiveConversationProps {
   onLoadOlder?: (container: HTMLDivElement | null) => void;
   onBackToList?: () => void;
   onNavigateToOrder?: (orderId: string) => void;
-  onSendMessage: (payload: {
-    text?: string;
-    kind?: string;
-    body?: any;
-    imageUrl?: string;
-    audioUrl?: string;
-    durationMs?: number;
-  }) => void;
+  onSendMessage: (payload: SendPayload) => void;
   onSetThreadMode: (mode: ThreadMode) => void;
   onSetThreadStatus: (status: "open" | "closed") => void;
   onToggleAiPause?: (paused: boolean) => void;
@@ -150,6 +163,18 @@ interface ActiveConversationProps {
     nextOrder?: { orderId: string; threadId?: string; code?: string; userName?: string };
   }) => void;
   isSending?: boolean;
+  /** Other conversations waiting for the shop, and the way to the longest-waiting one. */
+  nextWaitingCount?: number;
+  onNextWaiting?: () => void;
+}
+
+/** Calls the latest version of a callback through a reference that never changes. */
+function useStableCallback<A extends unknown[], R>(fn: (...args: A) => R): (...args: A) => R {
+  const ref = useRef(fn);
+  useLayoutEffect(() => {
+    ref.current = fn;
+  });
+  return useCallback((...args: A) => ref.current(...args), []);
 }
 
 export function ActiveConversation({
@@ -178,14 +203,9 @@ export function ActiveConversation({
   isCompletingOrder = false,
   onDeliveryFinished,
   isSending = false,
+  nextWaitingCount = 0,
+  onNextWaiting,
 }: ActiveConversationProps) {
-  const [inputText, setInputText] = useState("");
-  const [isUploading, setIsUploading] = useState(false);
-  /* Voice notes from the shop — the inbox had no way to record one at all. */
-  const voice = useVoiceRecorder();
-  const [isDragging, setIsDragging] = useState(false);
-
-  // Modals & Drawers state
   /*
     How many messages the member has sent in this thread.
 
@@ -206,23 +226,18 @@ export function ActiveConversation({
   const [isCustomerDrawerOpen, setIsCustomerDrawerOpen] = useState(false);
   const [isOrderDrawerOpen, setIsOrderDrawerOpen] = useState(false);
   const [isModeDropdownOpen, setIsModeDropdownOpen] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [codeCopied, setCodeCopied] = useState(false);
   const queryClient = useQueryClient();
+  const composerRef = useRef<ComposerHandle | null>(null);
 
   const [smartSuggestions, setSmartSuggestions] = useState<AdminReplySuggestion[]>([]);
-  const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
-
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
-  const messagesContainerRef = useRef<HTMLDivElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Strict Separation: classify conversation type
   const isOrderConversation = Boolean(thread?.orderId || thread?.chatType === "ORDER_SUPPORT");
   const isAiSupport = Boolean(
     thread?.chatType === "AUTOMATED_SUPPORT" || thread?.mode === "AI_ACTIVE",
   );
-  const isHumanSupport = !isOrderConversation && !isAiSupport;
 
   // Only link orders when conversation is specifically an order conversation
   const linkedOrder = useMemo(() => {
@@ -231,19 +246,14 @@ export function ActiveConversation({
   }, [isOrderConversation, thread?.orderId, orders]);
   const isDigitalLinkedOrder = Boolean(linkedOrder && isFullyDigitalOrder(linkedOrder.items));
 
-  const handleScroll = () => {
-    const container = messagesContainerRef.current;
-    if (container && container.scrollTop === 0 && hasMore && !isLoadingOlder && onLoadOlder) {
-      onLoadOlder(container);
-    }
-  };
+  /*
+    Normalised once per message object, not once per render.
 
-  // Scroll to bottom when messages update
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages.length]);
-
-  // Clean, normalize and deduplicate messages
+    Every keystroke in the composer used to re-normalise and re-render every
+    message on screen. The raw objects keep their identity across appends, so
+    a WeakMap hands MessageCard the same props and it skips the work.
+  */
+  const normalizedCache = useRef(new WeakMap<object, NormalizedChatMessage>());
   const displayedMessages = useMemo(() => {
     const seenIds = new Set<string>();
     const seenOtpKeys = new Set<string>();
@@ -251,7 +261,27 @@ export function ActiveConversation({
 
     for (const rawMsg of messages) {
       if (!rawMsg) continue;
-      const msg = normalizeMessage(rawMsg, thread?.id);
+      let msg = normalizedCache.current.get(rawMsg);
+      if (!msg) {
+        msg = normalizeMessage(rawMsg, thread?.id);
+        // Keep the optimistic flags the normaliser does not know about.
+        const extra = rawMsg as ChatMessage & {
+          pending?: boolean;
+          isFailed?: boolean;
+          errorReason?: string;
+          rawPayload?: unknown;
+        };
+        if (extra.pending !== undefined || extra.isFailed !== undefined) {
+          msg = {
+            ...msg,
+            pending: extra.pending,
+            isFailed: extra.isFailed,
+            errorReason: extra.errorReason,
+            rawPayload: extra.rawPayload,
+          } as NormalizedChatMessage;
+        }
+        normalizedCache.current.set(rawMsg, msg);
+      }
       if (!msg || !msg.id) continue;
       if (seenIds.has(msg.id)) continue;
 
@@ -297,7 +327,6 @@ export function ActiveConversation({
     }
     const controller = new AbortController();
     let active = true;
-    setIsLoadingSuggestions(true);
     api
       .replySuggestions(threadId, controller.signal)
       .then((result) => {
@@ -306,9 +335,6 @@ export function ActiveConversation({
       })
       .catch(() => {
         if (active) setSmartSuggestions([]);
-      })
-      .finally(() => {
-        if (active) setIsLoadingSuggestions(false);
       });
     return () => {
       active = false;
@@ -316,71 +342,13 @@ export function ActiveConversation({
     };
   }, [threadId, lastCustomerMessageId]);
 
-  if (!thread) {
-    return (
-      <div
-        className="w-full h-full flex flex-col items-center justify-center p-8 bg-muted/10 text-center text-muted-foreground"
-        dir="rtl"
-      >
-        <div className="w-16 h-16 rounded-2xl bg-card border border-border flex items-center justify-center text-primary shadow-xs mb-3">
-          <ShoppingBag className="w-8 h-8 opacity-60" />
-        </div>
-        <h3 className="text-sm font-bold text-foreground mb-1">اختر محادثة من القائمة</h3>
-        <p className="text-xs max-w-sm text-muted-foreground leading-relaxed">
-          انقر على أي محادثة في القائمة لعرض الرسائل وتجهيز الطلب والرد على العميل مباشرة.
-        </p>
-      </div>
-    );
-  }
-
-  // Calculate elapsed waiting time
-  const getElapsedWait = () => {
-    const lastMsg = messages[messages.length - 1];
-    const timestamp = lastMsg?.createdAt || thread.lastMessageAt || thread.createdAt;
-    if (!timestamp) return { text: "الآن", level: "green" };
-    try {
-      const diffMs = Date.now() - new Date(timestamp).getTime();
-      const diffMins = Math.floor(diffMs / 60000);
-      if (diffMins < 1) return { text: "الآن", level: "green" };
-      if (diffMins < 5) return { text: `${diffMins} د`, level: "green" };
-      if (diffMins < 10) return { text: `${diffMins} د`, level: "amber" };
-      return { text: `${diffMins} د`, level: "red" };
-    } catch {
-      return { text: "الآن", level: "green" };
-    }
-  };
-
-  const waitInfo = getElapsedWait();
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setInputText(e.target.value);
-    if (!threadId) return;
-    if (!typingTimeoutRef.current) {
-      void api.sendTyping(threadId, true, "admin");
-    } else {
-      clearTimeout(typingTimeoutRef.current);
-    }
-    typingTimeoutRef.current = setTimeout(() => {
-      if (threadId) {
-        void api.sendTyping(threadId, false, "admin");
-      }
-      typingTimeoutRef.current = null;
-    }, 2500);
-  };
-
-  const handleSend = () => {
-    if (!inputText.trim()) return;
-    onSendMessage({ text: inputText.trim() });
-    setInputText("");
-    if (typingTimeoutRef.current && threadId) {
-      clearTimeout(typingTimeoutRef.current);
-      typingTimeoutRef.current = null;
-      void api.sendTyping(threadId, false, "admin");
-    }
-    if (textareaRef.current) {
-      textareaRef.current.style.height = "auto";
-    }
-  };
+  // Menus and sheets belong to one conversation.
+  useEffect(() => {
+    setIsModeDropdownOpen(false);
+    setIsCustomerDrawerOpen(false);
+    setIsOrderDrawerOpen(false);
+    setCodeCopied(false);
+  }, [threadId]);
 
   /*
     Filed under this conversation, so its member can open it.
@@ -391,7 +359,8 @@ export function ActiveConversation({
     the picture never did. It is also prepared the way the member's own photos
     are, so an iPhone HEIC or a 12 MB photo is not refused on the way.
   */
-  const handleFileUpload = async (raw: File) => {
+  const [isUploading, setIsUploading] = useState(false);
+  const handleFileUpload = useStableCallback(async (raw: File) => {
     if (!raw || !threadId) return;
     setIsUploading(true);
     try {
@@ -403,57 +372,102 @@ export function ActiveConversation({
         kind: (file.type || "").startsWith("video/") ? "video" : "image",
         body: { imageUrl: url },
       });
-      toast.success("تم إرسال الصورة");
     } catch (err: any) {
       toast.error(err?.message || "فشل رفع الصورة");
     } finally {
       setIsUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
     }
-  };
+  });
 
-  const startVoiceNote = async () => {
-    try {
-      await voice.start();
-    } catch (error) {
-      toast.error(microphoneErrorText(error));
-    }
-  };
-  const sendVoiceNote = async () => {
-    const note = await voice.stop();
-    if (!note || note.blob.size === 0 || note.durationMs < 700) {
-      toast.error("التسجيل قصير جدًا");
-      return;
-    }
-    if (!threadId) return;
-    setIsUploading(true);
-    try {
-      const { url } = await uploadFileWithProgress(
-        voiceFile(note.blob, note.mime),
-        "chat",
-        undefined,
-        { threadId },
-      );
-      onSendMessage({
-        kind: "audio",
-        audioUrl: url,
-        durationMs: note.durationMs,
-        body: { audioUrl: url, durationMs: note.durationMs },
-      });
-    } catch (err: any) {
-      toast.error(err?.message || "تعذر إرسال الرسالة الصوتية");
-    } finally {
-      setIsUploading(false);
-    }
-  };
+  const sendMessage = useStableCallback((payload: SendPayload) => onSendMessage(payload));
+  const retryMessage = useStableCallback((message: any) => onRetryMessage?.(message));
+  const putInComposer = useStableCallback((text: string) => composerRef.current?.setText(text));
+  const openAccountTools = useStableCallback(() => {
+    setAccountToolsDefaultTab("credentials");
+    setIsAccountToolsOpen(true);
+  });
+  const openQuickReplies = useStableCallback(() => setIsQuickRepliesOpen(true));
+
+  const sendOtp = useStableCallback(
+    async (payload: { itemId?: string; deliveryItemId?: string; code: string; title?: string }) => {
+      const targetOrderId = linkedOrder?.id || thread?.orderId;
+      if (targetOrderId) {
+        const res = await fetch("/api/admin/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orderId: targetOrderId,
+            threadId: thread?.id,
+            action: "send_verification_code",
+            itemId: payload.itemId,
+            deliveryItemId: payload.deliveryItemId,
+            code: payload.code,
+            title: payload.title,
+          }),
+        });
+        const result = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          message?: string;
+          orderFinished?: boolean;
+          nextOrder?: {
+            orderId: string;
+            threadId?: string;
+            code?: string;
+            userName?: string;
+          };
+        };
+        if (!res.ok) {
+          throw new Error(result.error || result.message || "فشل إرسال كود OTP");
+        }
+        void queryClient.invalidateQueries({ queryKey: ["admin-orders"] });
+        void queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
+        void queryClient.invalidateQueries({
+          queryKey: ["thread-messages", thread?.id],
+        });
+        if (result.orderFinished) {
+          onDeliveryFinished?.({ nextOrder: result.nextOrder });
+        }
+        return;
+      }
+      onSendMessage({ kind: "otp", body: payload });
+    },
+  );
+
+  if (!thread) {
+    return (
+      <div
+        className="w-full h-full flex flex-col items-center justify-center p-8 bg-muted/10 text-center text-muted-foreground"
+        dir="rtl"
+      >
+        <div className="w-16 h-16 rounded-2xl bg-card border border-border flex items-center justify-center text-primary mb-3">
+          <ShoppingBag className="w-8 h-8 opacity-60" />
+        </div>
+        <h3 className="text-sm font-bold text-foreground mb-1">اختر محادثة من القائمة</h3>
+        <p className="text-xs max-w-sm text-muted-foreground leading-relaxed">
+          انقر على أي محادثة في القائمة لعرض الرسائل وتجهيز الطلب والرد على العميل مباشرة.
+        </p>
+        <p className="mt-3 hidden text-[11px] text-muted-foreground/80 md:block">
+          اختصارات: <kbd className="font-mono">J</kbd> / <kbd className="font-mono">K</kbd> للتنقل
+          بين المحادثات، <kbd className="font-mono">N</kbd> للمنتظر التالي،{" "}
+          <kbd className="font-mono">?</kbd> للمزيد.
+        </p>
+      </div>
+    );
+  }
+
+  /*
+    How long the customer has been waiting — measured from their side, not
+    from the last message: the shop's own reply used to restart this clock.
+  */
+  const lastMessage = displayedMessages[displayedMessages.length - 1];
+  const customerSpokeLast = lastMessage?.senderRole === "user";
+  const waitMs = Date.now() - waitingSince(thread);
+  const level = waitLevel(waitMs);
 
   const handleDragOver = (e: React.DragEvent) => {
+    if (!e.dataTransfer.types.includes("Files")) return;
     e.preventDefault();
     setIsDragging(true);
-  };
-
-  const handleDragLeave = () => {
-    setIsDragging(false);
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -462,6 +476,19 @@ export function ActiveConversation({
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       void handleFileUpload(e.dataTransfer.files[0]);
     }
+  };
+
+  const orderCode = linkedOrder?.code || (thread.orderId ? thread.orderId.slice(-6) : "");
+  const copyOrderCode = () => {
+    if (!orderCode) return;
+    void navigator.clipboard?.writeText(orderCode).then(
+      () => {
+        setCodeCopied(true);
+        toast.success("تم نسخ رقم الطلب");
+        window.setTimeout(() => setCodeCopied(false), 1500);
+      },
+      () => toast.error("تعذر النسخ"),
+    );
   };
 
   const THREAD_MODES: { mode: ThreadMode; label: string; desc: string; color: string }[] = [
@@ -494,164 +521,242 @@ export function ActiveConversation({
     ? THREAD_MODES.filter((entry) => entry.mode !== "RESOLVED")
     : THREAD_MODES;
 
+  const headerButton =
+    "grid size-11 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:size-9 cursor-pointer";
+  const stripButton =
+    "flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-3 text-[12px] font-bold transition-colors disabled:opacity-50 cursor-pointer md:h-8 md:text-[11px]";
+
   return (
     <ConversationErrorBoundary>
       <div
         className="w-full h-full flex flex-col bg-card overflow-hidden relative"
         dir="rtl"
         onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
+        onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
       >
         {/* Drag & Drop Overlay */}
         {isDragging && (
-          <div className="absolute inset-0 z-40 bg-primary/20 backdrop-blur-xs border-2 border-dashed border-primary flex items-center justify-center pointer-events-none">
-            <div className="p-4 bg-card rounded-2xl shadow-xl flex items-center gap-2 font-bold text-xs text-primary">
+          <div className="absolute inset-0 z-40 bg-primary/10 border-2 border-dashed border-primary flex items-center justify-center pointer-events-none">
+            <div className="p-4 bg-card border border-border rounded-xl flex items-center gap-2 font-bold text-xs text-primary">
               <Paperclip className="w-5 h-5" />
               <span>أفلت الصورة هنا لرفعها وإرسالها للعميل</span>
             </div>
           </div>
         )}
 
-        {/* 1. Header Toolbar */}
-        <div className="p-3 border-b border-border bg-card flex items-center justify-between gap-3 shrink-0 shadow-2xs">
-          <div className="flex items-center gap-2.5 min-w-0">
-            {onBackToList && (
-              <button
-                onClick={onBackToList}
-                className="md:hidden p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
-                title="رجوع للقائمة"
-              >
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            )}
-
-            <div
-              onClick={() => setIsCustomerDrawerOpen(true)}
-              className="flex items-center gap-2.5 cursor-pointer hover:opacity-80 transition-opacity min-w-0"
-              title="عرض ملف العميل"
+        {/* 1. Header */}
+        <div className="flex h-14 shrink-0 items-center gap-1 border-b border-border bg-card px-1.5 md:h-14 md:gap-2 md:px-3">
+          {onBackToList && (
+            <button
+              type="button"
+              onClick={onBackToList}
+              className={`${headerButton} md:hidden`}
+              aria-label="رجوع للقائمة"
+              title="رجوع للقائمة"
             >
-              <div className="w-9 h-9 relative rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-xs shrink-0 border border-primary/20">
-                {thread.userName ? thread.userName.charAt(0).toUpperCase() : "U"}
-                {isCustomerOnline && (
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-card ring-2 ring-emerald-500/20" />
-                )}
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-xs text-foreground truncate">
-                    {thread.userName || "عميل"}
-                  </span>
-                  {/* Mode Badge */}
-                  {isOrderConversation ? (
-                    <span className="text-[10px] bg-blue-500/10 text-blue-600 font-bold px-1.5 py-0.2 rounded">
-                      محادثة طلب
-                    </span>
-                  ) : isAiSupport ? (
-                    <span className="text-[10px] bg-amber-500/10 text-amber-600 font-bold px-1.5 py-0.2 rounded flex items-center gap-0.5">
-                      <Bot className="w-2.5 h-2.5" />
-                      <span>دعم آلي</span>
-                    </span>
-                  ) : (
-                    <span className="text-[10px] bg-emerald-500/10 text-emerald-600 font-bold px-1.5 py-0.2 rounded flex items-center gap-0.5">
-                      <Headphones className="w-2.5 h-2.5" />
-                      <span>دعم عام</span>
-                    </span>
-                  )}
-                </div>
-                <div className="text-[11px] text-muted-foreground truncate">
-                  {thread.subject || "محادثة الدعم"}
-                </div>
-              </div>
-            </div>
-          </div>
+              <ArrowRight className="size-5" />
+            </button>
+          )}
 
-          {/* Header Right Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Waiting Timer Badge */}
-            <div
-              className={`hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${
-                waitInfo.level === "red"
-                  ? "bg-red-500/15 text-red-700 dark:text-red-400 animate-pulse"
-                  : waitInfo.level === "amber"
-                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
-                    : "bg-muted text-muted-foreground"
-              }`}
-              title="وقت الانتظار منذ آخر رسالة"
-            >
-              <Clock className="w-3.5 h-3.5" />
-              <span>انتظار: {waitInfo.text}</span>
-            </div>
-
-            {/* Mode Switcher Dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => setIsModeDropdownOpen(!isModeDropdownOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/40 hover:bg-muted border border-border rounded-xl text-xs font-bold text-foreground transition-all cursor-pointer"
-              >
-                <span>
-                  {THREAD_MODES.find((m) => m.mode === thread.mode)?.label ||
-                    thread.mode ||
-                    "الوضع"}
+          <button
+            type="button"
+            onClick={() => setIsCustomerDrawerOpen(true)}
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1 text-right hover:bg-muted/50 cursor-pointer"
+            title="عرض ملف العميل"
+          >
+            <span className="relative grid size-9 shrink-0 place-items-center rounded-full border border-border bg-muted/60 text-xs font-bold text-foreground">
+              {thread.userName ? thread.userName.charAt(0).toUpperCase() : "؟"}
+              {isCustomerOnline && (
+                <span
+                  className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-card bg-emerald-500"
+                  aria-label="العميل متصل الآن"
+                />
+              )}
+            </span>
+            <span className="min-w-0">
+              <span className="flex items-center gap-1.5">
+                <span className="truncate text-[13px] font-bold text-foreground">
+                  {thread.userName || "عميل"}
                 </span>
-                <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
-              </button>
+                {isOrderConversation ? (
+                  <span className="shrink-0 text-[10px] font-bold text-muted-foreground">طلب</span>
+                ) : isAiSupport ? (
+                  <span className="flex shrink-0 items-center gap-0.5 text-[10px] font-bold text-muted-foreground">
+                    <Bot className="size-3" />
+                    آلي
+                  </span>
+                ) : (
+                  <span className="flex shrink-0 items-center gap-0.5 text-[10px] font-bold text-muted-foreground">
+                    <Headphones className="size-3" />
+                    دعم
+                  </span>
+                )}
+              </span>
+              <span className="block truncate text-[11px] text-muted-foreground">
+                {/* On a phone the wait lives here; the header has no room for a badge. */}
+                {customerSpokeLast && thread.status === "open" && !isCustomerTyping && (
+                  <span
+                    className={`font-bold sm:hidden ${
+                      level === "late"
+                        ? "text-red-600 dark:text-red-400"
+                        : level === "warn"
+                          ? "text-amber-700 dark:text-amber-400"
+                          : ""
+                    }`}
+                  >
+                    ينتظر {formatWait(waitMs)} ·{" "}
+                  </span>
+                )}
+                {isCustomerTyping
+                  ? "يكتب الآن…"
+                  : isCustomerOnline
+                    ? "متصل الآن"
+                    : thread.subject || "محادثة الدعم"}
+              </span>
+            </span>
+          </button>
 
-              {isModeDropdownOpen && (
-                <div className="absolute left-0 mt-1.5 w-56 bg-card border border-border rounded-2xl shadow-xl p-1.5 z-50 animate-in fade-in space-y-1">
-                  <div className="px-2 py-1 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                    تغيير حالة المحادثة
+          {/* How long the customer has waited — only while it is the shop's turn. */}
+          {customerSpokeLast && thread.status === "open" && (
+            <span
+              className={`hidden h-7 shrink-0 items-center gap-1 rounded-full px-2 text-[11px] font-bold tabular-nums sm:flex ${
+                level === "late"
+                  ? "bg-red-500/10 text-red-700 dark:text-red-400"
+                  : level === "warn"
+                    ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                    : "text-muted-foreground"
+              }`}
+              title="ينتظر ردك منذ"
+            >
+              <Clock className="size-3.5" />
+              {formatWait(waitMs)}
+            </span>
+          )}
+
+          {/* Closing an order conversation is a real order transition, not a ticket flag. */}
+          {!isDigitalLinkedOrder && (
+            <button
+              type="button"
+              onClick={() => {
+                const newStatus = thread.status === "open" ? "closed" : "open";
+                onSetThreadStatus(newStatus);
+                toast.success(
+                  newStatus === "closed" ? "تم إغلاق التذكرة" : "تمت إعادة فتح التذكرة",
+                );
+              }}
+              className={`flex h-11 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold transition-colors md:h-9 cursor-pointer ${
+                thread.status === "open"
+                  ? "border-border text-foreground hover:bg-muted"
+                  : "border-border text-muted-foreground hover:bg-muted"
+              }`}
+              title={thread.status === "open" ? "إغلاق التذكرة" : "إعادة فتح التذكرة"}
+              aria-label={thread.status === "open" ? "إغلاق التذكرة" : "إعادة فتح التذكرة"}
+            >
+              {thread.status === "open" ? (
+                <CheckCircle2 className="size-4 text-emerald-600" aria-label="إغلاق التذكرة" />
+              ) : (
+                <RotateCcw className="size-4" />
+              )}
+              <span className="hidden sm:inline">
+                {thread.status === "open" ? "إغلاق التذكرة" : "إعادة الفتح"}
+              </span>
+            </button>
+          )}
+
+          {onNextWaiting && nextWaitingCount > 0 && (
+            <button
+              type="button"
+              onClick={onNextWaiting}
+              className="flex h-11 shrink-0 items-center gap-1 rounded-lg border border-border px-2.5 text-xs font-bold text-foreground transition-colors hover:bg-muted md:h-9 cursor-pointer"
+              title="المحادثة التالية التي تنتظرك (N)"
+            >
+              <span className="hidden sm:inline">التالي</span>
+              <span className="tabular-nums text-primary">{nextWaitingCount}</span>
+              <SkipForward className="size-4 rtl:rotate-180" />
+            </button>
+          )}
+
+          {/* Everything used less often: the mode, the customer file, the order. */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsModeDropdownOpen((open) => !open)}
+              className={headerButton}
+              aria-haspopup="menu"
+              aria-expanded={isModeDropdownOpen}
+              aria-label="المزيد"
+              title="المزيد"
+            >
+              <MoreVertical className="size-5" />
+            </button>
+
+            {isModeDropdownOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setIsModeDropdownOpen(false)}
+                  role="presentation"
+                />
+                <div
+                  role="menu"
+                  className="absolute left-0 top-full z-50 mt-1 w-64 space-y-0.5 rounded-xl border border-border bg-card p-1.5 shadow-lg"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsModeDropdownOpen(false);
+                      setIsCustomerDrawerOpen(true);
+                    }}
+                    className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2.5 text-right text-xs font-bold text-foreground hover:bg-muted cursor-pointer"
+                  >
+                    <User className="size-4 text-muted-foreground" />
+                    معلومات العميل وطلباته
+                  </button>
+                  {isOrderConversation && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsModeDropdownOpen(false);
+                        setIsOrderDrawerOpen(true);
+                      }}
+                      className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2.5 text-right text-xs font-bold text-foreground hover:bg-muted cursor-pointer"
+                    >
+                      <ShoppingBag className="size-4 text-muted-foreground" />
+                      معاينة الطلب
+                    </button>
+                  )}
+                  <div className="px-2.5 pb-1 pt-2 text-[10px] font-bold text-muted-foreground">
+                    حالة المحادثة
                   </div>
                   {visibleThreadModes.map((m) => (
                     <button
                       key={m.mode}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={thread.mode === m.mode}
                       onClick={() => {
                         onSetThreadMode(m.mode);
                         setIsModeDropdownOpen(false);
                         toast.success(`تم تغيير الوضع إلى: ${m.label}`);
                       }}
-                      className={`w-full text-right p-2 rounded-xl text-xs flex flex-col transition-colors cursor-pointer ${
+                      className={`flex min-h-11 w-full flex-col justify-center rounded-lg px-2.5 py-1.5 text-right text-xs transition-colors cursor-pointer ${
                         thread.mode === m.mode
-                          ? "bg-primary text-primary-foreground font-bold"
-                          : "hover:bg-muted text-foreground"
+                          ? "bg-muted font-bold text-foreground"
+                          : "text-foreground hover:bg-muted"
                       }`}
                     >
-                      <span className="font-semibold">{m.label}</span>
-                      <span className="text-[10px] opacity-75">{m.desc}</span>
+                      <span className="flex items-center gap-1.5 font-semibold">
+                        {thread.mode === m.mode && <Check className="size-3.5 text-primary" />}
+                        {m.label}
+                      </span>
+                      <span className="text-[10px] text-muted-foreground">{m.desc}</span>
                     </button>
                   ))}
                 </div>
-              )}
-            </div>
-
-            {/* Customer info button */}
-            <button
-              onClick={() => setIsCustomerDrawerOpen(true)}
-              className="p-2 bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground rounded-xl border border-border transition-colors cursor-pointer"
-              title="معلومات العميل والطلبات"
-            >
-              <User className="w-4 h-4" />
-            </button>
-
-            {/* Closing an order conversation is a real order transition, not a ticket flag. */}
-            {!isDigitalLinkedOrder && (
-              <button
-                onClick={() => {
-                  const newStatus = thread.status === "open" ? "closed" : "open";
-                  onSetThreadStatus(newStatus);
-                  toast.success(
-                    newStatus === "closed" ? "تم إغلاق التذكرة" : "تمت إعادة فتح التذكرة",
-                  );
-                }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
-                  thread.status === "open"
-                    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20"
-                    : "bg-muted text-muted-foreground border-border hover:bg-muted/80"
-                }`}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{thread.status === "open" ? "إغلاق التذكرة" : "إعادة الفتح"}</span>
-              </button>
+              </>
             )}
           </div>
         </div>
@@ -659,41 +764,67 @@ export function ActiveConversation({
         {/* 2. Order Context Strip (Strict: Only for Order Conversations) */}
         {isOrderConversation && (
           /*
-            One row that SCROLLS, not six rows that wrap.
+            Actions in a row that SCROLLS, not six rows that wrap.
 
             `flex-wrap` on a strip with seven buttons in it turns a narrow
             admin screen into a stack four rows deep, pushing the conversation
             itself off the bottom — and the buttons that land on the last row
             are the ones used least often, so the arrangement changes every
             time the order does. The owner asked for it to scroll. `flex-nowrap`
-            with `overflow-x-auto` gives the strip its own axis: the order
-            context stays where it is, the actions stay in a fixed order, and
-            reaching the last one is a swipe rather than a taller header.
+            with `overflow-x-auto` gives the actions their own axis, in a fixed
+            order, the last one a swipe away.
+
+            On a phone the order itself sits on its own line above them: in
+            one shared row the completion button started off-screen, behind
+            the product name, and the main action of an order conversation
+            needed a swipe to find.
           */
-          <div className="p-2.5 px-4 bg-muted/25 border-b border-border flex flex-nowrap items-center justify-between gap-3 shrink-0 text-xs overflow-x-auto no-scrollbar">
-            <div className="flex shrink-0 items-center gap-2">
-              <ShoppingBag className="w-4 h-4 text-blue-500 shrink-0" />
-              <span className="font-mono font-bold text-foreground">
-                #{linkedOrder?.code || (thread.orderId ? thread.orderId.slice(-6) : "")}
-              </span>
-              {linkedOrder?.items && linkedOrder.items.length > 0 && (
-                <span className="truncate max-w-[10rem] text-muted-foreground sm:max-w-xs">
-                  {linkedOrder.items.map((i) => i.title).join(", ")}
+          <div className="shrink-0 border-b border-border bg-muted/20 text-xs md:flex md:items-center">
+            <div className="flex min-w-0 items-center gap-2 px-3 pt-1.5 md:shrink-0 md:py-2">
+              <button
+                type="button"
+                onClick={() => setIsOrderDrawerOpen(true)}
+                className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-1 hover:bg-muted md:h-8 cursor-pointer"
+                title="معاينة الطلب"
+              >
+                <ShoppingBag className="size-4 shrink-0 text-muted-foreground" />
+                <span className="font-mono font-bold text-foreground" dir="ltr">
+                  #{orderCode}
                 </span>
+                {linkedOrder?.items && linkedOrder.items.length > 0 && (
+                  <span className="max-w-[9rem] truncate text-muted-foreground sm:max-w-xs">
+                    {linkedOrder.items.map((i) => i.title).join("، ")}
+                  </span>
+                )}
+              </button>
+              {orderCode && (
+                <button
+                  type="button"
+                  onClick={copyOrderCode}
+                  className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground md:size-8 cursor-pointer"
+                  aria-label="نسخ رقم الطلب"
+                  title="نسخ رقم الطلب"
+                >
+                  {codeCopied ? (
+                    <Check className="size-3.5 text-emerald-600" />
+                  ) : (
+                    <Copy className="size-3.5" />
+                  )}
+                </button>
               )}
               {linkedOrder?.total !== undefined && (
-                <span className="font-bold text-foreground">
+                <span className="shrink-0 font-bold tabular-nums text-foreground">
                   {Number(linkedOrder.total).toLocaleString()} {linkedOrder.currency || "IQD"}
                 </span>
               )}
               {linkedOrder?.status && (
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                  className={`shrink-0 text-[11px] font-bold ${
                     linkedOrder.status === "completed"
-                      ? "bg-emerald-500/10 text-emerald-600"
+                      ? "text-emerald-700 dark:text-emerald-400"
                       : linkedOrder.status === "processing"
-                        ? "bg-amber-500/10 text-amber-600"
-                        : "bg-blue-500/10 text-blue-600"
+                        ? "text-amber-700 dark:text-amber-400"
+                        : "text-sky-700 dark:text-sky-400"
                   }`}
                 >
                   {linkedOrder.status === "completed"
@@ -704,8 +835,8 @@ export function ActiveConversation({
                 </span>
               )}
             </div>
-
-            <div className="flex flex-nowrap items-center gap-2 shrink-0">
+            <span className="mx-1 hidden h-5 w-px shrink-0 bg-border md:block" aria-hidden />
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto px-3 pb-2 pt-1 no-scrollbar md:min-w-0 md:flex-1 md:py-2 md:ps-0">
               {onCompleteOrder &&
                 linkedOrder &&
                 isDigitalLinkedOrder &&
@@ -715,7 +846,7 @@ export function ActiveConversation({
                     type="button"
                     onClick={() => void onCompleteOrder(linkedOrder.id)}
                     disabled={isCompletingOrder}
-                    className="shrink-0 whitespace-nowrap text-[11px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 px-3 py-1.5 rounded-lg border border-emerald-700/20 transition-all flex items-center gap-1 cursor-pointer"
+                    className={`${stripButton} border-emerald-700/20 bg-emerald-600 text-white hover:bg-emerald-700`}
                     title="متاح فقط بعد إرسال OTP أو الكود لجميع عناصر الطلب"
                   >
                     {isCompletingOrder ? (
@@ -728,11 +859,11 @@ export function ActiveConversation({
                 )}
 
               {/*
-                A second, separate button. The strict one above refuses an
-                order whose delivery slots never went terminal — which is the
-                whole point of it — so an order handed over by phone or
-                WhatsApp needs its own way out, clearly labelled as manual.
-              */}
+              A second, separate button. The strict one above refuses an
+              order whose delivery slots never went terminal — which is the
+              whole point of it — so an order handed over by phone or
+              WhatsApp needs its own way out, clearly labelled as manual.
+            */}
               {onCompleteOrderManually &&
                 linkedOrder &&
                 isDigitalLinkedOrder &&
@@ -747,7 +878,7 @@ export function ActiveConversation({
                       })
                     }
                     disabled={isCompletingOrder}
-                    className="shrink-0 whitespace-nowrap text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-50 px-3 py-1.5 rounded-lg border border-amber-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                    className={`${stripButton} border-amber-500/30 text-amber-800 hover:bg-amber-500/10 dark:text-amber-300`}
                     title="للطلبات التي سلّمتها بنفسك خارج الأداة — يطلب رقم الطلب وسبباً مكتوباً"
                   >
                     <ShieldCheck className="w-3 h-3" />
@@ -759,7 +890,7 @@ export function ActiveConversation({
                 <button
                   type="button"
                   onClick={() => onSendQueueReminder()}
-                  className="shrink-0 whitespace-nowrap text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-1 rounded-lg border border-amber-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                  className={`${stripButton} border-border text-foreground hover:bg-muted`}
                   title="إرسال تنبيه للعميل لسرعة الرد وإكمال الطلب"
                 >
                   <Clock className="w-3 h-3" />
@@ -771,25 +902,19 @@ export function ActiveConversation({
                 <button
                   type="button"
                   onClick={onSkipQueue}
-                  className="shrink-0 whitespace-nowrap text-[11px] font-bold text-muted-foreground hover:text-foreground bg-muted hover:bg-muted/80 px-2.5 py-1 rounded-lg border border-border transition-all flex items-center gap-1 cursor-pointer"
+                  className={`${stripButton} border-border text-muted-foreground hover:bg-muted hover:text-foreground`}
                   title="نقل العميل لآخر الطابور لعدم الرد والانتقال للتالي"
                 >
-                  <span>تخطي الدور ⏭️</span>
+                  <SkipForward className="w-3 h-3 rtl:rotate-180" />
+                  <span>تخطي الدور</span>
                 </button>
               )}
 
-              <button
-                type="button"
-                onClick={() => setIsOrderDrawerOpen(true)}
-                className="shrink-0 whitespace-nowrap text-[11px] font-bold text-primary hover:underline px-2 py-1 rounded hover:bg-primary/5 cursor-pointer"
-              >
-                معاينة الطلب
-              </button>
               {onNavigateToOrder && (linkedOrder?.id || thread.orderId) && (
                 <button
                   type="button"
                   onClick={() => onNavigateToOrder(linkedOrder?.id || thread.orderId!)}
-                  className="shrink-0 whitespace-nowrap text-[11px] font-bold text-foreground bg-muted hover:bg-muted/80 px-2.5 py-1 rounded-lg flex items-center gap-1 border border-border cursor-pointer"
+                  className={`${stripButton} border-border text-foreground hover:bg-muted`}
                   title="فتح صفحة إدارة الطلبات"
                 >
                   <span>إدارة الطلب</span>
@@ -802,148 +927,49 @@ export function ActiveConversation({
 
         {/* 2.1 Snooze Banner */}
         {thread.queueStatus === "snoozed" && (
-          <div className="p-3 px-4 bg-amber-500/15 border-b border-amber-500/30 flex items-center justify-between gap-3 shrink-0 text-xs text-amber-900 dark:text-amber-200">
-            <div className="flex items-center gap-2">
-              <span className="text-base">⏸️</span>
-              <span className="font-bold">
-                تم تأجيل هذا العميل في نهاية الطابور نظراً لعدم الرد لأكثر من 10 دقائق.
-              </span>
-            </div>
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">
+            <span className="font-bold">
+              تم تأجيل هذا العميل إلى آخر الطابور لعدم الرد لأكثر من 10 دقائق.
+            </span>
             {onResumeQueue && (
               <button
                 type="button"
                 onClick={onResumeQueue}
-                className="px-3 py-1 bg-amber-600 text-white hover:bg-amber-700 rounded-lg text-xs font-bold shadow-xs transition-all shrink-0 cursor-pointer"
+                className="h-9 shrink-0 rounded-lg bg-amber-600 px-3 text-xs font-bold text-white hover:bg-amber-700 cursor-pointer"
               >
-                استئناف ومتابعة الآن
+                استئناف الآن
               </button>
             )}
           </div>
         )}
 
-        {/* 3. Messages Stream */}
-        <div
-          ref={messagesContainerRef}
-          onScroll={handleScroll}
-          className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] dark:bg-card/40"
-        >
-          {isLoadingMessages ? (
-            <div className="p-12 text-center text-muted-foreground text-xs space-y-2">
-              <RefreshCw className="w-6 h-6 animate-spin mx-auto text-primary" />
-              <div>جاري تحميل الرسائل...</div>
-            </div>
-          ) : displayedMessages.length === 0 ? (
-            <div className="p-12 text-center text-muted-foreground text-xs space-y-2">
-              <Sparkles className="w-8 h-8 mx-auto text-muted-foreground/30" />
-              <div className="font-semibold">لا توجد رسائل سابقة في هذه المحادثة</div>
-              <p className="text-[11px] text-muted-foreground/70">
-                يمكنك كتابة رسالة أو استخدام الردود السريعة أدناه.
-              </p>
-            </div>
-          ) : (
-            <>
-              {isLoadingOlder && (
-                <div className="py-2 flex justify-center">
-                  <RefreshCw className="w-4 h-4 animate-spin text-muted-foreground" />
-                </div>
-              )}
-              {displayedMessages.map((msg) => (
-                <MessageCard
-                  key={msg.id}
-                  message={msg}
-                  order={linkedOrder}
-                  onRetry={onRetryMessage}
-                  onSendOtp={async (payload) => {
-                    const targetOrderId = linkedOrder?.id || thread?.orderId;
-                    if (targetOrderId) {
-                      const res = await fetch("/api/admin/orders", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                          orderId: targetOrderId,
-                          threadId: thread?.id,
-                          action: "send_verification_code",
-                          itemId: payload.itemId,
-                          deliveryItemId: payload.deliveryItemId,
-                          code: payload.code,
-                          title: payload.title,
-                        }),
-                      });
-                      const result = (await res.json().catch(() => ({}))) as {
-                        error?: string;
-                        message?: string;
-                        orderFinished?: boolean;
-                        nextOrder?: {
-                          orderId: string;
-                          threadId?: string;
-                          code?: string;
-                          userName?: string;
-                        };
-                      };
-                      if (!res.ok) {
-                        throw new Error(result.error || result.message || "فشل إرسال كود OTP");
-                      }
-                      void queryClient.invalidateQueries({ queryKey: ["admin-orders"] });
-                      void queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
-                      void queryClient.invalidateQueries({
-                        queryKey: ["thread-messages", thread?.id],
-                      });
-                      if (result.orderFinished) {
-                        onDeliveryFinished?.({ nextOrder: result.nextOrder });
-                      }
-                      return;
-                    }
-                    onSendMessage({ kind: "otp", body: payload });
-                  }}
-                  onSelectSuggestion={(text) => setInputText(text)}
-                />
-              ))}
-            </>
-          )}
-
-          {/* Animated Typing Indicator */}
-          {isCustomerTyping && (
-            <div className="flex justify-start mb-2 px-1">
-              <div className="flex w-fit items-center gap-1.5 rounded-2xl rounded-tr-sm bg-card border border-border px-4 py-3 shadow-sm">
-                <span className="flex gap-1">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
-                    style={{ animationDelay: "0ms" }}
-                  />
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
-                    style={{ animationDelay: "150ms" }}
-                  />
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
-                    style={{ animationDelay: "300ms" }}
-                  />
-                </span>
-                <span className="text-xs text-muted-foreground">العميل يكتب الآن...</span>
-              </div>
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
-        </div>
+        {/* 3. Messages */}
+        <MessageList
+          threadId={thread.id}
+          messages={displayedMessages}
+          order={linkedOrder}
+          isLoadingMessages={isLoadingMessages}
+          isLoadingOlder={isLoadingOlder}
+          hasMore={hasMore}
+          isCustomerTyping={isCustomerTyping}
+          customerLastReadAt={customerLastReadAt}
+          onLoadOlder={onLoadOlder}
+          onRetry={retryMessage}
+          onSendOtp={sendOtp}
+          onSelectSuggestion={putInComposer}
+        />
 
         {/* 4. Suggestions Strip */}
         {smartSuggestions.length > 0 && (
-          <div className="px-3 py-2 bg-card border-t border-border flex items-center gap-1.5 overflow-x-auto shrink-0 scrollbar-none">
-            <span className="text-[11px] font-bold text-muted-foreground shrink-0 flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-500" />
-              <span>اقتراحات:</span>
-            </span>
+          <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-t border-border bg-card px-3 py-1.5 no-scrollbar">
+            <Sparkles className="size-3.5 shrink-0 text-amber-500" aria-label="اقتراحات" />
             {smartSuggestions.map((suggestion) => (
               <button
                 key={suggestion.id}
                 type="button"
                 title={suggestion.reason}
-                onClick={() => {
-                  setInputText(suggestion.text);
-                  textareaRef.current?.focus();
-                }}
-                className="whitespace-nowrap px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-foreground text-[11px] rounded-lg transition-colors border border-amber-500/25 shrink-0 cursor-pointer"
+                onClick={() => composerRef.current?.setText(suggestion.text, true)}
+                className="h-9 shrink-0 whitespace-nowrap rounded-full border border-border px-3 text-[12px] text-foreground transition-colors hover:bg-muted md:h-7 md:text-[11px] cursor-pointer"
               >
                 {suggestion.text}
               </button>
@@ -951,154 +977,45 @@ export function ActiveConversation({
           </div>
         )}
 
-        {/* 5. Composer Toolbar & Input */}
-        <div className="p-3 border-t border-border bg-card space-y-2 shrink-0">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {/* Delivery Tools (Only for Order Conversations) */}
-              {isOrderConversation && (
+        {/* 5. Composer */}
+        <Composer
+          ref={composerRef}
+          threadId={thread.id}
+          customerName={thread.userName}
+          orderCode={linkedOrder?.code || ""}
+          isUploading={isUploading}
+          isSending={isSending}
+          onSend={sendMessage}
+          onUpload={handleFileUpload}
+          onOpenQuickReplies={openQuickReplies}
+          tools={
+            isOrderConversation ? (
+              <>
                 <button
                   type="button"
-                  onClick={() => {
-                    setAccountToolsDefaultTab("credentials");
-                    setIsAccountToolsOpen(true);
-                  }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/25 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                  onClick={openAccountTools}
+                  className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-amber-500/30 px-3 text-xs font-bold text-amber-800 transition-colors hover:bg-amber-500/10 dark:text-amber-300 md:h-8 cursor-pointer"
+                  title="أداة تسليم الطلب (حسابات / أكواد)"
                 >
-                  <Key className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  <span>أداة تسليم الطلب (حسابات / أكواد)</span>
+                  <Key className="size-3.5" />
+                  <span>أداة التسليم</span>
                 </button>
-              )}
-
-              {/*
-                Send the steps of one login method, with a button on the
-                message that opens that method. See SendGuideButton: the server
-                renders the steps from the guide the shop publishes, so this
-                control only names which one.
-              */}
-              {isOrderConversation && (linkedOrder?.id || thread.orderId) ? (
-                <SendGuideButton
-                  orderId={String(linkedOrder?.id || thread.orderId)}
-                  threadId={thread.id}
-                />
-              ) : null}
-
-              {/* Quick Replies */}
-              <button
-                type="button"
-                onClick={() => setIsQuickRepliesOpen(true)}
-                className="flex items-center gap-1 px-2.5 py-1.5 bg-muted/50 hover:bg-muted text-foreground border border-border rounded-xl text-xs font-bold transition-colors cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <span>ردود جاهزة</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Text Area & Send Controls */}
-          <div className="flex items-end gap-2">
-            <input
-              type="file"
-              ref={fileInputRef}
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => {
-                if (e.target.files && e.target.files[0]) {
-                  void handleFileUpload(e.target.files[0]);
-                }
-              }}
-            />
-
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isUploading}
-              className="p-2.5 text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted border border-border rounded-xl transition-colors shrink-0 cursor-pointer"
-              title="إرفاق صورة"
-            >
-              {isUploading ? (
-                <RefreshCw className="w-4 h-4 animate-spin" />
-              ) : (
-                <Paperclip className="w-4 h-4" />
-              )}
-            </button>
-
-            {voice.state !== "idle" ? (
-              <div className="flex min-h-[42px] flex-1 items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/5 px-3">
-                <span className="size-2 animate-pulse rounded-full bg-red-500" />
-                <span className="text-sm font-bold tabular-nums text-foreground" dir="ltr">
-                  {formatVoiceDuration(voice.elapsedMs)}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {voice.state === "requesting"
-                    ? "بانتظار إذن الميكروفون…"
-                    : voice.state === "paused"
-                      ? "متوقف مؤقتًا"
-                      : "جاري التسجيل…"}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => voice.cancel()}
-                  className="ms-auto rounded-lg p-1.5 text-red-600 hover:bg-red-500/10 cursor-pointer dark:text-red-400"
-                  title="حذف التسجيل"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <div className="flex-1 relative">
-                <textarea
-                  ref={textareaRef}
-                  value={inputText}
-                  onChange={handleInputChange}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSend();
-                    }
-                  }}
-                  placeholder="اكتب ردك هنا..."
-                  rows={1}
-                  /*
-                  16px on a phone. Below that iOS Safari zooms the whole page
-                  on focus and never zooms back — the admin's half of the same
-                  «المحادثة تبدو كبيرة جدا» complaint.
-                */
-                  className="w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-[16px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary max-h-32 min-h-[38px] sm:text-xs"
-                />
-              </div>
-            )}
-
-            {voice.state === "idle" && !inputText.trim() && (
-              <button
-                type="button"
-                onClick={() => void startVoiceNote()}
-                disabled={isUploading}
-                className="p-2.5 text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted border border-border rounded-xl transition-colors shrink-0 cursor-pointer disabled:opacity-50"
-                title="تسجيل رسالة صوتية"
-              >
-                <Mic className="w-4 h-4" />
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => (voice.state !== "idle" ? void sendVoiceNote() : handleSend())}
-              disabled={
-                voice.state === "requesting" ||
-                (voice.state === "idle" && (!inputText.trim() || isSending))
-              }
-              className="p-2.5 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground rounded-xl transition-all shadow-xs shrink-0 cursor-pointer"
-              title="إرسال"
-            >
-              {isSending ? (
-                <RefreshCw className="w-4 h-4 animate-spin" />
-              ) : (
-                <Send className="w-4 h-4 rtl:rotate-180" />
-              )}
-            </button>
-          </div>
-        </div>
+                {/*
+                  Send the steps of one login method, with a button on the
+                  message that opens that method. See SendGuideButton: the server
+                  renders the steps from the guide the shop publishes, so this
+                  control only names which one.
+                */}
+                {linkedOrder?.id || thread.orderId ? (
+                  <SendGuideButton
+                    orderId={String(linkedOrder?.id || thread.orderId)}
+                    threadId={thread.id}
+                  />
+                ) : null}
+              </>
+            ) : null
+          }
+        />
 
         {/* Modals & Drawers */}
         {isOrderConversation && (
@@ -1140,10 +1057,19 @@ export function ActiveConversation({
         <QuickRepliesModal
           isOpen={isQuickRepliesOpen}
           onClose={() => setIsQuickRepliesOpen(false)}
-          onSelectReply={(replyText) => {
-            setInputText(replyText);
+          customerName={thread.userName}
+          orderCode={linkedOrder?.code || ""}
+          onSelectReply={(replyText, andSend) => {
             setIsQuickRepliesOpen(false);
-            textareaRef.current?.focus();
+            /*
+              «إرسال فوراً» used to land in the box like «إدراج» did — the
+              button said send and nothing was sent.
+            */
+            if (andSend) {
+              onSendMessage({ text: replyText });
+            } else {
+              composerRef.current?.setText(replyText, true);
+            }
           }}
         />
 
@@ -1175,5 +1101,639 @@ export function ActiveConversation({
     </ConversationErrorBoundary>
   );
 }
+
+/* ───────────────────────────── Message list ───────────────────────────── */
+
+interface MessageListProps {
+  threadId: string;
+  messages: NormalizedChatMessage[];
+  order: Order | null;
+  isLoadingMessages: boolean;
+  isLoadingOlder: boolean;
+  hasMore: boolean;
+  isCustomerTyping: boolean;
+  customerLastReadAt: string | null;
+  onLoadOlder?: (container: HTMLDivElement | null) => void;
+  onRetry: (message: any) => void;
+  onSendOtp: (payload: {
+    itemId?: string;
+    deliveryItemId?: string;
+    code: string;
+    title?: string;
+  }) => Promise<void>;
+  onSelectSuggestion: (text: string) => void;
+}
+
+const NEAR_BOTTOM_PX = 140;
+
+/**
+ * The messages, and only the messages — so typing a reply does not touch them.
+ *
+ * Scrolling follows three rules instead of "jump to the end whenever the count
+ * changes": a conversation opens at its newest message; a new message pulls the
+ * view down only if the admin was already at the bottom (or sent it), otherwise
+ * a «رسائل جديدة» pill counts them; and loading older messages above keeps the
+ * admin's place — it used to throw them back to the bottom.
+ */
+const MessageList = memo(function MessageList({
+  threadId,
+  messages,
+  order,
+  isLoadingMessages,
+  isLoadingOlder,
+  hasMore,
+  isCustomerTyping,
+  onLoadOlder,
+  onRetry,
+  onSendOtp,
+  onSelectSuggestion,
+}: MessageListProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const atBottom = useRef(true);
+  const lastSeen = useRef<{ thread: string; first?: string; last?: string }>({ thread: "" });
+  const [unseen, setUnseen] = useState(0);
+
+  const toBottom = (smooth: boolean) => {
+    const el = containerRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+    atBottom.current = true;
+    setUnseen(0);
+  };
+
+  useLayoutEffect(() => {
+    const first = messages[0]?.id;
+    const lastMsg = messages[messages.length - 1];
+    const last = lastMsg?.id;
+    const prev = lastSeen.current;
+    lastSeen.current = { thread: threadId, first, last };
+
+    if (prev.thread !== threadId || (!prev.last && last)) {
+      // A conversation opens at its newest message.
+      toBottom(false);
+      return;
+    }
+    if (last && last !== prev.last) {
+      // Something arrived at the end.
+      if (atBottom.current || lastMsg?.senderRole === "admin") toBottom(true);
+      else setUnseen((n) => n + 1);
+    }
+    // Only `first` changed: older messages above — AdminInboxView keeps the place.
+  }, [messages, threadId]);
+
+  useEffect(() => {
+    if (isCustomerTyping && atBottom.current) toBottom(true);
+  }, [isCustomerTyping]);
+
+  /*
+    Stay pinned while the box changes size under the messages — the phone
+    keyboard opening, the suggestions strip arriving, a picture loading.
+  */
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const content = el.firstElementChild;
+    const keep = () => {
+      if (atBottom.current) el.scrollTop = el.scrollHeight;
+    };
+    const observer = new ResizeObserver(keep);
+    observer.observe(el);
+    if (content) observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
+  const onScroll = () => {
+    const el = containerRef.current;
+    if (!el) return;
+    atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
+    if (atBottom.current && unseen) setUnseen(0);
+    if (el.scrollTop < 80 && hasMore && !isLoadingOlder && onLoadOlder) onLoadOlder(el);
+  };
+
+  return (
+    <div className="relative min-h-0 flex-1">
+      <div
+        ref={containerRef}
+        onScroll={onScroll}
+        className="h-full overflow-y-auto overscroll-contain bg-muted/30 dark:bg-background/40"
+      >
+        <div className="space-y-3 p-3 md:p-4">
+          {isLoadingMessages ? (
+            <div className="p-12 text-center text-muted-foreground text-xs space-y-2">
+              <RefreshCw className="w-6 h-6 animate-spin mx-auto text-muted-foreground" />
+              <div>جاري تحميل الرسائل...</div>
+            </div>
+          ) : messages.length === 0 ? (
+            <div className="p-12 text-center text-muted-foreground text-xs space-y-2">
+              <Sparkles className="w-8 h-8 mx-auto text-muted-foreground/30" />
+              <div className="font-semibold">لا توجد رسائل سابقة في هذه المحادثة</div>
+              <p className="text-[11px] text-muted-foreground/70">
+                يمكنك كتابة رسالة أو استخدام الردود السريعة أدناه.
+              </p>
+            </div>
+          ) : (
+            <>
+              {hasMore && !isLoadingOlder && onLoadOlder && (
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => onLoadOlder(containerRef.current)}
+                    className="h-9 rounded-full border border-border bg-card px-3 text-[11px] font-bold text-muted-foreground hover:text-foreground cursor-pointer"
+                  >
+                    عرض الرسائل الأقدم
+                  </button>
+                </div>
+              )}
+              {isLoadingOlder && (
+                <div className="py-2 flex justify-center">
+                  <RefreshCw className="w-4 h-4 animate-spin text-muted-foreground" />
+                </div>
+              )}
+              {messages.map((msg) => (
+                <MessageCard
+                  key={msg.id}
+                  message={msg}
+                  order={order}
+                  onRetry={onRetry}
+                  onSendOtp={onSendOtp}
+                  onSelectSuggestion={onSelectSuggestion}
+                />
+              ))}
+            </>
+          )}
+
+          {/* Animated Typing Indicator */}
+          {isCustomerTyping && (
+            <div className="flex justify-start mb-2 px-1">
+              <div className="flex w-fit items-center gap-1.5 rounded-2xl rounded-tr-sm bg-card border border-border px-4 py-3">
+                <span className="flex gap-1">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
+                    style={{ animationDelay: "0ms" }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
+                    style={{ animationDelay: "150ms" }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
+                    style={{ animationDelay: "300ms" }}
+                  />
+                </span>
+                <span className="text-xs text-muted-foreground">العميل يكتب الآن...</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {unseen > 0 && (
+        <button
+          type="button"
+          onClick={() => toBottom(true)}
+          className="absolute bottom-3 left-1/2 flex h-10 -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground shadow-md cursor-pointer"
+        >
+          <ArrowDown className="size-4" />
+          {unseen === 1 ? "رسالة جديدة" : `${unseen} رسائل جديدة`}
+        </button>
+      )}
+    </div>
+  );
+});
+
+/* ─────────────────────────────── Composer ─────────────────────────────── */
+
+export interface ComposerHandle {
+  /** Replace the draft (or add to it) and put the cursor at the end. */
+  setText: (text: string, focus?: boolean) => void;
+  focus: () => void;
+}
+
+interface ComposerProps {
+  threadId: string;
+  customerName?: string;
+  orderCode?: string;
+  isUploading: boolean;
+  isSending: boolean;
+  onSend: (payload: SendPayload) => void;
+  onUpload: (file: File) => void | Promise<void>;
+  onOpenQuickReplies: () => void;
+  tools?: ReactNode;
+}
+
+/*
+  Drafts live in sessionStorage, not localStorage: they hold customer
+  details, and an admin on a shared machine should not leave them behind
+  once the tab is closed. Signing out clears them too (useAuth logout).
+*/
+const DRAFT_PREFIX = "bn-admin-draft:";
+const readDraft = (threadId: string) => {
+  try {
+    return window.sessionStorage.getItem(DRAFT_PREFIX + threadId) ?? "";
+  } catch {
+    return "";
+  }
+};
+const writeDraft = (threadId: string, text: string) => {
+  try {
+    if (text.trim()) window.sessionStorage.setItem(DRAFT_PREFIX + threadId, text);
+    else window.sessionStorage.removeItem(DRAFT_PREFIX + threadId);
+  } catch {
+    /* storage full or private mode: the draft lives for this visit only */
+  }
+};
+
+/** A phone keyboard's return key makes a new line; a desktop Enter sends. */
+const enterSends = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  !window.matchMedia("(pointer: coarse)").matches;
+
+function searchReplies(query: string): QuickReply[] {
+  const words = foldArabic(query).split(" ").filter(Boolean);
+  if (!words.length) return DEFAULT_QUICK_REPLIES;
+  return DEFAULT_QUICK_REPLIES.filter((reply) => {
+    const haystack = foldArabic(`${reply.title} ${reply.text}`);
+    return words.every((word) => haystack.includes(word));
+  });
+}
+
+/**
+ * The reply box. It owns the text, so a keystroke re-renders this and nothing
+ * else.
+ *
+ * - The draft is kept per conversation (and survives a reload): switching
+ *   customers used to carry the half-written reply into the next conversation,
+ *   one Enter away from the wrong person.
+ * - Enter sends on a desktop, Shift+Enter is a new line; on a phone the return
+ *   key is a new line and the button sends.
+ * - «/» at the start opens the ready replies, filtered as you type; ↑ ↓ pick,
+ *   Enter or Tab inserts. {الاسم} and {رقم_الطلب} are filled in.
+ * - A picture pasted into the box is sent like a dropped one.
+ */
+export const Composer = memo(
+  forwardRef<ComposerHandle, ComposerProps>(function Composer(
+    { threadId, customerName, orderCode, isUploading, onSend, onUpload, onOpenQuickReplies, tools },
+    ref,
+  ) {
+    const [text, setTextState] = useState("");
+    const [pickerOpen, setPickerOpen] = useState(false);
+    const [pickerIndex, setPickerIndex] = useState(0);
+    /* Voice notes from the shop — the inbox had no way to record one at all. */
+    const voice = useVoiceRecorder();
+    const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const textRef = useRef(text);
+    textRef.current = text;
+    const draftTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const autosize = useCallback(() => {
+      const el = textareaRef.current;
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+    }, []);
+
+    // Each conversation has its own draft; leaving one saves it.
+    useEffect(() => {
+      setTextState(readDraft(threadId));
+      setPickerOpen(false);
+      return () => {
+        if (draftTimer.current) clearTimeout(draftTimer.current);
+        writeDraft(threadId, textRef.current);
+        if (typingTimeoutRef.current) {
+          clearTimeout(typingTimeoutRef.current);
+          typingTimeoutRef.current = null;
+          void api.sendTyping(threadId, false, "admin");
+        }
+      };
+    }, [threadId]);
+
+    useLayoutEffect(autosize, [text, autosize]);
+
+    const updateText = (next: string) => {
+      setTextState(next);
+      if (draftTimer.current) clearTimeout(draftTimer.current);
+      draftTimer.current = setTimeout(() => writeDraft(threadId, next), 400);
+    };
+
+    const fill = (template: string) =>
+      fillReplyTemplate(template, { name: customerName, orderCode });
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        setText: (next: string, focus = true) => {
+          updateText(fill(next));
+          setPickerOpen(false);
+          if (focus) {
+            requestAnimationFrame(() => {
+              const el = textareaRef.current;
+              if (!el) return;
+              el.focus();
+              el.setSelectionRange(el.value.length, el.value.length);
+            });
+          }
+        },
+        focus: () => textareaRef.current?.focus(),
+      }),
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [threadId, customerName, orderCode],
+    );
+
+    const slashQuery = text.startsWith("/") && !text.includes("\n") ? text.slice(1) : null;
+    const showPicker = pickerOpen || slashQuery !== null;
+    const matches = useMemo(
+      () => (showPicker ? searchReplies(slashQuery ?? "").slice(0, 8) : []),
+      [showPicker, slashQuery],
+    );
+    useEffect(() => setPickerIndex(0), [slashQuery, pickerOpen]);
+
+    const closePicker = () => {
+      setPickerOpen(false);
+      if (slashQuery !== null) updateText("");
+    };
+
+    const insertReply = (reply: QuickReply) => {
+      updateText(fill(reply.text));
+      setPickerOpen(false);
+      requestAnimationFrame(() => {
+        const el = textareaRef.current;
+        if (!el) return;
+        el.focus();
+        el.setSelectionRange(el.value.length, el.value.length);
+      });
+    };
+
+    const signalTyping = () => {
+      if (!typingTimeoutRef.current) {
+        void api.sendTyping(threadId, true, "admin");
+      } else {
+        clearTimeout(typingTimeoutRef.current);
+      }
+      typingTimeoutRef.current = setTimeout(() => {
+        void api.sendTyping(threadId, false, "admin");
+        typingTimeoutRef.current = null;
+      }, 2500);
+    };
+
+    const handleSend = () => {
+      const value = textRef.current.trim();
+      if (!value || slashQuery !== null) return;
+      onSend({ text: value });
+      updateText("");
+      if (draftTimer.current) clearTimeout(draftTimer.current);
+      writeDraft(threadId, "");
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+        typingTimeoutRef.current = null;
+        void api.sendTyping(threadId, false, "admin");
+      }
+    };
+
+    const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (e.nativeEvent.isComposing) return;
+      if (showPicker && matches.length) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          setPickerIndex((i) => (i + 1) % matches.length);
+          return;
+        }
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          setPickerIndex((i) => (i - 1 + matches.length) % matches.length);
+          return;
+        }
+        if (e.key === "Enter" || e.key === "Tab") {
+          e.preventDefault();
+          insertReply(matches[Math.min(pickerIndex, matches.length - 1)]!);
+          return;
+        }
+      }
+      if (e.key === "Escape") {
+        if (showPicker) {
+          e.preventDefault();
+          e.stopPropagation();
+          closePicker();
+        }
+        return;
+      }
+      if (e.key === "Enter" && !e.shiftKey && enterSends()) {
+        e.preventDefault();
+        handleSend();
+      }
+    };
+
+    const onPaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+      const file = Array.from(e.clipboardData?.files ?? []).find((f) =>
+        f.type.startsWith("image/"),
+      );
+      if (!file) return;
+      e.preventDefault();
+      void onUpload(file);
+    };
+
+    const startVoiceNote = async () => {
+      try {
+        await voice.start();
+      } catch (error) {
+        toast.error(microphoneErrorText(error));
+      }
+    };
+    const sendVoiceNote = async () => {
+      const note = await voice.stop();
+      if (!note || note.blob.size === 0 || note.durationMs < 700) {
+        toast.error("التسجيل قصير جدًا");
+        return;
+      }
+      try {
+        const { url } = await uploadFileWithProgress(
+          voiceFile(note.blob, note.mime),
+          "chat",
+          undefined,
+          { threadId },
+        );
+        onSend({
+          kind: "audio",
+          audioUrl: url,
+          durationMs: note.durationMs,
+          body: { audioUrl: url, durationMs: note.durationMs },
+        });
+      } catch (err: any) {
+        toast.error(err?.message || "تعذر إرسال الرسالة الصوتية");
+      }
+    };
+
+    const iconButton =
+      "grid size-11 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50 md:size-10 cursor-pointer";
+    const hasText = Boolean(text.trim()) && slashQuery === null;
+
+    return (
+      <div className="relative shrink-0 border-t border-border bg-card px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 md:px-3">
+        {showPicker && (
+          <div className="absolute inset-x-2 bottom-full z-30 mb-1 overflow-hidden rounded-xl border border-border bg-card shadow-lg md:inset-x-3">
+            <div className="flex items-center justify-between border-b border-border px-3 py-1.5 text-[11px] text-muted-foreground">
+              <span>
+                ردود جاهزة{slashQuery ? ` — «${slashQuery}»` : ""}
+                <span className="hidden md:inline"> · ↑ ↓ ثم Enter</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  closePicker();
+                  onOpenQuickReplies();
+                }}
+                className="h-8 rounded-md px-2 font-bold text-foreground hover:bg-muted cursor-pointer"
+              >
+                كل الردود
+              </button>
+            </div>
+            <ul className="max-h-[min(16rem,40dvh)] overflow-y-auto py-1" role="listbox">
+              {matches.length === 0 ? (
+                <li className="px-3 py-3 text-center text-xs text-muted-foreground">
+                  لا يوجد رد مطابق
+                </li>
+              ) : (
+                matches.map((reply, i) => (
+                  <li key={reply.id} role="option" aria-selected={i === pickerIndex}>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => insertReply(reply)}
+                      onMouseEnter={() => setPickerIndex(i)}
+                      className={`block min-h-11 w-full px-3 py-1.5 text-right cursor-pointer ${
+                        i === pickerIndex ? "bg-muted" : ""
+                      }`}
+                    >
+                      <span className="block text-xs font-bold text-foreground">{reply.title}</span>
+                      <span className="block truncate text-[11px] text-muted-foreground">
+                        {fill(reply.text)}
+                      </span>
+                    </button>
+                  </li>
+                ))
+              )}
+            </ul>
+          </div>
+        )}
+
+        {tools && <div className="mb-2 flex flex-wrap items-center gap-1.5">{tools}</div>}
+
+        <div className="flex items-end gap-1.5">
+          <input
+            type="file"
+            ref={fileInputRef}
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void onUpload(file);
+              e.target.value = "";
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isUploading}
+            className={iconButton}
+            title="إرفاق صورة (أو الصقها في مربع الرد)"
+            aria-label="إرفاق صورة"
+          >
+            {isUploading ? (
+              <RefreshCw className="size-5 animate-spin" />
+            ) : (
+              <Paperclip className="size-5" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPickerOpen((open) => !open)}
+            className={iconButton}
+            title="ردود جاهزة — أو اكتب / في مربع الرد"
+            aria-label="ردود جاهزة"
+            aria-expanded={showPicker}
+          >
+            <Zap className="size-5 text-amber-500" />
+          </button>
+
+          {voice.state !== "idle" ? (
+            <div className="flex min-h-11 flex-1 items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/5 px-3">
+              <span className="size-2 animate-pulse rounded-full bg-red-500" />
+              <span className="text-sm font-bold tabular-nums text-foreground" dir="ltr">
+                {formatVoiceDuration(voice.elapsedMs)}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {voice.state === "requesting"
+                  ? "بانتظار إذن الميكروفون…"
+                  : voice.state === "paused"
+                    ? "متوقف مؤقتًا"
+                    : "جاري التسجيل…"}
+              </span>
+              <button
+                type="button"
+                onClick={() => voice.cancel()}
+                className="ms-auto grid size-9 place-items-center rounded-lg text-red-600 hover:bg-red-500/10 dark:text-red-400 cursor-pointer"
+                title="حذف التسجيل"
+                aria-label="حذف التسجيل"
+              >
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          ) : (
+            <textarea
+              ref={textareaRef}
+              value={text}
+              onChange={(e) => {
+                updateText(e.target.value);
+                signalTyping();
+              }}
+              onKeyDown={onKeyDown}
+              onPaste={onPaste}
+              placeholder="اكتب ردك…"
+              rows={1}
+              dir="auto"
+              enterKeyHint="enter"
+              aria-label="الرد على العميل"
+              /*
+                16px on a phone. Below that iOS Safari zooms the whole page
+                on focus and never zooms back — the admin's half of the same
+                «المحادثة تبدو كبيرة جدا» complaint.
+              */
+              className="min-h-11 max-h-40 flex-1 resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[16px] leading-6 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none md:min-h-10 md:py-2 md:text-[13px] md:leading-5"
+            />
+          )}
+
+          {voice.state === "idle" && !hasText ? (
+            <button
+              type="button"
+              onClick={() => void startVoiceNote()}
+              disabled={isUploading}
+              className={iconButton}
+              title="تسجيل رسالة صوتية"
+              aria-label="تسجيل رسالة صوتية"
+            >
+              <Mic className="size-5" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => (voice.state !== "idle" ? void sendVoiceNote() : handleSend())}
+              disabled={voice.state === "requesting"}
+              /* No wait on the previous send: each message is shown at once and retried on its own. */
+              className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50 md:size-10 cursor-pointer"
+              title={enterSends() ? "إرسال (Enter) — سطر جديد Shift+Enter" : "إرسال"}
+              aria-label="إرسال"
+            >
+              <Send className="size-5 rtl:rotate-180" />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }),
+);
 
 export default ActiveConversation;

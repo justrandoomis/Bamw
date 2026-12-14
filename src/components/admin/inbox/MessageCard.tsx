@@ -1,4 +1,4 @@
-import React, { useState, Component, type ErrorInfo, type ReactNode } from "react";
+import React, { memo, useState, Component, type ErrorInfo, type ReactNode } from "react";
 import CodeValidity from "@/components/CodeValidity";
 import { DELIVERY_OTP_TTL_MINUTES } from "@/lib/delivery-otp";
 import { isVideoUrl } from "@/lib/uploads";
@@ -95,7 +95,7 @@ class MessageErrorBoundary extends Component<MessageErrorBoundaryProps, MessageE
       const msg = this.props.message;
       return (
         <div className="flex justify-center my-2 w-full" dir="rtl">
-          <div className="flex items-center gap-2 p-2.5 px-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs shadow-2xs">
+          <div className="flex items-center gap-2 p-2.5 px-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs">
             <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <div className="flex-1 min-w-0">
               <span className="font-bold">تعذر عرض هذه الرسالة</span>
@@ -189,7 +189,7 @@ function InnerMessageCard({
   if (isSystem) {
     return (
       <div className="flex justify-center my-2.5 w-full">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/60 text-[11px] text-muted-foreground font-medium shadow-2xs max-w-[90%] text-center">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-border/60 text-[11px] text-muted-foreground font-medium max-w-[90%] text-center">
           <Info className="w-3 h-3 text-muted-foreground shrink-0" />
           <span className="break-words">{body.text || "إشعار نظام"}</span>
         </div>
@@ -263,7 +263,7 @@ function InnerMessageCard({
       ) : kind === "review_request" ? (
         <div
           dir="rtl"
-          className="relative max-w-[88%] sm:max-w-[78%] rounded-2xl p-3.5 bg-amber-500/10 border border-amber-500/25 text-foreground shadow-2xs space-y-1.5"
+          className="relative max-w-[88%] sm:max-w-[78%] rounded-2xl p-3.5 bg-amber-500/10 border border-amber-500/25 text-foreground space-y-1.5"
         >
           <div className="flex items-center gap-2 font-bold text-xs text-amber-700 dark:text-amber-300">
             <Sparkles className="w-4 h-4 text-amber-500" />
@@ -281,7 +281,7 @@ function InnerMessageCard({
       ) : kind === "order_completed" ? (
         <div
           dir="rtl"
-          className="relative max-w-[88%] sm:max-w-[78%] rounded-2xl p-3.5 bg-emerald-500/10 border border-emerald-500/25 text-foreground shadow-2xs space-y-1.5"
+          className="relative max-w-[88%] sm:max-w-[78%] rounded-2xl p-3.5 bg-emerald-500/10 border border-emerald-500/25 text-foreground space-y-1.5"
         >
           <div className="flex items-center gap-2 font-bold text-xs text-emerald-700 dark:text-emerald-300">
             <Check className="w-4 h-4 text-emerald-500" />
@@ -296,12 +296,12 @@ function InnerMessageCard({
       ) : (
         <div
           dir="auto"
-          className={`relative max-w-[78%] sm:max-w-[80%] rounded-2xl p-2.5 shadow-2xs text-xs leading-relaxed transition-all sm:p-3.5 ${
+          className={`relative max-w-[78%] sm:max-w-[80%] rounded-2xl p-2.5 text-xs leading-relaxed transition-all sm:p-3.5 ${
             isAdmin
               ? "bg-foreground text-background rounded-tr-xs border border-black/10"
               : isAssistant
                 ? "bg-amber-500/10 text-foreground border border-amber-500/20 rounded-tr-xs"
-                : "bg-muted/30 text-foreground border border-border rounded-tl-xs"
+                : "bg-card text-foreground border border-border rounded-tl-xs"
           }`}
         >
           {/* Activation Code / Card Code / Discount Code */}
@@ -431,7 +431,7 @@ function InnerMessageCard({
                   <button
                     type="button"
                     onClick={() => downloadOriginalImage(body.imageUrl!)}
-                    className="flex items-center gap-1 px-2.5 py-1 bg-black/70 hover:bg-black/90 text-white rounded-lg text-[10px] font-bold backdrop-blur-xs transition-all shadow-xs cursor-pointer"
+                    className="flex items-center gap-1 px-2.5 py-1 bg-black/70 hover:bg-black/90 text-white rounded-lg text-[10px] font-bold backdrop-blur-xs transition-all cursor-pointer"
                     title="تحميل الصورة بالجودة الأصلية"
                   >
                     <Download className="w-3 h-3" />
@@ -440,7 +440,7 @@ function InnerMessageCard({
                   <button
                     type="button"
                     onClick={() => setShowImageZoom(true)}
-                    className="p-1.5 bg-black/70 hover:bg-black/90 text-white rounded-lg backdrop-blur-xs transition-all shadow-xs cursor-pointer"
+                    className="p-1.5 bg-black/70 hover:bg-black/90 text-white rounded-lg backdrop-blur-xs transition-all cursor-pointer"
                     title="تكبير الصورة"
                   >
                     <Maximize2 className="w-3 h-3" />
@@ -509,7 +509,7 @@ function InnerMessageCard({
                     <button
                       type="submit"
                       disabled={isSubmittingOtp || isSendingOtp || !otpInput.trim()}
-                      className="shrink-0 flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer"
+                      className="shrink-0 flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-all cursor-pointer"
                     >
                       {isSubmittingOtp || isSendingOtp ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -537,7 +537,9 @@ function InnerMessageCard({
             !(body.email && body.password) &&
             !(body.code && !body.email) &&
             body.text && (
-              <p className="whitespace-pre-wrap text-xs font-sans leading-relaxed">{body.text}</p>
+              <p className="whitespace-pre-wrap text-[14px] font-sans leading-relaxed md:text-[13px]">
+                {body.text}
+              </p>
             )}
 
           {/* AI Assistant Product Cards */}
@@ -592,7 +594,7 @@ function InnerMessageCard({
 
       {/* Failed Message State with Specific Error & Retry */}
       {isFailed && (
-        <div className="flex items-center gap-2 p-2 rounded-xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs shadow-2xs mt-1 w-fit max-w-full">
+        <div className="flex items-center gap-2 p-2 rounded-xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs mt-1 w-fit max-w-full">
           <AlertTriangle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
           <div className="flex-1 min-w-0">
             <span className="font-bold block">فشل إرسال الرسالة</span>
@@ -604,7 +606,7 @@ function InnerMessageCard({
             <button
               type="button"
               onClick={() => onRetry(rawMessage)}
-              className="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer shadow-xs shrink-0"
+              className="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0"
             >
               <RefreshCw className="w-3 h-3" />
               <span>إعادة المحاولة</span>
@@ -638,12 +640,16 @@ function InnerMessageCard({
   );
 }
 
-export function MessageCard(props: MessageCardProps) {
+/*
+  Memoised: a conversation re-renders on every poll and every keystroke
+  around it, and a message that has not changed has nothing to redraw.
+*/
+export const MessageCard = memo(function MessageCard(props: MessageCardProps) {
   return (
     <MessageErrorBoundary message={props.message}>
       <InnerMessageCard {...props} />
     </MessageErrorBoundary>
   );
-}
+});
 
 export default MessageCard;

@@ -1,6 +1,10 @@
 import type { Thread, ChatMessage, ThreadMode, Order } from "@/lib/types";
 
 export type InboxFilter =
+  /* Exactly the shell's `threadWaitsForAdmin`: «بانتظاري». */
+  | "waiting_me"
+  /* Every conversation that is not closed: «الكل». */
+  | "open_all"
   | "order_queue"
   | "digital_queue"
   | "open_tickets"
