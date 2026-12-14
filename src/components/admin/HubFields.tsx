@@ -3,14 +3,28 @@
  *
  * The product page reads the same schema, so adding a field there makes it
  * editable here and visible on the page without touching either renderer.
+ *
+ * Thirty groups do not fit a phone as chips, so a phone picks the group from
+ * the system list (a native select, with how many fields of each are filled);
+ * a desk keeps the chips.
  */
 
-import { Image as ImageIcon, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { ImageOff, Plus, Trash2, Upload } from "lucide-react";
+import { useRef, useState } from "react";
 
+import {
+  Button,
+  Field as KitField,
+  IconButton,
+  Panel,
+  SelectInput,
+  Switch,
+  TextArea,
+  TextInput,
+} from "@/components/admin/kit";
+import { Chip } from "@/components/admin/product-editor/ui";
 import { HUB_GROUPS, type FieldDef } from "@/lib/hub-schema";
 import { prepareCatalogueImage } from "@/lib/imageForUpload";
-import { cn } from "@/lib/utils";
 
 type Form = Record<string, any>;
 
@@ -45,8 +59,8 @@ export default function HubFields({
   const [active, setActive] = useState(groups[0]?.id ?? "");
   const group = groups.find((g) => g.id === active) ?? groups[0];
 
-  /* How many of a group's fields hold something — shown on its chip, so the
-     groups still empty are visible without opening each one. */
+  /* How many of a group's fields hold something — shown beside its name, so
+     the groups still empty are visible without opening each one. */
   const filled = (fields: FieldDef[]) =>
     fields.filter((f) => {
       const v = formData[f.key];
@@ -56,81 +70,136 @@ export default function HubFields({
     }).length;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-      <div>
-        <h2 className="text-[15px] font-bold">تفاصيل صفحة اللعبة</h2>
-        <p className="mt-1 text-xs text-muted-foreground">
-          ما يظهر في أقسام صفحة اللعبة. الرقم على كل قسم = الحقول المعبأة منه.
-        </p>
-      </div>
-
-      <div className="flex flex-wrap gap-1.5">
-        {groups.map((g) => {
-          const count = filled(g.fields);
-          return (
-            <button
-              key={g.id}
-              type="button"
-              onClick={() => setActive(g.id)}
-              aria-pressed={g.id === active}
-              className={cn(
-                "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors",
-                g.id === active
-                  ? "bg-foreground text-background"
-                  : "bg-muted text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {g.label}
-              {count > 0 ? (
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 text-[10px] tabular-nums",
-                    g.id === active
-                      ? "bg-background/20"
-                      : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-                  )}
-                >
-                  {count}
-                </span>
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
-
-      {group ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          {group.fields.map((field) => (
-            <div
-              key={field.key}
-              className={field.wide || field.type === "list" ? "md:col-span-2" : ""}
-            >
-              <Field
-                field={field}
-                value={formData[field.key]}
-                onChange={(v) => onChange(field.key, v)}
-              />
-            </div>
-          ))}
+    <Panel
+      title="تفاصيل صفحة اللعبة"
+      description="ما يظهر في أقسام صفحة اللعبة. الرقم = الحقول المعبأة في القسم."
+    >
+      <div className="space-y-4">
+        {/* Phone: the system picker. */}
+        <div className="lg:hidden">
+          <KitField label="القسم">
+            <SelectInput value={group?.id ?? ""} onChange={(e) => setActive(e.target.value)}>
+              {groups.map((g) => {
+                const count = filled(g.fields);
+                return (
+                  <option key={g.id} value={g.id}>
+                    {g.label}
+                    {count > 0 ? ` (${count}/${g.fields.length})` : ""}
+                  </option>
+                );
+              })}
+            </SelectInput>
+          </KitField>
         </div>
-      ) : null}
+
+        {/* Desk: every group as a chip. */}
+        <div className="hidden flex-wrap gap-1.5 lg:flex" role="group" aria-label="أقسام صفحة اللعبة">
+          {groups.map((g) => {
+            const count = filled(g.fields);
+            return (
+              <Chip key={g.id} pressed={g.id === group?.id} onClick={() => setActive(g.id)}>
+                {g.label}
+                {count > 0 ? (
+                  <span className="adm-num text-[11.5px] font-bold opacity-70">{count}</span>
+                ) : null}
+              </Chip>
+            );
+          })}
+        </div>
+
+        {group ? (
+          <div className="grid grid-cols-1 gap-4 border-t border-border pt-4 md:grid-cols-2">
+            {group.fields.map((field) => (
+              <div
+                key={field.key}
+                className={field.wide || field.type === "list" ? "min-w-0 md:col-span-2" : "min-w-0"}
+              >
+                <Field
+                  field={field}
+                  value={formData[field.key]}
+                  onChange={(v) => onChange(field.key, v)}
+                />
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </Panel>
+  );
+}
+
+function ListHeader({ field }: { field: FieldDef }) {
+  return (
+    <div>
+      <p className="text-[14px] font-bold text-foreground">{field.label}</p>
+      {field.hint ? <p className="text-[12.5px] text-muted-foreground">{field.hint}</p> : null}
     </div>
   );
 }
 
-function Label({ field }: { field: FieldDef }) {
+function ImageField({
+  field,
+  url,
+  onChange,
+}: {
+  field: FieldDef;
+  url: string;
+  onChange: (value: unknown) => void;
+}) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
   return (
-    <label className="block text-[13px] text-muted-foreground mb-1.5 flex items-center justify-between">
-      <span>{field.label}</span>
-      {field.hint ? (
-        <span className="text-[11px] text-muted-foreground/70 font-normal"> — {field.hint}</span>
-      ) : null}
-    </label>
+    <KitField label={field.label} hint={field.hint}>
+      <div className="flex items-start gap-3">
+        <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg border border-border bg-muted">
+          {url ? (
+            <img src={url} alt="" className="h-full w-full object-cover" />
+          ) : (
+            <ImageOff className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+          )}
+        </div>
+        <div className="min-w-0 flex-1 space-y-2">
+          <TextInput
+            dir="ltr"
+            inputMode="url"
+            placeholder="https://…"
+            value={url}
+            onChange={(e) => onChange(e.target.value)}
+          />
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              setUploading(true);
+              try {
+                const uploaded = await uploadImage(file);
+                if (uploaded) onChange(uploaded);
+              } finally {
+                setUploading(false);
+                e.target.value = "";
+              }
+            }}
+          />
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={Upload}
+            loading={uploading}
+            onClick={() => fileRef.current?.click()}
+          >
+            {url ? "استبدال" : "رفع صورة"}
+          </Button>
+        </div>
+      </div>
+    </KitField>
   );
 }
-
-const inputClass =
-  "w-full border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-foreground/60 bg-background";
 
 function Field({
   field,
@@ -143,15 +212,9 @@ function Field({
 }) {
   if (field.type === "bool") {
     return (
-      <label className="flex items-center gap-2 bg-muted border border-border rounded-lg px-3 py-2.5 cursor-pointer">
-        <input
-          type="checkbox"
-          checked={value === true}
-          onChange={(e) => onChange(e.target.checked)}
-          className="h-4 w-4"
-        />
-        <span className="text-sm font-semibold">{field.label}</span>
-      </label>
+      <KitField label={field.label} hint={field.hint} inline>
+        <Switch checked={value === true} onChange={(next) => onChange(next)} />
+      </KitField>
     );
   }
 
@@ -168,33 +231,27 @@ function Field({
         : [];
 
       return (
-        <div className="space-y-3">
-          <Label field={field} />
+        <div className="space-y-2">
+          <ListHeader field={field} />
           {items.map((row, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <input
-                type="text"
+            <div key={index} className="flex items-center gap-1.5">
+              <TextInput
                 value={row || ""}
+                aria-label={`${field.label} ${index + 1}`}
                 onChange={(e) => onChange(items.map((v, i) => (i === index ? e.target.value : v)))}
-                className={inputClass}
                 placeholder={field.label}
               />
-              <button
-                type="button"
+              <IconButton
+                icon={Trash2}
+                label={`حذف ${index + 1}`}
                 onClick={() => onChange(items.filter((_, i) => i !== index))}
-                className="p-2 text-muted-foreground hover:text-red-500 bg-card rounded-lg border border-border"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
+                className="text-[var(--adm-danger-ink)]"
+              />
             </div>
           ))}
-          <button
-            type="button"
-            onClick={() => onChange([...items, ""])}
-            className="text-sm text-blue-600 font-medium flex items-center gap-1 hover:underline"
-          >
-            <Plus className="w-4 h-4" /> إضافة عنصر
-          </button>
+          <Button size="sm" variant="secondary" icon={Plus} onClick={() => onChange([...items, ""])}>
+            إضافة عنصر
+          </Button>
         </div>
       );
     }
@@ -205,24 +262,27 @@ function Field({
       onChange(items.map((row, i) => (i === index ? { ...row, [key]: v } : row)));
     return (
       <div className="space-y-3">
-        <Label field={field} />
+        <ListHeader field={field} />
         {items.map((row, index) => (
-          <div key={index} className="rounded-lg border border-border bg-muted p-3 space-y-3">
+          <div key={index} className="space-y-3 rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-muted-foreground">#{index + 1}</span>
-              <button
-                type="button"
+              <span className="adm-num text-[13px] font-bold text-muted-foreground">
+                {index + 1}
+              </span>
+              <IconButton
+                icon={Trash2}
+                label={`حذف العنصر ${index + 1}`}
                 onClick={() => onChange(items.filter((_, i) => i !== index))}
-                className="p-1.5 text-muted-foreground hover:text-red-500 bg-card rounded-lg border border-border"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
+                className="text-[var(--adm-danger-ink)]"
+              />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {itemFields.map((sub) => (
                 <div
                   key={sub.key}
-                  className={sub.type === "textarea" || sub.type === "image" ? "md:col-span-2" : ""}
+                  className={
+                    sub.type === "textarea" || sub.type === "image" ? "min-w-0 md:col-span-2" : "min-w-0"
+                  }
                 >
                   <Field
                     field={sub}
@@ -234,63 +294,23 @@ function Field({
             </div>
           </div>
         ))}
-        <button
-          type="button"
-          onClick={() => onChange([...items, {}])}
-          className="text-sm text-blue-600 font-medium flex items-center gap-1 hover:underline"
-        >
-          <Plus className="w-4 h-4" /> إضافة عنصر
-        </button>
+        <Button size="sm" variant="secondary" icon={Plus} onClick={() => onChange([...items, {}])}>
+          إضافة عنصر
+        </Button>
       </div>
     );
   }
 
   if (field.type === "image") {
-    const url = typeof value === "string" ? value : "";
     return (
-      <div>
-        <Label field={field} />
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-muted p-3 rounded-lg border border-border">
-          {url ? (
-            <img
-              src={url}
-              alt=""
-              className="w-12 h-12 object-cover rounded border border-border shrink-0"
-            />
-          ) : (
-            <div className="w-12 h-12 bg-muted rounded flex items-center justify-center border border-border shrink-0">
-              <ImageIcon className="w-5 h-5 text-muted-foreground" />
-            </div>
-          )}
-          <input
-            dir="ltr"
-            placeholder="رابط الصورة (http...)"
-            className={inputClass}
-            value={url}
-            onChange={(e) => onChange(e.target.value)}
-          />
-          <input
-            type="file"
-            accept="image/*"
-            className="text-xs text-muted-foreground file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-black file:text-white cursor-pointer"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              const uploaded = await uploadImage(file);
-              if (uploaded) onChange(uploaded);
-            }}
-          />
-        </div>
-      </div>
+      <ImageField field={field} url={typeof value === "string" ? value : ""} onChange={onChange} />
     );
   }
 
   if (field.type === "select") {
     return (
-      <div>
-        <Label field={field} />
-        <select
-          className={inputClass}
+      <KitField label={field.label} hint={field.hint}>
+        <SelectInput
           value={typeof value === "string" ? value : ""}
           onChange={(e) => onChange(e.target.value)}
         >
@@ -300,33 +320,31 @@ function Field({
               {option.label}
             </option>
           ))}
-        </select>
-      </div>
+        </SelectInput>
+      </KitField>
     );
   }
 
   if (field.type === "textarea") {
     return (
-      <div>
-        <Label field={field} />
-        <textarea
+      <KitField label={field.label} hint={field.hint}>
+        <TextArea
           rows={4}
-          className={inputClass}
+          dir="auto"
           placeholder={field.placeholder ?? ""}
           value={typeof value === "string" ? value : ""}
           onChange={(e) => onChange(e.target.value)}
         />
-      </div>
+      </KitField>
     );
   }
 
   return (
-    <div>
-      <Label field={field} />
-      <input
+    <KitField label={field.label} hint={field.hint}>
+      <TextInput
         type={field.type === "number" ? "number" : "text"}
-        dir={field.type === "url" ? "ltr" : undefined}
-        className={inputClass}
+        inputMode={field.type === "number" ? "decimal" : undefined}
+        dir={field.type === "url" || field.type === "number" ? "ltr" : "auto"}
         placeholder={field.placeholder ?? ""}
         value={value === undefined || value === null ? "" : String(value)}
         onChange={(e) =>
@@ -339,6 +357,6 @@ function Field({
           )
         }
       />
-    </div>
+    </KitField>
   );
 }

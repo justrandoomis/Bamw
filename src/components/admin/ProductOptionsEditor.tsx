@@ -1,14 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
+import { Layers, Plus, Trash2, Wand2 } from "lucide-react";
 import {
-  Plus,
-  Trash2,
-  Layers,
-  Link as LinkIcon,
-  Sparkles,
-  Check,
-  Info,
-  ShieldCheck,
-} from "lucide-react";
+  Button,
+  Field,
+  IconButton,
+  OverflowMenu,
+  Panel,
+  SelectInput,
+  TextInput,
+  formatMoney,
+  useConfirm,
+} from "@/components/admin/kit";
+import { AmountInput, Chip } from "@/components/admin/product-editor/ui";
 import { cn } from "@/lib/utils";
 import { normalizeNintendoAccountPricing } from "@/lib/nintendoPricing";
 import {
@@ -62,7 +65,7 @@ export function ProductOptionsEditor({
   basePrice = 0,
   baseCost = 0,
 }: ProductOptionsEditorProps) {
-  const [activeTab, setActiveTab] = useState<"structure" | "preview">("structure");
+
 
   /*
    * Legacy catalogues called Offline/Online “shared/private”. Convert those
@@ -291,582 +294,392 @@ export function ProductOptionsEditor({
     onTypesChange(newTypes);
   };
 
+  const { confirm, dialog } = useConfirm();
+  const isSet = (v: unknown) => v !== "" && v != null;
+  const hasRows = options.length > 0 || types.length > 0;
+
+  /* A template replaces the rows; ask first when there are rows to lose. */
+  const applyPreset = async (apply: () => void) => {
+    if (
+      hasRows &&
+      !(await confirm({
+        title: "استبدال الخيارات بالقالب؟",
+        description: "تُحذف الخيارات والأنواع الحالية وتحلّ محلها خيارات القالب.",
+        confirmLabel: "استبدال",
+      }))
+    )
+      return;
+    apply();
+  };
+
+  const confirmRemoveOption = async (index: number) => {
+    const opt = options[index];
+    const filled = Boolean(opt && (opt.name?.trim() || isSet(opt.price) || isSet(opt.cost)));
+    if (
+      filled &&
+      !(await confirm({
+        title: `حذف الخيار «${opt?.name?.trim() || `خيار ${index + 1}`}»؟`,
+        description: "الأنواع المرتبطة به تصبح متاحة لكل الخيارات.",
+        confirmLabel: "حذف الخيار",
+      }))
+    )
+      return;
+    removeOption(index);
+  };
+
+  const confirmRemoveType = async (index: number) => {
+    const typ = types[index];
+    const filled = Boolean(typ && (typ.name?.trim() || isSet(typ.price) || isSet(typ.cost)));
+    if (
+      filled &&
+      !(await confirm({
+        title: `حذف النوع «${typ?.name?.trim() || `نوع ${index + 1}`}»؟`,
+        confirmLabel: "حذف النوع",
+      }))
+    )
+      return;
+    removeType(index);
+  };
+
+  const baseLabel = formatMoney(Number(basePrice) || 0);
+
   return (
-    <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-6">
-      {/* Header with Presets */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-        <div>
-          <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-            <Layers className="w-4 h-4 text-amber-500" />
-            نظام الخيارات والأنواع / الإصدارات المتقدم (Options & Types)
-          </h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            تحديد الخيار الرئيسي (مثل: نوع الحساب أو اللون) والأنواع الفرعية (مثل: النسخة القياسية
-            أو الفاخرة) مع تخصيص السعر والتكلفة، أو ترك الحقول فارغة لاستخدام السعر الأساسي.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Standardize Descriptions Action */}
-          {(options.length > 0 || types.length > 0) && (
-            <button
-              type="button"
-              onClick={standardizeAllDescriptions}
-              className="text-[11px] bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-2.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1 border border-emerald-500/20"
-              title="تطبيق الأوصاف الموحدة لجميع الخيارات والأنواع تلقائياً"
-            >
-              <ShieldCheck className="w-3 h-3" /> توحيد الأوصاف القياسية
-            </button>
-          )}
-
-          {/* Quick Presets Menu */}
-          <button
-            type="button"
-            onClick={applyAccountsPreset}
-            className="text-[11px] bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 px-2.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1 border border-amber-500/20"
-            title="إضافة خيارات أوفلاين/أونلاين مع إصدارات قياسية وفاخرة"
-          >
-            <Sparkles className="w-3 h-3" /> قالب حسابات (أوفلاين / أونلاين)
-          </button>
-          <button
-            type="button"
-            onClick={applyColorsPreset}
-            className="text-[11px] bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 px-2.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1 border border-blue-500/20"
-            title="إضافة خيارات الألوان وسعات التخزين"
-          >
-            <Sparkles className="w-3 h-3" /> قالب الألوان والسعات
-          </button>
-        </div>
-      </div>
-
-      {/* SECTION 1: MAIN OPTIONS (الخيارات الأساسية) */}
-      <div className="space-y-3 bg-muted/20 p-4 rounded-xl border border-border/80">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-foreground text-background text-[11px] font-bold flex items-center justify-center">
-              1
-            </span>
-            <div>
-              <h3 className="text-xs font-bold text-foreground">
-                الخيارات الرئيسية (مثل: حساب أوفلاين، حساب أونلاين، اللون، إلخ)
-              </h3>
-              <p className="text-[11px] text-muted-foreground">
-                لكل خيار سعر وتكلفة مخصصة. إذا ترك فارغاً، يتم استخدام السعر الأساسي للمنتج
-                تلقائياً.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => addOption()}
-            className="text-xs bg-foreground text-background px-3 py-1 rounded-lg font-bold flex items-center gap-1 hover:opacity-90 transition-opacity"
-          >
-            <Plus className="w-3.5 h-3.5" /> إضافة خيار رئيسي
-          </button>
-        </div>
-
-        {options.length === 0 ? (
-          <div className="p-3 bg-background border border-dashed border-border rounded-lg text-center">
-            <p className="text-xs text-muted-foreground">
-              لم تتم إضافة خيارات رئيسية بعد. يمكنك إضافة خيارات (مثل "حساب أوفلاين" و "حساب
-              أونلاين") مع سعر وتكلفة مخصصة أو تركها لتستخدم السعر الأساسي (
-              {Number(basePrice).toLocaleString()} د.ع).
+    <Panel
+      title="الخيارات والأنواع"
+      description="اختياري. اترك السعر فارغاً ليأخذ سعر المنتج."
+      actions={
+        <OverflowMenu
+          label="قوالب الخيارات"
+          header="قوالب"
+          actions={[
+            {
+              label: "قالب الحسابات (أوفلاين / أونلاين)",
+              icon: Wand2,
+              onSelect: () => void applyPreset(applyAccountsPreset),
+            },
+            {
+              label: "قالب الألوان والسعات",
+              icon: Wand2,
+              onSelect: () => void applyPreset(applyColorsPreset),
+            },
+            ...(hasRows
+              ? [
+                  {
+                    label: "توحيد الأوصاف القياسية",
+                    icon: Layers,
+                    separated: true,
+                    onSelect: standardizeAllDescriptions,
+                  },
+                ]
+              : []),
+          ]}
+        />
+      }
+    >
+      <div className="space-y-6">
+        {/* ── 1. Options: what the customer picks first ─────────────────── */}
+        <section className="space-y-3" aria-labelledby="poe-options">
+          <div>
+            <h4 id="poe-options" className="text-[14.5px] font-extrabold text-foreground">
+              الخيارات
+            </h4>
+            <p className="text-[12.5px] text-muted-foreground">
+              ما يختاره الزبون أولاً: نوع الحساب، اللون…
             </p>
           </div>
-        ) : (
-          <div className="space-y-2.5">
-            {options.map((opt, idx) => {
-              const hasOriginalPrice = opt.originalPrice !== "" && opt.originalPrice != null;
-              const hasCustomPrice = opt.price !== "" && opt.price != null;
-              const hasCustomCost = opt.cost !== "" && opt.cost != null;
-              return (
-                <div
-                  key={opt.id}
-                  className="p-3.5 bg-background border border-border rounded-xl space-y-2.5 shadow-2xs"
-                >
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-[11px] font-bold text-muted-foreground w-6 text-center">
-                      #{idx + 1}
-                    </span>
 
-                    {/* Option Name */}
-                    <div className="flex-1 min-w-[170px]">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold">
-                        اسم الخيار الرئيسي
-                      </label>
-                      <input
-                        type="text"
+          {options.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-border px-3 py-3 text-[13.5px] text-muted-foreground">
+              لا خيارات. يُباع المنتج بسعره: <span className="adm-num">{baseLabel}</span>.
+            </p>
+          ) : (
+            <ol className="space-y-3">
+              {options.map((opt, idx) => (
+                <li key={opt.id} className="space-y-3 rounded-lg border border-border bg-card p-3">
+                  <div className="flex items-end gap-2">
+                    <Field label={`الخيار ${idx + 1}`} className="min-w-0 flex-1">
+                      <TextInput
                         value={opt.name}
                         onChange={(e) => updateOption(idx, "name", e.target.value)}
-                        placeholder="مثال: حساب أوفلاين، حساب أونلاين، لون أسود..."
-                        className="w-full border border-border focus:border-foreground rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background font-bold"
+                        placeholder="حساب أوفلاين، لون أسود…"
+                        className="font-bold"
                       />
-                    </div>
-
-                    {/* Compare-at price in IQD */}
-                    <div className="w-32">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold">
-                        قبل الخصم (د.ع)
-                      </label>
-                      <input
-                        type="number"
-                        min="0"
-                        value={opt.originalPrice ?? ""}
-                        onChange={(e) => updateOption(idx, "originalPrice", e.target.value)}
-                        placeholder="اختياري"
-                        className={cn(
-                          "w-full border rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background font-bold",
-                          hasOriginalPrice
-                            ? "border-muted-foreground/40 text-muted-foreground"
-                            : "border-border text-foreground focus:border-foreground",
-                        )}
-                        dir="ltr"
-                        title="يظهر مشطوباً فقط عندما يكون أكبر من سعر البيع"
-                      />
-                    </div>
-
-                    {/* Price in IQD */}
-                    <div className="w-32">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold flex items-center justify-between">
-                        <span>بعد الخصم (د.ع)</span>
-                        {!hasCustomPrice && (
-                          <span className="text-[9px] text-muted-foreground/80 font-normal">
-                            افتراضي
-                          </span>
-                        )}
-                      </label>
-                      <input
-                        type="number"
-                        value={opt.price ?? ""}
-                        onChange={(e) => updateOption(idx, "price", e.target.value)}
-                        placeholder={String(basePrice || 0)}
-                        className={cn(
-                          "w-full border rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background font-black",
-                          hasCustomPrice
-                            ? "border-emerald-500/50 text-emerald-600 dark:text-emerald-400"
-                            : "border-border text-foreground focus:border-foreground",
-                        )}
-                        dir="ltr"
-                        title="اتركه فارغاً لاستخدام السعر الأساسي للمنتج"
-                      />
-                    </div>
-
-                    {/* Cost in IQD */}
-                    <div className="w-32">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold flex items-center justify-between">
-                        <span>التكلفة (د.ع)</span>
-                        {!hasCustomCost && (
-                          <span className="text-[9px] text-muted-foreground/80 font-normal">
-                            افتراضي
-                          </span>
-                        )}
-                      </label>
-                      <input
-                        type="number"
-                        value={opt.cost ?? ""}
-                        onChange={(e) => updateOption(idx, "cost", e.target.value)}
-                        placeholder={String(baseCost || 0)}
-                        className="w-full border border-border focus:border-foreground rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background text-muted-foreground"
-                        dir="ltr"
-                        title="اتركه فارغاً لاستخدام التكلفة الأساسية للمنتج"
-                      />
-                    </div>
-
-                    {/* Delete */}
-                    <div className="pt-4">
-                      <button
-                        type="button"
-                        onClick={() => removeOption(idx)}
-                        className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
-                        title="حذف هذا الخيار"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
+                    </Field>
+                    <IconButton
+                      icon={Trash2}
+                      label={`حذف الخيار ${idx + 1}`}
+                      onClick={() => void confirmRemoveOption(idx)}
+                      className="text-[var(--adm-danger-ink)]"
+                    />
                   </div>
 
-                  {/* Description & Price Status Pill */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border/40">
-                    <input
-                      type="text"
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    <Field
+                      label="السعر"
+                      className="col-span-2 sm:col-span-1"
+                      hint={isSet(opt.price) ? undefined : "فارغ = سعر المنتج"}
+                    >
+                      <AmountInput
+                        value={opt.price}
+                        onChange={(v) => updateOption(idx, "price", v)}
+                        placeholder={String(basePrice || 0)}
+                      />
+                    </Field>
+                    <Field label="قبل الخصم">
+                      <AmountInput
+                        value={opt.originalPrice}
+                        onChange={(v) => updateOption(idx, "originalPrice", v)}
+                        placeholder="اختياري"
+                      />
+                    </Field>
+                    <Field label="التكلفة">
+                      <AmountInput
+                        value={opt.cost}
+                        onChange={(v) => updateOption(idx, "cost", v)}
+                        placeholder={String(baseCost || 0)}
+                      />
+                    </Field>
+                  </div>
+
+                  <Field label="الوصف">
+                    <TextInput
                       value={opt.description || ""}
                       onChange={(e) => updateOption(idx, "description", e.target.value)}
-                      placeholder="الوصف (مثال: حساب مشترك أو حساب خاص بك)..."
-                      className="flex-1 min-w-[200px] border border-border/60 focus:border-foreground rounded-md px-2 py-1 text-[11px] outline-none bg-muted/30 text-muted-foreground"
+                      placeholder="حساب مشترك أو حساب خاص بك…"
                     />
-                    <div className="flex items-center gap-1 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateOption(idx, "description", STANDARD_OPTION_DESCRIPTIONS.OFFLINE)
-                        }
-                        className="text-[10px] px-2 py-0.5 rounded bg-muted hover:bg-muted/80 text-foreground border border-border transition-colors font-medium"
-                      >
-                        حساب مشترك
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateOption(idx, "description", STANDARD_OPTION_DESCRIPTIONS.ONLINE)
-                        }
-                        className="text-[10px] px-2 py-0.5 rounded bg-muted hover:bg-muted/80 text-foreground border border-border transition-colors font-medium"
-                      >
-                        حساب خاص بك
-                      </button>
-                    </div>
-                    <span
-                      className={cn(
-                        "text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0",
-                        hasCustomPrice
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                          : "bg-muted text-muted-foreground",
-                      )}
-                    >
-                      {hasCustomPrice
-                        ? `سعر مخصص: ${Number(opt.price).toLocaleString()} د.ع`
-                        : `سعر أساسي: ${Number(basePrice || 0).toLocaleString()} د.ع`}
-                    </span>
+                  </Field>
+                  <div className="flex flex-wrap gap-2">
+                    {[STANDARD_OPTION_DESCRIPTIONS.OFFLINE, STANDARD_OPTION_DESCRIPTIONS.ONLINE].map(
+                      (text) => (
+                        <Chip
+                          key={text}
+                          pressed={opt.description === text}
+                          onClick={() => updateOption(idx, "description", text)}
+                        >
+                          {text}
+                        </Chip>
+                      ),
+                    )}
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+                </li>
+              ))}
+            </ol>
+          )}
 
-      {/* SECTION 2: SUB-TYPES / VARIANTS / EDITIONS (الأنواع والإصدارات) */}
-      <div className="space-y-3 bg-muted/20 p-4 rounded-xl border border-border/80">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-foreground text-background text-[11px] font-bold flex items-center justify-center">
-              2
-            </span>
-            <div>
-              <h3 className="text-xs font-bold text-foreground">
-                الأنواع والإصدارات والأسعار (Sub-Types & Linked Editions)
-              </h3>
-              <p className="text-[11px] text-muted-foreground">
-                حدد اسم النوع وسعره واربطه بخيار محدد (مثال: النسخة الفاخرة خاصة بالأوفلاين فقط) أو
-                اتركه لجميع الخيارات. إذا ترك السعر فارغاً، سيتم استخدام سعر الخيار أو السعر
-                الأساسي.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => addType()}
-            className="text-xs bg-foreground text-background px-3 py-1 rounded-lg font-bold flex items-center gap-1 hover:opacity-90 transition-opacity"
-          >
-            <Plus className="w-3.5 h-3.5" /> إضافة نوع / إصدار
-          </button>
-        </div>
+          <Button variant="secondary" icon={Plus} onClick={() => addOption()} className="max-sm:w-full">
+            إضافة خيار
+          </Button>
+        </section>
 
-        {types.length === 0 ? (
-          <div className="p-3 bg-background border border-dashed border-border rounded-lg text-center">
-            <p className="text-xs text-muted-foreground">
-              لا توجد أنواع/إصدارات محددة. سيتم بيع الخيار بالسعر المحدد له أو السعر الأساسي للمنتج.
+        {/* ── 2. Types: editions, optionally tied to one option ─────────── */}
+        <section className="space-y-3 border-t border-border pt-5" aria-labelledby="poe-types">
+          <div>
+            <h4 id="poe-types" className="text-[14.5px] font-extrabold text-foreground">
+              الأنواع والإصدارات
+            </h4>
+            <p className="text-[12.5px] text-muted-foreground">
+              مثل النسخة القياسية أو الفاخرة. اربط النوع بخيار ليظهر معه فقط.
             </p>
           </div>
-        ) : (
-          <div className="space-y-2.5">
-            {types.map((typeItem, idx) => {
-              const linkedOption = options.find((o) => o.id === typeItem.optionId);
-              const fallbackPrice =
-                linkedOption && linkedOption.price !== "" && linkedOption.price != null
-                  ? linkedOption.price
-                  : basePrice;
-              const fallbackCost =
-                linkedOption && linkedOption.cost !== "" && linkedOption.cost != null
-                  ? linkedOption.cost
-                  : baseCost;
-              const hasOriginalPrice =
-                typeItem.originalPrice !== "" && typeItem.originalPrice != null;
-              const hasCustomPrice = typeItem.price !== "" && typeItem.price != null;
-              const hasCustomCost = typeItem.cost !== "" && typeItem.cost != null;
 
-              return (
-                <div
-                  key={typeItem.id}
-                  className="p-3.5 bg-background border border-border rounded-xl space-y-2.5 shadow-2xs"
-                >
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-[11px] font-bold text-muted-foreground w-6 text-center">
-                      #{idx + 1}
-                    </span>
-
-                    {/* Name */}
-                    <div className="flex-1 min-w-[170px]">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold">
-                        اسم النوع / الإصدار
-                      </label>
-                      <input
-                        type="text"
-                        value={typeItem.name}
-                        onChange={(e) => updateType(idx, "name", e.target.value)}
-                        placeholder="مثال: النسخة القياسية Standard / فاخر Deluxe"
-                        className="w-full border border-border focus:border-foreground rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background font-bold"
+          {types.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-border px-3 py-3 text-[13.5px] text-muted-foreground">
+              لا أنواع. يُباع كل خيار بسعره أو بسعر المنتج.
+            </p>
+          ) : (
+            <ol className="space-y-3">
+              {types.map((typeItem, idx) => {
+                const linkedOption = options.find((o) => o.id === typeItem.optionId);
+                const fallbackPrice =
+                  linkedOption && isSet(linkedOption.price) ? linkedOption.price : basePrice;
+                const fallbackCost =
+                  linkedOption && isSet(linkedOption.cost) ? linkedOption.cost : baseCost;
+                return (
+                  <li
+                    key={typeItem.id}
+                    className="space-y-3 rounded-lg border border-border bg-card p-3"
+                  >
+                    <div className="flex items-end gap-2">
+                      <Field label={`النوع ${idx + 1}`} className="min-w-0 flex-1">
+                        <TextInput
+                          value={typeItem.name}
+                          onChange={(e) => updateType(idx, "name", e.target.value)}
+                          placeholder="Standard / Deluxe"
+                          className="font-bold"
+                        />
+                      </Field>
+                      <IconButton
+                        icon={Trash2}
+                        label={`حذف النوع ${idx + 1}`}
+                        onClick={() => void confirmRemoveType(idx)}
+                        className="text-[var(--adm-danger-ink)]"
                       />
                     </div>
 
-                    {/* Option Association Dropdown */}
-                    <div className="min-w-[190px]">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold flex items-center gap-1">
-                        <LinkIcon className="w-3 h-3 text-amber-500" /> الارتباط بالخيار
-                      </label>
-                      <select
+                    <Field label="يظهر مع">
+                      <SelectInput
                         value={typeItem.optionId || ""}
                         onChange={(e) => updateType(idx, "optionId", e.target.value)}
-                        className="w-full border border-border focus:border-foreground rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background font-medium"
                       >
-                        <option value="">🌐 متاح لجميع الخيارات (الكل)</option>
+                        <option value="">كل الخيارات</option>
                         {options.map((opt) => (
                           <option key={opt.id} value={opt.id}>
-                            🔒 خاص بـ: {opt.name || "خيار بدون اسم"}{" "}
-                            {opt.price ? `(${Number(opt.price).toLocaleString()} د.ع)` : ""}
+                            {opt.name || "خيار بلا اسم"} فقط
+                            {opt.price ? ` (${Number(opt.price).toLocaleString("en-US")} د.ع)` : ""}
                           </option>
                         ))}
-                      </select>
-                    </div>
+                      </SelectInput>
+                    </Field>
 
-                    {/* Compare-at price in IQD */}
-                    <div className="w-32">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold">
-                        قبل الخصم (د.ع)
-                      </label>
-                      <input
-                        type="number"
-                        min="0"
-                        value={typeItem.originalPrice ?? ""}
-                        onChange={(e) => updateType(idx, "originalPrice", e.target.value)}
-                        placeholder="اختياري"
-                        className={cn(
-                          "w-full border rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background font-bold",
-                          hasOriginalPrice
-                            ? "border-muted-foreground/40 text-muted-foreground"
-                            : "border-border text-foreground focus:border-foreground",
-                        )}
-                        dir="ltr"
-                        title="يظهر مشطوباً فقط عندما يكون أكبر من سعر البيع"
-                      />
-                    </div>
-
-                    {/* Price in IQD */}
-                    <div className="w-32">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold flex items-center justify-between">
-                        <span>بعد الخصم (د.ع)</span>
-                        {!hasCustomPrice && (
-                          <span className="text-[9px] text-muted-foreground/80 font-normal">
-                            افتراضي
-                          </span>
-                        )}
-                      </label>
-                      <input
-                        type="number"
-                        value={typeItem.price ?? ""}
-                        onChange={(e) => updateType(idx, "price", e.target.value)}
-                        placeholder={String(fallbackPrice || 0)}
-                        className={cn(
-                          "w-full border rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background font-black",
-                          hasCustomPrice
-                            ? "border-emerald-500/50 text-emerald-600 dark:text-emerald-400"
-                            : "border-border text-foreground focus:border-foreground",
-                        )}
-                        dir="ltr"
-                        title="اتركه فارغاً لاستخدام سعر الخيار المرتبط أو السعر الأساسي"
-                      />
-                    </div>
-
-                    {/* Cost in IQD */}
-                    <div className="w-32">
-                      <label className="block text-[10px] text-muted-foreground mb-0.5 font-bold flex items-center justify-between">
-                        <span>التكلفة (د.ع)</span>
-                        {!hasCustomCost && (
-                          <span className="text-[9px] text-muted-foreground/80 font-normal">
-                            افتراضي
-                          </span>
-                        )}
-                      </label>
-                      <input
-                        type="number"
-                        value={typeItem.cost ?? ""}
-                        onChange={(e) => updateType(idx, "cost", e.target.value)}
-                        placeholder={String(fallbackCost || 0)}
-                        className="w-full border border-border focus:border-foreground rounded-lg px-2.5 py-1.5 text-xs outline-none bg-background text-muted-foreground"
-                        dir="ltr"
-                        title="اتركه فارغاً لاستخدام تكلفة الخيار المرتبط أو التكلفة الأساسية"
-                      />
-                    </div>
-
-                    {/* Delete */}
-                    <div className="pt-4">
-                      <button
-                        type="button"
-                        onClick={() => removeType(idx)}
-                        className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
-                        title="حذف هذا النوع"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Optional Description / Content Notes */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border/40">
-                    <input
-                      type="text"
-                      value={typeItem.description || ""}
-                      onChange={(e) => updateType(idx, "description", e.target.value)}
-                      placeholder="الوصف (مثال: اللعبة الأساسية أو اللعبة مع الإضافات)..."
-                      className="flex-1 min-w-[200px] border border-border/60 focus:border-foreground rounded-md px-2 py-1 text-[11px] outline-none bg-muted/30 text-muted-foreground"
-                    />
-                    <div className="flex items-center gap-1 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateType(idx, "description", STANDARD_TYPE_DESCRIPTIONS.BASE)
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      <Field
+                        label="السعر"
+                        className="col-span-2 sm:col-span-1"
+                        hint={
+                          isSet(typeItem.price)
+                            ? undefined
+                            : linkedOption
+                              ? "فارغ = سعر الخيار"
+                              : "فارغ = سعر المنتج"
                         }
-                        className="text-[10px] px-2 py-0.5 rounded bg-muted hover:bg-muted/80 text-foreground border border-border transition-colors font-medium"
                       >
-                        اللعبة الأساسية
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateType(idx, "description", STANDARD_TYPE_DESCRIPTIONS.DLC)
-                        }
-                        className="text-[10px] px-2 py-0.5 rounded bg-muted hover:bg-muted/80 text-foreground border border-border transition-colors font-medium"
-                      >
-                        اللعبة مع الإضافات
-                      </button>
+                        <AmountInput
+                          value={typeItem.price}
+                          onChange={(v) => updateType(idx, "price", v)}
+                          placeholder={String(fallbackPrice || 0)}
+                        />
+                      </Field>
+                      <Field label="قبل الخصم">
+                        <AmountInput
+                          value={typeItem.originalPrice}
+                          onChange={(v) => updateType(idx, "originalPrice", v)}
+                          placeholder="اختياري"
+                        />
+                      </Field>
+                      <Field label="التكلفة">
+                        <AmountInput
+                          value={typeItem.cost}
+                          onChange={(v) => updateType(idx, "cost", v)}
+                          placeholder={String(fallbackCost || 0)}
+                        />
+                      </Field>
                     </div>
-                    {linkedOption && (
-                      <span className="text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-bold shrink-0">
-                        مرتبط فقط بـ: {linkedOption.name}
-                      </span>
-                    )}
-                    <span
-                      className={cn(
-                        "text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0",
-                        hasCustomPrice
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                          : "bg-muted text-muted-foreground",
+
+                    <Field label="الوصف">
+                      <TextInput
+                        value={typeItem.description || ""}
+                        onChange={(e) => updateType(idx, "description", e.target.value)}
+                        placeholder="اللعبة الأساسية أو مع الإضافات…"
+                      />
+                    </Field>
+                    <div className="flex flex-wrap gap-2">
+                      {[STANDARD_TYPE_DESCRIPTIONS.BASE, STANDARD_TYPE_DESCRIPTIONS.DLC].map(
+                        (text) => (
+                          <Chip
+                            key={text}
+                            pressed={typeItem.description === text}
+                            onClick={() => updateType(idx, "description", text)}
+                          >
+                            {text}
+                          </Chip>
+                        ),
                       )}
-                    >
-                      {hasCustomPrice
-                        ? `سعر مخصص: ${Number(typeItem.price).toLocaleString()} د.ع`
-                        : `سعر افتراضي: ${Number(fallbackPrice || 0).toLocaleString()} د.ع`}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
 
-      {/* Visual Live Preview of Buyer Selector Experience */}
-      {(options.length > 0 || types.length > 0) && (
-        <div className="p-4 bg-muted/40 rounded-xl border border-border space-y-3">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-            <Info className="w-4 h-4 text-blue-500" />
-            معاينة تجربة اختيار العميل في المتجر (Customer Live Preview):
-          </div>
+          <Button variant="secondary" icon={Plus} onClick={() => addType()} className="max-sm:w-full">
+            إضافة نوع
+          </Button>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-background p-4 rounded-lg border border-border">
-            {/* Step 1 Preview */}
-            <div className="space-y-2">
-              <label className="block text-[11px] font-bold text-muted-foreground">
-                الخطوة 1: اختيار الخيار الرئيسي
-              </label>
+        {/* ── What the customer will see ────────────────────────────────── */}
+        {hasRows ? (
+          <section
+            className="space-y-3 rounded-lg bg-muted p-3"
+            aria-labelledby="poe-preview"
+          >
+            <h4 id="poe-preview" className="text-[13.5px] font-bold text-muted-foreground">
+              معاينة ما يراه الزبون
+            </h4>
+            <div className="space-y-1.5">
+              <p className="text-[12.5px] text-muted-foreground">١ · الخيار</p>
               <div className="flex flex-wrap gap-1.5">
                 {options.length > 0 ? (
                   options.map((opt, i) => {
-                    const price =
-                      opt.price !== "" && opt.price != null
-                        ? Number(opt.price)
-                        : Number(basePrice || 0);
+                    const price = isSet(opt.price) ? Number(opt.price) : Number(basePrice || 0);
                     const originalPrice = Number(opt.originalPrice) || 0;
                     return (
                       <span
                         key={opt.id}
                         className={cn(
-                          "px-3 py-1.5 rounded-lg text-xs font-bold border flex items-center gap-1.5",
+                          "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-bold",
                           i === 0
-                            ? "bg-foreground text-background border-foreground"
-                            : "bg-muted text-foreground border-border",
+                            ? "border-foreground bg-card text-foreground"
+                            : "border-border bg-card text-muted-foreground",
                         )}
                       >
-                        <span>{opt.name || `خيار ${i + 1}`}</span>
-                        <span className="flex items-center gap-1 font-mono text-[11px]">
+                        {opt.name || `خيار ${i + 1}`}
+                        <span className="adm-num font-semibold">
                           {originalPrice > price ? (
-                            <span className="line-through opacity-60">
-                              {originalPrice.toLocaleString()}
+                            <span className="me-1 line-through opacity-60">
+                              {originalPrice.toLocaleString("en-US")}
                             </span>
                           ) : null}
-                          <span
-                            className={
-                              i === 0
-                                ? "text-emerald-300"
-                                : "text-emerald-600 dark:text-emerald-400"
-                            }
-                          >
-                            ({price.toLocaleString()} د.ع)
-                          </span>
+                          {formatMoney(price)}
                         </span>
                       </span>
                     );
                   })
                 ) : (
-                  <span className="text-xs text-muted-foreground">
-                    الافتراضي ({Number(basePrice || 0).toLocaleString()} د.ع)
-                  </span>
+                  <span className="text-[13px] text-muted-foreground">سعر المنتج ({baseLabel})</span>
                 )}
               </div>
             </div>
-
-            {/* Step 2 Preview */}
-            <div className="space-y-2">
-              <label className="block text-[11px] font-bold text-muted-foreground">
-                الخطوة 2: الأنواع المتاحة بناءً على الخيار المحدد
-              </label>
+            <div className="space-y-1.5">
+              <p className="text-[12.5px] text-muted-foreground">٢ · النوع</p>
               <div className="flex flex-wrap gap-1.5">
                 {types.length > 0 ? (
                   types.map((t, i) => {
                     const linked = options.find((o) => o.id === t.optionId);
                     const optPrice =
-                      linked && linked.price !== "" && linked.price != null
-                        ? Number(linked.price)
-                        : Number(basePrice || 0);
-                    const finalPrice =
-                      t.price !== "" && t.price != null ? Number(t.price) : optPrice;
+                      linked && isSet(linked.price) ? Number(linked.price) : Number(basePrice || 0);
+                    const finalPrice = isSet(t.price) ? Number(t.price) : optPrice;
                     const originalPrice = Number(t.originalPrice) || 0;
                     return (
                       <span
                         key={t.id}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-muted/80 text-foreground border border-border flex items-center gap-1"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-[13px] font-bold text-foreground"
                       >
-                        <span>{t.name || `نوع ${i + 1}`}</span>
-                        <span className="flex items-center gap-1 font-mono">
+                        {t.name || `نوع ${i + 1}`}
+                        {linked ? (
+                          <span className="font-normal text-muted-foreground">
+                            · {linked.name || "خيار"}
+                          </span>
+                        ) : null}
+                        <span className="adm-num font-semibold text-muted-foreground">
                           {originalPrice > finalPrice ? (
-                            <span className="text-muted-foreground line-through">
-                              {originalPrice.toLocaleString()}
+                            <span className="me-1 line-through opacity-60">
+                              {originalPrice.toLocaleString("en-US")}
                             </span>
                           ) : null}
-                          <span className="text-emerald-600 dark:text-emerald-400">
-                            ({finalPrice.toLocaleString()} د.ع)
-                          </span>
+                          {formatMoney(finalPrice)}
                         </span>
                       </span>
                     );
                   })
                 ) : (
-                  <span className="text-xs text-muted-foreground">السعر الأساسي</span>
+                  <span className="text-[13px] text-muted-foreground">بلا أنواع</span>
                 )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
-    </div>
+          </section>
+        ) : null}
+      </div>
+      {dialog}
+    </Panel>
   );
 }

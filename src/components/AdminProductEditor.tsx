@@ -1,55 +1,54 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import type { CanonicalGamePricing } from "./admin/CanonicalGameLink";
 
 import { safeStringify } from "../utils/safeJson";
 import { cdnImage } from "@/lib/img";
 import { measureTrim } from "@/lib/imageTrim.browser";
 import { isUsableImageUrl, TRIM_FIELDS } from "@/lib/nintendoImages";
 import {
-  CheckCircle2,
-  CircleDashed,
-  Plus,
-  Trash2,
-  Image as ImageIcon,
-  ExternalLink,
-  DollarSign,
-  FileUp,
-  Download,
-  Gamepad2,
-  Cpu,
-  Sparkles,
-  Headphones,
-  CreditCard,
-  RefreshCw,
-  Layers,
-  Package,
-  ShieldCheck,
-  Info,
-  Calendar,
-  Star,
-  Tag,
-  Tv,
-  Check,
-  Coins,
-  Lock,
-  Unlock,
-  ArrowLeftRight,
-  Search,
-  Loader2,
-  X,
-  Link2,
   ArrowRight,
-  AlertTriangle,
+  Copy,
+  CreditCard,
+  Cpu,
+  Download,
+  ExternalLink,
+  Gamepad2,
+  Headphones,
+  Layers,
+  Link2,
+  Loader2,
+  Plus,
+  RefreshCw,
+  Search,
+  Sparkles,
+  Trash2,
+  X,
 } from "lucide-react";
-import { EditorSummary } from "./admin/product-editor/EditorSummary";
 import {
+  Button,
   Field,
+  IconButton,
+  OverflowMenu,
+  Panel,
+  SaveBar,
+  SelectInput,
+  StatusBadge,
+  Switch,
+  TextArea,
+  TextInput,
+  useBackToClose,
+  useConfirm,
+  type MenuAction,
+} from "@/components/admin/kit";
+import { EditorSummary, VisibilityCard } from "./admin/product-editor/EditorSummary";
+import {
+  Chip,
+  EditorTabs,
+  Facts,
   MoneyInput,
-  Section,
-  Segmented,
-  Toggle,
+  Notice,
+  TabPanel,
   fmtIqd,
-  inputCls,
+  type EditorTab,
 } from "./admin/product-editor/ui";
 import { toast } from "sonner";
 import { ProductOccasionDeal } from "@/components/deals/ProductOccasionDeal";
@@ -59,7 +58,7 @@ import { stepsToText, toStepList } from "@/lib/stepsText";
 import AdminImportModal from "./admin/AdminImportModal";
 import ProductImportModal from "./admin/ProductImportModal";
 import { useTranslation } from "../i18n";
-import { detectSchema, getSchema } from "../lib/productImport/registry";
+import { detectSchema } from "../lib/productImport/registry";
 import { applySchemaImportToForm } from "../lib/productImport/toProductForm";
 import {
   SECTION_CATEGORY_ID,
@@ -70,7 +69,6 @@ import { schemaForSection } from "../lib/sectionSchema";
 
 export { resolveCategoryType };
 export type { CategoryType };
-import { AnimatePresence, m } from "motion/react";
 import { cn } from "../lib/utils";
 import GlobalPriceTracker from "./GlobalPriceTracker";
 import HubFields from "./admin/HubFields";
@@ -401,9 +399,6 @@ export default function AdminProductEditor({
     CATEGORY_DEFINITIONS.find((def) => def.type === categoryType) || CATEGORY_DEFINITIONS[0];
 
   const isGameCategory = categoryType === "game";
-  // The prior compact editor is retained below for compatibility/reference,
-  // while the schema-driven tabbed editor is the active hardware surface.
-  const showLegacyHardwareEditor = false;
 
   /*
     The Device Performance selector needs the hardware catalogue, but the
@@ -549,19 +544,6 @@ export default function AdminProductEditor({
     toast.success(`تم ربط اللعبة "${canonicalTitle}" واعتماد أسعار المقايضة الرسمية`);
   };
 
-  /** Links the product to a canonical game and pulls its live trade pricing. */
-  const handleCanonicalLink = useCallback((game: CanonicalGamePricing) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      game_id: game.game_id,
-      trade_value_iqd: game.trade_value_iqd,
-      store_offer_bonus_iqd: game.store_offer_bonus_iqd,
-      store_offer_total_iqd: game.trade_value_iqd + game.store_offer_bonus_iqd,
-      trade_enabled: game.trade_enabled,
-      trade_value_locked: game.trade_value_locked,
-    }));
-  }, []);
-
   const handleCanonicalUnlink = useCallback(() => {
     setFormData((prev: any) => ({ ...prev, game_id: "" }));
     toast.info("تم إلغاء الربط بالفهرس الرسمي");
@@ -639,70 +621,22 @@ export default function AdminProductEditor({
     handleChange("genres", updated);
   };
 
-  // Options Handlers
-  const addOption = () => {
-    const newOption = {
-      id: "opt_" + Date.now(),
-      name: "",
-      price: "",
-      cost: "",
-    };
-    setFormData((prev: any) => ({
-      ...prev,
-      options: [...(prev.options || []), newOption],
-    }));
-  };
-
-  const updateOption = (id: string, field: string, value: any) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      options: (prev.options || []).map((o: any) => (o.id === id ? { ...o, [field]: value } : o)),
-    }));
-  };
-
-  const removeOption = (id: string) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      options: (prev.options || []).filter((o: any) => o.id !== id),
-    }));
-  };
-
-  // Types Handlers
-  const addType = () => {
-    const newType = {
-      id: "typ_" + Date.now(),
-      name: "",
-      optionId: "",
-      price: "",
-      cost: "",
-    };
-    setFormData((prev: any) => ({
-      ...prev,
-      types: [...(prev.types || []), newType],
-    }));
-  };
-
-  const updateType = (id: string, field: string, value: any) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      types: (prev.types || []).map((t: any) => (t.id === id ? { ...t, [field]: value } : t)),
-    }));
-  };
-
-  const removeType = (id: string) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      types: (prev.types || []).filter((t: any) => t.id !== id),
-    }));
-  };
+  /* Validation shown next to the field it is about, and on the save bar. */
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault();
     if (isSaving) return;
+    setSaveError(null);
 
     if (!formData.titleEn && !formData.title) {
       setActiveTab("basics");
+      setNameError("اكتب اسم المنتج بالإنجليزية.");
+      setSaveError("اكتب اسم المنتج قبل الحفظ.");
       toast.error("يرجى إدخال اسم المنتج باللغة الإنجليزية");
+      window.setTimeout(() => nameInputRef.current?.focus(), 60);
       return;
     }
 
@@ -711,78 +645,95 @@ export default function AdminProductEditor({
       An incomplete table is marked on the «الأداء» tab instead.
     */
 
-    const cleanedData: Record<string, any> = buildProductSavePayload(formData, activeSchema);
-
-    /*
-      Measure the cover once, here, and store the crop with the record.
-
-      This is the import-time half of the normalisation: with
-      `cartridgeImageTrim` present, every visitor gets the tight framing from
-      the server-rendered HTML and no browser ever decodes the file to work it
-      out. Products saved before this existed still render correctly — the
-      storefront falls back to a cached client-side measurement.
-
-      Failure here is not failure to save. Artwork framing is a presentation
-      detail; losing the product edit over it would be absurd.
-    */
+    setIsSaving(true);
     try {
-      for (const [field, trimField] of Object.entries(TRIM_FIELDS)) {
-        const url = cleanedData[field];
-        if (!isUsableImageUrl(url)) {
-          delete cleanedData[trimField];
-          continue;
+      const cleanedData: Record<string, any> = buildProductSavePayload(formData, activeSchema);
+
+      /*
+        Measure the cover once, here, and store the crop with the record.
+
+        This is the import-time half of the normalisation: with
+        `cartridgeImageTrim` present, every visitor gets the tight framing from
+        the server-rendered HTML and no browser ever decodes the file to work it
+        out. Products saved before this existed still render correctly — the
+        storefront falls back to a cached client-side measurement.
+
+        Failure here is not failure to save. Artwork framing is a presentation
+        detail; losing the product edit over it would be absurd.
+      */
+      try {
+        for (const [field, trimField] of Object.entries(TRIM_FIELDS)) {
+          const url = cleanedData[field];
+          if (!isUsableImageUrl(url)) {
+            delete cleanedData[trimField];
+            continue;
+          }
+          const record = await measureTrim(cdnImage(url));
+          if (record?.trim) cleanedData[trimField] = record.trim;
+          else delete cleanedData[trimField];
         }
-        const record = await measureTrim(cdnImage(url));
-        if (record?.trim) cleanedData[trimField] = record.trim;
-        else delete cleanedData[trimField];
+      } catch (err) {
+        console.warn("[AdminProductEditor] cover normalisation skipped", err);
       }
-    } catch (err) {
-      console.warn("[AdminProductEditor] cover normalisation skipped", err);
-    }
 
-    try {
-      setIsSaving(true);
       void saveCanonicalPricing(cleanedData);
       await onSave(cleanedData);
     } catch (err) {
-      // onSave catches and toasts specific server error
+      // onSave catches and toasts the specific server error
       console.error("[AdminProductEditor:handleSubmit]", err);
+      setSaveError("تعذّر الحفظ. راجع الرسالة وحاول مرة أخرى.");
     } finally {
       setIsSaving(false);
     }
   };
 
   /*
-    ── The editor's layout state ──────────────────────────────────────────
+    ── The editor's layout ────────────────────────────────────────────────
 
-    The form used to be one 7,000-pixel page: every field of every kind of
-    product, with the price near the bottom and the save button repeated at
-    both ends. It is now a handful of tabs and a side card that always shows
-    the price, the profit, the stock and whether the product is visible.
+    A full screen of its own on a phone: a sticky header (back, the product's
+    name, whether it is shown), the tabs under it, and the save bar at the
+    bottom once something changed. What an admin opens a product for comes
+    first — the name, the price and options, the pictures, whether it is
+    shown — and the long reference data (the game page, performance, trade
+    prices, the full template) after. On a desk the summary card stands
+    beside every tab.
   */
+  const isHardware = categoryType === "hardware";
+  const hasMediaTab = !isHardware;
+
+  const performanceIncomplete =
+    isGameCategory &&
+    validateGameDevicePerformance(formData, { allowUnstarted: true }).some(
+      (issue) => issue.severity === "error",
+    );
+
   const tabs: EditorTab[] = isGameCategory
     ? [
-        { id: "basics", label: "الأساسيات", icon: Tag },
-        { id: "media", label: "الصور", icon: ImageIcon },
-        { id: "pricing", label: "السعر والخيارات", icon: DollarSign },
-        { id: "page", label: "صفحة اللعبة", icon: Layers },
-        { id: "performance", label: "الأداء", icon: Tv },
-        { id: "trade", label: "المقايضة", icon: Coins },
-        { id: "more", label: "إعدادات", icon: Package },
+        { id: "basics", label: "الأساسيات" },
+        { id: "pricing", label: "السعر والخيارات" },
+        { id: "media", label: "الصور" },
+        { id: "details", label: "صفحة اللعبة" },
+        { id: "performance", label: "الأداء", attention: performanceIncomplete },
+        { id: "trade", label: "المقايضة" },
+        { id: "more", label: "إعدادات" },
       ]
     : [
-        { id: "basics", label: "الأساسيات", icon: Tag },
-        { id: "details", label: "التفاصيل والصور", icon: activeCategoryDef.icon },
-        { id: "pricing", label: "السعر والخيارات", icon: DollarSign },
-        { id: "more", label: "إعدادات", icon: Package },
+        { id: "basics", label: "الأساسيات" },
+        { id: "pricing", label: "السعر والخيارات" },
+        ...(hasMediaTab ? [{ id: "media", label: "الصور" }] : []),
+        { id: "details", label: "التفاصيل" },
+        { id: "more", label: "إعدادات" },
       ];
   const [activeTab, setActiveTab] = useState<string>("basics");
   const currentTab = tabs.some((t) => t.id === activeTab) ? activeTab : "basics";
   const editorTopRef = useRef<HTMLDivElement | null>(null);
-  const goToTab = useCallback((id: string) => {
-    setActiveTab(id);
-    editorTopRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
-  }, []);
+  const goToTab = useCallback(
+    (id: string) => {
+      setActiveTab(id === "media" && !hasMediaTab ? "details" : id);
+      editorTopRef.current?.scrollIntoView({ block: "start" });
+    },
+    [hasMediaTab],
+  );
 
   /*
     Unsaved changes. The snapshot is taken once, from the first render's form;
@@ -792,6 +743,10 @@ export default function AdminProductEditor({
   const currentSnapshot = safeStringify(formData);
   const latestSnapshotRef = useRef(currentSnapshot);
   latestSnapshotRef.current = currentSnapshot;
+  const latestFormRef = useRef(formData);
+  latestFormRef.current = formData;
+  /* The form object itself at the baseline, for «تجاهل» — never re-parsed from the snapshot. */
+  const baselineFormRef = useRef<any>(null);
   const [baselineSnapshot, setBaselineSnapshot] = useState<string | null>(null);
   useEffect(() => {
     /*
@@ -799,10 +754,15 @@ export default function AdminProductEditor({
       mount (fresh ids, normalised rows). That is not an edit, so the baseline
       is taken once they have settled.
     */
-    const timer = window.setTimeout(() => setBaselineSnapshot(latestSnapshotRef.current), 300);
+    const timer = window.setTimeout(() => {
+      baselineFormRef.current = latestFormRef.current;
+      setBaselineSnapshot(latestSnapshotRef.current);
+    }, 300);
     return () => window.clearTimeout(timer);
   }, []);
   const isDirty = baselineSnapshot !== null && currentSnapshot !== baselineSnapshot;
+  const isDirtyRef = useRef(isDirty);
+  isDirtyRef.current = isDirty;
 
   useEffect(() => {
     if (!isDirty) return;
@@ -814,9 +774,62 @@ export default function AdminProductEditor({
     return () => window.removeEventListener("beforeunload", warn);
   }, [isDirty]);
 
-  const handleCancel = () => {
-    if (isDirty && !window.confirm("لديك تغييرات غير محفوظة. هل تريد الخروج بدون حفظ؟")) return;
+  const { confirm, dialog: confirmDialog } = useConfirm();
+
+  /** Leaves the editor; asks first when something is not saved. Resolves to whether it left. */
+  const requestClose = useCallback(async () => {
+    if (isDirtyRef.current) {
+      const leave = await confirm({
+        title: "الخروج بدون حفظ؟",
+        description: "التغييرات التي لم تحفظها ستضيع.",
+        confirmLabel: "خروج بدون حفظ",
+      });
+      if (!leave) return false;
+    }
     onCancel?.();
+    return true;
+  }, [confirm, onCancel]);
+
+  /*
+    The phone's back button leaves the editor for the product list, not the
+    admin. If the admin stays (unsaved changes, «تراجع»), the entry is put
+    back once the question's own entry is gone.
+  */
+  const [backArmed, setBackArmed] = useState(true);
+  useBackToClose(backArmed, () => {
+    setBackArmed(false);
+    void requestClose().then((left) => {
+      if (!left) window.setTimeout(() => setBackArmed(true), 350);
+    });
+  });
+
+  /*
+    Full screen on a phone: the shell's top bar and bottom bar step aside
+    (the contract the open chat uses), and the editor's own header and save
+    bar take their place. A desk keeps the shell.
+  */
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.getAttribute("data-admin-chat-open");
+    root.setAttribute("data-admin-chat-open", "1");
+    return () => {
+      if (previous === null) root.removeAttribute("data-admin-chat-open");
+      else root.setAttribute("data-admin-chat-open", previous);
+    };
+  }, []);
+
+  const discardChanges = async () => {
+    if (!baselineFormRef.current) return;
+    const ok = await confirm({
+      title: "تجاهل التغييرات؟",
+      description: "يعود المنتج كما كان عند فتحه.",
+      confirmLabel: "تجاهل التغييرات",
+    });
+    if (!ok) return;
+    setFormData(baselineFormRef.current);
+    setNameError(null);
+    setSaveError(null);
+    setCoverTextureError(null);
   };
 
   /* Ctrl/⌘+S saves, from any tab. */
@@ -835,8 +848,10 @@ export default function AdminProductEditor({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const openImport = () => (isGameCategory ? setShowImportModal(true) : setShowSchemaImport(true));
+
   const sectionPicker = (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="نوع المنتج">
       {sectionOptions.map(({ def, id, title }) => {
         const isSelected = categoryType === def.type;
         return (
@@ -846,25 +861,19 @@ export default function AdminProductEditor({
             onClick={() => handleCategorySwitch(id)}
             aria-pressed={isSelected}
             className={cn(
-              "flex items-center gap-2 rounded-xl px-3 py-2.5 text-start text-xs font-bold transition-colors",
+              "flex min-h-12 items-center gap-2 rounded-lg border px-3 py-2 text-start text-[14px] font-semibold leading-tight transition-colors lg:min-h-11 lg:text-[13.5px]",
               isSelected
-                ? cn(def.badgeBg, def.badgeText, "ring-1 ring-current")
-                : "bg-muted/50 text-muted-foreground hover:text-foreground",
+                ? "border-foreground bg-[var(--adm-selected)] text-foreground"
+                : "border-border bg-card text-muted-foreground hover:bg-[var(--adm-hover)] hover:text-foreground",
             )}
           >
-            <def.icon className="h-4 w-4 shrink-0" />
-            <span className="leading-tight">{title}</span>
+            <def.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="min-w-0">{title}</span>
           </button>
         );
       })}
     </div>
   );
-
-  const performanceIncomplete =
-    isGameCategory &&
-    validateGameDevicePerformance(formData, { allowUnstarted: true }).some(
-      (issue) => issue.severity === "error",
-    );
 
   const price = Number(formData.price) || 0;
   const cost = Number(formData.cost) || 0;
@@ -873,150 +882,135 @@ export default function AdminProductEditor({
   const discountPct =
     originalPrice > price && price > 0 ? Math.round((1 - price / originalPrice) * 100) : 0;
   const descriptionText = String(formData.descriptionEn || formData.description || "");
+  const descriptionLength = descriptionText.trim().length;
+  const isHidden = formData.isHidden === true;
+  const productName = formData.titleEn || formData.title || "";
+
+  const menuActions: MenuAction[] = [
+    { label: "استيراد البيانات", icon: Download, onSelect: openImport },
+    ...(product && formData.id
+      ? [
+          {
+            label: "عرض في المتجر",
+            icon: ExternalLink,
+            onSelect: () =>
+              window.open(`/product/${encodeURIComponent(formData.id)}`, "_blank", "noopener"),
+          },
+        ]
+      : []),
+  ];
+
+  const idPrefix = "product-editor";
 
   return (
-    <div
-      ref={editorTopRef}
-      className="mx-auto min-h-screen max-w-7xl pb-24 animate-in fade-in duration-300"
-    >
-      {/* ── Top bar: where am I, is anything unsaved, save ─────────────── */}
-      <div className="sticky top-0 z-30 -mx-2 mb-4 border-b border-border bg-background/90 px-2 pt-3 backdrop-blur-md sm:-mx-4 sm:px-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={handleCancel}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground hover:text-foreground"
-              title="رجوع إلى المنتجات"
-              aria-label="رجوع إلى المنتجات"
+    <div ref={editorTopRef} className="mx-auto w-full max-w-[1280px] scroll-mt-0">
+      {/* ── Header: back, which product, is it shown — then the tabs ─────── */}
+      <div className="sticky top-0 z-30 -mx-4 -mt-4 mb-4 border-b border-border bg-background px-4 pt-[env(safe-area-inset-top)] lg:-mx-8 lg:-mt-6 lg:mb-6 lg:px-8">
+        <div className="flex h-14 items-center gap-1.5 lg:h-16 lg:gap-2">
+          <IconButton
+            icon={ArrowRight}
+            label="رجوع إلى المنتجات"
+            onClick={() => void requestClose()}
+            className="-ms-2"
+          />
+          <div className="min-w-0 flex-1">
+            {/* dir=auto so a long English name loses its end, not its start; right-aligned to sit on the RTL header's start edge. */}
+            <h1
+              dir="auto"
+              className="truncate text-right text-[16px] font-extrabold leading-tight text-foreground lg:text-[19px]"
             >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold text-muted-foreground">
-                {product ? "تعديل" : "إضافة"} · {activeCategoryDef.labelAr}
-              </p>
-              <h1 className="truncate text-base font-bold text-foreground sm:text-lg" dir="auto">
-                {formData.titleEn || formData.title || (product ? "منتج بدون اسم" : "منتج جديد")}
-              </h1>
-            </div>
+              {productName || (product ? "منتج بدون اسم" : "منتج جديد")}
+            </h1>
+            <p className="truncate text-[12.5px] leading-snug text-muted-foreground">
+              {product ? "تعديل" : "إضافة"} · {activeCategoryDef.labelAr}
+            </p>
           </div>
-
-          <div className="flex items-center gap-2">
-            {isDirty ? (
-              <span className="hidden items-center gap-1.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 sm:flex">
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
-                تغييرات غير محفوظة
-              </span>
-            ) : product ? (
-              <span className="hidden items-center gap-1.5 text-[11px] text-muted-foreground sm:flex">
-                <CheckCircle2 className="h-3.5 w-3.5" /> محفوظ
-              </span>
-            ) : null}
-            <button
-              type="button"
-              onClick={() =>
-                isGameCategory ? setShowImportModal(true) : setShowSchemaImport(true)
-              }
-              className="flex items-center gap-1.5 rounded-xl bg-muted px-3 py-2 text-xs font-bold text-foreground hover:bg-muted/80"
-              title={
-                isGameCategory
-                  ? "تعبئة الحقول من Nintendo eShop أو من قالب اللعبة"
-                  : "تعبئة الحقول من ملف القسم"
-              }
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">استيراد البيانات</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => void handleSubmit()}
-              disabled={isSaving}
-              title="حفظ (Ctrl+S)"
-              className={cn(
-                "flex items-center gap-1.5 rounded-xl px-5 py-2 text-xs font-bold transition-opacity",
-                isSaving
-                  ? "cursor-not-allowed bg-muted text-muted-foreground opacity-60"
-                  : "bg-foreground text-background hover:opacity-90",
-              )}
-            >
-              {isSaving ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Check className="h-4 w-4" />
-              )}
-              <span>{isSaving ? "جاري الحفظ..." : "حفظ"}</span>
-            </button>
-          </div>
+          {isDirty ? (
+            <StatusBadge tone="warning" className="max-lg:hidden">
+              غير محفوظ
+            </StatusBadge>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => {
+              goToTab("basics");
+              window.setTimeout(
+                () =>
+                  document
+                    .getElementById("product-editor-visibility")
+                    ?.scrollIntoView({ block: "center" }),
+                60,
+              );
+            }}
+            className="shrink-0 rounded-full lg:hidden"
+            aria-label={isHidden ? "مخفي عن الزبائن — الظهور" : "ظاهر للزبائن — الظهور"}
+          >
+            <StatusBadge tone={isHidden ? "neutral" : "success"} dot>
+              {isHidden ? "مخفي" : "ظاهر"}
+            </StatusBadge>
+          </button>
+          <StatusBadge tone={isHidden ? "neutral" : "success"} dot className="max-lg:hidden">
+            {isHidden ? "مخفي" : "ظاهر"}
+          </StatusBadge>
+          <OverflowMenu actions={menuActions} label="خيارات المنتج" />
         </div>
-
-        {/* Tabs */}
-        <nav className="-mb-px flex gap-1 overflow-x-auto no-scrollbar" aria-label="أقسام المحرر">
-          {tabs.map((tab) => {
-            const active = tab.id === currentTab;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => goToTab(tab.id)}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-bold transition-colors",
-                  active
-                    ? "border-foreground text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <tab.icon className="h-3.5 w-3.5" />
-                {tab.label}
-                {tab.id === "performance" && performanceIncomplete ? (
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-amber-500"
-                    title="معلومات الأداء غير مكتملة (لا تمنع الحفظ)"
-                  />
-                ) : null}
-              </button>
-            );
-          })}
-        </nav>
+        <EditorTabs
+          tabs={tabs}
+          value={currentTab}
+          onChange={goToTab}
+          idPrefix={idPrefix}
+          className="-mx-4 px-2 lg:mx-0 lg:px-0"
+        />
       </div>
 
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="grid grid-cols-1 gap-4 px-0 lg:grid-cols-[minmax(0,1fr)_300px]"
+        className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"
+        noValidate
       >
-        <div className="min-w-0 space-y-4">
+        <div className="min-w-0">
           {/* ══ الأساسيات ══════════════════════════════════════════════ */}
-          <div hidden={currentTab !== "basics"} className="space-y-4">
-            {!product && (
-              <Section
-                title="نوع المنتج"
-                icon={Layers}
-                description="اختر القسم أولاً — تتغير الحقول حسبه."
-              >
+          <TabPanel idPrefix={idPrefix} id="basics" active={currentTab === "basics"}>
+            {!product ? (
+              <Panel title="نوع المنتج" description="اختر القسم أولاً — تتغير الحقول حسبه.">
                 {sectionPicker}
-              </Section>
-            )}
-            <Section
-              title="الاسم والوصف"
-              icon={Tag}
-              description={
-                isGameCategory
-                  ? "اكتب اسم اللعبة بالإنجليزية كما في متجر نينتندو؛ ستظهر اقتراحات من الفهرس لربطها."
-                  : undefined
-              }
-            >
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                  <p className="min-w-0 flex-1 text-[13.5px] text-muted-foreground">
+                    {isGameCategory
+                      ? "عندك اللعبة في متجر نينتندو أو قالب جاهز؟ املأ الحقول منه."
+                      : "عندك ملف القسم جاهزاً؟ املأ الحقول منه."}
+                  </p>
+                  <Button variant="secondary" icon={Download} onClick={openImport}>
+                    استيراد البيانات
+                  </Button>
+                </div>
+              </Panel>
+            ) : null}
+
+            <Panel title="الاسم والوصف">
               <div className="space-y-4">
                 <div className="relative" ref={titleDropdownRef}>
-                  <Field label="الاسم بالإنجليزية" required>
-                    <div className="relative">
-                      <input
-                        required
-                        type="text"
-                        dir="auto"
-                        className={cn(inputCls, "pe-9 text-base font-bold")}
+                  <Field
+                    label="الاسم بالإنجليزية"
+                    required
+                    error={nameError}
+                    hint={
+                      isGameCategory
+                        ? "كما في متجر نينتندو. تظهر اقتراحات من الفهرس لربطها."
+                        : undefined
+                    }
+                  >
+                    <div className="relative" dir="ltr">
+                      <TextInput
+                        ref={nameInputRef}
+                        dir="ltr"
+                        autoComplete="off"
+                        className="pr-11 text-[16px] font-bold"
                         value={formData.titleEn || formData.title || ""}
-                        onChange={(e) => handleTitleInputChange(e.target.value)}
+                        onChange={(e) => {
+                          if (nameError) setNameError(null);
+                          handleTitleInputChange(e.target.value);
+                        }}
                         onFocus={() => {
                           if (titleSuggestions.length > 0) setShowTitleDropdown(true);
                         }}
@@ -1036,126 +1030,106 @@ export default function AdminProductEditor({
                                       : "The Legend of Zelda: Tears of the Kingdom"
                         }
                       />
-                      <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                      <span className="pointer-events-none absolute inset-y-0 right-0 grid w-11 place-items-center text-muted-foreground">
                         {titleSearching ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                         ) : (
-                          <Search className="h-4 w-4" />
+                          <Search className="h-4 w-4" aria-hidden="true" />
                         )}
                       </span>
+                    {showTitleDropdown && (titleSuggestions.length > 0 || titleSearching) && (
+                      <div
+                          dir="rtl"
+                          className="absolute inset-x-0 top-full z-40 mt-1 max-h-80 overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground shadow-[var(--adm-float)]">
+                        <div className="flex items-center justify-between gap-2 border-b border-border ps-3 pe-1 text-[12.5px] font-bold text-muted-foreground">
+                          <span>من فهرس ألعاب نينتندو ({titleSuggestions.length})</span>
+                          <IconButton
+                            icon={X}
+                            label="إغلاق الاقتراحات"
+                            onClick={() => setShowTitleDropdown(false)}
+                          />
+                        </div>
+                        {titleSuggestions.map((item) => (
+                          <button
+                            key={item.game_id || item.title}
+                            type="button"
+                            onClick={() => handleSelectGameSuggestion(item)}
+                            className="flex min-h-14 w-full items-center justify-between gap-3 border-b border-border px-3 py-2 text-start last:border-0 hover:bg-[var(--adm-hover)]"
+                          >
+                            <span className="min-w-0">
+                              <span className="block truncate text-[14px] font-bold text-foreground" dir="auto">
+                                {item.canonical_name || item.title}
+                              </span>
+                              <span className="mt-0.5 flex items-center gap-2 text-[12px] text-muted-foreground">
+                                {item.switch_version ? <span>{item.switch_version}</span> : null}
+                                <span dir="ltr" className="truncate">
+                                  {item.game_id}
+                                </span>
+                              </span>
+                            </span>
+                            <span className="shrink-0 text-end text-[12.5px] font-semibold text-muted-foreground">
+                              مقايضة {fmtIqd(item.trade_value_iqd || 0)}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     </div>
                   </Field>
 
-                  {showTitleDropdown && (titleSuggestions.length > 0 || titleSearching) && (
-                    <div className="absolute inset-x-0 top-full z-40 mt-1 max-h-72 overflow-y-auto rounded-xl border border-border bg-card shadow-xl">
-                      <div className="flex items-center justify-between border-b border-border bg-muted/40 px-3 py-2 text-[11px] font-bold text-muted-foreground">
-                        <span>من فهرس ألعاب نينتندو ({titleSuggestions.length})</span>
-                        <button
-                          type="button"
-                          onClick={() => setShowTitleDropdown(false)}
-                          className="rounded p-0.5 hover:text-foreground"
-                          aria-label="إغلاق"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                      {titleSuggestions.map((item) => (
-                        <button
-                          key={item.game_id || item.title}
-                          type="button"
-                          onClick={() => handleSelectGameSuggestion(item)}
-                          className="flex w-full items-center justify-between gap-3 border-b border-border/50 p-3 text-start last:border-0 hover:bg-muted/60"
-                        >
-                          <div className="min-w-0">
-                            <div className="truncate text-xs font-bold text-foreground">
-                              {item.canonical_name || item.title}
-                            </div>
-                            <div className="mt-0.5 flex items-center gap-2 text-[10px] text-muted-foreground">
-                              {item.switch_version && (
-                                <span className="rounded bg-muted px-1.5 font-medium">
-                                  {item.switch_version}
-                                </span>
-                              )}
-                              <span dir="ltr">{item.game_id}</span>
-                            </div>
-                          </div>
-                          <div className="shrink-0 text-end text-[11px]">
-                            <div className="font-bold text-amber-600 dark:text-amber-400">
-                              مقايضة {fmtIqd(item.trade_value_iqd || 0)}
-                            </div>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
                   {formData.game_id ? (
-                    <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs">
-                      <span className="flex min-w-0 items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
-                        <Link2 className="h-3.5 w-3.5 shrink-0" />
-                        <span className="truncate">مرتبط بالفهرس الرسمي</span>
-                        <span
-                          className="font-mono text-[10px] font-normal text-muted-foreground"
-                          dir="ltr"
-                        >
+                    <div className="mt-2 flex min-h-11 items-center justify-between gap-2 rounded-lg bg-[var(--adm-success-tint)] ps-3 text-[13px]">
+                      <span className="flex min-w-0 items-center gap-1.5 font-bold text-[var(--adm-success-ink)]">
+                        <Link2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span className="shrink-0">مرتبط بالفهرس</span>
+                        <span className="truncate font-normal opacity-80" dir="ltr">
                           {formData.game_id}
                         </span>
                       </span>
-                      <button
-                        type="button"
-                        onClick={handleCanonicalUnlink}
-                        className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-bold text-red-500 hover:bg-red-500/10"
-                      >
+                      <Button variant="ghost" size="sm" onClick={handleCanonicalUnlink}>
                         إلغاء الربط
-                      </button>
+                      </Button>
                     </div>
                   ) : null}
                 </div>
 
-                <Field
-                  label="الرابط المختصر (slug)"
-                  hint={
-                    <>
-                      يظهر في رابط الصفحة. حروف إنجليزية صغيرة وشرطات فقط؛ اتركه فارغاً ليُنشأ من
-                      الاسم.
-                    </>
-                  }
-                >
-                  <div
-                    className="flex items-stretch overflow-hidden rounded-xl border border-border bg-background"
-                    dir="ltr"
-                  >
-                    <span className="flex items-center bg-muted/60 px-3 font-mono text-xs text-muted-foreground">
-                      /product/
-                    </span>
-                    <input
-                      type="text"
-                      dir="ltr"
-                      className="min-w-0 flex-1 bg-transparent px-3 py-2 font-mono text-sm outline-none"
-                      value={formData.slug || ""}
-                      onChange={(e) => handleChange("slug", e.target.value)}
-                      placeholder="the-legend-of-zelda"
-                    />
-                  </div>
-                </Field>
+                {isGameCategory ? (
+                  <Field label="الجهاز">
+                    <div className="grid grid-cols-3 gap-2" role="group" aria-label="الجهاز">
+                      {[
+                        { value: "switch1", label: "Switch 1" },
+                        { value: "switch2", label: "Switch 2" },
+                        { value: "both", label: "الجهازين" },
+                      ].map((o) => (
+                        <Chip
+                          key={o.value}
+                          pressed={((formData.platform as string) || "switch1") === o.value}
+                          onClick={() => handleChange("platform", o.value)}
+                          className="justify-center rounded-lg"
+                        >
+                          {o.label}
+                        </Chip>
+                      ))}
+                    </div>
+                  </Field>
+                ) : null}
 
                 <Field
                   label="الوصف"
-                  aside={
+                  hint={
                     <span
                       className={cn(
-                        descriptionText.trim().length < 40 && "text-amber-600 dark:text-amber-400",
+                        descriptionLength < 40 && "font-semibold text-[var(--adm-warning-ink)]",
                       )}
                     >
-                      {descriptionText.trim().length} حرف
-                      {descriptionText.trim().length < 40 ? " · ٤٠ على الأقل للنشر" : ""}
+                      {descriptionLength} حرف
+                      {descriptionLength < 40 ? " · يلزم 40 على الأقل للنشر" : ""}
                     </span>
                   }
                 >
-                  <textarea
-                    rows={7}
+                  <TextArea
+                    rows={6}
                     dir="auto"
-                    className={cn(inputCls, "leading-relaxed")}
                     value={descriptionText}
                     onChange={(e) => {
                       handleChange("descriptionEn", e.target.value);
@@ -1164,1409 +1138,116 @@ export default function AdminProductEditor({
                     placeholder="ما هي اللعبة، لمن تناسب، وما الذي يميّزها…"
                   />
                 </Field>
+
+                <Field
+                  label="الرابط المختصر"
+                  hint="يظهر في رابط الصفحة بعد /product/. حروف إنجليزية صغيرة وشرطات؛ اتركه فارغاً ليُنشأ من الاسم."
+                >
+                  <TextInput
+                    dir="ltr"
+                    autoComplete="off"
+                    className="font-mono text-[14px]"
+                    value={formData.slug || ""}
+                    onChange={(e) => handleChange("slug", e.target.value)}
+                    placeholder="the-legend-of-zelda"
+                  />
+                </Field>
               </div>
-            </Section>
+            </Panel>
 
-            {isGameCategory && (
-              <Section title="معلومات اللعبة" icon={Gamepad2}>
-                <div className="space-y-4">
-                  <Field label="الجهاز">
-                    <Segmented
-                      value={(formData.platform as string) || "switch1"}
-                      onChange={(v) => handleChange("platform", v)}
-                      options={[
-                        { value: "switch1", label: "Switch 1" },
-                        { value: "switch2", label: "Switch 2" },
-                        { value: "both", label: "الجهازين" },
-                      ]}
-                    />
-                  </Field>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    <Field label="تاريخ الإصدار" hint="يُرتَّب «الأحدث» حسبه.">
-                      <input
-                        type="date"
-                        className={inputCls}
-                        value={formData.releaseDate || ""}
-                        onChange={(e) => handleChange("releaseDate", e.target.value)}
-                      />
-                    </Field>
-                    <Field label="التصنيف العمري">
-                      <select
-                        className={inputCls}
-                        value={formData.ageRating || ""}
-                        onChange={(e) => handleChange("ageRating", e.target.value)}
-                      >
-                        <option value="">— غير محدد —</option>
-                        {[
-                          "PEGI 3",
-                          "PEGI 7",
-                          "PEGI 12",
-                          "PEGI 16",
-                          "PEGI 18",
-                          "ESRB E",
-                          "ESRB E10+",
-                          "ESRB T",
-                          "ESRB M",
-                        ].map((r) => (
-                          <option key={r} value={r}>
-                            {r}
-                          </option>
-                        ))}
-                        {formData.ageRating &&
-                        ![
-                          "PEGI 3",
-                          "PEGI 7",
-                          "PEGI 12",
-                          "PEGI 16",
-                          "PEGI 18",
-                          "ESRB E",
-                          "ESRB E10+",
-                          "ESRB T",
-                          "ESRB M",
-                        ].includes(formData.ageRating) ? (
-                          <option value={formData.ageRating}>{formData.ageRating}</option>
-                        ) : null}
-                      </select>
-                    </Field>
-                    <Field label="تقييم Metacritic" hint="من 0 إلى 100.">
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        dir="ltr"
-                        className={inputCls}
-                        value={formData.metacriticRating || ""}
-                        onChange={(e) => handleChange("metacriticRating", e.target.value)}
-                        placeholder="—"
-                      />
-                    </Field>
-                    <Field label="حجم اللعبة">
-                      <input
-                        type="text"
-                        dir="ltr"
-                        className={inputCls}
-                        value={formData.size || ""}
-                        onChange={(e) => handleChange("size", e.target.value)}
-                        placeholder="18.2 GB"
-                      />
-                    </Field>
-                    <Field label="عدد اللاعبين">
-                      <input
-                        type="text"
-                        dir="auto"
-                        className={inputCls}
-                        value={formData.numberOfPlayers || ""}
-                        onChange={(e) => handleChange("numberOfPlayers", e.target.value)}
-                        placeholder="1-4"
-                      />
-                    </Field>
-                    <Field label="فيديو التريلر (يوتيوب)">
-                      <input
-                        type="url"
-                        dir="ltr"
-                        className={inputCls}
-                        value={formData.youtubeTrailer || ""}
-                        onChange={(e) => handleChange("youtubeTrailer", e.target.value)}
-                        placeholder="https://www.youtube.com/watch?v=…"
-                      />
-                    </Field>
-                    <Field label="اللغات المدعومة" className="sm:col-span-2 xl:col-span-3">
-                      <input
-                        type="text"
-                        dir="ltr"
-                        className={inputCls}
-                        value={formData.supportedLanguages || ""}
-                        onChange={(e) => handleChange("supportedLanguages", e.target.value)}
-                        placeholder="English, Japanese, French, …"
-                      />
-                    </Field>
-                  </div>
-
-                  <Field label="نوع اللعبة" hint="اختر واحداً أو أكثر.">
-                    <div className="flex flex-wrap gap-1.5">
-                      {[
-                        ...GAME_GENRES,
-                        ...(formData.genres || []).filter((g: string) => !GAME_GENRES.includes(g)),
-                      ].map((genre: string) => {
-                        const isSelected = (formData.genres || []).includes(genre);
-                        return (
-                          <button
-                            key={genre}
-                            type="button"
-                            onClick={() => toggleGenre(genre)}
-                            aria-pressed={isSelected}
-                            className={cn(
-                              "rounded-full px-3 py-1 text-xs font-bold transition-colors",
-                              isSelected
-                                ? "bg-foreground text-background"
-                                : "bg-muted text-muted-foreground hover:text-foreground",
-                            )}
-                          >
-                            {genre}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </Field>
-                </div>
-              </Section>
-            )}
-          </div>
-
-          {/* ══ الصور (games) ══════════════════════════════════════════ */}
-          {isGameCategory && (
-            <div hidden={currentTab !== "media"} className="space-y-4">
-              <Section
-                title="صور اللعبة"
-                icon={ImageIcon}
-                description="ارفع من جهازك أو الصق رابطاً — تُحفظ الصورة في تخزين المتجر تلقائياً."
-              >
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                  {/*
-                    The canonical front cover (`cartridgeImage`): a clean
-                    rectangular front box cover. Every Nintendo surface reads it
-                    through `resolveNintendoImage` — see src/lib/nintendoImages.ts.
-                  */}
-                  <ImageUploadField
-                    productId={formData.id}
-                    imageType="front"
-                    label="غلاف العلبة (الصورة الأساسية)"
-                    value={formData.cartridgeImage || ""}
-                    onChange={(url) => handleChange("cartridgeImage", url)}
-                    aspect="cartridge"
-                    folder="cartridges"
-                    helperText="علبة أمامية عمودية. تظهر في الرئيسية والسلة وصفحة اللعبة. تُقصّ الهوامش البيضاء تلقائياً."
-                  />
-                  {/* Square artwork for compact cards only — never a cover substitute. */}
-                  <ImageUploadField
-                    productId={formData.id}
-                    imageType="square"
-                    label="صورة مربعة للبطاقات"
-                    value={formData.nintendoCardImage || ""}
-                    onChange={(url) => handleChange("nintendoCardImage", url)}
-                    aspect="square"
-                    folder="cards"
-                    warnIfNotSquare
-                    helperText="تُستخدم في بطاقات الألعاب المربعة فقط."
-                  />
-                  <ImageUploadField
-                    productId={formData.id}
-                    imageType="cover"
-                    label="صورة صفحة التفاصيل"
-                    value={formData.coverImage || ""}
-                    onChange={(url) => handleChange("coverImage", url)}
-                    aspect="square"
-                    folder="covers"
-                    helperText="الغلاف الذي يظهر أعلى صفحة اللعبة."
-                  />
-                  {/*
-                    The full printable case wrap — Back + Spine + Front in one
-                    image — for the 3D sleeve. Stored whole, never cropped.
-                    See src/lib/coverTexture.ts.
-                  */}
-                  <ImageUploadField
-                    productId={formData.id}
-                    imageType="3d-texture"
-                    label="غلاف كامل للمجسم ثلاثي الأبعاد"
-                    value={formData.coverHiResImage || ""}
-                    onChange={(url) => {
-                      setCoverTextureError(null);
-                      handleChange("coverHiResImage", url);
-                    }}
-                    aspect="cartridge"
-                    folder="cartridges"
-                    helperText={`اختيارية. ${COVER_TEXTURE_HELPER}`}
-                    error={coverTextureError ? COVER_TEXTURE_FETCH_FAILED : undefined}
-                    errorDetail={coverTextureError?.url}
-                  />
-                </div>
-              </Section>
-
-              <Section
-                title="البنرات"
-                icon={ImageIcon}
-                description="صور عريضة تظهر في أعلى صفحة اللعبة والمعرض."
-                actions={
-                  <button
-                    type="button"
-                    onClick={addBannerImage}
-                    className="flex items-center gap-1 rounded-xl bg-muted px-3 py-1.5 text-xs font-bold text-foreground hover:bg-muted/80"
-                  >
-                    <Plus className="h-3.5 w-3.5" /> إضافة بنر
-                  </button>
-                }
-              >
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {(formData.bannerImages || [""]).map((banner: string, idx: number) => (
-                    <div key={idx} className="rounded-xl bg-muted/30 p-3">
-                      <div className="mb-1 flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-muted-foreground">
-                          بنر {idx + 1}
-                        </span>
-                        {formData.bannerImages.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => removeBannerImage(idx)}
-                            className="rounded-lg p-1 text-muted-foreground hover:bg-red-500/10 hover:text-red-500"
-                            title="حذف هذا البنر"
-                            aria-label="حذف هذا البنر"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                      </div>
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType={"banner-" + idx}
-                        label=""
-                        value={banner}
-                        onChange={(url) => handleBannerImageChange(idx, url)}
-                        aspect="banner"
-                        folder="banners"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </Section>
+            {/* The visibility switch: on a desk it is in the side card. */}
+            <div id="product-editor-visibility" className="scroll-mt-32 lg:hidden">
+              <VisibilityCard form={formData} onChange={handleChange} onGoTo={goToTab} />
             </div>
-          )}
-
-          {/* ══ صفحة اللعبة ════════════════════════════════════════════ */}
-          {isGameCategory && (
-            <div hidden={currentTab !== "page"}>
-              <HubFields
-                formData={formData}
-                onChange={handleChange}
-                omitKeys={["ageRating", "metacriticRating"]}
-                omitGroups={["prices"]}
-              />
-            </div>
-          )}
-
-          {/* ══ الأداء ═════════════════════════════════════════════════ */}
-          {isGameCategory && (
-            <div hidden={currentTab !== "performance"}>
-              <GamePerformanceEditor
-                value={formData.devicePerformance}
-                platform={formData.platform}
-                requiresSwitch2={productSupportsSwitch2(formData)}
-                hardwareProducts={availableHardware}
-                onChange={(records) => handleChange("devicePerformance", records)}
-              />
-            </div>
-          )}
-
-          {/* ══ المقايضة ═══════════════════════════════════════════════ */}
-          {isGameCategory && (
-            <div hidden={currentTab !== "trade"}>
-              <Section
-                title="المقايضة ورصيد المتجر"
-                icon={Coins}
-                description={
-                  formData.game_id ? (
-                    <>
-                      مرتبطة بالفهرس الرسمي: الأسعار هنا تُطبَّق على كل المنتجات المرتبطة بنفس
-                      اللعبة وعلى صفحة استبدال الأقراص.
-                      {formData.trade_value_source ? (
-                        <>
-                          {" "}
-                          المصدر: {String(formData.trade_value_source)}
-                          {formData.trade_value_updated_at
-                            ? ` — آخر تحديث ${String(formData.trade_value_updated_at).slice(0, 10)}`
-                            : ""}
-                        </>
-                      ) : null}
-                    </>
-                  ) : (
-                    <>
-                      غير مرتبطة بالفهرس. اربطها من حقل الاسم في «الأساسيات» لتأخذ الأسعار الرسمية،
-                      أو أدخلها يدوياً.
-                    </>
-                  )
-                }
-              >
-                <div className="space-y-4">
-                  <Toggle
-                    checked={formData.trade_enabled !== false}
-                    onChange={(v) => handleChange("trade_enabled", v)}
-                    label="المقايضة مفعّلة لهذه اللعبة"
-                    description="يستطيع الزبون استبدال شريطه بهذه اللعبة."
-                  />
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <Field label="قيمة الشريط" hint="ما يحصل عليه الزبون نقداً.">
-                      <MoneyInput
-                        step={500}
-                        value={formData.trade_value_iqd}
-                        onChange={(v) => handleChange("trade_value_iqd", v)}
-                        placeholder="25000"
-                      />
-                    </Field>
-                    <Field label="مكافأة رصيد المتجر" hint="إضافة عند الشراء من المتجر.">
-                      <MoneyInput
-                        step={500}
-                        emphasis="sale"
-                        value={formData.store_offer_bonus_iqd}
-                        onChange={(v) => handleChange("store_offer_bonus_iqd", v)}
-                        placeholder="5000"
-                      />
-                    </Field>
-                    <div className="flex flex-col justify-center rounded-xl bg-muted/50 px-3 py-2">
-                      <span className="text-[11px] font-bold text-muted-foreground">
-                        مجموع رصيد الزبون
-                      </span>
-                      <span className="text-lg font-black tabular-nums text-foreground">
-                        {fmtIqd(
-                          Number(formData.trade_value_iqd || 0) +
-                            Number(formData.store_offer_bonus_iqd || 0),
-                        )}
-                      </span>
-                    </div>
-                  </div>
-                  <Toggle
-                    tone="warn"
-                    checked={Boolean(formData.trade_value_locked)}
-                    onChange={(v) => handleChange("trade_value_locked", v)}
-                    label="تثبيت السعر"
-                    description="لا يغيّره التحديث التلقائي للأسعار."
-                  />
-                </div>
-              </Section>
-            </div>
-          )}
-
-          {/* ══ التفاصيل (non-game sections) ═══════════════════════════ */}
-          {!isGameCategory && (
-            <div hidden={currentTab !== "details"} className="space-y-4">
-              {categoryType === "hardware" && (
-                <HardwareAdminEditor value={formData} onChange={setFormData} />
-              )}
-
-              {/*
-          Every non-game section gets the full schema as a collapsible form.
-
-          The curated blocks above stay: they are the fields an admin edits
-          daily, laid out by hand. This is the rest of the template — the two
-          hundred fields the import file can carry — grouped by the schema's own
-          headings, filtered to the product's own type, and badged so it is
-          visible which groups still need work without opening all of them.
-          Hardware keeps its dedicated editor above rather than getting two.
-        */}
-              {categoryType !== "hardware" && activeSchema && (
-                <SchemaAdminEditor schema={activeSchema} value={formData} onChange={setFormData} />
-              )}
-
-              {categoryType === "hardware" && showLegacyHardwareEditor && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-6"
-                >
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                        <Cpu className="w-4 h-4 text-blue-500" />
-                        مواصفات جهاز الهاردوير ومحتويات العلبة (Hardware Specifications)
-                      </h2>
-                      <span className="text-xs bg-blue-500/10 text-blue-600 dark:text-blue-400 px-2.5 py-0.5 rounded-full font-bold">
-                        Hardware & Consoles
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {/* Model */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          موديل الجهاز (Console / Model):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.hardwareModel || ""}
-                          onChange={(e) => handleChange("hardwareModel", e.target.value)}
-                          placeholder="Nintendo Switch OLED Model"
-                        />
-                      </div>
-
-                      {/* Color & Edition */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          اللون أو طبعة الإصدار (Color / Special Edition):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.colorEdition || ""}
-                          onChange={(e) => handleChange("colorEdition", e.target.value)}
-                          placeholder="White OLED / Neon Red & Blue / Mario Red"
-                        />
-                      </div>
-
-                      {/* Storage Capacity */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          سعة التخزين الداخلية (Internal Storage):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.storageCapacity || ""}
-                          onChange={(e) => handleChange("storageCapacity", e.target.value)}
-                        >
-                          <option value="">— غير محدد —</option>
-                          <option value="32 GB">32 GB (Switch Standard / Lite)</option>
-                          <option value="64 GB">64 GB (Switch OLED)</option>
-                          <option value="256 GB">256 GB (Switch 2 / Extended)</option>
-                          <option value="512 GB">512 GB (High Capacity)</option>
-                          <option value="1 TB">1 TB (Max Storage)</option>
-                          {formData.storageCapacity &&
-                          !["32 GB", "64 GB", "256 GB", "512 GB", "1 TB"].includes(
-                            formData.storageCapacity,
-                          ) ? (
-                            <option value={formData.storageCapacity}>
-                              {formData.storageCapacity}
-                            </option>
-                          ) : null}
-                        </select>
-                      </div>
-
-                      {/* Screen Specs */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          مواصفات الشاشة (Screen Specs):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.screenSpecs || ""}
-                          onChange={(e) => handleChange("screenSpecs", e.target.value)}
-                          placeholder="7.0-inch OLED (1280x720) Touchscreen"
-                        />
-                      </div>
-
-                      {/* Battery Life */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          عمر وسعة البطارية (Battery Life & Capacity):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.batteryLife || ""}
-                          onChange={(e) => handleChange("batteryLife", e.target.value)}
-                          placeholder="4.5 – 9.0 Hours (4310 mAh)"
-                        />
-                      </div>
-
-                      {/* Warranty & Condition */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الضمان والحالة (Warranty & Guarantee):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.warrantyCondition || ""}
-                          onChange={(e) => handleChange("warrantyCondition", e.target.value)}
-                          placeholder="جديد 100% بالكرتون مع ضمان سنة كاملة"
-                        />
-                      </div>
-
-                      {/* Included in Box */}
-                      <div className="sm:col-span-2">
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          محتويات العلبة (Included In Box):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={boxContentsToText(formData.boxContents)}
-                          onChange={(e) => handleChange("boxContents", e.target.value)}
-                          placeholder="Nintendo Switch Console, Joy-Con (L/R), Dock, Joy-Con Grip, AC Adapter, HDMI Cable"
-                        />
-                      </div>
-
-                      {/* Connectivity & Ports */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          المنافذ والاتصال (Ports & Connectivity):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.connectivity || ""}
-                          onChange={(e) => handleChange("connectivity", e.target.value)}
-                          placeholder="Wi-Fi 6, Bluetooth 5.0, LAN Port, HDMI 2.0, USB Type-C"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Hardware Media */}
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-                      <ImageIcon className="w-4 h-4 text-blue-500" />
-                      صور جهاز الهاردوير والكرتون (Hardware Media)
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="hardware-main"
-                        label="صورة الجهاز الأساسية (Main Console Image)"
-                        value={formData.coverImage || ""}
-                        onChange={(url) => handleChange("coverImage", url)}
-                        aspect="square"
-                        folder="hardware"
-                        helperText="الصورة الأساسية للجهاز في صفحة المنتج."
-                      />
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="hardware-box"
-                        label="صورة كرتون التغليف أو الملحقات (Box Package Art)"
-                        value={formData.cartridgeImage || ""}
-                        onChange={(url) => handleChange("cartridgeImage", url)}
-                        aspect="square"
-                        folder="hardware"
-                        helperText="صورة علبة التغليف أو ملحقات العلبة."
-                      />
-                    </div>
-                  </div>
-                </m.div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 3. AMIIBO & COLLECTIBLES SECTION */}
-              {/* ========================================================================= */}
-              {categoryType === "amiibo" && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-6"
-                >
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-purple-500" />
-                        بيانات ومواصفات مجسم Amiibo (Amiibo Details & Rewards)
-                      </h2>
-                      <span className="text-xs bg-purple-500/10 text-purple-600 dark:text-purple-400 px-2.5 py-0.5 rounded-full font-bold">
-                        Amiibo & Collectibles
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {/* Character Name */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          اسم الشخصية (Character Name):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.characterName || ""}
-                          onChange={(e) => handleChange("characterName", e.target.value)}
-                          placeholder="Link / Mario / Zelda / Samus / Sephiroth"
-                        />
-                      </div>
-
-                      {/* Series */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          سلسلة المجسم (Amiibo Series):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.amiiboSeries || ""}
-                          onChange={(e) => handleChange("amiiboSeries", e.target.value)}
-                          placeholder="Super Smash Bros. / The Legend of Zelda / Super Mario"
-                        />
-                      </div>
-
-                      {/* Figure Type */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          نوع المنتج (Item Type):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.figureType || "figure"}
-                          onChange={(e) => handleChange("figureType", e.target.value)}
-                        >
-                          <option value="figure">مجسم ثلاثي الأبعاد (Figure)</option>
-                          <option value="card">بطاقة NFC مدمجة (Amiibo Card)</option>
-                          <option value="yarn">مجسم صوفي ناعم (Yarn Plush Amiibo)</option>
-                          <option value="band">سوار ذكي (Power-Up Band)</option>
-                        </select>
-                      </div>
-
-                      {/* Packaging Condition */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          حالة التغليف (Box Condition):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.boxCondition || "mib"}
-                          onChange={(e) => handleChange("boxCondition", e.target.value)}
-                        >
-                          <option value="mib">مغلف أصلي جديد بالكرتون (Mint In Box - MIB)</option>
-                          <option value="loose">مفتوح بدون كرتون (Loose Mint Condition)</option>
-                        </select>
-                      </div>
-
-                      {/* Release Wave */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          موجة الإصدار (Release Wave / Year):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.releaseWave || ""}
-                          onChange={(e) => handleChange("releaseWave", e.target.value)}
-                          placeholder="Wave 1 / Official 2024 Restock"
-                        />
-                      </div>
-
-                      {/* Rarity */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          مستوى الندرة (Rarity Level):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.rarity || "standard"}
-                          onChange={(e) => handleChange("rarity", e.target.value)}
-                        >
-                          <option value="standard">إصدار قياسي متوفر (Standard)</option>
-                          <option value="rare">نادر ومطلوب (Rare / Hard to Find)</option>
-                          <option value="limited">إصدار محدود / حصري (Limited Edition)</option>
-                        </select>
-                      </div>
-
-                      {/* In-Game Unlock Rewards */}
-                      <div className="sm:col-span-2">
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          المكافآت داخل الألعاب (In-Game Unlocks & Rewards):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.inGameUnlock || ""}
-                          onChange={(e) => handleChange("inGameUnlock", e.target.value)}
-                          placeholder="فتح ملابس وأسلحة حصرية، شخصية تدريب ذكاء اصطناعي، باراشوت وأزياء نادرة"
-                        />
-                      </div>
-
-                      {/* Compatible Games */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الألعاب المتوافقة (Compatible Games):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.compatibleGames || ""}
-                          onChange={(e) => handleChange("compatibleGames", e.target.value)}
-                          placeholder="Smash Ultimate, Tears of the Kingdom, Mario Kart 8"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Amiibo Media */}
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-                      <ImageIcon className="w-4 h-4 text-purple-500" />
-                      صور مجسم Amiibo والتغليف (Amiibo Media)
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="amiibo-main"
-                        label="صورة المجسم الأساسية (Main Figure Image)"
-                        value={formData.coverImage || ""}
-                        onChange={(url) => handleChange("coverImage", url)}
-                        aspect="square"
-                        folder="amiibo"
-                        helperText="صورة مجسم Amiibo عالية الدقة."
-                      />
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="amiibo-box"
-                        label="صورة المكافأة داخل اللعبة أو العلبة (In-Game Reward / Box)"
-                        value={formData.cartridgeImage || ""}
-                        onChange={(url) => handleChange("cartridgeImage", url)}
-                        aspect="square"
-                        folder="amiibo"
-                        helperText="صورة كرتون Amiibo أو معاينة المكافأة."
-                      />
-                    </div>
-                  </div>
-                </m.div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 4. ACCESSORIES SECTION */}
-              {/* ========================================================================= */}
-              {categoryType === "accessory" && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-6"
-                >
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                        <Headphones className="w-4 h-4 text-emerald-500" />
-                        مواصفات وتوافق الإكسسوار (Accessory Details)
-                      </h2>
-                      <span className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full font-bold">
-                        Accessories
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {/* Accessory Type */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          نوع الإكسسوار (Accessory Type):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.accessoryType || ""}
-                          onChange={(e) => handleChange("accessoryType", e.target.value)}
-                          placeholder="حقيبة حماية / قاعدة شحن / حامي شاشة / بطاقة ذاكرة"
-                        />
-                      </div>
-
-                      {/* Compatible Devices */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الأجهزة المتوافقة (Compatible Devices):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.compatibleDevices || ""}
-                          onChange={(e) => handleChange("compatibleDevices", e.target.value)}
-                          placeholder="Nintendo Switch OLED / Switch V2 / Switch Lite / Switch 2"
-                        />
-                      </div>
-
-                      {/* Brand / Manufacturer */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الشركة المصنعة / الماركة (Brand):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.brand || ""}
-                          onChange={(e) => handleChange("brand", e.target.value)}
-                          placeholder="Nintendo Official / 8BitDo / HORI / PowerA / SanDisk"
-                        />
-                      </div>
-
-                      {/* Material & Protection */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          مادة الصنع ومستوى الحماية (Material & Build):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.material || ""}
-                          onChange={(e) => handleChange("material", e.target.value)}
-                          placeholder="Hard EVA Shockproof Shell / 9H Tempered Glass"
-                        />
-                      </div>
-
-                      {/* Available Colors */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الألوان المتوفرة (Available Colors):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.availableColors || ""}
-                          onChange={(e) => handleChange("availableColors", e.target.value)}
-                          placeholder="Black, White, Neon Blue/Red, Clear Transparent"
-                        />
-                      </div>
-
-                      {/* Key Features */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          المزايا البارزة (Key Highlights):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.keyFeatures || ""}
-                          onChange={(e) => handleChange("keyFeatures", e.target.value)}
-                          placeholder="مقاوم للصدمات والماء، يتسع لـ 10 أشرطة، سرعة قراءة 150MB/s"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Accessory Media */}
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-                      <ImageIcon className="w-4 h-4 text-emerald-500" />
-                      صور الإكسسوار (Accessory Media)
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="accessory-main"
-                        label="الصورة الأساسية للإكسسوار (Main Product Image)"
-                        value={formData.coverImage || ""}
-                        onChange={(url) => handleChange("coverImage", url)}
-                        aspect="square"
-                        folder="accessories"
-                        helperText="الصورة الأساسية للإكسسوار في العرض والبطاقة."
-                      />
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="accessory-fitted"
-                        label="صورة الزوايا أو أثناء الاستخدام (Fitted / In-Use Image)"
-                        value={formData.cartridgeImage || ""}
-                        onChange={(url) => handleChange("cartridgeImage", url)}
-                        aspect="square"
-                        folder="accessories"
-                        helperText="صورة للإكسسوار بزاوية أخرى أو وهو مستخدم."
-                      />
-                    </div>
-                  </div>
-                </m.div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 5. GIFT CARDS & DIGITAL CODE SECTION */}
-              {/* ========================================================================= */}
-              {categoryType === "gift_card" && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-6"
-                >
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                        <CreditCard className="w-4 h-4 text-amber-500" />
-                        مواصفات بطاقة التعبئة والاشتراك (Gift Card & eShop Details)
-                      </h2>
-                      <span className="text-xs bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 rounded-full font-bold">
-                        Gift Cards & Top-up
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {/* Denomination / Value */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          قيمة الرصيد / البطاقة (Card Value / Denomination):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background font-bold"
-                          value={formData.cardValue || ""}
-                          onChange={(e) => handleChange("cardValue", e.target.value)}
-                          placeholder="$10 / $20 / $50 / 12 Months NSO"
-                        />
-                      </div>
-
-                      {/* Region */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          ريجون المتجر (Store Region):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.region || "US"}
-                          onChange={(e) => handleChange("region", e.target.value)}
-                        >
-                          <option value="US">🇺🇸 المتجر الأمريكي (US eShop)</option>
-                          <option value="UK">🇬🇧 المتجر البريطاني (UK eShop)</option>
-                          <option value="JP">🇯🇵 المتجر الياباني (JP eShop)</option>
-                          <option value="EU">🇪🇺 المتجر الأوروبي (EU eShop)</option>
-                          <option value="Global">🌐 عالمي (Global / Multi-region)</option>
-                        </select>
-                      </div>
-
-                      {/* Card Type */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          نوع الخدمة (Card Type):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.cardType || "eshop"}
-                          onChange={(e) => handleChange("cardType", e.target.value)}
-                        >
-                          <option value="eshop">رصيد محفظة eShop Balance</option>
-                          <option value="nso_individual">
-                            اشتراك Nintendo Switch Online (فردي)
-                          </option>
-                          <option value="nso_family">اشتراك Nintendo Switch Online (عائلي)</option>
-                          <option value="nso_expansion">حزمة التوسعة Expansion Pack</option>
-                        </select>
-                      </div>
-
-                      {/* Delivery Method */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          طريقة التسليم (Delivery Method):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.deliveryMethod || "instant_code"}
-                          onChange={(e) => handleChange("deliveryMethod", e.target.value)}
-                        >
-                          <option value="instant_code">كود رقمي فوري (Instant Digital Code)</option>
-                          <option value="direct_recharge">شحن مباشر في الحساب</option>
-                        </select>
-                      </div>
-
-                      {/* Validity */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الصلاحية (Validity & Expiry):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.validity || "no_expiry"}
-                          onChange={(e) => handleChange("validity", e.target.value)}
-                          placeholder="لا تنتهي الصلاحية (No Expiration Date)"
-                        />
-                      </div>
-
-                      {/* How to Redeem Steps */}
-                      <div className="sm:col-span-3">
-                        <label className="block text-xs font-bold text-foreground mb-2">
-                          خطوات التفعيل والشحن للمستخدم (How to Redeem Instructions):
-                        </label>
-                        <StepsEditor
-                          steps={redemptionSteps}
-                          onChange={setRedemptionSteps}
-                          placeholder="مثال: افتح متجر Nintendo eShop"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Gift Card Media */}
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-                      <ImageIcon className="w-4 h-4 text-amber-500" />
-                      صورة كرت التعبئة والبانر (Gift Card Artwork)
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="giftcard-main"
-                        label="صورة بطاقة الشحن (Card Artwork)"
-                        value={
-                          formData.coverImage || formData.cardArtwork || formData.mainImage || ""
-                        }
-                        /*
-                    Both names, because this one control owns both roles.
-
-                    A card's artwork is its detail cover *and* its hero image,
-                    and the two systems that render it read different keys:
-                    `nintendoImages` resolves `detail-cover` from `coverImage`,
-                    while `productGalleryImages` — which builds the product
-                    page's gallery — leads with `mainImage` and never looks at
-                    `coverImage` at all.
-
-                    This wrote `coverImage` only. So replacing a card's picture
-                    changed the record and left the page showing whatever
-                    `mainImage` held from the original import: the upload
-                    worked, the screen did not, and there was nothing in the
-                    admin that could reach the stale field.
-
-                    Writing both keeps one control honest about the two keys it
-                    reads. The alternative — teaching the gallery to lead with
-                    `coverImage` — moves the lead image on some thirty games
-                    that have a cover and no `mainImage`, which is a change
-                    nobody asked for.
-                  */
-                        onChange={(url) => {
-                          handleChange("coverImage", url);
-                          handleChange("mainImage", url);
-                        }}
-                        aspect="square"
-                        folder="giftcards"
-                        helperText="صورة بطاقة التعبئة والقيمة المالية."
-                      />
-                      {/*
-                  A wide region banner, which is not a front box cover — it used
-                  to be written into `cartridgeImage` and so appeared wherever a
-                  cover was expected. It has its own key now; the read still
-                  falls back to the old column so existing gift cards keep
-                  rendering.
-                */}
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="giftcard-banner"
-                        label="بانر الريجون التوضيحي (Region Banner)"
-                        value={
-                          formData.regionBanner ||
-                          formData.bannerImage ||
-                          formData.cartridgeImage ||
-                          ""
-                        }
-                        onChange={(url) => handleChange("regionBanner", url)}
-                        aspect="banner"
-                        folder="giftcards"
-                        helperText="شعار الدولة أو الريجون التابع للبطاقة."
-                      />
-                    </div>
-                  </div>
-                </m.div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 6. USED & PRE-OWNED SECTION */}
-              {/* ========================================================================= */}
-              {categoryType === "used" && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-6"
-                >
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                        <RefreshCw className="w-4 h-4 text-cyan-500" />
-                        تفاصيل وحالة القطعة المستخدمة (Used & Pre-owned Details)
-                      </h2>
-                      <span className="text-xs bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 px-2.5 py-0.5 rounded-full font-bold">
-                        Used & Pre-owned
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {/* Item Type */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          نوع القطعة المستخدمة (Item Type):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.usedType || "cartridge"}
-                          onChange={(e) => handleChange("usedType", e.target.value)}
-                        >
-                          <option value="cartridge">شريط لعبة مستعمل (Used Game Cartridge)</option>
-                          <option value="console">جهاز سويتش مستعمل (Used Console)</option>
-                          <option value="controller">
-                            يد تحكم جوي كون / برو مستعملة (Used Controller)
-                          </option>
-                          <option value="dock_accessory">
-                            دوك أو ملحق مستعمل (Used Accessory / Dock)
-                          </option>
-                        </select>
-                      </div>
-
-                      {/* Condition Grade */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          درجة النظافة والحالة (Condition Grade):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background font-semibold"
-                          value={formData.conditionGrade || "like_new"}
-                          onChange={(e) => handleChange("conditionGrade", e.target.value)}
-                        >
-                          <option value="like_new">
-                            10/10 كالجديد تماماً بدون أي خدش (Like New)
-                          </option>
-                          <option value="excellent">
-                            9/10 ممتاز مع استخدام طفيف جداً (Excellent)
-                          </option>
-                          <option value="very_good">
-                            8/10 جيد جداً يعمل بكفاءة 100% (Very Good)
-                          </option>
-                          <option value="acceptable">
-                            7/10 مقبول مع آثار استخدام واضحة (Acceptable)
-                          </option>
-                        </select>
-                      </div>
-
-                      {/* Packaging & Box */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          حالة العلبة والملحقات (Box & Packaging):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.packaging || "cib"}
-                          onChange={(e) => handleChange("packaging", e.target.value)}
-                        >
-                          <option value="cib">
-                            كامل مع العلبة والغلاف الأصلي (Complete In Box)
-                          </option>
-                          <option value="cartridge_only">
-                            الشريط فقط بدون علبة (Cartridge Only)
-                          </option>
-                          <option value="generic_case">علبة حماية بديلة</option>
-                        </select>
-                      </div>
-
-                      {/* Testing & Guarantee */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الفحص والضمان (Testing & Guarantee):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.guaranteeStatus || ""}
-                          onChange={(e) => handleChange("guaranteeStatus", e.target.value)}
-                          placeholder="تم الفحص والاختبار 100% مع ضمان استبدال 30 يوم"
-                        />
-                      </div>
-
-                      {/* Inspection Notes */}
-                      <div className="sm:col-span-2">
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          ملاحظات الفحص الفيزيائي (Physical Inspection Notes):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.conditionNotes || ""}
-                          onChange={(e) => handleChange("conditionNotes", e.target.value)}
-                          placeholder="تم تنظيف ونفخ منافذ التوصيل، اختبار البطارية ومفاتيح التحكم، لا يوجد انجراف للأنالوج"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Used Item Real Photos */}
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-                      <ImageIcon className="w-4 h-4 text-cyan-500" />
-                      الصور الحقيقية للقطعة المستخدمة (Real Product Photos)
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="used-front"
-                        label="صورة حقيقية للشريط أو الجهاز من الأمام (Real Front Photo)"
-                        value={formData.coverImage || ""}
-                        onChange={(url) => handleChange("coverImage", url)}
-                        aspect="square"
-                        folder="used"
-                        helperText="صورة حقيقية تبرز النظافة والواجهة الأمامية للقطعة."
-                      />
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="used-back"
-                        label="صورة حقيقية للعلبة أو الخلف (Real Back / Box Photo)"
-                        value={formData.cartridgeImage || ""}
-                        onChange={(url) => handleChange("cartridgeImage", url)}
-                        aspect="square"
-                        folder="used"
-                        helperText="صورة العلبة أو ظهر الشريط أو السيريال."
-                      />
-                    </div>
-                  </div>
-                </m.div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 7. ACCOUNT BUNDLES SECTION */}
-              {/* ========================================================================= */}
-              {categoryType === "bundle" && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-6"
-                >
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-rose-500" />
-                        مواصفات حزمة وبندل الحسابات (Bundle Details)
-                      </h2>
-                      <span className="text-xs bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2.5 py-0.5 rounded-full font-bold">
-                        Account Bundles
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {/* Account Access Type */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          نوع الحساب (Account Access Type):
-                        </label>
-                        <select
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background font-semibold"
-                          value={formData.accountType || "primary"}
-                          onChange={(e) => handleChange("accountType", e.target.value)}
-                        >
-                          <option value="primary">حساب رئيسي (Primary Account - Full Play)</option>
-                          <option value="secondary">حساب فرعي (Secondary Account)</option>
-                          <option value="offline">حساب أوفلاين (Offline Account)</option>
-                          <option value="full_access">وصول كامل مع الإيميل (Full Access)</option>
-                        </select>
-                      </div>
-
-                      {/* Savings Badge */}
-                      <div>
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          بادج التوفير الترويجي (Savings Badge):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background font-bold text-rose-500"
-                          value={formData.badge || ""}
-                          onChange={(e) => handleChange("badge", e.target.value)}
-                          placeholder="وفر 40% / أفضل قيمة"
-                        />
-                      </div>
-
-                      {/* Included Games Summary */}
-                      <div className="sm:col-span-3">
-                        <label className="block text-xs font-bold text-foreground mb-1">
-                          الألعاب المشمولة في الحزمة (Included Games Summary):
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-border focus:border-foreground rounded-lg px-3 py-2 text-sm outline-none bg-background"
-                          value={formData.bundleGamesSummary || ""}
-                          onChange={(e) => handleChange("bundleGamesSummary", e.target.value)}
-                          placeholder="Mario Odyssey + Zelda Breath of the Wild + Mario Kart 8 Deluxe"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bundle Media */}
-                  <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-                      <ImageIcon className="w-4 h-4 text-rose-500" />
-                      صور وبانر البندل (Bundle Media)
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="bundle-main"
-                        label="بانر البندل الرئيسي (Main Bundle Poster)"
-                        value={formData.coverImage || ""}
-                        onChange={(url) => handleChange("coverImage", url)}
-                        aspect="banner"
-                        folder="bundles"
-                        helperText="بانر عريض يوضح بوستر الحزمة وتشكيلة الألعاب."
-                      />
-                      <ImageUploadField
-                        productId={formData.id}
-                        imageType="bundle-thumb"
-                        label="صورة الغلاف المصغر (Bundle Thumbnail)"
-                        value={formData.cartridgeImage || ""}
-                        onChange={(url) => handleChange("cartridgeImage", url)}
-                        aspect="square"
-                        folder="bundles"
-                        helperText="صورة المربع أو الغلاف المصغر للأيقونة."
-                      />
-                    </div>
-                  </div>
-                </m.div>
-              )}
-            </div>
-          )}
+          </TabPanel>
 
           {/* ══ السعر والخيارات ════════════════════════════════════════ */}
-          <div hidden={currentTab !== "pricing"} className="space-y-4">
-            <Section
+          <TabPanel idPrefix={idPrefix} id="pricing" active={currentTab === "pricing"}>
+            <Panel
               title="السعر"
-              icon={DollarSign}
               actions={
-                <span className="text-[11px] text-muted-foreground" dir="ltr">
+                <span className="text-[12.5px] text-muted-foreground" dir="ltr">
                   1 USD = {usdIqdRate.toLocaleString("en-US")} IQD
                 </span>
               }
             >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="space-y-4">
                 <Field
                   label="سعر البيع"
                   required
+                  error={
+                    price > 0 && cost > 0 && profit <= 0
+                      ? "لا يغطي التكلفة — لن يُقبل نشر المنتج بهذا السعر."
+                      : undefined
+                  }
                   hint={price > 0 ? `≈ $${convertFromIQD(price, "USD").toFixed(2)}` : undefined}
                 >
                   <MoneyInput
-                    emphasis="sale"
                     value={formData.price}
                     onChange={(v) => handleChange("price", v)}
-                    placeholder="25000"
+                    placeholder="25,000"
                   />
                 </Field>
-                <Field label="السعر قبل الخصم" hint="يظهر مشطوباً إذا كان أعلى من سعر البيع.">
-                  <MoneyInput
-                    emphasis="muted"
-                    value={formData.originalPrice}
-                    onChange={(v) => handleChange("originalPrice", v)}
-                    placeholder="—"
-                  />
-                </Field>
-                <Field label="التكلفة" hint="لا يراها الزبون.">
-                  <MoneyInput
-                    value={formData.cost}
-                    onChange={(v) => handleChange("cost", v)}
-                    placeholder="—"
-                  />
-                </Field>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field
+                    label="قبل الخصم"
+                    hint={
+                      originalPrice > 0 && originalPrice <= price ? (
+                        <span className="font-semibold text-[var(--adm-warning-ink)]">
+                          ليس أعلى من سعر البيع، فلن يظهر مشطوباً.
+                        </span>
+                      ) : (
+                        "يظهر مشطوباً إن كان أعلى."
+                      )
+                    }
+                  >
+                    <MoneyInput
+                      value={formData.originalPrice}
+                      onChange={(v) => handleChange("originalPrice", v)}
+                      placeholder="—"
+                    />
+                  </Field>
+                  <Field label="التكلفة" hint="لا يراها الزبون.">
+                    <MoneyInput
+                      value={formData.cost}
+                      onChange={(v) => handleChange("cost", v)}
+                      placeholder="—"
+                    />
+                  </Field>
+                </div>
+                <Facts
+                  items={[
+                    {
+                      label: "الربح",
+                      value: price > 0 && cost > 0 ? fmtIqd(profit) : "—",
+                      tone: price > 0 && cost > 0 ? (profit > 0 ? "good" : "bad") : undefined,
+                    },
+                    {
+                      label: "الهامش",
+                      value: price > 0 && cost > 0 ? `${Math.round((profit / price) * 100)}%` : "—",
+                    },
+                    { label: "الخصم الظاهر", value: discountPct > 0 ? `${discountPct}%` : "لا يوجد" },
+                  ]}
+                />
               </div>
+            </Panel>
 
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                <PriceFact
-                  label="الربح"
-                  value={price > 0 && cost > 0 ? fmtIqd(profit) : "—"}
-                  tone={price > 0 && cost > 0 ? (profit > 0 ? "good" : "bad") : undefined}
-                />
-                <PriceFact
-                  label="هامش الربح"
-                  value={price > 0 && cost > 0 ? `${Math.round((profit / price) * 100)}%` : "—"}
-                />
-                <PriceFact
-                  label="الخصم الظاهر"
-                  value={discountPct > 0 ? `${discountPct}%` : "لا يوجد"}
-                />
-              </div>
-              {price > 0 && cost > 0 && profit <= 0 ? (
-                <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-red-500/10 px-3 py-2 text-xs font-bold text-red-600 dark:text-red-400">
-                  <AlertTriangle className="h-4 w-4 shrink-0" />
-                  سعر البيع لا يغطي التكلفة — لن يُقبل نشر المنتج بهذا السعر.
-                </p>
-              ) : null}
-              {originalPrice > 0 && originalPrice <= price ? (
-                <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-700 dark:text-amber-400">
-                  <Info className="h-4 w-4 shrink-0" />
-                  السعر قبل الخصم ليس أعلى من سعر البيع، فلن يظهر مشطوباً.
-                </p>
-              ) : null}
-            </Section>
-
-            <Section title="المخزون" icon={Package}>
-              <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
-                <Toggle
-                  checked={formData.isInfiniteStock === true}
-                  onChange={(v) => handleChange("isInfiniteStock", v)}
-                  label="مخزون غير محدود"
-                  description="للحسابات الرقمية التي لا تنفد."
-                />
+            <Panel title="المخزون">
+              <div className="space-y-4">
+                <Field label="مخزون غير محدود" inline hint="للحسابات الرقمية التي لا تنفد.">
+                  <Switch
+                    checked={formData.isInfiniteStock === true}
+                    onChange={(v) => handleChange("isInfiniteStock", v)}
+                  />
+                </Field>
                 <Field label="الكمية المتوفرة">
-                  <input
+                  <TextInput
                     type="number"
                     min={0}
+                    inputMode="numeric"
                     dir="ltr"
                     disabled={formData.isInfiniteStock}
-                    className={cn(inputCls, "text-end font-bold tabular-nums")}
+                    className="block max-w-[12rem] font-bold tabular-nums"
                     value={
                       formData.isInfiniteStock
                         ? ""
@@ -2584,7 +1265,7 @@ export default function AdminProductEditor({
                   />
                 </Field>
               </div>
-            </Section>
+            </Panel>
 
             {/* Options & Variants: how a customer chooses (offline/online account, colour…). */}
             <ProductOptionsEditor
@@ -2601,63 +1282,871 @@ export default function AdminProductEditor({
               product={formData}
               onChange={(value) => handleChange("occasionDeal", value)}
             />
-          </div>
+          </TabPanel>
+
+          {/* ══ الصور ══════════════════════════════════════════════════ */}
+          {hasMediaTab ? (
+            <TabPanel idPrefix={idPrefix} id="media" active={currentTab === "media"}>
+              {isGameCategory ? (
+                <>
+                  <Panel
+                    title="صور اللعبة"
+                    description="ارفع من جهازك أو الصق رابطاً — تُنسخ الصورة إلى تخزين المتجر تلقائياً."
+                  >
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                      {/*
+                        The canonical front cover (`cartridgeImage`): a clean
+                        rectangular front box cover. Every Nintendo surface reads it
+                        through `resolveNintendoImage` — see src/lib/nintendoImages.ts.
+                      */}
+                      <ImageUploadField
+                        productId={formData.id}
+                        imageType="front"
+                        label="غلاف العلبة (الصورة الأساسية)"
+                        value={formData.cartridgeImage || ""}
+                        onChange={(url) => handleChange("cartridgeImage", url)}
+                        aspect="cartridge"
+                        folder="cartridges"
+                        helperText="علبة أمامية عمودية. تظهر في الرئيسية والسلة وصفحة اللعبة. تُقصّ الهوامش البيضاء تلقائياً."
+                      />
+                      {/* Square artwork for compact cards only — never a cover substitute. */}
+                      <ImageUploadField
+                        productId={formData.id}
+                        imageType="square"
+                        label="صورة مربعة للبطاقات"
+                        value={formData.nintendoCardImage || ""}
+                        onChange={(url) => handleChange("nintendoCardImage", url)}
+                        aspect="square"
+                        folder="cards"
+                        warnIfNotSquare
+                        helperText="تُستخدم في بطاقات الألعاب المربعة فقط."
+                      />
+                      <ImageUploadField
+                        productId={formData.id}
+                        imageType="cover"
+                        label="صورة صفحة التفاصيل"
+                        value={formData.coverImage || ""}
+                        onChange={(url) => handleChange("coverImage", url)}
+                        aspect="square"
+                        folder="covers"
+                        helperText="الغلاف الذي يظهر أعلى صفحة اللعبة."
+                      />
+                      {/*
+                        The full printable case wrap — Back + Spine + Front in one
+                        image — for the 3D sleeve. Stored whole, never cropped.
+                        See src/lib/coverTexture.ts.
+                      */}
+                      <ImageUploadField
+                        productId={formData.id}
+                        imageType="3d-texture"
+                        label="غلاف كامل للمجسم ثلاثي الأبعاد"
+                        value={formData.coverHiResImage || ""}
+                        onChange={(url) => {
+                          setCoverTextureError(null);
+                          handleChange("coverHiResImage", url);
+                        }}
+                        aspect="cartridge"
+                        folder="cartridges"
+                        helperText={`اختيارية. ${COVER_TEXTURE_HELPER}`}
+                        error={coverTextureError ? COVER_TEXTURE_FETCH_FAILED : undefined}
+                        errorDetail={coverTextureError?.url}
+                      />
+                    </div>
+                  </Panel>
+
+                  <Panel
+                    title="البنرات"
+                    description="صور عريضة أعلى صفحة اللعبة وفي المعرض."
+                    actions={
+                      <Button variant="secondary" size="sm" icon={Plus} onClick={addBannerImage}>
+                        إضافة بنر
+                      </Button>
+                    }
+                  >
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                      {(formData.bannerImages || [""]).map((banner: string, idx: number) => (
+                        <div key={idx} className="min-w-0">
+                          <ImageUploadField
+                            productId={formData.id}
+                            imageType={"banner-" + idx}
+                            label={`بنر ${idx + 1}`}
+                            value={banner}
+                            onChange={(url) => handleBannerImageChange(idx, url)}
+                            aspect="banner"
+                            folder="banners"
+                            headerAction={
+                              formData.bannerImages.length > 1 ? (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  icon={Trash2}
+                                  onClick={() => removeBannerImage(idx)}
+                                  className="text-[var(--adm-danger-ink)]"
+                                >
+                                  حذف الخانة
+                                </Button>
+                              ) : undefined
+                            }
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </Panel>
+                </>
+              ) : (
+                <Panel
+                  title="الصور"
+                  description="ارفع من جهازك أو الصق رابطاً — تُنسخ الصورة إلى تخزين المتجر تلقائياً."
+                >
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    {categoryType === "amiibo" && (
+                      <>
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="amiibo-main"
+                          label="صورة المجسم الأساسية"
+                          value={formData.coverImage || ""}
+                          onChange={(url) => handleChange("coverImage", url)}
+                          aspect="square"
+                          folder="amiibo"
+                          helperText="صورة المجسم بدقة عالية."
+                        />
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="amiibo-box"
+                          label="صورة العلبة أو المكافأة داخل اللعبة"
+                          value={formData.cartridgeImage || ""}
+                          onChange={(url) => handleChange("cartridgeImage", url)}
+                          aspect="square"
+                          folder="amiibo"
+                          helperText="كرتون المجسم أو معاينة المكافأة."
+                        />
+                      </>
+                    )}
+                    {categoryType === "accessory" && (
+                      <>
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="accessory-main"
+                          label="الصورة الأساسية"
+                          value={formData.coverImage || ""}
+                          onChange={(url) => handleChange("coverImage", url)}
+                          aspect="square"
+                          folder="accessories"
+                          helperText="تظهر في البطاقة وأعلى صفحة المنتج."
+                        />
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="accessory-fitted"
+                          label="صورة من زاوية أخرى أو أثناء الاستخدام"
+                          value={formData.cartridgeImage || ""}
+                          onChange={(url) => handleChange("cartridgeImage", url)}
+                          aspect="square"
+                          folder="accessories"
+                          helperText="الإكسسوار مركّباً أو من زاوية ثانية."
+                        />
+                      </>
+                    )}
+                    {categoryType === "gift_card" && (
+                      <>
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="giftcard-main"
+                          label="صورة البطاقة"
+                          value={
+                            formData.coverImage || formData.cardArtwork || formData.mainImage || ""
+                          }
+                          /*
+                            Both names, because this one control owns both roles.
+
+                            A card's artwork is its detail cover *and* its hero image,
+                            and the two systems that render it read different keys:
+                            `nintendoImages` resolves `detail-cover` from `coverImage`,
+                            while `productGalleryImages` — which builds the product
+                            page's gallery — leads with `mainImage` and never looks at
+                            `coverImage` at all.
+
+                            Writing both keeps one control honest about the two keys it
+                            reads. The alternative — teaching the gallery to lead with
+                            `coverImage` — moves the lead image on some thirty games
+                            that have a cover and no `mainImage`, which is a change
+                            nobody asked for.
+                          */
+                          onChange={(url) => {
+                            handleChange("coverImage", url);
+                            handleChange("mainImage", url);
+                          }}
+                          aspect="square"
+                          folder="giftcards"
+                          helperText="صورة البطاقة وقيمتها."
+                        />
+                        {/*
+                          A wide region banner, which is not a front box cover — it used
+                          to be written into `cartridgeImage` and so appeared wherever a
+                          cover was expected. It has its own key now; the read still
+                          falls back to the old column so existing gift cards keep
+                          rendering.
+                        */}
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="giftcard-banner"
+                          label="بنر الريجون"
+                          value={
+                            formData.regionBanner ||
+                            formData.bannerImage ||
+                            formData.cartridgeImage ||
+                            ""
+                          }
+                          onChange={(url) => handleChange("regionBanner", url)}
+                          aspect="banner"
+                          folder="giftcards"
+                          helperText="علم الدولة أو الريجون الذي تعمل فيه البطاقة."
+                        />
+                      </>
+                    )}
+                    {categoryType === "used" && (
+                      <>
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="used-front"
+                          label="صورة حقيقية من الأمام"
+                          value={formData.coverImage || ""}
+                          onChange={(url) => handleChange("coverImage", url)}
+                          aspect="square"
+                          folder="used"
+                          helperText="صورة حقيقية تبيّن نظافة القطعة وواجهتها."
+                        />
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="used-back"
+                          label="صورة حقيقية للعلبة أو الخلف"
+                          value={formData.cartridgeImage || ""}
+                          onChange={(url) => handleChange("cartridgeImage", url)}
+                          aspect="square"
+                          folder="used"
+                          helperText="العلبة أو ظهر الشريط أو السيريال."
+                        />
+                      </>
+                    )}
+                    {categoryType === "bundle" && (
+                      <>
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="bundle-main"
+                          label="بنر البندل الرئيسي"
+                          value={formData.coverImage || ""}
+                          onChange={(url) => handleChange("coverImage", url)}
+                          aspect="banner"
+                          folder="bundles"
+                          helperText="بنر عريض يعرض الحزمة وألعابها."
+                        />
+                        <ImageUploadField
+                          productId={formData.id}
+                          imageType="bundle-thumb"
+                          label="الصورة المصغرة"
+                          value={formData.cartridgeImage || ""}
+                          onChange={(url) => handleChange("cartridgeImage", url)}
+                          aspect="square"
+                          folder="bundles"
+                          helperText="الصورة المربعة في البطاقات."
+                        />
+                      </>
+                    )}
+                  </div>
+                </Panel>
+              )}
+            </TabPanel>
+          ) : null}
+
+          {/* ══ صفحة اللعبة / التفاصيل ═════════════════════════════════ */}
+          <TabPanel idPrefix={idPrefix} id="details" active={currentTab === "details"}>
+            {isGameCategory ? (
+              <>
+                <Panel title="معلومات اللعبة">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                      <Field label="تاريخ الإصدار" hint="يُرتَّب «الأحدث» حسبه.">
+                        <TextInput
+                          type="date"
+                          dir="ltr"
+                          value={formData.releaseDate || ""}
+                          onChange={(e) => handleChange("releaseDate", e.target.value)}
+                        />
+                      </Field>
+                      <Field label="التصنيف العمري">
+                        <SelectInput
+                          value={formData.ageRating || ""}
+                          onChange={(e) => handleChange("ageRating", e.target.value)}
+                        >
+                          <option value="">غير محدد</option>
+                          {AGE_RATINGS.map((r) => (
+                            <option key={r} value={r}>
+                              {r}
+                            </option>
+                          ))}
+                          {formData.ageRating && !AGE_RATINGS.includes(formData.ageRating) ? (
+                            <option value={formData.ageRating}>{formData.ageRating}</option>
+                          ) : null}
+                        </SelectInput>
+                      </Field>
+                      <Field label="تقييم Metacritic" hint="من 0 إلى 100.">
+                        <TextInput
+                          type="number"
+                          min="0"
+                          max="100"
+                          inputMode="numeric"
+                          dir="ltr"
+                          value={formData.metacriticRating || ""}
+                          onChange={(e) => handleChange("metacriticRating", e.target.value)}
+                          placeholder="—"
+                        />
+                      </Field>
+                      <Field label="حجم اللعبة">
+                        <TextInput
+                          dir="ltr"
+                          value={formData.size || ""}
+                          onChange={(e) => handleChange("size", e.target.value)}
+                          placeholder="18.2 GB"
+                        />
+                      </Field>
+                      <Field label="عدد اللاعبين">
+                        <TextInput
+                          dir="auto"
+                          value={formData.numberOfPlayers || ""}
+                          onChange={(e) => handleChange("numberOfPlayers", e.target.value)}
+                          placeholder="1-4"
+                        />
+                      </Field>
+                      <Field label="فيديو التريلر (يوتيوب)">
+                        <TextInput
+                          type="url"
+                          dir="ltr"
+                          value={formData.youtubeTrailer || ""}
+                          onChange={(e) => handleChange("youtubeTrailer", e.target.value)}
+                          placeholder="https://www.youtube.com/watch?v=…"
+                        />
+                      </Field>
+                      <Field label="اللغات المدعومة" className="sm:col-span-2 xl:col-span-3">
+                        <TextInput
+                          dir="ltr"
+                          value={formData.supportedLanguages || ""}
+                          onChange={(e) => handleChange("supportedLanguages", e.target.value)}
+                          placeholder="English, Japanese, French, …"
+                        />
+                      </Field>
+                    </div>
+
+                    <fieldset>
+                      <legend className="text-[14px] font-bold text-foreground">نوع اللعبة</legend>
+                      <p className="mt-0.5 text-[12.5px] text-muted-foreground">اختر واحداً أو أكثر.</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {[
+                          ...GAME_GENRES,
+                          ...(formData.genres || []).filter(
+                            (g: string) => !GAME_GENRES.includes(g),
+                          ),
+                        ].map((genre: string) => (
+                          <Chip
+                            key={genre}
+                            pressed={(formData.genres || []).includes(genre)}
+                            onClick={() => toggleGenre(genre)}
+                          >
+                            {genre}
+                          </Chip>
+                        ))}
+                      </div>
+                    </fieldset>
+                  </div>
+                </Panel>
+
+                <HubFields
+                  formData={formData}
+                  onChange={handleChange}
+                  omitKeys={["ageRating", "metacriticRating"]}
+                  omitGroups={["prices"]}
+                />
+              </>
+            ) : (
+              <>
+                {categoryType === "amiibo" && (
+                  <Panel title="بيانات المجسم">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                      <Field label="اسم الشخصية">
+                        <TextInput
+                          dir="auto"
+                          value={formData.characterName || ""}
+                          onChange={(e) => handleChange("characterName", e.target.value)}
+                          placeholder="Link / Mario / Zelda / Samus"
+                        />
+                      </Field>
+                      <Field label="السلسلة">
+                        <TextInput
+                          dir="auto"
+                          value={formData.amiiboSeries || ""}
+                          onChange={(e) => handleChange("amiiboSeries", e.target.value)}
+                          placeholder="Super Smash Bros. / The Legend of Zelda"
+                        />
+                      </Field>
+                      <Field label="نوع المنتج">
+                        <SelectInput
+                          value={formData.figureType || "figure"}
+                          onChange={(e) => handleChange("figureType", e.target.value)}
+                        >
+                          <option value="figure">مجسم (Figure)</option>
+                          <option value="card">بطاقة amiibo</option>
+                          <option value="yarn">مجسم صوفي (Yarn)</option>
+                          <option value="band">سوار (Power-Up Band)</option>
+                        </SelectInput>
+                      </Field>
+                      <Field label="حالة التغليف">
+                        <SelectInput
+                          value={formData.boxCondition || "mib"}
+                          onChange={(e) => handleChange("boxCondition", e.target.value)}
+                        >
+                          <option value="mib">جديد بالكرتون (MIB)</option>
+                          <option value="loose">مفتوح بلا كرتون (Loose)</option>
+                        </SelectInput>
+                      </Field>
+                      <Field label="موجة الإصدار">
+                        <TextInput
+                          dir="auto"
+                          value={formData.releaseWave || ""}
+                          onChange={(e) => handleChange("releaseWave", e.target.value)}
+                          placeholder="Wave 1 / 2024 Restock"
+                        />
+                      </Field>
+                      <Field label="الندرة">
+                        <SelectInput
+                          value={formData.rarity || "standard"}
+                          onChange={(e) => handleChange("rarity", e.target.value)}
+                        >
+                          <option value="standard">عادي</option>
+                          <option value="rare">نادر</option>
+                          <option value="limited">إصدار محدود</option>
+                        </SelectInput>
+                      </Field>
+                      <Field label="المكافآت داخل الألعاب" className="sm:col-span-2">
+                        <TextInput
+                          dir="auto"
+                          value={formData.inGameUnlock || ""}
+                          onChange={(e) => handleChange("inGameUnlock", e.target.value)}
+                          placeholder="ملابس وأسلحة حصرية، شخصية تدريب…"
+                        />
+                      </Field>
+                      <Field label="الألعاب المتوافقة">
+                        <TextInput
+                          dir="auto"
+                          value={formData.compatibleGames || ""}
+                          onChange={(e) => handleChange("compatibleGames", e.target.value)}
+                          placeholder="Smash Ultimate, Mario Kart 8"
+                        />
+                      </Field>
+                    </div>
+                  </Panel>
+                )}
+
+                {categoryType === "accessory" && (
+                  <Panel title="مواصفات الإكسسوار">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                      <Field label="نوع الإكسسوار">
+                        <TextInput
+                          dir="auto"
+                          value={formData.accessoryType || ""}
+                          onChange={(e) => handleChange("accessoryType", e.target.value)}
+                          placeholder="حقيبة حماية / قاعدة شحن / بطاقة ذاكرة"
+                        />
+                      </Field>
+                      <Field label="الأجهزة المتوافقة">
+                        <TextInput
+                          dir="auto"
+                          value={formData.compatibleDevices || ""}
+                          onChange={(e) => handleChange("compatibleDevices", e.target.value)}
+                          placeholder="Switch OLED / Switch Lite / Switch 2"
+                        />
+                      </Field>
+                      <Field label="الماركة">
+                        <TextInput
+                          dir="auto"
+                          value={formData.brand || ""}
+                          onChange={(e) => handleChange("brand", e.target.value)}
+                          placeholder="Nintendo Official / 8BitDo / HORI"
+                        />
+                      </Field>
+                      <Field label="مادة الصنع">
+                        <TextInput
+                          dir="auto"
+                          value={formData.material || ""}
+                          onChange={(e) => handleChange("material", e.target.value)}
+                          placeholder="EVA Shell / 9H Tempered Glass"
+                        />
+                      </Field>
+                      <Field label="الألوان المتوفرة">
+                        <TextInput
+                          dir="auto"
+                          value={formData.availableColors || ""}
+                          onChange={(e) => handleChange("availableColors", e.target.value)}
+                          placeholder="Black, White, Neon"
+                        />
+                      </Field>
+                      <Field label="المزايا البارزة">
+                        <TextInput
+                          dir="auto"
+                          value={formData.keyFeatures || ""}
+                          onChange={(e) => handleChange("keyFeatures", e.target.value)}
+                          placeholder="مقاوم للصدمات، يتسع لـ 10 أشرطة"
+                        />
+                      </Field>
+                    </div>
+                  </Panel>
+                )}
+
+                {categoryType === "gift_card" && (
+                  <Panel title="البطاقة والتفعيل">
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        <Field label="القيمة">
+                          <TextInput
+                            dir="auto"
+                            className="font-bold"
+                            value={formData.cardValue || ""}
+                            onChange={(e) => handleChange("cardValue", e.target.value)}
+                            placeholder="$10 / $20 / 12 Months NSO"
+                          />
+                        </Field>
+                        <Field label="ريجون المتجر">
+                          <SelectInput
+                            value={formData.region || "US"}
+                            onChange={(e) => handleChange("region", e.target.value)}
+                          >
+                            <option value="US">الأمريكي (US)</option>
+                            <option value="UK">البريطاني (UK)</option>
+                            <option value="JP">الياباني (JP)</option>
+                            <option value="EU">الأوروبي (EU)</option>
+                            <option value="Global">عالمي (Global)</option>
+                          </SelectInput>
+                        </Field>
+                        <Field label="نوع الخدمة">
+                          <SelectInput
+                            value={formData.cardType || "eshop"}
+                            onChange={(e) => handleChange("cardType", e.target.value)}
+                          >
+                            <option value="eshop">رصيد eShop</option>
+                            <option value="nso_individual">Switch Online فردي</option>
+                            <option value="nso_family">Switch Online عائلي</option>
+                            <option value="nso_expansion">Expansion Pack</option>
+                          </SelectInput>
+                        </Field>
+                        <Field label="طريقة التسليم">
+                          <SelectInput
+                            value={formData.deliveryMethod || "instant_code"}
+                            onChange={(e) => handleChange("deliveryMethod", e.target.value)}
+                          >
+                            <option value="instant_code">كود رقمي فوري</option>
+                            <option value="direct_recharge">شحن مباشر في الحساب</option>
+                          </SelectInput>
+                        </Field>
+                        <Field label="الصلاحية">
+                          <TextInput
+                            dir="auto"
+                            value={formData.validity || "no_expiry"}
+                            onChange={(e) => handleChange("validity", e.target.value)}
+                            placeholder="لا تنتهي الصلاحية"
+                          />
+                        </Field>
+                      </div>
+                      <fieldset>
+                        <legend className="text-[14px] font-bold text-foreground">
+                          خطوات التفعيل للزبون
+                        </legend>
+                        <div className="mt-2">
+                          <StepsEditor
+                            steps={redemptionSteps}
+                            onChange={setRedemptionSteps}
+                            placeholder="مثال: افتح متجر Nintendo eShop"
+                          />
+                        </div>
+                      </fieldset>
+                    </div>
+                  </Panel>
+                )}
+
+                {categoryType === "used" && (
+                  <Panel title="حالة القطعة">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                      <Field label="نوع القطعة">
+                        <SelectInput
+                          value={formData.usedType || "cartridge"}
+                          onChange={(e) => handleChange("usedType", e.target.value)}
+                        >
+                          <option value="cartridge">شريط لعبة</option>
+                          <option value="console">جهاز سويتش</option>
+                          <option value="controller">يد تحكم</option>
+                          <option value="dock_accessory">دوك أو ملحق</option>
+                        </SelectInput>
+                      </Field>
+                      <Field label="درجة الحالة">
+                        <SelectInput
+                          value={formData.conditionGrade || "like_new"}
+                          onChange={(e) => handleChange("conditionGrade", e.target.value)}
+                        >
+                          <option value="like_new">10/10 كالجديد</option>
+                          <option value="excellent">9/10 ممتاز</option>
+                          <option value="very_good">8/10 جيد جداً</option>
+                          <option value="acceptable">7/10 مقبول</option>
+                        </SelectInput>
+                      </Field>
+                      <Field label="العلبة والملحقات">
+                        <SelectInput
+                          value={formData.packaging || "cib"}
+                          onChange={(e) => handleChange("packaging", e.target.value)}
+                        >
+                          <option value="cib">كامل مع العلبة الأصلية</option>
+                          <option value="cartridge_only">الشريط فقط</option>
+                          <option value="generic_case">علبة بديلة</option>
+                        </SelectInput>
+                      </Field>
+                      <Field label="الفحص والضمان">
+                        <TextInput
+                          dir="auto"
+                          value={formData.guaranteeStatus || ""}
+                          onChange={(e) => handleChange("guaranteeStatus", e.target.value)}
+                          placeholder="مفحوص 100% مع ضمان استبدال 30 يوم"
+                        />
+                      </Field>
+                      <Field label="ملاحظات الفحص" className="sm:col-span-2">
+                        <TextInput
+                          dir="auto"
+                          value={formData.conditionNotes || ""}
+                          onChange={(e) => handleChange("conditionNotes", e.target.value)}
+                          placeholder="منافذ نظيفة، بطارية مفحوصة، لا انجراف في الأنالوج"
+                        />
+                      </Field>
+                    </div>
+                  </Panel>
+                )}
+
+                {categoryType === "bundle" && (
+                  <Panel title="الحزمة">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <Field label="نوع الحساب">
+                        <SelectInput
+                          value={formData.accountType || "primary"}
+                          onChange={(e) => handleChange("accountType", e.target.value)}
+                        >
+                          <option value="primary">حساب رئيسي</option>
+                          <option value="secondary">حساب فرعي</option>
+                          <option value="offline">حساب أوفلاين</option>
+                          <option value="full_access">وصول كامل مع الإيميل</option>
+                        </SelectInput>
+                      </Field>
+                      <Field label="شارة التوفير">
+                        <TextInput
+                          dir="auto"
+                          value={formData.badge || ""}
+                          onChange={(e) => handleChange("badge", e.target.value)}
+                          placeholder="وفر 40% / أفضل قيمة"
+                        />
+                      </Field>
+                      <Field label="الألعاب المشمولة" className="sm:col-span-2">
+                        <TextInput
+                          dir="auto"
+                          value={formData.bundleGamesSummary || ""}
+                          onChange={(e) => handleChange("bundleGamesSummary", e.target.value)}
+                          placeholder="Mario Odyssey + Zelda BOTW + Mario Kart 8"
+                        />
+                      </Field>
+                    </div>
+                  </Panel>
+                )}
+
+                {isHardware ? (
+                  <HardwareAdminEditor value={formData} onChange={setFormData} />
+                ) : activeSchema ? (
+                  /*
+                    Every non-game section gets the full schema as a collapsible
+                    form under the hand-made fields above: the two hundred fields
+                    an import file can carry, grouped by the schema's own headings,
+                    filtered to this product's type, and marked so it is visible
+                    which groups still need work. Hardware has its own editor.
+                  */
+                  <SchemaAdminEditor schema={activeSchema} value={formData} onChange={setFormData} />
+                ) : null}
+              </>
+            )}
+          </TabPanel>
+
+          {/* ══ الأداء ═════════════════════════════════════════════════ */}
+          {isGameCategory ? (
+            <TabPanel idPrefix={idPrefix} id="performance" active={currentTab === "performance"}>
+              {performanceIncomplete ? (
+                <Notice tone="warning">
+                  معلومات الأداء غير مكتملة. لا تمنع الحفظ، لكنها تظهر ناقصة في صفحة اللعبة.
+                </Notice>
+              ) : null}
+              <GamePerformanceEditor
+                value={formData.devicePerformance}
+                platform={formData.platform}
+                requiresSwitch2={productSupportsSwitch2(formData)}
+                hardwareProducts={availableHardware}
+                onChange={(records) => handleChange("devicePerformance", records)}
+              />
+            </TabPanel>
+          ) : null}
+
+          {/* ══ المقايضة ═══════════════════════════════════════════════ */}
+          {isGameCategory ? (
+            <TabPanel idPrefix={idPrefix} id="trade" active={currentTab === "trade"}>
+              <Panel
+                title="المقايضة ورصيد المتجر"
+                description={
+                  formData.game_id ? (
+                    <>
+                      مرتبطة بالفهرس: الأسعار هنا تُطبَّق على كل المنتجات المرتبطة بنفس اللعبة وعلى
+                      صفحة استبدال الأقراص.
+                      {formData.trade_value_source ? (
+                        <>
+                          {" "}
+                          المصدر: {String(formData.trade_value_source)}
+                          {formData.trade_value_updated_at
+                            ? ` — آخر تحديث ${String(formData.trade_value_updated_at).slice(0, 10)}`
+                            : ""}
+                        </>
+                      ) : null}
+                    </>
+                  ) : (
+                    "غير مرتبطة بالفهرس. اربطها من حقل الاسم في «الأساسيات» لتأخذ الأسعار الرسمية، أو أدخلها يدوياً."
+                  )
+                }
+              >
+                <div className="space-y-4">
+                  <Field
+                    label="المقايضة مفعّلة"
+                    inline
+                    hint="يستطيع الزبون استبدال شريطه بهذه اللعبة."
+                  >
+                    <Switch
+                      checked={formData.trade_enabled !== false}
+                      onChange={(v) => handleChange("trade_enabled", v)}
+                    />
+                  </Field>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field label="قيمة الشريط" hint="ما يحصل عليه الزبون نقداً.">
+                      <MoneyInput
+                        value={formData.trade_value_iqd}
+                        onChange={(v) => handleChange("trade_value_iqd", v)}
+                        placeholder="25,000"
+                      />
+                    </Field>
+                    <Field label="مكافأة رصيد المتجر" hint="تُضاف عند الشراء من المتجر.">
+                      <MoneyInput
+                        value={formData.store_offer_bonus_iqd}
+                        onChange={(v) => handleChange("store_offer_bonus_iqd", v)}
+                        placeholder="5,000"
+                      />
+                    </Field>
+                  </div>
+                  <Facts
+                    items={[
+                      {
+                        label: "مجموع رصيد الزبون",
+                        value: fmtIqd(
+                          Number(formData.trade_value_iqd || 0) +
+                            Number(formData.store_offer_bonus_iqd || 0),
+                        ),
+                      },
+                    ]}
+                  />
+                  <Field label="تثبيت السعر" inline hint="لا يغيّره التحديث التلقائي للأسعار.">
+                    <Switch
+                      checked={Boolean(formData.trade_value_locked)}
+                      onChange={(v) => handleChange("trade_value_locked", v)}
+                    />
+                  </Field>
+                </div>
+              </Panel>
+            </TabPanel>
+          ) : null}
 
           {/* ══ إعدادات ════════════════════════════════════════════════ */}
-          <div hidden={currentTab !== "more"} className="space-y-4">
-            <Section
-              title="القسم"
-              icon={Layers}
-              description="يغيّر الحقول المعروضة في المحرر حسب نوع المنتج."
-            >
+          <TabPanel idPrefix={idPrefix} id="more" active={currentTab === "more"}>
+            <Panel title="القسم" description="يغيّر الحقول المعروضة حسب نوع المنتج.">
               {sectionPicker}
-            </Section>
+            </Panel>
 
-            <Section title="الترتيب" icon={ArrowLeftRight}>
-              <Field label="ترتيب العرض" hint="الرقم الأصغر يظهر أولاً.">
-                <input
-                  type="number"
-                  dir="ltr"
-                  className={cn(inputCls, "max-w-[12rem]")}
-                  value={
-                    formData.displayOrder === undefined || formData.displayOrder === null
-                      ? 0
-                      : formData.displayOrder
-                  }
-                  onChange={(e) =>
-                    handleChange(
-                      "displayOrder",
-                      e.target.value === "" ? 0 : parseInt(e.target.value) || 0,
-                    )
-                  }
-                />
-              </Field>
-              {formData.id ? (
-                <p className="mt-3 text-[11px] text-muted-foreground">
-                  المعرّف:{" "}
-                  <span className="font-mono" dir="ltr">
-                    {formData.id}
-                  </span>
-                </p>
-              ) : null}
-            </Section>
+            <Panel title="الترتيب والمعرّف">
+              <div className="space-y-4">
+                <Field label="ترتيب العرض" hint="الرقم الأصغر يظهر أولاً.">
+                  <TextInput
+                    type="number"
+                    inputMode="numeric"
+                    dir="ltr"
+                    className="block max-w-[12rem]"
+                    value={
+                      formData.displayOrder === undefined || formData.displayOrder === null
+                        ? 0
+                        : formData.displayOrder
+                    }
+                    onChange={(e) =>
+                      handleChange(
+                        "displayOrder",
+                        e.target.value === "" ? 0 : parseInt(e.target.value) || 0,
+                      )
+                    }
+                  />
+                </Field>
+                {formData.id ? (
+                  <div className="flex min-h-11 items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[13px] text-muted-foreground">المعرّف</p>
+                      <p className="truncate font-mono text-[13.5px] text-foreground" dir="ltr">
+                        {formData.id}
+                      </p>
+                    </div>
+                    <IconButton
+                      icon={Copy}
+                      label="نسخ المعرّف"
+                      onClick={() => {
+                        void navigator.clipboard
+                          ?.writeText(String(formData.id))
+                          .then(() => toast.success("تم نسخ المعرّف"))
+                          .catch(() => undefined);
+                      }}
+                    />
+                  </div>
+                ) : null}
+              </div>
+            </Panel>
 
             {/* PricesAPI.io global price comparison for games */}
             {formData.title && isGameCategory ? (
               <GlobalPriceTracker productTitle={formData.title} />
             ) : null}
-          </div>
+          </TabPanel>
         </div>
 
-        <EditorSummary
-          form={formData}
-          isNew={!product}
-          isGame={isGameCategory}
-          sectionLabel={activeCategoryDef.labelAr}
-          onChange={handleChange}
-          onGoTo={(tab) => goToTab(isGameCategory || tab !== "media" ? tab : "details")}
-        />
+        <div className="hidden lg:block">
+          <div className="lg:sticky lg:top-[132px]">
+            <EditorSummary
+              form={formData}
+              isNew={!product}
+              isGame={isGameCategory}
+              sectionLabel={activeCategoryDef.labelAr}
+              onChange={handleChange}
+              onGoTo={goToTab}
+            />
+          </div>
+        </div>
       </form>
+
+      <SaveBar
+        dirty={isDirty || Boolean(saveError)}
+        saving={isSaving}
+        error={saveError}
+        onSave={() => void handleSubmit()}
+        onDiscard={() => void discardChanges()}
+      />
+
+      {confirmDialog}
 
       {/* Import Modals */}
       {showImportModal && (
@@ -2688,6 +2177,18 @@ export default function AdminProductEditor({
   );
 }
 
+const AGE_RATINGS = [
+  "PEGI 3",
+  "PEGI 7",
+  "PEGI 12",
+  "PEGI 16",
+  "PEGI 18",
+  "ESRB E",
+  "ESRB E10+",
+  "ESRB T",
+  "ESRB M",
+];
+
 const GAME_GENRES = [
   "Action",
   "Adventure",
@@ -2706,34 +2207,3 @@ const GAME_GENRES = [
   "Music / Rhythm",
   "Simulation",
 ];
-
-type EditorTab = {
-  id: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-};
-
-function PriceFact({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: string;
-  tone?: "good" | "bad";
-}) {
-  return (
-    <div className="rounded-[18px] bg-muted/50 px-3 py-2">
-      <div className="text-[11px] text-muted-foreground">{label}</div>
-      <div
-        className={cn(
-          "text-sm font-bold tabular-nums text-foreground",
-          tone === "good" && "text-emerald-600 dark:text-emerald-400",
-          tone === "bad" && "text-red-600 dark:text-red-400",
-        )}
-      >
-        {value}
-      </div>
-    </div>
-  );
-}
