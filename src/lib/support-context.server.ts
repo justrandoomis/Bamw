@@ -7,7 +7,7 @@
  * because those fields are never copied into the returned object.
  */
 
-import { getStore, listOrdersByUser, getMessages, findUserById } from "./db.server";
+import { getStore, listOrdersByUser, getRecentMessages, findUserById } from "./db.server";
 import { emptyMemory } from "./support/types";
 import type {
   SafeOrder,
@@ -87,7 +87,8 @@ function safeProduct(product: Product): SafeProduct {
 
 /** Rebuild the conversation memory from the messages already in the thread. */
 export async function memoryFromThread(threadId: string): Promise<SupportMemory> {
-  const messages = await getMessages(threadId);
+  // The memory is rebuilt from the latest assistant turns; 60 rows keep a long chat bounded.
+  const messages = await getRecentMessages(threadId, 60);
   const memory = emptyMemory();
   for (const message of messages) {
     if (message.senderRole !== "assistant") continue;
