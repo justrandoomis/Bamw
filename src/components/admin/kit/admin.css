@@ -199,15 +199,16 @@ html.admin-flat :is(.bn-btn, .bn-btn-primary, .bn-btn-ghost, .bn-chip):is(:hover
 }
 
 /*
-  An open conversation on a phone: the inbox sets data-admin-chat-open="1" on
-  <html> and draws itself full-screen. The shell's top bar and bottom bar step
+  A full-screen screen on a phone: the open conversation sets
+  data-admin-chat-open="1" on <html>, any other full-screen screen (the
+  product editor) sets data-admin-fullscreen="1", and draws itself on top. The shell's top bar and bottom bar step
   aside (and the sticky bars stop leaving room for the bottom bar).
 */
 @media (max-width: 1023.98px) {
-  html[data-admin-chat-open="1"] .adm-phone-chrome {
+  html:is([data-admin-chat-open="1"], [data-admin-fullscreen="1"]) .adm-phone-chrome {
     display: none;
   }
-  html[data-admin-chat-open="1"] .adm-shell {
+  html:is([data-admin-chat-open="1"], [data-admin-fullscreen="1"]) .adm-shell {
     --adm-dock-h: 0px;
   }
 }

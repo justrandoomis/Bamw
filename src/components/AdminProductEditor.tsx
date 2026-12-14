@@ -805,16 +805,16 @@ export default function AdminProductEditor({
 
   /*
     Full screen on a phone: the shell's top bar and bottom bar step aside
-    (the contract the open chat uses), and the editor's own header and save
+    (data-admin-fullscreen, see kit/admin.css), and the editor's own header and save
     bar take their place. A desk keeps the shell.
   */
   useEffect(() => {
     const root = document.documentElement;
-    const previous = root.getAttribute("data-admin-chat-open");
-    root.setAttribute("data-admin-chat-open", "1");
+    const previous = root.getAttribute("data-admin-fullscreen");
+    root.setAttribute("data-admin-fullscreen", "1");
     return () => {
-      if (previous === null) root.removeAttribute("data-admin-chat-open");
-      else root.setAttribute("data-admin-chat-open", previous);
+      if (previous === null) root.removeAttribute("data-admin-fullscreen");
+      else root.setAttribute("data-admin-fullscreen", previous);
     };
   }, []);
 
