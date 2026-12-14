@@ -200,7 +200,7 @@ function renderPanel() {
 
 const openTab = (label: RegExp) => fireEvent.click(screen.getByText(label));
 
-/** The engine tab, once the form has been seeded from the server's answer. */
+/** The engine screen (from the banana hub), once the form has been seeded from the server's answer. */
 async function openMarketTab() {
   renderPanel();
   await waitFor(() => expect(getBananaData).toHaveBeenCalled());
@@ -208,11 +208,11 @@ async function openMarketTab() {
   await screen.findByText("محرك تسعير سوق الموز");
 }
 
-/** The roulette tab, once both of its reads have landed. */
+/** The roulette screen (from the banana hub), once both of its reads have landed. */
 async function openRouletteTab() {
   renderPanel();
   await waitFor(() => expect(getBananaData).toHaveBeenCalled());
-  openTab(/الروليت — النسب والألعاب والتدقيق/);
+  openTab(/^الروليت$/);
   await screen.findByText(/النسب الفعلية للروليت/);
 }
 
@@ -267,9 +267,15 @@ describe("the switch on direct selling", () => {
     await openMarketTab();
     await screen.findByText("مُعطَّل — اضغط للتفعيل");
 
-    fireEvent.click(screen.getByText("حفظ إعدادات المحرك"));
+    /*
+      An unrelated change — the bot count — is what puts the save bar up, and
+      the payload it sends must still carry the closed window.
+    */
+    fireEvent.change(screen.getByLabelText("عدد عروض البوتات"), { target: { value: "5" } });
+    fireEvent.click(await screen.findByText("حفظ إعدادات المحرك"));
     await waitFor(() => expect(saveBananaMarketConfig).toHaveBeenCalled());
     expect(saveBananaMarketConfig.mock.calls[0][0].directSellEnabled).toBe(false);
+    expect(saveBananaMarketConfig.mock.calls[0][0].botCount).toBe(5);
   });
 
   it("sends the new position after it is pressed", async () => {
@@ -278,7 +284,7 @@ describe("the switch on direct selling", () => {
 
     fireEvent.click(await screen.findByText("مُعطَّل — اضغط للتفعيل"));
     await screen.findByText("مُفعَّل — اضغط للتعطيل");
-    fireEvent.click(screen.getByText("حفظ إعدادات المحرك"));
+    fireEvent.click(await screen.findByText("حفظ إعدادات المحرك"));
 
     await waitFor(() => expect(saveBananaMarketConfig).toHaveBeenCalled());
     expect(saveBananaMarketConfig.mock.calls[0][0].directSellEnabled).toBe(true);
