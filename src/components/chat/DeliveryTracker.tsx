@@ -36,10 +36,15 @@ export function DeliveryTracker({
   busy,
   onAttachProof,
   locale,
+  offline,
+  workingHoursText,
 }: {
   stage?: string;
-  /** The order's place in the preparation queue; 1 is "now". */
-  position: number;
+  /**
+   * The order's place in the preparation queue; 1 is "now". Absent until the
+   * server has said — and then nothing is claimed about the queue at all.
+   */
+  position?: number;
   aheadCount?: number;
   etaText?: string;
   /** The account being delivered, when the order has one in hand. */
@@ -49,6 +54,9 @@ export function DeliveryTracker({
   busy: boolean;
   onAttachProof: () => void;
   locale: "ar" | "en";
+  /** Outside working hours: nobody is preparing anything right now. */
+  offline?: boolean;
+  workingHoursText?: string;
 }) {
   const ar = locale === "ar";
   const say = (copy: Copy) => (ar ? copy.ar : copy.en);
@@ -56,15 +64,22 @@ export function DeliveryTracker({
 
   const title: string =
     index === 0
-      ? position <= 1
+      ? offline
         ? say({
-            ar: "دورك الآن — المشرف يجهّز طلبك",
-            en: "It's your turn — your order is being prepared",
+            ar: "خارج ساعات العمل — يُجهَّز طلبك عند بدء الدوام",
+            en: "Outside working hours — we'll prepare it when we open",
           })
-        : say({
-            ar: `طلبك في الطابور — الدور ${position}`,
-            en: `Your order is in the queue — number ${position}`,
-          })
+        : !position
+          ? say({ ar: "طلبك قيد التجهيز", en: "Your order is being prepared" })
+          : position <= 1
+            ? say({
+                ar: "دورك الآن — المشرف يجهّز طلبك",
+                en: "It's your turn — your order is being prepared",
+              })
+            : say({
+                ar: `طلبك في الطابور — الدور ${position}`,
+                en: `Your order is in the queue — number ${position}`,
+              })
       : stage === "awaiting_login_proof"
         ? say({ ar: "سجّل الدخول وأرسل صورة الإثبات", en: "Sign in, then send a photo as proof" })
         : index === 2
@@ -83,10 +98,11 @@ export function DeliveryTracker({
   const meta: string | null =
     index === 0
       ? [
-          aheadCount && aheadCount > 0
+          offline && workingHoursText ? workingHoursText : null,
+          !offline && aheadCount && aheadCount > 0
             ? say({ ar: `أمامك ${aheadCount}`, en: `${aheadCount} ahead` })
             : null,
-          etaText || null,
+          offline ? null : etaText || null,
         ]
           .filter(Boolean)
           .join(" · ") || null

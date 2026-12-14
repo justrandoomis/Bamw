@@ -8,15 +8,12 @@ import { VoiceNotePlayer } from "@/components/chat/VoiceNotePlayer";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, m } from "motion/react";
 import {
-  Camera,
   Check,
   CheckCheck,
   Clock,
-  CreditCard,
   FileText,
   Headset,
   MapPin,
-  Menu,
   MessageSquarePlus,
   Mic,
   Paperclip,
@@ -34,7 +31,6 @@ import {
   User,
   ArrowRight,
   BookOpen,
-  ArrowLeft,
   AlertCircle,
   RotateCcw,
   ChevronDown,
@@ -66,7 +62,7 @@ import type {
   Order,
   Product,
   ChatType,
-  AdminAvailabilityStatus,
+  Thread,
 } from "@/lib/types";
 import { cdnImage } from "@/lib/img";
 import { accountCardTypeFor } from "@/lib/account-cards";
@@ -77,44 +73,71 @@ import { RatingCard } from "@/components/chat/RatingCard";
 import { DeliveryTracker } from "@/components/chat/DeliveryTracker";
 import { ImageViewer } from "@/components/chat/ImageViewer";
 import { TopUpModal } from "@/components/wallet/TopUpModal";
+import {
+  appendUnique,
+  asksForPerson,
+  botChips,
+  bubbleTextDir,
+  cardBubbles,
+  isOfflineNotice,
+  mergeNewestPage,
+  newestCursor,
+  paymentSummary,
+  proofAlreadySent,
+  threadIsAhead,
+  unreadThreadCount,
+  isThreadUnread,
+  uniqueById,
+  type DisplayMessage,
+} from "@/components/chat/chatMessages";
+import { CHAT_COPY, say } from "@/components/chat/chatCopy";
+import { useChatResync } from "@/hooks/useChatResync";
 
 /* Loaded only when it is about to be shown, after the member's first message. */
 const ReplyNotifyCard = lazyWithRetry(() => import("@/components/notifications/ReplyNotifyCard"));
 
-export type MessageStatus = "sending" | "sent" | "failed";
+export type { DisplayMessage, MessageStatus } from "@/components/chat/chatMessages";
 
-export type DisplayMessage = {
-  id: string;
-  clientMessageId?: string;
-  sender: "ai" | "user";
-  text: string;
-  type?:
-    | "text"
-    | "product"
-    | "location"
-    | "wallet"
-    | "order"
-    | "image"
-    | "audio"
-    | "account_card"
-    | "digital_order_card"
-    | "review_request"
-    | "order_completed";
-  payload?: Record<string, unknown>;
-  createdAt?: string;
-  status?: MessageStatus;
-  uploadProgress?: number;
-  /**
-   * Why a send failed, in the member's language.
-   *
-   * The server answers with a precise reason — the format cannot be converted,
-   * the hourly upload limit is spent, storage did not confirm the write — and
-   * the catch used to discard all of it. A dropped packet and an unsupported
-   * photo then looked identical, and the only report a member could make was
-   * "sending the image fails".
-   */
-  failureReason?: string;
-};
+/** A reason worth showing the member, from whatever a failed request threw. */
+function failureText(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message ? err.message : fallback;
+}
+
+/**
+ * An assistant reply and the cards it carries.
+ *
+ * The product and picture cards are in `body.cards` and were drawn only for
+ * guests; a signed-in member was told about a game with nothing to tap.
+ */
+function withCards(display: DisplayMessage): DisplayMessage[] {
+  if (display.senderRole !== "assistant" || display.type) return [display];
+  return [display, ...cardBubbles(display.id, display.payload, display.createdAt)];
+}
+
+/** The team's hours on an offline notice, in either of the two shapes it comes in. */
+function offlineHoursOf(payload: Record<string, unknown> | undefined): string | null {
+  if (!payload) return null;
+  if (typeof payload["workingHoursText"] === "string") return payload["workingHoursText"];
+  const notice = payload["offlineNotice"];
+  if (notice && typeof notice === "object") {
+    const hours = (notice as Record<string, unknown>)["workingHoursText"];
+    if (typeof hours === "string") return hours;
+  }
+  return null;
+}
+
+/** The picture's own proportions, when the message says them, so its space is held. */
+function imageAspect(payload: Record<string, unknown> | undefined): React.CSSProperties | undefined {
+  const width = Number(payload?.["width"]);
+  const height = Number(payload?.["height"]);
+  if (!(width > 0) || !(height > 0)) return undefined;
+  return { aspectRatio: `${width} / ${height}` };
+}
+
+/** An id the server will store with the message, so a retry cannot post it twice. */
+function newClientMessageId(): string {
+  return `client-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
 
 /**
  * The label over the first message of a day: «اليوم», «أمس», or the date.
@@ -166,7 +189,17 @@ function readWireMessage(message: DisplayMessage): {
     typeof payload["body"] === "object" && payload["body"]
       ? (payload["body"] as Record<string, unknown>)
       : {};
-  const rawRole = typeof payload["senderRole"] === "string" ? String(payload["senderRole"]) : "";
+  /*
+    The role and the kind travel on the message itself now; the payload is
+    only the body, so looking there for `senderRole` always found nothing and
+    the last sender was never the admin.
+  */
+  const rawRole =
+    typeof message?.senderRole === "string"
+      ? message.senderRole
+      : typeof payload["senderRole"] === "string"
+        ? String(payload["senderRole"])
+        : "";
   const senderRole: "user" | "admin" | "assistant" | "system" =
     rawRole === "user" || rawRole === "admin" || rawRole === "assistant" || rawRole === "system"
       ? rawRole
@@ -181,7 +214,11 @@ function readWireMessage(message: DisplayMessage): {
         : "";
   return {
     kind:
-      typeof payload["kind"] === "string" ? String(payload["kind"]) : String(message?.type ?? ""),
+      typeof message?.kind === "string"
+        ? message.kind
+        : typeof payload["kind"] === "string"
+          ? String(payload["kind"])
+          : String(message?.type ?? ""),
     body,
     senderRole,
     text,
@@ -741,8 +778,11 @@ export default function ChatView({
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [isLoadingOlder, setIsLoadingOlder] = useState(false);
   const [isPeerTyping, setIsPeerTyping] = useState(false);
+  /** The assistant is working on a reply the member is waiting for. */
+  const [isBotThinking, setIsBotThinking] = useState(false);
+  /** A request for a person is on its way to the server. */
+  const [isRequestingHuman, setIsRequestingHuman] = useState(false);
   const [isSelfTyping, setIsSelfTyping] = useState(false);
-  const [isOnline, setIsOnline] = useState(true);
   const [unreadCountBelow, setUnreadCountBelow] = useState(0);
   const [showScrollBottomPill, setShowScrollBottomPill] = useState(false);
 
@@ -753,13 +793,36 @@ export default function ChatView({
   const [isSearchLoading, setIsSearchLoading] = useState(false);
   const [highlightedMessageId, setHighlightedMessageId] = useState<string | null>(null);
 
-  const [suggestions, setSuggestions] = useState<string[]>([
-    "تصفح الألعاب",
-    "أحدث الإكسسوارات",
-    "تحدث مع الدعم",
-  ]);
+  /** The chips the guest assistant offered with its last reply (guests have no thread). */
+  const [guestChips, setGuestChips] = useState<string[]>([]);
   const [selectedNav, setSelectedNav] = useState<string | null>(null);
   const [threadId, setThreadId] = useState<string | undefined>(initialThreadId);
+  /**
+   * The order named in the URL, until the member goes somewhere else.
+   *
+   * The prop stays in the URL for the whole visit, and it was read as a
+   * fallback on every render — so «جديد», which empties the conversation, was
+   * answered by the loader fetching the order's thread again and snapping the
+   * member straight back into it. It is consumed once instead: any navigation
+   * of the member's own clears it.
+   */
+  const [orderSeed, setOrderSeed] = useState<string | undefined>(initialOrderId);
+  useEffect(() => {
+    setOrderSeed(initialOrderId);
+  }, [initialOrderId]);
+  /*
+    The open thread, readable from async code that outlived its render. A
+    reply or an older page that lands after the member switched conversations
+    is dropped by comparing against this, not against a captured value.
+  */
+  const threadIdRef = useRef<string | undefined>(threadId);
+  threadIdRef.current = threadId;
+  /*
+    Set by a send that has just created its own thread. The loader then keeps
+    the bubble already on screen instead of clearing the conversation — the
+    first message to a new thread used to vanish the moment the thread existed.
+  */
+  const adoptedThreadRef = useRef<string | null>(null);
   const [isThreadLoading, setIsThreadLoading] = useState(false);
   /**
    * Set when the conversation could not be loaded, so the screen can say so
@@ -784,6 +847,26 @@ export default function ChatView({
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /*
+    Whether the reader is at the end of the conversation, kept by the scroll
+    handler. Auto-scroll used to ask "is the new-messages pill hidden?", which
+    is also true for someone reading half-way up, so every arrival yanked them
+    back down.
+  */
+  const nearBottomRef = useRef(true);
+  /* Until when a scroll we started ourselves is still moving. */
+  const autoScrollUntilRef = useRef(0);
+  /* An older page is being put above the conversation: never scroll for it. */
+  const prependingRef = useRef(false);
+  /* Bot replies that arrived while the member watched; only these are revealed word by word. */
+  const freshBotIdsRef = useRef<Set<string>>(new Set());
+  /* Local `blob:` previews, released once the stored copy replaces them (and on leaving). */
+  const blobUrlsRef = useRef<Set<string>>(new Set());
+  const peerTypingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const serverMessagesRef = useRef<DisplayMessage[]>([]);
+  serverMessagesRef.current = serverMessages;
+  const composerRef = useRef<HTMLDivElement>(null);
+  const [composerHeight, setComposerHeight] = useState(0);
 
   // --- live data from the store / account -------------------------------
   /*
@@ -839,18 +922,18 @@ export default function ChatView({
   }, [initialThreadId, threadId]);
 
   useEffect(() => {
-    if (!initialOrderId) return;
-    if (resolvedOrderThreadRef.current === initialOrderId) return;
+    if (!orderSeed) return;
+    if (resolvedOrderThreadRef.current === orderSeed) return;
 
     const fromOrder = orders.find(
-      (order) => order.id === initialOrderId || order.code === initialOrderId,
+      (order) => order.id === orderSeed || order.code === orderSeed,
     )?.threadId;
     const fromThreads = threads.find(
-      (thread) => thread.orderId === initialOrderId || thread.subject?.includes(initialOrderId),
+      (thread) => thread.orderId === orderSeed || thread.subject?.includes(orderSeed),
     )?.id;
     const target = fromOrder || fromThreads;
     if (target) {
-      resolvedOrderThreadRef.current = initialOrderId;
+      resolvedOrderThreadRef.current = orderSeed;
       setThreadId(target);
       return;
     }
@@ -858,19 +941,19 @@ export default function ChatView({
     // Direct lookup fallback if query hasn't synced yet
     let active = true;
     api
-      .threadMessages(undefined, { orderId: initialOrderId })
+      .threadMessages(undefined, { orderId: orderSeed })
       .then((res) => {
         if (active && res?.thread?.id) {
-          resolvedOrderThreadRef.current = initialOrderId;
+          resolvedOrderThreadRef.current = orderSeed;
           setThreadId(res.thread.id);
         }
       })
       .catch(() => {
         api
-          .order(initialOrderId)
+          .order(orderSeed)
           .then((res) => {
             if (active && res?.order?.threadId) {
-              resolvedOrderThreadRef.current = initialOrderId;
+              resolvedOrderThreadRef.current = orderSeed;
               setThreadId(res.order.threadId);
             }
           })
@@ -880,7 +963,25 @@ export default function ChatView({
     return () => {
       active = false;
     };
-  }, [initialOrderId, orders, threads, threadId]);
+  }, [orderSeed, orders, threads, threadId]);
+
+  /**
+   * Open a conversation because the member chose to: the URL's order no
+   * longer has any say. Every button that changes the conversation goes
+   * through here (or through {@link adoptThread} for one a send just made).
+   */
+  const goToThread = useCallback((id: string | undefined) => {
+    setOrderSeed(undefined);
+    setThreadId(id);
+  }, []);
+
+  /** Switch to a thread a send has just created, keeping what is on screen. */
+  const adoptThread = useCallback((id: string) => {
+    adoptedThreadRef.current = id;
+    threadIdRef.current = id;
+    setOrderSeed(undefined);
+    setThreadId(id);
+  }, []);
 
   /**
    * A signed-in member always talks in a real conversation.
@@ -902,14 +1003,14 @@ export default function ChatView({
       fallback's `setThreadId` was simply the last write — so `/chat?
       initialOrderId=…` opened the automated conversation instead of the order.
     */
-    if (initialOrderId || initialThreadId) return;
+    if (orderSeed || initialThreadId) return;
     if (startedBlankChatRef.current) return;
     const existing = threads.find(
       (thread) =>
         thread.chatType === "AUTOMATED_SUPPORT" && thread.status === "open" && !thread.orderId,
     );
     if (existing) setThreadId(existing.id);
-  }, [user, threadId, initialOrderId, initialThreadId, threads]);
+  }, [user, threadId, orderSeed, initialThreadId, threads]);
 
   const purchased = useMemo(() => {
     const ids = new Set(
@@ -923,20 +1024,21 @@ export default function ChatView({
     () => (threadId ? threads.find((t) => t.id === threadId) : null),
     [threads, threadId],
   );
+  const isAutomatedThread = !threadId || currentThread?.chatType === "AUTOMATED_SUPPORT";
 
   // STRICT ORDER ISOLATION: Never let initialOrderId bleed into unrelated conversations
   const activeOrderId = useMemo(() => {
     if (currentThread) {
       return currentThread.orderId;
     }
-    if (!threadId && initialOrderId) {
-      return initialOrderId;
+    if (!threadId && orderSeed) {
+      return orderSeed;
     }
-    if (threadId && threadId === initialThreadId && initialOrderId) {
-      return initialOrderId;
+    if (threadId && threadId === initialThreadId && orderSeed) {
+      return orderSeed;
     }
     return undefined;
-  }, [currentThread, threadId, initialOrderId, initialThreadId]);
+  }, [currentThread, threadId, orderSeed, initialThreadId]);
 
   const currentOrder = useMemo(
     () =>
@@ -951,36 +1053,19 @@ export default function ChatView({
     currentThread?.mode === "ORDER_PREPARATION",
   );
 
-  const orderThreads = useMemo(() => {
-    return threads
-      .filter(
-        (t) =>
-          t.status === "open" &&
-          (Boolean(t.orderId) || t.chatType === "ORDER_SUPPORT" || t.mode === "ORDER_PREPARATION"),
-      )
-      .sort(
-        (a, b) =>
-          new Date(a.queueEnteredAt || a.createdAt).getTime() -
-          new Date(b.queueEnteredAt || b.createdAt).getTime(),
-      );
-  }, [threads]);
-
-  const currentQueueIndex = useMemo(() => {
-    if (!threadId && !activeOrderId) return 1;
-    const idx = orderThreads.findIndex(
-      (t) => t.id === threadId || (activeOrderId && t.orderId === activeOrderId),
-    );
-    return idx >= 0 ? idx + 1 : 1;
-  }, [orderThreads, threadId, activeOrderId]);
-
+  /*
+    No queue place is worked out here any more. It used to be this member's
+    own open order threads, counted — which is not the shop's queue — and 1
+    whenever nothing matched, so the tracker said «دورك الآن» with no data at
+    all. The place comes from the server's queue metrics or is not shown.
+  */
   const adminAvailability = (threadsQuery.data as any)?.adminAvailability;
   const adminPresenceOnline = (storeQuery.data as any)?.adminPresence?.online ?? true;
   const adminStatus: "available" | "busy" | "offline" = useMemo(() => {
     if (adminAvailability && !adminAvailability.isAvailable) return "offline";
     if (!adminPresenceOnline) return "offline";
-    if (orderThreads.length > 3) return "busy";
     return "available";
-  }, [adminAvailability, adminPresenceOnline, orderThreads.length]);
+  }, [adminAvailability, adminPresenceOnline]);
 
   const [selectedInvoiceOrder, setSelectedInvoiceOrder] = useState<Order | null>(null);
   /* A picture from the thread, opened at the size of the screen. */
@@ -997,6 +1082,7 @@ export default function ChatView({
     deliveryStage?: "awaiting_login_proof" | "proof_received" | "otp_sent" | string;
     activeOrderItemId?: string;
     activeDeliveryItemId?: string;
+    workingHoursText?: string;
   } | null>(null);
 
   /* The account being delivered right now, and its place in the order. */
@@ -1044,9 +1130,24 @@ export default function ChatView({
     const mine = message.senderRole === "user";
     const imageUrl =
       typeof message.body["imageUrl"] === "string" ? message.body["imageUrl"] : undefined;
+    /*
+      Who wrote it, carried on every bubble. Every row that was not the
+      member's was mapped to a bare "ai", so the assistant, a person on the
+      team and the system's own notes all looked the same — and the chips
+      could never tell that the admin had just spoken.
+    */
+    const identity = {
+      senderRole: message.senderRole,
+      ...(message.senderName ? { senderName: message.senderName } : {}),
+      kind: message.kind,
+      ...(typeof message.body["clientMessageId"] === "string"
+        ? { clientMessageId: message.body["clientMessageId"] as string }
+        : {}),
+    };
 
     if (message.body?.["type"] === "digital_order_card" || message.kind === "digital_order_card") {
       return {
+        ...identity,
         id: message.id,
         sender: "ai",
         text: String(message.body?.["text"] ?? ""),
@@ -1059,6 +1160,7 @@ export default function ChatView({
 
     if (message.kind === "review_request" || message.body?.["type"] === "review_request") {
       return {
+        ...identity,
         id: message.id,
         sender: "ai",
         text: String(message.body?.["text"] ?? "تقييم الطلب"),
@@ -1071,6 +1173,7 @@ export default function ChatView({
 
     if (message.kind === "order_completed" || message.body?.["type"] === "order_completed") {
       return {
+        ...identity,
         id: message.id,
         sender: mine ? "user" : "ai",
         text: String(message.body?.["text"] ?? "تم اكتمال الطلب بنجاح ✅"),
@@ -1084,6 +1187,7 @@ export default function ChatView({
     const cardType = accountCardTypeFor(message.kind);
     if (cardType) {
       return {
+        ...identity,
         id: message.id,
         sender: mine ? "user" : "ai",
         text: String(message.body?.["text"] ?? ""),
@@ -1097,6 +1201,7 @@ export default function ChatView({
       typeof message.body["audioUrl"] === "string" ? message.body["audioUrl"] : undefined;
     if (audioUrl) {
       return {
+        ...identity,
         id: message.id,
         sender: mine ? "user" : "ai",
         text: "",
@@ -1107,6 +1212,7 @@ export default function ChatView({
       };
     }
     return {
+      ...identity,
       id: message.id,
       sender: mine ? "user" : "ai",
       text: String(message.body?.["text"] ?? (imageUrl ? "مرفق" : "")),
@@ -1137,7 +1243,7 @@ export default function ChatView({
             console.warn("[chat:message_unreadable]", { id: row?.id ?? null, index });
             return;
           }
-          mapped.push(display);
+          mapped.push(...withCards(display));
         } catch (err) {
           console.warn(
             "[chat:message_skipped]",
@@ -1157,9 +1263,8 @@ export default function ChatView({
     setServerMessages(mapServerMessages(res.messages));
     setHasMore(res.hasMore ?? false);
     setNextCursor(res.nextCursor ?? null);
-    if ((res as any).queueMetrics) {
-      setLiveQueueMetrics((res as any).queueMetrics);
-    }
+    // `null` is the server saying this thread has no queue: drop the old one.
+    setLiveQueueMetrics((res as any).queueMetrics ?? null);
   }, [threadId, mapServerMessages]);
 
   /** Upload the member's sign-in screenshot and attach it to the order line. */
@@ -1274,10 +1379,23 @@ export default function ChatView({
     }
   };
 
-  const handleReportDeliveryIssue = async () => {
+  /*
+    A small sheet, not `window.prompt`: the browser's own box cannot be
+    styled, reads left to right in an Arabic page, and on iOS sits behind the
+    keyboard with the question cut off.
+  */
+  const [issueSheetOpen, setIssueSheetOpen] = useState(false);
+  const [issueText, setIssueText] = useState("");
+
+  const handleReportDeliveryIssue = () => {
     if (!currentOrder || isReportingDeliveryIssue) return;
-    const reason = window.prompt(tr("صف مشكلة التسليم باختصار ليتم تحويلها للإدارة:"));
-    if (reason === null) return;
+    setIssueText("");
+    setIssueSheetOpen(true);
+  };
+
+  const submitDeliveryIssue = async (reason: string) => {
+    if (!currentOrder || isReportingDeliveryIssue) return;
+    setIssueSheetOpen(false);
     setIsReportingDeliveryIssue(true);
     try {
       const res = await api.orderAction({
@@ -1304,11 +1422,138 @@ export default function ChatView({
       }
       return api.createThread(args?.subject, args?.chatType, args?.orderId);
     },
-    onSuccess: (data) => {
-      setThreadId(data.thread.id);
+    // The caller opens the new thread: a send adopts it, a switch replaces the screen.
+    onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["threads"] });
     },
   });
+
+  /*
+    The server's word on this thread, folded into the list the screen reads.
+
+    The header, the waiting strip and who answers all read the thread from the
+    polled list, so a hand-over the bot made (now GENERAL_SUPPORT, waiting for
+    an admin) showed only at the next poll. A send's answer and the live
+    `thread.updated` both carry the thread; either is applied at once.
+  */
+  const patchThread = useCallback(
+    (thread: Partial<Thread> & { id?: string }) => {
+      if (!thread?.id) return;
+      let found = false;
+      queryClient.setQueryData<{ threads: Thread[] } & Record<string, unknown>>(
+        ["threads"],
+        (old) => {
+          if (!old?.threads) return old;
+          const threads = old.threads.map((t) => {
+            if (t.id !== thread.id) return t;
+            found = true;
+            return { ...t, ...thread } as Thread;
+          });
+          return found ? { ...old, threads } : old;
+        },
+      );
+      if (!found) void queryClient.invalidateQueries({ queryKey: ["threads"] });
+    },
+    [queryClient],
+  );
+  /** A send's answer may carry the thread it changed. */
+  const absorbThread = (res: unknown) => {
+    const thread = (res as { thread?: Partial<Thread> } | null)?.thread;
+    if (thread && typeof thread === "object") patchThread(thread);
+  };
+
+  /*
+    «الدعم يكتب…» with an expiry of its own.
+
+    It was set only by `typing.update`, and the server lets a typer lapse
+    without ever broadcasting that it did — so one lost "stopped typing" left
+    the indicator on for good. It now clears itself after a few seconds of
+    silence, when the team's message arrives, and on reconnecting.
+  */
+  const clearPeerTyping = useCallback(() => {
+    if (peerTypingTimerRef.current) {
+      clearTimeout(peerTypingTimerRef.current);
+      peerTypingTimerRef.current = null;
+    }
+    setIsPeerTyping(false);
+  }, []);
+
+  const notePeerTyping = useCallback(
+    (typing: boolean) => {
+      if (!typing) {
+        clearPeerTyping();
+        return;
+      }
+      setIsPeerTyping(true);
+      if (peerTypingTimerRef.current) clearTimeout(peerTypingTimerRef.current);
+      peerTypingTimerRef.current = setTimeout(() => {
+        peerTypingTimerRef.current = null;
+        setIsPeerTyping(false);
+      }, 6_000);
+    },
+    [clearPeerTyping],
+  );
+
+  /* The composer's height, so the new-messages pill can sit above it. */
+  useEffect(() => {
+    const el = composerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => setComposerHeight(el.offsetHeight));
+    observer.observe(el);
+    setComposerHeight(el.offsetHeight);
+    return () => observer.disconnect();
+  }, []);
+
+  /** To the end of the conversation, and remember that the reader is there. */
+  const scrollToEnd = useCallback((behavior: ScrollBehavior = "smooth") => {
+    nearBottomRef.current = true;
+    autoScrollUntilRef.current = Date.now() + 700;
+    messagesEndRef.current?.scrollIntoView({ behavior, block: "end" });
+  }, []);
+
+  /*
+    Marking the open conversation read as messages arrive, at most once every
+    ten seconds (with one trailing call), so a busy thread costs the database
+    a write every ten seconds rather than one per message.
+  */
+  const markReadRef = useRef<{ last: number; timer: ReturnType<typeof setTimeout> | null }>({
+    last: 0,
+    timer: null,
+  });
+  const markOpenThreadRead = useCallback(() => {
+    const id = threadIdRef.current;
+    if (!id || typeof document === "undefined" || document.visibilityState !== "visible") return;
+    const state = markReadRef.current;
+    const wait = state.last + 10_000 - Date.now();
+    if (wait <= 0) {
+      state.last = Date.now();
+      void api.markThreadRead(id).catch(() => {});
+      return;
+    }
+    if (state.timer) return;
+    state.timer = setTimeout(() => {
+      state.timer = null;
+      const current = threadIdRef.current;
+      if (!current || document.visibilityState !== "visible") return;
+      state.last = Date.now();
+      void api.markThreadRead(current).catch(() => {});
+    }, wait);
+  }, []);
+
+  /** Something new from the other side arrived: follow it, or say it is there. */
+  const noteArrival = useCallback(
+    (count: number) => {
+      if (count <= 0) return;
+      if (nearBottomRef.current) {
+        setTimeout(() => scrollToEnd("smooth"), 50);
+      } else {
+        setUnreadCountBelow((c) => c + count);
+        setShowScrollBottomPill(true);
+      }
+      markOpenThreadRead();
+    },
+    [scrollToEnd, markOpenThreadRead],
+  );
 
   // Fetch initial paginated messages when threadId or activeOrderId changes with strict AbortController and state isolation
   useEffect(() => {
@@ -1318,9 +1563,24 @@ export default function ChatView({
       activeAbortControllerRef.current = null;
     }
 
+    /*
+      A thread a send has just created is this conversation, not another one:
+      the member's first bubble (and its progress) is already on screen and
+      must stay. Anything else is a different conversation and starts clean.
+    */
+    const adopting = Boolean(threadId) && adoptedThreadRef.current === threadId;
+    adoptedThreadRef.current = null;
+
     // 2. Immediately purge state to ensure no cross-conversation contamination
-    setServerMessages([]);
-    setLocalMessages([]);
+    if (!adopting) {
+      setServerMessages([]);
+      setLocalMessages([]);
+    }
+    nearBottomRef.current = true;
+    freshBotIdsRef.current = new Set();
+    setGuestChips([]);
+    setIsBotThinking(false);
+    clearPeerTyping();
     setHasMore(false);
     setNextCursor(null);
     setIsLoadingOlder(false);
@@ -1341,13 +1601,14 @@ export default function ChatView({
     }
     setSupportCountdown(null);
 
-    const targetOrderId = activeOrderId || initialOrderId;
+    const targetOrderId = activeOrderId || orderSeed;
     if (!threadId && !targetOrderId) {
       setIsThreadLoading(false);
       return;
     }
 
-    setIsThreadLoading(true);
+    // An adopted thread keeps its bubbles in view; the page merges in quietly.
+    setIsThreadLoading(!adopting);
     const controller = new AbortController();
     activeAbortControllerRef.current = controller;
 
@@ -1363,15 +1624,15 @@ export default function ChatView({
         if (res.thread?.id && !threadId) {
           setThreadId(res.thread.id);
         }
+        // Its kind and mode as they are now (a bot thread staff took over is GENERAL_SUPPORT).
+        if (res.thread?.id) patchThread(res.thread);
 
-        setServerMessages(mapServerMessages(res.messages));
+        const page = mapServerMessages(res.messages);
+        setServerMessages((prev) => (adopting ? mergeNewestPage(prev, page) : page));
         setHasMore(res.hasMore ?? false);
         setNextCursor(res.nextCursor ?? null);
         if ((res as any).queueMetrics) {
           setLiveQueueMetrics((res as any).queueMetrics);
-        }
-        if (typeof res.isOnline === "boolean") {
-          setIsOnline(res.isOnline);
         }
         // Mark read
         if (res.thread?.id || threadId) {
@@ -1411,12 +1672,82 @@ export default function ChatView({
       }
       clearInterval(presenceInterval);
     };
-  }, [threadId, activeOrderId, initialOrderId, threadReloadKey, mapServerMessages, user?.id]);
+    // clearPeerTyping only touches refs and a setter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [threadId, activeOrderId, orderSeed, threadReloadKey, mapServerMessages, user?.id]);
 
-  useChatRealtime({
+  /*
+    The newest page again, folded into what is shown. Single-flight and spaced
+    at least four seconds apart however many triggers fire at once (the tab
+    coming back, the stream reopening, the thread list noticing a newer
+    message): every call is a read the shop pays for.
+  */
+  const syncInFlightRef = useRef(false);
+  const lastSyncRef = useRef(0);
+  const syncNewest = useCallback(async () => {
+    const id = threadIdRef.current;
+    if (!id || syncInFlightRef.current) return;
+    if (Date.now() - lastSyncRef.current < 4_000) return;
+    syncInFlightRef.current = true;
+    lastSyncRef.current = Date.now();
+    try {
+      /*
+        Only what came after the newest stored message, when the server knows
+        how (it answers `totalCount: -1` on that path). `hasMore` there means
+        "too much was missed, read the newest page instead". A server without
+        the cursor ignores it and sends the newest page, which merges the same.
+      */
+      const cursor = newestCursor(serverMessagesRef.current);
+      type Page = Awaited<ReturnType<typeof api.threadMessages>> & {
+        totalCount?: number;
+        queueMetrics?: unknown;
+      };
+      let res: Page = cursor
+        ? await api.fetch<Page>(
+            `/api/chat?threadId=${encodeURIComponent(id)}&limit=20&after=${encodeURIComponent(cursor)}`,
+          )
+        : await api.threadMessages(id, { limit: 20 });
+      if (cursor && res.totalCount === -1 && res.hasMore) {
+        res = await api.threadMessages(id, { limit: 20 });
+      }
+      if (threadIdRef.current !== id) return;
+      if (res.thread?.id === id) patchThread(res.thread);
+      const page = mapServerMessages(res.messages ?? []);
+      const known = serverMessagesRef.current;
+      const knownIds = new Set(known.map((m) => m.id));
+      const knownClientIds = new Set(known.map((m) => m.clientMessageId).filter(Boolean));
+      const arrivals = page.filter(
+        (m) =>
+          !knownIds.has(m.id) &&
+          !(m.clientMessageId && knownClientIds.has(m.clientMessageId)) &&
+          m.sender !== "user",
+      );
+      setServerMessages((prev) => mergeNewestPage(prev, page));
+      if (res.queueMetrics !== undefined) setLiveQueueMetrics((res.queueMetrics as any) ?? null);
+      notePeerTyping(Boolean(res.typers?.some((t) => t.senderRole !== "user")));
+      noteArrival(arrivals.length);
+    } catch (err) {
+      console.warn("[chat:resync_failed]", err);
+    } finally {
+      syncInFlightRef.current = false;
+    }
+  }, [mapServerMessages, notePeerTyping, noteArrival, patchThread]);
+
+  const { isConnected } = useChatRealtime({
     threadId: threadId || null,
     surface: "user",
     onMessageCreated: (rawMsg, clientMsgId) => {
+      const mapped = mapServerMessage(rawMsg);
+      // An unreadable live row is dropped, not rendered as a broken bubble.
+      if (!mapped) return;
+      const fromOtherSide = mapped.sender !== "user";
+      const alreadyShown = serverMessagesRef.current.some((m) => m.id === mapped.id);
+      if (mapped.senderRole === "assistant") {
+        freshBotIdsRef.current.add(mapped.id);
+        setIsBotThinking(false);
+      }
+      if (mapped.senderRole === "admin") clearPeerTyping();
+
       setServerMessages((prev) => {
         const existsById = prev.some((m) => m.id === rawMsg.id);
         if (existsById) return prev;
@@ -1425,45 +1756,48 @@ export default function ChatView({
           ? prev.findIndex((m) => m.clientMessageId === clientMsgId || m.id === clientMsgId)
           : -1;
 
-        const mapped = mapServerMessage(rawMsg);
-        // An unreadable live row is dropped, not rendered as a broken bubble.
-        if (!mapped) return prev;
         if (existingTempIndex !== -1) {
           const copy = [...prev];
           copy[existingTempIndex] = { ...mapped, status: "sent" };
           return copy;
         }
-        return [...prev, mapped];
+        return withCards(mapped).reduce(appendUnique, prev);
       });
 
-      const container = messagesContainerRef.current;
-      if (container) {
-        const distanceFromBottom =
-          container.scrollHeight - container.scrollTop - container.clientHeight;
-        if (distanceFromBottom > 150) {
-          setUnreadCountBelow((c) => c + 1);
-          setShowScrollBottomPill(true);
-        } else {
-          setTimeout(() => {
-            messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-          }, 50);
-        }
-      }
+      if (fromOtherSide && !alreadyShown) noteArrival(1);
     },
     onTypingUpdate: (typers) => {
-      const isAnyAdminTyping = typers.some((t) => t.senderRole !== "user");
-      setIsPeerTyping(isAnyAdminTyping);
+      notePeerTyping(typers.some((t) => t.senderRole !== "user"));
     },
-    onPresenceUpdate: () => {
-      // In customer chat, if we get an update, we assume admin is online
-      setIsOnline(true);
-    },
+    onThreadUpdated: (thread) => patchThread(thread),
     onQueueUpdated: (metrics) => {
       if (metrics) {
         setLiveQueueMetrics(metrics);
       }
     },
+    onReconnected: () => {
+      // Whatever was said while the stream was down never comes down it.
+      clearPeerTyping();
+      void syncNewest();
+    },
   });
+
+  const { showReconnecting } = useChatResync({
+    threadId,
+    isConnected,
+    resync: syncNewest,
+  });
+
+  /*
+    The zero-cost backstop: the thread list is already polled for the history
+    drawer, and when it knows of a message newer than any on screen, the live
+    stream missed something.
+  */
+  const currentThreadLastMessageAt = threads.find((t) => t.id === threadId)?.lastMessageAt;
+  useEffect(() => {
+    if (!threadId || isThreadLoading) return;
+    if (threadIsAhead(currentThreadLastMessageAt, serverMessagesRef.current)) void syncNewest();
+  }, [currentThreadLastMessageAt, threadId, isThreadLoading, syncNewest]);
 
   // Load older messages (Cursor Pagination with scroll preservation)
   const handleLoadOlder = async () => {
@@ -1476,13 +1810,22 @@ export default function ChatView({
     const prevScrollTop = container ? container.scrollTop : 0;
 
     try {
-      const res = await api.threadMessages(threadId, { before: nextCursor, limit: 15 });
-      // Drop results if user switched threads while loading older messages
-      if (threadId !== targetThreadId) return;
+      const res = await api.threadMessages(targetThreadId, { before: nextCursor, limit: 15 });
+      /*
+        Drop results if the member switched threads while they loaded. This
+        compared the captured id with itself — always equal — so an older page
+        of one conversation could land at the top of another.
+      */
+      if (threadIdRef.current !== targetThreadId) return;
 
       const olderMapped = mapServerMessages(res.messages);
 
-      setServerMessages((prev) => [...olderMapped, ...prev]);
+      // Above the reader, never a reason to scroll them anywhere.
+      prependingRef.current = true;
+      setServerMessages((prev) => {
+        const shown = new Set(prev.map((m) => m.id));
+        return [...olderMapped.filter((m) => !shown.has(m.id)), ...prev];
+      });
       setHasMore(res.hasMore ?? false);
       setNextCursor(res.nextCursor ?? null);
 
@@ -1492,6 +1835,7 @@ export default function ChatView({
           const newScrollHeight = container.scrollHeight;
           container.scrollTop = prevScrollTop + (newScrollHeight - prevScrollHeight);
         }
+        prependingRef.current = false;
       });
     } catch (err) {
       console.error("Failed to load older messages", err);
@@ -1526,6 +1870,9 @@ export default function ChatView({
     const el = document.getElementById(`msg-${msgId}`);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      // Not loaded yet: say so, rather than a tap that does nothing.
+      toast.info(say(CHAT_COPY.olderMessage));
     }
     setTimeout(() => {
       setHighlightedMessageId(null);
@@ -1538,6 +1885,9 @@ export default function ChatView({
     if (!container) return;
     const distanceFromBottom =
       container.scrollHeight - container.scrollTop - container.clientHeight;
+    const near = distanceFromBottom < 120;
+    // A scroll we started is still travelling: it is not the reader leaving.
+    if (near || Date.now() > autoScrollUntilRef.current) nearBottomRef.current = near;
     if (distanceFromBottom < 100) {
       setShowScrollBottomPill(false);
       setUnreadCountBelow(0);
@@ -1561,16 +1911,29 @@ export default function ChatView({
     }, 2500);
   };
 
-  // Auto-scroll on initial load or new messages if near bottom
+  // Auto-scroll on initial load or new messages, only for a reader already at the end
   useEffect(() => {
-    if (!showScrollBottomPill) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [serverMessages.length, localMessages.length, isPeerTyping]);
+    if (prependingRef.current) return;
+    if (nearBottomRef.current) scrollToEnd("smooth");
+  }, [
+    serverMessages.length,
+    localMessages.length,
+    isPeerTyping,
+    isBotThinking,
+    isRequestingHuman,
+    scrollToEnd,
+  ]);
 
   // Deduplicate and sanitize messages to prevent duplicate cards and double rendering
   const messages = useMemo(() => {
-    const rawList: DisplayMessage[] = isHumanChat ? serverMessages : localMessages;
+    /*
+      Before a signed-in member's first thread exists, their first bubble is
+      already in `serverMessages` (it is the thread being made), shown after
+      anything local such as a notice.
+    */
+    const rawList: DisplayMessage[] = isHumanChat
+      ? serverMessages
+      : [...localMessages, ...serverMessages];
     const seenIds = new Set<string>();
     const seenOtpKeys = new Set<string>();
     const filtered: DisplayMessage[] = [];
@@ -1613,40 +1976,11 @@ export default function ChatView({
 
   const pushLocal = (message: DisplayMessage) => setLocalMessages((prev) => [...prev, message]);
 
-  const hasAccountCards = useMemo(
-    () => messages.some((m) => m.type === "account_card"),
-    [messages],
-  );
 
-  useEffect(() => {
-    if (isOrderMode) {
-      if (currentOrder?.status === "completed") {
-        setSuggestions([
-          "شكراً لكم، تم الاستلام بنجاح ✨",
-          "تقييم الخدمة",
-          "تفاصيل الفاتورة",
-          "طلب لعبة جديدة",
-        ]);
-      } else if (hasAccountCards) {
-        setSuggestions([
-          "تم تسجيل الدخول بنجاح 👍",
-          "واجهت مشكلة في كلمة المرور",
-          "كيف أفعل الحساب كجهاز رئيسي؟",
-          "طلب رمز التحقق 2FA",
-          "تفاصيل الفاتورة",
-        ]);
-      } else {
-        setSuggestions([
-          "كم الوقت المتبقي للتسليم؟",
-          "أنا جاهز لاستلام الحساب",
-          "تفاصيل الفاتورة",
-          "هل يمكن تعديل بيانات الطلب؟",
-        ]);
-      }
-    } else {
-      setSuggestions(["تصفح الألعاب", "أحدث الإكسسوارات", "تحدث مع الدعم"]);
-    }
-  }, [isOrderMode, currentOrder?.status, hasAccountCards]);
+  /*
+    The fixed chip lists that used to be set here were never shown: the
+    contextual set below is never empty, so it always won. They are gone.
+  */
 
   // Send message handler with optimistic UI
   /*
@@ -1683,6 +2017,72 @@ export default function ChatView({
     }
   };
 
+  /** A `blob:` preview to release later — once the stored copy replaces it, or on leaving. */
+  const trackBlobUrl = (url: string) => {
+    blobUrlsRef.current.add(url);
+    return url;
+  };
+  const releaseBlobUrl = (url: unknown) => {
+    if (typeof url !== "string" || !blobUrlsRef.current.has(url)) return;
+    blobUrlsRef.current.delete(url);
+    URL.revokeObjectURL(url);
+  };
+
+  /**
+   * The member's conversation, made if it does not exist yet.
+   *
+   * Shared by text, voice, pictures and retries so all four behave alike: the
+   * bubble goes up first, the thread is made, and the thread is *adopted* —
+   * the loader keeps what is on screen instead of clearing it. Concurrent
+   * sends share one creation.
+   */
+  const creatingThreadRef = useRef<Promise<string> | null>(null);
+  const ensureThread = async (): Promise<string> => {
+    const current = threadIdRef.current;
+    if (current) return current;
+    if (creatingThreadRef.current) return creatingThreadRef.current;
+    const creation = (async () => {
+      const created = await createThread.mutateAsync({
+        subject: "محادثة المساعد الآلي",
+        chatType: "AUTOMATED_SUPPORT",
+      });
+      const id = created?.thread?.id;
+      if (!id) throw new Error(tr("تعذر بدء المحادثة."));
+      adoptThread(id);
+      return id;
+    })();
+    creatingThreadRef.current = creation;
+    try {
+      return await creation;
+    } finally {
+      creatingThreadRef.current = null;
+    }
+  };
+
+  /** Mark one bubble failed, with the reason, and say it out loud. */
+  const markFailed = (match: (m: DisplayMessage) => boolean, reason: string) => {
+    toast.error(reason);
+    setServerMessages((prev) =>
+      prev.map((m) => (match(m) ? { ...m, status: "failed", failureReason: reason } : m)),
+    );
+  };
+
+  /**
+   * The assistant's answer from the POST response, added unless the live
+   * stream already brought it.
+   *
+   * Only a brand-new thread used to read it; in an existing automated thread
+   * only the chips were taken, so with the stream down the member asked a
+   * question and got silence.
+   */
+  const showAssistantReply = (raw: ChatMessage | null | undefined, targetThreadId: string) => {
+    if (!raw || threadIdRef.current !== targetThreadId) return;
+    const reply = mapServerMessage(raw);
+    if (!reply) return;
+    freshBotIdsRef.current.add(reply.id);
+    setServerMessages((prev) => withCards(reply).reduce(appendUnique, prev));
+  };
+
   /** Stop the recording and send it: upload, then post it to the conversation. */
   const sendVoiceNote = async () => {
     const note = await voice.stop();
@@ -1692,30 +2092,16 @@ export default function ChatView({
     }
     const file = voiceFile(note.blob, note.mime);
     const tempId = `voice-${Date.now()}`;
-    const preview = URL.createObjectURL(note.blob);
+    const preview = trackBlobUrl(URL.createObjectURL(note.blob));
 
-    let targetThreadId = threadId;
-    try {
-      if (!targetThreadId) {
-        const created = await createThread.mutateAsync({
-          subject: "محادثة المساعد الآلي",
-          chatType: "AUTOMATED_SUPPORT",
-        });
-        targetThreadId = created?.thread?.id;
-        if (!targetThreadId) throw new Error(tr("تعذر بدء المحادثة."));
-        setThreadId(targetThreadId);
-      }
-    } catch (err) {
-      toast.error(err instanceof Error && err.message ? err.message : tr("تعذر بدء المحادثة."));
-      return;
-    }
-
+    // The bubble first, so the member sees it whether or not a thread exists yet.
     setServerMessages((prev) => [
       ...prev,
       {
         id: tempId,
         clientMessageId: tempId,
         sender: "user",
+        senderRole: "user",
         text: "",
         type: "audio",
         payload: { audioUrl: preview, durationMs: note.durationMs },
@@ -1724,7 +2110,15 @@ export default function ChatView({
         createdAt: new Date().toISOString(),
       },
     ]);
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    scrollToEnd("smooth");
+
+    let targetThreadId: string;
+    try {
+      targetThreadId = await ensureThread();
+    } catch (err) {
+      markFailed((m) => m.id === tempId, failureText(err, tr("تعذر بدء المحادثة.")));
+      return;
+    }
 
     try {
       const { url } = await uploadFileWithProgress(file, "chat", (pct) =>
@@ -1737,6 +2131,7 @@ export default function ChatView({
           m.id === tempId ? { ...m, payload: { audioUrl: url, durationMs: note.durationMs } } : m,
         ),
       );
+      releaseBlobUrl(preview);
       const res = await api.sendMessage({
         threadId: targetThreadId,
         audioUrl: url,
@@ -1744,31 +2139,107 @@ export default function ChatView({
         clientMessageId: tempId,
       });
       setServerMessages((prev) =>
-        prev.map((m) => (m.id === tempId ? confirmedBubble(res.message, m) : m)),
+        uniqueById(prev.map((m) => (m.id === tempId ? confirmedBubble(res.message, m) : m))),
       );
+      absorbThread(res);
     } catch (err) {
-      const reason =
-        err instanceof Error && err.message
-          ? err.message
-          : tr("تعذر إرسال الرسالة الصوتية. حاول مرة أخرى.");
-      toast.error(reason);
-      setServerMessages((prev) =>
-        prev.map((m) => (m.id === tempId ? { ...m, status: "failed", failureReason: reason } : m)),
-      );
+      const reason = failureText(err, tr("تعذر إرسال الرسالة الصوتية. حاول مرة أخرى."));
+      markFailed((m) => m.id === tempId, reason);
     }
   };
 
-  const handleSend = async (customText?: string) => {
+  /**
+   * A signed-in member's text: one path for every kind of thread.
+   *
+   * The bubble goes up, the thread is made if there is none, the message is
+   * posted, and the assistant's answer (when this is its thread) is shown from
+   * the response. A failure marks this bubble failed with its reason — it no
+   * longer falls through to the guests' in-page assistant, which answered a
+   * member whose message had in fact been lost.
+   */
+  const sendMemberText = async (value: string, retrying?: DisplayMessage) => {
+    const clientMessageId = retrying?.clientMessageId || retrying?.id || newClientMessageId();
+    const matches = (m: DisplayMessage) =>
+      m.clientMessageId === clientMessageId || m.id === clientMessageId;
+    if (retrying) {
+      setServerMessages((prev) =>
+        prev.map((m) => (matches(m) ? { ...m, status: "sending", failureReason: undefined } : m)),
+      );
+    } else {
+      setServerMessages((prev) => [
+        ...prev,
+        {
+          id: clientMessageId,
+          clientMessageId,
+          sender: "user",
+          senderRole: "user",
+          text: value,
+          createdAt: new Date().toISOString(),
+          status: "sending",
+        },
+      ]);
+    }
+    scrollToEnd("smooth");
+
+    const hadThread = Boolean(threadIdRef.current);
+    let targetThreadId: string;
+    try {
+      targetThreadId = await ensureThread();
+    } catch (err) {
+      markFailed(matches, failureText(err, tr("تعذر بدء المحادثة.")));
+      return;
+    }
+
+    // Only the assistant answers on the spot; a person's reply comes later.
+    const assistantAnswers = !hadThread || isAutomatedThread;
+    if (assistantAnswers) setIsBotThinking(true);
+    try {
+      const res = await api.sendMessage({
+        threadId: targetThreadId,
+        text: value,
+        clientMessageId,
+        pageContext: {
+          path: typeof window !== "undefined" ? window.location.pathname : "/chat",
+        },
+        viewHistory: viewHistoryForSupport(),
+      });
+
+      // Update optimistic item with confirmed message
+      setServerMessages((prev) =>
+        uniqueById(prev.map((m) => (matches(m) ? confirmedBubble(res.message, m) : m))),
+      );
+      showAssistantReply(res.assistant, targetThreadId);
+      absorbThread(res);
+      if (!hadThread) void queryClient.invalidateQueries({ queryKey: ["threads"] });
+    } catch (err) {
+      markFailed(matches, failureText(err, say(CHAT_COPY.messageNotSent)));
+    } finally {
+      if (assistantAnswers) setIsBotThinking(false);
+    }
+  };
+
+  /** A person is asked for where one is already on the line: the order's, or support's. */
+  const personIsInThisThread = isOrderMode || (isHumanChat && !isAutomatedThread);
+
+  const handleSend = async (customText?: string, options?: { plain?: boolean }) => {
     const value = (customText !== undefined ? customText : inputText).trim();
     if (!value) return;
 
     if (
-      value === "تفاصيل الفاتورة" ||
-      value.toLowerCase() === "invoice details" ||
-      value === "الفاتورة"
+      !options?.plain &&
+      (value === "تفاصيل الفاتورة" ||
+        value.toLowerCase() === "invoice details" ||
+        value === "الفاتورة")
     ) {
       if (currentOrder) {
+        /*
+          The chip opens the invoice, and that is all it does. It went on to
+          post «تفاصيل الفاتورة» to support as well, so every look at the
+          invoice became a message the admin had to read.
+        */
         setSelectedInvoiceOrder(currentOrder);
+        if (customText === undefined) setInputText("");
+        return;
       }
     }
 
@@ -1780,109 +2251,28 @@ export default function ChatView({
 
     const lowerVal = value.toLowerCase().trim();
     if (
-      value === "تحدث مع الدعم" ||
-      value === "تحدث مع الإدارة" ||
-      value === "الدعم البشري" ||
-      lowerVal === "talk to support" ||
-      lowerVal === "live support" ||
-      lowerVal === "human support" ||
-      lowerVal === "talk to admin" ||
-      lowerVal === "destekle görüş" ||
-      lowerVal === "bi piştgiriyê re biaxive"
+      !options?.plain &&
+      (value === "تحدث مع الدعم" ||
+        value === "تحدث مع الإدارة" ||
+        value === "الدعم البشري" ||
+        lowerVal === "talk to support" ||
+        lowerVal === "live support" ||
+        lowerVal === "human support" ||
+        lowerVal === "talk to admin" ||
+        lowerVal === "destekle görüş" ||
+        lowerVal === "bi piştgiriyê re biaxive")
     ) {
-      void handleRequestHumanSupport();
-      return;
-    }
-
-    if (isHumanChat && threadId) {
-      const clientMessageId = `client-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      const optimisticMsg: DisplayMessage = {
-        id: clientMessageId,
-        clientMessageId,
-        sender: "user",
-        text: value,
-        createdAt: new Date().toISOString(),
-        status: "sending",
-      };
-
-      setServerMessages((prev) => [...prev, optimisticMsg]);
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-
-      try {
-        const res = await api.sendMessage({
-          threadId,
-          text: value,
-          clientMessageId,
-          pageContext: {
-            path: typeof window !== "undefined" ? window.location.pathname : "/chat",
-          },
-          viewHistory: viewHistoryForSupport(),
-        });
-
-        // Update optimistic item with confirmed message
-        setServerMessages((prev) =>
-          prev.map((m) =>
-            m.clientMessageId === clientMessageId ? confirmedBubble(res.message, m) : m,
-          ),
-        );
-
-        const chips = (res.assistant?.body?.["suggestions"] as string[] | undefined) ?? [];
-        if (chips.length) setSuggestions(chips);
-      } catch (err) {
-        setServerMessages((prev) =>
-          prev.map((m) => (m.clientMessageId === clientMessageId ? { ...m, status: "failed" } : m)),
-        );
+      // Where a person is already on the line, asking for one is just a message to them.
+      if (!personIsInThisThread) {
+        void handleRequestHumanSupport();
+        return;
       }
-      return;
     }
 
-    // A signed-in member with no conversation yet gets one created now, so the
-    // message is stored and answered in a thread rather than in page state.
+    // A signed-in member's message is stored and answered in a thread.
     if (user) {
-      try {
-        const created = await createThread.mutateAsync({
-          subject: "محادثة المساعد الآلي",
-          chatType: "AUTOMATED_SUPPORT",
-        });
-        const newThreadId = created?.thread?.id;
-        if (newThreadId) {
-          setThreadId(newThreadId);
-          const clientMessageId = `client-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-          setServerMessages([
-            {
-              id: clientMessageId,
-              clientMessageId,
-              sender: "user",
-              text: value,
-              createdAt: new Date().toISOString(),
-              status: "sending",
-            },
-          ]);
-          const res = await api.sendMessage({
-            threadId: newThreadId,
-            text: value,
-            clientMessageId,
-            pageContext: {
-              path: typeof window !== "undefined" ? window.location.pathname : "/chat",
-            },
-            viewHistory: viewHistoryForSupport(),
-          });
-          const echoed = mapServerMessage(res.message);
-          setServerMessages((prev) =>
-            prev.map((m) =>
-              m.clientMessageId === clientMessageId && echoed ? { ...echoed, status: "sent" } : m,
-            ),
-          );
-          const assistantReply = res.assistant ? mapServerMessage(res.assistant) : null;
-          if (assistantReply) {
-            setServerMessages((prev) => [...prev, assistantReply]);
-          }
-          void queryClient.invalidateQueries({ queryKey: ["threads"] });
-          return;
-        }
-      } catch (err) {
-        console.error("Failed to open a support conversation", err);
-      }
+      await sendMemberText(value);
+      return;
     }
 
     // Local / Guest AI chat
@@ -1893,7 +2283,7 @@ export default function ChatView({
       createdAt: new Date().toISOString(),
       status: "sent",
     });
-    setIsPeerTyping(true);
+    setIsBotThinking(true);
 
     const reply = supportAnswer(value, {
       products,
@@ -1901,14 +2291,15 @@ export default function ChatView({
       guides: (settings["guides"] as SupportContext["guides"]) ?? [],
       policies: (settings["policies"] as SupportContext["policies"]) ?? [],
       currencySymbol: activeCurrencyInfo?.symbol,
-      ...(user?.name ? { userName: user.name } : {}),
     });
 
     setTimeout(() => {
       const stamp = Date.now();
+      freshBotIdsRef.current.add(`${stamp}-ai`);
       pushLocal({
         id: `${stamp}-ai`,
         sender: "ai",
+        senderRole: "assistant",
         text: reply.text,
         createdAt: new Date().toISOString(),
         status: "sent",
@@ -1918,6 +2309,7 @@ export default function ChatView({
           pushLocal({
             id: `${stamp}-card-${index}`,
             sender: "ai",
+            senderRole: "assistant",
             text: card.text,
             type: "product",
             payload: { id: card.id, name: card.name, image: card.image ?? "" },
@@ -1928,6 +2320,7 @@ export default function ChatView({
           pushLocal({
             id: `${stamp}-card-${index}`,
             sender: "ai",
+            senderRole: "assistant",
             text: card.text,
             type: "image",
             payload: { imageUrl: card.url },
@@ -1936,8 +2329,8 @@ export default function ChatView({
           });
         }
       });
-      setIsPeerTyping(false);
-      setSuggestions(
+      setIsBotThinking(false);
+      setGuestChips(
         reply.suggestions.length ? reply.suggestions : ["تصفح الألعاب", "تحدث مع الدعم"],
       );
     }, 350);
@@ -1945,7 +2338,6 @@ export default function ChatView({
 
   // Retry sending a failed message
   const handleRetry = async (msg: DisplayMessage) => {
-    if (!threadId) return;
     /*
       A retry that carries a `blob:` URL is a retry that cannot work: it is a
       handle to a file in this tab's memory, and `isOwnUploadUrl` refuses it.
@@ -1958,22 +2350,43 @@ export default function ChatView({
       toast.error(tr("لم يكتمل رفع الصورة. أعد إرفاقها من جديد."));
       return;
     }
+    // A voice note is retried as a voice note — it used to be resent as empty text.
+    const audioUrl = msg.type === "audio" ? msg.payload?.["audioUrl"] : undefined;
+    if (typeof audioUrl === "string" && audioUrl.startsWith("blob:")) {
+      toast.error(say(CHAT_COPY.reRecord));
+      return;
+    }
+    const isText = !pendingImage && !audioUrl;
+    if (isText) {
+      await sendMemberText(msg.text, msg);
+      return;
+    }
+
     setServerMessages((prev) =>
-      prev.map((m) => (m.id === msg.id ? { ...m, status: "sending" } : m)),
+      prev.map((m) => (m.id === msg.id ? { ...m, status: "sending", failureReason: undefined } : m)),
     );
+    let targetThreadId: string;
     try {
+      targetThreadId = await ensureThread();
+    } catch (err) {
+      markFailed((m) => m.id === msg.id, failureText(err, tr("تعذر بدء المحادثة.")));
+      return;
+    }
+    try {
+      const durationMs = Number(msg.payload?.["durationMs"]) || undefined;
       const res = await api.sendMessage({
-        threadId,
-        text: msg.text,
-        imageUrl: msg.payload?.imageUrl as string | undefined,
+        threadId: targetThreadId,
+        ...(typeof audioUrl === "string"
+          ? { audioUrl, ...(durationMs ? { durationMs } : {}) }
+          : { text: msg.text, imageUrl: pendingImage as string | undefined }),
         clientMessageId: msg.clientMessageId || msg.id,
       });
       setServerMessages((prev) =>
-        prev.map((m) => (m.id === msg.id ? confirmedBubble(res.message, m) : m)),
+        uniqueById(prev.map((m) => (m.id === msg.id ? confirmedBubble(res.message, m) : m))),
       );
+      absorbThread(res);
     } catch (err) {
-      const reason =
-        err instanceof Error && err.message ? err.message : tr("تعذر الإرسال. حاول مرة أخرى.");
+      const reason = failureText(err, tr("تعذر الإرسال. حاول مرة أخرى."));
       toast.error(reason);
       setServerMessages((prev) =>
         prev.map((m) => (m.id === msg.id ? { ...m, status: "failed", failureReason: reason } : m)),
@@ -2028,133 +2441,131 @@ export default function ChatView({
       return;
     }
 
+    /*
+      A guest has nowhere to store a file. A member with no conversation yet
+      gets one made — this used to render the picture from the local blob URL,
+      mark it "sent" and make no request at all, and then (once that was fixed)
+      to upload with no bubble and no progress, the picture appearing only if
+      the live stream happened to deliver it.
+    */
+    if (!user) {
+      toast.error(tr("سجّل الدخول أولاً لإرسال صورة."));
+      return;
+    }
+
     const tempId = `upload-${Date.now()}`;
-    const objectUrl = URL.createObjectURL(file);
+    const objectUrl = trackBlobUrl(URL.createObjectURL(file));
+    const optimisticMsg: DisplayMessage = {
+      id: tempId,
+      clientMessageId: tempId,
+      sender: "user",
+      senderRole: "user",
+      text: "مرفق",
+      type: "image",
+      payload: { imageUrl: objectUrl },
+      status: "sending",
+      uploadProgress: 0,
+      createdAt: new Date().toISOString(),
+    };
+    setServerMessages((prev) => [...prev, optimisticMsg]);
+    scrollToEnd("smooth");
 
-    if (isHumanChat && threadId) {
-      const optimisticMsg: DisplayMessage = {
-        id: tempId,
-        clientMessageId: tempId,
-        sender: "user",
-        text: "مرفق",
-        type: "image",
-        payload: { imageUrl: objectUrl },
-        status: "sending",
-        uploadProgress: 0,
-        createdAt: new Date().toISOString(),
-      };
-      setServerMessages((prev) => [...prev, optimisticMsg]);
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    let targetThreadId: string;
+    try {
+      targetThreadId = await ensureThread();
+    } catch (err) {
+      markFailed((m) => m.id === tempId, failureText(err, tr("تعذر بدء المحادثة.")));
+      return;
+    }
 
-      try {
-        const { url } = await uploadFileWithProgress(file, "chat", (pct) => {
-          setServerMessages((prev) =>
-            prev.map((m) => (m.id === tempId ? { ...m, uploadProgress: pct } : m)),
-          );
-        });
-
-        /*
-          The stored URL replaces the local `blob:` one as soon as it exists.
-
-          Retry sends `msg.payload.imageUrl`, and this bubble carried the
-          object URL created for the preview. If the send then failed, every
-          retry posted `blob:https://banan.to/...` — which `isOwnUploadUrl`
-          refuses — so the button could never do anything but fail again. The
-          preview keeps working: the stored file is the same picture.
-        */
+    try {
+      const { url } = await uploadFileWithProgress(file, "chat", (pct) => {
         setServerMessages((prev) =>
-          prev.map((m) => (m.id === tempId ? { ...m, payload: { imageUrl: url } } : m)),
+          prev.map((m) => (m.id === tempId ? { ...m, uploadProgress: pct } : m)),
         );
+      });
 
-        const res = await api.sendMessage({
-          threadId,
-          imageUrl: url,
-          text: "مرفق",
-          clientMessageId: tempId,
-        });
-
-        setServerMessages((prev) =>
-          prev.map((m) => (m.id === tempId ? confirmedBubble(res.message, m) : m)),
-        );
-      } catch (err) {
-        /*
-          Say why. The server sends a precise reason — the format cannot be
-          converted, the hourly upload limit is spent, storage did not confirm
-          the write — and all of it was being discarded, so a dropped packet
-          and an unsupported photo looked identical to the member and produced
-          the same unactionable report.
-        */
-        const reason =
-          err instanceof Error && err.message ? err.message : tr("تعذر إرسال الصورة. حاول مرة أخرى.");
-        toast.error(reason);
-        setServerMessages((prev) =>
-          prev.map((m) =>
-            m.id === tempId ? { ...m, status: "failed", failureReason: reason } : m,
-          ),
-        );
-      }
-    } else {
       /*
-        No conversation open yet.
+        The stored URL replaces the local `blob:` one as soon as it exists.
 
-        This used to render the picture from the local blob URL, mark it
-        "sent", and make no request at all — nothing in storage, nothing in the
-        messages table, no notification. The member watched their own file
-        appear and be lost on reload. Typing text in the very same state
-        creates a thread and sends, so the two halves of one composer
-        disagreed.
+        Retry sends `msg.payload.imageUrl`, and this bubble carried the
+        object URL created for the preview. If the send then failed, every
+        retry posted `blob:https://banan.to/...` — which `isOwnUploadUrl`
+        refuses — so the button could never do anything but fail again. The
+        preview keeps working: the stored file is the same picture.
       */
-      if (!user) {
-        toast.error(tr("سجّل الدخول أولاً لإرسال صورة."));
-        return;
-      }
-      try {
-        const created = await createThread.mutateAsync({
-          subject: "محادثة المساعد الآلي",
-          chatType: "AUTOMATED_SUPPORT",
-        });
-        const newThreadId = created?.thread?.id;
-        if (!newThreadId) throw new Error(tr("تعذر بدء المحادثة."));
-        setThreadId(newThreadId);
-        const { url } = await uploadFileWithProgress(file, "chat");
-        await api.sendMessage({ threadId: newThreadId, imageUrl: url, text: "مرفق" });
-      } catch (err) {
-        const reason =
-          err instanceof Error && err.message ? err.message : tr("تعذر إرسال الصورة. حاول مرة أخرى.");
-        toast.error(reason);
-      }
+      setServerMessages((prev) =>
+        prev.map((m) => (m.id === tempId ? { ...m, payload: { imageUrl: url } } : m)),
+      );
+      releaseBlobUrl(objectUrl);
+
+      const res = await api.sendMessage({
+        threadId: targetThreadId,
+        imageUrl: url,
+        text: "مرفق",
+        clientMessageId: tempId,
+      });
+
+      setServerMessages((prev) =>
+        uniqueById(prev.map((m) => (m.id === tempId ? confirmedBubble(res.message, m) : m))),
+      );
+      absorbThread(res);
+    } catch (err) {
+      /*
+        Say why. The server sends a precise reason — the format cannot be
+        converted, the hourly upload limit is spent, storage did not confirm
+        the write — and all of it was being discarded, so a dropped packet
+        and an unsupported photo looked identical to the member and produced
+        the same unactionable report.
+      */
+      const reason = failureText(err, tr("تعذر إرسال الصورة. حاول مرة أخرى."));
+      toast.error(reason);
+      setServerMessages((prev) =>
+        prev.map((m) => (m.id === tempId ? { ...m, status: "failed", failureReason: reason } : m)),
+      );
     }
   };
 
   const handleSwitchToAutomatedSupport = async () => {
     startedBlankChatRef.current = false;
     if (!user) {
-      setThreadId(undefined);
+      goToThread(undefined);
+      return;
+    }
+    if (isAutomatedThread && threadId) {
+      toast.info(say(CHAT_COPY.alreadyWithBot));
       return;
     }
     const existingAiThread = threads.find(
       (t) => t.chatType === "AUTOMATED_SUPPORT" && t.status === "open" && !t.orderId,
     );
     if (existingAiThread) {
-      setThreadId(existingAiThread.id);
+      goToThread(existingAiThread.id);
     } else {
-      const res = await createThread.mutateAsync({
-        subject: "محادثة المساعد الآلي",
-        chatType: "AUTOMATED_SUPPORT",
-      });
-      if (res?.thread) {
-        setThreadId(res.thread.id);
+      try {
+        const res = await createThread.mutateAsync({
+          subject: "محادثة المساعد الآلي",
+          chatType: "AUTOMATED_SUPPORT",
+        });
+        if (res?.thread) goToThread(res.thread.id);
+      } catch (err) {
+        toast.error(failureText(err, tr("تعذر بدء المحادثة.")));
       }
     }
   };
 
   const executeActualHumanSupport = async () => {
-    setIsPeerTyping(true);
+    /*
+      Its own flag, not `isPeerTyping`: this finished by clearing the typing
+      indicator, so an admin who really was typing at that moment vanished.
+    */
+    setIsRequestingHuman(true);
     try {
-      const res = await api.requestHumanSupport(threadId);
+      const res = await api.requestHumanSupport(threadIdRef.current);
       if (res.isAvailable) {
         if (res.thread) {
-          setThreadId(res.thread.id);
+          startedBlankChatRef.current = false;
+          goToThread(res.thread.id);
           void queryClient.invalidateQueries({ queryKey: ["threads"] });
           toast.success(tr("تم إرسال طلبك للإدارة بنجاح — بانتظار المشرف"));
         }
@@ -2163,20 +2574,32 @@ export default function ChatView({
         const offlineMsg =
           res.offlineMessage ||
           `${tr("فريق الدعم غير متاح حاليًا. ساعات العمل:")} ${res.workingHoursText || "09:00 – 23:00"} ${tr("بتوقيت بغداد. يمكنك استخدام المساعد الآلي الآن، أو العودة خلال ساعات العمل.")}`;
-
-        if (!isHumanChat) {
-          pushLocal({
-            id: `${stamp}-offline`,
-            sender: "ai",
-            text: offlineMsg,
-            payload: { isOfflineNotice: true, action: "switch_to_automated_support" },
-          });
-        }
+        const notice: DisplayMessage = {
+          id: `${stamp}-offline`,
+          sender: "ai",
+          senderRole: "system",
+          localOnly: true,
+          text: offlineMsg,
+          createdAt: new Date().toISOString(),
+          status: "sent",
+          payload: {
+            isOfflineNotice: true,
+            action: "switch_to_automated_support",
+            ...(res.workingHoursText ? { workingHoursText: res.workingHoursText } : {}),
+          },
+        };
+        /*
+          Shown wherever the member is looking. It went only into the guests'
+          list, so a signed-in member asking for a person out of hours saw
+          nothing happen at all.
+        */
+        if (threadIdRef.current) setServerMessages((prev) => [...prev, notice]);
+        else pushLocal(notice);
       }
     } catch {
       toast.error(tr("تعذر إرسال طلب الدعم"));
     } finally {
-      setIsPeerTyping(false);
+      setIsRequestingHuman(false);
     }
   };
 
@@ -2235,6 +2658,26 @@ export default function ChatView({
     }, 1000);
   };
 
+  /*
+    Leaving the chat stops the countdown and its request — it used to fire
+    `request_human` from a screen the member had already closed — and lets
+    go of the timers and previews this screen made.
+  */
+  useEffect(
+    () => () => {
+      if (supportCountdownTimerRef.current) {
+        clearInterval(supportCountdownTimerRef.current);
+        supportCountdownTimerRef.current = null;
+      }
+      if (peerTypingTimerRef.current) clearTimeout(peerTypingTimerRef.current);
+      const markRead = markReadRef.current;
+      if (markRead.timer) clearTimeout(markRead.timer);
+      for (const url of blobUrlsRef.current) URL.revokeObjectURL(url);
+      blobUrlsRef.current.clear();
+    },
+    [],
+  );
+
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
@@ -2259,8 +2702,6 @@ export default function ChatView({
 
   const displayName = isHydrated ? user?.name?.trim() || "" : "";
   const firstName = displayName ? displayName.split(" ")[0] : isAr ? "بك" : "there";
-
-  const isAutomatedThread = !threadId || currentThread?.chatType === "AUTOMATED_SUPPORT";
 
   /*
     «كيف نخبرك عند الرد؟» — asked once the member's first message to a person
@@ -2319,18 +2760,67 @@ export default function ChatView({
       isCompleted: currentOrder?.status === "completed",
     });
 
-    return dynamicChips.length > 0 ? dynamicChips : suggestions;
+    /*
+      After an assistant reply, the assistant's own chips — they answer what
+      was just said, and include the way to a person when it said it would
+      hand over. The contextual set used to replace them every time, so the
+      bot's chips (and its hand-over chip) were never seen.
+    */
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      const message = messages[i]!;
+      if (message.sender === "user") break;
+      if (message.id.includes("-card-")) continue;
+      if (message.senderRole === "assistant") {
+        const chips = isHumanChat ? botChips(message.payload) : guestChips;
+        if (chips.length) return chips;
+      }
+      break;
+    }
+    return dynamicChips;
   }, [
     isOrderMode,
     isAutomatedThread,
+    isHumanChat,
     currentThread?.chatType,
     currentThread?.orderId,
     activeOrderId,
     currentOrder?.status,
     currentOrder?.paymentStatus,
     messages,
-    suggestions,
+    guestChips,
   ]);
+
+  const unreadThreads = useMemo(() => unreadThreadCount(threads, threadId), [threads, threadId]);
+
+  /** The name over a run of shop-side bubbles: the assistant, or the person. */
+  const speakerOf = (msg: DisplayMessage): { name: string; bot: boolean } | null => {
+    const role = msg.senderRole ?? (msg.sender === "ai" && !isHumanChat ? "assistant" : undefined);
+    if (role === "assistant") return { name: say(CHAT_COPY.bot), bot: true };
+    if (role === "admin") return { name: msg.senderName?.trim() || say(CHAT_COPY.team), bot: false };
+    return null;
+  };
+  const queueAdminStatus = liveQueueMetrics?.adminStatus || adminStatus;
+
+  /** «بانتظار المشرف · …», or the team's hours when nobody is on. */
+  const waitingStrip = useMemo(() => {
+    if (!user || isOrderMode || isAutomatedThread || !currentThread) return null;
+    if (currentThread.status !== "open") return null;
+    if (adminAvailability && !adminAvailability.isAvailable) {
+      const hours = adminAvailability.workingHoursText;
+      return {
+        tone: "offline" as const,
+        text: hours
+          ? `${say(CHAT_COPY.teamAway)} · ${say(CHAT_COPY.workingHours)}: ${hours}`
+          : say(CHAT_COPY.teamAway),
+      };
+    }
+    const waiting = currentThread.mode === "WAITING_FOR_ADMIN" || Boolean(currentThread.needsAdmin);
+    if (!waiting) return null;
+    return {
+      tone: "waiting" as const,
+      text: `${say(CHAT_COPY.waitingForAdmin)} · ${say(CHAT_COPY.replyHere)}`,
+    };
+  }, [user, isOrderMode, isAutomatedThread, currentThread, adminAvailability]);
 
   const handleSuggestionClick = (text: string) => {
     /*
@@ -2346,8 +2836,18 @@ export default function ChatView({
       }
       return;
     }
-    if (text.includes("التحدث مع الإدارة") || text.includes("التحدث مع المشرف")) {
-      void handleRequestHumanSupport();
+    /*
+      Every chip that asks for a person — «موظف», «الإدارة», «المشرف» — and not
+      just two of the spellings: «👤 التحدث مع موظف» went out as text, the
+      assistant answered with the same chip, and round it went.
+
+      In an order or support thread a person is already on the line, so the
+      chip is simply said to them there; it used to move the member into a
+      separate support conversation and away from their order.
+    */
+    if (asksForPerson(text)) {
+      if (personIsInThisThread) void handleSend(tr(text), { plain: true });
+      else void handleRequestHumanSupport();
       return;
     }
     void handleSend(tr(text));
@@ -2371,7 +2871,7 @@ export default function ChatView({
         <button
           onClick={onBack}
           aria-label={tr("رجوع")}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-card text-[var(--ink)] transition-all hover:bg-[var(--surface-3)] active:scale-95 cursor-pointer"
+          className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-card text-[var(--ink)] transition-all hover:bg-[var(--surface-3)] active:scale-95 cursor-pointer before:absolute before:-inset-1 before:content-['']"
         >
           <ArrowRight
             className="h-4 w-4 rtl:rotate-0 ltr:rotate-180 text-[var(--ink)]"
@@ -2444,15 +2944,16 @@ export default function ChatView({
                 <Sparkles className="h-3 w-3" />
                 {tr("رد فوري")}
               </span>
-            ) : isOnline ? (
-              <span className="flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                {tr("متصل الآن")}
-              </span>
             ) : (
-              <span className="flex items-center gap-1 rounded-full bg-stone-500/15 px-2 py-0.5 text-[10px] font-bold text-stone-600 dark:text-stone-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-stone-400" />
-                {tr("غير متصل")}
+              /*
+                Which conversation this is — not whether anyone is there. The
+                green «متصل الآن» was always on: the server answers "online"
+                for every member request, so it promised a person who might be
+                asleep. Whether one is coming is the strip under the header.
+              */
+              <span className="flex items-center gap-1 rounded-full bg-[var(--surface-3)] px-2 py-0.5 text-[10px] font-bold text-[var(--ink)]/80">
+                <Headset className="h-3 w-3" aria-hidden="true" />
+                {say(CHAT_COPY.humanSupport)}
               </span>
             )}
           </div>
@@ -2486,7 +2987,7 @@ export default function ChatView({
               rel="noopener noreferrer"
               title={tr("شرح الحسابات وطرق تسجيل الدخول")}
               aria-label={tr("شرح الحسابات وطرق تسجيل الدخول")}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-3)] cursor-pointer"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-3)] cursor-pointer before:absolute before:-inset-1 before:content-['']"
             >
               <BookOpen className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </a>
@@ -2494,7 +2995,8 @@ export default function ChatView({
           {isHumanChat && (
             <button
               onClick={() => setIsSearching(!isSearching)}
-              className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer ${
+              aria-label={tr("بحث في المحادثة...")}
+              className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer before:absolute before:-inset-1 before:content-[''] ${
                 isSearching
                   ? "bg-[var(--ink)] text-[var(--page)]"
                   : "text-[var(--ink)] hover:bg-[var(--surface-3)]"
@@ -2508,26 +3010,64 @@ export default function ChatView({
             onClick={() => setShowHistory(true)}
             // The label is icon-only below `sm`, so it needs an accessible name.
             aria-label={tr("المحادثات السابقة")}
-            className="relative flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2 text-[12px] font-bold text-[var(--ink)] transition-colors hover:bg-[var(--surface-3)] cursor-pointer"
+            className="relative flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2 text-[12px] font-bold text-[var(--ink)] transition-colors hover:bg-[var(--surface-3)] cursor-pointer before:absolute before:-inset-1 before:content-['']"
             dir={isRtl ? "rtl" : "ltr"}
           >
             <Clock className="h-4 w-4" strokeWidth={1.75} />
             <span className="hidden sm:inline">{tr("المحادثات السابقة")}</span>
-            {threads.length > 0 && (
+            {/*
+              Unread conversations, not all of them: it showed the number of
+              threads in unread colours, so six old chats read as six waiting.
+            */}
+            {unreadThreads > 0 && (
               <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--ink)] px-1 text-[9px] font-extrabold text-[var(--page)] sm:static">
-                {threads.length}
+                {unreadThreads}
               </span>
             )}
           </button>
         </div>
       </div>
 
+      {/* The live stream is down: say so, quietly, instead of looking idle. */}
+      {showReconnecting && (
+        <div
+          role="status"
+          className="flex items-center justify-center gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-3 py-1 text-[11px] font-semibold text-[var(--muted-ink)]"
+        >
+          <span className="h-3 w-3 animate-spin rounded-full border-2 border-[var(--muted-ink)] border-t-transparent" />
+          {say(CHAT_COPY.reconnecting)}
+        </div>
+      )}
+
+      {/*
+        Who the member is waiting for, in a support conversation. Driven by the
+        thread's own state and the team's working hours — there is no queue
+        tracker outside orders, so nothing else said a person was coming.
+      */}
+      {waitingStrip && (
+        <div
+          role="status"
+          className={`flex items-center justify-center gap-2 border-b px-3 py-1.5 text-[11.5px] font-semibold ${
+            waitingStrip.tone === "offline"
+              ? "border-stone-500/20 bg-stone-500/10 text-[var(--ink)]/80"
+              : "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300"
+          }`}
+        >
+          <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="line-clamp-2 min-w-0 text-center leading-snug">{waitingStrip.text}</span>
+        </div>
+      )}
+
       {/* Where the order stands, and the one thing to do next. */}
       {isOrderMode && currentOrder?.status !== "completed" && (
         <DeliveryTracker
           stage={liveQueueMetrics?.deliveryStage}
-          position={liveQueueMetrics?.position || currentQueueIndex || 1}
-          aheadCount={liveQueueMetrics?.aheadCount ?? Math.max(0, currentQueueIndex - 1)}
+          position={liveQueueMetrics?.position || undefined}
+          aheadCount={liveQueueMetrics?.aheadCount}
+          offline={queueAdminStatus === "offline"}
+          workingHoursText={
+            liveQueueMetrics?.workingHoursText || adminAvailability?.workingHoursText
+          }
           etaText={liveQueueMetrics?.estimatedWaitTime || liveQueueMetrics?.estimatedMinutesText}
           itemTitle={activeDeliveryItem?.title}
           itemNumber={activeDeliveryItem ? activeDeliveryItem.number : undefined}
@@ -2561,7 +3101,8 @@ export default function ChatView({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute end-3 text-[var(--muted-ink)] hover:text-[var(--ink)] cursor-pointer"
+                  aria-label={say(CHAT_COPY.clearSearch)}
+                  className="absolute end-0 flex h-11 w-11 items-center justify-center text-[var(--muted-ink)] hover:text-[var(--ink)] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -2690,7 +3231,7 @@ export default function ChatView({
                     className="text-[30px] font-black leading-[1.2] tracking-[-0.03em] text-[var(--ink)] sm:text-[36px] text-right"
                     dir="rtl"
                   >
-                    {user?.name ? (
+                    {displayName ? (
                       <>
                         Silav{" "}
                         <SquigglyText
@@ -2729,7 +3270,7 @@ export default function ChatView({
                     className="text-[28px] font-black leading-[1.2] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px] text-left"
                     dir="ltr"
                   >
-                    {user?.name ? (
+                    {displayName ? (
                       <>
                         Merhaba{" "}
                         <SquigglyText
@@ -2768,7 +3309,7 @@ export default function ChatView({
                     className="text-[28px] font-black leading-[1.2] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px] text-left"
                     dir="ltr"
                   >
-                    {user?.name ? (
+                    {displayName ? (
                       <>
                         Hello{" "}
                         <SquigglyText
@@ -2871,8 +3412,19 @@ export default function ChatView({
               const startsDay = day !== null && day !== dayOf(previous);
               const nextDay = dayOf(next);
               const sameDayAsNext = nextDay === null || nextDay === day;
-              const startsRun = !previous || previous.sender !== msg.sender || startsDay;
-              const endsRun = !next || next.sender !== msg.sender || !sameDayAsNext;
+              /*
+                The assistant, a person and the system are different speakers
+                even though none of them is the member: a change of speaker on
+                the shop's side starts a new run, under its own name.
+              */
+              const startsRun = !previous || previous.sender !== msg.sender || startsDay || (!isMine && previous.senderRole !== msg.senderRole);
+              const endsRun = !next || next.sender !== msg.sender || !sameDayAsNext || (!isMine && next.senderRole !== msg.senderRole);
+              const isSystemNote =
+                msg.senderRole === "system" &&
+                !msg.type &&
+                !isOfflineNotice(msg.payload as Record<string, unknown> | undefined);
+              const speaker = isMine || isSystemNote ? null : speakerOf(msg);
+              const isFailed = isMine && msg.status === "failed";
 
               return (
                 <React.Fragment key={msg.id}>
@@ -2880,6 +3432,20 @@ export default function ChatView({
                     <div className="mb-1 mt-4 flex justify-center first:mt-1">
                       <span className="rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--muted-ink)]">
                         {dayLabel(msg.createdAt, lang)}
+                      </span>
+                    </div>
+                  )}
+                  {startsRun && speaker && (
+                    <div
+                      className={`mt-3 flex w-fit items-center gap-1 px-1 text-[10.5px] font-semibold text-[var(--muted-ink)] ${bubbleSide(false)}`}
+                    >
+                      {speaker.bot ? (
+                        <Bot className="h-3 w-3" aria-hidden="true" />
+                      ) : (
+                        <User className="h-3 w-3" aria-hidden="true" />
+                      )}
+                      <span className="max-w-[12rem] truncate" dir="auto">
+                        {speaker.name}
                       </span>
                     </div>
                   )}
@@ -2904,7 +3470,7 @@ export default function ChatView({
                     the middle (see `bubbleRow`). The highlight rings the
                     bubble, not the whole width.
                   */
-                    className={`${bubbleRow(isMine)} ${startsRun ? "mt-3" : "mt-0.5"} ${
+                    className={`${bubbleRow(isMine)} ${startsRun ? (speaker ? "mt-1" : "mt-3") : "mt-0.5"} ${
                       isHighlighted
                         ? "animate-pulse [&>*]:rounded-2xl [&>*]:ring-2 [&>*]:ring-amber-500"
                         : ""
@@ -2938,20 +3504,23 @@ export default function ChatView({
                             activeCurrencyInfo?.symbol ??
                             tr("د.ع"),
                         )}
-                        paymentStatus={String(
-                          msg.payload["paymentStatus"] ?? currentOrder?.paymentStatus ?? "paid",
+                        payment={paymentSummary(
+                          currentOrder &&
+                            (!msg.payload["orderId"] || msg.payload["orderId"] === currentOrder.id)
+                            ? currentOrder
+                            : null,
+                          lang === "en" ? "en" : "ar",
+                          typeof msg.payload["paymentStatus"] === "string"
+                            ? msg.payload["paymentStatus"]
+                            : undefined,
                         )}
-                        paymentMethod={tr("محفظة بنانا")}
                         status={currentOrder?.status ?? "processing"}
                         createdAt={currentOrder?.createdAt ?? msg.createdAt}
                         text={
                           typeof msg.payload["text"] === "string" ? msg.payload["text"] : undefined
                         }
                         locale={lang === "en" ? "en" : "ar"}
-                        queuePosition={
-                          liveQueueMetrics?.position ||
-                          (currentQueueIndex > 0 ? currentQueueIndex : 1)
-                        }
+                        queuePosition={liveQueueMetrics?.position || undefined}
                         aheadCount={liveQueueMetrics?.aheadCount}
                         adminStatus={liveQueueMetrics?.adminStatus || adminStatus}
                         workingHoursText={adminAvailability?.workingHoursText}
@@ -3016,19 +3585,31 @@ export default function ChatView({
                                   pickLoginProof({ itemId, deliveryItemId });
                                 },
                                 onNext: requestNextAccount,
-                                proofSent: Boolean(
-                                  proofSentItems[
-                                    String(
-                                      (msg.payload["body"] as Record<string, unknown>)?.[
-                                        "deliveryItemId"
-                                      ] ??
-                                        (msg.payload["body"] as Record<string, unknown>)?.[
-                                          "itemId"
-                                        ] ??
-                                        "",
-                                    )
-                                  ],
-                                ),
+                                proofSent: (() => {
+                                  /*
+                                    From the server, so a reload does not ask
+                                    again for a proof already sent: the stage of
+                                    the account in hand, or the proof message
+                                    in the thread. This visit's upload counts too.
+                                  */
+                                  const body =
+                                    (msg.payload["body"] as Record<string, unknown>) ?? {};
+                                  const deliveryItemId =
+                                    typeof body["deliveryItemId"] === "string"
+                                      ? body["deliveryItemId"]
+                                      : undefined;
+                                  const itemId =
+                                    typeof body["itemId"] === "string" ? body["itemId"] : undefined;
+                                  return proofAlreadySent({
+                                    itemId,
+                                    deliveryItemId,
+                                    sentThisVisit: Boolean(
+                                      proofSentItems[String(deliveryItemId ?? itemId ?? "")],
+                                    ),
+                                    metrics: liveQueueMetrics,
+                                    messages,
+                                  });
+                                })(),
                                 busy: deliveryBusy,
                               },
                             }
@@ -3056,9 +3637,20 @@ export default function ChatView({
                           </span>
                         )}
                         {msg.status === "failed" && (
-                          <span className="mt-1 block text-[10px] font-bold text-red-500">
-                            {msg.failureReason || tr("تعذر الإرسال")}
-                          </span>
+                          <div className="mt-1.5 flex items-center gap-2 rounded-xl bg-red-500/15 px-2 py-1">
+                            <AlertCircle className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+                            <span className="min-w-0 flex-1 text-[11px] font-bold leading-snug">
+                              {msg.failureReason || tr("تعذر الإرسال")}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => void handleRetry(msg)}
+                              className="flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-[12px] font-black underline-offset-2 hover:underline cursor-pointer"
+                            >
+                              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                              {say(CHAT_COPY.retry)}
+                            </button>
+                          </div>
                         )}
                       </div>
                     ) : msg.type === "image" && msg.payload ? (
@@ -3086,6 +3678,18 @@ export default function ChatView({
                             <img
                               src={String(msg.payload["imageUrl"] ?? "")}
                               alt={tr("مرفق")}
+                              /*
+                                Its space held when the size is known, and the
+                                end followed once it loads — but only for a
+                                reader already there. A picture arriving with
+                                no height used to push the thread up under
+                                whoever was reading.
+                              */
+                              style={imageAspect(msg.payload)}
+                              onLoad={() => {
+                                if (nearBottomRef.current && !prependingRef.current)
+                                  scrollToEnd("auto");
+                              }}
                               className={`max-h-64 w-full rounded-[12px] object-cover ${
                                 msg.status === "sending" ? "blur-[2px]" : ""
                               }`}
@@ -3130,7 +3734,7 @@ export default function ChatView({
                         {msg.status === "failed" && (
                           <button
                             onClick={() => handleRetry(msg)}
-                            className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-red-950/70 px-3 text-center text-white cursor-pointer"
+                            className="absolute inset-0 flex min-h-11 flex-col items-center justify-center gap-1 bg-red-950/70 px-3 text-center text-white cursor-pointer"
                           >
                             <RotateCcw className="h-6 w-6" />
                             <span className="text-xs font-bold">{tr("إعادة المحاولة")}</span>
@@ -3236,26 +3840,47 @@ export default function ChatView({
                           <Check className="h-4 w-4 text-green-400 drop-shadow-xs" />
                         </div>
                       </div>
-                    ) : msg.payload?.isOfflineNotice ||
-                      msg.payload?.action === "switch_to_automated_support" ? (
+                    ) : isOfflineNotice(msg.payload as Record<string, unknown> | undefined) ? (
                       <div
                         dir="auto"
                         className="max-w-[85%] rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/30 p-4 text-[14px] text-[var(--ink)] shadow-xs space-y-3"
                       >
                         <div className="flex items-start gap-2.5">
                           <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                          <div className="leading-relaxed whitespace-pre-wrap font-medium">
-                            {msg.text}
+                          <div className="min-w-0 space-y-1">
+                            <div className="leading-relaxed whitespace-pre-wrap font-medium">
+                              {msg.text}
+                            </div>
+                            {(() => {
+                              const hours = offlineHoursOf(msg.payload);
+                              return hours && !msg.text.includes(hours) ? (
+                                <div className="text-[12px] font-bold text-amber-800 dark:text-amber-300">
+                                  {say(CHAT_COPY.workingHours)}: <bdi>{hours}</bdi>
+                                </div>
+                              ) : null;
+                            })()}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={handleSwitchToAutomatedSupport}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--ink)] text-[var(--page)] font-bold text-xs hover:bg-[var(--ink-strong)] transition-all shadow-xs cursor-pointer"
+                          className="w-full min-h-11 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--ink)] text-[var(--page)] font-bold text-xs hover:bg-[var(--ink-strong)] transition-all shadow-xs cursor-pointer"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                           <span>{tr("الانتقال إلى الرد الآلي")}</span>
                         </button>
+                      </div>
+                    ) : isSystemNote ? (
+                      /*
+                        The system's own notes — «تم فتح محادثة الدعم», a handover
+                        — are about the conversation, not part of it: a small
+                        centred line, not a bubble from someone.
+                      */
+                      <div
+                        dir="auto"
+                        className="mx-auto! my-1 max-w-[90%] rounded-full bg-[var(--surface-2)] px-3 py-1 text-center text-[11.5px] font-medium leading-snug text-[var(--muted-ink)]"
+                      >
+                        {msg.text}
                       </div>
                     ) : (
                       <div
@@ -3272,18 +3897,25 @@ export default function ChatView({
                           Right to left in Arabic, whatever the first word is.
                           `auto` took the direction from the first strong
                           letter, so «Mario Kart World اشتغل عندي» was laid out
-                          left to right and read backwards.
+                          left to right and read backwards. Text with no
+                          Arabic at all — an email, a password, a code — is
+                          left to right, or its dots and @ move ends.
                         */
-                          dir={isRtl ? "rtl" : "auto"}
+                          dir={bubbleTextDir(msg.text, isRtl)}
                           className={`overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-3 py-2 text-[13.5px] font-medium leading-[1.45] shadow-xs sm:px-4 sm:py-2.5 sm:text-[14.5px] ${bubbleSide(
                             isMine,
                           )} ${startsRun ? bubbleTail(isMine) : ""} ${
                             isMine
                               ? "bg-[var(--ink)] text-[var(--surface-2)]"
                               : "border border-[var(--line)] bg-card text-[var(--ink)]"
-                          }`}
+                          } ${isFailed ? "ring-2 ring-red-500/70" : ""}`}
                         >
-                          {msg.sender === "ai" ? (
+                          {/*
+                            Word by word only for an assistant reply that just
+                            arrived. Every shop-side bubble did it — a person's
+                            reply too — and again on every open of the thread.
+                          */}
+                          {msg.sender === "ai" && freshBotIdsRef.current.has(msg.id) ? (
                             <TextGenerateEffect
                               words={msg.text}
                               className="text-[var(--ink)]"
@@ -3324,15 +3956,33 @@ export default function ChatView({
                             {isMine && msg.status === "sent" && (
                               <CheckCheck className="h-3.5 w-3.5 text-emerald-600" />
                             )}
-                            {isMine && msg.status === "failed" && (
-                              <button
-                                onClick={() => handleRetry(msg)}
-                                className="flex items-center gap-0.5 text-red-500 font-bold hover:underline cursor-pointer"
-                              >
-                                <AlertCircle className="h-3 w-3" />
-                                <span>{tr("إعادة المحاولة")}</span>
-                              </button>
-                            )}
+                          </div>
+                        )}
+                        {/*
+                          A failed message says so on itself, with a retry a
+                          thumb can hit. It was a 10px link in the footer of
+                          the last bubble of a run, so the failure of any other
+                          bubble was not shown at all.
+                        */}
+                        {isFailed && (
+                          <div
+                            role="alert"
+                            className={`flex max-w-full items-center gap-1.5 rounded-xl border border-red-500/30 bg-red-500/10 ps-2 text-[11.5px] font-semibold text-red-700 dark:text-red-300 ${bubbleSide(
+                              true,
+                            )}`}
+                          >
+                            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            <span className="min-w-0 py-1.5 leading-snug [overflow-wrap:anywhere]">
+                              {msg.failureReason || say(CHAT_COPY.sendFailed)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => void handleRetry(msg)}
+                              className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3 font-black hover:bg-red-500/10 cursor-pointer"
+                            >
+                              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                              {say(CHAT_COPY.retry)}
+                            </button>
                           </div>
                         )}
                       </div>
@@ -3344,7 +3994,7 @@ export default function ChatView({
           )}
 
           {/* Animated Typing Indicator */}
-          {isPeerTyping && (
+          {(isPeerTyping || isBotThinking || isRequestingHuman) && (
             <m.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -3357,7 +4007,11 @@ export default function ChatView({
                 )} ${bubbleSide(false)} border border-[var(--line)] bg-card px-4 py-3 text-[var(--ink)] shadow-xs`}
               >
                 <span className="text-[12px] font-medium text-[var(--muted-ink)]">
-                  {isAutomatedThread ? tr("المساعد الآلي يفكر") : tr("الدعم يكتب")}
+                  {isPeerTyping
+                    ? tr("الدعم يكتب")
+                    : isRequestingHuman
+                      ? say(CHAT_COPY.connectingToTeam)
+                      : tr("المساعد الآلي يفكر")}
                 </span>
                 {[0, 0.2, 0.4].map((delay) => (
                   <m.div
@@ -3389,14 +4043,20 @@ export default function ChatView({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
             onClick={() => {
-              messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+              scrollToEnd("smooth");
               setShowScrollBottomPill(false);
               setUnreadCountBelow(0);
             }}
-            className="absolute bottom-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--ink)] px-4 py-2 text-xs font-bold text-[var(--page)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+            /*
+              Above the composer as it is measured, not a fixed 96px from the
+              bottom: with the chips, the countdown or the bar of actions the
+              composer is taller than that, and the pill sat on the input.
+            */
+            style={{ bottom: composerHeight + 12 }}
+            className="absolute left-1/2 z-30 flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--ink)] px-4 py-2 text-xs font-bold text-[var(--page)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
           >
             <ChevronDown className="h-4 w-4" />
-            <span>{tr("رسائل جديدة بالأسفل")}</span>
+            <span>{say(CHAT_COPY.newMessages)}</span>
             {unreadCountBelow > 0 && (
               <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-black text-black">
                 {unreadCountBelow}
@@ -3434,7 +4094,9 @@ export default function ChatView({
         the conversation reads as continuing underneath rather than stopping at
         a wall.
       */}
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl shrink-0 flex-col gap-1.5 rounded-t-[28px] border-t border-[var(--line)] md:border-x bg-[var(--surface)]/92 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-12px_32px_-18px_color-mix(in_oklab,var(--ink)_45%,transparent)] backdrop-blur-xl sm:px-6">
+      <div
+        ref={composerRef}
+        className="relative z-10 mx-auto flex w-full max-w-3xl shrink-0 flex-col gap-1.5 rounded-t-[28px] border-t border-[var(--line)] md:border-x bg-[var(--surface)]/92 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-12px_32px_-18px_color-mix(in_oklab,var(--ink)_45%,transparent)] backdrop-blur-xl sm:px-6">
         {/* 30-second Human Support Request Countdown Banner */}
         <AnimatePresence>
           {supportCountdown?.active && (
@@ -3461,7 +4123,7 @@ export default function ChatView({
               </div>
               <button
                 onClick={handleCancelHumanSupportRequest}
-                className="shrink-0 rounded-xl bg-card border border-amber-500/30 px-3 py-1.5 text-xs font-black text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors shadow-xs cursor-pointer"
+                className="min-h-11 shrink-0 rounded-xl bg-card border border-amber-500/30 px-3 py-1.5 text-xs font-black text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors shadow-xs cursor-pointer"
               >
                 {tr("إلغاء الطلب")}
               </button>
@@ -3511,7 +4173,13 @@ export default function ChatView({
                 <Send className="ms-0.5 h-3.5 w-3.5 rtl:-scale-x-100" />
               </button>
             </m.div>
-          ) : inputText.length === 0 && !isInputFocused ? (
+          ) : inputText.length === 0 ? (
+            /*
+              Kept while the field is focused and empty. Removing the chips and
+              the action bar in the same moment the keyboard opened made the
+              composer jump twice on a phone; now only the action bar goes, and
+              the chips leave once the member starts typing.
+            */
             <m.div
               key="suggestions"
               initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
@@ -3783,7 +4451,7 @@ export default function ChatView({
                   <button
                     onClick={() => {
                       startedBlankChatRef.current = true;
-                      setThreadId(undefined);
+                      goToThread(undefined);
                       setLocalMessages([]);
                       setLiveQueueMetrics(null);
                       toast.info(tr("بدء محادثة جديدة"));
@@ -3903,7 +4571,7 @@ export default function ChatView({
                       onSend={(order) => {
                         setSelectedNav(null);
                         startedBlankChatRef.current = false;
-                        setThreadId(order.threadId);
+                        goToThread(order.threadId);
                       }}
                     />
                   )}
@@ -4009,7 +4677,7 @@ export default function ChatView({
                         onClick={() => {
                           setShowHistory(false);
                           startedBlankChatRef.current = false;
-                          setThreadId(thread.id);
+                          goToThread(thread.id);
                         }}
                         className={`group flex w-full items-center justify-between rounded-xl border p-4 text-right shadow-xs transition-colors cursor-pointer ${
                           threadId === thread.id
@@ -4019,6 +4687,12 @@ export default function ChatView({
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 mb-0.5">
+                            {thread.id !== threadId && isThreadUnread(thread) && (
+                              <span
+                                className="h-2 w-2 shrink-0 rounded-full bg-amber-500"
+                                aria-hidden="true"
+                              />
+                            )}
                             <h3 className="truncate text-[15px] font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--ink-strong)]">
                               {thread.subject ? tr(thread.subject) : isAi ? tr("المساعد الآلي") : tr("محادثة الدعم")}
                             </h3>
@@ -4066,6 +4740,69 @@ export default function ChatView({
                 </div>
               </div>
             </m.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* «لدي مشكلة في التسليم»: what went wrong, in a sheet of the page's own. */}
+      <AnimatePresence>
+        {issueSheetOpen && (
+          <>
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIssueSheetOpen(false)}
+              className="absolute inset-0 z-40 bg-black/40"
+            />
+            <m.form
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 26, stiffness: 240 }}
+              onSubmit={(event) => {
+                event.preventDefault();
+                void submitDeliveryIssue(issueText);
+              }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="delivery-issue-title"
+              dir={isRtl ? "rtl" : "ltr"}
+              className="absolute inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-lg flex-col gap-3 rounded-t-[28px] border-t border-[var(--line)] bg-[var(--surface)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl"
+            >
+              <div className="mx-auto h-1.5 w-12 rounded-full bg-[var(--line-2)]" />
+              <h2 id="delivery-issue-title" className="text-base font-bold text-[var(--ink)]">
+                {say(CHAT_COPY.reportIssueTitle)}
+              </h2>
+              <p className="text-[12.5px] leading-relaxed text-[var(--muted-ink)]">
+                {say(CHAT_COPY.reportIssueHint)}
+              </p>
+              <textarea
+                value={issueText}
+                onChange={(event) => setIssueText(event.target.value)}
+                rows={3}
+                maxLength={500}
+                autoFocus
+                dir="auto"
+                className="w-full resize-none rounded-xl border border-[var(--line)] bg-card px-3 py-2 text-[16px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none sm:text-sm"
+              />
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIssueSheetOpen(false)}
+                  className="min-h-11 flex-1 rounded-xl border border-[var(--line)] bg-card text-sm font-bold text-[var(--ink)] cursor-pointer"
+                >
+                  {say(CHAT_COPY.cancel)}
+                </button>
+                <button
+                  type="submit"
+                  disabled={isReportingDeliveryIssue}
+                  className="min-h-11 flex-[2] rounded-xl bg-red-600 text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:opacity-50 cursor-pointer"
+                >
+                  {say(CHAT_COPY.reportIssueSend)}
+                </button>
+              </div>
+            </m.form>
           </>
         )}
       </AnimatePresence>
@@ -4139,10 +4876,31 @@ export default function ChatView({
                     <span className="text-[10px] text-[var(--muted-ink)] block">
                       {tr("حالة الدفع")}
                     </span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400 text-[11px] flex items-center gap-1">
-                      <Check className="h-3 w-3" />
-                      {tr("مدفوع من المحفظة")}
-                    </span>
+                    {(() => {
+                      /*
+                        What the order says, not «مدفوع من المحفظة» for every
+                        order: a cash-on-delivery order, or a transfer under
+                        review, was shown as settled from the wallet.
+                      */
+                      const pay = paymentSummary(selectedInvoiceOrder, isAr ? "ar" : "en");
+                      return (
+                        <span
+                          className={`font-bold text-[11px] flex items-center gap-1 ${
+                            pay.tone === "paid"
+                              ? "text-emerald-600 dark:text-emerald-400"
+                              : pay.tone === "problem"
+                                ? "text-red-600 dark:text-red-400"
+                                : pay.tone === "waiting"
+                                  ? "text-amber-600 dark:text-amber-400"
+                                  : "text-[var(--muted-ink)]"
+                          }`}
+                        >
+                          {pay.isPaid && <Check className="h-3 w-3" />}
+                          {pay.status ? tr(pay.status) : "—"}
+                          {pay.method ? ` · ${tr(pay.method)}` : ""}
+                        </span>
+                      );
+                    })()}
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--muted-ink)] block">
@@ -4209,7 +4967,11 @@ export default function ChatView({
                     </span>
                   </div>
                   <div className="pt-2 border-t border-[var(--line)] flex justify-between items-baseline font-bold text-[var(--ink)] text-sm">
-                    <span>{tr("المجموع النهائي المدفوع:")}</span>
+                    <span>
+                      {selectedInvoiceOrder.paymentStatus === "paid"
+                        ? tr("المجموع النهائي المدفوع:")
+                        : say({ ar: "المجموع النهائي:", en: "Total:" })}
+                    </span>
                     <span className="text-base font-black font-mono text-amber-600 dark:text-amber-400">
                       {selectedInvoiceOrder.total.toLocaleString()}{" "}
                       {selectedInvoiceOrder.currency || "IQD"}

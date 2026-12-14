@@ -96,14 +96,21 @@ describe("the composer", () => {
       chatView.indexOf("const handleSwitchToAutomatedSupport"),
     );
     /*
-      The no-thread branch only. Marking the bubble sent *after* the server
-      confirms is the success path and must stay.
+      There is one path now, thread or not (this used to slice out an
+      `else` branch that no longer exists): the bubble goes up as "sending",
+      the thread is made when there is none, and the bubble becomes "sent"
+      only from the server's own copy.
     */
-    const noThreadBranch = attach.slice(attach.indexOf("    } else {"));
-    expect(noThreadBranch).not.toMatch(/status:\s*"sent"/);
-    expect(noThreadBranch).not.toContain("pushLocal(");
-    expect(noThreadBranch).toContain("createThread.mutateAsync");
-    expect(noThreadBranch).toContain("api.sendMessage(");
+    const ensureThread = chatView.slice(
+      chatView.indexOf("const ensureThread"),
+      chatView.indexOf("const markFailed"),
+    );
+    expect(attach).not.toMatch(/status:\s*"sent"/);
+    expect(attach).not.toContain("pushLocal(");
+    expect(attach).toContain("await ensureThread()");
+    expect(ensureThread).toContain("createThread.mutateAsync");
+    expect(attach).toContain("api.sendMessage(");
+    expect(attach).toContain("confirmedBubble(res.message, m)");
   });
 });
 
