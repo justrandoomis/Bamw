@@ -22,7 +22,17 @@ import { resolve } from "node:path";
 import { deliveryStep } from "@/lib/chatDelivery";
 
 const source = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
-const chat = source("src/components/ChatView.tsx");
+/*
+  The conversation is drawn by ChatView and, since the chat was split for
+  speed (2026-12-15), by the message list and bubble beside it: the rules are
+  checked across all of them.
+*/
+const chat = [
+  "src/components/ChatView.tsx",
+  "src/components/chat/MessageList.tsx",
+  "src/components/chat/MessageBubble.tsx",
+  "src/components/chat/threadLayout.ts",
+].map(source).join("\n");
 const tracker = source("src/components/chat/DeliveryTracker.tsx");
 
 describe("the order's progress", () => {
@@ -91,8 +101,10 @@ describe("the thread", () => {
   });
 
   it("opens a picture at the size of the screen", () => {
-    expect(chat).toContain("<ImageViewer");
-    expect(chat).toContain('setViewerSrc(String(msg.payload?.["imageUrl"]');
+    // The viewer is loaded at the first picture opened (lazyParts), and a bubble asks for it.
+    expect(chat).toContain("<LazyImageViewer");
+    expect(chat).toContain('actions.openImage(String(msg.payload?.["imageUrl"]');
+    expect(chat).toContain("setViewerSrc(src);");
   });
 
   it("keeps to a readable column on a wide screen", () => {

@@ -1,15 +1,11 @@
 import { tr, useI18n } from "@/i18n";
-import { threadKind } from "@/lib/thread-lifecycle";
 import { toast } from "sonner";
 import { prepareImageForUpload, prepareServableImage } from "@/lib/imageForUpload";
 import { useVoiceRecorder } from "@/hooks/useVoiceRecorder";
 import { microphoneErrorText, voiceFile } from "@/lib/voiceNotes";
-import { VoiceNotePlayer } from "@/components/chat/VoiceNotePlayer";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m, MotionConfig } from "motion/react";
 import {
-  Check,
-  CheckCheck,
   Clock,
   FileText,
   Headset,
@@ -19,79 +15,84 @@ import {
   Paperclip,
   Pause,
   Play,
-  Plus,
   Search,
   Send,
   ShoppingBag,
   Trash2,
   Wallet,
   X,
-  Bot,
   Sparkles,
-  User,
   ArrowRight,
   BookOpen,
-  AlertCircle,
-  RotateCcw,
   ChevronDown,
-  Receipt,
-  Printer,
 } from "lucide-react";
-import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from "react";
 
 import Strands from "@/components/ui/Strands";
 import { FlipWords } from "@/components/ui/flip-words";
 import { SquigglyText } from "@/components/ui/squiggly-text";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { useCurrency } from "@/context/CurrencyContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useChatRealtime } from "@/hooks/useChatRealtime";
-import { api, uploadFileWithProgress, walletApi } from "@/lib/api";
+import { api, uploadFileWithProgress } from "@/lib/api";
 import { useStoreData } from "@/hooks/useStoreData";
-import { bubbleRow, bubbleSide, bubbleTail } from "@/lib/chatSides";
+import { bubbleSide } from "@/lib/chatSides";
 import { useMemberJustSent } from "@/components/notifications/replyNotifyAsk";
 import { lazyWithRetry } from "@/lib/lazyRetry";
-import { isVideoUrl } from "@/lib/uploads";
-import { supportAnswer, type SupportContext } from "@/lib/support";
-import { buildProductIndex, searchProducts } from "@/lib/search/products";
+import type { SupportContext } from "@/lib/support";
 import { getSmartCustomerSuggestions } from "@/lib/support/contextual-suggestions";
 import { viewHistoryForSupport } from "@/lib/view-history";
-import type {
-  Address,
-  ChatMessage,
-  Order,
-  Product,
-  ChatType,
-  Thread,
-} from "@/lib/types";
-import { cdnImage } from "@/lib/img";
+import type { ChatMessage, Order, ChatType, Thread } from "@/lib/types";
 import { accountCardTypeFor } from "@/lib/account-cards";
 import { isEmptyMessage, readMessageRow } from "@/lib/chat-message-row";
-import AccountCard from "@/components/chat/AccountCard";
-import { DigitalOrderCard } from "@/components/chat/DigitalOrderCard";
-import { RatingCard } from "@/components/chat/RatingCard";
 import { DeliveryTracker } from "@/components/chat/DeliveryTracker";
-import { ImageViewer } from "@/components/chat/ImageViewer";
-import { TopUpModal } from "@/components/wallet/TopUpModal";
 import {
   appendUnique,
   asksForPerson,
   botChips,
-  bubbleTextDir,
   cardBubbles,
-  isOfflineNotice,
   mergeNewestPage,
   newestCursor,
-  paymentSummary,
-  proofAlreadySent,
   threadIsAhead,
   unreadThreadCount,
-  isThreadUnread,
   uniqueById,
   type DisplayMessage,
 } from "@/components/chat/chatMessages";
 import { CHAT_COPY, say } from "@/components/chat/chatCopy";
 import { useChatResync } from "@/hooks/useChatResync";
+import { MessageList } from "@/components/chat/MessageList";
+import type { BubbleActions, BubbleCardContext, QueueMetrics } from "@/components/chat/MessageBubble";
+import { FADE, POP_SPRING, SHEET_SPRING } from "@/components/chat/chatMotion";
+import { HandoffCountdown, HANDOFF_SECONDS } from "@/components/chat/HandoffCountdown";
+import { TypingIndicator } from "@/components/chat/TypingIndicator";
+import {
+  LazyDeliveryIssueSheet,
+  LazyHistoryDrawer,
+  LazyImageViewer,
+  LazyInvoiceModal,
+  LazyLocationSheet,
+  LazyOrderSheet,
+  LazyProductSheet,
+  LazyWalletSheet,
+  preloadCards,
+  preloadHistory,
+  preloadSheets,
+} from "@/components/chat/lazyParts";
+
+/* The guests' in-page assistant: fetched when a guest first asks something. */
+const loadGuestAssistant = () => import("@/lib/support");
+
+/** Where a bottom-bar sheet stands while its code arrives. */
+function SheetSkeleton() {
+  return (
+    <div className="flex flex-col gap-3" aria-hidden="true">
+      <div className="h-6 w-32 animate-pulse rounded-lg bg-[var(--surface-3)]" />
+      <div className="h-12 animate-pulse rounded-xl bg-[var(--surface-3)]" />
+      <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-3)]" />
+      <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-3)]" />
+    </div>
+  );
+}
 
 /* Loaded only when it is about to be shown, after the member's first message. */
 const ReplyNotifyCard = lazyWithRetry(() => import("@/components/notifications/ReplyNotifyCard"));
@@ -114,51 +115,9 @@ function withCards(display: DisplayMessage): DisplayMessage[] {
   return [display, ...cardBubbles(display.id, display.payload, display.createdAt)];
 }
 
-/** The team's hours on an offline notice, in either of the two shapes it comes in. */
-function offlineHoursOf(payload: Record<string, unknown> | undefined): string | null {
-  if (!payload) return null;
-  if (typeof payload["workingHoursText"] === "string") return payload["workingHoursText"];
-  const notice = payload["offlineNotice"];
-  if (notice && typeof notice === "object") {
-    const hours = (notice as Record<string, unknown>)["workingHoursText"];
-    if (typeof hours === "string") return hours;
-  }
-  return null;
-}
-
-/** The picture's own proportions, when the message says them, so its space is held. */
-function imageAspect(payload: Record<string, unknown> | undefined): React.CSSProperties | undefined {
-  const width = Number(payload?.["width"]);
-  const height = Number(payload?.["height"]);
-  if (!(width > 0) || !(height > 0)) return undefined;
-  return { aspectRatio: `${width} / ${height}` };
-}
-
 /** An id the server will store with the message, so a retry cannot post it twice. */
 function newClientMessageId(): string {
   return `client-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
-/**
- * The label over the first message of a day: «اليوم», «أمس», or the date.
- *
- * An order thread can run for days — a code that arrives tomorrow, a question
- * a week later — and the times under the bubbles said only the hour, so
- * «07:32 م» could be this evening or last Tuesday's.
- */
-function dayLabel(iso: string, lang: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  const today = new Date();
-  const midnight = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const daysAgo = Math.round((midnight(today) - midnight(date)) / 86_400_000);
-  if (daysAgo === 0) return tr("اليوم");
-  if (daysAgo === 1) return tr("أمس");
-  return date.toLocaleDateString(lang === "en" || lang === "tr" ? "en" : "ar", {
-    day: "numeric",
-    month: "long",
-    ...(date.getFullYear() !== today.getFullYear() ? { year: "numeric" as const } : {}),
-  });
 }
 
 /**
@@ -225,536 +184,6 @@ function readWireMessage(message: DisplayMessage): {
   };
 }
 
-const priceOf = (product: Product) => Number(product.price ?? 0);
-
-function OrderSelectionView({
-  orders,
-  onSend,
-}: {
-  orders: Order[];
-  onSend: (order: Order) => void;
-}) {
-  return (
-    <div className="flex h-full flex-col overflow-y-auto pb-4 text-right" dir="rtl">
-      <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">{tr("اختيار الطلب")}</h2>
-      <div className="flex-1 space-y-3 overflow-y-auto pb-4">
-        {orders.map((order) => (
-          <div
-            key={order.id}
-            className="flex flex-col gap-2 rounded-xl border border-[var(--line)] bg-card p-4 shadow-xs transition-colors hover:border-[var(--ink)]"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-lg font-bold text-[var(--ink)]">{order.code}</span>
-              <span
-                className={`rounded-md px-2 py-1 text-xs font-bold ${
-                  order.status === "completed"
-                    ? "bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400"
-                    : "bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400"
-                }`}
-              >
-                {order.status === "completed" ? tr("تم التسليم") : tr("قيد التجهيز")}
-              </span>
-            </div>
-            <p className="text-sm text-[var(--ink)]/70">
-              {order.items.map((item) => item.title).join("، ")}
-            </p>
-            <div className="mt-2 flex items-center justify-between border-t border-[var(--line)]/50 pt-2">
-              <span className="font-bold text-[var(--ink)]">
-                {order.total.toLocaleString()} {order.currency}
-              </span>
-              <button
-                onClick={() => onSend(order)}
-                className="rounded-xl bg-[var(--surface-3)] px-4 py-2 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--page)] cursor-pointer"
-              >
-                {tr("اختيار")}
-              </button>
-            </div>
-          </div>
-        ))}
-        {orders.length === 0 && (
-          <div className="py-10 text-center">
-            <FileText className="mx-auto mb-3 h-12 w-12 text-[var(--line)] opacity-50" />
-            <p className="font-medium text-[var(--muted-ink)]">{tr("لا توجد طلبات بعد")}</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function ProductSelectionView({
-  products,
-  favorites,
-  purchased,
-  onSend,
-}: {
-  products: Product[];
-  favorites: (string | number)[];
-  purchased: Product[];
-  onSend: (product: Product) => void;
-}) {
-  const [tab, setTab] = useState("search");
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const tabs = [
-    { id: "search", label: tr("البحث بالموقع") },
-    { id: "fav", label: tr("المفضلة") },
-    { id: "purchases", label: tr("المشتريات") },
-    { id: "history", label: tr("سجل المشاهدة") },
-  ];
-
-  const history = useMemo(() => {
-    if (typeof window === "undefined") return [] as Product[];
-    try {
-      const ids = JSON.parse(localStorage.getItem("recentlyViewed") ?? "[]") as (string | number)[];
-      return ids
-        .map((id) => products.find((product) => String(product.id) === String(id)))
-        .filter((product): product is Product => Boolean(product));
-    } catch {
-      return [];
-    }
-  }, [products]);
-
-  /*
-    The product list a customer searches to ask about something.
-
-    It was `String(titleEn || english_name || title).includes(searchQuery)`,
-    with no `toLowerCase` anywhere — so «zelda» found nothing while «Zelda»
-    found the game, and an Arabic query found nothing at all, because the
-    Arabic name is in `titleAr`. Same engine as the storefront's search now,
-    which is where the folding, the typo tolerance and the Arabic live.
-  */
-  const productIndex = useMemo(
-    () => buildProductIndex(products as unknown as Record<string, unknown>[]),
-    [products],
-  );
-
-  const getProducts = () => {
-    if (tab === "search") {
-      // An empty box browses, as it did before: the tab is a list first and a
-      // search second.
-      if (!searchQuery.trim()) return products.slice(0, 30);
-      return searchProducts(productIndex, searchQuery, { limit: 30 }).map(
-        (row) => row.product as unknown as Product,
-      );
-    }
-    if (tab === "fav")
-      return products.filter((product) =>
-        favorites.some((id) => String(id) === String(product.id)),
-      );
-    if (tab === "purchases") return purchased;
-    return history;
-  };
-
-  const list = getProducts();
-
-  return (
-    <div className="flex h-full flex-col overflow-y-auto pb-4 text-right" dir="rtl">
-      <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">{tr("إرسال منتج")}</h2>
-      <div
-        className="scrollbar-hide mb-4 flex shrink-0 gap-2 overflow-x-auto pb-2"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-      >
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition-all cursor-pointer ${
-              tab === t.id
-                ? "bg-[var(--ink)] text-[var(--page)] shadow-xs"
-                : "bg-[var(--surface-3)] text-[var(--ink)] hover:bg-[var(--line)]"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {tab === "search" && (
-        <div className="relative mb-4 shrink-0">
-          <input
-            type="text"
-            placeholder={tr("ابحث عن منتج...")}
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            className="h-[48px] w-full rounded-xl border border-[var(--line)] bg-card pl-4 pr-10 text-right focus:border-[var(--ink)] focus:outline-none"
-          />
-          <Search className="absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--muted-ink)]" />
-        </div>
-      )}
-
-      <div className="flex-1 space-y-3 overflow-y-auto pb-4">
-        {list.map((product) => (
-          <div
-            key={String(product.id)}
-            className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-card p-3 shadow-xs transition-colors hover:border-[var(--ink)]/30"
-          >
-            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg bg-[var(--surface)] text-2xl font-bold text-[var(--ink)]/30">
-              {product.image ? (
-                <img
-                  src={cdnImage(String(product.image))}
-                  alt={String((product.titleEn || product.english_name || product.title) ?? "")}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                String((product.titleEn || product.english_name || product.title) ?? "?").slice(
-                  0,
-                  1,
-                )
-              )}
-            </div>
-            <div className="flex-1 text-right">
-              <h3 className="line-clamp-1 text-[14px] font-semibold text-[var(--ink)]" dir="ltr">
-                {String((product.titleEn || product.english_name || product.title) ?? "")}
-              </h3>
-              <p className="mb-1 text-[11px] text-[var(--muted-ink)]">
-                {String(product.genre ?? product.publisher ?? "")}
-              </p>
-              <p className="text-[13px] font-bold text-[var(--ink)]">
-                {priceOf(product).toLocaleString()}
-              </p>
-            </div>
-            <button
-              onClick={() => onSend(product)}
-              className="shrink-0 rounded-xl bg-[var(--surface-3)] p-3 text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--page)] cursor-pointer"
-            >
-              <Send className="h-4 w-4" />
-            </button>
-          </div>
-        ))}
-        {list.length === 0 && (
-          <div className="py-10 text-center">
-            <ShoppingBag className="mx-auto mb-3 h-12 w-12 text-[var(--line)] opacity-50" />
-            <p className="font-medium text-[var(--muted-ink)]">{tr("لا توجد منتجات مطابقة")}</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function LocationSelectionView({
-  addresses,
-  onSend,
-}: {
-  addresses: Address[];
-  onSend: (label: string) => void;
-}) {
-  const [mode, setMode] = useState("list");
-  const [newLocation, setNewLocation] = useState("");
-
-  if (mode === "new") {
-    return (
-      <div
-        className="flex h-full flex-col overflow-y-auto overflow-x-hidden pb-4 text-right"
-        dir="rtl"
-      >
-        {/*
-          The heading first in the DOM and `justify-between` to separate them,
-          rather than an auto margin pushing the close button to a physical
-          edge — in a panel that is always RTL, `ml-auto` put the X where the
-          title should begin.
-        */}
-        <div className="mb-4 flex items-center justify-between gap-2">
-          <h2 className="min-w-0 truncate text-xl font-bold text-[var(--ink)]">
-            {tr("موقع جديد")}
-          </h2>
-          <button
-            onClick={() => setMode("list")}
-            className="shrink-0 rounded-full bg-[var(--surface-3)] p-2 text-[var(--ink)] cursor-pointer"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="relative mb-4 flex h-48 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface-3)]">
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="absolute h-4 w-4 animate-ping rounded-full bg-red-500" />
-            <MapPin className="relative z-10 -mt-5 h-10 w-10 text-red-600 drop-shadow-md" />
-          </div>
-        </div>
-        <input
-          type="text"
-          value={newLocation}
-          onChange={(event) => setNewLocation(event.target.value)}
-          placeholder={tr("اكتب عنوان التوصيل بالتفصيل...")}
-          className="mb-4 h-[48px] w-full shrink-0 rounded-xl border border-[var(--line)] bg-card px-4 text-right focus:border-[var(--ink)] focus:outline-none"
-        />
-        <button
-          onClick={() => newLocation.trim() && onSend(newLocation.trim())}
-          className={`w-full rounded-xl py-3 font-bold transition-colors cursor-pointer ${
-            newLocation.trim()
-              ? "bg-[var(--ink)] text-[var(--page)] hover:bg-[var(--ink-strong)]"
-              : "cursor-not-allowed bg-[var(--line)] text-white"
-          }`}
-        >
-          {tr("تأكيد وإرسال")}
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="flex h-full flex-col overflow-y-auto overflow-x-hidden pb-4 text-right"
-      dir="rtl"
-    >
-      <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">{tr("إرسال موقع")}</h2>
-      <div className="relative mb-4 flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface-3)] shadow-inner">
-        <div className="relative z-10 flex items-center gap-2 rounded-full border border-[var(--line)] bg-card px-4 py-2 shadow-xs">
-          <div className="h-2 w-2 rounded-full bg-green-500" />
-          <span className="text-sm font-bold text-[var(--ink)]">
-            {tr("عناوين التوصيل الخاصة بك")}
-          </span>
-        </div>
-      </div>
-      <div className="space-y-3 overflow-y-auto pb-4">
-        <h3 className="text-sm font-bold text-[var(--ink)]/70">{tr("عناويني المحفوظة")}</h3>
-        {addresses.map((address) => (
-          <button
-            key={address.id}
-            onClick={() =>
-              onSend(
-                `${address.label} (${address.city}${address.street ? `، ${address.street}` : ""})`,
-              )
-            }
-            className="group flex w-full items-center justify-between rounded-xl border border-[var(--line)] bg-card p-4 shadow-xs transition-colors hover:border-[var(--ink)] cursor-pointer"
-          >
-            <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-[var(--surface)] p-2 text-[var(--ink)]">
-                <MapPin className="h-5 w-5" />
-              </div>
-              <span className="text-[14px] font-bold text-[var(--ink)]">{address.label}</span>
-            </div>
-            <Send className="h-4 w-4 text-[var(--muted-ink)] transition-colors group-hover:text-[var(--ink)]" />
-          </button>
-        ))}
-
-        <button
-          onClick={() => setMode("new")}
-          className="mt-4 flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--ink)] p-4 text-[var(--page)] shadow-xs transition-colors hover:bg-[var(--ink-strong)] cursor-pointer"
-        >
-          <MapPin className="h-5 w-5" />
-          <span className="text-[14px] font-bold">{tr("موقع جديد...")}</span>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/**
- * The wallet inside the conversation is the same wallet as everywhere else.
- *
- * It used to show the sum of the member's orders under a "balance" heading and
- * offer three payment buttons that only posted a chat message — nothing it
- * displayed or did touched the real wallet. It now reads the real balance and
- * the real ledger, and tops up through the very same modal and endpoints as
- * /wallet, so a top-up started here is a top-up.
- *
- * Sending money to another person is not a feature this site has, so the
- * amount box is what it always really was: a message to support asking about a
- * transfer. It now says so, and refuses an amount the member does not have.
- */
-function WalletView({
-  onSend,
-  settings,
-}: {
-  onSend: (value: string) => void;
-  settings: Record<string, any>;
-}) {
-  const { currency, formatIQDPrice, getCurrencyInfo } = useCurrency();
-  const activeCurrencyInfo = getCurrencyInfo(currency);
-  const { user } = useAuth();
-  const queryClient = useQueryClient();
-  const [amount, setAmount] = useState("");
-  const [confirmStep, setConfirmStep] = useState(false);
-  const [isTopUpOpen, setIsTopUpOpen] = useState(false);
-
-  const balance = Number(user?.walletBalance ?? 0);
-
-  const transactions = useQuery({
-    queryKey: ["wallet-transactions"],
-    queryFn: () => walletApi.getTransactions(),
-    enabled: Boolean(user),
-  });
-
-  const afterWalletChange = () => {
-    void queryClient.invalidateQueries({ queryKey: ["me"] });
-    void queryClient.invalidateQueries({ queryKey: ["wallet-transactions"] });
-    setIsTopUpOpen(false);
-  };
-
-  const recharge = useMutation({
-    mutationFn: (payload: any) => walletApi.recharge({ ...payload, action: "recharge" }),
-    onSuccess: () => {
-      toast.success(tr("تم إرسال طلب الشحن للمراجعة"));
-      afterWalletChange();
-    },
-    onError: (error: Error) => toast.error(error.message || tr("تعذر إرسال طلب الشحن")),
-  });
-
-  const consumeBanan = useMutation({
-    mutationFn: (code: string) => walletApi.consumeBanan(code),
-    onSuccess: (res: any) => {
-      if (res?.success) {
-        toast.success(
-          `${tr("تم تفعيل الكود وإضافة")} ${Number(res.amount).toLocaleString()} ${tr("د.ع لرصيدك")}`,
-        );
-        afterWalletChange();
-      } else {
-        toast.error(res?.error || tr("كود غير صالح"));
-      }
-    },
-    onError: (error: Error) => toast.error(error.message || tr("كود غير صالح")),
-  });
-
-  const numericAmount = Number(amount);
-  const amountIsValid = Boolean(amount) && Number.isFinite(numericAmount) && numericAmount > 0;
-  const overBalance = amountIsValid && numericAmount > balance;
-  const recent = (transactions.data?.transactions ?? []).slice(0, 4);
-
-  return (
-    <div
-      className="flex h-full flex-col overflow-y-auto overflow-x-hidden pb-4 text-right"
-      dir="rtl"
-    >
-      <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">{tr("المحفظة")}</h2>
-
-      <div className="relative mb-6 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--ink)] to-[var(--ink-strong)] p-6 text-[var(--surface)] shadow-lg">
-        <div className="absolute right-0 top-0 -mr-10 -mt-10 h-32 w-32 rounded-full bg-card/5 blur-xl" />
-        <div className="absolute bottom-0 left-0 -mb-8 -ml-8 h-24 w-24 rounded-full bg-primary/15 blur-lg" />
-
-        <div className="relative z-10 flex items-start justify-between">
-          <div>
-            <p className="mb-1 text-sm font-medium opacity-80">{tr("رصيد المحفظة")}</p>
-            <h3 className="mb-4 text-3xl font-black">{formatIQDPrice(balance)}</h3>
-          </div>
-          <Wallet className="h-8 w-8 opacity-50" />
-        </div>
-        <button
-          onClick={() => setIsTopUpOpen(true)}
-          className="relative z-10 flex w-fit items-center gap-1 rounded-xl bg-card px-4 py-2 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-[var(--surface)] cursor-pointer"
-        >
-          <Plus className="h-4 w-4" />
-          {tr("تعبئة الرصيد")}
-        </button>
-      </div>
-
-      {recent.length > 0 && (
-        <div className="mb-6 space-y-2">
-          <h3 className="text-sm font-bold text-[var(--ink)]/70">{tr("آخر الحركات")}</h3>
-          <div className="space-y-1.5">
-            {recent.map((entry: any) => {
-              const value = Number(entry?.amount ?? 0);
-              return (
-                <div
-                  key={String(entry?.id ?? `${entry?.createdAt}-${value}`)}
-                  className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-card px-3 py-2 text-xs"
-                >
-                  <span className="truncate font-medium text-[var(--ink)]/80">
-                    {String(entry?.description || entry?.type || tr("حركة على المحفظة"))}
-                  </span>
-                  <span
-                    className={`shrink-0 font-bold ${
-                      value < 0 ? "text-rose-600" : "text-emerald-600"
-                    }`}
-                  >
-                    {value < 0 ? "−" : "+"}
-                    {formatIQDPrice(Math.abs(value))}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {!confirmStep ? (
-        <div className="space-y-4">
-          <h3 className="text-sm font-bold text-[var(--ink)]/70">
-            {tr("اطلب تحويل مبلغ عبر الدعم")}
-          </h3>
-          <p className="-mt-2 text-[11px] leading-relaxed text-[var(--muted-ink)]">
-            {tr("يصل الطلب للدعم في هذه المحادثة، ولا يُخصم أي مبلغ إلا بعد موافقتك مع الفريق.")}
-          </p>
-          <div className="relative">
-            <input
-              type="number"
-              value={amount}
-              onChange={(event) => setAmount(event.target.value)}
-              placeholder="0.00"
-              className="h-[56px] w-full rounded-xl border border-[var(--line)] bg-card px-4 text-right text-lg font-bold focus:border-[var(--ink)] focus:outline-none"
-            />
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-[var(--muted-ink)]">
-              {activeCurrencyInfo?.symbol || tr("د.ع")}
-            </span>
-          </div>
-          {overBalance && (
-            <p className="text-xs font-bold text-rose-600">
-              {tr("المبلغ أكبر من رصيدك الحالي")} — {formatIQDPrice(balance)}
-            </p>
-          )}
-          <button
-            onClick={() => {
-              if (amountIsValid && !overBalance) setConfirmStep(true);
-            }}
-            disabled={!amountIsValid || overBalance}
-            className={`h-[56px] w-full rounded-xl text-lg font-bold text-white transition-colors cursor-pointer ${
-              amountIsValid && !overBalance
-                ? "bg-[var(--ink)] hover:bg-[var(--ink-strong)]"
-                : "cursor-not-allowed bg-[var(--line)]"
-            }`}
-          >
-            {tr("تأكيد")}
-          </button>
-        </div>
-      ) : (
-        <m.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="space-y-5 rounded-2xl border border-[var(--line)] bg-card p-6 shadow-xs"
-        >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--ink)]">
-            <Send className="ms-1 h-6 w-6 rtl:-scale-x-100" />
-          </div>
-          <div className="text-center">
-            <h3 className="text-lg font-bold text-[var(--ink)]">{tr("تأكيد الطلب")}</h3>
-            <p className="mt-2 text-[var(--ink)]/70">
-              {tr("سنرسل للدعم طلب تحويل بقيمة")}{" "}
-              <span className="text-lg font-bold text-[var(--ink)]">
-                {amount} {activeCurrencyInfo?.symbol || tr("د.ع")}
-              </span>
-            </p>
-          </div>
-          <div className="flex gap-3 pt-2">
-            <button
-              onClick={() => setConfirmStep(false)}
-              className="h-[50px] flex-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] font-bold text-[var(--ink)] transition-colors hover:bg-[var(--surface-3)] cursor-pointer"
-            >
-              {tr("إلغاء")}
-            </button>
-            <button
-              onClick={() => onSend(amount)}
-              className="h-[50px] flex-[2] rounded-xl bg-[var(--ink)] font-bold text-[var(--page)] transition-colors hover:bg-[var(--ink-strong)] cursor-pointer"
-            >
-              {tr("إرسال الطلب")}
-            </button>
-          </div>
-        </m.div>
-      )}
-
-      <TopUpModal
-        open={isTopUpOpen}
-        onOpenChange={setIsTopUpOpen}
-        onSuccess={afterWalletChange}
-        settings={settings}
-        onRecharge={(payload: any) => recharge.mutateAsync(payload)}
-        onConsumeBanan={(code: string) => consumeBanan.mutateAsync(code)}
-        isPending={recharge.isPending || consumeBanan.isPending}
-      />
-    </div>
-  );
-}
-
 export default function ChatView({
   onBack,
   initialThreadId,
@@ -782,7 +211,8 @@ export default function ChatView({
   const [isBotThinking, setIsBotThinking] = useState(false);
   /** A request for a person is on its way to the server. */
   const [isRequestingHuman, setIsRequestingHuman] = useState(false);
-  const [isSelfTyping, setIsSelfTyping] = useState(false);
+  /* Whether this member has told the server they are typing (a ref: nothing draws it). */
+  const selfTypingRef = useRef(false);
   const [unreadCountBelow, setUnreadCountBelow] = useState(0);
   const [showScrollBottomPill, setShowScrollBottomPill] = useState(false);
 
@@ -854,6 +284,8 @@ export default function ChatView({
     back down.
   */
   const nearBottomRef = useRef(true);
+  /* A conversation just opened: its first page is jumped to, not scrolled through. */
+  const jumpToEndRef = useRef(true);
   /* Until when a scroll we started ourselves is still moving. */
   const autoScrollUntilRef = useRef(0);
   /* An older page is being put above the conversation: never scroll for it. */
@@ -893,10 +325,18 @@ export default function ChatView({
     refetchInterval: 12_000,
   });
 
-  const products = storeQuery.data?.products ?? [];
+  /*
+    One empty list per query, not a new `[]` on every render: the memos and
+    effects below depend on these, and a fresh empty array each time re-ran
+    them on every keystroke while a list was still loading.
+  */
+  const productsData = storeQuery.data?.products;
+  const ordersData = ordersQuery.data?.orders;
+  const threadsData = threadsQuery.data?.threads;
+  const products = useMemo(() => productsData ?? [], [productsData]);
   const settings = (storeQuery.data?.settings ?? {}) as Record<string, unknown>;
-  const orders = ordersQuery.data?.orders ?? [];
-  const threads = threadsQuery.data?.threads ?? [];
+  const orders = useMemo(() => ordersData ?? [], [ordersData]);
+  const threads = useMemo(() => threadsData ?? [], [threadsData]);
 
   /**
    * Open the conversation that belongs to an order arriving in the URL.
@@ -1070,20 +510,11 @@ export default function ChatView({
   const [selectedInvoiceOrder, setSelectedInvoiceOrder] = useState<Order | null>(null);
   /* A picture from the thread, opened at the size of the screen. */
   const [viewerSrc, setViewerSrc] = useState<string | null>(null);
+  /* The viewer is loaded at the first picture opened, then stays mounted for its closing fade. */
+  const [viewerUsed, setViewerUsed] = useState(false);
 
   /* ------------------------- live queue metrics ------------------------- */
-  const [liveQueueMetrics, setLiveQueueMetrics] = useState<{
-    position?: number;
-    aheadCount?: number;
-    estimatedWaitTime?: string;
-    estimatedMinutesText?: string;
-    totalWaiting?: number;
-    adminStatus?: "available" | "busy" | "offline";
-    deliveryStage?: "awaiting_login_proof" | "proof_received" | "otp_sent" | string;
-    activeOrderItemId?: string;
-    activeDeliveryItemId?: string;
-    workingHoursText?: string;
-  } | null>(null);
+  const [liveQueueMetrics, setLiveQueueMetrics] = useState<QueueMetrics | null>(null);
 
   /* The account being delivered right now, and its place in the order. */
   const activeItemIndex = liveQueueMetrics?.activeOrderItemId
@@ -1097,11 +528,12 @@ export default function ChatView({
       : null;
 
   /* ------------------------- human support countdown ------------------------- */
-  const [supportCountdown, setSupportCountdown] = useState<{
-    active: boolean;
-    secondsRemaining: number;
-  } | null>(null);
-  const supportCountdownTimerRef = useRef<NodeJS.Timeout | null>(null);
+  /*
+    While set, the hand-over strip counts down (HANDOFF_SECONDS) and then asks
+    for a person. The strip keeps its own seconds; clearing this — cancel,
+    another conversation, leaving — unmounts it and nothing is sent.
+  */
+  const [handoffPending, setHandoffPending] = useState(false);
 
   /* ------------------------- order delivery steps ------------------------- */
   const proofInputRef = useRef<HTMLInputElement | null>(null);
@@ -1385,11 +817,9 @@ export default function ChatView({
     keyboard with the question cut off.
   */
   const [issueSheetOpen, setIssueSheetOpen] = useState(false);
-  const [issueText, setIssueText] = useState("");
 
   const handleReportDeliveryIssue = () => {
     if (!currentOrder || isReportingDeliveryIssue) return;
-    setIssueText("");
     setIssueSheetOpen(true);
   };
 
@@ -1577,6 +1007,7 @@ export default function ChatView({
       setLocalMessages([]);
     }
     nearBottomRef.current = true;
+    jumpToEndRef.current = true;
     freshBotIdsRef.current = new Set();
     setGuestChips([]);
     setIsBotThinking(false);
@@ -1586,7 +1017,7 @@ export default function ChatView({
     setIsLoadingOlder(false);
     setLiveQueueMetrics(null);
     setIsPeerTyping(false);
-    setIsSelfTyping(false);
+    selfTypingRef.current = false;
     setIsSearching(false);
     setSearchQuery("");
     setSearchResults([]);
@@ -1595,11 +1026,7 @@ export default function ChatView({
     setShowScrollBottomPill(false);
     setThreadLoadError(null);
 
-    if (supportCountdownTimerRef.current) {
-      clearInterval(supportCountdownTimerRef.current);
-      supportCountdownTimerRef.current = null;
-    }
-    setSupportCountdown(null);
+    setHandoffPending(false);
 
     const targetOrderId = activeOrderId || orderSeed;
     if (!threadId && !targetOrderId) {
@@ -1879,48 +1306,83 @@ export default function ChatView({
     }, 2500);
   };
 
-  // Scroll listener for "Scroll to bottom" button
-  const handleScroll = () => {
-    const container = messagesContainerRef.current;
-    if (!container) return;
-    const distanceFromBottom =
-      container.scrollHeight - container.scrollTop - container.clientHeight;
-    const near = distanceFromBottom < 120;
-    // A scroll we started is still travelling: it is not the reader leaving.
-    if (near || Date.now() > autoScrollUntilRef.current) nearBottomRef.current = near;
-    if (distanceFromBottom < 100) {
-      setShowScrollBottomPill(false);
-      setUnreadCountBelow(0);
-    }
-  };
+  /*
+    The reader's place, read once per frame at most.
 
-  // Emit typing indicator with debounce
+    Every scroll event read the layout and set two pieces of state, and a
+    fling fires dozens a second. It now waits for the next frame (when the
+    layout is fresh anyway) and touches state only when the pill has
+    something to hide.
+  */
+  const scrollFrameRef = useRef(0);
+  const pillVisibleRef = useRef(false);
+  pillVisibleRef.current = showScrollBottomPill || unreadCountBelow > 0;
+  const handleScroll = useCallback(() => {
+    if (scrollFrameRef.current) return;
+    scrollFrameRef.current = requestAnimationFrame(() => {
+      scrollFrameRef.current = 0;
+      const container = messagesContainerRef.current;
+      if (!container) return;
+      const distanceFromBottom =
+        container.scrollHeight - container.scrollTop - container.clientHeight;
+      const near = distanceFromBottom < 120;
+      // A scroll we started is still travelling: it is not the reader leaving.
+      if (near || Date.now() > autoScrollUntilRef.current) nearBottomRef.current = near;
+      if (distanceFromBottom < 100 && pillVisibleRef.current) {
+        pillVisibleRef.current = false;
+        setShowScrollBottomPill(false);
+        setUnreadCountBelow(0);
+      }
+    });
+  }, []);
+  useEffect(() => () => cancelAnimationFrame(scrollFrameRef.current), []);
+
+  /*
+    «يكتب…» to the other side: once when typing starts, once when it stops
+    (2.5 s after the last key). A ref, not state — nothing on this screen
+    draws it, and as state it re-rendered the screen on the first key.
+  */
   const handleInputChange = (val: string) => {
     setInputText(val);
     if (!threadId) return;
 
-    if (!isSelfTyping) {
-      setIsSelfTyping(true);
+    if (!selfTypingRef.current) {
+      selfTypingRef.current = true;
       void api.sendTyping(threadId, true);
     }
 
     if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
     typingTimerRef.current = setTimeout(() => {
-      setIsSelfTyping(false);
+      selfTypingRef.current = false;
       void api.sendTyping(threadId, false);
     }, 2500);
   };
 
-  // Auto-scroll on initial load or new messages, only for a reader already at the end
-  useEffect(() => {
+  /*
+    Follow the conversation, only for a reader already at the end.
+
+    A conversation that has just opened jumps to its end before the first
+    paint. It used to smooth-scroll there from the top, through the whole
+    thread — on a long thread, seconds of scrolling past messages before the
+    newest one was in view.
+  */
+  useLayoutEffect(() => {
     if (prependingRef.current) return;
-    if (nearBottomRef.current) scrollToEnd("smooth");
+    if (!nearBottomRef.current) return;
+    if (jumpToEndRef.current) {
+      if (isThreadLoading || serverMessages.length + localMessages.length === 0) return;
+      jumpToEndRef.current = false;
+      scrollToEnd("auto");
+      return;
+    }
+    scrollToEnd("smooth");
   }, [
     serverMessages.length,
     localMessages.length,
     isPeerTyping,
     isBotThinking,
     isRequestingHuman,
+    isThreadLoading,
     scrollToEnd,
   ]);
 
@@ -2244,8 +1706,8 @@ export default function ChatView({
     }
 
     setInputText("");
-    if (threadId && isSelfTyping) {
-      setIsSelfTyping(false);
+    if (threadId && selfTypingRef.current) {
+      selfTypingRef.current = false;
       void api.sendTyping(threadId, false);
     }
 
@@ -2285,13 +1747,26 @@ export default function ChatView({
     });
     setIsBotThinking(true);
 
-    const reply = supportAnswer(value, {
-      products,
-      orders,
-      guides: (settings["guides"] as SupportContext["guides"]) ?? [],
-      policies: (settings["policies"] as SupportContext["policies"]) ?? [],
-      currencySymbol: activeCurrencyInfo?.symbol,
-    });
+    /*
+      The in-page assistant answers guests only, so its engine is fetched the
+      first time a guest asks (or focuses the box) — members never download it.
+    */
+    const asked = Date.now();
+    let reply: ReturnType<(typeof import("@/lib/support"))["supportAnswer"]>;
+    try {
+      const { supportAnswer } = await loadGuestAssistant();
+      reply = supportAnswer(value, {
+        products,
+        orders,
+        guides: (settings["guides"] as SupportContext["guides"]) ?? [],
+        policies: (settings["policies"] as SupportContext["policies"]) ?? [],
+        currencySymbol: activeCurrencyInfo?.symbol,
+      });
+    } catch {
+      setIsBotThinking(false);
+      toast.error(say(CHAT_COPY.messageNotSent));
+      return;
+    }
 
     setTimeout(() => {
       const stamp = Date.now();
@@ -2333,7 +1808,7 @@ export default function ChatView({
       setGuestChips(
         reply.suggestions.length ? reply.suggestions : ["تصفح الألعاب", "تحدث مع الدعم"],
       );
-    }, 350);
+    }, Math.max(0, 350 - (Date.now() - asked)));
   };
 
   // Retry sending a failed message
@@ -2604,11 +2079,7 @@ export default function ChatView({
   };
 
   const handleCancelHumanSupportRequest = () => {
-    if (supportCountdownTimerRef.current) {
-      clearInterval(supportCountdownTimerRef.current);
-      supportCountdownTimerRef.current = null;
-    }
-    setSupportCountdown(null);
+    setHandoffPending(false);
     toast.info(tr("تم إلغاء طلب التحدث مع المشرف"));
     if (!isHumanChat) {
       pushLocal({
@@ -2631,44 +2102,27 @@ export default function ChatView({
       return;
     }
 
-    if (supportCountdown?.active) {
-      return;
-    }
+    /*
+      HANDOFF_SECONDS to change their mind, then a person is asked (see
+      HandoffCountdown, which counts and calls `executeActualHumanSupport`).
+      A second tap while it runs changes nothing.
+    */
+    setHandoffPending(true);
+  };
 
-    // Start 30-second countdown with cancellation
-    if (supportCountdownTimerRef.current) {
-      clearInterval(supportCountdownTimerRef.current);
-    }
-
-    setSupportCountdown({ active: true, secondsRemaining: 30 });
-
-    let remaining = 30;
-    supportCountdownTimerRef.current = setInterval(() => {
-      remaining -= 1;
-      if (remaining <= 0) {
-        if (supportCountdownTimerRef.current) {
-          clearInterval(supportCountdownTimerRef.current);
-          supportCountdownTimerRef.current = null;
-        }
-        setSupportCountdown(null);
-        void executeActualHumanSupport();
-      } else {
-        setSupportCountdown({ active: true, secondsRemaining: remaining });
-      }
-    }, 1000);
+  /** The countdown reached zero: ask for a person now. */
+  const handleHandoffDone = () => {
+    setHandoffPending(false);
+    void executeActualHumanSupport();
   };
 
   /*
-    Leaving the chat stops the countdown and its request — it used to fire
-    `request_human` from a screen the member had already closed — and lets
-    go of the timers and previews this screen made.
+    Leaving the chat unmounts the hand-over countdown, which stops it and its
+    request — it used to fire `request_human` from a screen the member had
+    already closed — and lets go of the timers and previews this screen made.
   */
   useEffect(
     () => () => {
-      if (supportCountdownTimerRef.current) {
-        clearInterval(supportCountdownTimerRef.current);
-        supportCountdownTimerRef.current = null;
-      }
       if (peerTypingTimerRef.current) clearTimeout(peerTypingTimerRef.current);
       const markRead = markReadRef.current;
       if (markRead.timer) clearTimeout(markRead.timer);
@@ -2792,14 +2246,86 @@ export default function ChatView({
 
   const unreadThreads = useMemo(() => unreadThreadCount(threads, threadId), [threads, threadId]);
 
-  /** The name over a run of shop-side bubbles: the assistant, or the person. */
-  const speakerOf = (msg: DisplayMessage): { name: string; bot: boolean } | null => {
-    const role = msg.senderRole ?? (msg.sender === "ai" && !isHumanChat ? "assistant" : undefined);
-    if (role === "assistant") return { name: say(CHAT_COPY.bot), bot: true };
-    if (role === "admin") return { name: msg.senderName?.trim() || say(CHAT_COPY.team), bot: false };
-    return null;
-  };
   const queueAdminStatus = liveQueueMetrics?.adminStatus || adminStatus;
+
+  /*
+    What the order, account and rating cards read, as one object that changes
+    only when one of these does — and is handed only to those cards, so the
+    queue ticking or the order refreshing re-renders them and no text bubble.
+  */
+  const workingHoursText = adminAvailability?.workingHoursText as string | undefined;
+  const cardContext = useMemo<BubbleCardContext | undefined>(
+    () =>
+      isOrderMode || currentOrder
+        ? {
+            order: currentOrder,
+            queue: liveQueueMetrics,
+            adminStatus: queueAdminStatus,
+            workingHoursText,
+            canConfirmReceived: canConfirmOrderReceipt,
+            isConfirmingReceived: isConfirmingReceipt,
+            isReportingIssue: isReportingDeliveryIssue,
+            deliveryBusy,
+          }
+        : undefined,
+    [
+      isOrderMode,
+      currentOrder,
+      liveQueueMetrics,
+      queueAdminStatus,
+      workingHoursText,
+      canConfirmOrderReceipt,
+      isConfirmingReceipt,
+      isReportingDeliveryIssue,
+      deliveryBusy,
+    ],
+  );
+
+  /*
+    One object for the life of the screen whose functions call this render's
+    handlers. The bubbles hold it, so handing it down never re-renders one —
+    passing the handlers themselves (new functions every render) re-rendered
+    every bubble on every keystroke.
+  */
+  const handlersRef = useRef<BubbleActions | null>(null);
+  handlersRef.current = {
+    retry: (msg) => void handleRetry(msg),
+    openImage: (src) => {
+      setViewerUsed(true);
+      setViewerSrc(src);
+    },
+    contentGrew: () => {
+      if (nearBottomRef.current && !prependingRef.current) scrollToEnd("auto");
+    },
+    switchToBot: () => void handleSwitchToAutomatedSupport(),
+    confirmReceived: () => void handleConfirmOrderReceipt(),
+    reportIssue: () => handleReportDeliveryIssue(),
+    openInvoice: () => {
+      if (currentOrder) setSelectedInvoiceOrder(currentOrder);
+    },
+    attachProof: (itemId, deliveryItemId) => pickLoginProof({ itemId, deliveryItemId }),
+    nextAccount: (itemId) => void requestNextAccount(itemId),
+  };
+  const bubbleActions = useMemo<BubbleActions>(
+    () => ({
+      retry: (msg) => handlersRef.current?.retry(msg),
+      openImage: (src) => handlersRef.current?.openImage(src),
+      contentGrew: () => handlersRef.current?.contentGrew(),
+      switchToBot: () => handlersRef.current?.switchToBot(),
+      confirmReceived: () => handlersRef.current?.confirmReceived(),
+      reportIssue: () => handlersRef.current?.reportIssue(),
+      openInvoice: () => handlersRef.current?.openInvoice(),
+      attachProof: (itemId, deliveryItemId) => handlersRef.current?.attachProof(itemId, deliveryItemId),
+      nextAccount: (itemId) => handlersRef.current?.nextAccount(itemId),
+    }),
+    [],
+  );
+
+  /* An order thread will draw its cards: fetch them alongside its messages. */
+  const wantsCards = isOrderMode || serverMessages.some((m) => m.type === "account_card");
+  useEffect(() => {
+    if (wantsCards) preloadCards();
+  }, [wantsCards]);
 
   /** «بانتظار المشرف · …», or the team's hours when nobody is on. */
   const waitingStrip = useMemo(() => {
@@ -2854,6 +2380,12 @@ export default function ChatView({
   };
 
   return (
+    /*
+      Every motion animation in the chat follows the visitor's "reduce motion"
+      setting: movement is dropped and only fades remain. The bubbles, dots
+      and text reveal check the same setting themselves (chatMotion).
+    */
+    <MotionConfig reducedMotion="user">
     <div
       className="relative flex h-full w-full flex-col overflow-hidden bg-[var(--page)] text-[var(--ink)]"
       dir={isRtl ? "rtl" : "ltr"}
@@ -2893,6 +2425,15 @@ export default function ChatView({
                   ? tr("الدعم الآلي")
                   : currentThread?.subject || tr("محادثة الإدارة")}
             </span>
+            {/*
+              «يكتب الآن…» is drawn over the badge, in the same grid cell, while
+              the team types. It was a third line under the header, so the
+              header grew and the whole conversation shifted down and back up
+              with every pause in the team's typing; the badge stays in place
+              (hidden), so the header keeps its size either way.
+            */}
+            <span className="inline-grid shrink-0 place-items-center">
+              <span className={`[grid-area:1/1] ${isPeerTyping ? "invisible" : ""}`}>
             {isOrderMode ? (
               /*
                 Who is on the other end. The queue place lives in the tracker
@@ -2956,16 +2497,19 @@ export default function ChatView({
                 {say(CHAT_COPY.humanSupport)}
               </span>
             )}
+              </span>
+              {isPeerTyping && (
+                <m.span
+                  initial={{ opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={FADE}
+                  className="whitespace-nowrap text-[11px] font-semibold text-emerald-600 [grid-area:1/1] dark:text-emerald-400"
+                >
+                  {tr("يكتب الآن...")}
+                </m.span>
+              )}
+            </span>
           </div>
-          {isPeerTyping && (
-            <m.span
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"
-            >
-              {tr("يكتب الآن...")}
-            </m.span>
-          )}
         </div>
 
         {/* Actions (Search + History) */}
@@ -3008,6 +2552,8 @@ export default function ChatView({
           )}
           <button
             onClick={() => setShowHistory(true)}
+            onPointerDown={preloadHistory}
+            onFocus={preloadHistory}
             // The label is icon-only below `sm`, so it needs an accessible name.
             aria-label={tr("المحادثات السابقة")}
             className="relative flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2 text-[12px] font-bold text-[var(--ink)] transition-colors hover:bg-[var(--surface-3)] cursor-pointer before:absolute before:-inset-1 before:content-['']"
@@ -3029,25 +2575,43 @@ export default function ChatView({
       </div>
 
       {/* The live stream is down: say so, quietly, instead of looking idle. */}
-      {showReconnecting && (
-        <div
-          role="status"
-          className="flex items-center justify-center gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-3 py-1 text-[11px] font-semibold text-[var(--muted-ink)]"
-        >
-          <span className="h-3 w-3 animate-spin rounded-full border-2 border-[var(--muted-ink)] border-t-transparent" />
-          {say(CHAT_COPY.reconnecting)}
-        </div>
-      )}
+      {/*
+        The two strips under the header slide down into place and back up, on
+        `transform` and `opacity` only — the space they take is given at once,
+        never animated, so the conversation is laid out once, not every frame.
+      */}
+      <AnimatePresence initial={false}>
+        {showReconnecting && (
+          <m.div
+            key="reconnecting"
+            role="status"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={FADE}
+            className="relative z-10 flex items-center justify-center gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-3 py-1 text-[11px] font-semibold text-[var(--muted-ink)]"
+          >
+            <span className="h-3 w-3 animate-spin rounded-full border-2 border-[var(--muted-ink)] border-t-transparent motion-reduce:animate-none" />
+            {say(CHAT_COPY.reconnecting)}
+          </m.div>
+        )}
+      </AnimatePresence>
 
       {/*
         Who the member is waiting for, in a support conversation. Driven by the
         thread's own state and the team's working hours — there is no queue
         tracker outside orders, so nothing else said a person was coming.
       */}
-      {waitingStrip && (
-        <div
+      <AnimatePresence initial={false}>
+       {waitingStrip && (
+        <m.div
+          key="waiting"
           role="status"
-          className={`flex items-center justify-center gap-2 border-b px-3 py-1.5 text-[11.5px] font-semibold ${
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={FADE}
+          className={`relative z-10 flex items-center justify-center gap-2 border-b px-3 py-1.5 text-[11.5px] font-semibold ${
             waitingStrip.tone === "offline"
               ? "border-stone-500/20 bg-stone-500/10 text-[var(--ink)]/80"
               : "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300"
@@ -3055,8 +2619,9 @@ export default function ChatView({
         >
           <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span className="line-clamp-2 min-w-0 text-center leading-snug">{waitingStrip.text}</span>
-        </div>
-      )}
+        </m.div>
+       )}
+      </AnimatePresence>
 
       {/* Where the order stands, and the one thing to do next. */}
       {isOrderMode && currentOrder?.status !== "completed" && (
@@ -3082,10 +2647,12 @@ export default function ChatView({
       <AnimatePresence>
         {isSearching && (
           <m.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="relative z-20 border-b border-[var(--line)] bg-[var(--surface-2)]/95 px-4 py-2.5 shadow-sm backdrop-blur-md"
+            key="search"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={FADE}
+            className="relative z-20 border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2.5 shadow-sm"
             dir={isRtl ? "rtl" : "ltr"}
           >
             <div className="relative flex items-center">
@@ -3181,8 +2748,8 @@ export default function ChatView({
             <m.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20, height: 0, marginBottom: 0 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, y: -12, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
               className="flex flex-col gap-4 pt-2"
             >
               {isAr ? (
@@ -3389,640 +2956,33 @@ export default function ChatView({
               />
             </div>
           ) : (
-            messages.map((msg, index) => {
-              const isMine = msg.sender === "user";
-              const isHighlighted = highlightedMessageId === msg.id;
-
-              /*
-                Consecutive messages from one sender are one thought, and were
-                being spaced as though they were four separate ones. Tight
-                inside a run, roomy between runs — the shape a reader already
-                knows from every messaging app they have ever used, and the
-                single change that does most for «الشات يبدو كبير وغير مرتب».
-
-                The tail and the timestamp belong to the run, not to every
-                bubble in it: only the last message of a run carries them.
-              */
-              const previous = messages[index - 1];
-              const next = messages[index + 1];
-              /* A new day starts a new run, under a label naming the day. */
-              const dayOf = (m?: DisplayMessage) =>
-                m?.createdAt ? new Date(m.createdAt).toDateString() : null;
-              const day = dayOf(msg);
-              const startsDay = day !== null && day !== dayOf(previous);
-              const nextDay = dayOf(next);
-              const sameDayAsNext = nextDay === null || nextDay === day;
-              /*
-                The assistant, a person and the system are different speakers
-                even though none of them is the member: a change of speaker on
-                the shop's side starts a new run, under its own name.
-              */
-              const startsRun = !previous || previous.sender !== msg.sender || startsDay || (!isMine && previous.senderRole !== msg.senderRole);
-              const endsRun = !next || next.sender !== msg.sender || !sameDayAsNext || (!isMine && next.senderRole !== msg.senderRole);
-              const isSystemNote =
-                msg.senderRole === "system" &&
-                !msg.type &&
-                !isOfflineNotice(msg.payload as Record<string, unknown> | undefined);
-              const speaker = isMine || isSystemNote ? null : speakerOf(msg);
-              const isFailed = isMine && msg.status === "failed";
-
-              return (
-                <React.Fragment key={msg.id}>
-                  {startsDay && msg.createdAt && (
-                    <div className="mb-1 mt-4 flex justify-center first:mt-1">
-                      <span className="rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--muted-ink)]">
-                        {dayLabel(msg.createdAt, lang)}
-                      </span>
-                    </div>
-                  )}
-                  {startsRun && speaker && (
-                    <div
-                      className={`mt-3 flex w-fit items-center gap-1 px-1 text-[10.5px] font-semibold text-[var(--muted-ink)] ${bubbleSide(false)}`}
-                    >
-                      {speaker.bot ? (
-                        <Bot className="h-3 w-3" aria-hidden="true" />
-                      ) : (
-                        <User className="h-3 w-3" aria-hidden="true" />
-                      )}
-                      <span className="max-w-[12rem] truncate" dir="auto">
-                        {speaker.name}
-                      </span>
-                    </div>
-                  )}
-                  <m.div
-                    id={`msg-${msg.id}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    /*
-                    Physical margins, and see src/lib/chatSides.ts for why.
-
-                    This file previously argued itself into `ms-auto`, on the
-                    grounds that the member's own messages belong at "the end of
-                    the line the reader finishes on". In Arabic that is the
-                    LEFT, and the owner's instruction is the other one: «المرسل
-                    يجب أن يكون في اليمين والدعم في اليسار» — the sender on the
-                    right, whatever the language. Everything in the thread now
-                    takes its side from the one helper, so the bubbles, the
-                    typing indicator and the skeletons cannot disagree again.
-
-                    The row spans the thread and pins its one child; a row as
-                    wide as its bubble left the shop's bubbles drifting toward
-                    the middle (see `bubbleRow`). The highlight rings the
-                    bubble, not the whole width.
-                  */
-                    className={`${bubbleRow(isMine)} ${startsRun ? (speaker ? "mt-1" : "mt-3") : "mt-0.5"} ${
-                      isHighlighted
-                        ? "animate-pulse [&>*]:rounded-2xl [&>*]:ring-2 [&>*]:ring-amber-500"
-                        : ""
-                    }`}
-                  >
-                    {msg.type === "digital_order_card" && msg.payload ? (
-                      <DigitalOrderCard
-                        orderId={String(msg.payload["orderId"] ?? currentOrder?.id ?? "")}
-                        code={String(msg.payload["code"] ?? currentOrder?.code ?? "BN-ORDER")}
-                        items={
-                          (msg.payload["items"] as any) ??
-                          currentOrder?.items?.map((it) => ({
-                            id: it.id,
-                            productId: it.productId,
-                            title: it.title,
-                            unitPrice: it.unitPrice,
-                            quantity: it.quantity,
-                            image: it.image || "",
-                            kind: it.kind,
-                          })) ??
-                          []
-                        }
-                        total={
-                          typeof msg.payload["total"] === "number"
-                            ? msg.payload["total"]
-                            : currentOrder?.total
-                        }
-                        currency={String(
-                          msg.payload["currency"] ??
-                            currentOrder?.currency ??
-                            activeCurrencyInfo?.symbol ??
-                            tr("د.ع"),
-                        )}
-                        payment={paymentSummary(
-                          currentOrder &&
-                            (!msg.payload["orderId"] || msg.payload["orderId"] === currentOrder.id)
-                            ? currentOrder
-                            : null,
-                          lang === "en" ? "en" : "ar",
-                          typeof msg.payload["paymentStatus"] === "string"
-                            ? msg.payload["paymentStatus"]
-                            : undefined,
-                        )}
-                        status={currentOrder?.status ?? "processing"}
-                        createdAt={currentOrder?.createdAt ?? msg.createdAt}
-                        text={
-                          typeof msg.payload["text"] === "string" ? msg.payload["text"] : undefined
-                        }
-                        locale={lang === "en" ? "en" : "ar"}
-                        queuePosition={liveQueueMetrics?.position || undefined}
-                        aheadCount={liveQueueMetrics?.aheadCount}
-                        adminStatus={liveQueueMetrics?.adminStatus || adminStatus}
-                        workingHoursText={adminAvailability?.workingHoursText}
-                        canConfirmReceived={canConfirmOrderReceipt}
-                        onConfirmReceived={handleConfirmOrderReceipt}
-                        isConfirmingReceived={isConfirmingReceipt}
-                        onReportIssue={handleReportDeliveryIssue}
-                        isReportingIssue={isReportingDeliveryIssue}
-                        onOpenInvoice={() => {
-                          if (currentOrder) setSelectedInvoiceOrder(currentOrder);
-                        }}
-                      />
-                    ) : msg.type === "review_request" && msg.payload ? (
-                      <RatingCard
-                        orderId={String(msg.payload["orderId"] ?? currentOrder?.id ?? "")}
-                        orderCode={String(msg.payload["orderCode"] ?? currentOrder?.code ?? "")}
-                        items={
-                          (msg.payload["items"] as any) ??
-                          currentOrder?.items?.map((it) => ({
-                            id: it.id,
-                            productId: it.productId,
-                            title: it.title,
-                            image: it.image || "",
-                          })) ??
-                          []
-                        }
-                        text={
-                          typeof msg.payload["text"] === "string" ? msg.payload["text"] : undefined
-                        }
-                        locale={lang === "en" ? "en" : "ar"}
-                      />
-                    ) : msg.type === "order_completed" ? (
-                      <div
-                        dir="auto"
-                        className="max-w-[85%] rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-foreground shadow-xs space-y-1.5"
-                      >
-                        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold text-xs">
-                          <Check className="w-4 h-4 text-emerald-500" />
-                          <span>
-                            {msg.text ||
-                              (lang === "en"
-                                ? "Order has been completed successfully ✅"
-                                : tr("تم اكتمال الطلب بنجاح ✅"))}
-                          </span>
-                        </div>
-                        {typeof msg.payload?.["code"] === "string" && (
-                          <div className="text-[11px] font-mono text-muted-foreground">
-                            #{String(msg.payload["code"])}
-                          </div>
-                        )}
-                      </div>
-                    ) : msg.type === "account_card" && msg.payload ? (
-                      <AccountCard
-                        kind={String(msg.payload["kind"] ?? "")}
-                        body={msg.payload["body"] as Record<string, unknown>}
-                        locale={lang === "en" ? "en" : "ar"}
-                        {...(currentOrder &&
-                        String(msg.payload["kind"] ?? "") === "item_credentials"
-                          ? {
-                              delivery: {
-                                onAttachProof: (itemId: string, deliveryItemId?: string) => {
-                                  pickLoginProof({ itemId, deliveryItemId });
-                                },
-                                onNext: requestNextAccount,
-                                proofSent: (() => {
-                                  /*
-                                    From the server, so a reload does not ask
-                                    again for a proof already sent: the stage of
-                                    the account in hand, or the proof message
-                                    in the thread. This visit's upload counts too.
-                                  */
-                                  const body =
-                                    (msg.payload["body"] as Record<string, unknown>) ?? {};
-                                  const deliveryItemId =
-                                    typeof body["deliveryItemId"] === "string"
-                                      ? body["deliveryItemId"]
-                                      : undefined;
-                                  const itemId =
-                                    typeof body["itemId"] === "string" ? body["itemId"] : undefined;
-                                  return proofAlreadySent({
-                                    itemId,
-                                    deliveryItemId,
-                                    sentThisVisit: Boolean(
-                                      proofSentItems[String(deliveryItemId ?? itemId ?? "")],
-                                    ),
-                                    metrics: liveQueueMetrics,
-                                    messages,
-                                  });
-                                })(),
-                                busy: deliveryBusy,
-                              },
-                            }
-                          : {})}
-                      />
-                    ) : msg.type === "audio" && msg.payload ? (
-                      <div
-                        className={`relative rounded-2xl px-2.5 py-2 shadow-xs ${
-                          startsRun ? bubbleTail(isMine) : ""
-                        } ${
-                          isMine
-                            ? "bg-[var(--ink)] text-[var(--surface-2)]"
-                            : "border border-[var(--surface-4)] bg-card text-[var(--ink)]"
-                        } ${msg.status === "sending" ? "opacity-70" : ""}`}
-                      >
-                        <VoiceNotePlayer
-                          src={String(msg.payload["audioUrl"] ?? "")}
-                          durationMs={Number(msg.payload["durationMs"]) || undefined}
-                          tone={isMine ? "inverse" : "default"}
-                        />
-                        {msg.status === "sending" && (
-                          <span className="mt-1 block text-[10px] font-bold opacity-80">
-                            {tr("جاري الإرسال…")}{" "}
-                            {typeof msg.uploadProgress === "number" ? `${msg.uploadProgress}%` : ""}
-                          </span>
-                        )}
-                        {msg.status === "failed" && (
-                          <div className="mt-1.5 flex items-center gap-2 rounded-xl bg-red-500/15 px-2 py-1">
-                            <AlertCircle className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
-                            <span className="min-w-0 flex-1 text-[11px] font-bold leading-snug">
-                              {msg.failureReason || tr("تعذر الإرسال")}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => void handleRetry(msg)}
-                              className="flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-[12px] font-black underline-offset-2 hover:underline cursor-pointer"
-                            >
-                              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                              {say(CHAT_COPY.retry)}
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    ) : msg.type === "image" && msg.payload ? (
-                      <div className="relative w-64 max-w-[85%] overflow-hidden rounded-2xl border border-[var(--line)] bg-card p-1 shadow-xs">
-                        {isVideoUrl(String(msg.payload["imageUrl"] ?? "")) ? (
-                          <video
-                            src={String(msg.payload["imageUrl"] ?? "")}
-                            controls
-                            preload="metadata"
-                            playsInline
-                            className={`max-h-64 w-full rounded-[12px] bg-black ${
-                              msg.status === "sending" ? "blur-[2px]" : ""
-                            }`}
-                          />
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (msg.status !== "sending")
-                                setViewerSrc(String(msg.payload?.["imageUrl"] ?? ""));
-                            }}
-                            aria-label={tr("صورة من المحادثة")}
-                            className="block w-full cursor-zoom-in"
-                          >
-                            <img
-                              src={String(msg.payload["imageUrl"] ?? "")}
-                              alt={tr("مرفق")}
-                              /*
-                                Its space held when the size is known, and the
-                                end followed once it loads — but only for a
-                                reader already there. A picture arriving with
-                                no height used to push the thread up under
-                                whoever was reading.
-                              */
-                              style={imageAspect(msg.payload)}
-                              onLoad={() => {
-                                if (nearBottomRef.current && !prependingRef.current)
-                                  scrollToEnd("auto");
-                              }}
-                              className={`max-h-64 w-full rounded-[12px] object-cover ${
-                                msg.status === "sending" ? "blur-[2px]" : ""
-                              }`}
-                            />
-                          </button>
-                        )}
-                        {msg.status === "sending" && typeof msg.uploadProgress === "number" && (
-                          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 text-white backdrop-blur-xs">
-                            <div className="relative h-12 w-12 flex items-center justify-center">
-                              <svg
-                                className="h-full w-full -rotate-90 transform"
-                                viewBox="0 0 36 36"
-                              >
-                                <circle
-                                  cx="18"
-                                  cy="18"
-                                  r="15"
-                                  fill="none"
-                                  stroke="rgba(255,255,255,0.3)"
-                                  strokeWidth="3"
-                                />
-                                <circle
-                                  cx="18"
-                                  cy="18"
-                                  r="15"
-                                  fill="none"
-                                  stroke="white"
-                                  strokeWidth="3"
-                                  strokeDasharray="94.2"
-                                  strokeDashoffset={94.2 - (94.2 * (msg.uploadProgress || 0)) / 100}
-                                  strokeLinecap="round"
-                                  className="transition-all duration-200"
-                                />
-                              </svg>
-                              <span className="absolute text-[11px] font-black">
-                                {msg.uploadProgress}%
-                              </span>
-                            </div>
-                            <span className="mt-1 text-[10px] font-bold">{tr("جاري الرفع...")}</span>
-                          </div>
-                        )}
-                        {msg.status === "failed" && (
-                          <button
-                            onClick={() => handleRetry(msg)}
-                            className="absolute inset-0 flex min-h-11 flex-col items-center justify-center gap-1 bg-red-950/70 px-3 text-center text-white cursor-pointer"
-                          >
-                            <RotateCcw className="h-6 w-6" />
-                            <span className="text-xs font-bold">{tr("إعادة المحاولة")}</span>
-                            {/*
-                            The reason, where the failure is. A retry that
-                            cannot succeed — an unsupported format, a spent
-                            upload limit — should say so rather than invite an
-                            eleventh identical attempt.
-                          */}
-                            {msg.failureReason && (
-                              <span className="line-clamp-3 text-[10px] font-medium leading-tight opacity-90">
-                                {msg.failureReason}
-                              </span>
-                            )}
-                          </button>
-                        )}
-                      </div>
-                    ) : msg.type === "product" && msg.payload ? (
-                      <div className="group flex w-72 max-w-[85%] flex-col gap-3 rounded-2xl border border-[var(--surface-4)] bg-card p-4 shadow-xs transition-shadow hover:shadow-md">
-                        <div className="flex items-center gap-3" dir="rtl">
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--surface-4)] bg-[var(--surface)]">
-                            {msg.payload["image"] ? (
-                              <img
-                                src={String(msg.payload["image"])}
-                                alt=""
-                                className="h-full w-full object-cover"
-                              />
-                            ) : (
-                              <ShoppingBag className="h-7 w-7 text-[var(--ink)]" />
-                            )}
-                          </div>
-                          <div className="flex flex-1 flex-col justify-center text-start">
-                            <span className="mb-0.5 line-clamp-1 text-[15px] font-bold leading-tight text-[var(--ink)]">
-                              {String(msg.payload["name"] ?? "")}
-                            </span>
-                            <span className="inline-block w-max rounded-md bg-[var(--surface)] px-2 py-0.5 text-[12px] text-[var(--muted-ink)]">
-                              {tr("منتج مقترح")}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="border-t border-[var(--surface-4)]/50 pt-2 text-start text-[13px] leading-relaxed text-[var(--ink)]/80">
-                          {msg.text}
-                        </div>
-                        <a
-                          href={`/product/${String(msg.payload["id"] ?? "")}`}
-                          className="mt-1 w-full rounded-xl bg-[var(--ink)] py-2 text-center text-[13px] font-bold text-[var(--page)] transition-colors hover:bg-[var(--ink-strong)]"
-                        >
-                          {tr("عرض التفاصيل")}
-                        </a>
-                      </div>
-                    ) : msg.type === "location" && msg.payload ? (
-                      <div className="group w-72 max-w-[85%] rounded-2xl border border-[var(--surface-4)] bg-card p-1.5 shadow-xs transition-shadow hover:shadow-md">
-                        <div className="relative mb-2 flex h-32 w-full items-center justify-center overflow-hidden rounded-[12px] bg-[var(--surface)] transition-colors group-hover:bg-[#F0EBE1]">
-                          <m.div
-                            animate={{ y: [0, -5, 0] }}
-                            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                          >
-                            <MapPin className="relative z-10 h-10 w-10 text-blue-500 drop-shadow-md" />
-                          </m.div>
-                        </div>
-                        <div className="px-3 pb-3">
-                          <div className="mb-0.5 text-start text-[15px] font-bold text-[var(--ink)]">
-                            {String(msg.payload["name"] ?? "")}
-                          </div>
-                          <div className="mb-2 text-start text-[12px] leading-relaxed text-[var(--muted-ink)]">
-                            {msg.text}
-                          </div>
-                        </div>
-                      </div>
-                    ) : msg.type === "wallet" && msg.payload ? (
-                      <div
-                        className="relative w-64 max-w-[85%] overflow-hidden rounded-3xl p-5 shadow-lg"
-                        style={{
-                          background: "linear-gradient(135deg, #4A2B25 0%, #2c1a15 100%)",
-                        }}
-                      >
-                        <div className="pointer-events-none absolute right-0 top-0 h-32 w-32 -translate-y-1/2 translate-x-1/4 rounded-full bg-card/5 blur-xl" />
-                        <div className="relative z-10 mb-5 flex items-center justify-between">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-card/10 shadow-inner backdrop-blur-md">
-                            <Wallet className="h-5 w-5 text-[var(--peach)]" />
-                          </div>
-                          <span className="rounded-lg border border-white/5 bg-card/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[var(--peach)] shadow-xs backdrop-blur-xs">
-                            {tr("تحويل رصيد")}
-                          </span>
-                        </div>
-                        <div className="relative z-10 flex flex-col items-end gap-1">
-                          <span className="text-[12px] font-medium tracking-wide text-white/70">
-                            {tr("المبلغ المحول")}
-                          </span>
-                          <div className="flex flex-row-reverse items-baseline gap-1.5" dir="ltr">
-                            <span className="text-3xl font-bold tracking-tight text-white drop-shadow-md">
-                              {String(msg.payload["amount"] ?? "")}
-                            </span>
-                            <span className="text-sm font-bold tracking-wide text-[var(--peach)]">
-                              {activeCurrencyInfo?.symbol || tr("د.ع")}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                          <span className="font-mono text-[10px] tracking-wider text-white/50">
-                            REF: #{msg.id.slice(-5)}
-                          </span>
-                          <Check className="h-4 w-4 text-green-400 drop-shadow-xs" />
-                        </div>
-                      </div>
-                    ) : isOfflineNotice(msg.payload as Record<string, unknown> | undefined) ? (
-                      <div
-                        dir="auto"
-                        className="max-w-[85%] rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/30 p-4 text-[14px] text-[var(--ink)] shadow-xs space-y-3"
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                          <div className="min-w-0 space-y-1">
-                            <div className="leading-relaxed whitespace-pre-wrap font-medium">
-                              {msg.text}
-                            </div>
-                            {(() => {
-                              const hours = offlineHoursOf(msg.payload);
-                              return hours && !msg.text.includes(hours) ? (
-                                <div className="text-[12px] font-bold text-amber-800 dark:text-amber-300">
-                                  {say(CHAT_COPY.workingHours)}: <bdi>{hours}</bdi>
-                                </div>
-                              ) : null;
-                            })()}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={handleSwitchToAutomatedSupport}
-                          className="w-full min-h-11 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--ink)] text-[var(--page)] font-bold text-xs hover:bg-[var(--ink-strong)] transition-all shadow-xs cursor-pointer"
-                        >
-                          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                          <span>{tr("الانتقال إلى الرد الآلي")}</span>
-                        </button>
-                      </div>
-                    ) : isSystemNote ? (
-                      /*
-                        The system's own notes — «تم فتح محادثة الدعم», a handover
-                        — are about the conversation, not part of it: a small
-                        centred line, not a bubble from someone.
-                      */
-                      <div
-                        dir="auto"
-                        className="mx-auto! my-1 max-w-[90%] rounded-full bg-[var(--surface-2)] px-3 py-1 text-center text-[11.5px] font-medium leading-snug text-[var(--muted-ink)]"
-                      >
-                        {msg.text}
-                      </div>
-                    ) : (
-                      <div
-                        /*
-                        `items-end`/`items-start` are logical as well, so the
-                        timestamp under an Arabic bubble used to sit under the
-                        far corner of the bubble it belongs to. The children
-                        pin themselves physically instead.
-                      */
-                        className="flex max-w-[80%] flex-col gap-1 sm:max-w-[85%]"
-                      >
-                        <div
-                          /*
-                          Right to left in Arabic, whatever the first word is.
-                          `auto` took the direction from the first strong
-                          letter, so «Mario Kart World اشتغل عندي» was laid out
-                          left to right and read backwards. Text with no
-                          Arabic at all — an email, a password, a code — is
-                          left to right, or its dots and @ move ends.
-                        */
-                          dir={bubbleTextDir(msg.text, isRtl)}
-                          className={`overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-3 py-2 text-[13.5px] font-medium leading-[1.45] shadow-xs sm:px-4 sm:py-2.5 sm:text-[14.5px] ${bubbleSide(
-                            isMine,
-                          )} ${startsRun ? bubbleTail(isMine) : ""} ${
-                            isMine
-                              ? "bg-[var(--ink)] text-[var(--surface-2)]"
-                              : "border border-[var(--line)] bg-card text-[var(--ink)]"
-                          } ${isFailed ? "ring-2 ring-red-500/70" : ""}`}
-                        >
-                          {/*
-                            Word by word only for an assistant reply that just
-                            arrived. Every shop-side bubble did it — a person's
-                            reply too — and again on every open of the thread.
-                          */}
-                          {msg.sender === "ai" && freshBotIdsRef.current.has(msg.id) ? (
-                            <TextGenerateEffect
-                              words={msg.text}
-                              className="text-[var(--ink)]"
-                              duration={0.3}
-                            />
-                          ) : (
-                            msg.text
-                          )}
-                        </div>
-
-                        {/*
-                        The time, on both sides and once per run.
-
-                        Only the customer's own messages carried a time, so a
-                        conversation read as half-stamped — and every bubble in
-                        a four-message burst carried its own, which is four
-                        timestamps saying the same minute. One line under the
-                        last message of a run says when the run happened, which
-                        is the thing anybody actually wants to know.
-                      */}
-                        {endsRun && (
-                          <div
-                            className={`flex w-fit items-center gap-1 px-1 text-[10px] text-[var(--muted-ink)] ${bubbleSide(
-                              isMine,
-                            )}`}
-                          >
-                            {msg.createdAt && (
-                              <span>
-                                {new Date(msg.createdAt).toLocaleTimeString("ar", {
-                                  hour: "2-digit",
-                                  minute: "2-digit",
-                                })}
-                              </span>
-                            )}
-                            {isMine && msg.status === "sending" && (
-                              <Clock className="h-3 w-3 animate-spin text-[var(--muted-ink)]" />
-                            )}
-                            {isMine && msg.status === "sent" && (
-                              <CheckCheck className="h-3.5 w-3.5 text-emerald-600" />
-                            )}
-                          </div>
-                        )}
-                        {/*
-                          A failed message says so on itself, with a retry a
-                          thumb can hit. It was a 10px link in the footer of
-                          the last bubble of a run, so the failure of any other
-                          bubble was not shown at all.
-                        */}
-                        {isFailed && (
-                          <div
-                            role="alert"
-                            className={`flex max-w-full items-center gap-1.5 rounded-xl border border-red-500/30 bg-red-500/10 ps-2 text-[11.5px] font-semibold text-red-700 dark:text-red-300 ${bubbleSide(
-                              true,
-                            )}`}
-                          >
-                            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                            <span className="min-w-0 py-1.5 leading-snug [overflow-wrap:anywhere]">
-                              {msg.failureReason || say(CHAT_COPY.sendFailed)}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => void handleRetry(msg)}
-                              className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3 font-black hover:bg-red-500/10 cursor-pointer"
-                            >
-                              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                              {say(CHAT_COPY.retry)}
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </m.div>
-                </React.Fragment>
-              );
-            })
+            <MessageList
+              messages={messages}
+              threadKey={threadId ?? "local"}
+              settled={!isThreadLoading}
+              highlightedId={highlightedMessageId}
+              isHumanChat={isHumanChat}
+              lang={lang}
+              isRtl={isRtl}
+              currencySymbol={activeCurrencyInfo?.symbol ?? ""}
+              freshBotIds={freshBotIdsRef.current}
+              card={cardContext}
+              proofSentItems={proofSentItems}
+              actions={bubbleActions}
+            />
           )}
 
-          {/* Animated Typing Indicator */}
+          {/* The shop's side is working: typing, thinking, or connecting the member to a person. */}
           {(isPeerTyping || isBotThinking || isRequestingHuman) && (
-            <m.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-3 flex"
-            >
-              {/* The shop is typing, so it stands where the shop's bubbles do. */}
-              <div
-                className={`flex max-w-[85%] items-center gap-1.5 rounded-2xl ${bubbleTail(
-                  false,
-                )} ${bubbleSide(false)} border border-[var(--line)] bg-card px-4 py-3 text-[var(--ink)] shadow-xs`}
-              >
-                <span className="text-[12px] font-medium text-[var(--muted-ink)]">
-                  {isPeerTyping
-                    ? tr("الدعم يكتب")
-                    : isRequestingHuman
-                      ? say(CHAT_COPY.connectingToTeam)
-                      : tr("المساعد الآلي يفكر")}
-                </span>
-                {[0, 0.2, 0.4].map((delay) => (
-                  <m.div
-                    key={delay}
-                    animate={{ y: [0, -4, 0] }}
-                    transition={{ duration: 0.6, repeat: Infinity, delay }}
-                    className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]/60"
-                  />
-                ))}
-              </div>
-            </m.div>
+            <TypingIndicator
+              label={
+                isPeerTyping
+                  ? tr("الدعم يكتب")
+                  : isRequestingHuman
+                    ? say(CHAT_COPY.connectingToTeam)
+                    : tr("المساعد الآلي يفكر")
+              }
+            />
           )}
 
           {askHowToNotify && (
@@ -4097,54 +3057,34 @@ export default function ChatView({
       <div
         ref={composerRef}
         className="relative z-10 mx-auto flex w-full max-w-3xl shrink-0 flex-col gap-1.5 rounded-t-[28px] border-t border-[var(--line)] md:border-x bg-[var(--surface)]/92 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-12px_32px_-18px_color-mix(in_oklab,var(--ink)_45%,transparent)] backdrop-blur-xl sm:px-6">
-        {/* 30-second Human Support Request Countdown Banner */}
+        {/* The hand-over to a person, counting down (HANDOFF_SECONDS). */}
         <AnimatePresence>
-          {supportCountdown?.active && (
-            <m.div
-              initial={{ opacity: 0, y: 8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.98 }}
-              className="relative z-20 flex items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 shadow-sm backdrop-blur-md"
-              dir="rtl"
-            >
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white font-mono font-black text-xs shadow-xs">
-                  {supportCountdown.secondsRemaining}s
-                </div>
-                <div>
-                  <p className="text-xs font-black text-amber-950 dark:text-amber-200">
-                    {tr("طلب التحدث مع المشرف قيد التجهيز...")}
-                  </p>
-                  <p className="text-[11px] text-amber-800/80 dark:text-amber-300/80">
-                    {tr("سيتم فتح تذكرة مع الإدارة خلال")} {supportCountdown.secondsRemaining}{" "}
-                    {tr("ثانية، يمكنك الإلغاء إذا كنت تريد المتابعة هنا.")}
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={handleCancelHumanSupportRequest}
-                className="min-h-11 shrink-0 rounded-xl bg-card border border-amber-500/30 px-3 py-1.5 text-xs font-black text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors shadow-xs cursor-pointer"
-              >
-                {tr("إلغاء الطلب")}
-              </button>
-            </m.div>
+          {handoffPending && (
+            <HandoffCountdown
+              key="handoff"
+              seconds={HANDOFF_SECONDS}
+              onDone={handleHandoffDone}
+              onCancel={handleCancelHumanSupportRequest}
+            />
           )}
         </AnimatePresence>
 
         {/* Dynamic Suggestions or Voice recording */}
-        <AnimatePresence mode="wait">
+        {/*
+          The chips and the recording controls rise into place on `transform`
+          and `opacity`. They used to grow from `height: 0` — a layout
+          animation that re-laid the composer and the whole conversation above
+          it on every frame, the stutter a cheap phone shows when the keyboard
+          opens or the first key is typed.
+        */}
+        <AnimatePresence mode="popLayout" initial={false}>
           {recordingState !== "idle" ? (
             <m.div
               key="recording-controls"
-              initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
-              animate={{ opacity: 1, y: 0, height: "auto", overflow: "visible" }}
-              exit={{
-                opacity: 0,
-                y: 10,
-                height: 0,
-                overflow: "hidden",
-                transition: { duration: 0.2 },
-              }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8, transition: { duration: 0.1 } }}
+              transition={POP_SPRING}
               className="relative z-10 flex justify-end gap-2"
             >
               <button
@@ -4182,15 +3122,10 @@ export default function ChatView({
             */
             <m.div
               key="suggestions"
-              initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
-              animate={{ opacity: 1, y: 0, height: "auto", overflow: "visible" }}
-              exit={{
-                opacity: 0,
-                y: 10,
-                height: 0,
-                overflow: "hidden",
-                transition: { duration: 0.2 },
-              }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8, transition: { duration: 0.1 } }}
+              transition={POP_SPRING}
               className="relative z-10"
             >
               {/*
@@ -4205,7 +3140,7 @@ export default function ChatView({
                   <button
                     key={idx}
                     onClick={() => handleSuggestionClick(suggestion)}
-                    className="shrink-0 whitespace-nowrap rounded-[14px] border border-[var(--line)] bg-card px-3 py-1.5 text-[12px] font-medium text-[var(--ink)] shadow-xs transition-colors hover:bg-[var(--surface-3)] active:scale-95 cursor-pointer"
+                    className="shrink-0 whitespace-nowrap rounded-[14px] border border-[var(--line)] bg-card px-3 py-1.5 text-[12px] font-medium text-[var(--ink)] shadow-xs transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--surface-3)] active:scale-95 motion-reduce:transition-none cursor-pointer"
                     dir={isRtl ? "rtl" : "ltr"}
                   >
                     {tr(suggestion)}
@@ -4276,7 +3211,10 @@ export default function ChatView({
               <input
                 type="text"
                 value={inputText}
-                onFocus={() => setIsInputFocused(true)}
+                onFocus={() => {
+                  setIsInputFocused(true);
+                  if (!user) void loadGuestAssistant().catch(() => {});
+                }}
                 onBlur={() => setIsInputFocused(false)}
                 onChange={(event) => handleInputChange(event.target.value)}
                 onKeyDown={(event) => {
@@ -4331,15 +3269,33 @@ export default function ChatView({
                   ? tr("إرسال")
                   : tr("تسجيل رسالة صوتية")
             }
-            className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90 active:scale-95 cursor-pointer"
+            className="group flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90 cursor-pointer"
           >
-            {recordingState !== "idle" ? (
-              <X className="h-4 w-4" strokeWidth={1.75} />
-            ) : inputText.length > 0 ? (
-              <Send className="h-4 w-4 rtl:-scale-x-100" strokeWidth={2} />
-            ) : (
-              <Mic className="h-[18px] w-[18px]" strokeWidth={1.75} />
-            )}
+            {/*
+              The press sinks the button under the thumb (a transform on the
+              inside, so the button's own colours keep their transition), and
+              the icon turns from microphone to arrow with a quick pop.
+            */}
+            <span className="relative flex h-full w-full items-center justify-center transition-transform duration-150 ease-out group-active:scale-[0.88] motion-reduce:transition-none">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <m.span
+                  key={recordingState !== "idle" ? "cancel" : inputText.length > 0 ? "send" : "mic"}
+                  initial={{ opacity: 0, scale: 0.4, rotate: -25 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 0.4, transition: { duration: 0.08 } }}
+                  transition={POP_SPRING}
+                  className="flex items-center justify-center"
+                >
+                  {recordingState !== "idle" ? (
+                    <X className="h-4 w-4" strokeWidth={1.75} />
+                  ) : inputText.length > 0 ? (
+                    <Send className="h-4 w-4 rtl:-scale-x-100" strokeWidth={2} />
+                  ) : (
+                    <Mic className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                  )}
+                </m.span>
+              </AnimatePresence>
+            </span>
           </button>
         </div>
 
@@ -4377,6 +3333,7 @@ export default function ChatView({
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 30, transition: { duration: 0.2 } }}
+                  onPointerDown={preloadSheets}
                   className="relative z-10 grid w-full grid-cols-5 items-end justify-items-center gap-1"
                 >
                   {/* 1. Products */}
@@ -4480,6 +3437,7 @@ export default function ChatView({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={FADE}
               onClick={() => setSelectedNav(null)}
               className="absolute inset-0 z-40 bg-black/40"
             />
@@ -4487,15 +3445,18 @@ export default function ChatView({
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              transition={SHEET_SPRING}
+              role="dialog"
+              aria-modal="true"
               className="absolute bottom-0 left-0 right-0 z-50 flex h-[75vh] max-h-[600px] flex-col overflow-hidden rounded-t-[28px] bg-card shadow-2xl"
             >
               <div className="flex h-full flex-col overflow-hidden rounded-t-[28px] border-t border-[var(--line)] bg-[var(--surface)] p-6 pb-8">
                 <div className="mx-auto mb-6 h-1.5 w-12 shrink-0 rounded-full bg-[var(--line-2)]" />
 
                 <div className="flex-1 overflow-hidden">
+                 <React.Suspense fallback={<SheetSkeleton />}>
                   {selectedNav === "المنتجات" && (
-                    <ProductSelectionView
+                    <LazyProductSheet
                       products={products}
                       favorites={user?.favorites ?? []}
                       purchased={purchased}
@@ -4522,7 +3483,7 @@ export default function ChatView({
                   )}
 
                   {selectedNav === "الموقع" && (
-                    <LocationSelectionView
+                    <LazyLocationSheet
                       addresses={user?.addresses ?? []}
                       onSend={(location) => {
                         setSelectedNav(null);
@@ -4541,7 +3502,7 @@ export default function ChatView({
                   )}
 
                   {selectedNav === "المحفظة" && (
-                    <WalletView
+                    <LazyWalletSheet
                       settings={storeQuery.data?.settings ?? {}}
                       onSend={(amount) => {
                         setSelectedNav(null);
@@ -4566,7 +3527,7 @@ export default function ChatView({
                   )}
 
                   {selectedNav === "الطلب" && (
-                    <OrderSelectionView
+                    <LazyOrderSheet
                       orders={orders}
                       onSend={(order) => {
                         setSelectedNav(null);
@@ -4575,6 +3536,7 @@ export default function ChatView({
                       }}
                     />
                   )}
+                 </React.Suspense>
                 </div>
               </div>
             </m.div>
@@ -4582,428 +3544,69 @@ export default function ChatView({
         )}
       </AnimatePresence>
 
-      {/* History Drawer */}
+      {/* The earlier conversations, loaded at the first touch of the history button. */}
       <AnimatePresence>
         {showHistory && (
-          <>
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { delay: 0.3 } }}
-              onClick={() => setShowHistory(false)}
-              className="absolute inset-0 z-40 bg-black/40"
-            />
-            <m.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{
-                x: "100%",
-                transition: { delay: 0.2, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+          <React.Suspense key="history" fallback={null}>
+            <LazyHistoryDrawer
+              threads={threads}
+              threadId={threadId}
+              isAdmin={isAdmin}
+              onClose={() => setShowHistory(false)}
+              onPick={(id) => {
+                setShowHistory(false);
+                startedBlankChatRef.current = false;
+                goToThread(id);
               }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute bottom-0 right-0 top-0 z-[45] w-[85%] bg-[var(--peach)] sm:w-[320px]"
             />
-            <m.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{
-                x: "100%",
-                transition: { delay: 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-              className="absolute bottom-0 right-0 top-0 z-[46] w-[85%] bg-[var(--line)] sm:w-[320px]"
-            />
-            <m.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{
-                x: "100%",
-                transition: { delay: 0, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-              className="absolute bottom-0 right-0 top-0 z-[50] flex w-[85%] flex-col bg-[var(--surface)] text-[var(--ink)] shadow-2xl sm:w-[320px]"
-            >
-              <div
-                className="flex h-full flex-col space-y-4 overflow-y-auto border-l border-[var(--line)] p-6"
-                dir="rtl"
-              >
-                <m.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10, transition: { duration: 0.2 } }}
-                  transition={{ delay: 0.4 }}
-                  className="mb-6 flex items-center justify-between"
-                >
-                  <h2 className="text-xl font-bold text-[var(--ink)]">
-                    {isAdmin ? tr("كل المحادثات") : tr("المحادثات السابقة")}
-                  </h2>
-                  <button
-                    onClick={() => setShowHistory(false)}
-                    className="rounded-full bg-[var(--surface-3)] p-2 text-[var(--ink)] transition-colors hover:bg-[var(--line)] cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </m.div>
-
-                <div className="space-y-3">
-                  {threads.map((thread, idx) => {
-                    /*
-                      One classifier, shared with the server.
-
-                      These four booleans were derived here independently and
-                      the badge tested `isAi` first — so a thread that was the
-                      bot's *and* attached to an order showed "🤖 مساعد آلي"
-                      while `threadKind` called it an order. The kind now comes
-                      from the same function the expiry uses, which is the only
-                      way the label and the deletion rule cannot disagree.
-                    */
-                    const kind = threadKind(thread);
-                    const isOrder = kind === "order";
-                    const isDelivery = thread.chatType === "DELIVERY";
-                    const isAi = kind === "bot";
-                    const isHuman = kind === "human_support";
-
-                    return (
-                      <m.button
-                        key={thread.id}
-                        initial={{ opacity: 0, x: 50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: 20, transition: { duration: 0.2 } }}
-                        transition={{
-                          delay: 0.4 + idx * 0.06,
-                          duration: 0.4,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        onClick={() => {
-                          setShowHistory(false);
-                          startedBlankChatRef.current = false;
-                          goToThread(thread.id);
-                        }}
-                        className={`group flex w-full items-center justify-between rounded-xl border p-4 text-right shadow-xs transition-colors cursor-pointer ${
-                          threadId === thread.id
-                            ? "border-[var(--ink)] bg-[var(--surface-3)]/60"
-                            : "border-[var(--surface-4)] bg-card hover:border-[var(--line)]"
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2 mb-0.5">
-                            {thread.id !== threadId && isThreadUnread(thread) && (
-                              <span
-                                className="h-2 w-2 shrink-0 rounded-full bg-amber-500"
-                                aria-hidden="true"
-                              />
-                            )}
-                            <h3 className="truncate text-[15px] font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--ink-strong)]">
-                              {thread.subject ? tr(thread.subject) : isAi ? tr("المساعد الآلي") : tr("محادثة الدعم")}
-                            </h3>
-                          </div>
-                          <p className="truncate text-[12px] text-[var(--muted-ink)]">
-                            {isAdmin ? `${thread.userName} · ` : ""}
-                            {thread.lastMessagePreview ??
-                              new Date(thread.lastMessageAt).toLocaleString("ar")}
-                          </p>
-                        </div>
-                        <span className="flex shrink-0 items-center gap-1.5">
-                          {isAdmin && thread.needsAdmin ? (
-                            <span className="rounded-md bg-[var(--danger,#dc2626)] px-2 py-1 text-[10px] font-bold text-white">
-                              {tr("يحتاج ردك")}
-                            </span>
-                          ) : null}
-                          <span
-                            className={`rounded-md px-2.5 py-1 text-[10px] font-bold ${
-                              isAi
-                                ? "bg-sky-500/15 text-sky-700 dark:text-sky-400"
-                                : isHuman
-                                  ? "bg-violet-500/15 text-violet-700 dark:text-violet-400"
-                                  : isDelivery
-                                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
-                                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                            }`}
-                          >
-                            {isOrder
-                              ? isDelivery
-                                ? `⚡ ${tr("تسليم")}`
-                                : `📦 ${tr("طلب")}`
-                              : isAi
-                                ? `🤖 ${tr("مساعد آلي")}`
-                                : `👤 ${tr("دعم الإدارة")}`}
-                          </span>
-                        </span>
-                      </m.button>
-                    );
-                  })}
-                  {threads.length === 0 && (
-                    <p className="text-sm text-[var(--muted-ink)]">
-                      {tr("لا توجد محادثات سابقة.")}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </m.div>
-          </>
+          </React.Suspense>
         )}
       </AnimatePresence>
 
       {/* «لدي مشكلة في التسليم»: what went wrong, in a sheet of the page's own. */}
       <AnimatePresence>
         {issueSheetOpen && (
-          <>
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIssueSheetOpen(false)}
-              className="absolute inset-0 z-40 bg-black/40"
+          <React.Suspense key="issue" fallback={null}>
+            <LazyDeliveryIssueSheet
+              isRtl={isRtl}
+              busy={isReportingDeliveryIssue}
+              onCancel={() => setIssueSheetOpen(false)}
+              onSubmit={(reason) => void submitDeliveryIssue(reason)}
             />
-            <m.form
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 26, stiffness: 240 }}
-              onSubmit={(event) => {
-                event.preventDefault();
-                void submitDeliveryIssue(issueText);
-              }}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="delivery-issue-title"
-              dir={isRtl ? "rtl" : "ltr"}
-              className="absolute inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-lg flex-col gap-3 rounded-t-[28px] border-t border-[var(--line)] bg-[var(--surface)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl"
-            >
-              <div className="mx-auto h-1.5 w-12 rounded-full bg-[var(--line-2)]" />
-              <h2 id="delivery-issue-title" className="text-base font-bold text-[var(--ink)]">
-                {say(CHAT_COPY.reportIssueTitle)}
-              </h2>
-              <p className="text-[12.5px] leading-relaxed text-[var(--muted-ink)]">
-                {say(CHAT_COPY.reportIssueHint)}
-              </p>
-              <textarea
-                value={issueText}
-                onChange={(event) => setIssueText(event.target.value)}
-                rows={3}
-                maxLength={500}
-                autoFocus
-                dir="auto"
-                className="w-full resize-none rounded-xl border border-[var(--line)] bg-card px-3 py-2 text-[16px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none sm:text-sm"
-              />
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIssueSheetOpen(false)}
-                  className="min-h-11 flex-1 rounded-xl border border-[var(--line)] bg-card text-sm font-bold text-[var(--ink)] cursor-pointer"
-                >
-                  {say(CHAT_COPY.cancel)}
-                </button>
-                <button
-                  type="submit"
-                  disabled={isReportingDeliveryIssue}
-                  className="min-h-11 flex-[2] rounded-xl bg-red-600 text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:opacity-50 cursor-pointer"
-                >
-                  {say(CHAT_COPY.reportIssueSend)}
-                </button>
-              </div>
-            </m.form>
-          </>
+          </React.Suspense>
         )}
       </AnimatePresence>
 
-      <ImageViewer
-        src={viewerSrc}
-        onClose={() => setViewerSrc(null)}
-        label={tr("صورة من المحادثة")}
-        closeLabel={tr("إغلاق")}
-      />
+      {/*
+        Mounted from the first picture opened on (so its closing fade still
+        plays), and loaded then: the viewer is a dialog library most visits
+        never need.
+      */}
+      {viewerUsed && (
+        <React.Suspense fallback={null}>
+          <LazyImageViewer
+            src={viewerSrc}
+            onClose={() => setViewerSrc(null)}
+            label={tr("صورة من المحادثة")}
+            closeLabel={tr("إغلاق")}
+          />
+        </React.Suspense>
+      )}
 
-      {/* Invoice Modal for selected order */}
+      {/* The order's invoice, loaded when it is first opened. */}
       <AnimatePresence>
         {selectedInvoiceOrder && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
-            dir={isRtl ? "rtl" : "ltr"}
-          >
-            <m.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative w-full max-w-md rounded-2xl bg-card border border-[var(--line)] p-5 shadow-2xl text-[var(--ink)] max-h-[90vh] flex flex-col overflow-hidden"
-            >
-              {/* Modal Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-[var(--line)] shrink-0">
-                <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center">
-                    <Receipt className="h-4.5 w-4.5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-[var(--ink)]">
-                      {tr("فاتورة الطلب الرقمي")}
-                    </h3>
-                    <p className="text-[11px] font-mono text-[var(--muted-ink)]">
-                      {selectedInvoiceOrder.code}
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedInvoiceOrder(null)}
-                  className="h-8 w-8 rounded-full bg-[var(--surface-3)] hover:bg-[var(--line)] flex items-center justify-center text-[var(--ink)] transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Modal Body */}
-              <div className="flex-1 overflow-y-auto py-4 space-y-4 text-xs">
-                <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
-                  <div>
-                    <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {tr("تاريخ الطلب")}
-                    </span>
-                    <span className="font-bold text-[var(--ink)] text-[11px]">
-                      {new Date(selectedInvoiceOrder.createdAt).toLocaleDateString(
-                        isAr ? "ar-IQ" : lang === "tr" ? "tr-TR" : "en-US",
-                        {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        },
-                      )}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {tr("حالة الدفع")}
-                    </span>
-                    {(() => {
-                      /*
-                        What the order says, not «مدفوع من المحفظة» for every
-                        order: a cash-on-delivery order, or a transfer under
-                        review, was shown as settled from the wallet.
-                      */
-                      const pay = paymentSummary(selectedInvoiceOrder, isAr ? "ar" : "en");
-                      return (
-                        <span
-                          className={`font-bold text-[11px] flex items-center gap-1 ${
-                            pay.tone === "paid"
-                              ? "text-emerald-600 dark:text-emerald-400"
-                              : pay.tone === "problem"
-                                ? "text-red-600 dark:text-red-400"
-                                : pay.tone === "waiting"
-                                  ? "text-amber-600 dark:text-amber-400"
-                                  : "text-[var(--muted-ink)]"
-                          }`}
-                        >
-                          {pay.isPaid && <Check className="h-3 w-3" />}
-                          {pay.status ? tr(pay.status) : "—"}
-                          {pay.method ? ` · ${tr(pay.method)}` : ""}
-                        </span>
-                      );
-                    })()}
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {tr("طريقة التسليم")}
-                    </span>
-                    <span className="font-bold text-[var(--ink)] text-[11px]">
-                      {tr("تسليم رقمي في المحادثة")}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-[var(--muted-ink)] block">
-                      {tr("حالة الطلب")}
-                    </span>
-                    <span className="font-bold text-amber-600 dark:text-amber-400 text-[11px]">
-                      {selectedInvoiceOrder.status === "completed"
-                        ? tr("مكتمل")
-                        : tr("قيد التجهيز")}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Items */}
-                <div>
-                  <div className="text-[11px] font-bold text-[var(--muted-ink)] mb-2 uppercase tracking-wider">
-                    {tr("تفاصيل المنتجات")}
-                  </div>
-                  <div className="border border-[var(--line)] rounded-xl overflow-hidden divide-y divide-[var(--line)]">
-                    {selectedInvoiceOrder.items.map((item, i) => (
-                      <div
-                        key={i}
-                        className="p-2.5 flex items-center justify-between gap-2 bg-card"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="font-bold text-[var(--ink)] truncate text-xs">
-                            {item.title}
-                          </div>
-                          <div className="text-[10px] text-[var(--muted-ink)]">
-                            {item.quantity || 1} × {(item.unitPrice || 0).toLocaleString()}{" "}
-                            {selectedInvoiceOrder.currency || "IQD"}
-                          </div>
-                        </div>
-                        <div className="font-bold text-[var(--ink)] font-mono text-xs">
-                          {((item.unitPrice || 0) * (item.quantity || 1)).toLocaleString()}{" "}
-                          {selectedInvoiceOrder.currency || "IQD"}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Totals */}
-                <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] space-y-1.5">
-                  <div className="flex justify-between text-[var(--muted-ink)] text-[11px]">
-                    <span>{tr("المجموع الفرعي:")}</span>
-                    <span className="font-mono font-medium">
-                      {selectedInvoiceOrder.total.toLocaleString()}{" "}
-                      {selectedInvoiceOrder.currency || "IQD"}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-[var(--muted-ink)] text-[11px]">
-                    <span>{tr("رسوم التجهيز والتسليم:")}</span>
-                    <span className="font-mono text-emerald-600 font-bold">
-                      {tr("مجاناً")}
-                    </span>
-                  </div>
-                  <div className="pt-2 border-t border-[var(--line)] flex justify-between items-baseline font-bold text-[var(--ink)] text-sm">
-                    <span>
-                      {selectedInvoiceOrder.paymentStatus === "paid"
-                        ? tr("المجموع النهائي المدفوع:")
-                        : say({ ar: "المجموع النهائي:", en: "Total:" })}
-                    </span>
-                    <span className="text-base font-black font-mono text-amber-600 dark:text-amber-400">
-                      {selectedInvoiceOrder.total.toLocaleString()}{" "}
-                      {selectedInvoiceOrder.currency || "IQD"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="pt-3 border-t border-[var(--line)] flex gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    window.print();
-                  }}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[var(--surface-3)] hover:bg-[var(--line)] text-xs font-bold text-[var(--ink)] transition-colors cursor-pointer"
-                >
-                  <Printer className="h-3.5 w-3.5" />
-                  <span>{tr("طباعة الفاتورة")}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedInvoiceOrder(null)}
-                  className="flex-1 py-2.5 rounded-xl bg-[var(--ink)] text-[var(--page)] text-xs font-bold hover:bg-[var(--ink-strong)] transition-colors cursor-pointer"
-                >
-                  {tr("إغلاق")}
-                </button>
-              </div>
-            </m.div>
-          </div>
+          <React.Suspense key="invoice" fallback={null}>
+            <LazyInvoiceModal
+              order={selectedInvoiceOrder}
+              onClose={() => setSelectedInvoiceOrder(null)}
+              isRtl={isRtl}
+              lang={lang}
+            />
+          </React.Suspense>
         )}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }
