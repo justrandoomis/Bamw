@@ -44,6 +44,7 @@ import {
   waitsForAdmin,
 } from "./inboxModel";
 import { useInboxAlerts } from "./useInboxAlerts";
+import { useBackToClose } from "@/components/admin/kit";
 import { useIsPhone, usePhoneFrame } from "./usePhoneFrame";
 import { toast } from "sonner";
 import { normalizeMessage, type NormalizedChatMessage } from "@/lib/message-normalizer";
@@ -838,6 +839,8 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
   const conversationOnPhone =
     isPhone && Boolean(selectedThreadId) && activeFilter !== "pending_reviews";
   const phoneFrame = usePhoneFrame(conversationOnPhone);
+  /* The phone's back gesture returns to the list instead of leaving the admin. */
+  useBackToClose(conversationOnPhone, () => setSelectedThreadId(null));
   useEffect(() => {
     const root = document.documentElement;
     if (conversationOnPhone) root.dataset.adminChatOpen = "1";
