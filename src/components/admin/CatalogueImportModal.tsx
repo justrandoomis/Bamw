@@ -1,5 +1,8 @@
 import { useRef, useState } from "react";
-import { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload, X } from "lucide-react";
+import { Upload } from "lucide-react";
+
+import { Button, Checkbox, Sheet, formatCount } from "./kit";
+import { FilePick, Notice, ProgressBar, Steps } from "./catalog/parts";
 
 import {
   duplicateNames,
@@ -311,210 +314,195 @@ export default function CatalogueImportModal({
   const busy = phase === "previewing" || phase === "applying";
   const dupes = parsed ? duplicateNames(parsed.rows) : [];
 
+  const step = applied ? 3 : phase === "applying" || preview ? 2 : parsed?.rows.length ? 1 : 0;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" dir="rtl">
-      <div className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-card p-6">
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div>
-            <h3 className="flex items-center gap-2 text-base font-bold">
-              <FileSpreadsheet className="h-5 w-5 text-primary" />
-              استيراد قائمة الألعاب من ملف CSV
-            </h3>
-            <p className="mt-1 text-xs text-muted-foreground">
-              تُنشر كل لعبة باسمها وسعر حساب الأوفلاين فقط. الاسم الصيني والتكلفة للأدمن وحده، ولا
-              يظهران للعميل في أي مكان. الاستيراد يضيف ولا يعدّل: أي لعبة موجودة تُترك كما هي.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={busy}
-            className="rounded-full p-1.5 hover:bg-muted disabled:opacity-40"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <Sheet
+      open
+      onOpenChange={(open) => {
+        if (!open && !busy) onClose();
+      }}
+      title="استيراد قائمة الألعاب من ملف CSV"
+      description="الاستيراد يضيف ولا يعدّل: أي لعبة موجودة تُترك كما هي."
+      size="lg"
+      dismissible={!busy}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose} disabled={busy}>
+            {applied ? "إغلاق" : "إلغاء"}
+          </Button>
+          {applied ? null : resumeAt > 0 ? (
+            /*
+              Offered only after a run stopped, and it continues rather than
+              starting over: the batches already written would all come back
+              «موجود مسبقاً», which costs the owner the whole file again to
+              learn nothing.
+            */
+            <Button
+              variant="primary"
+              block
+              loading={phase === "applying"}
+              onClick={() => void startApply(resumeAt)}
+              disabled={busy}
+            >
+              إكمال من حيث توقف (الدفعة {resumeAt + 1})
+            </Button>
+          ) : preview ? (
+            <>
+              <Button onClick={() => void startPreview()} disabled={busy || !parsed?.rows.length}>
+                فحص بدون كتابة
+              </Button>
+              {/*
+                The apply button waits for the preview. Publishing fifteen
+                hundred products to a live shop is not something to be one
+                mis-click away from, and the preview costs nothing but the
+                time it takes.
+              */}
+              <Button
+                variant="primary"
+                block
+                icon={Upload}
+                loading={phase === "applying"}
+                onClick={() => void startApply()}
+                disabled={busy}
+              >
+                استيراد ونشر
+              </Button>
+            </>
+          ) : (
+            <Button
+              variant="primary"
+              block
+              loading={phase === "previewing"}
+              onClick={() => void startPreview()}
+              disabled={busy || !parsed?.rows.length}
+            >
+              فحص بدون كتابة
+            </Button>
+          )}
+        </>
+      }
+    >
+      <div className="space-y-5">
+        <Steps
+          current={step}
+          steps={[
+            { label: "الملف" },
+            { label: "الفحص" },
+            { label: "الاستيراد" },
+            { label: "النتيجة" },
+          ]}
+        />
 
-        <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border p-6 text-sm font-bold hover:bg-muted">
-          <Upload className="h-4 w-4" />
-          {fileName || "اختر ملف CSV"}
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".csv,text/csv"
-            className="hidden"
-            disabled={busy}
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) void readFile(file);
-            }}
-          />
-        </label>
+        <FilePick
+          id="catalogue-import-file"
+          accept=".csv,text/csv"
+          inputRef={fileRef}
+          disabled={busy}
+          fileName={fileName}
+          prompt="اختر ملف CSV"
+          hint="تُنشر كل لعبة باسمها وسعر حساب الأوفلاين فقط. التكلفة وبيانات المورّد للأدمن وحده."
+          onFile={(file) => void readFile(file)}
+        />
 
-        {parsed && (
-          <div className="mt-4 space-y-3">
-            <div className="rounded-xl border border-border p-4 text-sm">
-              <p className="font-bold">
-                قُرئ {parsed.rows.length.toLocaleString("en-US")} صف صالح
-                {parsed.issues.length > 0
-                  ? ` — و${parsed.issues.length.toLocaleString("en-US")} صف مرفوض`
-                  : ""}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
+        {parsed ? (
+          <>
+            <Notice
+              tone={parsed.issues.length > 0 || dupes.length > 0 ? "warning" : "info"}
+              title={
+                `قُرئ ${formatCount(parsed.rows.length)} صف صالح` +
+                (parsed.issues.length > 0
+                  ? ` — و${formatCount(parsed.issues.length)} صف مرفوض`
+                  : "")
+              }
+            >
+              <span className="block [overflow-wrap:anywhere]">
                 الأعمدة: {parsed.headers.join(" · ")}
-              </p>
-              {dupes.length > 0 && (
-                <p className="mt-2 flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-300">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              </span>
+              {dupes.length > 0 ? (
+                <span className="mt-1 block">
                   اسم مكرر في الملف ({dupes.length}): {dupes.slice(0, 5).join("، ")} — سيُحفظ آخر صف
                   فقط لكل اسم.
-                </p>
-              )}
-            </div>
+                </span>
+              ) : null}
+            </Notice>
 
-            {parsed.issues.length > 0 && (
-              <details className="rounded-xl border border-destructive/30 bg-destructive/5 p-4">
-                <summary className="cursor-pointer text-xs font-bold text-destructive">
-                  الصفوف المرفوضة ({parsed.issues.length}) — اضغط لعرضها
+            {parsed.issues.length > 0 ? (
+              <details className="rounded-xl border border-border bg-card">
+                <summary className="flex min-h-11 cursor-pointer items-center px-4 text-[13.5px] font-bold text-[var(--adm-danger-ink)]">
+                  الصفوف المرفوضة ({formatCount(parsed.issues.length)}) — اضغط لعرضها
                 </summary>
-                <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto text-[11px]">
+                <ul className="max-h-48 divide-y divide-border overflow-y-auto border-t border-border text-[12.5px]">
                   {parsed.issues.map((issue, i) => (
-                    <li key={`${issue.line}-${i}`}>
-                      سطر {issue.line}: {issue.name || "—"} — {issue.message}
+                    <li key={`${issue.line}-${i}`} className="px-4 py-2">
+                      سطر {issue.line}: <span dir="auto">{issue.name || "—"}</span> —{" "}
+                      {issue.message}
                     </li>
                   ))}
                 </ul>
               </details>
-            )}
+            ) : null}
 
-            {busy && (
-              <div className="rounded-xl border border-border p-4">
-                <p className="flex items-center gap-2 text-xs font-bold">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  {phase === "previewing" ? "جاري الفحص" : "جاري الاستيراد"} — دفعة {progress.done}{" "}
-                  من {progress.total}
-                </p>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                  <div
-                    className="h-full bg-primary transition-all"
-                    style={{
-                      width: `${progress.total ? (progress.done / progress.total) * 100 : 0}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-
-            <label className="flex items-start gap-2 rounded-xl border border-border p-4 text-xs leading-relaxed">
-              <input
-                type="checkbox"
+            <label className="flex cursor-pointer items-start gap-1 rounded-xl border border-border bg-card p-3 text-[13px] leading-relaxed">
+              <Checkbox
                 checked={refreshPrices}
                 disabled={busy || Boolean(applied)}
-                onChange={(event) => {
-                  setRefreshPrices(event.target.checked);
+                label="حدِّث أسعار الألعاب الموجودة أيضاً"
+                onChange={(checked) => {
+                  setRefreshPrices(checked);
                   // The preview described the other mode; it is no longer true.
                   setPreview(null);
                 }}
-                className="mt-0.5"
               />
-              <span>
-                <strong>حدِّث أسعار الألعاب الموجودة أيضاً.</strong> بدون هذا الخيار تُضاف الألعاب
-                الجديدة فقط ولا يُمسّ أي منتج موجود. مع تفعيله يُحدَّث سعر البيع والتكلفة للألعاب
-                التي أنشأها هذا الاستيراد فقط — ولا يتغيّر الإخفاء ولا المخزون ولا الخيارات ولا أي
-                منتج أضفته يدوياً.
+              <span className="pt-2.5">
+                <strong className="block text-[14px]">حدِّث أسعار الألعاب الموجودة أيضاً</strong>
+                <span className="text-muted-foreground">
+                  بدون هذا الخيار تُضاف الألعاب الجديدة فقط ولا يُمسّ أي منتج موجود. مع تفعيله
+                  يُحدَّث سعر البيع والتكلفة للألعاب التي أنشأها هذا الاستيراد فقط — ولا يتغيّر
+                  الإخفاء ولا المخزون ولا الخيارات ولا أي منتج أضفته يدوياً.
+                </span>
               </span>
             </label>
+          </>
+        ) : null}
 
-            {preview && !applied && (
-              <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm">
-                <p className="font-bold">نتيجة الفحص — لم يُكتب شيء بعد</p>
-                <p className="mt-1 text-xs">
-                  ستُنشأ {preview.created.toLocaleString("en-US")} لعبة جديدة، وسيُحدَّث{" "}
-                  {preview.updated.toLocaleString("en-US")} موجودة، وسيُترك{" "}
-                  {preview.skipped.toLocaleString("en-US")} كما هو.
-                </p>
-              </div>
-            )}
+        {busy ? (
+          <ProgressBar
+            value={progress.done}
+            total={progress.total}
+            label={`${phase === "previewing" ? "جارٍ الفحص" : "جارٍ الاستيراد"} — دفعة ${progress.done} من ${progress.total}`}
+          />
+        ) : null}
 
-            {applied && (
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm">
-                <p className="flex items-center gap-2 font-bold text-emerald-700 dark:text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4" />
-                  تم الاستيراد
-                </p>
-                <p className="mt-1 text-xs">
-                  أُنشئت {applied.created.toLocaleString("en-US")} لعبة، وحُدّثت{" "}
-                  {applied.updated.toLocaleString("en-US")}، وتُركت{" "}
-                  {applied.skipped.toLocaleString("en-US")} كما هي.
-                </p>
-                {applied.failures.length > 0 && (
-                  <ul className="mt-2 max-h-32 space-y-1 overflow-y-auto text-[11px]">
-                    {applied.failures.map((f, i) => (
-                      <li key={`${f.line}-${i}`}>
-                        سطر {f.line}: {f.name} — {f.reason}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+        {preview && !applied ? (
+          <Notice tone="info" title="نتيجة الفحص — لم يُكتب شيء بعد">
+            ستُنشأ {formatCount(preview.created)} لعبة جديدة، وسيُحدَّث{" "}
+            {formatCount(preview.updated)} موجودة، وسيُترك {formatCount(preview.skipped)} كما هو.
+          </Notice>
+        ) : null}
 
-        {error && (
-          <p className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
-            {error}
-          </p>
-        )}
+        {applied ? (
+          <Notice tone="success" title="تم الاستيراد">
+            أُنشئت {formatCount(applied.created)} لعبة، وحُدّثت {formatCount(applied.updated)}،
+            وتُركت {formatCount(applied.skipped)} كما هي.
+            {applied.failures.length > 0 ? (
+              <ul className="mt-2 max-h-36 space-y-1 overflow-y-auto text-[12.5px]">
+                {applied.failures.map((f, i) => (
+                  <li key={`${f.line}-${i}`}>
+                    سطر {f.line}: <span dir="auto">{f.name}</span> — {f.reason}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </Notice>
+        ) : null}
 
-        <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={busy}
-            className="rounded-lg border border-border px-4 py-2 text-xs font-bold hover:bg-muted disabled:opacity-40"
-          >
-            {applied ? "إغلاق" : "إلغاء"}
-          </button>
-          <button
-            type="button"
-            onClick={() => void startPreview()}
-            disabled={busy || !parsed?.rows.length || Boolean(applied)}
-            className="rounded-lg border border-border px-4 py-2 text-xs font-bold hover:bg-muted disabled:opacity-40"
-          >
-            فحص بدون كتابة
-          </button>
-          {/*
-            The apply button waits for the preview. Publishing fifteen hundred
-            products to a live shop is not something to be one mis-click away
-            from, and the preview costs nothing but the time it takes.
-          */}
-          <button
-            type="button"
-            onClick={() => void startApply()}
-            disabled={busy || !preview || Boolean(applied) || resumeAt > 0}
-            className="rounded-lg bg-foreground px-5 py-2 text-xs font-bold text-background disabled:opacity-40"
-          >
-            استيراد ونشر
-          </button>
-          {/*
-            Offered only after a run stopped, and it continues rather than
-            starting over: the batches already written would all come back
-            «موجود مسبقاً», which costs the owner the whole file again to
-            learn nothing.
-          */}
-          {resumeAt > 0 && !applied && (
-            <button
-              type="button"
-              onClick={() => void startApply(resumeAt)}
-              disabled={busy}
-              className="rounded-lg bg-foreground px-5 py-2 text-xs font-bold text-background disabled:opacity-40"
-            >
-              إكمال من حيث توقف (الدفعة {resumeAt + 1})
-            </button>
-          )}
-        </div>
+        {error ? (
+          <Notice tone="danger">
+            <span className="[overflow-wrap:anywhere]">{error}</span>
+          </Notice>
+        ) : null}
       </div>
-    </div>
+    </Sheet>
   );
 }

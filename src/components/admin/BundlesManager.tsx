@@ -2,25 +2,17 @@ import React, { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import NintendoCover from "@/components/NintendoCover";
 import {
-  Layers,
-  Plus,
-  Edit2,
-  Trash2,
+  Check,
   Copy,
   Eye,
   EyeOff,
+  Layers,
+  Pencil,
+  Plus,
   Search,
-  Check,
-  X,
-  Gamepad2,
-  DollarSign,
-  Package,
+  Trash2,
   Upload,
-  Image as ImageIcon,
-  ShieldCheck,
-  Zap,
-  ArrowRight,
-  Loader2,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { AccountBundle, BundleAccountKind, BundleAccountOption, Product } from "@/lib/types";
@@ -35,6 +27,32 @@ import {
 import { isProductHidden, isVisibleToPublic } from "@/lib/purchasable";
 import { buildProductIndex, searchProducts } from "@/lib/search/products";
 import { extractBundleGames, type BundleGameMatch } from "@/lib/bundleGameExtraction";
+import { cn } from "@/lib/utils";
+
+import {
+  AdminPage,
+  Button,
+  Checkbox,
+  DataList,
+  EmptyState,
+  Field,
+  FormSection,
+  IconButton,
+  Money,
+  OverflowMenu,
+  SelectInput,
+  Sheet,
+  StatusBadge,
+  Switch,
+  TextArea,
+  TextInput,
+  Toolbar,
+  formatCount,
+  formatMoney,
+  useConfirm,
+  type MenuAction,
+} from "./kit";
+import { Notice, ProductThumb } from "./catalog/parts";
 
 /** How many picker rows are rendered at once. */
 const PICKER_ROWS = 60;
@@ -47,6 +65,14 @@ const PICKER_ROWS = 60;
 */
 const PICKER_SEARCH_LIMIT = 500;
 
+const ACCOUNT_TYPE_LABEL: Record<string, string> = {
+  primary: "رئيسي",
+  secondary: "فرعي",
+  full: "كامل",
+  offline: "أوفلاين",
+  online: "أونلاين",
+};
+
 interface BundlesManagerProps {
   bundles: AccountBundle[];
   products: Product[];
@@ -58,6 +84,8 @@ export default function BundlesManager({
   products = [],
   onSaveBundles,
 }: BundlesManagerProps) {
+  const { confirm, dialog } = useConfirm();
+  const [selected, setSelected] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState("");
   const [editingBundle, setEditingBundle] = useState<AccountBundle | null>(null);
   const [isCreating, setIsCreating] = useState(false);
@@ -307,11 +335,18 @@ export default function BundlesManager({
     setMatches(null);
   };
 
-  const handleDelete = (id: string) => {
-    if (!confirm("هل أنت متأكد من رغبتك في حذف هذا البندل؟")) return;
+  const handleDelete = async (id: string): Promise<boolean> => {
+    const bundle = bundles.find((b) => b.id === id);
+    const ok = await confirm({
+      title: bundle?.title ? `حذف «${bundle.title}»؟` : "حذف الحزمة؟",
+      description: "تختفي من المتجر. الألعاب نفسها لا تُحذف. لا يمكن التراجع.",
+      confirmLabel: "حذف",
+    });
+    if (!ok) return false;
     const next = bundles.filter((b) => b.id !== id);
     onSaveBundles(next);
-    toast.success("تم حذف البندل بنجاح");
+    toast.success("حُذفت الحزمة");
+    return true;
   };
 
   const handleToggleActive = (bundle: AccountBundle) => {
@@ -561,271 +596,326 @@ export default function BundlesManager({
     }
   };
 
+  /* On/off for several bundles at once, from the selection bar. Saved the same way the row toggle is. */
+  const setActive = (ids: string[], active: boolean) => {
+    const pick = new Set(ids);
+    onSaveBundles(bundles.map((b) => (pick.has(b.id) ? { ...b, isActive: active } : b)));
+    toast.success(active ? "فُعّلت الحزم المحددة" : "أُوقفت الحزم المحددة");
+    setSelected(new Set());
+  };
+
+  const deleteMany = async (ids: string[]) => {
+    const ok = await confirm({
+      title: `حذف ${formatCount(ids.length)} حزم؟`,
+      description: "تختفي من المتجر. الألعاب نفسها لا تُحذف. لا يمكن التراجع.",
+      confirmLabel: "حذف",
+    });
+    if (!ok) return;
+    const drop = new Set(ids);
+    onSaveBundles(bundles.filter((b) => !drop.has(b.id)));
+    toast.success("حُذفت الحزم");
+    setSelected(new Set());
+  };
+
+  const closeEditor = () => {
+    if (savingPlaceholders) return;
+    setEditingBundle(null);
+    setIsCreating(false);
+  };
+
+  const rowActions = (bundle: AccountBundle): MenuAction[] => [
+    { label: "تعديل", icon: Pencil, onSelect: () => handleStartEdit(bundle) },
+    {
+      label: bundle.isActive === false ? "تفعيل" : "إيقاف",
+      icon: bundle.isActive === false ? Eye : EyeOff,
+      onSelect: () => handleToggleActive(bundle),
+    },
+    { label: "نسخ الحزمة", icon: Copy, onSelect: () => handleDuplicate(bundle) },
+    {
+      label: "حذف",
+      icon: Trash2,
+      danger: true,
+      separated: true,
+      onSelect: () => void handleDelete(bundle.id),
+    },
+  ];
+
+  const rows = (filteredBundles || []).filter((bundle) => bundle && typeof bundle === "object");
+  const gameCountOf = (bundle: AccountBundle, games: Product[]) =>
+    games.length || (Array.isArray(bundle.gameIds) ? bundle.gameIds.length : 0);
+  const accountLabel = (bundle: AccountBundle) =>
+    ACCOUNT_TYPE_LABEL[String(bundle.accountType || "primary")] ?? "رئيسي";
+
   return (
-    <div className="space-y-6">
-      {/* Header & Stats */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card p-5 rounded-3xl border border-border shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-600 flex items-center justify-center">
-            <Layers className="w-6 h-6" />
-          </div>
-          <div>
-            <h2 className="text-xl font-black text-foreground">
-              إدارة حزم وبندلات الحسابات (Bundles)
-            </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              دمج أكثر من لعبة في حساب ننتندو سويتش واحد جاهز للتحميل والتسليم الفوري
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleStartCreate}
-            className="px-4 py-2.5 rounded-2xl bg-red-500 hover:bg-red-600 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm hover:shadow-md transition-all cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            <span>إضافة بندل جديد</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Search Bar */}
-      <div className="relative max-w-md">
-        <Search className="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="ابحث في البندلات الحالية..."
-          className="w-full pr-10 pl-4 py-2.5 text-xs bg-card rounded-2xl border border-border focus:border-red-500 focus:outline-none transition-colors"
-        />
-      </div>
-
-      {/* Bundles Table / Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {(filteredBundles || [])
-          .filter((bundle) => bundle && typeof bundle === "object")
-          .map((bundle) => {
-            /*
-              The same catalogue the editor picks from.
-
-              Read against the fifty-row page, a bundle under-reported itself:
-              a card said «3 ألعاب» for a bundle of five because two of them
-              were not on the page this component happened to be handed.
-            */
-            const games = getBundleGames(bundle, catalogue);
-            const isActive = bundle.isActive !== false;
-            const gameCount =
-              games.length || (Array.isArray(bundle.gameIds) ? bundle.gameIds.length : 0);
-
-            return (
-              <div
-                key={bundle.id}
-                className={`p-4 rounded-3xl bg-card border transition-all flex flex-col justify-between space-y-4 ${
-                  isActive
-                    ? "border-border shadow-xs hover:shadow-md"
-                    : "border-border/50 opacity-60 bg-muted/20"
-                }`}
+    <AdminPage
+      title="حزم الحسابات"
+      count={formatCount(bundles.length)}
+      subtitle="عدة ألعاب على حساب نينتندو واحد بسعر واحد."
+      primaryAction={{ label: "حزمة جديدة", icon: Plus, onClick: handleStartCreate }}
+      toolbar={
+        bundles.length > 0 ? (
+          <Toolbar search={{ value: search, onChange: setSearch, placeholder: "ابحث في الحزم" }} />
+        ) : undefined
+      }
+    >
+      <DataList<AccountBundle>
+        label="حزم الحسابات"
+        rows={rows}
+        rowKey={(b) => b.id}
+        onRowClick={handleStartEdit}
+        activeKey={editingBundle && !isCreating ? editingBundle.id : null}
+        selection={{
+          selected,
+          onChange: setSelected,
+          actions: (ids) => (
+            <>
+              <Button size="sm" icon={Eye} onClick={() => setActive(ids, true)}>
+                تفعيل
+              </Button>
+              <Button size="sm" icon={EyeOff} onClick={() => setActive(ids, false)}>
+                إيقاف
+              </Button>
+              <Button
+                size="sm"
+                variant="dangerQuiet"
+                icon={Trash2}
+                onClick={() => void deleteMany(ids)}
               >
-                {/* Top Row: Badges & Actions */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-500/10 text-red-600 border border-red-500/20 flex items-center gap-1">
-                      <Layers className="w-3 h-3" />
-                      {gameCount} ألعاب
+                حذف
+              </Button>
+            </>
+          ),
+        }}
+        empty={
+          search.trim() ? undefined : (
+            <EmptyState
+              icon={Layers}
+              title="لا حزم بعد"
+              description="اجمع عدة ألعاب في حساب واحد وبِعها بسعر واحد."
+              action={
+                <Button icon={Plus} onClick={handleStartCreate}>
+                  حزمة جديدة
+                </Button>
+              }
+            />
+          )
+        }
+        columns={[
+          {
+            key: "title",
+            header: "الحزمة",
+            cell: (bundle) => {
+              /*
+                The same catalogue the editor picks from. Read against the
+                fifty-row page, a bundle under-reported itself.
+              */
+              const games = getBundleGames(bundle, catalogue);
+              return (
+                <span className="flex min-w-0 max-w-[30rem] items-center gap-3">
+                  <ProductThumb src={bundle.image || games[0]?.image} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-right font-semibold" dir="auto">
+                      {bundle.title}
                     </span>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        bundle.accountType === "primary"
-                          ? "bg-emerald-500/10 text-emerald-600"
-                          : bundle.accountType === "secondary"
-                            ? "bg-blue-500/10 text-blue-600"
-                            : "bg-purple-500/10 text-purple-600"
-                      }`}
+                      className="block truncate text-right text-[12.5px] text-muted-foreground"
+                      dir="auto"
                     >
-                      {bundle.accountType === "primary"
-                        ? "رئيسي"
-                        : bundle.accountType === "secondary"
-                          ? "فرعي"
-                          : bundle.accountType === "full"
-                            ? "كامل"
-                            : "أوفلاين"}
+                      {games.map((g) => g.title).join(" · ") || "لا ألعاب محددة"}
                     </span>
-                  </div>
+                  </span>
+                </span>
+              );
+            },
+          },
+          {
+            key: "games",
+            header: "الألعاب",
+            numeric: true,
+            width: "w-[80px]",
+            cell: (bundle) => formatCount(gameCountOf(bundle, getBundleGames(bundle, catalogue))),
+          },
+          {
+            key: "account",
+            header: "الحساب",
+            hideBelow: "lg",
+            width: "w-[110px]",
+            cell: (bundle) => {
+              const options = bundleAccountOptions(bundle);
+              return options.length > 1
+                ? `${formatCount(options.length)} خيارات`
+                : accountLabel(bundle);
+            },
+          },
+          {
+            key: "stock",
+            header: "المخزون",
+            numeric: true,
+            hideBelow: "lg",
+            width: "w-[80px]",
+            cell: (bundle) => (bundle.isInfiniteStock ? "∞" : formatCount(bundle.stock ?? 0)),
+          },
+          {
+            key: "price",
+            header: "السعر",
+            numeric: true,
+            width: "w-[130px]",
+            cell: (bundle) => (
+              <span className="flex flex-col items-end">
+                <Money value={bundle.price} />
+                {bundle.originalPrice && bundle.originalPrice > bundle.price ? (
+                  <span className="text-[12px] text-muted-foreground line-through">
+                    {formatMoney(bundle.originalPrice)}
+                  </span>
+                ) : null}
+              </span>
+            ),
+          },
+          {
+            key: "state",
+            header: "الحالة",
+            width: "w-[90px]",
+            cell: (bundle) =>
+              bundle.isActive === false ? (
+                <StatusBadge tone="neutral">موقوفة</StatusBadge>
+              ) : (
+                <StatusBadge tone="success">مفعّلة</StatusBadge>
+              ),
+          },
+          {
+            key: "actions",
+            header: <span className="sr-only">إجراءات</span>,
+            width: "w-[60px]",
+            align: "end",
+            cell: (bundle) => (
+              <span
+                className="flex justify-end"
+                onClick={(event) => event.stopPropagation()}
+                onKeyDown={(event) => event.stopPropagation()}
+              >
+                <OverflowMenu actions={rowActions(bundle)} label={`خيارات ${bundle.title}`} />
+              </span>
+            ),
+          },
+        ]}
+        card={(bundle) => {
+          const games = getBundleGames(bundle, catalogue);
+          return {
+            leading: <ProductThumb src={bundle.image || games[0]?.image} />,
+            title: (
+              <span className="block truncate text-right" dir="auto">
+                {bundle.title}
+              </span>
+            ),
+            subtitle: (
+              <span className="block truncate text-right" dir="auto">
+                {games.map((g) => g.title).join(" · ") || "لا ألعاب محددة"}
+              </span>
+            ),
+            meta: [
+              `${formatCount(gameCountOf(bundle, games))} ألعاب`,
+              accountLabel(bundle),
+              bundle.isInfiniteStock ? "مخزون ∞" : `مخزون ${formatCount(bundle.stock ?? 0)}`,
+            ].join(" · "),
+            trailing: <Money value={bundle.price} />,
+            badge:
+              bundle.isActive === false ? (
+                <StatusBadge tone="neutral">موقوفة</StatusBadge>
+              ) : (
+                <StatusBadge tone="success">مفعّلة</StatusBadge>
+              ),
+          };
+        }}
+      />
 
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={() => handleToggleActive(bundle)}
-                      className={`p-1.5 rounded-xl text-xs transition-colors ${
-                        isActive
-                          ? "text-emerald-600 hover:bg-emerald-500/10"
-                          : "text-muted-foreground hover:bg-muted"
-                      }`}
-                      title={isActive ? "تعطيل البندل" : "تفعيل البندل"}
-                    >
-                      {isActive ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                    </button>
-
-                    <button
-                      onClick={() => handleDuplicate(bundle)}
-                      className="p-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                      title="تكرار البندل"
-                    >
-                      <Copy className="w-4 h-4" />
-                    </button>
-
-                    <button
-                      onClick={() => handleStartEdit(bundle)}
-                      className="p-1.5 rounded-xl text-blue-600 hover:bg-blue-500/10 transition-colors"
-                      title="تعديل البندل"
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </button>
-
-                    <button
-                      onClick={() => handleDelete(bundle.id)}
-                      className="p-1.5 rounded-xl text-red-600 hover:bg-red-500/10 transition-colors"
-                      title="حذف البندل"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Middle: Image & Info */}
-                <div className="flex gap-3 items-center">
-                  <div className="w-20 h-14 rounded-xl overflow-hidden bg-slate-900 shrink-0 border border-border/50">
-                    {bundle.image ? (
-                      <img
-                        src={bundle.image}
-                        alt={bundle.title}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : games[0]?.image ? (
-                      <img
-                        src={games[0].image}
-                        alt={bundle.title}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                        <Gamepad2 className="w-5 h-5" />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-sm text-foreground line-clamp-1">
-                      {bundle.title}
-                    </h4>
-                    <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
-                      {games.map((g) => g.title).join(", ") || "لا توجد ألعاب محددة"}
-                    </p>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="font-black text-sm text-foreground">
-                        {Number(bundle.price).toLocaleString()} د.ع
-                      </span>
-                      {bundle.originalPrice && bundle.originalPrice > bundle.price && (
-                        <span className="text-[11px] line-through text-muted-foreground">
-                          {Number(bundle.originalPrice).toLocaleString()} د.ع
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom: Stock & Fast Action */}
-                <div className="pt-2 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
-                  <span>المخزون: {bundle.isInfiniteStock ? "∞" : (bundle.stock ?? 0)}</span>
-                  {bundle.badge && (
-                    <span className="text-[10px] font-bold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-md">
-                      {bundle.badge}
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-
-        {filteredBundles.length === 0 && (
-          <div className="col-span-full text-center py-12 bg-card rounded-3xl border border-border space-y-3">
-            <Layers className="w-10 h-10 text-muted-foreground mx-auto" />
-            <h3 className="font-bold text-sm text-foreground">لا توجد حزم حسابات مضافة</h3>
-            <p className="text-xs text-muted-foreground">
-              ابدأ بإنشاء أول بندل يضم مجموعة ألعاب بحساب واحد
-            </p>
-            <button
-              onClick={handleStartCreate}
-              className="px-4 py-2 rounded-xl bg-red-500 text-white font-bold text-xs hover:bg-red-600"
+      <Sheet
+        open={editingBundle !== null}
+        onOpenChange={(open) => (open ? null : closeEditor())}
+        title={
+          isCreating ? "حزمة جديدة" : editingBundle?.titleEn || editingBundle?.title || "الحزمة"
+        }
+        description={
+          isCreating
+            ? "اختر الألعاب وحدّد السعر."
+            : "التعديلات تُحفظ عند الضغط على «حفظ التعديلات»."
+        }
+        size="xl"
+        dismissible={!savingPlaceholders}
+        footer={
+          <>
+            <Button variant="ghost" onClick={closeEditor} disabled={savingPlaceholders}>
+              إلغاء
+            </Button>
+            {!isCreating && editingBundle ? (
+              <OverflowMenu
+                label="خيارات الحزمة"
+                align="start"
+                actions={[
+                  {
+                    label: "نسخ الحزمة",
+                    icon: Copy,
+                    onSelect: () => {
+                      const source = bundles.find((b) => b.id === editingBundle.id);
+                      if (source) handleDuplicate(source);
+                      closeEditor();
+                    },
+                  },
+                  {
+                    label: "حذف الحزمة",
+                    icon: Trash2,
+                    danger: true,
+                    separated: true,
+                    onSelect: () => {
+                      const id = editingBundle.id;
+                      void handleDelete(id).then((deleted) => {
+                        if (deleted) closeEditor();
+                      });
+                    },
+                  },
+                ]}
+              />
+            ) : null}
+            <Button
+              variant="primary"
+              block
+              type="submit"
+              form="bundle-form"
+              loading={savingPlaceholders}
             >
-              إنشاء بندل الآن
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Edit / Create Modal */}
-      {editingBundle && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-card w-full max-w-3xl rounded-3xl border border-border shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col">
-            {/* Modal Header */}
-            <div className="p-5 border-b border-border flex items-center justify-between bg-muted/20">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-red-500 text-white flex items-center justify-center">
-                  <Layers className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="font-black text-base text-foreground">
-                    {isCreating
-                      ? "إنشاء بندل جديد"
-                      : `تعديل البندل: ${editingBundle.titleEn || editingBundle.title}`}
-                  </h3>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setEditingBundle(null)}
-                  className="p-2 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Modal Form Content */}
-            <form
-              onSubmit={handleSaveForm}
-              className="p-6 overflow-y-auto space-y-5 flex-1 text-xs sm:text-sm"
-            >
-              <div>
-                {/* Title EN */}
-                <div className="space-y-1.5">
-                  <label className="font-bold text-foreground block">
-                    عنوان البندل (English) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={editingBundle.titleEn || editingBundle.title || ""}
-                    onChange={(e) =>
-                      setEditingBundle({
-                        ...editingBundle,
-                        titleEn: e.target.value,
-                        title: e.target.value,
-                      })
-                    }
-                    placeholder="e.g. Mario Complete Bundle (3 Games)"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              {/* Description EN */}
-              <div className="space-y-1.5">
-                <label className="font-bold text-foreground block">وصف البندل (English)</label>
-                <textarea
-                  rows={3}
+              {savingPlaceholders
+                ? "جارٍ إنشاء الألعاب الناقصة…"
+                : isCreating
+                  ? "إنشاء الحزمة"
+                  : "حفظ التعديلات"}
+            </Button>
+          </>
+        }
+      >
+        {editingBundle ? (
+          <form id="bundle-form" onSubmit={handleSaveForm} className="space-y-8">
+            <FormSection title="الأساسيات">
+              <Field label="اسم الحزمة (بالإنجليزية)" required>
+                <TextInput
+                  required
+                  dir="ltr"
+                  value={editingBundle.titleEn || editingBundle.title || ""}
+                  onChange={(e) =>
+                    setEditingBundle({
+                      ...editingBundle,
+                      titleEn: e.target.value,
+                      title: e.target.value,
+                    })
+                  }
+                  placeholder="Mario Complete Bundle (3 Games)"
+                />
+              </Field>
+              <Field
+                label="الوصف (بالإنجليزية)"
+                hint="سطر لكل لعبة — زر الجلب تحت يختارها لك من الكتالوج."
+              >
+                <TextArea
+                  rows={4}
+                  dir="ltr"
                   value={editingBundle.descriptionEn || editingBundle.description || ""}
                   onChange={(e) =>
                     setEditingBundle({
@@ -834,515 +924,447 @@ export default function BundlesManager({
                       description: e.target.value,
                     })
                   }
-                  placeholder="Enter bundle description in English..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none resize-none"
+                  placeholder={"1. Mario Kart 8 Deluxe\n2. Splatoon 3"}
+                />
+              </Field>
+            </FormSection>
+
+            <FormSection
+              title={`الألعاب (${formatCount(editingBundle.gameIds?.length || 0)})`}
+              description={
+                editingBundle.originalPrice
+                  ? `مجموع أسعارها منفردة: ${formatMoney(editingBundle.originalPrice)}`
+                  : "اختر ألعاب الحزمة."
+              }
+            >
+              {/* The list is already written above. This reads it. */}
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" icon={Layers} onClick={pullGamesFromDescription}>
+                  جلب الألعاب من الوصف
+                </Button>
+                {matches ? (
+                  <Button type="button" variant="ghost" onClick={() => setMatches(null)}>
+                    إخفاء النتيجة
+                  </Button>
+                ) : null}
+              </div>
+
+              {matches ? (
+                <ul className="max-h-56 divide-y divide-border overflow-y-auto rounded-xl border border-border">
+                  {matches.map((m, i) => (
+                    <li
+                      key={`${m.line}-${i}`}
+                      className="flex min-h-11 items-center justify-between gap-3 px-3 py-2 text-[13.5px]"
+                    >
+                      <span className="min-w-0 truncate font-semibold" dir="auto">
+                        {m.line}
+                      </span>
+                      {m.product ? (
+                        <span className="inline-flex min-w-0 shrink items-center gap-1 text-[var(--adm-success-ink)]">
+                          <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate" dir="ltr">
+                            {String(
+                              (m.product as Record<string, unknown>)["titleEn"] ??
+                                (m.product as Record<string, unknown>)["title"] ??
+                                "",
+                            )}
+                          </span>
+                        </span>
+                      ) : (
+                        /*
+                          It says what will happen. The admin is choosing to
+                          create a row in the catalogue, so they are told
+                          before they press save, not after.
+                        */
+                        <StatusBadge tone="danger">غير متوفرة — ستُنشأ مخفية</StatusBadge>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {/*
+                A hidden game is saved into the bundle and then absent from it
+                on the storefront. The admin decides what is hidden; this only
+                refuses to let that happen silently.
+              */}
+              {hiddenInBundle.length > 0 ? (
+                <Notice tone="warning">
+                  {hiddenInBundle.length} من الألعاب المختارة مخفية — ستُحفظ داخل الحزمة لكن الزبون
+                  لن يراها في محتوياتها حتى تُظهرها:{" "}
+                  {hiddenInBundle
+                    .map((p) => p.titleEn || p.title || String(p.id))
+                    .slice(0, 4)
+                    .join("، ")}
+                  {hiddenInBundle.length > 4 ? " …" : ""}
+                </Notice>
+              ) : null}
+
+              {/* The chosen games, each one tap from being removed. */}
+              {editingBundle.gameIds && editingBundle.gameIds.length > 0 ? (
+                <ul className="flex flex-wrap gap-2" aria-label="الألعاب المختارة">
+                  {editingBundle.gameIds.map((gameId) => {
+                    const game = catalogue.find((p) => String(p.id) === String(gameId));
+                    const name = game?.title || `لعبة #${gameId}`;
+                    return (
+                      <li
+                        key={gameId}
+                        data-testid="chosen-game"
+                        className="inline-flex h-9 max-w-full items-center gap-1 rounded-full border border-border bg-[var(--adm-selected)] pe-1 ps-3 text-[13.5px] font-semibold"
+                      >
+                        <span className="min-w-0 truncate" dir="auto">
+                          {name}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => toggleGameSelection(gameId)}
+                          aria-label={`إزالة ${name}`}
+                          className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-[var(--adm-hover)] hover:text-foreground"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <TextInput
+                  type="search"
+                  value={gameSearch}
+                  onChange={(e) => setGameSearch(e.target.value)}
+                  placeholder="ابحث بالاسم العربي أو الإنجليزي — زيلدا، zelda…"
+                  aria-label="ابحث عن لعبة"
+                  className="ps-9"
                 />
               </div>
 
-              {/* Pricing & Stock & Account Type */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div className="space-y-1.5">
-                  <label className="font-bold text-foreground block">سعر البندل (د.ع) *</label>
-                  <input
+              {/*
+                What is actually being searched. An admin who could not find a
+                game had no way to tell whether it was missing from the shop or
+                merely missing from this list. When the catalogue does not
+                arrive this falls back to the page it was handed, and says so.
+              */}
+              <p
+                className={cn(
+                  "text-[12.5px]",
+                  catalogueFailed
+                    ? "font-bold text-[var(--adm-warning-ink)]"
+                    : "text-muted-foreground",
+                )}
+              >
+                {catalogueFailed
+                  ? `تعذّر تحميل كامل الكتالوج — يُعرض ${pickerGames.length} منتجًا فقط من الصفحة المحمَّلة`
+                  : catalogueLoading
+                    ? "جارٍ تحميل كامل الكتالوج..."
+                    : `البحث في ${pickerGames.length} منتجًا من كامل الكتالوج، بما فيها المخفية`}
+                {gameSearch.trim() ? ` — ${matchCount} نتيجة` : ""}
+                {filteredPickerGames.length > visiblePickerGames.length
+                  ? ` (يُعرض أول ${visiblePickerGames.length}؛ اكتب للتضييق)`
+                  : ""}
+              </p>
+
+              {/* The whole catalogue: the scrollbar stays, so the list never reads as "that is all". */}
+              <ul
+                className="max-h-80 divide-y divide-border overflow-y-auto rounded-xl border border-border"
+                aria-label="الألعاب"
+              >
+                {visiblePickerGames.map((game) => {
+                  const isSelected = editingBundle.gameIds?.some(
+                    (id) => String(id) === String(game.id),
+                  );
+                  const ar = (game as { titleAr?: string }).titleAr;
+                  return (
+                    <li key={game.id}>
+                      <button
+                        type="button"
+                        data-testid="picker-row"
+                        data-id={String(game.id)}
+                        aria-pressed={Boolean(isSelected)}
+                        onClick={() => toggleGameSelection(game.id)}
+                        className={cn(
+                          "flex min-h-[56px] w-full items-center gap-3 px-3 py-2 text-start transition-colors hover:bg-[var(--adm-hover)]",
+                          isSelected && "bg-[var(--adm-selected)]",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "grid h-5 w-5 shrink-0 place-items-center rounded-md border",
+                            isSelected
+                              ? "border-foreground bg-foreground text-background"
+                              : "border-[color-mix(in_oklab,var(--foreground)_35%,transparent)]",
+                          )}
+                          aria-hidden="true"
+                        >
+                          {isSelected ? <Check className="h-3.5 w-3.5" /> : null}
+                        </span>
+                        <span className="h-10 w-8 shrink-0 overflow-hidden rounded-md bg-muted">
+                          <NintendoCover
+                            product={game as unknown as Record<string, unknown>}
+                            usage="listing-card"
+                            ratio={null}
+                            alt=""
+                            className="h-full w-full"
+                          />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className="block truncate text-right text-[14px] font-semibold text-foreground"
+                            dir="auto"
+                          >
+                            {game.titleEn || game.title}
+                          </span>
+                          <span className="flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+                            {/* The name the admin searched by, when it is not the one above. */}
+                            {ar && ar !== (game.titleEn || game.title) ? (
+                              <span className="min-w-0 truncate">{ar}</span>
+                            ) : null}
+                            <span className="adm-num shrink-0">
+                              {game.price ? formatMoney(game.price) : "بلا سعر"}
+                            </span>
+                            {/* Shown, not hidden from the admin — but never as a surprise. */}
+                            {isProductHidden(game) ? (
+                              <StatusBadge tone="neutral" className="h-5 px-2 text-[11px]">
+                                مخفي
+                              </StatusBadge>
+                            ) : null}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+
+                {/*
+                  Decided on the engine's raw hits. Counting matches after
+                  removing the ones already chosen made the picker announce
+                  «لا توجد لعبة تطابق X» about a game it was displaying.
+                */}
+                {gameSearch.trim() && matchCount === 0 && !catalogueLoading ? (
+                  <li className="px-4 py-6 text-center text-[13.5px] text-muted-foreground">
+                    لا توجد لعبة تطابق «{gameSearch.trim()}»
+                  </li>
+                ) : null}
+              </ul>
+            </FormSection>
+
+            <FormSection title="السعر والمخزون">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="سعر الحزمة" required>
+                  <TextInput
                     type="number"
                     required
                     min={0}
+                    dir="ltr"
+                    inputMode="numeric"
+                    end="د.ع"
                     value={editingBundle.price}
                     onChange={(e) =>
                       setEditingBundle({ ...editingBundle, price: Number(e.target.value) })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none font-mono"
                   />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="font-bold text-foreground block">
-                    السعر الأصلي (قبل الخصم)
-                  </label>
-                  <input
+                </Field>
+                {/*
+                  It fills itself from the selection, and stays typeable: an
+                  admin who wants a different struck-through number can type
+                  one, and it survives until the selection changes again.
+                */}
+                <Field
+                  label="السعر قبل الخصم"
+                  hint={`يُحسب من مجموع الألعاب المختارة. اللعبة بلا سعر تُحتسب ${formatMoney(UNPRICED_GAME_VALUE)}.`}
+                >
+                  <TextInput
                     type="number"
                     min={0}
+                    dir="ltr"
+                    inputMode="numeric"
+                    end="د.ع"
                     value={editingBundle.originalPrice || ""}
                     onChange={(e) =>
                       setEditingBundle({ ...editingBundle, originalPrice: Number(e.target.value) })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none font-mono"
                   />
-                  {/*
-                    It fills itself from the selection, and stays typeable.
-
-                    The field is written on every change to the game list, so
-                    leaving it alone is the normal way to use it — but an admin
-                    who wants a different struck-through number can still type
-                    one, and it survives until the selection changes again.
-                  */}
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    يُحسب تلقائياً من مجموع الألعاب المختارة. اللعبة التي لم تُسعّر بعد تُحتسب بـ{" "}
-                    {UNPRICED_GAME_VALUE.toLocaleString()} د.ع.
-                  </p>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="font-bold text-foreground block">نوع الحساب</label>
-                  <select
-                    value={editingBundle.accountType || "primary"}
-                    onChange={(e) =>
-                      setEditingBundle({ ...editingBundle, accountType: e.target.value as any })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none"
-                  >
-                    <option value="primary">حساب رئيسي (Primary)</option>
-                    <option value="secondary">حساب فرعي (Secondary)</option>
-                    <option value="full">حساب كامل (Full Account)</option>
-                    <option value="offline">حساب أوفلاين (Offline)</option>
-                    <option value="online">حساب أونلاين (Online)</option>
-                  </select>
-                  {/*
-                    The single type stays: it is what the card badge reads, and
-                    it is the one option a bundle has until a second is added
-                    below. The list wins once there is one.
-                  */}
-                  <p className="text-[11px] text-muted-foreground">
-                    {(editingBundle.accountOptions?.length ?? 0) > 0
-                      ? "الخيارات أدناه هي المعروضة للزبون — هذا الحقل للشارة فقط."
-                      : "أضف خيارات أدناه إذا كان البندل يُباع بأكثر من نوع حساب."}
-                  </p>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="font-bold text-foreground block">الكمية / المخزون</label>
-                  <input
+                </Field>
+                <Field label="الكمية في المخزون">
+                  <TextInput
                     type="number"
                     min={0}
+                    dir="ltr"
+                    inputMode="numeric"
                     disabled={editingBundle.isInfiniteStock === true}
                     value={editingBundle.stock ?? 20}
                     onChange={(e) =>
                       setEditingBundle({ ...editingBundle, stock: Number(e.target.value) })
                     }
-                    className={`w-full px-3.5 py-2.5 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none font-mono ${
-                      editingBundle.isInfiniteStock ? "opacity-40" : ""
-                    }`}
                   />
-                  {/* The number stays as the admin left it, so turning this off
-                      restores the quantity rather than asking for it again. */}
-                  <label className="flex items-center gap-2 pt-1 text-xs font-bold text-muted-foreground cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={editingBundle.isInfiniteStock === true}
-                      onChange={(e) =>
-                        setEditingBundle({ ...editingBundle, isInfiniteStock: e.target.checked })
-                      }
-                      className="w-4 h-4 accent-red-500"
-                    />
-                    مخزون لا نهائي ∞
-                  </label>
-                </div>
+                </Field>
+                {/* The number stays as the admin left it, so turning this off restores it. */}
+                <label className="flex min-h-11 cursor-pointer items-center gap-1 self-end text-[14px] font-semibold">
+                  <Checkbox
+                    checked={editingBundle.isInfiniteStock === true}
+                    onChange={(checked) =>
+                      setEditingBundle({ ...editingBundle, isInfiniteStock: checked })
+                    }
+                    label="مخزون لا نهائي"
+                  />
+                  مخزون لا نهائي ∞
+                </label>
               </div>
+            </FormSection>
+
+            <FormSection
+              title="نوع الحساب"
+              description="ما يشتريه الزبون: حساب رئيسي، فرعي، أوفلاين…"
+            >
+              <Field
+                label="النوع الأساسي"
+                hint={
+                  (editingBundle.accountOptions?.length ?? 0) > 0
+                    ? "الخيارات أدناه هي المعروضة للزبون — هذا النوع للشارة فقط."
+                    : "أضف خيارات أدناه إذا كانت الحزمة تُباع بأكثر من نوع حساب."
+                }
+              >
+                <SelectInput
+                  value={editingBundle.accountType || "primary"}
+                  onChange={(e) =>
+                    setEditingBundle({ ...editingBundle, accountType: e.target.value as any })
+                  }
+                >
+                  <option value="primary">حساب رئيسي (Primary)</option>
+                  <option value="secondary">حساب فرعي (Secondary)</option>
+                  <option value="full">حساب كامل (Full Account)</option>
+                  <option value="offline">حساب أوفلاين (Offline)</option>
+                  <option value="online">حساب أونلاين (Online)</option>
+                </SelectInput>
+              </Field>
 
               {/*
-                Several ways to buy one bundle.
-
-                An offline account at the listed price and an online one for a
-                few thousand more is one bundle with two options, not two
-                bundles. The number typed here is what the customer pays *on
-                top of* the bundle price, and the till reads it off this record
-                by id — nothing a browser sends can price an option.
+                Several ways to buy one bundle. The number typed here is what
+                the customer pays on top of the bundle price, and the till
+                reads it off this record by id — nothing a browser sends can
+                price an option.
               */}
-              <div className="p-4 rounded-2xl bg-muted/30 border border-border/80 space-y-3">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <label className="font-bold text-foreground text-sm">
-                    خيارات الحساب المتاحة للزبون
-                  </label>
-                  <span className="text-[11px] text-muted-foreground">
-                    التكلفة تُضاف على سعر البندل
-                  </span>
-                </div>
-
-                {(editingBundle.accountOptions ?? []).length === 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    لا خيارات — يُباع البندل بنوع الحساب المحدد أعلاه فقط.
-                  </p>
-                ) : (
-                  <div className="space-y-2">
-                    {(editingBundle.accountOptions ?? []).map((option) => (
-                      <div
-                        key={option.id}
-                        className="flex items-center gap-2 flex-wrap p-2.5 rounded-xl bg-background border border-border"
-                      >
-                        <select
+              {(editingBundle.accountOptions ?? []).length > 0 ? (
+                <ul className="space-y-2" aria-label="خيارات الحساب">
+                  {(editingBundle.accountOptions ?? []).map((option) => (
+                    <li
+                      key={option.id}
+                      className="grid grid-cols-[1fr_auto] items-end gap-2 rounded-xl border border-border p-3 sm:grid-cols-[1fr_160px_auto]"
+                    >
+                      <Field label="الخيار">
+                        <SelectInput
                           value={option.kind}
                           onChange={(e) =>
                             updateAccountOption(option.id, {
                               kind: e.target.value as BundleAccountKind,
                             })
                           }
-                          className="px-2.5 py-2 rounded-lg border border-border bg-background text-xs font-bold focus:border-red-500 focus:outline-none"
                         >
                           {ACCOUNT_KINDS.map((kind) => (
                             <option key={kind} value={kind}>
                               {bundleAccountLabel({ id: kind, kind })}
                             </option>
                           ))}
-                        </select>
-
-                        <label className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
-                          + تكلفة
-                          <input
-                            type="number"
-                            min={0}
-                            value={option.extraPrice ?? 0}
-                            onChange={(e) =>
-                              updateAccountOption(option.id, {
-                                extraPrice: Number(e.target.value) || 0,
-                              })
-                            }
-                            className="w-28 px-2.5 py-2 rounded-lg border border-border bg-background font-mono text-xs focus:border-red-500 focus:outline-none"
-                          />
-                          د.ع
-                        </label>
-
-                        <span className="text-xs font-mono text-foreground">
-                          ={" "}
-                          {(
-                            (Number(editingBundle.price) || 0) + (Number(option.extraPrice) || 0)
-                          ).toLocaleString()}{" "}
-                          د.ع
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => removeAccountOption(option.id)}
-                          className="ms-auto px-2.5 py-1.5 rounded-lg text-xs font-bold text-red-600 hover:bg-red-500/10"
-                        >
-                          حذف
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div className="flex flex-wrap gap-2">
-                  {ACCOUNT_KINDS.map((kind) => (
-                    <button
-                      key={kind}
-                      type="button"
-                      onClick={() => addAccountOption(kind)}
-                      className="px-3 py-1.5 rounded-xl border border-border bg-background text-[11px] font-bold text-muted-foreground hover:border-red-500/50 hover:text-foreground"
-                    >
-                      + {bundleAccountLabel({ id: kind, kind })}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Badge & Image */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="font-bold text-foreground block">شارة مميزة (Badge)</label>
-                  <input
-                    type="text"
-                    value={editingBundle.badge || ""}
-                    onChange={(e) => setEditingBundle({ ...editingBundle, badge: e.target.value })}
-                    placeholder="مثال: الأكثر مبيعاً 🔥 أو توفير 40%"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="font-bold text-foreground block">
-                    رابط صورة البندل أو رفع صورة
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={editingBundle.image || ""}
-                      onChange={(e) =>
-                        setEditingBundle({ ...editingBundle, image: e.target.value })
-                      }
-                      placeholder="https://..."
-                      className="flex-1 px-3.5 py-2.5 rounded-xl border border-border bg-background focus:border-red-500 focus:outline-none"
-                    />
-                    <label className="p-2.5 rounded-xl bg-muted hover:bg-muted/80 cursor-pointer text-muted-foreground hover:text-foreground border border-border flex items-center justify-center shrink-0">
-                      {uploadingImage ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                      ) : (
-                        <Upload className="w-4 h-4" />
-                      )}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        disabled={uploadingImage}
-                        onChange={handleImageUpload}
-                        className="hidden"
+                        </SelectInput>
+                      </Field>
+                      <IconButton
+                        icon={Trash2}
+                        label="حذف الخيار"
+                        onClick={() => removeAccountOption(option.id)}
+                        className="sm:order-last"
                       />
-                    </label>
-                  </div>
-                </div>
-              </div>
+                      <Field
+                        label="زيادة على السعر"
+                        hint={`المجموع ${formatMoney((Number(editingBundle.price) || 0) + (Number(option.extraPrice) || 0))}`}
+                        className="col-span-2 sm:col-span-1"
+                      >
+                        <TextInput
+                          type="number"
+                          min={0}
+                          dir="ltr"
+                          inputMode="numeric"
+                          end="د.ع"
+                          value={option.extraPrice ?? 0}
+                          onChange={(e) =>
+                            updateAccountOption(option.id, {
+                              extraPrice: Number(e.target.value) || 0,
+                            })
+                          }
+                        />
+                      </Field>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
 
-              {/* Interactive Game Picker (Crucial) */}
-              <div className="p-4 rounded-2xl bg-muted/30 border border-border/80 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Gamepad2 className="w-5 h-5 text-red-500" />
-                    <label className="font-bold text-foreground text-sm">
-                      اختيار الألعاب المتضمنة في هذا البندل ({editingBundle.gameIds?.length || 0}{" "}
-                      ألعاب مختارة)
-                    </label>
-                  </div>
-                  {editingBundle.originalPrice ? (
-                    <span className="text-xs text-muted-foreground">
-                      مجموع أسعار الألعاب الفردية:{" "}
-                      <strong className="text-foreground font-mono">
-                        {Number(editingBundle.originalPrice).toLocaleString()} د.ع
-                      </strong>
-                    </span>
-                  ) : null}
-                </div>
-
-                {/*
-                  The list is already written above. This reads it.
-                */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
+              <div className="flex flex-wrap gap-2">
+                {ACCOUNT_KINDS.filter(
+                  (kind) => !(editingBundle.accountOptions ?? []).some((o) => o.kind === kind),
+                ).map((kind) => (
+                  <Button
+                    key={kind}
                     type="button"
-                    onClick={pullGamesFromDescription}
-                    className="px-3.5 py-2 rounded-xl bg-foreground text-background font-black text-xs active:scale-95 transition-transform"
+                    size="sm"
+                    icon={Plus}
+                    onClick={() => addAccountOption(kind)}
                   >
-                    ⚡ جلب الألعاب من الوصف
-                  </button>
-                  {matches ? (
-                    <button
-                      type="button"
-                      onClick={() => setMatches(null)}
-                      className="px-3 py-2 rounded-xl border border-border text-xs font-bold text-muted-foreground"
-                    >
-                      إخفاء النتيجة
-                    </button>
-                  ) : null}
-                  <span className="text-[10px] text-muted-foreground">
-                    يقرأ الأسطر المرقّمة من وصف البندل ويطابقها بالكتالوج
-                  </span>
-                </div>
+                    {bundleAccountLabel({ id: kind, kind })}
+                  </Button>
+                ))}
+              </div>
+            </FormSection>
 
-                {matches ? (
-                  <div className="rounded-2xl border border-border bg-background p-3 space-y-1.5 max-h-56 overflow-y-auto">
-                    {matches.map((m, i) => (
-                      <div
-                        key={`${m.line}-${i}`}
-                        className="flex items-center justify-between gap-3 text-xs"
-                      >
-                        <span className="truncate font-bold text-foreground">{m.line}</span>
-                        {m.product ? (
-                          <span className="shrink-0 inline-flex items-center gap-1 text-emerald-600 font-bold">
-                            ✓{" "}
-                            <span className="truncate max-w-[16rem]" dir="ltr">
-                              {String(
-                                (m.product as Record<string, unknown>)["titleEn"] ??
-                                  (m.product as Record<string, unknown>)["title"] ??
-                                  "",
-                              )}
-                            </span>
-                          </span>
-                        ) : (
-                          /*
-                            Red, and it says what will happen. The admin is
-                            choosing to create a row in the catalogue, so they
-                            are told that before they press save, not after.
-                          */
-                          <span className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-red-500/10 px-2 py-0.5 text-red-600 font-black">
-                            ● غير متوفرة — ستُنشأ مخفية
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-
-                {/* Search in Games */}
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input
-                    type="text"
-                    value={gameSearch}
-                    onChange={(e) => setGameSearch(e.target.value)}
-                    placeholder="ابحث بالاسم العربي أو الإنجليزي — زيلدا، ماريو كارت، zelda..."
-                    className="w-full pr-8 pl-3 py-1.5 text-xs bg-background rounded-xl border border-border focus:border-red-500 focus:outline-none"
+            <FormSection title="العرض في المتجر">
+              <Field label="مفعّلة" inline hint="الحزمة الموقوفة لا تظهر للزبائن.">
+                <Switch
+                  checked={editingBundle.isActive !== false}
+                  onChange={(on) => setEditingBundle({ ...editingBundle, isActive: on })}
+                />
+              </Field>
+              <Field label="شارة" hint="كلمتان على صورة الحزمة: «الأكثر مبيعاً»، «توفير 40%».">
+                <TextInput
+                  value={editingBundle.badge || ""}
+                  onChange={(e) => setEditingBundle({ ...editingBundle, badge: e.target.value })}
+                />
+              </Field>
+              <Field label="صورة الحزمة" hint="رابط صورة، أو ارفع صورة من جهازك.">
+                <div className="flex items-center gap-2">
+                  <ProductThumb src={editingBundle.image} size={48} />
+                  <TextInput
+                    dir="ltr"
+                    value={editingBundle.image || ""}
+                    onChange={(e) => setEditingBundle({ ...editingBundle, image: e.target.value })}
+                    placeholder="https://…"
                   />
+                  <label
+                    className={cn(
+                      "inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3 text-[14px] font-bold hover:bg-[var(--adm-hover)] lg:h-10",
+                      uploadingImage && "pointer-events-none opacity-55",
+                    )}
+                  >
+                    <Upload className="h-4 w-4" aria-hidden="true" />
+                    {uploadingImage ? "جارٍ الرفع…" : "رفع"}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploadingImage}
+                      onChange={handleImageUpload}
+                      className="sr-only"
+                    />
+                  </label>
                 </div>
+              </Field>
+            </FormSection>
+          </form>
+        ) : null}
+      </Sheet>
 
-                {/*
-                  What is actually being searched. An admin who could not find a
-                  game had no way to tell whether it was missing from the shop or
-                  merely missing from this list.
-                */}
-                <p
-                  className={`text-[10px] ${catalogueFailed ? "font-bold text-amber-600" : "text-muted-foreground"}`}
-                >
-                  {/*
-                    When the catalogue does not arrive this falls back to the
-                    page it was handed, which is the reported bug again. It says
-                    so rather than claiming to be searching the whole shop — an
-                    admin who is told «not found» deserves to know which of the
-                    two it means.
-                  */}
-                  {catalogueFailed
-                    ? `تعذّر تحميل كامل الكتالوج — يُعرض ${pickerGames.length} منتجًا فقط من الصفحة المحمَّلة`
-                    : catalogueLoading
-                      ? "جارٍ تحميل كامل الكتالوج..."
-                      : `البحث في ${pickerGames.length} منتجًا من كامل الكتالوج، بما فيها المخفية`}
-                  {gameSearch.trim() ? ` — ${matchCount} نتيجة` : ""}
-                  {filteredPickerGames.length > visiblePickerGames.length
-                    ? ` (يُعرض أول ${visiblePickerGames.length}؛ اكتب للتضييق)`
-                    : ""}
-                </p>
-
-                {/*
-                  A hidden game is saved into the bundle and then absent from
-                  it on the storefront. The admin decides what is hidden; this
-                  only refuses to let that happen silently.
-                */}
-                {hiddenInBundle.length > 0 ? (
-                  <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] font-bold text-amber-700">
-                    {hiddenInBundle.length} من الألعاب المختارة مخفية — ستُحفظ داخل البندل لكن
-                    الزبون لن يراها في محتوياته حتى تُظهرها:{" "}
-                    {hiddenInBundle
-                      .map((p) => p.titleEn || p.title || String(p.id))
-                      .slice(0, 4)
-                      .join("، ")}
-                    {hiddenInBundle.length > 4 ? " …" : ""}
-                  </p>
-                ) : null}
-
-                {/* Selected Games Chips */}
-                {editingBundle.gameIds && editingBundle.gameIds.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 p-2 bg-background rounded-xl border border-border/60">
-                    {editingBundle.gameIds.map((gameId) => {
-                      const game = catalogue.find((p) => String(p.id) === String(gameId));
-                      return (
-                        <span
-                          key={gameId}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-500/10 text-red-600 border border-red-500/20 text-xs font-bold"
-                        >
-                          <span>🎮 {game?.title || `لعبة #${gameId}`}</span>
-                          <button
-                            type="button"
-                            onClick={() => toggleGameSelection(gameId)}
-                            className="hover:text-red-800"
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Available Games Scroll List */}
-                {/* The scrollbar is kept: this list is now the whole catalogue,
-                    and a hidden scrollbar on it reads as "that is all there is". */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto p-1">
-                  {visiblePickerGames.map((game) => {
-                    const isSelected = editingBundle.gameIds?.some(
-                      (id) => String(id) === String(game.id),
-                    );
-                    return (
-                      <div
-                        key={game.id}
-                        data-testid="picker-row"
-                        data-id={String(game.id)}
-                        onClick={() => toggleGameSelection(game.id)}
-                        className={`p-2 rounded-xl border cursor-pointer flex items-center gap-2.5 transition-all ${
-                          isSelected
-                            ? "bg-red-500/10 border-red-500 text-foreground shadow-2xs"
-                            : "bg-background hover:bg-muted/50 border-border text-muted-foreground"
-                        }`}
-                      >
-                        <div
-                          className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
-                            isSelected
-                              ? "bg-red-500 border-red-500 text-white"
-                              : "border-muted-foreground/40"
-                          }`}
-                        >
-                          {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
-                        </div>
-
-                        <div className="w-8 h-10 rounded-md overflow-hidden bg-slate-800 shrink-0">
-                          <NintendoCover
-                            product={game as unknown as Record<string, unknown>}
-                            usage="listing-card"
-                            ratio={null}
-                            alt={game.title}
-                            className="w-full h-full"
-                          />
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <p className="font-bold text-xs truncate text-foreground">
-                            {game.titleEn || game.title}
-                          </p>
-                          {/* The name the admin searched by, when it is not the one above. */}
-                          {(game as { titleAr?: string }).titleAr &&
-                          (game as { titleAr?: string }).titleAr !==
-                            (game.titleEn || game.title) ? (
-                            <p className="text-[10px] text-muted-foreground truncate" dir="rtl">
-                              {(game as { titleAr?: string }).titleAr}
-                            </p>
-                          ) : null}
-                          <span className="text-[10px] text-muted-foreground font-mono">
-                            {game.price ? `${Number(game.price).toLocaleString()} د.ع` : "مجاني"}
-                          </span>
-                          {/* Shown, not hidden from the admin — but never as a surprise. */}
-                          {isProductHidden(game) ? (
-                            <span className="ms-1.5 inline-flex items-center rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
-                              مخفي
-                            </span>
-                          ) : null}
-                        </div>
-                      </div>
-                    );
-                  })}
-
-                  {/*
-                    Decided on the engine's raw hits. Counting matches after
-                    removing the ones already chosen made the picker announce
-                    «لا توجد لعبة تطابق X» about a game it was displaying.
-                  */}
-                  {gameSearch.trim() && matchCount === 0 && !catalogueLoading ? (
-                    <p className="col-span-full py-6 text-center text-xs text-muted-foreground">
-                      لا توجد لعبة تطابق «{gameSearch.trim()}»
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-
-              {/* Modal Actions */}
-              <div className="pt-4 border-t border-border flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setEditingBundle(null)}
-                  className="px-4 py-2.5 rounded-xl border border-border font-bold text-xs hover:bg-muted text-muted-foreground transition-colors"
-                >
-                  إلغاء
-                </button>
-
-                <button
-                  type="submit"
-                  disabled={savingPlaceholders}
-                  className="px-6 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 disabled:opacity-60 text-white font-bold text-xs shadow-sm hover:shadow-md transition-all cursor-pointer"
-                >
-                  {savingPlaceholders
-                    ? "جارٍ إنشاء الألعاب الناقصة..."
-                    : isCreating
-                      ? "إنشاء البندل وحفظه"
-                      : "حفظ التعديلات"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-    </div>
+      {dialog}
+    </AdminPage>
   );
 }

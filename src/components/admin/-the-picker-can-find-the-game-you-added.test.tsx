@@ -131,7 +131,7 @@ function renderManager(bundles = [BUNDLE]) {
 /** Open the editor for the one bundle. */
 async function openEditor() {
   renderManager();
-  fireEvent.click(screen.getByTitle("تعديل البندل"));
+  fireEvent.click(screen.getByText("بندل الأبطال"));
   await screen.findByPlaceholderText(/ابحث بالاسم العربي/);
 }
 
@@ -213,7 +213,7 @@ describe("the games already in the bundle", () => {
     await openEditor();
     await screen.findByText(/البحث في 5 منتجًا/);
     // Before the fix this chip read «لعبة #p3» — the id, with no name behind it.
-    const chip = screen.getByText(/^🎮/);
+    const chip = screen.getByTestId("chosen-game");
     expect(chip.textContent).toContain("Tears of the Kingdom");
     expect(screen.queryByText(/لعبة #p3/)).toBeNull();
   });
@@ -344,7 +344,7 @@ describe("searching a bundle that already has games in it", () => {
   it("puts the match first, not below a dozen games already chosen", async () => {
     catalogue.mockResolvedValue({ products: [...WHOLE_CATALOGUE, ...MANY] });
     renderCrowded();
-    fireEvent.click(screen.getByTitle("تعديل البندل"));
+    fireEvent.click(screen.getByText("بندل الأبطال"));
     await screen.findByText(/البحث في 17 منتجًا/);
     type("ماريو كارت");
     await screen.findByText("Mario Kart 8 Deluxe");
@@ -410,7 +410,7 @@ describe("pulling the games out of the description", () => {
 
   async function openAndPull() {
     renderDescribed();
-    fireEvent.click(screen.getByTitle("تعديل البندل"));
+    fireEvent.click(screen.getByText("بندل الأبطال"));
     await screen.findByText(/البحث في 5 منتجًا/);
     fireEvent.click(screen.getByText(/جلب الألعاب من الوصف/));
   }
@@ -446,7 +446,7 @@ describe("pulling the games out of the description", () => {
 
   it("creates nothing when every game in the description is already in the shop", async () => {
     renderDescribed();
-    fireEvent.click(screen.getByTitle("تعديل البندل"));
+    fireEvent.click(screen.getByText("بندل الأبطال"));
     await screen.findByText(/البحث في 5 منتجًا/);
     type("ماريو كارت");
     fireEvent.click(await screen.findByText("Mario Kart 8 Deluxe"));
