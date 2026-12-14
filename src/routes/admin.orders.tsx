@@ -22,7 +22,7 @@ export const Route = createFileRoute("/admin/orders")({
   },
   head: () => ({
     meta: [
-      { title: pageTitle("الطلبات — إدارة بنانتو") },
+      { title: pageTitle("إدارة الطلبات والمبيعات — إدارة بنانا ستور") },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
