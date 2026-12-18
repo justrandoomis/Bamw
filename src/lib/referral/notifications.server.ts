@@ -15,24 +15,19 @@ import type { Order } from "../types";
 import { REFERRAL_REFUSAL_MESSAGE } from "./service.server";
 import { rewardsForOrder } from "./rewards.server";
 
-/** Send to Telegram if the member has linked it. Never throws. */
-async function telegram(userId: string, text: string): Promise<void> {
-  try {
-    const { getUserTelegramChatId } = await import("../telegram-notifications.server");
-    const chatId = await getUserTelegramChatId(userId);
-    if (!chatId) return;
-    const { sendTelegramMessage } = await import("../telegram.server");
-    await sendTelegramMessage(chatId, text, { parse_mode: "HTML" });
-  } catch (error) {
-    console.warn("[referral:telegram_notify_failed]", {
-      userId,
-      error: error instanceof Error ? error.message : String(error),
-    });
-  }
-}
-
-/** In-app notification plus Telegram, both best-effort. */
-async function notify(userId: string, title: string, body: string, link?: string): Promise<void> {
+/**
+ * In-app row plus the member's own channel, both best-effort.
+ *
+ * `key` names what happened, so a repaired completion that announces the same
+ * reward again is not a second message.
+ */
+async function notify(
+  userId: string,
+  key: string,
+  title: string,
+  body: string,
+  link = "/refer",
+): Promise<void> {
   if (!userId) return;
   try {
     await createNotification(userId, title, body, link, "referral");
@@ -42,7 +37,8 @@ async function notify(userId: string, title: string, body: string, link?: string
       error: error instanceof Error ? error.message : String(error),
     });
   }
-  await telegram(userId, `<b>${title}</b>\n${body}`);
+  const { notifyMember } = await import("../member-notify.server");
+  await notifyMember({ type: "referral_reward", userId, key, title, body, path: link });
 }
 
 /**
@@ -54,6 +50,8 @@ async function notify(userId: string, title: string, body: string, link?: string
 export async function notifyReferralUsed(referrerUserId: string): Promise<void> {
   await notify(
     referrerUserId,
+    // No order is named here, so once a day: a busy link is not a buzz per friend.
+    `used:${new Date().toISOString().slice(0, 10)}`,
     "تم استخدام رابط دعوتك",
     "فتح أحد أصدقائك رابط الدعوة الخاص بك. ستحصل على مكافأتك عند إكمال أول عملية شراء مؤهلة.",
     "/refer",
@@ -67,6 +65,7 @@ export async function notifyReferralPending(order: Order): Promise<void> {
   const amount = Number(order.referral?.referrerRewardIqd ?? 0);
   await notify(
     referrerUserId,
+    `pending:${order.id}`,
     "مكافأتك قيد المراجعة",
     `تم دفع طلب عبر رابط دعوتك. مكافأتك ${amount.toLocaleString("en-US")} د.ع قيد المراجعة وستُضاف بعد إكمال الطلب.`,
     "/refer",
@@ -80,6 +79,7 @@ export async function notifyReferralApproved(order: Order): Promise<void> {
     if (reward.status !== "approved") continue;
     await notify(
       reward.referrerUserId,
+      `approved:${reward.id}`,
       "تمت إضافة مكافأة الإحالة إلى محفظتك",
       `أُضيفت ${reward.referrerRewardIqd.toLocaleString("en-US")} د.ع إلى رصيد محفظتك كمكافأة إحالة.`,
       "/wallet",
@@ -94,6 +94,7 @@ export async function notifyReferralReversed(order: Pick<Order, "id">): Promise<
     if (reward.status !== "reversed" && reward.reversedAmountIqd <= 0) continue;
     await notify(
       reward.referrerUserId,
+      `reversed:${reward.id}`,
       "أُلغيت مكافأة الإحالة",
       "أُلغيت مكافأة الإحالة لأن الطلب لم يكتمل أو تم استرجاعه.",
       "/refer",
@@ -124,6 +125,7 @@ export async function notifyBuyerReferralApplied(order: Order): Promise<void> {
   if (!buyer) return;
   await notify(
     order.userId,
+    `applied:${order.id}`,
     "تم تطبيق خصم الإحالة",
     `حصلت على خصم ${referral.buyerDiscountIqd.toLocaleString("en-US")} د.ع على طلبك ${order.code}.`,
     `/orders/${order.id}`,

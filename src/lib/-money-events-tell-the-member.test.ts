@@ -31,7 +31,7 @@ const adminOrders = source("src/routes/api/admin.orders.ts");
 describe("a wallet top-up verdict", () => {
   it("tells the member on approval and on rejection", () => {
     expect(db).toContain('notifyRechargeVerdict(existing.userId, "approved"');
-    expect(db).toContain('notifyRechargeVerdict(existing.userId, "rejected"');
+    expect(db).toMatch(/notifyRechargeVerdict\(\s*existing.userId,\s*"rejected"/);
   });
 
   it("states the amount, which can differ from the one requested", () => {
@@ -40,16 +40,16 @@ describe("a wallet top-up verdict", () => {
       number in their wallet with no explanation is a support ticket.
     */
     const fn = db.slice(db.indexOf("async function notifyRechargeVerdict"), db.indexOf("export async function consumeBananCode"));
-    expect(fn).toContain("figure");
-    expect(fn).toContain("د.ع");
+    expect(fn).toContain("amountIqd: amount");
+    expect(source("src/lib/notification-copy.ts")).toContain("د.ع");
   });
 
   it("cannot undo the credit it is announcing", () => {
     /*
-      Not awaited by the settling function, and it swallows its own failure:
+      Called after settlement, and it swallows its own failure:
       the wallet is already credited by the time this runs.
     */
-    expect(db).toContain("void notifyRechargeVerdict(");
+    expect(db).toContain("await notifyRechargeVerdict(");
     const fn = db.slice(db.indexOf("async function notifyRechargeVerdict"), db.indexOf("export async function consumeBananCode"));
     expect(fn).toContain("catch");
     expect(fn).toContain("recharge_verdict_notify_failed");

@@ -25,9 +25,9 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-const orders = readFileSync(path.resolve(__dirname, "orders.server.ts"), "utf8");
-const cart = readFileSync(path.resolve(__dirname, "../routes/cart.tsx"), "utf8");
-const adminOrders = readFileSync(path.resolve(__dirname, "../routes/api/admin.orders.ts"), "utf8");
+const orders = readFileSync(path.resolve(__dirname, "orders.server.ts"), "utf8").replaceAll("\r\n","\n");
+const cart = readFileSync(path.resolve(__dirname, "../routes/cart.tsx"), "utf8").replaceAll("\r\n","\n");
+const adminOrders = readFileSync(path.resolve(__dirname, "../routes/api/admin.orders.ts"), "utf8").replaceAll("\r\n","\n");
 
 describe("payment is not decided by what the order contains", () => {
   it("does not read whether the cart is digital to decide whether to charge", () => {

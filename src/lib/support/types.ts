@@ -34,6 +34,29 @@ export type SupportIntent =
   | "tried_already"
   | "human_agent"
   | "thanks"
+  /** «تمام», «اوكي»: nothing is asked */
+  | "acknowledge"
+  /** offline and online accounts: what each one is */
+  | "account_types"
+  /** does this game run on that console */
+  | "compatibility"
+  /** «شنو تنصحني», «اريد لعبة سباق» */
+  | "recommend"
+  | "bundles"
+  /** are the games original */
+  | "original"
+  | "working_hours"
+  /** how long a hand-over takes, and what happens when it is late */
+  | "delivery_time"
+  /** delete the user, change the password of a delivered account */
+  | "account_rules"
+  /** paid into the wallet and the balance did not move */
+  | "topup_missing"
+  | "wallet_withdraw"
+  /** taken twice, taken wrongly */
+  | "charged_wrong"
+  /** a game that is not out yet */
+  | "preorder"
   | "unknown";
 
 /** A single game/product the user actually owns through an order. */
@@ -54,6 +77,16 @@ export interface SafeOrderItem {
   shippedAt?: string;
   deliveredAt?: string;
   completedAt?: string;
+  /** what was bought: «حساب أوفلاين» */
+  option?: string;
+  /** the member's sign-in screenshot arrived */
+  proofAt?: string;
+  /** the verification code went out */
+  codeSentAt?: string;
+  /** where this line stands, from the delivery records when the order has them */
+  delivery?: "cancelled" | "waiting" | "partial" | "delivered" | "shipping" | "problem";
+  deliveredCount?: number;
+  expectedCount?: number;
 }
 
 /** Order data allowed inside a support answer (no cost, no supplier, no profit). */
@@ -69,8 +102,20 @@ export interface SafeOrder {
   addressSummary?: string;
   items: SafeOrderItem[];
   threadId?: string;
+  /** paid at the door, so "unpaid" is not a problem to solve */
+  cashOnDelivery?: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+/** One way to buy a product, and what it costs. */
+export interface SafeProductOption {
+  tier: "offline" | "online" | "other";
+  /** the edition with the add-ons */
+  extras?: boolean;
+  /** the shop's own name for it, only when the tier says too little */
+  name?: string;
+  price: number;
 }
 
 /** Catalogue data allowed inside a support answer (public fields only). */
@@ -78,7 +123,18 @@ export interface SafeProduct {
   id: string;
   title: string;
   titleEn?: string;
+  /** what the product's card shows: the cheapest way to buy it */
   price: number;
+  /** every priced way to buy it, as checkout charges it */
+  options?: SafeProductOption[];
+  /** "coming" is announced and not out: it cannot be bought yet */
+  availability?: "available" | "sold_out" | "coming";
+  /** YYYY-MM-DD, only for a product that is not out yet */
+  releaseDate?: string;
+  /** "Switch", "Switch 2" or "Switch · Switch 2" */
+  platform?: string;
+  /** what sells, for ordering suggestions; never said */
+  rank?: number;
   kind: ProductKind;
   genre?: string;
   publisher?: string;
@@ -120,6 +176,12 @@ export interface SupportMemory {
   lastErrorCode?: string;
   /** replies in a row the engine could not place; the second one hands over */
   unknownStreak?: number;
+  /** what the last answer was about, for «والاونلاين؟» and «شكد؟» */
+  lastIntent?: SupportIntent;
+  /** the chips offered last time, so the next set is not the same one */
+  lastChips?: string[];
+  /** the same answer was about to go out again; the next time a person takes it */
+  repeats?: number;
 }
 
 /**
@@ -170,6 +232,14 @@ export interface SupportContext {
   /** the member's own trade-ins */
   trades?: SafeTrade[];
   memory: SupportMemory;
+  /** the current instant, ISO; the device clock when absent */
+  now?: string;
+  /** bundles on sale, with every way to buy each */
+  bundles?: SafeProduct[];
+  /** whether the team is on, and its hours as the admin wrote them */
+  team?: { available: boolean; hours?: string };
+  /** the last messages of this conversation, oldest first, secrets removed */
+  recent?: { role: "user" | "assistant"; text: string }[];
   /** page the user is on right now, sent by the client */
   pageContext?: { path?: string; productId?: string; productTitle?: string };
   /** recently viewed products (localStorage, client supplied — helper only) */

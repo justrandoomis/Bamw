@@ -1,3 +1,4 @@
+import { GuaranteePanel } from "@/components/orders/GuaranteePanel";
 import { tr, useI18n } from "@/i18n";
 import { toast } from "sonner";
 import { prepareImageForUpload, prepareServableImage } from "@/lib/imageForUpload";
@@ -61,10 +62,18 @@ import {
 import { CHAT_COPY, say } from "@/components/chat/chatCopy";
 import { useChatResync } from "@/hooks/useChatResync";
 import { MessageList } from "@/components/chat/MessageList";
+import { bubbleKey } from "@/components/chat/threadLayout";
 import type { BubbleActions, BubbleCardContext, QueueMetrics } from "@/components/chat/MessageBubble";
-import { FADE, POP_SPRING, SHEET_SPRING } from "@/components/chat/chatMotion";
+import {
+  FADE,
+  POP_SPRING,
+  SHEET_SPRING,
+  prefersReducedMotion,
+} from "@/components/chat/chatMotion";
 import { HandoffCountdown, HANDOFF_SECONDS } from "@/components/chat/HandoffCountdown";
-import { TypingIndicator } from "@/components/chat/TypingIndicator";
+import { TypingDots, TypingIndicator } from "@/components/chat/TypingIndicator";
+import { createTypingBeacon, usePeerTyping } from "@/components/chat/typingSignal";
+import { useStayAtEnd } from "@/components/chat/useStayAtEnd";
 import {
   LazyDeliveryIssueSheet,
   LazyHistoryDrawer,
@@ -206,15 +215,22 @@ export default function ChatView({
   const [hasMore, setHasMore] = useState(false);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [isLoadingOlder, setIsLoadingOlder] = useState(false);
-  const [isPeerTyping, setIsPeerTyping] = useState(false);
+  /* «الدعم يكتب…», with an expiry of its own (see typingSignal.ts). */
+  const [isPeerTyping, notePeerTyping] = usePeerTyping();
   /** The assistant is working on a reply the member is waiting for. */
   const [isBotThinking, setIsBotThinking] = useState(false);
   /** A request for a person is on its way to the server. */
   const [isRequestingHuman, setIsRequestingHuman] = useState(false);
-  /* Whether this member has told the server they are typing (a ref: nothing draws it). */
-  const selfTypingRef = useRef(false);
+  /* «يكتب…» to the other side, repeated while keys are pressed (nothing here draws it). */
+  const typingBeacon = useMemo(
+    () => createTypingBeacon((id, typing) => void api.sendTyping(id, typing)),
+    [],
+  );
+  useEffect(() => () => typingBeacon.stop(), [typingBeacon]);
   const [unreadCountBelow, setUnreadCountBelow] = useState(0);
   const [showScrollBottomPill, setShowScrollBottomPill] = useState(false);
+  /* Reading older messages. State, because «يكتب الآن…» floats over the thread only then. */
+  const [readerAway, setReaderAway] = useState(false);
 
   // Search state
   const [isSearching, setIsSearching] = useState(false);
@@ -273,10 +289,9 @@ export default function ChatView({
     voice.state === "idle" ? "idle" : voice.state === "paused" ? "paused" : "recording";
   const recordingTime = Math.floor(voice.elapsedMs / 1000);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const messagesContentRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /*
     Whether the reader is at the end of the conversation, kept by the scroll
     handler. Auto-scroll used to ask "is the new-messages pill hidden?", which
@@ -294,7 +309,6 @@ export default function ChatView({
   const freshBotIdsRef = useRef<Set<string>>(new Set());
   /* Local `blob:` previews, released once the stored copy replaces them (and on leaving). */
   const blobUrlsRef = useRef<Set<string>>(new Set());
-  const peerTypingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const serverMessagesRef = useRef<DisplayMessage[]>([]);
   serverMessagesRef.current = serverMessages;
   const composerRef = useRef<HTMLDivElement>(null);
@@ -892,38 +906,6 @@ export default function ChatView({
     if (thread && typeof thread === "object") patchThread(thread);
   };
 
-  /*
-    «الدعم يكتب…» with an expiry of its own.
-
-    It was set only by `typing.update`, and the server lets a typer lapse
-    without ever broadcasting that it did — so one lost "stopped typing" left
-    the indicator on for good. It now clears itself after a few seconds of
-    silence, when the team's message arrives, and on reconnecting.
-  */
-  const clearPeerTyping = useCallback(() => {
-    if (peerTypingTimerRef.current) {
-      clearTimeout(peerTypingTimerRef.current);
-      peerTypingTimerRef.current = null;
-    }
-    setIsPeerTyping(false);
-  }, []);
-
-  const notePeerTyping = useCallback(
-    (typing: boolean) => {
-      if (!typing) {
-        clearPeerTyping();
-        return;
-      }
-      setIsPeerTyping(true);
-      if (peerTypingTimerRef.current) clearTimeout(peerTypingTimerRef.current);
-      peerTypingTimerRef.current = setTimeout(() => {
-        peerTypingTimerRef.current = null;
-        setIsPeerTyping(false);
-      }, 6_000);
-    },
-    [clearPeerTyping],
-  );
-
   /* The composer's height, so the new-messages pill can sit above it. */
   useEffect(() => {
     const el = composerRef.current;
@@ -938,8 +920,25 @@ export default function ChatView({
   const scrollToEnd = useCallback((behavior: ScrollBehavior = "smooth") => {
     nearBottomRef.current = true;
     autoScrollUntilRef.current = Date.now() + 700;
-    messagesEndRef.current?.scrollIntoView({ behavior, block: "end" });
+    /*
+      The end of the scroller itself. An empty marker used to be scrolled into
+      view, which stops at the marker and left the last line 16 px short.
+    */
+    const box = messagesContainerRef.current;
+    if (!box) return;
+    if (behavior === "auto" || prefersReducedMotion()) box.scrollTop = box.scrollHeight;
+    else box.scrollTo?.({ top: box.scrollHeight, behavior });
+    setReaderAway(false);
   }, []);
+
+  /* The keyboard, the composer, the chips and the typing dots never push the newest line out of view. */
+  const { settle: settleThreadSize } = useStayAtEnd({
+    box: messagesContainerRef,
+    content: messagesContentRef,
+    atEnd: nearBottomRef,
+    hold: prependingRef,
+    follow: scrollToEnd,
+  });
 
   /*
     Marking the open conversation read as messages arrive, at most once every
@@ -1011,19 +1010,18 @@ export default function ChatView({
     freshBotIdsRef.current = new Set();
     setGuestChips([]);
     setIsBotThinking(false);
-    clearPeerTyping();
+    notePeerTyping(false);
     setHasMore(false);
     setNextCursor(null);
     setIsLoadingOlder(false);
     setLiveQueueMetrics(null);
-    setIsPeerTyping(false);
-    selfTypingRef.current = false;
     setIsSearching(false);
     setSearchQuery("");
     setSearchResults([]);
     setHighlightedMessageId(null);
     setUnreadCountBelow(0);
     setShowScrollBottomPill(false);
+    setReaderAway(false);
     setThreadLoadError(null);
 
     setHandoffPending(false);
@@ -1099,7 +1097,7 @@ export default function ChatView({
       }
       clearInterval(presenceInterval);
     };
-    // clearPeerTyping only touches refs and a setter.
+    // notePeerTyping only touches a ref and a setter.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [threadId, activeOrderId, orderSeed, threadReloadKey, mapServerMessages, user?.id]);
 
@@ -1173,7 +1171,8 @@ export default function ChatView({
         freshBotIdsRef.current.add(mapped.id);
         setIsBotThinking(false);
       }
-      if (mapped.senderRole === "admin") clearPeerTyping();
+      // The message takes the dots' place in the same render, so nothing jumps.
+      if (mapped.senderRole === "admin") notePeerTyping(false);
 
       setServerMessages((prev) => {
         const existsById = prev.some((m) => m.id === rawMsg.id);
@@ -1204,7 +1203,7 @@ export default function ChatView({
     },
     onReconnected: () => {
       // Whatever was said while the stream was down never comes down it.
-      clearPeerTyping();
+      notePeerTyping(false);
       void syncNewest();
     },
   });
@@ -1261,6 +1260,7 @@ export default function ChatView({
         if (container) {
           const newScrollHeight = container.scrollHeight;
           container.scrollTop = prevScrollTop + (newScrollHeight - prevScrollHeight);
+          settleThreadSize();
         }
         prependingRef.current = false;
       });
@@ -1327,7 +1327,10 @@ export default function ChatView({
         container.scrollHeight - container.scrollTop - container.clientHeight;
       const near = distanceFromBottom < 120;
       // A scroll we started is still travelling: it is not the reader leaving.
-      if (near || Date.now() > autoScrollUntilRef.current) nearBottomRef.current = near;
+      if (near || Date.now() > autoScrollUntilRef.current) {
+        nearBottomRef.current = near;
+        setReaderAway(!near);
+      }
       if (distanceFromBottom < 100 && pillVisibleRef.current) {
         pillVisibleRef.current = false;
         setShowScrollBottomPill(false);
@@ -1337,25 +1340,9 @@ export default function ChatView({
   }, []);
   useEffect(() => () => cancelAnimationFrame(scrollFrameRef.current), []);
 
-  /*
-    «يكتب…» to the other side: once when typing starts, once when it stops
-    (2.5 s after the last key). A ref, not state — nothing on this screen
-    draws it, and as state it re-rendered the screen on the first key.
-  */
   const handleInputChange = (val: string) => {
     setInputText(val);
-    if (!threadId) return;
-
-    if (!selfTypingRef.current) {
-      selfTypingRef.current = true;
-      void api.sendTyping(threadId, true);
-    }
-
-    if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
-    typingTimerRef.current = setTimeout(() => {
-      selfTypingRef.current = false;
-      void api.sendTyping(threadId, false);
-    }, 2500);
+    if (threadId) typingBeacon.key(threadId);
   };
 
   /*
@@ -1706,10 +1693,7 @@ export default function ChatView({
     }
 
     setInputText("");
-    if (threadId && selfTypingRef.current) {
-      selfTypingRef.current = false;
-      void api.sendTyping(threadId, false);
-    }
+    typingBeacon.stop();
 
     const lowerVal = value.toLowerCase().trim();
     if (
@@ -2123,7 +2107,6 @@ export default function ChatView({
   */
   useEffect(
     () => () => {
-      if (peerTypingTimerRef.current) clearTimeout(peerTypingTimerRef.current);
       const markRead = markReadRef.current;
       if (markRead.timer) clearTimeout(markRead.timer);
       for (const url of blobUrlsRef.current) URL.revokeObjectURL(url);
@@ -2167,6 +2150,51 @@ export default function ChatView({
     Boolean(user) &&
     memberJustSent &&
     (!isAutomatedThread || Boolean(currentThread?.humanRequested));
+
+  /*
+    The card keeps its place in the conversation — after the message that
+    brought it up — so replies arrive under it, like any other message.
+  */
+  const notifyAnchorRef = useRef<{ thread: string | undefined; key: string } | null>(null);
+  const newestKey = messages.length ? bubbleKey(messages[messages.length - 1]!) : null;
+  if (!askHowToNotify) notifyAnchorRef.current = null;
+  else if (newestKey && notifyAnchorRef.current?.thread !== threadId) {
+    notifyAnchorRef.current = { thread: threadId, key: newestKey };
+  }
+  const notifyAnchor = notifyAnchorRef.current?.key ?? null;
+  const notifyAside = useMemo(
+    () =>
+      askHowToNotify && notifyAnchor
+        ? {
+            after: notifyAnchor,
+            node: (
+              <React.Suspense fallback={null}>
+                <ReplyNotifyCard />
+              </React.Suspense>
+            ),
+          }
+        : undefined,
+    [askHowToNotify, notifyAnchor],
+  );
+
+  /* Who on the shop's side is at work right now, as the last row of the thread says it. */
+  const peerBusy = (() => {
+    if (!isPeerTyping && !isBotThinking && !isRequestingHuman) return null;
+    const who: "team" | "bot" = isPeerTyping || isRequestingHuman ? "team" : "bot";
+    const newest = messages[messages.length - 1];
+    const role = who === "team" ? "admin" : "assistant";
+    /* Their name over the dots only where it will stand over the message that follows. */
+    const startsRun = !newest || newest.sender === "user" || newest.senderRole !== role;
+    return {
+      who,
+      label: isPeerTyping
+        ? tr("الدعم يكتب")
+        : isRequestingHuman
+          ? say(CHAT_COPY.connectingToTeam)
+          : tr("المساعد الآلي يفكر"),
+      name: startsRun ? say(who === "team" ? CHAT_COPY.team : CHAT_COPY.bot) : null,
+    };
+  })();
 
   const activeSuggestions = useMemo(() => {
     const lastMsg = messages[messages.length - 1];
@@ -2623,6 +2651,18 @@ export default function ChatView({
        )}
       </AnimatePresence>
 
+      {isOrderMode && currentOrder && ordersQuery.data?.guarantees?.[currentOrder.id] && (
+        <div className="mx-3 max-h-[30dvh] shrink-0 overflow-y-auto">
+          <GuaranteePanel orderId={currentOrder.id} view={ordersQuery.data.guarantees[currentOrder.id]!}
+            onZero={() => void ordersQuery.refetch()}
+            onChanged={() => {
+              void ordersQuery.refetch();
+              for (const name of ["me", "wallet", "banana-balance"]) {
+                void queryClient.invalidateQueries({ queryKey: [name] });
+              }
+            }} />
+        </div>
+      )}
       {/* Where the order stands, and the one thing to do next. */}
       {isOrderMode && currentOrder?.status !== "completed" && (
         <DeliveryTracker
@@ -2919,7 +2959,7 @@ export default function ChatView({
           thread ran the full width of the screen, the member's messages at one
           edge of a 1280px window and the shop's at the other.
         */}
-        <div className="mx-auto flex w-full max-w-3xl flex-col">
+        <div ref={messagesContentRef} className="mx-auto flex w-full max-w-3xl flex-col">
           {threadLoadError && !isThreadLoading ? (
             <div className="mx-auto my-8 flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl border border-[var(--line)] bg-card p-5 text-center">
               <span className="text-2xl">⚠️</span>
@@ -2969,35 +3009,32 @@ export default function ChatView({
               card={cardContext}
               proofSentItems={proofSentItems}
               actions={bubbleActions}
+              aside={notifyAside}
             />
           )}
 
-          {/* The shop's side is working: typing, thinking, or connecting the member to a person. */}
-          {(isPeerTyping || isBotThinking || isRequestingHuman) && (
+          {/*
+            The shop's side is working: typing, thinking, or connecting the
+            member to a person. Always the last row of the thread — the card
+            that asks how to be notified used to stand under it, so «يكتب»
+            appeared above older things instead of after them.
+          */}
+          {peerBusy && (
             <TypingIndicator
-              label={
-                isPeerTyping
-                  ? tr("الدعم يكتب")
-                  : isRequestingHuman
-                    ? say(CHAT_COPY.connectingToTeam)
-                    : tr("المساعد الآلي يفكر")
-              }
+              key={peerBusy.who}
+              who={peerBusy.who}
+              label={peerBusy.label}
+              {...(peerBusy.name ? { name: peerBusy.name } : {})}
             />
           )}
 
-          {askHowToNotify && (
-            <React.Suspense fallback={null}>
-              <ReplyNotifyCard />
-            </React.Suspense>
-          )}
-
-          <div ref={messagesEndRef} className="h-2" />
+          <div className="h-2" />
         </div>
       </div>
 
       {/* Floating "Scroll to bottom / New messages" pill */}
       <AnimatePresence>
-        {showScrollBottomPill && (
+        {(showScrollBottomPill || (readerAway && isPeerTyping)) && (
           <m.button
             initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -3016,7 +3053,15 @@ export default function ChatView({
             className="absolute left-1/2 z-30 flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--ink)] px-4 py-2 text-xs font-bold text-[var(--page)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
           >
             <ChevronDown className="h-4 w-4" />
-            <span>{say(CHAT_COPY.newMessages)}</span>
+            {/* Reading older messages while the team writes: said here, and nothing scrolls. */}
+            {isPeerTyping ? (
+              <>
+                <span>{tr("يكتب الآن...")}</span>
+                <TypingDots />
+              </>
+            ) : (
+              <span>{say(CHAT_COPY.newMessages)}</span>
+            )}
             {unreadCountBelow > 0 && (
               <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-black text-black">
                 {unreadCountBelow}

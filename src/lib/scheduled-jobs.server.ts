@@ -408,6 +408,16 @@ export async function processDigitalDeliveryMaintenance(
   } catch (err) {
     console.error("[scheduled-jobs] digital delivery maintenance error:", err);
   }
+  if (options.slowSweeps === false) return;
+  try {
+    const { sweepDeliveryGuarantees } = await import("./delivery-guarantee.server");
+    const result = await sweepDeliveryGuarantees(Date.parse(now) || Date.now());
+    if (result.warned || result.late || result.resumed) {
+      console.log("[scheduled-jobs:delivery-guarantee]", result);
+    }
+  } catch (err) {
+    console.error("[scheduled-jobs] delivery guarantee sweep failed:", err);
+  }
 }
 
 /**
@@ -480,20 +490,21 @@ export async function processReleaseAlerts(now = new Date()) {
         console.warn("[scheduled-jobs:release-alert] in-app notification failed", err);
       }
 
-      try {
-        const { getUserTelegramChatId } = await import("./telegram-notifications.server");
-        const chatId = await getUserTelegramChatId(row.user_id);
-        if (chatId) {
-          const { sendTelegramMessage } = await import("./telegram.server");
-          await sendTelegramMessage(
-            chatId,
-            `🎮 <b>صدرت اللعبة التي تنتظرها!</b>\n\n<b>${title}</b> أصبحت متوفرة الآن في متجر بنانتو ويمكنك شراؤها.`,
-            { parse_mode: "HTML" },
-          );
-        }
-      } catch (err) {
-        console.warn("[scheduled-jobs:release-alert] telegram notification failed", err);
-      }
+      /*
+        Through the one door every notice leaves by: the row above is claimed
+        before anything is sent, so a Telegram timeout on an inline send lost
+        this for good. It never throws.
+      */
+      const { notifyMember } = await import("./member-notify.server");
+      await notifyMember({
+        type: "release_alert",
+        userId: row.user_id,
+        key: row.id,
+        title: "صدرت اللعبة التي تنتظرها",
+        body: `${title} متوفرة الآن في بنانا ستور ويمكنك شراؤها.`,
+        path: link,
+        button: "فتح اللعبة",
+      });
       sent++;
     }
 

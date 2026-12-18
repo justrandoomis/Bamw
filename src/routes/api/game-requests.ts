@@ -11,6 +11,21 @@ import { redactProductRequestForMember } from "@/lib/redaction";
 const clean = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
+/**
+ * A request's state in the customer's words. The message used to print the
+ * stored identifier — «الحالة الجديدة: sourcing».
+ */
+const REQUEST_STATUS_TEXT: Record<string, string> = {
+  submitted: "استلمنا طلبك.",
+  under_review: "طلبك قيد المراجعة.",
+  accepted: "قُبل طلبك، وسنبدأ بالبحث عنها.",
+  sourcing: "نبحث عن اللعبة الآن.",
+  available: "اللعبة متوفرة.",
+  added: "أُضيفت اللعبة إلى المتجر، ويمكنك شراؤها الآن.",
+  rejected: "تعذّر توفير هذه اللعبة.",
+  cancelled: "أُلغي الطلب.",
+};
+
 export const Route = createFileRoute("/api/game-requests")({
   server: {
     handlers: {
@@ -244,35 +259,24 @@ export const Route = createFileRoute("/api/game-requests")({
             id,
           );
 
-          // Notify user if Telegram linked
+          // The member hears where their request stands, on whichever channel reaches them.
           if (existing.userId && newStatus !== existing.status) {
-            try {
-              const { getUserTelegramChatId } = await import("@/lib/telegram-notifications.server");
-              const userChatId = await getUserTelegramChatId(existing.userId);
-              if (userChatId) {
-                const { sendTelegramMessage, telegramMiniAppDeepLink } =
-                  await import("@/lib/telegram.server");
-                await sendTelegramMessage(
-                  userChatId,
-                  `🎯 <b>تحديث على طلب اللعبة: ${existing.productName}</b>\n\nالحالة الجديدة: <b>${newStatus}</b>\n${input.userVisibleNote ? `ملاحظة: ${input.userVisibleNote}\n` : ""}\nاضغط أدناه لمتابعة طلباتك 👇`,
-                  {
-                    parse_mode: "HTML",
-                    reply_markup: {
-                      inline_keyboard: [
-                        [
-                          {
-                            text: "🎮 تفاصيل طلب اللعبة",
-                            url: telegramMiniAppDeepLink(`gamereq_${existing.id}`),
-                          },
-                        ],
-                      ],
-                    },
-                  },
-                );
-              }
-            } catch (err) {
-              console.warn("Failed to notify user on game request update", err);
-            }
+            const { notifyMember } = await import("@/lib/member-notify.server");
+            await notifyMember({
+              type: "request_update",
+              userId: existing.userId,
+              key: `game:${existing.id}:${newStatus}:${new Date().toISOString().slice(0, 13)}`,
+              title: "تحديث على طلب اللعبة",
+              body: [
+                existing.productName,
+                REQUEST_STATUS_TEXT[newStatus] ?? "تم تحديث حالة طلبك.",
+                clean(input.userVisibleNote, 500),
+              ]
+                .filter(Boolean)
+                .join("\n"),
+              path: "/add_game",
+              button: "متابعة الطلب",
+            });
           }
 
           return json({ success: true });

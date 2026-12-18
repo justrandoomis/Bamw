@@ -14,7 +14,7 @@ import { resolve } from "node:path";
 
 import { bubbleTextDir } from "./chat/chatMessages";
 
-const source = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
+const source = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8").replaceAll("\r\n","\n");
 /*
   The conversation is drawn by ChatView and, since the chat was split for
   speed (2026-12-15), by the message list and bubble beside it: the rules are

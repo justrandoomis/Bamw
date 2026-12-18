@@ -44,15 +44,15 @@
  *   - `browser` — nothing is ever sent until the member turns notifications on
  *     for a device, which is itself the explicit yes: the switch is a master
  *     off for every device at once, not a second consent.
- *   - `email` — sent only for a support reply, only to an address the member
- *     gave us themselves (a placeholder is never mailed), at most once per
- *     conversation per half hour, and not while they are reading the thread.
- *     It is the one channel that reaches a member who has neither Telegram nor
- *     a browser turned on — today that member hears nothing at all and finds
- *     the reply only if they happen to come back. A transactional reply to a
- *     question they asked is the message an address is given for; each email
- *     says where to turn it off. And it stays silent until the owner
- *     configures the sender, so nothing changes until then.
+ *   - `email` — sent for a few things worth finding in an inbox weeks later:
+ *     an order delivered, cancelled or refunded, the delivery guarantee, a
+ *     wallet top-up decided. Never for a chat message, whatever is stored here
+ *     from the time it was (`allowsNotification` answers no). Only to an
+ *     address the member gave us themselves — a placeholder is never mailed —
+ *     and each one says where to turn it off.
+ *
+ * Which event goes where is `notification-routing.ts`; this is only what the
+ * member has said no to.
  *
  * Security stays exempt from the channel switches as it is from the category
  * ones: the Telegram switch never stops a sign-in code.
@@ -99,7 +99,7 @@ export const NOTIFICATION_CHANNELS: readonly NotificationChannel[] = [
 export interface NotificationChannels {
   /** Web Push to the devices the member turned on. */
   browser: boolean;
-  /** An email to the member's own address. */
+  /** An email to the member's own address, for essential events only. */
   email: boolean;
   /** The shop's Telegram bot. */
   telegram: boolean;
@@ -207,6 +207,8 @@ export function allowsNotification(
   channel: NotificationChannel = "telegram",
 ): boolean {
   if (category === "security") return true;
+  // Email is for what `notification-routing.ts` calls essential, all of it order and wallet news.
+  if (channel === "email" && category !== "orders") return false;
   return (
     readNotificationPreferences(settings)[category] && readNotificationChannels(settings)[channel]
   );

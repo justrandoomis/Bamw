@@ -27,6 +27,8 @@ const DELIVERY_PATH = [
   "src/lib/delivery-items.ts",
   "src/lib/delivery-kinds.ts",
   "src/lib/delivery-otp.ts",
+  "src/lib/delivery-guarantee.ts",
+  "src/lib/delivery-guarantee.server.ts",
   "src/lib/digital-delivery-state.ts",
   "src/lib/order-completion.server.ts",
   "src/lib/support/engine.ts",
@@ -108,7 +110,7 @@ describe("the delivery code is never fabricated", () => {
         if (statSync(path).isDirectory()) {
           walk(path);
         } else if (/delivery.*\.ts$/.test(entry) && !/\.test\./.test(entry)) {
-          const relative = path.replace(`${process.cwd()}/`, "");
+          const relative = path.slice(process.cwd().length+1).replaceAll("\\","/");
           if (!known.has(relative)) stray.push(relative);
         }
       }

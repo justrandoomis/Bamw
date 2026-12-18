@@ -37,6 +37,8 @@ export function norm(value: string): string {
     .replace(/\u06a9/g, "ك")
     .replace(/\u06af/g, "غ")
     .replace(/\u06cc/g, "ي")
+    // «ظمان» for «ضمان»: one sound in Iraqi, two letters on the keyboard.
+    .replace(/\u0638/g, "ض")
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .replace(/(\p{L})\1{2,}/gu, "$1$1")
     .replace(/\s+/g, " ")
@@ -349,22 +351,20 @@ function withoutCodes(raw: string): string {
 /**
  * Detect the language the answer should be written in.
  *
- * Arabic-script input is answered in Arabic, Kurdish (Sorani) included: the
- * Kurdish templates here are Kurmanji in Latin letters, which a Sorani reader
- * reads worse than Arabic. Latin-script Kurdish keeps the Kurdish templates.
+ * Use Arabic for Arabic-script messages until all replies support Sorani.
  */
 export function detectLang(
   input: string,
   fallback: "ar" | "en" | "ku" | "tr" = "ar",
 ): "ar" | "en" | "ku" | "tr" {
   const raw = withoutCodes(String(input ?? "")).trim();
-  if (!raw) return fallback === "ku" ? "ar" : fallback;
+  if (!raw) return fallback;
 
   const arabicChars = (raw.match(/[\u0600-\u06ff]/g) ?? []).length;
   const latinChars = (raw.match(/[a-zA-Z\u00c0-\u024f]/g) ?? []).length;
 
   if (arabicChars > 0) return "ar";
-  if (latinChars === 0) return fallback === "ku" ? "ar" : fallback;
+  if (latinChars === 0) return fallback;
 
   const turkishSpecific = /[ğüşıöçĞÜŞİÖÇ]/.test(raw) && !/[êîû]/i.test(raw);
   const kurmanji =
@@ -386,12 +386,17 @@ export function detectLang(
 }
 
 /**
- * Sorani (Central Kurdish) written in Arabic script: the Persian-style letters
- * Arabic does not use. The scripted answers go out in Arabic for it; the AI
- * layer is told to answer in Sorani.
+ * Sorani (Central Kurdish): the vowels and letters only Kurdish writes (ێ ۆ ە
+ * ڕ ڵ ڤ), or one of its everyday words. «گ چ پ ک ی» do not count: an Iraqi
+ * types «شگد» and «چان», and some keyboards give the Persian ک and ی for
+ * every ك and ي.
  */
 export function looksSorani(input: string): boolean {
-  return /[\u06a9\u06af\u06cc\u06ce\u0695\u06b5\u067e\u0686\u06c6\u06d5]/.test(String(input ?? ""));
+  const text = String(input ?? "");
+  return (
+    /[\u06ce\u06c6\u06d5\u0695\u06b5\u06a4]/.test(text) ||
+    /(?:^|\s)(?:سلاو|سوپاس|نرخ[یي]?|پاره|چون[یي]|باشه|کوا|دەتوانم)(?=\s|$|[؟?!.،])/.test(text)
+  );
 }
 
 /** Extract a device/store error code such as 2137-8056 or 0x80070057. */

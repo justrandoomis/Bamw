@@ -12,7 +12,7 @@
  */
 import { randomId } from "./crypto.server";
 import { d1All, d1Run, d1RunChanges, getD1 } from "./d1.server";
-import { appendMessage, getOrder, saveOrder } from "./db.server";
+import { appendMessage, getOrder, KEEP_REFUND_DOC_SQL, saveOrder } from "./db.server";
 import {
   autoCompleteAt,
   isAutoCompleteDue,
@@ -117,8 +117,9 @@ async function persistCompletionTransition(
 
   const claimed = await d1RunChanges(
     `UPDATE orders
-     SET doc = ?, status = 'completed', updated_at = ?
+     SET doc = ${KEEP_REFUND_DOC_SQL}, status = 'completed', updated_at = ?
      WHERE id = ? AND status = ?`,
+    JSON.stringify(completed),
     JSON.stringify(completed),
     completed.updatedAt,
     previous.id,

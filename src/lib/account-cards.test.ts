@@ -126,3 +126,16 @@ describe("legacy account cards", () => {
     expect(card.orderItemResolved).toBe(false);
   });
 });
+
+it("normalizes tutorial pictures without accepting executable links", () => {
+  const card = normalizeAccountCard("instructions", {
+    text: "Guide",
+    images: [{ url: "guides/a.webp" }, "javascript:alert(1)", "guides/a.webp"],
+    guideSteps: [{ title_ar: "الخطوة", text_ar: "افتح", images: ["uploads/b.jpg"] }],
+  });
+  expect(card?.images).toEqual(["/api/files/guides/a.webp"]);
+  expect(card?.tutorial?.steps[0]?.images).toEqual(["/api/files/uploads/b.jpg"]);
+  expect(normalizeAccountCard("instructions", { images: ["javascript:alert(1)"] })?.images).toEqual(
+    [],
+  );
+});

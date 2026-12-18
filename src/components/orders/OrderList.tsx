@@ -1,5 +1,7 @@
+import { NotifyNudge } from "@/components/notifications/NotifyNudge";
 import { useState } from "react";
 import { m, AnimatePresence } from "motion/react";
+import type { GuaranteeView } from "@/lib/delivery-guarantee";
 import type { Order } from "@/lib/types";
 import OrderCard from "./OrderCard";
 import { tr } from "@/i18n";
@@ -8,15 +10,23 @@ import { Link } from "@tanstack/react-router";
 
 type FilterType = "all" | "active" | "completed";
 
-export default function OrderList({ orders, isLoading }: { orders: Order[]; isLoading: boolean }) {
+export default function OrderList({
+  orders,
+  isLoading,
+  guarantees,
+  onGuaranteeChanged,
+}: {
+  orders: Order[];
+  isLoading: boolean;
+  guarantees?: Record<string, GuaranteeView>;
+  onGuaranteeChanged?: () => void;
+}) {
   const [filter, setFilter] = useState<FilterType>("all");
 
   const filteredOrders = orders.filter((order) => {
     if (filter === "all") return true;
     if (filter === "active")
-      return ["pending", "processing", "delivering", "awaiting_customer_confirmation"].includes(
-        order.status,
-      );
+      return order.status !== "completed" && order.status !== "cancelled";
     if (filter === "completed") return order.status === "completed";
     return true;
   });
@@ -60,6 +70,7 @@ export default function OrderList({ orders, isLoading }: { orders: Order[]; isLo
 
   return (
     <div className="space-y-6">
+      <NotifyNudge place="order" />
       <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar px-1">
         {(["all", "active", "completed"] as const).map((f) => (
           <button
@@ -79,7 +90,14 @@ export default function OrderList({ orders, isLoading }: { orders: Order[]; isLo
       <div className="space-y-4">
         <AnimatePresence mode="popLayout">
           {filteredOrders.length > 0 ? (
-            filteredOrders.map((order) => <OrderCard key={order.id} order={order} />)
+            filteredOrders.map((order) => (
+              <OrderCard
+                key={order.id}
+                order={order}
+                guarantee={guarantees?.[order.id]}
+                onGuaranteeChanged={onGuaranteeChanged}
+              />
+            ))
           ) : (
             <m.p
               initial={{ opacity: 0 }}

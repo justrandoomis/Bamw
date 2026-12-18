@@ -1,3 +1,5 @@
+import BundleArt from "@/components/BundleArt";
+import { bundleArtGames } from "@/lib/bundleArt";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useMemo, useRef, type KeyboardEvent } from "react";
@@ -360,25 +362,13 @@ function BundleDetailPage() {
               {/* The games' art, in a frame of clay */}
               <div className="rounded-[28px] border border-[var(--clay-rim)] bg-card p-1.5 shadow-lg">
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[22px] bg-muted/40">
-                  {games.length >= 2 ? (
-                    <div className="absolute inset-0 flex gap-[3px] bg-card">
-                      {games.slice(0, 4).map((g, idx) => (
-                        <div
-                          key={g.id || idx}
-                          className="relative h-full min-w-0 flex-1 overflow-hidden"
-                        >
-                          <NintendoCover
-                            product={g as Record<string, unknown>}
-                            usage="bundle-card"
-                            ratio={null}
-                            fit="cover"
-                            alt={gameName(g)}
-                            loading="eager"
-                            className="h-full w-full"
-                          />
-                        </div>
-                      ))}
-                    </div>
+                  {bundle.gameIds.length >= 2 ? (
+                    <BundleArt
+                      games={bundleArtGames(bundle, products, { keepUnknown: true })}
+                      widths={[["(min-width: 900px)", "600px"], ["96vw"]]}
+                      hero
+                      className="absolute inset-0 h-full w-full"
+                    />
                   ) : (
                     <NintendoCover
                       product={
@@ -435,7 +425,9 @@ function BundleDetailPage() {
               className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
             >
               <div className="rounded-[28px] border border-[var(--clay-rim)] bg-card p-4 shadow-lg sm:p-5">
-                <p className="text-[12px] font-bold text-muted-foreground">{tr("سعر البندل الكامل")}</p>
+                <p className="text-[12px] font-bold text-muted-foreground">
+                  {tr("سعر البندل الكامل")}
+                </p>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                   {/* The price of the account chosen below, not the base. */}
                   <span
@@ -617,7 +609,9 @@ function BundleDetailPage() {
                 <p className="mt-3.5 flex items-start gap-1.5 text-[12px] leading-relaxed text-muted-foreground">
                   <Zap className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    {tr("منتج رقمي بدون عنوان شحن: تصلك بيانات الحساب وخطوات التفعيل في محادثة الطلب فوراً.")}
+                    {tr(
+                      "منتج رقمي بدون عنوان شحن: تصلك بيانات الحساب وخطوات التفعيل في محادثة الطلب فوراً.",
+                    )}
                   </span>
                 </p>
               </div>

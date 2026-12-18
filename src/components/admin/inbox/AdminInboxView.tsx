@@ -44,6 +44,7 @@ import {
   waitsForAdmin,
 } from "./inboxModel";
 import { useInboxAlerts } from "./useInboxAlerts";
+import { usePeerTyping } from "@/components/chat/typingSignal";
 import { useBackToClose } from "@/components/admin/kit";
 import { useIsPhone, usePhoneFrame } from "./usePhoneFrame";
 import { toast } from "sonner";
@@ -108,7 +109,8 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
 
   // State to hold active messages for selected thread
   const [liveMessages, setLiveMessages] = useState<ChatMessage[]>([]);
-  const [isCustomerTyping, setIsCustomerTyping] = useState(false);
+  /* With an expiry of its own: one lost "stopped typing" left it on for good. */
+  const [isCustomerTyping, noteCustomerTyping] = usePeerTyping();
   const [isCustomerOnline, setIsCustomerOnline] = useState(false);
   const [customerLastReadAt, setCustomerLastReadAt] = useState<string | null>(null);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -233,7 +235,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     setHasMore(false);
     setNextCursor(null);
     setHasNewer(false);
-    setIsCustomerTyping(false);
+    noteCustomerTyping(false);
     setIsCustomerOnline(false);
     setCustomerLastReadAt(null);
 
@@ -248,7 +250,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       }
     };
     // A new search result in the same conversation reloads around the new message.
-  }, [selectedThreadId, focusKey]);
+  }, [selectedThreadId, focusKey, noteCustomerTyping]);
 
   // 5. Fetch initial messages strictly by selectedThreadId
   const { data: initialMessagesData, isLoading: isMessagesLoading } = useQuery({
@@ -461,6 +463,8 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     onMessageCreated: (rawMsg, clientMsgId) => {
       if (!selectedThreadId) return;
       const safeMsg = normalizeMessage(rawMsg, selectedThreadId);
+      // Their message takes the dots' place in the same render.
+      if (safeMsg.senderRole === "user") noteCustomerTyping(false);
 
       setLiveMessages((prev) => {
         const existsById = prev.some((m) => m.id === safeMsg.id);
@@ -481,8 +485,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
     },
     onTypingUpdate: (typers) => {
-      const isCustomerTypingNow = typers.some((t) => t.senderRole === "user");
-      setIsCustomerTyping(isCustomerTypingNow);
+      noteCustomerTyping(typers.some((t) => t.senderRole === "user"));
     },
     onPresenceUpdate: (participants) => {
       /*

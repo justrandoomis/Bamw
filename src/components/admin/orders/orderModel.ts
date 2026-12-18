@@ -10,6 +10,7 @@
  * never send anything the old screen did not.
  */
 import type { Tone } from "../kit";
+import { GUARANTEE_WARNING_MS, type GuaranteeView } from "@/lib/delivery-guarantee";
 import { isDigitalOrderKind } from "@/lib/delivery-kinds";
 import type { Order, OrderStatus, PaymentStatus } from "@/lib/types";
 
@@ -79,6 +80,25 @@ export function paymentStatus(order: Pick<Order, "paymentStatus" | "paymentMetho
       tone: "neutral",
     }
   );
+}
+
+/**
+ * Where an open order stands against its 24 hours, for the list: how long is
+ * left, and louder as it runs out. `null` when there is nothing to act on.
+ */
+export function guaranteeBadge(
+  view: GuaranteeView | undefined,
+): { label: string; tone: Tone } | null {
+  if (!view) return null;
+  if (view.state === "late") return { label: "تأخر عن 24 ساعة", tone: "danger" };
+  if (view.state === "refunded_kept") return { label: "مجاني للزبون", tone: "info" };
+  if (view.state !== "running") return null;
+  const minutes = Math.floor(view.remainingMs / 60_000);
+  const left = minutes >= 60 ? `${Math.floor(minutes / 60)} س` : `${minutes} د`;
+  return {
+    label: `باقي ${left}`,
+    tone: view.remainingMs <= GUARANTEE_WARNING_MS ? "warning" : "neutral",
+  };
 }
 
 export const PAYMENT_FILTERS: { id: string; label: string }[] = [

@@ -24,6 +24,7 @@ import {
   SkeletonText,
   TextInput,
 } from "../kit";
+import { GuaranteeSettings } from "../orders/GuaranteeSettings";
 
 interface SettingsForm {
   aiKey: string;
@@ -248,6 +249,8 @@ export function SettingsView() {
           </FormSection>
         </Panel>
       )}
+
+      <GuaranteeSettings />
 
       <SaveBar
         dirty={dirty}

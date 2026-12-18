@@ -177,6 +177,31 @@ export async function hasPushSubscription(userId: string, endpoint: string): Pro
   );
 }
 
+/**
+ * Whether any device of this member's is subscribed. One indexed read.
+ *
+ * A row is a live device: one the push service calls dead (404/410) is deleted
+ * the moment a send finds out. Off when the keys are not set — a subscription
+ * nothing can send to reaches nobody.
+ */
+export async function memberHasPush(userId: string): Promise<boolean> {
+  if (!userId || !webPushConfigured()) return false;
+  try {
+    await ensurePushSchema();
+    return Boolean(
+      await d1First<{ user_id: string }>(
+        `SELECT user_id FROM push_subscriptions WHERE user_id = ? LIMIT 1`,
+        userId,
+      ),
+    );
+  } catch (error) {
+    console.warn("[push:lookup_failed]", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return false;
+  }
+}
+
 /* -------------------------------------------------------------------- send */
 
 /** What the service worker's `push` handler reads. Kept small: push bodies cap near 4 KB. */

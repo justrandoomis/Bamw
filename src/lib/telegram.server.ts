@@ -271,6 +271,16 @@ export async function sendTelegramMessage(
     return callTelegram("sendMessage", withoutButtons);
   }
 
+  /*
+    A member who blocked the bot is refused for ever. Remembered here, at the
+    one place every message leaves from, so the next notice goes to a channel
+    that works and the site stops calling Telegram «on».
+  */
+  if (!res.ok) {
+    const { noteTelegramRefusal } = await import("./telegram-reach.server");
+    await noteTelegramRefusal(chatId, res);
+  }
+
   return res;
 }
 

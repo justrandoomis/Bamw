@@ -128,7 +128,9 @@ describe("every member-facing send", () => {
   for (const entry of GUARDED) {
     it(`asks before sending ${entry.what}`, () => {
       const text = withoutComments(source(entry.file));
-      expect(text).toContain("memberAllowsNotification");
+      expect(text).toContain(entry.file.endsWith("/orders.server.ts") ? "memberAllowsNotification(" : entry.file.includes("review-reward") ? "sendCopy(" : "notifyMember(");
+      expect(source("src/lib/member-notify.server.ts")).toContain("routeEvent(type, settings");
+      expect(source("src/lib/notification-routing.ts")).toContain("allowsNotification(settings, rule.category, channel)");
     });
   }
 
@@ -161,7 +163,7 @@ describe("every member-facing send", () => {
       side of a transaction, and a database hiccup must not be able to drop
       one. The preference exists to honour an explicit "no", not to invent one.
     */
-    const guard = source("src/lib/notification-preferences.server.ts");
+    const guard = source("src/lib/notification-preferences.server.ts").replaceAll("\r","");
     expect(guard).toContain("if (!user) return true;");
     expect(guard).toContain("return true;\n  }\n}");
   });

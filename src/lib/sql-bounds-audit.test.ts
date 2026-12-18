@@ -38,7 +38,7 @@ describe("no statement can outgrow D1's parameter limit", () => {
     for (const file of FILES) {
       const text = readFileSync(file, "utf8");
       for (const match of text.matchAll(DYNAMIC_PLACEHOLDERS)) {
-        found.push({ file: file.replace(`${process.cwd()}/`, ""), source: match[1]! });
+        found.push({ file: file.slice(process.cwd().length+1).replaceAll("\\","/"), source: match[1]! });
       }
     }
 

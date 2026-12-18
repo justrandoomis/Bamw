@@ -41,7 +41,7 @@ const BASE_SCHEMA = `
 let db: DatabaseSync;
 
 function migrate() {
-  db.exec(readFileSync(MIGRATION_PATH, "utf8"));
+  db.exec(readFileSync(MIGRATION_PATH, "utf8").replaceAll("\r\n","\n"));
 }
 
 function message(
@@ -78,11 +78,11 @@ beforeEach(() => {
 
 describe("the migration file", () => {
   it("is exactly what index-sql.ts generates", () => {
-    expect(readFileSync(MIGRATION_PATH, "utf8")).toBe(chatSearchMigrationSql());
+    expect(readFileSync(MIGRATION_PATH, "utf8").replaceAll("\r\n","\n")).toBe(chatSearchMigrationSql());
   });
 
   it("spells its SQL in plain ASCII, so no tool can mangle the Arabic it folds", () => {
-    const sql = readFileSync(MIGRATION_PATH, "utf8")
+    const sql = readFileSync(MIGRATION_PATH, "utf8").replaceAll("\r\n","\n")
       .split("\n")
       .filter((line) => !line.startsWith("--"))
       .join("\n");

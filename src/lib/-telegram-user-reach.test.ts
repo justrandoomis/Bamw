@@ -56,7 +56,9 @@ describe("per-user Telegram notifications", () => {
     /* The buyer's order confirmation, the support reply, and the price watch. */
     expect(code(files["orders.server.ts"])).toContain("getUserTelegramChatId");
     const db = code(files["db.server.ts"]);
-    expect([...db.matchAll(/getUserTelegramChatId\(/g)].length).toBeGreaterThanOrEqual(2);
+    expect(db).toContain("getUserTelegramChatId(");
+    expect(db).toContain("notifyMemberOfReply(thread, full)");
+    expect(readFileSync("src/lib/member-reach.server.ts","utf8")).toContain("getUserTelegramChatId(userId)");
   });
 
   it("reads telegram_links, which is where the mapping actually lives", async () => {

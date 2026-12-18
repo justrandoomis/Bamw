@@ -1,5 +1,4 @@
 import { readOrderItemSelection, selectionSummary } from "./orderItemSelection";
-import { memberAllowsNotification } from "./notification-preferences.server";
 import { telegramAdminIds } from "./telegram-admin.server";
 import {
   adminRoute,
@@ -864,99 +863,37 @@ export async function notifyAdminUsedListing(params: {
    ========================================================================= */
 
 /**
- * Notify user when Admin sends a message or reply in support chat.
- */
-export async function notifyUserAdminMessage(params: {
-  userId: string;
-  threadId: string;
-  messageText: string;
-  adminName?: string;
-}): Promise<boolean> {
-  const { userId, threadId, messageText, adminName } = params;
-  const userChatId = await getUserTelegramChatId(userId);
-  if (!userChatId) return false;
-  // The member's own preference, from `/telegram/notifications`.
-  if (!(await memberAllowsNotification(userId, "messages"))) return false;
-
-  const text =
-    `💬 <b>رد جديد من فريق دعم بنانا ستور</b> 🍌\n\n` +
-    `👤 <b>${escapeHtml(adminName || "خدمة العملاء")}:</b>\n` +
-    `<i>${escapeHtml(messageText)}</i>\n\n` +
-    `اضغط أدناه لمتابعة المحادثة مباشرة في تليكرام 👇`;
-
-  const replyMarkup = {
-    inline_keyboard: [
-      [
-        {
-          text: "💬 فتح المحادثة في المتجر",
-          url: telegramMiniAppDeepLink(`chat_${threadId}`),
-        },
-      ],
-    ],
-  };
-
-  try {
-    const res = await sendTelegramMessage(userChatId, text, {
-      parse_mode: "HTML",
-      reply_markup: replyMarkup,
-    });
-    return res.ok;
-  } catch (err) {
-    console.warn("[telegram:notifyUserAdminMessage] failed", err);
-    return false;
-  }
-}
-
-/**
- * Notify user when an order status changes or digital credentials are delivered.
+ * An order moved, and its customer is told: the admin routes' door into
+ * `notifyMember`, which decides the channel, sends it once and retries it.
+ *
+ * `statusText` is the state in the customer's words; a cancellation that gave
+ * the money back says so in it. Returns whether the notice was accepted.
  */
 export async function notifyUserOrderStatus(params: {
   userId: string;
   order: Order;
   statusText?: string;
-  credentialsDelivered?: boolean;
 }): Promise<boolean> {
-  const { userId, order, statusText, credentialsDelivered } = params;
-  const userChatId = await getUserTelegramChatId(userId);
-  if (!userChatId) return false;
-  if (!(await memberAllowsNotification(userId, "orders"))) return false;
+  const { userId, order, statusText } = params;
+  const { notifyMember } = await import("./member-notify.server");
+  const ref = { userId, orderId: order.id, orderCode: String(order.code ?? "") };
+  const refunded = /تمت إعادة/.test(statusText ?? "");
 
-  let text = "";
-  if (credentialsDelivered) {
-    text =
-      `🎉 <b>تم تجهيز وتسليم بيانات حسابك الرقمي!</b> 🎮\n\n` +
-      `🔖 <b>رقم الطلب:</b> <code>${escapeHtml(order.code)}</code>\n` +
-      `تم إرسال اسم المستخدم وكلمة المرور في بطاقة محادثة الطلب بأمان.\n\n` +
-      `اضغط على الزر أدناه لفتح المحادثة واستعراض بيانات حسابك فوراً 👇`;
-  } else {
-    text =
-      `📦 <b>تحديث على حالة طلبك في بنانا ستور</b> 🍌\n\n` +
-      `🔖 <b>رقم الطلب:</b> <code>${escapeHtml(order.code)}</code>\n` +
-      `📋 <b>الحالة الجديدة:</b> <b>${escapeHtml(statusText || order.status)}</b>\n\n` +
-      `يمكنك متابعة تفاصيل الطلب والمحادثة عبر الزر أدناه 👇`;
-  }
-
-  const replyMarkup = {
-    inline_keyboard: [
-      [
-        {
-          text: credentialsDelivered ? "🎮 استلام بيانات الحساب الآن" : "🔍 تفاصيل الطلب",
-          url: telegramMiniAppDeepLink(`order_${order.id}`),
-        },
-      ],
-    ],
-  };
-
-  try {
-    const res = await sendTelegramMessage(userChatId, text, {
-      parse_mode: "HTML",
-      reply_markup: replyMarkup,
-    });
-    return res.ok;
-  } catch (err) {
-    console.warn("[telegram:notifyUserOrderStatus] failed", err);
-    return false;
-  }
+  const outcome = await notifyMember(
+    refunded
+      ? // «ملغى ❌ — تمت إعادة …»: the title already says it was cancelled.
+        { ...ref, type: "order_refunded", statusText: String(statusText).replace(/^.*?—\s*/, "") }
+      : order.status === "cancelled"
+        ? { ...ref, type: "order_cancelled" }
+        : order.status === "completed"
+          ? { ...ref, type: "order_completed" }
+          : {
+              ...ref,
+              type: "order_status",
+              ...(statusText ? { statusText: `الحالة الآن: ${statusText}` } : {}),
+            },
+  );
+  return outcome === "sent" || outcome === "duplicate";
 }
 
 /**

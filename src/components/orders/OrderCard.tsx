@@ -12,6 +12,10 @@ import {
 import { Link } from "@tanstack/react-router";
 import type { Order } from "@/lib/types";
 import { tr } from "@/i18n";
+import type { GuaranteeView } from "@/lib/delivery-guarantee";
+import { isFullyDigitalOrder } from "@/lib/delivery-kinds";
+
+import { GuaranteePanel } from "./GuaranteePanel";
 
 interface StatusInfo {
   label: string;
@@ -45,6 +49,12 @@ const statusConfig: Record<string, StatusInfo> = {
     color: "text-teal-600",
     bgColor: "bg-teal-50",
   },
+  delivery_issue: {
+    label: "نراجع مشكلة التسليم",
+    icon: Clock,
+    color: "text-amber-600",
+    bgColor: "bg-amber-50",
+  },
   completed: {
     label: "مكتمل",
     icon: CheckCircle2,
@@ -74,28 +84,31 @@ function getAutoDeleteNotice(order: Order): string | null {
   }
 }
 
-export default function OrderCard({ order }: { order: Order }) {
+export default function OrderCard({
+  order,
+  guarantee,
+  onGuaranteeChanged,
+}: {
+  order: Order;
+  guarantee?: GuaranteeView;
+  onGuaranteeChanged?: () => void;
+}) {
   const status: StatusInfo = statusConfig[order.status] ?? statusConfig["pending"]!;
   const StatusIcon = status.icon;
   const autoDeleteNotice = getAutoDeleteNotice(order);
 
-  const isDigital = order.items.every((item) =>
-    ["account", "offline_account", "online_account", "bundle", "preorder", "digital_code"].includes(
-      item.kind,
-    ),
-  );
+  const isDigital = isFullyDigitalOrder(order.items);
 
   return (
     <m.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.01 }}
-      whileTap={{ scale: 0.99 }}
+      className="rounded-[2rem] border border-border/60 bg-card shadow-sm transition-shadow hover:shadow-md"
     >
       <Link
         to="/chat"
         search={{ initialOrderId: order.id }}
-        className="block bg-card border border-border/60 rounded-[2rem] p-5 shadow-sm hover:shadow-md transition-all group"
+        className="group block rounded-[2rem] p-5 transition-transform active:scale-[0.99]"
       >
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
@@ -169,6 +182,17 @@ export default function OrderCard({ order }: { order: Order }) {
           </div>
         </div>
       </Link>
+      {/* Outside the link: its buttons must not open the chat. */}
+      {guarantee ? (
+        <div className="px-4 pb-4">
+          <GuaranteePanel
+            orderId={order.id}
+            view={guarantee}
+            onChanged={() => onGuaranteeChanged?.()}
+            onZero={onGuaranteeChanged}
+          />
+        </div>
+      ) : null}
     </m.div>
   );
 }

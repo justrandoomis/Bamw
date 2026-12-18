@@ -101,8 +101,8 @@ describe("the conversation reads the same way round as the language", () => {
   });
 
   it("groups a run of messages from one sender instead of spacing them all alike", () => {
-    expect(chat).toContain("const startsRun = !previous || previous.sender !== msg.sender");
-    expect(chat).toContain("const endsRun = !next || next.sender !== msg.sender");
+    expect(chat.replace(/\s+/g," ")).toContain("const startsRun = !previous || previous.sender !== msg.sender");
+    expect(chat.replace(/\s+/g," ")).toContain("const endsRun = !next || next.sender !== msg.sender");
     // The time belongs to the run, and to both sides of the conversation.
     expect(chat).toContain("{endsRun && (");
   });

@@ -30,6 +30,15 @@ export interface GuideMessageBody {
   guideTitle: string;
   /** The fragment the button links to: `/account_guides#<anchor>`. */
   guideAnchor: string;
+  /** The guide's own words about itself, in the languages it has them. */
+  guide: Record<string, string>;
+  /**
+   * The steps as steps, with their warnings and pictures (see tutorial.ts).
+   *
+   * The message used to carry the text alone, so a picture the shop uploaded
+   * to a guide never reached the conversation the guide was sent to.
+   */
+  guideSteps: (Record<string, string> & { images?: string[] })[];
 }
 
 /** Where a guide lives, as a path a link can use. */
@@ -71,6 +80,16 @@ export function guideStepsText(guide: GuideItem): string {
   return lines.join("\n");
 }
 
+/** The filled-in fields among `title`, `description`, `note` and `warning`, in every language. */
+function wordsOf(record: object): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (!/^(title|description|note|warning)_(ar|en|ku|tr)$/.test(key)) continue;
+    if (typeof value === "string" && value.trim()) out[key] = value.trim();
+  }
+  return out;
+}
+
 /** The message body to store for this guide. */
 export function guideMessageBody(guide: GuideItem): GuideMessageBody {
   return {
@@ -78,6 +97,18 @@ export function guideMessageBody(guide: GuideItem): GuideMessageBody {
     guideId: String(guide.id ?? ""),
     guideTitle: String(guide.title_ar || guide.title_en || guide.id || ""),
     guideAnchor: guideAnchor(guide),
+    guide: wordsOf(guide),
+    guideSteps: guideSteps(guide).flatMap((step) => {
+      const words = wordsOf(step);
+      if (!words["title_ar"] && !words["description_ar"]) return [];
+      const images = step.pictures.map((picture) => picture.url);
+      return [
+        {
+          ...words,
+          ...(images.length ? { images } : {}),
+        } as GuideMessageBody["guideSteps"][number],
+      ];
+    }),
   };
 }
 

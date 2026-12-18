@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 /**
  * «أي مصدر آخر يجلب الصورة للعبة الصحيحة» — and the first one is this shop.
  *
@@ -184,7 +185,7 @@ describe("the sheet's own rows, counted", () => {
     const { readFileSync } = await import("node:fs");
     const path = await import("node:path");
     const csv = readFileSync(
-      path.resolve(path.dirname(new URL(import.meta.url).pathname), "../import-sources/catalogue.csv"),
+      path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../import-sources/catalogue.csv"),
       "utf8",
     );
     const header = csv.slice(0, csv.indexOf("\n")).split(",");

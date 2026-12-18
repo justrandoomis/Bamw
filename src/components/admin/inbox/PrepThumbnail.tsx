@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ExternalLink, ImageOff } from "lucide-react";
 
 import { cdnImage } from "@/lib/img";
@@ -38,10 +39,17 @@ export function PrepThumbnail({
   const box = size === "md" ? "h-12 w-12" : "h-9 w-9";
   const label = title ?? "";
 
+  const [failed, setFailed] = useState("");
   const picture =
-    typeof image === "string" && image.trim().length > 4 ? (
+    typeof image === "string" && image.trim().length > 4 && failed !== image ? (
       <img
+        key={image}
         src={cdnImage(image)}
+        onError={event => {
+          const el = event.currentTarget;
+          if (el.getAttribute("src") !== image) el.src = image;
+          else setFailed(image);
+        }}
         alt={label}
         loading="lazy"
         decoding="async"

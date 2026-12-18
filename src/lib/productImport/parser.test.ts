@@ -41,7 +41,7 @@ describe("product import templates", () => {
 
   it("ships a checked-in template that matches the live schema", () => {
     for (const schema of PRODUCT_SCHEMAS) {
-      const onDisk = readFileSync(join(templateDir, schema.templateFile), "utf8");
+      const onDisk = readFileSync(join(templateDir, schema.templateFile), "utf8").replaceAll("\r\n","\n");
       expect(onDisk, schema.templateFile).toBe(generateTemplate(schema));
     }
   });

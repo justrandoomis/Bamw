@@ -12,6 +12,15 @@ import { LEGACY_TR } from "./i18n.tr";
  * else, so no one sees a flash of untranslated text.
  */
 export const translations: Record<string, LegacyEntry> = {
+"تم ربط تلغرام. سيصلك الخبر هناك.": {"en":"Telegram connected. You'll get alerts there.","ku":"تێلێگرام بەستراوە. لەوێ ئاگادار دەکرێیتەوە."},
+"تم. سيصلك الخبر على هذا الجهاز.": {"en":"Alerts are on for this device.","ku":"ئاگادارکردنەوە بۆ ئەم ئامێرە چالاک کرا."},
+"تعذّر التفعيل. أعد المحاولة.": {"en":"Could not enable alerts. Try again.","ku":"چالاک نەکرا. دووبارە هەوڵ بدە."},
+"حسابك مربوط بتلغرام لكن البوت محظور. افتحه واضغط «ابدأ» ليعود.": {"en":"Telegram is linked but the bot is blocked. Open it and tap Start to reconnect.","ku":"بۆتەکە بلۆک کراوە. بیکەرەوە و دەستپێکردن دابگرە."},
+"تفعيل عبر تلغرام": {"en":"Enable Telegram alerts","ku":"چالاککردن لە تێلێگرام"},
+"إشعارات على هذا الجهاز": {"en":"Alerts on this device","ku":"ئاگادارکردنەوە لەسەر ئەم ئامێرە"},
+"يصله تسليم الطلبات وشحن المحفظة فقط.": {"en":"Gets order delivery and wallet top-up alerts only.","ku":"تەنها بۆ گەیاندنی داواکاری و پڕکردنەوەی جزدان."},
+"تفعيل البريد لتسليم الطلبات وشحن المحفظة فقط": {"en":"Email me only about delivery and wallet top-ups","ku":"ئیمەیڵ تەنها بۆ گەیاندنی داواکاری و پڕکردنەوەی جزدان"},
+"تعذّر فتح تلغرام. أعد المحاولة.": {"en":"Could not open Telegram. Try again.","ku":"تێلێگرام نەکرایەوە. دووبارە هەوڵ بدە."},
   /* Forgot password by email (auth.tsx). */
   "أرسلنا رمزاً إلى بريدك": { en: "We sent a code to your email", ku: "کۆدێکمان بۆ ئیمەیڵەکەت نارد" },
   "إذا كان البريد مسجلاً سيصلك رمز": {
@@ -324,6 +333,24 @@ export const translations: Record<string, LegacyEntry> = {
   "ين ياباني": { en: "Japanese Yen", ku: "Yenê Japonî" },
 
   // Orders & chat
+  /* The 24-hour delivery guarantee. */
+  "العدّاد متوقف حتى ترسل صورة تسجيل الدخول": { en: "The timer is paused until you send the sign-in photo", ku: "کاتژمێرەکە وەستاوە تا وێنەی چوونەژوورەوە دەنێریت" },
+  "نسلّمك الطلب خلال": { en: "We deliver your order within", ku: "داواکارییەکەت دەگەیەنین لە ماوەی" },
+  "أكمل الطلب مجانًا": { en: "Keep the order for free", ku: "داواکارییەکە بە خۆڕایی بهێڵەوە" },
+  "نرجع {amount} إلى محفظتك، ويبقى طلبك قائمًا.": { en: "We return {amount} to your wallet and your order stays open.", ku: "{amount} دەگەڕێنینەوە بۆ جزدانەکەت و داواکارییەکەت دەمێنێتەوە." },
+  "نعم، أكمله مجانًا": { en: "Yes, keep it for free", ku: "بەڵێ، بە خۆڕایی بیهێڵەوە" },
+  "ألغِ الطلب واسترجع المبلغ": { en: "Cancel and get the money back", ku: "هەڵیبوەشێنەوە و پارەکەت وەربگرەوە" },
+  "نلغي الطلب ونرجع {amount} كاملة إلى محفظتك.": { en: "We cancel the order and return the full {amount} to your wallet.", ku: "داواکارییەکە هەڵدەوەشێنینەوە و هەموو {amount} دەگەڕێنینەوە بۆ جزدانەکەت." },
+  "نعم، ألغِ الطلب": { en: "Yes, cancel the order", ku: "بەڵێ، داواکارییەکە هەڵبوەشێنەوە" },
+  "ضمان التسليم خلال 24 ساعة": { en: "24-hour delivery guarantee", ku: "گەرەنتیی گەیاندن لە ٢٤ کاتژمێردا" },
+  "تأخرنا عليك، والخيار لك": { en: "We are late, so you choose", ku: "دواکەوتین، هەڵبژاردن بۆ تۆیە" },
+  "لم نكمل طلبك خلال 24 ساعة كما وعدناك. اختر ما يناسبك:": { en: "We did not finish your order within 24 hours as promised. Choose what suits you:", ku: "داواکارییەکەتمان لە ٢٤ کاتژمێردا تەواو نەکرد وەک بەڵێنمان دابوو. ئەوەی بۆت باشە هەڵیبژێرە:" },
+  "وصلك طلبك بعد أكثر من 24 ساعة، لذلك يمكنك أخذه مجانًا.": { en: "Your order took more than 24 hours, so you can have it for free.", ku: "داواکارییەکەت زیاتر لە ٢٤ کاتژمێری پێچوو، بۆیە دەتوانیت بە خۆڕایی وەریبگریت." },
+  "لا يمكن تغيير الاختيار بعد التأكيد، ويُسحب الموز الذي كسبته من هذا الطلب.": { en: "You can't change this once you confirm, and the bananas earned on this order are taken back.", ku: "دوای دڵنیاکردنەوە ناتوانیت بیگۆڕیت، و ئەو مۆزانەی لەم داواکارییە بەدەستت هێناون دەگەڕێنرێنەوە." },
+  "لم يصلنا اختيارك، ولم يتغير شيء. حاول مرة أخرى.": { en: "We didn't receive your choice and nothing changed. Try again.", ku: "هەڵبژاردنەکەتمان پێنەگەیشت و هیچ نەگۆڕا. دووبارە هەوڵبدەوە." },
+  "طلبك مجاني: عاد {amount} إلى محفظتك": { en: "Your order is free: {amount} is back in your wallet", ku: "داواکارییەکەت بە خۆڕاییە: {amount} گەڕایەوە بۆ جزدانەکەت" },
+  "أُلغي الطلب وعاد {amount} إلى محفظتك": { en: "Order cancelled: {amount} is back in your wallet", ku: "داواکارییەکە هەڵوەشێنرایەوە: {amount} گەڕایەوە بۆ جزدانەکەت" },
+  "نراجع مشكلة التسليم": { en: "Looking into the delivery problem", ku: "کێشەی گەیاندن دەپشکنین" },
   طلباتي: { en: "My orders", ku: "Fermanên min" },
   مشترياتي: { en: "My purchases", ku: "Kirînên min" },
   "إجمالي مشترياتك": { en: "Your total purchases", ku: "Tevahiya kirînan" },

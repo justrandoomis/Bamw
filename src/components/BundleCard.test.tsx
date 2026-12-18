@@ -78,11 +78,17 @@ describe("home-page bundle artwork", () => {
     expect(artwork[0]?.getAttribute("data-product-id")).toBe("bundle-1");
   });
 
+  it("shows every game even in a large bundle", () => {
+    const products = Array.from({length: 11}, (_,i) => ({...games[0],id:String(i)}));
+    render(<BundleCard bundle={{...bundle,gameIds:products.map(p=>p.id)} as never} products={products as never} layout="compact" />);
+    expect(document.querySelectorAll("[data-bundle-tile]")).toHaveLength(11);
+  });
+
   it("keeps the existing game collage when no admin image exists", () => {
     render(<BundleCard bundle={bundle as never} products={games as never} layout="compact" />);
 
     expect(
-      screen.getAllByTestId("bundle-artwork").map((image) => image.getAttribute("data-product-id")),
+      Array.from(document.querySelectorAll("[data-bundle-tile]"), tile => tile.getAttribute("data-bundle-tile")),
     ).toEqual(["game-1", "game-2"]);
   });
 });

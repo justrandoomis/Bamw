@@ -1,3 +1,4 @@
+import { useProgressiveList } from "@/hooks/useProgressiveList";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
@@ -123,6 +124,12 @@ function BundlesIndexPage() {
       .map((id) => ({ id, label: getAccountTypeInfo(id).label }));
     return [...known, ...other];
   }, [bundles]);
+  const { visible, sentinelRef, done } = useProgressiveList(filteredBundles, {
+    initial: 3,
+    step: 3,
+    rootMargin: "320px 0px",
+    resetKey: JSON.stringify([searchQuery.trim(), selectedType, sortBy]),
+  });
   const showTypeFilter = typeFilters.length > 1 || selectedType !== "all";
 
   const resetFilters = () => {
@@ -167,7 +174,9 @@ function BundlesIndexPage() {
                   {tr("حزم ألعاب ننتندو سويتش")}
                 </h1>
                 <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
-                  {tr("مجموعة ألعاب سويتش بحساب رسمي واحد جاهز للتحميل من Nintendo eShop، بتوفير ودفع سريع من المحفظة.")}
+                  {tr(
+                    "مجموعة ألعاب سويتش بحساب رسمي واحد جاهز للتحميل من Nintendo eShop، بتوفير ودفع سريع من المحفظة.",
+                  )}
                 </p>
               </div>
             </div>
@@ -294,7 +303,7 @@ function BundlesIndexPage() {
               </div>
             ) : filteredBundles.length > 0 ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-                {filteredBundles.map((bundle) => (
+                {visible.map((bundle) => (
                   <BundleCard
                     key={bundle.id}
                     bundle={bundle}
@@ -306,6 +315,9 @@ function BundlesIndexPage() {
                     }
                   />
                 ))}
+                {!done && (
+                  <div aria-hidden="true" ref={sentinelRef} className="col-span-full h-px" />
+                )}
               </div>
             ) : (
               <div className="mx-auto flex max-w-md flex-col items-center rounded-[28px] border border-[var(--clay-rim)] bg-card px-6 py-10 text-center shadow-md">
@@ -316,7 +328,9 @@ function BundlesIndexPage() {
                   {tr("لا توجد حزم مطابقة")}
                 </h2>
                 <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-                  {tr("لم نتمكن من العثور على أي حزم حسابات تطابق خيارات البحث الحالية. جرب تغيير كلمات البحث أو الفلاتر.")}
+                  {tr(
+                    "لم نتمكن من العثور على أي حزم حسابات تطابق خيارات البحث الحالية. جرب تغيير كلمات البحث أو الفلاتر.",
+                  )}
                 </p>
                 <button
                   type="button"

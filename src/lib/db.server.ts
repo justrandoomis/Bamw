@@ -21,7 +21,6 @@ import { getUserTelegramChatId } from "./telegram-notifications.server";
 import { escapeHtml, sendTelegramMessage } from "./telegram.server";
 import { memberMessagePreview } from "./memberMessagePreview";
 import { allowsNotification } from "./notification-preferences";
-import { memberAllowsNotification } from "./notification-preferences.server";
 import { isOwnerAccount } from "./owner-auth.server";
 import {
   type AdminAvailabilityConfig,
@@ -33,7 +32,7 @@ import { dedupeDevicePerformance, getDevicePerformanceList } from "./devicePerfo
 import { normalizeProductOption, normalizeProductType } from "./productOptionDescriptions";
 import { isUnderMaintenance } from "./maintenance";
 import { joinShared, STORE_WAIT_MS } from "./shared-wait.server";
-import { rechargeCredit } from "./exchange-rate";
+import { isDollarRechargeMethod, rechargeCredit } from "./exchange-rate";
 export {
   isOwnerAccount,
   isOwnerEmail,
@@ -2572,6 +2571,30 @@ export async function listOrdersByUser(userId: string, limit = 200): Promise<Ord
   return all.filter((order) => order.userId === userId && isOrderReadable(order)).slice(0, limit);
 }
 
+/**
+ * A refund outlives a stale save.
+ *
+ * Most writers here read an order, change one thing and write the whole
+ * document back. A customer's refund can land between those two, and the copy
+ * written back knows nothing of it: the cancelled order came back to life, or
+ * the free one forgot it was refunded and was counted as a sale. So the refund
+ * already on the row is carried over whatever is being saved. The document is
+ * bound twice.
+ */
+export const KEEP_REFUND_DOC_SQL = `CASE
+            WHEN json_valid(orders.doc) AND json_extract(orders.doc, '$.guarantee') IS NOT NULL
+            THEN json_set(?, '$.guarantee', json(json_extract(orders.doc, '$.guarantee')),
+              '$.refundedAmount', json_extract(orders.doc, '$.refundedAmount'))
+            ELSE ? END`;
+
+/** Cancelled is final: only another cancelled copy may be written over it. */
+export class OrderAlreadyCancelledError extends Error {
+  constructor() {
+    super("order_already_cancelled");
+    this.name = "OrderAlreadyCancelledError";
+  }
+}
+
 export async function saveOrder(order: Order): Promise<Order> {
   const check = validateOrderIntegrity(order);
   if (!check.ok) {
@@ -2594,8 +2617,10 @@ export async function saveOrder(order: Order): Promise<Order> {
   }
 
   if (await d1Ready()) {
+    const doc = JSON.stringify(order);
+    let changed: number;
     try {
-      await d1Execute(
+      changed = await d1RunChanges(
         `INSERT INTO orders (
           id, code, user_id, doc, status, payment_status, total, created_at, updated_at, cancelled_at,
           idempotency_key, checkout_session_id, payment_reference, source, created_by
@@ -2603,7 +2628,7 @@ export async function saveOrder(order: Order): Promise<Order> {
         ON CONFLICT(id) DO UPDATE SET 
           code = excluded.code, 
           user_id = excluded.user_id,
-          doc = excluded.doc, 
+          doc = ${KEEP_REFUND_DOC_SQL},
           status = excluded.status,
           payment_status = excluded.payment_status,
           total = excluded.total,
@@ -2613,11 +2638,12 @@ export async function saveOrder(order: Order): Promise<Order> {
           checkout_session_id = excluded.checkout_session_id,
           payment_reference = excluded.payment_reference,
           source = excluded.source,
-          created_by = excluded.created_by`,
+          created_by = excluded.created_by
+        WHERE orders.status IS NOT 'cancelled' OR excluded.status = 'cancelled'`,
         order.id,
         order.code,
         order.userId,
-        JSON.stringify(order),
+        doc,
         order.status,
         order.paymentStatus,
         order.total,
@@ -2629,20 +2655,30 @@ export async function saveOrder(order: Order): Promise<Order> {
         order.paymentReference || null,
         order.source || "checkout_web",
         order.createdBy || order.userId,
+        doc,
+        doc,
       );
     } catch {
-      await d1Execute(
+      changed = await d1RunChanges(
         `INSERT INTO orders (id, code, user_id, doc, created_at, updated_at)
          VALUES (?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET code = excluded.code, user_id = excluded.user_id,
-           doc = excluded.doc, updated_at = excluded.updated_at`,
+           doc = ${KEEP_REFUND_DOC_SQL}, updated_at = excluded.updated_at
+         WHERE json_extract(orders.doc, '$.status') IS NOT 'cancelled'
+            OR json_extract(excluded.doc, '$.status') = 'cancelled'`,
         order.id,
         order.code,
         order.userId,
-        JSON.stringify(order),
+        doc,
         order.createdAt,
         order.updatedAt,
+        doc,
+        doc,
       );
+    }
+    if (changed === 0) {
+      console.warn("[saveOrder:already_cancelled]", { orderId: order.id, status: order.status });
+      throw new OrderAlreadyCancelledError();
     }
     return order;
   }
@@ -3566,11 +3602,11 @@ export async function appendMessageOnce(
   // Notification: Chat Message
   if (full.senderRole === "admin") {
     /*
-      The member is told the shop replied — on Telegram, in the browser and by
-      email, as their own switches allow. `member-notify.server.ts` holds the
-      rules (the `messages` category, each channel, the email throttle, never
-      the delivered password); this only hands it the reply. It never throws:
-      the reply is written and shown whatever happens to the notification.
+      The member is told the shop wrote — on Telegram, or in the browser when
+      Telegram does not reach them. `member-notify.server.ts` holds the rules
+      (one channel, not while they are reading, never the delivered password);
+      this only hands it the message. It never throws: the message is written
+      and shown whatever happens to the notification.
     */
     try {
       const thread = await getThread(threadId);
@@ -4008,7 +4044,7 @@ export async function approveRechargeRequest(
     Best-effort and after the credit: a message about money already in the
     wallet must not be able to fail the crediting of it.
   */
-  void notifyRechargeVerdict(existing.userId, "approved", finalAmount);
+  await notifyRechargeVerdict(existing.userId, "approved", finalAmount, requestId);
 
   return {
     ok: true,
@@ -4056,7 +4092,13 @@ export async function rejectRechargeRequest(
   }
 
   /* And the same when it is refused — see the note in the approval above. */
-  void notifyRechargeVerdict(existing.userId, "rejected", Number(existing.amount ?? 0));
+  await notifyRechargeVerdict(
+    existing.userId,
+    "rejected",
+    // A dollar method's amount is in dollars; the notice speaks in dinars or not at all.
+    isDollarRechargeMethod(existing.method) ? 0 : Number(existing.amount ?? 0),
+    requestId,
+  );
 
   return {
     ok: true,
@@ -4067,11 +4109,13 @@ export async function rejectRechargeRequest(
 }
 
 /**
- * What the member is told about their top-up.
+ * What the member is told about their top-up, and by `notifyMember`: on
+ * Telegram or the browser, and by email because it is their money.
  *
- * Never throws and is never awaited by the settling functions: the wallet has
- * already been credited or the request already refused by the time this runs,
- * and neither outcome may be undone by a Telegram failure.
+ * Awaited — it was a bare `void`, which a Worker may drop the moment the
+ * reviewer's answer is sent — and unable to undo anything: the wallet has
+ * already been credited or the request already refused, and what is awaited is
+ * a hand-off to the queue that swallows its own failure.
  *
  * The amount is stated because the credited figure can differ from the one
  * requested — a bonus, or a correction the reviewer made — and a member seeing
@@ -4081,22 +4125,16 @@ async function notifyRechargeVerdict(
   userId: string,
   verdict: "approved" | "rejected",
   amount: number,
+  requestId: string,
 ): Promise<void> {
   try {
-    const chatId = await getUserTelegramChatId(String(userId ?? ""));
-    if (!chatId) return;
-    // The screen files payment under "تحديثات الطلبات — حالة الدفع".
-    if (!(await memberAllowsNotification(String(userId ?? ""), "orders"))) return;
-    const figure = Number.isFinite(amount) ? Math.round(amount).toLocaleString() : "";
-    const text =
-      verdict === "approved"
-        ? `✅ <b>تمت إضافة رصيدك</b>\n\nتمت الموافقة على طلب تعبئة المحفظة${
-            figure ? ` بمبلغ <b>${figure} د.ع</b>` : ""
-          }.\nالرصيد متاح الآن في محفظتك.`
-        : `❌ <b>لم تتم الموافقة على طلب التعبئة</b>\n\n${
-            figure ? `المبلغ: <b>${figure} د.ع</b>\n` : ""
-          }راجع الإيصال وتواصل مع الدعم إذا كنت تعتقد أن هناك خطأ.`;
-    await sendTelegramMessage(chatId, text, { parse_mode: "HTML" });
+    const { notifyMember } = await import("./member-notify.server");
+    await notifyMember({
+      type: verdict === "approved" ? "topup_approved" : "topup_rejected",
+      userId: String(userId ?? ""),
+      requestId,
+      amountIqd: amount,
+    });
   } catch (error) {
     console.warn("[wallet:recharge_verdict_notify_failed]", {
       verdict,

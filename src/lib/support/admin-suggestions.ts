@@ -39,6 +39,14 @@ export interface AdminSuggestionInput {
 type Lang = SupportContext["lang"];
 
 const COPY: Record<string, Record<"ar" | "en", string>> = {
+  payment_review: {
+    ar: "أرسل رقم العملية ووقت الدفع فقط حتى نراجعها. لا ترسل كلمة مرور أو رمز تحقق.",
+    en: "Please share just the transaction reference and payment time so we can check. Keep passwords and verification codes private.",
+  },
+  device_check: {
+    ar: "أي جهاز تستخدم وما اسم اللعبة حتى أتحقق من التوافق؟",
+    en: "Which console and game should I check for compatibility?",
+  },
   ack_checking: {
     ar: "أتحقق من طلبك الآن وأعود إليك خلال دقائق.",
     en: "I'm checking your order now and will get back to you in a few minutes.",
@@ -166,6 +174,9 @@ const BY_INTENT: Partial<Record<SupportIntent, { key: keyof typeof COPY; reason:
   verification_code: [{ key: "send_code", reason: "asked for the verification code" }],
   refund_cancel: [{ key: "refund_policy", reason: "refund or cancellation" }],
   banana_wallet: [{ key: "wallet_topup", reason: "wallet question" }],
+  charged_wrong: [{ key:"payment_review",reason:"possible duplicate debit" }],
+  topup_missing: [{ key:"payment_review",reason:"missing credit" }],
+  compatibility: [{key:"device_check",reason:"check platform compatibility"}],
   thanks: [{ key: "closing", reason: "customer said thanks" }],
 };
 

@@ -7,6 +7,19 @@
 import type { SupportIntent } from "./types";
 
 export const INTENT_PHRASES: Record<SupportIntent, string[]> = {
+  acknowledge: ["got it","understood","تمام"],
+  account_types: ["offline vs online","فرق الاونلاين والاوفلاين"],
+  compatibility: ["compatible with","does it run on","تشتغل على"],
+  recommend: ["recommend a game","شنو تنصحني"],
+  bundles: ["game bundles","باقات الالعاب"],
+  original: ["are games original","الالعاب اصلية"],
+  working_hours: ["opening hours","اوقات الدوام"],
+  delivery_time: ["how long does delivery take","مدة التسليم"],
+  account_rules: ["change account password","تغيير كلمة مرور الحساب"],
+  topup_missing: ["top up missing","ما وصل الرصيد"],
+  wallet_withdraw: ["withdraw balance","سحب الرصيد"],
+  charged_wrong: ["charged twice","خصم مرتين"],
+  preorder: ["preorder","طلب مسبق"],
   greeting: [
     "السلام عليكم",
     "عليكم السلام",

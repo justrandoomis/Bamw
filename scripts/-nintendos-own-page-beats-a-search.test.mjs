@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 /**
  * The widest key this shop actually holds, measured rather than assumed.
  *
@@ -158,7 +159,7 @@ describe("the filler hands both new keys down", () => {
   it("passes the store link and the sheet cover into the pipeline", async () => {
     const { readFileSync } = await import("node:fs");
     const path = await import("node:path");
-    const here = path.dirname(new URL(import.meta.url).pathname);
+    const here = path.dirname(fileURLToPath(import.meta.url));
     const fill = readFileSync(path.resolve(here, "square-card-fill.mjs"), "utf8");
     const pipeline = readFileSync(path.resolve(here, "lib/media-pipeline.mjs"), "utf8");
     expect(fill).toContain("sheetCover: product.coverImage");

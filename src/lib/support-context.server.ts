@@ -1,3 +1,4 @@
+import { readDeliveryRows, readOpenIssues } from "./purchases.server";
 /**
  * Support data-access layer (allow-list).
  *
@@ -9,86 +10,27 @@
 
 import { getStore, listOrdersByUser, getRecentMessages, findUserById } from "./db.server";
 import { emptyMemory } from "./support/types";
-import type {
-  SafeOrder,
-  SafeOrderItem,
-  SafeProduct,
-  SupportContext,
-  SupportMemory,
-} from "./support/types";
+import type { SupportContext, SupportMemory } from "./support/types";
 import { articlesFromAdmin, articlesFromGuides, BUILTIN_ARTICLES } from "./support/kb";
-import type { Order, Product, Thread, User } from "./types";
+import type { Product, Thread, User } from "./types";
 import { isVisibleToPublic } from "./purchasable";
 import { availableMethods } from "../components/wallet/methods";
 import { readDeliveryBase, readDeliveryExceptions } from "./delivery-fee";
 import { resolvePolicy } from "./sitePolicy";
 import type { PolicyData } from "./content";
 
-function toNumber(value: unknown): number {
-  if (typeof value === "number") return value;
-  const parsed = Number.parseFloat(String(value ?? "").replace(/[^0-9.]/g, ""));
-  return Number.isFinite(parsed) ? parsed : 0;
-}
+import { toSafeProduct, toSafeOrder, toSafeBundle } from "./support/facts";
+import { applyDealToProduct, readDealsConfig } from "./deals";
 
-function safeItem(item: Order["items"][number]): SafeOrderItem {
-  // deliveryPasswordEnc is intentionally NOT copied.
-  return {
-    id: item.id,
-    productId: String(item.productId),
-    title: item.title,
-    kind: item.kind,
-    quantity: item.quantity,
-    ...(item.deliveryEmail && item.credsSentAt ? { deliveryEmail: item.deliveryEmail } : {}),
-    ...(item.credsSentAt ? { credsSentAt: item.credsSentAt } : {}),
-    ...(item.shippedAt ? { shippedAt: item.shippedAt } : {}),
-    ...(item.deliveredAt ? { deliveredAt: item.deliveredAt } : {}),
-    ...(item.completedAt ? { completedAt: item.completedAt } : {}),
-  };
-}
-
-function safeOrder(order: Order): SafeOrder {
-  return {
-    id: order.id,
-    code: order.code,
-    status: order.status,
-    paymentStatus: order.paymentStatus,
-    total: order.total,
-    currency: order.currency,
-    needsAddress: order.needsAddress,
-    hasAddress: Boolean(order.address),
-    ...(order.address
-      ? {
-          addressSummary: [order.address.city, order.address.area].filter(Boolean).join(" - "),
-        }
-      : {}),
-    items: order.items.map(safeItem),
-    ...(order.threadId ? { threadId: order.threadId } : {}),
-    createdAt: order.createdAt,
-    updatedAt: order.updatedAt,
-  };
-}
-
-function safeProduct(product: Product): SafeProduct {
-  // Only public catalogue fields — cost/margin fields are never read.
-  return {
-    id: String(product.id),
-    title: String(product.title ?? product.titleEn ?? ""),
-    ...(product.titleEn ? { titleEn: String(product.titleEn) } : {}),
-    price: toNumber(product.price),
-    kind: (product.kind as SafeProduct["kind"]) ?? "account",
-    ...(product.genre ? { genre: String(product.genre) } : {}),
-    ...(product.publisher ? { publisher: String(product.publisher) } : {}),
-    ...(product.size ? { size: String(product.size) } : {}),
-    ...(product.players ? { players: String(product.players) } : {}),
-    ...(product.image ? { image: String(product.image) } : {}),
-    ...(Array.isArray(product.tags) ? { tags: product.tags.map(String) } : {}),
-  };
-}
+type History = Awaited<ReturnType<typeof getRecentMessages>>;
 
 /** Rebuild the conversation memory from the messages already in the thread. */
 export async function memoryFromThread(threadId: string): Promise<SupportMemory> {
   // The memory is rebuilt from the latest assistant turns; 60 rows keep a long chat bounded.
-  const messages = await getRecentMessages(threadId, 60);
+  return memoryFromMessages(await getRecentMessages(threadId, 60));
+}
+
+function memoryFromMessages(messages: History): SupportMemory {
   const memory = emptyMemory();
   for (const message of messages) {
     if (message.senderRole !== "assistant") continue;
@@ -101,6 +43,8 @@ export async function memoryFromThread(threadId: string): Promise<SupportMemory>
       memory.failedAttempts = meta.memory.failedAttempts ?? memory.failedAttempts;
       if (meta.memory.focusOrderCode) memory.focusOrderCode = meta.memory.focusOrderCode;
       if (meta.memory.focusProductId) memory.focusProductId = meta.memory.focusProductId;
+      memory.lastIntent = meta.memory.lastIntent;
+      memory.lastErrorCode = meta.memory.lastErrorCode;
       memory.unknownStreak = meta.memory.unknownStreak ?? 0;
     }
   }
@@ -229,6 +173,7 @@ function supportDelivery(settings: Record<string, unknown>): SupportContext["del
 export async function buildSupportContext(input: {
   user: User;
   thread: Thread;
+  history?: History;
   lang?: SupportContext["lang"];
   pageContext?: {
     path?: string;
@@ -239,12 +184,17 @@ export async function buildSupportContext(input: {
   viewHistory?: { productId: string; title: string }[];
 }): Promise<SupportContext> {
   const { user, thread } = input;
-  const store = await getStore();
-  // Scoped to this user only — never all orders. Resolved through the
-  // orders_user_idx index instead of loading the whole table and filtering.
-  const orders = await listOrdersByUser(user.id);
+  const [store, orders, member, history, trades] = await Promise.all([
+    getStore(),
+    listOrdersByUser(user.id),
+    findUserById(user.id),
+    input.history ?? getRecentMessages(thread.id, 60),
+    safeTrades(user.id),
+  ]);
   const settings = (store.settings ?? {}) as Record<string, unknown>;
-  const profile = (await findUserById(user.id)) ?? user;
+  const profile = member ?? user;
+  const now = new Date();
+  const deals = readDealsConfig(settings);
 
   const activeOrder = thread.orderId
     ? orders.find((order) => order.id === thread.orderId)
@@ -259,23 +209,44 @@ export async function buildSupportContext(input: {
   ];
 
   const clientLang = input.lang || input.pageContext?.lang;
-  const [wallet, trades] = await Promise.all([safeWallet(user.id, profile), safeTrades(user.id)]);
+  const ids = orders.map((order) => order.id);
+  const [wallet, rows, issues] = await Promise.all([
+    safeWallet(user.id, profile),
+    readDeliveryRows(ids),
+    readOpenIssues(ids),
+  ]);
+  const projected = orders.map((order) =>
+    toSafeOrder(order, rows.get(order.id), issues.get(order.id)),
+  );
 
   return {
     lang: clientLang ?? (profile.settings?.language as SupportContext["lang"]) ?? "ar",
     ...(profile.name ? { userName: profile.name } : {}),
-    ...(activeOrder ? { activeOrder: safeOrder(activeOrder) } : {}),
-    orders: orders.map(safeOrder),
+    ...(activeOrder ? { activeOrder: projected.find((order) => order.id === activeOrder.id) } : {}),
+    orders: projected,
     // Exactly what the storefront shows: hidden, draft and deleted products
     // never reach the assistant or the AI model.
-    products: (store.products ?? []).filter(isVisibleToPublic).map(safeProduct),
+    products: (store.products ?? [])
+      .filter(isVisibleToPublic)
+      .map((product) =>
+        toSafeProduct(
+          applyDealToProduct(
+            product as unknown as Record<string, unknown>,
+            deals,
+            now.getTime(),
+          ) as unknown as Product,
+          now,
+        ),
+      ),
+    bundles: (store.bundles ?? []).filter((b) => b && b.isActive !== false).map(toSafeBundle),
+    now: now.toISOString(),
     articles,
     policies: supportPolicies(settings, store.content?.policy),
     topUpMethods: availableMethods(settings).map((method) => method.key),
     delivery: supportDelivery(settings),
     ...(wallet ? { wallet } : {}),
     ...(trades?.length ? { trades } : {}),
-    memory: await memoryFromThread(thread.id),
+    memory: memoryFromMessages(history),
     ...(input.pageContext ? { pageContext: input.pageContext } : {}),
     ...(input.viewHistory?.length ? { viewHistory: input.viewHistory.slice(0, 10) } : {}),
   };

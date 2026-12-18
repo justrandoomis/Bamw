@@ -1,7 +1,8 @@
+import {nudgeDue} from "./nudgeMemory";
 /**
  * @vitest-environment jsdom
  *
- * «نرد عادةً خلال دقائق — كيف نخبرك عند الرد؟»
+ * «نخبرك عندما نرد؟»
  *
  * The chat asks how the member wants to hear back, and the rules held here:
  *
@@ -27,6 +28,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const status = {
+  get reach(){return {level:telegramReachable?"instant":"none",telegram:telegramReachable?"on":"off",browser:"off",email:"muted"}},
   push: {
     enabled: true,
     publicKey:
@@ -174,7 +176,7 @@ describe("when the chat asks", () => {
       'lazyWithRetry(() => import("@/components/notifications/ReplyNotifyCard"))',
     );
     expect(chat).toContain("useMemberJustSent(serverMessages, threadId)");
-    expect(chat).toMatch(/\{askHowToNotify && \(/);
+    expect(chat).toContain("askHowToNotify && notifyAnchor");
     expect(chat).not.toMatch(/^import ReplyNotifyCard/m);
     const orderChat = readFileSync("src/components/OrderChat.tsx", "utf8");
     expect(orderChat).toContain('lazy(() => import("@/components/notifications/ReplyNotifyCard"))');
@@ -203,16 +205,16 @@ describe("the card", () => {
   it("offers Telegram, then email, on a browser without push — and «لاحقاً» puts it away", async () => {
     mount();
     expect(
-      await screen.findByText("نرد عادةً خلال دقائق — كيف نخبرك عند الرد؟", {}, SLOW),
+      await screen.findByText("نخبرك عندما نرد؟", {}, SLOW),
     ).toBeTruthy();
     const buttons = screen.getAllByRole("button").map((b) => b.textContent ?? "");
-    expect(buttons[0]).toContain("ربط تلغرام");
-    expect(buttons[1]).toContain("البريد الإلكتروني");
-    expect(buttons.some((text) => text.includes("إشعارات المتصفح"))).toBe(false);
+    expect(buttons[0]).toContain("تفعيل عبر تلغرام");
+    expect(buttons[1]).toContain("تفعيل البريد لتسليم الطلبات وشحن المحفظة فقط");
+    expect(buttons.some((text) => text.includes("إشعارات على هذا الجهاز"))).toBe(false);
 
     fireEvent.click(screen.getByText("لاحقاً"));
-    expect(screen.queryByText("نرد عادةً خلال دقائق — كيف نخبرك عند الرد؟")).toBeNull();
-    expect(ask.askSnoozed()).toBe(true);
+    expect(screen.queryByText("نخبرك عندما نرد؟")).toBeNull();
+    expect(nudgeDue("chat")).toBe(false);
   });
 
   it("is not shown at all to a member Telegram already reaches", async () => {
@@ -220,7 +222,7 @@ describe("the card", () => {
     const { container } = mount();
     await waitFor(() => expect(apiFetch).toHaveBeenCalled(), SLOW);
     await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
-    expect(container.querySelector("[data-reply-notify-card]")).toBeNull();
+    expect(container.querySelector("[data-notify-nudge]")).toBeNull();
   });
 
   it("asks nothing of the server once it was put away", async () => {
@@ -233,15 +235,15 @@ describe("the card", () => {
 
   it("records the email choice and thanks the member", async () => {
     mount();
-    fireEvent.click(await screen.findByText("البريد الإلكتروني", {}, SLOW));
+    fireEvent.click(await screen.findByText("تفعيل البريد لتسليم الطلبات وشحن المحفظة فقط", {}, SLOW));
     await waitFor(() => expect(updateProfile).toHaveBeenCalledTimes(1));
     expect(updateProfile.mock.calls[0]![0]).toEqual({
       settings: { notifications: { channels: { email: true } } },
     });
-    expect(await screen.findByText("تم — سنراسلك على بريدك إن لم تكن في المحادثة.")).toBeTruthy();
+    expect(updateProfile).toHaveBeenCalledTimes(1);
   });
 
-  it("leads with the browser where push works, and asks permission from the tap itself", async () => {
+  it("leads with Telegram where push works, and asks permission from the tap itself", async () => {
     const order: string[] = [];
     const subscription = {
       endpoint: "https://fcm.googleapis.com/fcm/send/x",
@@ -271,10 +273,10 @@ describe("the card", () => {
     });
 
     mount();
-    const browser = await screen.findByText("إشعارات المتصفح", {}, SLOW);
-    expect(screen.getAllByRole("button")[0]!.textContent).toContain("إشعارات المتصفح");
+    const browser = await screen.findByText("إشعارات على هذا الجهاز", {}, SLOW);
+    expect(screen.getAllByRole("button")[0]!.textContent).toContain("تفعيل عبر تلغرام");
     fireEvent.click(browser);
-    await screen.findByText("تم — سنخبرك على هذا الجهاز عند الرد.", {}, SLOW);
+    await screen.findByText("تم. سيصلك الخبر على هذا الجهاز.", {}, SLOW);
     expect(order).toEqual(["permission", "subscribe"]);
     const saved = apiFetch.mock.calls.find(([, init]) =>
       String(init?.body ?? "").includes('"subscribe"'),

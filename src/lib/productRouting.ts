@@ -1,55 +1,69 @@
 import { slugifyDevice } from "./devicePerformance";
 import { normalizeName, slugifyTitle } from "./gameData/identity";
 
-/**
- * Finds a product in the list by matching either its ID or any slug variation.
- */
+// Store revisions and React Query publish a new array on catalogue changes.
+// Index only as far as a lookup needs. A one-off ID hit never builds title slugs.
+// Weak keys release each snapshot with the store that owned it.
+type ProductRow = Record<string, any>;
+function lazyLookup(products: ProductRow[], key: (row: ProductRow) => string) {
+  const first = new Map<string, ProductRow>();
+  let cursor = 0;
+  return (wanted: string) => {
+    if (!wanted) return undefined;
+    const hit = first.get(wanted);
+    if (hit) return hit;
+    while (cursor < products.length) {
+      const row = products[cursor++]!;
+      const value = key(row);
+      if (value && !first.has(value)) first.set(value, row);
+      if (value === wanted) return row;
+    }
+    return undefined;
+  };
+}
+
+function makeLookups(products: ProductRow[]) {
+  const title = (p: ProductRow) => p.titleEn || p.english_name || p.title || "";
+  return {
+    size: products.length,
+    id: lazyLookup(products, (p) => String(p.id).toLowerCase()),
+    slug: lazyLookup(products, (p) => String(p.slug || "").toLowerCase()),
+    device: lazyLookup(products, (p) =>
+      slugifyDevice(p.slug || p.title || p.shortName || p.titleEn || ""),
+    ),
+    title: lazyLookup(products, (p) => slugifyTitle(title(p))),
+    normalized: lazyLookup(products, (p) => normalizeName(title(p))),
+  };
+}
+
+const snapshots = new WeakMap<ProductRow[], ReturnType<typeof makeLookups>>();
+
 export function findProductByIdOrSlug(
   products: any[] | undefined,
   idOrSlug: string | undefined,
 ): any | undefined {
-  if (!products || !idOrSlug) return undefined;
-  const raw = String(idOrSlug).trim();
-  const decoded = decodeURIComponent(raw).trim().toLowerCase();
-
-  // 1. Exact ID match
-  const byId = products.find((p) => String(p.id) === raw || String(p.id).toLowerCase() === decoded);
-  if (byId) return byId;
-
-  // 2. Direct slug field match
-  const bySlug = products.find((p) => p.slug && String(p.slug).toLowerCase() === decoded);
-  if (bySlug) return bySlug;
-
-  // 3. Device slug match (for hardware/accessories)
-  const targetDeviceSlug = slugifyDevice(decoded);
-  if (targetDeviceSlug) {
-    const byDeviceSlug = products.find((p) => {
-      const pSlug = slugifyDevice(p.slug || p.title || p.shortName || p.titleEn || "");
-      return pSlug && pSlug === targetDeviceSlug;
-    });
-    if (byDeviceSlug) return byDeviceSlug;
+  if (!products?.length || !idOrSlug) return undefined;
+  const raw = String(idOrSlug).trim().toLowerCase();
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw).trim().toLowerCase();
+  } catch {
+    // A literal percent sign in a title is valid input.
   }
-
-  // 4. Title slug match (for games)
-  const targetTitleSlug = slugifyTitle(decoded);
-  if (targetTitleSlug) {
-    const byTitleSlug = products.find((p) => {
-      const pTitle = slugifyTitle(p.titleEn || p.english_name || p.title || "");
-      return pTitle && pTitle === targetTitleSlug;
-    });
-    if (byTitleSlug) return byTitleSlug;
+  if (!decoded) return undefined;
+  let index = snapshots.get(products);
+  if (!index || index.size !== products.length) {
+    index = makeLookups(products);
+    snapshots.set(products, index);
   }
-
-  // 5. Normalized name match
-  const targetNorm = normalizeName(decoded);
-  if (targetNorm) {
-    const byNorm = products.find((p) => {
-      return normalizeName(p.titleEn || p.english_name || p.title || "") === targetNorm;
-    });
-    if (byNorm) return byNorm;
-  }
-
-  return undefined;
+  return (
+    index.id(decoded) ??
+    (raw !== decoded ? index.id(raw) : undefined) ??
+    index.slug(decoded) ??
+    index.device(slugifyDevice(decoded)) ??
+    index.title(slugifyTitle(decoded)) ??
+    index.normalized(normalizeName(decoded))
+  );
 }
 
 /**

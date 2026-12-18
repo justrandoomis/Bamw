@@ -1,3 +1,4 @@
+import { TutorialContent } from "./TutorialContent";
 import { useState } from "react";
 import {
   AlertCircle,
@@ -324,7 +325,7 @@ export function AccountCard({
         />
       ) : null}
 
-      {card.type === "instructions" && card.text ? (
+      {card.tutorial ? <TutorialContent tutorial={card.tutorial}/> : card.type === "instructions" && card.text ? (
         <p className="whitespace-pre-wrap text-[13px] leading-relaxed">{card.text}</p>
       ) : null}
 
@@ -425,7 +426,7 @@ export function AccountCard({
         </div>
       ) : null}
 
-      {card.type === "instructions" && card.images.length > 0 ? (
+      {!card.tutorial && card.type === "instructions" && card.images.length > 0 ? (
         <div className="grid grid-cols-2 gap-2">
           {card.images.map((src) => (
             <a key={src} href={src} target="_blank" rel="noreferrer" className="block">
@@ -433,7 +434,7 @@ export function AccountCard({
                 src={src}
                 alt={card.title ?? heading}
                 loading="lazy"
-                className="h-24 w-full rounded-xl object-cover border border-border/60"
+                className="max-h-[65vh] w-full rounded-xl object-contain border border-border/60"
               />
             </a>
           ))}

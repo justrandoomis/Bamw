@@ -7,7 +7,7 @@
  * assistant's «افتح طلباتي (/orders)», a bookmark, the back button) lands on
  * the tab it means.
  */
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Gamepad2, Package } from "lucide-react";
 
@@ -30,6 +30,7 @@ const TAB_PATH: Record<PurchasesTab, "/library" | "/orders"> = {
 export default function PurchasesView({ tab }: { tab: PurchasesTab }) {
   const navigate = useNavigate();
   const { user, isLoading: isAuthLoading } = useAuth();
+  const queryClient = useQueryClient();
 
   const ordersQuery = useQuery({
     queryKey: ["orders"],
@@ -109,6 +110,14 @@ export default function PurchasesView({ tab }: { tab: PurchasesTab }) {
         <OrderList
           orders={ordersQuery.data?.orders ?? []}
           isLoading={ordersQuery.isLoading || isAuthLoading}
+          guarantees={ordersQuery.data?.guarantees}
+          onGuaranteeChanged={() => {
+            void ordersQuery.refetch();
+            /* The refund is in the wallet: the balance in the header follows. */
+            for (const name of ["me", "wallet", "banana-balance"]) {
+              void queryClient.invalidateQueries({ queryKey: [name] });
+            }
+          }}
         />
       )}
     </div>

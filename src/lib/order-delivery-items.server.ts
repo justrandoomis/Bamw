@@ -592,6 +592,27 @@ async function rowToAdminItem(row: DeliveryRow): Promise<AdminDeliveryItem> {
   };
 }
 
+async function supplierNamesFor(canonicalItems: CanonicalOrderItemRow[]) {
+  const productIds = [
+    ...new Set(canonicalItems.map((item) => item.product_id).filter(Boolean)),
+  ].slice(0, MAX_SUPPLIER_NAME_LOOKUPS);
+  const supplierNames = new Map<string, string>();
+  if (productIds.length) {
+    const placeholders = productIds.map(() => "?").join(", ");
+    const metaRows = await d1All<Record<string, unknown>>(
+      `SELECT product_id, supplier_name_zh_cn FROM product_admin_metadata
+        WHERE product_id IN (${placeholders})`,
+      ...productIds,
+    ).catch(() => []);
+    for (const row of metaRows) {
+      const name = String(row["supplier_name_zh_cn"] ?? "").trim();
+      if (name) supplierNames.set(String(row["product_id"]), name);
+    }
+  }
+
+  return supplierNames;
+}
+
 export async function getDeliveryOrderState(
   orderOrId: Order | string,
 ): Promise<DeliveryOrderState> {
@@ -615,23 +636,7 @@ export async function getDeliveryOrderState(
     trip, and read from the admin table rather than the catalogue so there is
     no path by which it could reach a customer.
   */
-  const productIds = [
-    ...new Set(canonicalItems.map((item) => item.product_id).filter(Boolean)),
-  ].slice(0, MAX_SUPPLIER_NAME_LOOKUPS);
-  const supplierNames = new Map<string, string>();
-  if (productIds.length) {
-    const placeholders = productIds.map(() => "?").join(", ");
-    const metaRows = await d1All<Record<string, unknown>>(
-      `SELECT product_id, supplier_name_zh_cn FROM product_admin_metadata
-        WHERE product_id IN (${placeholders})`,
-      ...productIds,
-    ).catch(() => []);
-    for (const row of metaRows) {
-      const name = String(row["supplier_name_zh_cn"] ?? "").trim();
-      if (name) supplierNames.set(String(row["product_id"]), name);
-    }
-  }
-
+  const supplierNames = await supplierNamesFor(canonicalItems);
   for (const item of canonicalItems) {
     if (!validCanonicalTitle(item.product_title)) {
       console.error("[delivery:canonical_order_item_title_missing]", {
@@ -705,17 +710,18 @@ export async function saveQuickPaste(orderId: string, rawText: string): Promise<
      FROM order_items WHERE order_id = ? ORDER BY created_at ASC, id ASC`,
     order.id,
   );
+  const [supplierNames, rows] = await Promise.all([supplierNamesFor(canonicalItems), deliveryRows(order.id)]);
   const targets: OrderItemMatchTarget[] = canonicalItems
     .filter((item) => isDigitalOrderKind(item.kind))
     .map((item) => ({
       id: item.id,
       title: item.product_title,
+      supplierName: supplierNames.get(item.product_id) ?? "",
       quantity: Number(item.quantity || 1),
       kind: item.kind,
       selectionLabel: selectionSummary(readOrderItemSelection(item.metadata_json)),
     }));
   const matches = matchAccountsToOrder(parsed.accounts, targets);
-  const rows = await deliveryRows(order.id);
   const used = new Set<string>();
   let mapped = 0;
   let needsMapping = 0;

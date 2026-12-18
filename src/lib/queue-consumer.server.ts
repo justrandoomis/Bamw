@@ -19,7 +19,6 @@ import {
   notifyAdminNewOrder,
   notifyAdminUsedListing,
   notifyAdminWalletTopUp,
-  notifyUserAdminMessage,
   notifyUserOrderStatus,
 } from "./telegram-notifications.server";
 import { sendTelegramMessage } from "./telegram.server";
@@ -160,25 +159,32 @@ async function dispatch(type: string, payload: any, queueName: string): Promise<
       await mustDeliver("the used-listing notification", notifyAdminUsedListing(payload));
       return;
 
-    case "telegram_user_admin_message":
-      if (!payload?.userId || !payload?.threadId || !payload?.messageText) {
-        throw new Error("Missing user message fields");
-      }
-      await notifyUserAdminMessage(payload);
-      return;
-
     case "telegram_user_order_status":
       if (!payload?.userId || !payload?.order) throw new Error("Missing order status fields");
       await notifyUserOrderStatus(payload);
       return;
 
+    case "member_event": {
+      // One part of one event for a customer. It throws only when a retry could succeed.
+      const { deliverMemberEvent } = await import("./member-notify.server");
+      await deliverMemberEvent(payload);
+      return;
+    }
+
     case "member_reply": {
       /*
-        One channel of a support reply — Telegram, browser or email — from
-        `member-notify.server.ts`. It throws only when a retry could succeed.
+        The envelope support replies used before `member_event`: three per
+        reply, one a channel. Only messages already on the queue at a deploy
+        still have this shape; one of the three carries the reply and the
+        other two — the email among them — are dropped.
       */
-      const { deliverMemberReply } = await import("./member-notify.server");
-      await deliverMemberReply(payload);
+      if (payload?.channel !== "telegram" || !payload?.threadId) return;
+      const { deliverMemberEvent } = await import("./member-notify.server");
+      await deliverMemberEvent({
+        part: "instant",
+        idem: String(payload.messageId ?? ""),
+        event: { ...payload, type: "chat_reply" },
+      });
       return;
     }
 

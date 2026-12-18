@@ -35,8 +35,7 @@ export const Route = createFileRoute("/api/product")({
             return json({ error: "missing_product_identifier" }, { status: 400 });
           }
 
-          const viewer = await getSessionUser(request);
-          const store = await getStore();
+          const [viewer, store] = await Promise.all([getSessionUser(request), getStore()]);
           const products = store.products || [];
 
           const match = findProductByIdOrSlug(products, lookup);
@@ -72,6 +71,7 @@ export const Route = createFileRoute("/api/product")({
           const headers = {
             "content-type": "application/json; charset=utf-8",
             etag,
+            vary: "Cookie",
             "cache-control": viewer?.isAdmin
               ? "private, no-store"
               : deals.enabled

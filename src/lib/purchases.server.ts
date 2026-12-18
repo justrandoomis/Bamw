@@ -93,7 +93,7 @@ async function readOrderPage(
 }
 
 /** The delivery slots of the orders on this page. Missing table → none. */
-async function readDeliveryRows(orderIds: string[]): Promise<Map<string, DeliveryRowLite[]>> {
+export async function readDeliveryRows(orderIds: string[]): Promise<Map<string, DeliveryRowLite[]>> {
   const byOrder = new Map<string, DeliveryRowLite[]>();
   const ids = orderIds.slice(0, MAX_PURCHASE_PAGE);
   if (ids.length === 0) return byOrder;
@@ -121,7 +121,7 @@ async function readDeliveryRows(orderIds: string[]): Promise<Map<string, Deliver
 }
 
 /** The problems the member reported on this page's orders that are still open. */
-async function readOpenIssues(orderIds: string[]): Promise<Map<string, OpenIssueLite[]>> {
+export async function readOpenIssues(orderIds: string[]): Promise<Map<string, OpenIssueLite[]>> {
   const byOrder = new Map<string, OpenIssueLite[]>();
   const issueIds = orderIds.slice(0, MAX_PURCHASE_PAGE);
   if (issueIds.length === 0) return byOrder;

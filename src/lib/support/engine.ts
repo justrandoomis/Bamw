@@ -1,3 +1,6 @@
+import { recommend } from "./find";
+import { orderStage, stageText } from "./order-stage";
+import { readLanguage, pick } from "./language";
 /**
  * Multilingual Support Engine & Reply Generation.
  *
@@ -11,13 +14,12 @@ import { detect, findProducts, type Detection } from "./intent";
 import { BUILTIN_ARTICLES } from "./kb";
 import { INTENT_PHRASES, PROBLEM_HINTS, TOPUP_HINTS } from "./lexicon";
 import { detectSensitive, looksLikeSecret, sensitiveReply } from "./sensitive";
-import { detectLang, matchAny, norm, surfaces } from "./normalize";
+import { matchAny, norm, surfaces } from "./normalize";
 import { cashOnDeliveryAllowed, PAYMENT_METHODS } from "../payment-method";
 import { TOPUP_METHODS, type TopUpMethodInfo } from "../../components/wallet/methods";
 import {
   emptyMemory,
   type KbArticle,
-  type SafeOrder,
   type SafeProduct,
   type SupportCard,
   type SupportContext,
@@ -188,92 +190,35 @@ function productCard(product: SafeProduct, symbol: string, lang: SupportLang): S
   };
 }
 
-function orderLines(order: SafeOrder, symbol: string, lang: SupportLang): string {
-  const items = order.items.map((item) => `${item.title} ×${item.quantity}`).join(", ");
-  const paymentMap = PAYMENT_I18N[lang] || PAYMENT_I18N.ar;
-  const statusStr = orderStatusLabel(order.status, order.paymentStatus, lang);
-  const paymentStr = paymentMap[order.paymentStatus] ?? order.paymentStatus;
-
-  if (lang === "en") {
-    const lines = [
-      `Order ${order.code}: ${statusStr} · Payment: ${paymentStr}`,
-      `Items: ${items}`,
-      `Total: ${money(order.total, order.currency || symbol)}`,
-    ];
-    if (order.needsAddress) {
-      lines.push(
-        order.hasAddress
-          ? `Delivery Address: ${order.addressSummary || "Registered"} - Shipping in progress.`
-          : "Delivery address needed — please reply with your city, area, and phone number.",
-      );
-    } else {
-      const delivered = order.items.filter((item) => item.credsSentAt);
-      lines.push(
-        delivered.length
-          ? `Credentials for ${delivered.length} of ${order.items.length} items delivered in this chat.`
-          : "Instant digital delivery will appear directly in this chat upon payment verification.",
-      );
-    }
-    return lines.join("\n");
-  }
-
-  if (lang === "ku") {
-    const lines = [
-      `Siparîş ${order.code}: ${statusStr} · Dravdan: ${paymentStr}`,
-      `Berhem: ${items}`,
-      `Tevahî: ${money(order.total, order.currency || symbol)}`,
-    ];
-    if (order.needsAddress) {
-      lines.push(
-        order.hasAddress
-          ? `Navnîşana radestkirinê: ${order.addressSummary || "Qeydkirî"} - Tê şandin.`
-          : "Pêdivî bi navnîşanê heye — ji kerema xwe parêzgeh û jimara telefonê bişîne.",
-      );
-    } else {
-      lines.push("Radestkirina dîjîtal piştî pejirandina dravdanê di vê axaftinê de tê şandin.");
-    }
-    return lines.join("\n");
-  }
-
-  if (lang === "tr") {
-    const lines = [
-      `Sipariş ${order.code}: ${statusStr} · Ödeme: ${paymentStr}`,
-      `Ürünler: ${items}`,
-      `Toplam: ${money(order.total, order.currency || symbol)}`,
-    ];
-    if (order.needsAddress) {
-      lines.push(
-        order.hasAddress
-          ? `Teslimat Adresi: ${order.addressSummary || "Kayıtlı"} - Kargo hazırlanıyor.`
-          : "Teslimat adresi gerekli — lütfen il, ilçe ve telefon bilginizi yazın.",
-      );
-    } else {
-      lines.push("Dijital ürün bilgileri ödeme onayından sonra anında bu sohbette teslim edilir.");
-    }
-    return lines.join("\n");
-  }
-
-  // Arabic default
-  const lines = [
-    `طلبك ${order.code}: ${statusStr} · الدفع: ${paymentStr}`,
-    `المنتجات: ${items}`,
-    `الإجمالي: ${money(order.total, order.currency || symbol)}`,
-  ];
-  if (order.needsAddress) {
-    lines.push(
-      order.hasAddress
-        ? `عنوان التوصيل مسجّل${order.addressSummary ? `: ${order.addressSummary}` : ""} ويجري تجهيز الشحن.`
-        : "ينقصنا عنوان التوصيل — أرسله هنا (المحافظة، المنطقة، أقرب نقطة دالة، رقم الهاتف).",
-    );
-  } else {
-    const delivered = order.items.filter((item) => item.credsSentAt);
-    lines.push(
-      delivered.length
-        ? `تم تسليم بيانات ${delivered.length} من ${order.items.length} داخل هذه المحادثة.`
-        : "التسليم رقمي داخل محادثة الطلب مباشرة بعد تأكيد الدفع.",
-    );
-  }
-  return lines.join("\n");
+function catalogueLine(p: SafeProduct, lang: SupportLang, symbol: string) {
+  const name = (lang === "ar" ? p.title : p.titleEn) || p.title;
+  const state =
+    p.availability === "coming"
+      ? pick(lang, {
+          ar: "قريباً — راجع صفحة اللعبة لخيارات إشعار الإصدار",
+          en: "Coming soon",
+          ku: "بەم زووانە",
+          tr: "Yakında",
+        }) + (p.releaseDate ? " " + p.releaseDate : "")
+      : p.availability === "sold_out"
+        ? pick(lang, { ar: "نفد المخزون", en: "Sold out", ku: "نەماوە", tr: "Tükendi" })
+        : p.availability === "available"
+          ? pick(lang, { ar: "متوفر", en: "In stock", ku: "بەردەستە", tr: "Stokta" })
+          : "";
+  const prices = p.options?.length
+    ? p.options.map((o) => {
+        const label =
+          o.tier === "offline"
+            ? pick(lang, { ar: "أوفلاين", en: "Offline", ku: "ئۆفلاین", tr: "Çevrimdışı" })
+            : o.tier === "online"
+              ? pick(lang, { ar: "أونلاين", en: "Online", ku: "ئۆنلاین", tr: "Çevrimiçi" })
+              : o.name;
+        return [label, o.extras ? "+" : "", money(o.price, symbol)].filter(Boolean).join(" ");
+      })
+    : p.price > 0
+      ? [money(p.price, symbol)]
+      : [];
+  return [name, state, ...prices].filter(Boolean).join(" · ");
 }
 
 /* ------------------------------------------------------------ shop facts */
@@ -477,7 +422,7 @@ export function supportAnswer(
     articles: context.articles?.length ? context.articles : BUILTIN_ARTICLES,
   };
   const symbol = ctx.currencySymbol || "د.ع";
-  const lang: SupportLang = detectLang(input, ctx.lang ?? "ar");
+  const { lang, text: interpreted } = readLanguage(input, ctx.lang ?? "ar");
 
   // Decline before interpreting: asked for another customer's data the intent
   // detector would otherwise answer about the asker's own account, which reads
@@ -501,6 +446,7 @@ export function supportAnswer(
     };
   }
 
+  input = interpreted;
   const base = detect(input, ctx);
 
   const hintedProduct = hint?.productId
@@ -529,6 +475,7 @@ export function supportAnswer(
 
   const memory: SupportMemory = {
     ...ctx.memory,
+    lastIntent: detection.intent,
     ...(detection.order ? { focusOrderCode: detection.order.code } : {}),
     ...(detection.products[0] ? { focusProductId: detection.products[0].id } : {}),
   };
@@ -583,6 +530,16 @@ export function supportAnswer(
   */
   if (
     hint?.generatedResponse &&
+    ![
+      "charged_wrong",
+      "topup_missing",
+      "refund_cancel",
+      "order_status",
+      "order_where",
+      "verification_code",
+    ].includes(base.intent) &&
+    !/انخصم.*مرتين|خصم.*مكرر|charged twice|double charged/i.test(input) &&
+    !base.unknownOrderCode &&
     !looksLikeSecret(input) &&
     generatedReplyIsSafe(hint.generatedResponse, ctx)
   ) {
@@ -611,14 +568,12 @@ export function supportAnswer(
   }
 
   // 2. Deterministic Multilingual Fallback Engine
-  const escalateNote =
-    lang === "en"
-      ? "I will transfer you to the live support team now — please tap 'Talk to Support' to continue with an agent in this chat."
-      : lang === "ku"
-        ? "Ez ê te derbasî tîma piştgiriyê bikim — ji kerema xwe bitikîne 'Bi piştgiriyê re biaxive' da ku bi rêvebirekî re berdewam bikî."
-        : lang === "tr"
-          ? "Sizi şimdi canlı destek ekibimize aktarıyorum — bu sohbette yetkiliyle görüşmek için lütfen 'Destekle Görüş' butonuna tıklayın."
-          : "سأحوّلك إلى فريق الدعم والإدارة الآن — اضغط «تحدث مع الدعم» وسيصلك الرد في نفس المحادثة.";
+  const escalateNote = pick(lang, {
+    ar: "هذا الموضوع يحتاج متابعة من فريق الدعم. إذا الفريق متاح راح يتابع وياك هنا.",
+    en: "This needs a support team review. If the team is available, they’ll join this chat.",
+    ku: "ئەمە پێویستی بە پشکنینی تیمی پشتگیری هەیە. ئەگەر بەردەست بن لێرە وەڵامت دەدەنەوە.",
+    tr: "Destek ekibinin incelemesi gerekiyor. Müsaitlerse bu sohbete katılacaklar.",
+  });
 
   const escalate = (reason: string, note = escalateNote) =>
     build(note, {
@@ -645,7 +600,141 @@ export function supportAnswer(
     });
   }
 
+  if (/انخصم.*مرتين|خصم.*مكرر|charged twice|double charged/i.test(input))
+    return escalate("duplicate_debit");
+  if (
+    /(رصيد|محفظ|top.?up)/i.test(input) &&
+    /(ما وصل|ما انضاف|ما نزل|missing|not received)/i.test(input)
+  ) {
+    const pending = ctx.wallet?.pendingTopUps ?? [];
+    if (!pending.length)
+      return escalate(
+        "missing_credit",
+        say(
+          "ما ظهر عندي طلب شحن قيد المراجعة. راجع الوصل في صفحة المحفظة (/wallet) وخلي رقم العملية جاهز لفريق الدعم.",
+          "I can’t see a pending top-up. Check the receipt in /wallet and keep the transaction reference for support.",
+        ),
+      );
+    const amounts = pending.map((p) => money(p.amount, symbol)).join(", ");
+    return build(
+      say(
+        "طلبات الشحن قيد المراجعة — " + amounts + ". ما تحتاج تحوّل مرة ثانية.",
+        "Top-ups under review — " + amounts + ". Please don’t pay again.",
+      ),
+      { reason: "pending_credit" },
+    );
+  }
+  if (
+    !detection.unknownOrderCode &&
+    detection.intent !== "human_agent" &&
+    ctx.orders.length &&
+    /^(وين[؟? ]*|داواکاری|رسلت الصورة|دفعت من زمان)|يطلب (كود|رمز)/.test(input)
+  )
+    detection.intent = "order_status";
+  if (
+    detection.products.length &&
+    /^(بيش|سعر|والاونلاين|نرخی)/.test(input) &&
+    ["product_search", "greeting", "game_not_opening"].includes(detection.intent)
+  )
+    detection.intent = "price_question";
+  if (/باقات|bundles/i.test(input) && ctx.bundles?.length && detection.intent === "product_search")
+    detection.products = ctx.bundles.slice(0, 3);
+  if (detection.intent === "preorder" && detection.products[0]?.availability === "coming")
+    detection.intent = "product_search";
+  if (lang === "ku") {
+    if (/کەسێک|کارمەند/.test(input)) return escalate("human_requested");
+    if (/پارە.*بدەم/.test(input))
+      return build(
+        "لە پەڕەی جزدانەکەت (/wallet) ڕێگای پارەدان هەڵبژێرە، پاشان داواکارییەکەت تەواو بکە.",
+        { reason: "payment" },
+      );
+    if (/^سڵاو.{0,8}$/.test(input))
+      return build("سڵاو، بەخێربێیت! چۆن یارمەتیت بدەم؟", { reason: "greeting" });
+  }
+  if (/نصاب|حرام عليكم/.test(input) && detection.intent === "human_agent")
+    return escalate("complaint", "نعتذر عن الإزعاج. " + escalateNote);
+  if (
+    /كم يستغرق|خلال يوم|24 ساعة|how long.*digital/i.test(input) &&
+    /رقمي|لعبة|تسليم|digital/i.test(input)
+  )
+    return build(
+      say(
+        "للطلبات المشمولة بالضمان، المهلة 24 ساعة من الدفع. راجع العدّاد في صفحة الطلب (/orders). إذا انتهت المهلة قبل التسليم تقدر تختار الإلغاء أو متابعة الطلب مجاناً واسترجاع المبلغ للمحفظة.",
+        "Covered orders have 24 hours from payment. Check /orders for the timer and available refund options.",
+      ),
+      { reason: "guarantee_terms" },
+    );
+  if (
+    detection.intent === "game_not_opening" &&
+    /اوفلاين|أوفلاين/.test(input) &&
+    /اونلاين|أونلاين/.test(input)
+  )
+    return build(
+      "الأوفلاين للعب بدون اتصال بالإنترنت. حتى تلعب أونلاين ويا غيرك تحتاج خيار الأونلاين على حسابك، وتأكد من متطلبات الاشتراك للعبة.",
+      { reason: "account_options" },
+    );
+  if (detection.intent === "product_search" && /احذف.*(يوزر|حساب)/.test(input))
+    return build(
+      "لا تحذف اليوزر قبل ما تتأكد من فريق الدعم بمحادثة الطلب، حتى ما تفقد الوصول للعبة.",
+      { reason: "preserve_access" },
+    );
+  if (detection.intent === "product_search" && /توصيل|رسوم الشحن/.test(input))
+    detection.intent = "delivery_info";
+  if (detection.intent === "product_search" && /اريد لعبة|recommend|اقترح/i.test(input)) {
+    const picks = recommend(input, ctx.products);
+    if (picks.genre && picks.products.length) detection.products = picks.products;
+  }
+  if (detection.intent === "product_search" && /does it work on|compatible with/i.test(input))
+    detection.intent = "compatibility";
+  if (memory.failedAttempts > 0 && /نفس الشي|بعده ما|still (doesn.t|not)/i.test(input))
+    return escalate("repeated_failure");
   switch (detection.intent) {
+    case "working_hours":
+      if (ctx.team?.hours)
+        return build(say("أوقات عمل الدعم — ", "Support hours — ") + ctx.team.hours, {
+          reason: "staff_hours",
+        });
+      return build(
+        say(
+          "شوف حالة فريق الدعم أعلى المحادثة لمعرفة أوقات الدوام.",
+          "Check the support status in the chat header for the current hours.",
+        ),
+        { reason: "staff_status" },
+      );
+
+    case "charged_wrong":
+    case "topup_missing":
+      return escalate("payment_review");
+    case "compatibility":
+      if (
+        detection.products[0]?.platform === "Switch 2" &&
+        /(?:سويتش|switch) *(?:1|١)/i.test(input)
+      )
+        return build(
+          say("لا، النسخة المعروضة مخصصة لسويتش 2.", "This listing is for Switch 2 only."),
+          { reason: "console_mismatch" },
+        );
+      if (detection.products[0]?.platform && /(?:سويتش|switch) *(?:2|٢)/i.test(input)) {
+        const platform = detection.products[0].platform;
+        return build(
+          say(
+            "المنصة المسجلة هي " +
+              platform +
+              ". حتى تتأكد إذا تشتغل على سويتش 2، راجع توافق هذه النسخة قبل الشراء.",
+            "The listed platform is " +
+              platform +
+              ". Check this edition’s Switch 2 compatibility before buying.",
+          ),
+          { reason: "listed_platform" },
+        );
+      }
+
+      return build(
+        lang === "en"
+          ? "Which game and console model are you asking about?"
+          : "ما اسم اللعبة وما طراز جهازك حتى نتحقق من التوافق؟",
+        { reason: "check_platform" },
+      );
     case "human_agent":
       return escalate("user_requested_human");
 
@@ -746,7 +835,24 @@ export function supportAnswer(
       const order = detection.order || ctx.orders[0];
       if (!order) return escalate("order_not_resolved");
 
-      return build(orderLines(order, symbol, lang), {
+      const stage = orderStage(order);
+      const reminder =
+        stage === "preparing" && !order.needsAddress && /ما وصل|تأخر/.test(input)
+          ? say(
+              " إذا طلبك مشمول بضمان 24 ساعة، تابع العدّاد في صفحة الطلب (/orders).",
+              " Check /orders for the 24-hour timer if your order qualifies.",
+            )
+          : "";
+      const city =
+        /توصلون|توصيل/.test(input) &&
+        ctx.delivery?.cities.find(
+          (c) => norm(c.city).length >= 3 && norm(input).includes(norm(c.city).replace(/^ال/, "")),
+        );
+      const fee = city
+        ? " توصيل المنتجات المادية إلى " + city.city + " — " + money(city.price, symbol)
+        : "";
+      return build(stageText(order, lang) + reminder + fee, {
+        escalate: stage === "code_due" || stage === "problem",
         cards: [
           { kind: "order", code: order.code, text: order.items.map((i) => i.title).join(", ") },
         ],
@@ -762,10 +868,15 @@ export function supportAnswer(
 
     case "payment_how": {
       const product = detection.products.length === 1 ? detection.products[0] : undefined;
-      return build(paymentAnswer(ctx, lang, product), {
-        suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
-        reason: "faq_payment",
-      });
+      return build(
+        (product && /بيش|سعر|how much/i.test(input)
+          ? catalogueLine(product, lang, symbol) + "\n"
+          : "") + paymentAnswer(ctx, lang, product),
+        {
+          suggestions: SUGGESTIONS_I18N[lang]?.default ?? SUGGESTIONS_I18N.ar.default,
+          reason: "faq_payment",
+        },
+      );
     }
 
     case "delivery_info": {
@@ -916,6 +1027,14 @@ export function supportAnswer(
           reason: "article_match",
         });
       }
+      if (detection.intent === "account_login_problem")
+        return build(
+          say(
+            "1. تأكد من اتصال الجهاز بالإنترنت.\n2. طابق البريد مع بيانات طلبك داخل محادثة الطلب.\n3. إذا استمر الخطأ، اكتب رقم الخطأ فقط بدون كلمة المرور أو رمز الدخول.",
+            "1. Check your connection.\n2. Compare the email with your order details.\n3. If sign-in fails again, share only the error number, never a password or sign-in code.",
+          ),
+          { reason: "login_checks" },
+        );
       const text =
         lang === "en"
           ? "Please tell me the error code or message appearing on your screen, or send a screenshot."
@@ -941,11 +1060,11 @@ export function supportAnswer(
         [
           `طلبات الإلغاء والاسترجاع يراجعها فريق الدعم، ولا أستطيع تنفيذها أو تأكيدها بنفسي.${order ? ` (طلبك ${order.code})` : ""}`,
           ...clauses,
-          "سأحوّلك لموظف الآن — اكتب سبب الطلب وسيردّ عليك في نفس المحادثة.",
+          "إذا ظهر خيار الاسترجاع إلى المحفظة في صفحة الطلب (/orders) تقدر تستخدمه هناك. غير ذلك اكتب السبب للفريق هنا.",
         ].join("\n"),
         [
           `Cancellations and refunds are reviewed by our support team; I can't carry them out or confirm them myself.${order ? ` (order ${order.code})` : ""}`,
-          "I'm handing you to a team member now — write the reason and they'll reply in this chat.",
+          "Check /orders for wallet refund options, or describe the issue here for the team.",
         ].join("\n"),
       );
       return build(text, {
@@ -967,6 +1086,11 @@ export function supportAnswer(
     }
 
     case "warranty": {
+      if (/حظر/.test(input))
+        return build(
+          "راجع شروط الضمان في صفحة السياسة (/policy). إذا ظهر حظر على جهازك، اذكر رقم الطلب ونص الخطأ حتى يراجع الفريق حالتك.",
+          { reason: "warranty_review" },
+        );
       const clause = policyLine(ctx, "policy_warranty");
       const text = say(
         clause
@@ -980,9 +1104,30 @@ export function supportAnswer(
       });
     }
 
+    case "original":
+      return build(
+        say(
+          "حتى أقدر أتحقق إذا النسخة أصلية، أرسل اسم اللعبة أو رابط المنتج ونوع الحساب المعروض. الفريق يقدر يراجع مصدر النسخة قبل الشراء.",
+          "Share the listing and edition so the team can verify the source before you buy.",
+        ),
+        { reason: "verify_edition" },
+      );
     case "banana_wallet": {
+      if (/اسحب|سحب الرصيد|withdraw/i.test(input))
+        return build(
+          say(
+            "لا يمكن تنفيذ سحب نقدي من المحادثة. راجع شروط المحفظة في صفحة السياسة (/policy) أو اسأل فريق الدعم عن رصيدك.",
+            "Cash withdrawals cannot be processed in chat. Check /policy or contact support about your balance.",
+          ),
+          { reason: "wallet_policy" },
+        );
+      if (ctx.wallet && /رصيدي|my balance/i.test(input))
+        return build(
+          say("رصيد محفظتك ", "Your wallet balance is ") + money(ctx.wallet.balance, symbol),
+          { reason: "wallet_balance" },
+        );
       // «شلون اشحن المحفظة» asks how to top up, not what the balance is.
-      if (matchAny(surfaces(input), TOPUP_HINTS)) {
+      if (/add money/i.test(input) || matchAny(surfaces(input), TOPUP_HINTS)) {
         const lines = [
           say(
             "تعبئة المحفظة من صفحة المحفظة (/wallet) بإحدى هذه الطرق:",
@@ -1075,21 +1220,52 @@ export function supportAnswer(
         ? detection.products
         : findProducts(input, ctx.products, 3);
 
+      const editions = asciiDigits(input).match(/\b\d{1,2}\b/g);
+      if (
+        editions?.length &&
+        !/switch|سويتش|IQD|دينار/i.test(input) &&
+        found.length &&
+        !found.some((p) =>
+          editions.every((n) =>
+            asciiDigits(p.title + " " + (p.titleEn ?? ""))
+              .match(/\d+/g)
+              ?.includes(n),
+          ),
+        )
+      ) {
+        return build(
+          say(
+            "ما لقيت نسخة تطابق الرقم المذكور. شنو الاسم الكامل للعبة؟",
+            "I couldn't match that edition number. What is the full title?",
+          ),
+          { reason: "edition_not_found" },
+        );
+      }
       if (found.length) {
         const text =
-          lang === "en"
-            ? "Here are the matching products in our store:"
-            : lang === "ku"
-              ? "Berhemên dîtî yên li dikanê:"
-              : lang === "tr"
-                ? "Mağazamızdaki eşleşen ürünler:"
-                : "إليك أبرز المنتجات المتوفرة في المتجر:";
-
+          found
+            .slice(0, 3)
+            .map((p) => catalogueLine(p, lang, symbol))
+            .join("\n") +
+          (/warranty/i.test(input)
+            ? "\nCheck the warranty terms at /policy for coverage and exclusions."
+            : "");
         return build(text, {
           cards: found.map((p) => productCard(p, symbol, lang)),
-          suggestions: found
-            .slice(0, 3)
-            .map((p) => (lang !== "ar" && p.titleEn ? p.titleEn : p.title)),
+          suggestions: [
+            pick(lang, {
+              ar: "شلون أدفع؟",
+              en: "How can I pay?",
+              ku: "چۆن پارە بدەم؟",
+              tr: "Nasıl öderim?",
+            }),
+            pick(lang, {
+              ar: "شلون أستلمها؟",
+              en: "How does delivery work?",
+              ku: "چۆن وەریدەگرم؟",
+              tr: "Nasıl teslim alırım?",
+            }),
+          ],
           reason: "catalogue_match",
         });
       }

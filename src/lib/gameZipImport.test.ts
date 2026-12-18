@@ -440,7 +440,7 @@ type.4.is_infinite_stock=true
     ]) {
       expect(template).toContain(line);
     }
-    const shipped = readFileSync("public/templates/nintendo-switch-game-template.txt", "utf-8");
+    const shipped = readFileSync("public/templates/nintendo-switch-game-template.txt", "utf-8").replaceAll("\r\n","\n");
     expect(shipped).toBe(template);
   });
 });
@@ -495,7 +495,7 @@ describe("batch import stays offline", () => {
     "src/lib/zipReader.ts",
     "src/lib/gameImportForm.ts",
     "src/components/admin/AdminZipImportModal.tsx",
-  ].map((path) => readFileSync(path, "utf-8"));
+  ].map((path) => readFileSync(path, "utf-8").replaceAll("\r\n","\n"));
 
   it("never reaches an AI provider", () => {
     for (const source of sources) {

@@ -63,6 +63,16 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
 });
 
 async function handleUpdate(update: any) {
+  /*
+    Whoever is talking to the bot has not blocked it. A chat recorded as gone
+    (`telegram-reach.server.ts`) is reachable again from this message on.
+  */
+  const heardFrom = update?.message?.chat ?? update?.callback_query?.message?.chat;
+  if (heardFrom?.type === "private") {
+    const { noteTelegramHeard } = await import("@/lib/telegram-reach.server");
+    await noteTelegramHeard(heardFrom.id);
+  }
+
   // 1. Contact sharing (Phone verification)
   const contact = update?.message?.contact;
   if (contact) {

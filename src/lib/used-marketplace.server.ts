@@ -927,12 +927,20 @@ async function notifySeller(
   // A seller who made the move themselves already knows about it.
   if (!notice || options.actor === "seller") return;
   try {
-    await createNotification(
-      listing.sellerUserId,
-      notice.title,
-      options.note ? `${notice.body}\n${options.note}` : notice.body,
-      "/used/mine",
-    );
+    const body = options.note ? `${notice.body}\n${options.note}` : notice.body;
+    await createNotification(listing.sellerUserId, notice.title, body, "/used/mine");
+    // The row above is a record no screen shows; this is what the seller actually hears.
+    const { notifyMember } = await import("./member-notify.server");
+    await notifyMember({
+      type: "request_update",
+      userId: listing.sellerUserId,
+      key: `used:${listing.id}:${to}:${listing.updatedAt}`,
+      title: notice.title,
+      body,
+      // `/used/mine`, which the row above names, was never a page.
+      path: "/used",
+      button: "فتح عروضي",
+    });
   } catch (error) {
     // The status change is the transaction; a failed notification must not
     // undo it or make the admin's click look like it failed.

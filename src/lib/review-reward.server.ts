@@ -38,10 +38,9 @@
  */
 
 import { d1First, d1Run, d1RunChanges, ensureCouponsSchema } from "./d1.server";
-import { getUserTelegramChatId } from "./telegram-notifications.server";
-import { escapeHtml, sendTelegramMessage, telegramMiniAppDeepLink } from "./telegram.server";
+import { notificationCopy } from "./notification-copy";
+import { escapeHtml } from "./telegram.server";
 import type { Order } from "./types";
-import { memberAllowsNotification } from "./notification-preferences.server";
 import { isUnderMaintenance } from "./maintenance";
 
 /** What the code is worth, in Iraqi dinars. */
@@ -465,19 +464,16 @@ export async function sendReviewInvitation(
 
       So this function is now purely an invitation.
     */
-    const chatId = await getUserTelegramChatId(userId);
-    if (!chatId) return false;
-
     /*
-      Filed under orders, not promotions.
+      Sent as the order's completion notice, through the same door as every
+      other one (`sendCopy`): Telegram, or the browser where Telegram does not
+      reach. Filed under orders, not promotions.
 
       The message carries a discount code, but what it is *for* is telling the
       customer their order is complete and how to rate it. A member who
       switched promotional messages off would otherwise stop being told their
       orders had finished, which is not what that switch says it does.
     */
-    if (!(await memberAllowsNotification(userId, "orders"))) return false;
-
     invitationAttemptedAt = options.now ?? new Date().toISOString();
     const claim = await claimInvitation(String(order.id ?? ""), invitationAttemptedAt);
     if (claim === "already_sent") return true;
@@ -517,21 +513,24 @@ export async function sendReviewInvitation(
           "4️⃣ بعد موافقة الإدارة يصلك الكود.",
         ];
 
-    const res = await sendTelegramMessage(chatId, lines.join("\n"), {
-      parse_mode: "HTML",
-      reply_markup: {
-        inline_keyboard: [
-          [
-            {
-              text: "⭐ قيّم طلبك الآن",
-              url: telegramMiniAppDeepLink(`order_${order.id}`),
-            },
-          ],
-        ],
-      },
-    });
+    const { markEventTold, sendCopy } = await import("./member-notify.server");
+    const told = {
+      type: "order_completed" as const,
+      userId,
+      orderId: String(order.id ?? ""),
+      orderCode: String(order.code ?? ""),
+      statusText: "يسعدنا تقييمك: افتح الطلب واكتب رأيك بالتسليم.",
+    };
+    const reached = await sendCopy(
+      told.type,
+      userId,
+      { ...notificationCopy(told), button: "⭐ قيّم طلبك الآن" },
+      { telegramHtml: lines.join("\n") },
+    );
 
-    if (res.ok) {
+    if (reached) {
+      // This is the completion notice; the status change must not send a second.
+      await markEventTold(told);
       await d1Run(
         `UPDATE review_reward_notifications
          SET status = 'sent', sent_at = ?

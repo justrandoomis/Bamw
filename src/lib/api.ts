@@ -296,6 +296,7 @@ export const api = {
       linked: boolean;
       /** whether Telegram messages reach the member at all — see `/api/telegram` */
       reachable?: boolean;
+      blocked?: boolean;
       telegram_username: string | null;
       linked_at: string | null;
       bot_username: string;
@@ -355,7 +356,28 @@ export const api = {
       body: JSON.stringify({ action: "claim", code }),
     }),
 
-  orders: () => request<{ orders: Order[] }>("/api/orders"),
+  orders: async () => {
+    const result = await request<{
+      orders: Order[];
+      /** The 24-hour promise, for the orders that still have something to say. */
+      guarantees?: Record<string, import("./delivery-guarantee").GuaranteeView>;
+    }>("/api/orders");
+    const receivedAt = Date.now();
+    for (const view of Object.values(result.guarantees ?? {})) view.receivedAt = receivedAt;
+    return result;
+  },
+  guarantee: (orderId: string) =>
+    request<{ guarantee: import("./delivery-guarantee").GuaranteeView | null }>(
+      `/api/orders?guarantee=${encodeURIComponent(orderId)}`,
+    ),
+  chooseGuarantee: (orderId: string, choice: import("./delivery-guarantee").GuaranteeChoice) =>
+    request<{ order: Order; guarantee: import("./delivery-guarantee").GuaranteeView | null }>(
+      "/api/orders",
+      {
+        method: "PATCH",
+        body: JSON.stringify({ orderId, action: "choose_guarantee", choice }),
+      },
+    ),
   order: (orderId: string) =>
     request<{ order: Order; thread: Thread; messages: ChatMessage[] }>(
       `/api/orders?orderId=${encodeURIComponent(orderId)}`,

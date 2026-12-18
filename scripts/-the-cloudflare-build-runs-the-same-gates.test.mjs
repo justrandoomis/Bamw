@@ -21,9 +21,9 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
-const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
-const DEPLOY = readFileSync(resolve(root, ".github/workflows/deploy.yml"), "utf8");
-const RELEASE = readFileSync(resolve(root, "scripts/cloudflare-release.mjs"), "utf8");
+const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8").replaceAll("\r\n","\n"));
+const DEPLOY = readFileSync(resolve(root, ".github/workflows/deploy.yml"), "utf8").replaceAll("\r\n","\n");
+const RELEASE = readFileSync(resolve(root, "scripts/cloudflare-release.mjs"), "utf8").replaceAll("\r\n","\n");
 
 /** The commands `deploy.yml` runs as gates, in the order it runs them. */
 const workflowGates = () => {

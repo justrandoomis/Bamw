@@ -41,6 +41,12 @@ export function getSmartCustomerSuggestions(params: SuggestionContextParams): st
   const isOrder = chatType === "ORDER_SUPPORT" || chatType === "DELIVERY" || Boolean(orderId);
   const isAuto = chatType === "AUTOMATED_SUPPORT" && !isOrder;
   const lastNorm = norm(lastMessageText);
+  if (lastSenderRole === "admin" || lastSenderRole === "assistant") {
+    if (/خصم مرتين|خصم مكرر|charged twice/i.test(lastMessageText))
+      return ["أريد مراجعة العمليتين", "وين ألقى رقم العملية؟", "انحلت المشكلة، شكراً"];
+    if (isOrder && hasCredsSent && /رمز|تحقق|verification code/i.test(lastMessageText))
+      return ["وصل الرمز واشتغل", "الرمز ما وصلني", "انتهت صلاحية الرمز"];
+  }
 
   // 1. Digital Order Chat Flow
   if (isOrder) {

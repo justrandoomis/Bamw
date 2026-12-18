@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   appendMessage,
+  createAuditLog,
   createNotification,
   getOrder,
   listOrders,
@@ -114,6 +115,10 @@ export const Route = createFileRoute("/api/admin/orders")({
         guard(async () => {
           await requireAdmin(request);
           const url = new URL(request.url);
+          if (url.searchParams.get("guarantee") === "1") {
+            const { guaranteeSummary } = await import("@/lib/delivery-guarantee.server");
+            return json({ summary: await guaranteeSummary() });
+          }
           const deliveryOrderId = url.searchParams.get("orderId");
           if (deliveryOrderId && url.searchParams.get("delivery") === "1") {
             try {
@@ -142,7 +147,35 @@ export const Route = createFileRoute("/api/admin/orders")({
             console.warn("[admin.orders:cleanup_warn]", e),
           );
           const orders = await listOrders();
-          return json({ orders: orders.map((row) => redactOrder(row, ADMIN_VIEWER)) });
+          /* Which open orders are running out of their 24 hours. */
+          const { guaranteesFor } = await import("@/lib/delivery-guarantee.server");
+          const { isGuaranteeCancellable } = await import("@/lib/delivery-guarantee");
+          const guarantees = await guaranteesFor(
+            orders.filter((order) => isGuaranteeCancellable(order.status)),
+          ).catch((error) => {
+            console.error("[admin.orders:guarantees_failed]", error);
+            return {};
+          });
+          return json({ orders: orders.map((row) => redactOrder(row, ADMIN_VIEWER)), guarantees });
+        }),
+      /** The 24-hour guarantee's switch. Orders already placed keep theirs. */
+      PUT: async ({ request }) =>
+        guard(async () => {
+          const admin = await requireAdmin(request);
+          const data = await body<{ on?: unknown }>(request);
+          if (typeof data.on !== "boolean") return json({ error: "invalid_value" }, { status: 400 });
+          const { guaranteeSummary, setGuaranteeOn } =
+            await import("@/lib/delivery-guarantee.server");
+          await setGuaranteeOn(data.on);
+          await createAuditLog(
+            admin.id,
+            "delivery_guarantee_switch",
+            "settings",
+            "delivery_guarantee",
+            null,
+            { on: data.on },
+          );
+          return json({ summary: await guaranteeSummary() });
         }),
       DELETE: async ({ request }) =>
         guard(async () => {
@@ -503,14 +536,27 @@ export const Route = createFileRoute("/api/admin/orders")({
               let refundAmount = 0;
 
               if (await d1Ready()) {
+                /*
+                  This member's own payment, and this order's before any other.
+
+                  An order code is the last six digits of a clock, so it comes
+                  round again every seventeen minutes: matching the code alone,
+                  across every member, could refund the price of somebody
+                  else's order. The code is still tried last, for old rows that
+                  carry no order id.
+                */
                 const payments = await d1All<{ amount: number }>(
-                  `SELECT amount FROM wallet_transactions 
-                   WHERE (order_id = ? OR order_id = ? OR description LIKE ?) 
-                     AND (kind = 'payment' OR amount < 0) 
-                   ORDER BY created_at ASC LIMIT 1`,
+                  `SELECT amount FROM wallet_transactions
+                   WHERE user_id = ?
+                     AND (order_id = ? OR order_id = ?
+                       OR (order_id IS NULL AND description LIKE ?))
+                     AND (kind = 'payment' OR amount < 0)
+                   ORDER BY (order_id IS ?) DESC, created_at ASC LIMIT 1`,
+                  order.userId,
                   order.id,
                   order.code,
                   `%${order.code}%`,
+                  order.id,
                 );
 
                 if (payments.length > 0) {
@@ -560,16 +606,25 @@ export const Route = createFileRoute("/api/admin/orders")({
               let alreadyRefunded = false;
               if (wasPaidByWallet && (await d1Ready())) {
                 const refunds = await d1All<{ id: string }>(
-                  `SELECT id FROM wallet_transactions 
-                   WHERE (order_id = ? OR order_id = ? OR reference_id = ? OR (reference_type = 'order_refund' AND reference_id = ?)) 
-                     AND (kind = 'order_refund' OR kind = 'refund') 
+                  `SELECT id FROM wallet_transactions
+                   WHERE user_id = ? AND (order_id = ? OR order_id = ? OR reference_id = ? OR (reference_type = 'order_refund' AND reference_id = ?))
+                     AND (kind = 'order_refund' OR kind = 'refund')
                    LIMIT 1`,
+                  order.userId,
                   order.id,
                   order.code,
                   order.id,
                   order.id,
                 );
                 alreadyRefunded = refunds.length > 0;
+                /*
+                  Refunded before — the customer kept a late order for nothing —
+                  so this cancel gives nothing back, and must not say it did.
+                */
+                if (alreadyRefunded) {
+                  wasPaidByWallet = false;
+                  refundAmount = 0;
+                }
               }
 
               // 3. Execute atomic transaction

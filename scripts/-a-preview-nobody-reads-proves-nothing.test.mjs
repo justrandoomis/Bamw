@@ -35,8 +35,8 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
-const DEPLOY = readFileSync(resolve(root, ".github/workflows/deploy.yml"), "utf8");
-const WRANGLER = readFileSync(resolve(root, "wrangler.jsonc"), "utf8");
+const DEPLOY = readFileSync(resolve(root, ".github/workflows/deploy.yml"), "utf8").replaceAll("\r\n","\n");
+const WRANGLER = readFileSync(resolve(root, "wrangler.jsonc"), "utf8").replaceAll("\r\n","\n");
 
 /**
  * The body of one `run:` block, by the step's `name:`.

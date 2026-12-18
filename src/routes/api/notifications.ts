@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { updateUser } from "@/lib/db.server";
 import { body, guard, json } from "@/lib/http.server";
-import { maskEmail } from "@/lib/member-reply-email";
+import { maskEmail } from "@/lib/member-event-email";
 import { claimSlot } from "@/lib/member-notify.server";
+import { memberReach, memberTelegram } from "@/lib/member-reach.server";
 import {
-  allowsNotification,
   readNotificationChannels,
   readNotificationPreferences,
 } from "@/lib/notification-preferences";
@@ -21,7 +21,7 @@ import {
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
 import { requireUser } from "@/lib/session.server";
 import { checkPushSubscription, deviceLabel } from "@/lib/web-push/subscription";
-import { emailConfigured, isDeliverableEmail, sendEmail } from "@/services/email/resend";
+import { emailConfigured, isDeliverableEmail } from "@/services/email/resend";
 
 /**
  * How the shop reaches the signed-in member: what each channel can do for
@@ -31,7 +31,7 @@ import { emailConfigured, isDeliverableEmail, sendEmail } from "@/services/email
  * the screens hide it rather than offer a button that cannot work.
  */
 
-/** One test per member per minute: the button sends to every channel they have on. */
+/** One test per member per minute: the button sends to every instant channel they have on. */
 const TEST_WINDOW_MS = 60_000;
 
 interface NotificationsBody {
@@ -50,6 +50,8 @@ export const Route = createFileRoute("/api/notifications")({
           const devices = pushOn ? await listPushSubscriptions(me.id) : [];
           const emailOn = emailConfigured() && isDeliverableEmail(me.email);
           return json({
+            // What would really arrive now: the prompt that asks for a channel shows on this.
+            reach: await memberReach(me),
             push: {
               enabled: pushOn,
               publicKey: pushOn ? (vapidKeys()?.publicKey ?? null) : null,
@@ -121,51 +123,36 @@ export const Route = createFileRoute("/api/notifications")({
             if ((await claimSlot(`test:${me.id}`, TEST_WINDOW_MS)) === null) {
               return json({ error: "too_soon" }, { status: 429 });
             }
-            const reached = { browser: 0, telegram: false, email: false };
+            /*
+              The channels a message would really use. No test email: email
+              carries orders and top-ups, and a test of it would teach the
+              member to expect one per message.
+            */
+            const reached = { browser: 0, telegram: false };
+            const body = "هكذا يصلك خبر طلباتك ورسائل فريقنا.";
 
-            if (allowsNotification(me.settings, "messages", "browser")) {
+            if (readNotificationChannels(me.settings).browser) {
               reached.browser = (
                 await pushToMember(me.id, {
                   title: "إشعار تجريبي",
-                  body: "هكذا يصلك رد الدعم على هذا الجهاز.",
+                  body,
                   tag: "banana-test",
                   url: "/profile",
                 })
               ).sent;
             }
 
-            if (allowsNotification(me.settings, "messages", "telegram")) {
-              try {
-                const [{ getUserTelegramChatId }, { sendTelegramMessage }] = await Promise.all([
-                  import("@/lib/telegram-notifications.server"),
-                  import("@/lib/telegram.server"),
-                ]);
-                const chatId = await getUserTelegramChatId(me.id);
-                if (chatId) {
-                  const sent = await sendTelegramMessage(
-                    chatId,
-                    "🔔 <b>إشعار تجريبي</b>\n\nهكذا يصلك رد الدعم على تلغرام.",
-                    { parse_mode: "HTML" },
-                  );
-                  reached.telegram = Boolean(sent?.ok);
-                }
-              } catch {
-                reached.telegram = false;
+            if (readNotificationChannels(me.settings).telegram) {
+              const { chatId } = await memberTelegram(me.id);
+              if (chatId) {
+                const { sendTelegramMessage } = await import("@/lib/telegram.server");
+                const sent = await sendTelegramMessage(
+                  chatId,
+                  `🔔 <b>إشعار تجريبي</b>\n\n${body}`,
+                  { parse_mode: "HTML" },
+                );
+                reached.telegram = Boolean(sent?.ok);
               }
-            }
-
-            if (
-              emailConfigured() &&
-              isDeliverableEmail(me.email) &&
-              allowsNotification(me.settings, "messages", "email")
-            ) {
-              const sent = await sendEmail({
-                to: me.email,
-                subject: "إشعار تجريبي — بنانتو",
-                text: "هكذا يصلك رد الدعم على بريدك.",
-                html: '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;">هكذا يصلك رد الدعم على بريدك.</div>',
-              });
-              reached.email = sent.success;
             }
 
             return json({ ok: true, reached });

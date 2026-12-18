@@ -1,3 +1,4 @@
+import { bundleProductIndex } from "./bundleIndex";
 import type { AccountBundle, BundleAccountKind, BundleAccountOption, Product } from "./types";
 
 /**
@@ -17,7 +18,8 @@ export function getBundleGames(bundle: AccountBundle, products: Product[]): Prod
     return [];
   }
   const idSet = new Set(bundle.gameIds.map((id) => String(id)));
-  return products.filter((p) => idSet.has(String(p.id)));
+  const index = bundleProductIndex(products);
+  return Array.from(idSet, id => index.get(id)).filter((p): p is Product => !!p);
 }
 
 /**
@@ -41,10 +43,7 @@ export function sumBundleGamePrices(bundle: AccountBundle, products: Product[]):
   const ids = Array.isArray(bundle.gameIds) ? bundle.gameIds : [];
   if (ids.length === 0) return 0;
 
-  const priceById = new Map<string, number>();
-  for (const product of products ?? []) {
-    priceById.set(String(product.id), Number(product.price) || 0);
-  }
+  const priceById = bundleProductIndex(products ?? []);
 
   let total = 0;
   const counted = new Set<string>();
@@ -53,7 +52,7 @@ export function sumBundleGamePrices(bundle: AccountBundle, products: Product[]):
     // A bundle listing the same game twice is one game, not two.
     if (counted.has(key)) continue;
     counted.add(key);
-    const price = priceById.get(key) ?? 0;
+    const price = Number(priceById.get(key)?.price) || 0;
     total += price > 0 ? price : UNPRICED_GAME_VALUE;
   }
   return total;

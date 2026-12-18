@@ -77,10 +77,7 @@ describe("an admin reply", () => {
     its text and button. `appendMessage` hands the reply over and nothing else.
   */
   const notify = source("src/lib/member-notify.server.ts");
-  const telegramBlock = notify.slice(
-    notify.indexOf("async function deliverTelegram"),
-    notify.indexOf("async function readReceiptFor"),
-  );
+  const telegramBlock = notify.slice(notify.indexOf("async function overTelegram")) + source("src/lib/notification-copy.ts");
 
   it("is handed to the dispatcher by appendMessage", () => {
     const block = db.slice(db.indexOf('full.senderRole === "admin"'), db.indexOf("return full;"));
@@ -94,7 +91,7 @@ describe("an admin reply", () => {
 
   it("opens the order when the thread has one, and the chat otherwise", () => {
     expect(telegramBlock).toContain(
-      "notice.orderId ? `order_${notice.orderId}` : `chat_${notice.threadId}`",
+      "event.orderId ? `order_${event.orderId}` : `chat_${event.threadId}`",
     );
   });
 });

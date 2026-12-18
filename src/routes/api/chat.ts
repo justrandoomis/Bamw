@@ -1,3 +1,4 @@
+import { redactSecrets } from "@/lib/support/sensitive";
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
@@ -1432,15 +1433,20 @@ export const Route = createFileRoute("/api/chat")({
           }
 
           // Automated support: sanitised context only for FAQ and general assistance
+          const [recentHistory, teamStatus] = await Promise.all([
+            getRecentMessages(current.id, 60),
+            /دوام|يفتح الدعم|working hours|opening hours/i.test(data.text ?? "")
+              ? getAdminAvailabilityStatus().catch(() => undefined) : undefined,
+          ]);
           const context = await buildSupportContext({
+            history: recentHistory,
             user,
             thread: current,
             ...(data.pageContext ? { pageContext: data.pageContext } : {}),
             ...(data.viewHistory ? { viewHistory: data.viewHistory } : {}),
           });
 
-          /* The recent conversation, read once and bounded, for both kinds of answer. */
-          const recentHistory = await getRecentMessages(current.id, 40);
+          if (teamStatus) context.team = {available: teamStatus.isAvailable, hours: teamStatus.workingHoursText};
           let reply;
           if (data.imageUrl) {
             const imageCount = recentHistory.filter(
@@ -1452,13 +1458,15 @@ export const Route = createFileRoute("/api/chat")({
             );
           } else {
             const past = recentHistory
+              .filter(item => item.id !== message.id)
               .filter((item) => item.senderRole === "user" || item.senderRole === "assistant")
               .slice(-8)
               .map((item) => ({
                 role: item.senderRole === "user" ? ("user" as const) : ("assistant" as const),
-                text: String(item.body["text"] ?? ""),
+                text: redactSecrets(String(item.body["text"] ?? "").slice(0, 2000)),
               }))
               .filter((item) => item.text);
+            context.recent = past;
             const hint = await understand(data.text!, context, past);
             reply = supportAnswer(data.text!, context, hint);
           }
@@ -1497,7 +1505,7 @@ export const Route = createFileRoute("/api/chat")({
           */
           let handedOver = false;
           if (reply.escalate) {
-            const availability = await getAdminAvailabilityStatus();
+            const availability = teamStatus ?? await getAdminAvailabilityStatus();
             if (availability.isAvailable) {
               current = applyHandOver(current, assistant.createdAt);
               handedOver = true;

@@ -292,7 +292,7 @@ describe("the shipped template teaches the corrected shapes", () => {
   const template = generateGameImportTemplate();
 
   it("matches the file served to admins", () => {
-    expect(readFileSync("public/templates/nintendo-switch-game-template.txt", "utf-8")).toBe(
+    expect(readFileSync("public/templates/nintendo-switch-game-template.txt", "utf-8").replaceAll("\r\n","\n")).toBe(
       template,
     );
   });

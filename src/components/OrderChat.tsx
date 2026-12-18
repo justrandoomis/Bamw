@@ -1,3 +1,5 @@
+import {TutorialContent} from "./chat/TutorialContent";
+import { readTutorial } from "@/lib/tutorial";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import CodeValidity from "@/components/CodeValidity";
 import { isVideoUrl } from "@/lib/uploads";
@@ -421,11 +423,13 @@ function MessageBody({ message, order }: { message: ChatMessage; order: Order })
         anchor and gets no button — never a button to nowhere.
       */
       const guide = readGuideMessage(message.body);
+      const tutorial = readTutorial(message.body as Record<string,unknown>);
+      if (!guide && tutorial) return <TutorialContent tutorial={tutorial}/>;
       if (!guide)
         return <p className="whitespace-pre-wrap">{String(message.body["text"] ?? "")}</p>;
       return (
         <div className="space-y-2.5">
-          <p className="whitespace-pre-wrap">{guide.text}</p>
+          {tutorial ? <TutorialContent tutorial={tutorial}/> : <p>{guide.text}</p>}
           {guide.href ? (
             <a
               href={guide.href}

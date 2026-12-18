@@ -72,7 +72,7 @@ describe("the chat around them", () => {
     const invoice = send.slice(send.indexOf('value === "تفاصيل الفاتورة"'));
     expect(invoice.indexOf("setSelectedInvoiceOrder(currentOrder);")).toBeGreaterThan(-1);
     expect(invoice.indexOf("return;")).toBeGreaterThan(invoice.indexOf("setSelectedInvoiceOrder"));
-    expect(invoice.indexOf("return;")).toBeLessThan(invoice.indexOf("setInputText(\"\");\n    if (threadId"));
+    expect(invoice.indexOf("return;")).toBeLessThan(invoice.indexOf("setInputText(\"\");\n    typingBeacon.stop();"));
   });
 
   it("never sends a failed member message to the guests' in-page assistant", () => {

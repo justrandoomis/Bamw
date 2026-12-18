@@ -76,6 +76,8 @@ vi.mock("./maintenance", async (importOriginal) => ({
   isUnderMaintenance: () => false,
 }));
 
+vi.mock("./push-subscriptions.server",()=>({memberHasPush:async()=>false}));
+vi.mock("./member-reach.server",()=>({memberTelegram:async()=>({chatId:telegramChatId,state:telegramChatId?"on":"off"})}));
 let telegramChatId: string | null = "555000111";
 vi.mock("./telegram-notifications.server", () => ({
   getUserTelegramChatId: async () => telegramChatId,

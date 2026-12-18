@@ -1,3 +1,5 @@
+import { isOpenOrder } from "./order-stage";
+import { matchProducts } from "./find";
 /**
  * Intent + entity detection with an explicit confidence score.
  *
@@ -160,7 +162,8 @@ export function findProducts(input: string, products: SafeProduct[], limit = 3):
     if (games.length) return games.slice(0, limit);
   }
 
-  return scoreByTitle(input, products, limit);
+  const named = scoreByTitle(input, products, limit);
+  return named.length ? named : matchProducts(input, products, limit).products;
 }
 
 /** Title match on the consonant skeleton; one dominant product comes back alone. */
@@ -254,6 +257,18 @@ function resolveOrder(
   }
   if (ctx.activeOrder) return { order: ctx.activeOrder, orderCode: ctx.activeOrder.code };
 
+  const words = new Set(tokens(input));
+  const named = ctx.orders.find((order) =>
+    order.items.some((item) =>
+      tokens(item.title).some(
+        (word) =>
+          word.length >= 4 &&
+          words.has(word) &&
+          !["لعبة", "العاب", "حساب", "سويتش", "switch", "game", "account"].includes(word),
+      ),
+    ),
+  );
+  if (named) return { order: named, orderCode: named.code };
   const focused = ctx.memory.focusOrderCode
     ? ctx.orders.find((order) => order.code === ctx.memory.focusOrderCode)
     : undefined;
@@ -265,7 +280,7 @@ function resolveOrder(
     );
     if (physical) return { order: physical, orderCode: physical.code };
   }
-  const newest = ctx.orders[0];
+  const newest = ctx.orders.find(isOpenOrder) ?? ctx.orders[0];
   return newest ? { order: newest, orderCode: newest.code } : {};
 }
 

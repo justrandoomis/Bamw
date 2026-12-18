@@ -1,3 +1,4 @@
+import { resolvePurchaseImage } from "@/lib/nintendoImages";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
@@ -249,27 +250,40 @@ export function AccountToolsModal({
     [defaultTab],
   );
 
-  const loadState = useCallback(async () => {
-    if (!order?.id) return;
-    setIsLoading(true);
-    setError(null);
-    try {
-      const response = await fetch(
-        `/api/admin/orders?delivery=1&orderId=${encodeURIComponent(order.id)}`,
-        { credentials: "include" },
-      );
-      const payload = await readJsonResponse(response);
-      if (!payload.state) throw new Error("لم تُرجع الخدمة حالة تجهيز صالحة");
-      applyState(payload.state);
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "تعذر تحميل بيانات التجهيز");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [applyState, order?.id]);
+  const activeLoad = useRef<AbortController | null>(null);
+  const refreshSeen = useRef(deliveryRefreshKey);
+  const loadState = useCallback(
+    async (background = false) => {
+      if (!order?.id) return;
+      activeLoad.current?.abort();
+      const request = new AbortController();
+      activeLoad.current = request;
+      setIsLoading(!background || !deliveryStateRef.current);
+      setError(null);
+      try {
+        const response = await fetch(
+          `/api/admin/orders?delivery=1&orderId=${encodeURIComponent(order.id)}`,
+          { credentials: "include", signal: request.signal },
+        );
+        const payload = await readJsonResponse(response);
+        if (!payload.state) throw new Error("لم تُرجع الخدمة حالة تجهيز صالحة");
+        if (!request.signal.aborted) applyState(payload.state, background);
+      } catch (loadError) {
+        if (request.signal.aborted) return;
+        setError(loadError instanceof Error ? loadError.message : "تعذر تحميل بيانات التجهيز");
+      } finally {
+        if (!request.signal.aborted) setIsLoading(false);
+      }
+    },
+    [applyState, order?.id],
+  );
 
   useEffect(() => {
-    if (isOpen) void loadState();
+    if (isOpen) {
+      refreshSeen.current = deliveryRefreshKey;
+      void loadState();
+    }
+    return () => activeLoad.current?.abort();
   }, [isOpen, loadState]);
 
   /*
@@ -288,9 +302,17 @@ export function AccountToolsModal({
     typing with what the server last saw.
   */
   useEffect(() => {
-    if (!isOpen || !deliveryRefreshKey || busyId) return;
-    void loadState();
-  }, [isOpen, deliveryRefreshKey, busyId, loadState]);
+    if (
+      !isOpen ||
+      !deliveryRefreshKey ||
+      busyId ||
+      isQuickPasting ||
+      refreshSeen.current === deliveryRefreshKey
+    )
+      return;
+    refreshSeen.current = deliveryRefreshKey;
+    void loadState(true);
+  }, [isOpen, deliveryRefreshKey, busyId, isQuickPasting, loadState]);
 
   useEffect(
     () => () => {
@@ -462,11 +484,20 @@ export function AccountToolsModal({
     (orderItemId: string | null): { image: string; productId: string } => {
       if (!orderItemId) return { image: "", productId: "" };
       const byId = order?.items?.find((it) => String(it.id) === String(orderItemId));
-      if (byId) return { image: String(byId.image || ""), productId: String(byId.productId || "") };
-      const productId = orderItemById.get(orderItemId)?.productId;
+      if (byId?.image)
+        return {
+          image: resolvePurchaseImage({ ...byId }).url,
+          productId: String(byId.productId || ""),
+        };
+      const productId = byId?.productId || orderItemById.get(orderItemId)?.productId;
       if (!productId) return { image: "", productId: "" };
-      const byProduct = order?.items?.find((it) => String(it.productId) === String(productId));
-      return { image: String(byProduct?.image || ""), productId: String(productId) };
+      const byProduct = order?.items?.find(
+        (it) => String(it.productId) === String(productId) && !!it.image,
+      );
+      return {
+        image: resolvePurchaseImage({ ...byId, ...byProduct }).url,
+        productId: String(productId),
+      };
     },
     [order?.items, orderItemById],
   );
@@ -535,7 +566,7 @@ export function AccountToolsModal({
       });
       lastQuickPasteRef.current = rawText;
       if (result.state) applyState(result.state);
-      setQuickPaste("");
+      setQuickPaste((current) => (current.trim() === rawText ? "" : current));
       toast.success(
         `تم حفظ ${result.extracted || 0} حساب في D1: ${result.mapped || 0} مطابق، ${
           result.needsMapping || 0
@@ -549,13 +580,6 @@ export function AccountToolsModal({
       setIsQuickPasting(false);
     }
   }, [applyState, isQuickPasting, onStateChanged, postAction, quickPaste, saveOneDraft]);
-
-  useEffect(() => {
-    if (!isOpen || !quickPaste.trim() || isQuickPasting) return;
-    if (!/(?:密码|密碼|password|pass|pwd)/i.test(quickPaste)) return;
-    const timer = setTimeout(() => void handleQuickPaste(), 700);
-    return () => clearTimeout(timer);
-  }, [handleQuickPaste, isOpen, isQuickPasting, quickPaste]);
 
   const mapItem = async (sourceDeliveryItemId: string, targetDeliveryItemId: string) => {
     setBusyId(sourceDeliveryItemId);
@@ -808,7 +832,7 @@ export function AccountToolsModal({
                   rows={3}
                   dir="ltr"
                   placeholder="ttxx7834 密码 a8dqq9sr 运动switch&#10;rrtt8896 密码 45g54pby 朋友收集 梦想生活"
-                  className="w-full resize-y rounded-xl border border-border bg-background p-2.5 font-mono text-xs leading-relaxed text-foreground outline-hidden focus:ring-2 focus:ring-amber-500/30"
+                  className="w-full resize-y rounded-xl border border-border bg-background p-2.5 font-mono text-base sm:text-xs leading-relaxed text-foreground outline-hidden focus:ring-2 focus:ring-amber-500/30"
                 />
                 <p className="text-[10px] text-muted-foreground">
                   كل سطر يُحفظ كسجل مستقل. السطر غير الموثوق لا يُوزع على أي لعبة.

@@ -1,3 +1,5 @@
+import BundleArt from "@/components/BundleArt";
+import { bundleArtGames } from "@/lib/bundleArt";
 import React from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Check, KeyRound, Layers, ShoppingCart, Sparkles } from "lucide-react";
@@ -240,22 +242,12 @@ export function BundleCard({
               className="h-full w-full"
               imgClassName={ART_HOVER}
             />
-          ) : games.length >= 2 ? (
-            <div className="absolute inset-0 flex gap-[3px] bg-card">
-              {games.slice(0, 3).map((g, idx) => (
-                <div key={g.id || idx} className="relative h-full min-w-0 flex-1 overflow-hidden">
-                  <NintendoCover
-                    product={g as Record<string, unknown>}
-                    usage="bundle-card"
-                    ratio={null}
-                    fit="cover"
-                    alt={gameName(g)}
-                    className="h-full w-full"
-                    imgClassName={ART_HOVER}
-                  />
-                </div>
-              ))}
-            </div>
+          ) : bundle.gameIds.length >= 2 ? (
+            <BundleArt
+              games={bundleArtGames(bundle, products, { keepUnknown: true })}
+              widths={[["(min-width: 640px)", "300px"], ["65vw"]]}
+              className="absolute inset-0 h-full w-full"
+            />
           ) : (
             <NintendoCover
               product={games[0] as unknown as Record<string, unknown>}
@@ -275,7 +267,9 @@ export function BundleCard({
               {gameCount} {tr("ألعاب")}
             </span>
             {savingsPercent > 0 ? (
-              <span className={SAVING_CHIP}>{tr("توفير")} {savingsPercent}%</span>
+              <span className={SAVING_CHIP}>
+                {tr("توفير")} {savingsPercent}%
+              </span>
             ) : null}
           </div>
         </div>
@@ -354,22 +348,12 @@ export function BundleCard({
     >
       {/* The games, inset in their own window */}
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-muted/40">
-        {games.length >= 2 ? (
-          <div className="absolute inset-0 flex gap-[3px] bg-card">
-            {games.slice(0, 3).map((g, idx) => (
-              <div key={g.id || idx} className="relative h-full min-w-0 flex-1 overflow-hidden">
-                <NintendoCover
-                  product={g as Record<string, unknown>}
-                  usage="bundle-card"
-                  ratio={null}
-                  fit="cover"
-                  alt={gameName(g)}
-                  className="h-full w-full"
-                  imgClassName={ART_HOVER}
-                />
-              </div>
-            ))}
-          </div>
+        {bundle.gameIds.length >= 2 ? (
+          <BundleArt
+            games={bundleArtGames(bundle, products, { keepUnknown: true })}
+            widths={[["(min-width: 640px)", "300px"], ["65vw"]]}
+            className="absolute inset-0 h-full w-full"
+          />
         ) : (
           <NintendoCover
             product={(bundle.image ? bundle : games[0]) as unknown as Record<string, unknown>}
@@ -388,7 +372,11 @@ export function BundleCard({
             <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {gameCount} {tr("ألعاب في حساب واحد")}
           </span>
-          {savingsPercent > 0 ? <span className={SAVING_CHIP}>{tr("توفير")} {savingsPercent}%</span> : null}
+          {savingsPercent > 0 ? (
+            <span className={SAVING_CHIP}>
+              {tr("توفير")} {savingsPercent}%
+            </span>
+          ) : null}
         </div>
       </div>
 

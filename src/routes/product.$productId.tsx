@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { rememberAfterSignIn } from "@/lib/signInReturn";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
@@ -102,7 +102,7 @@ function ProductPage() {
     waits instead of guessing.
   */
   const { user, isLoading: sessionLoading } = useAuth();
-  const queryClient = useQueryClient();
+  const isAdmin = Boolean((user as { isAdmin?: boolean } | null | undefined)?.isAdmin);
 
   /*
     The record the server drew this page from, when it did. Exactly what
@@ -122,9 +122,10 @@ function ProductPage() {
 
   // 2. Fetch full product payload if needed
   const { data: singleProductData, isLoading: isSingleLoading } = useQuery({
-    queryKey: ["product", productId],
-    queryFn: async () => {
-      const res = await fetch(`/api/product?id=${encodeURIComponent(productId)}`);
+    queryKey: isAdmin ? ["product", productId, "admin", user?.id] : ["product", productId],
+    enabled: !sessionLoading,
+    queryFn: async ({signal}) => {
+      const res = await fetch(`/api/product?id=${encodeURIComponent(productId)}`, {signal});
       if (!res.ok) {
         if (res.status === 404) return null;
         throw new Error("failed_to_fetch_product");
@@ -132,28 +133,18 @@ function ProductPage() {
       const body = await res.json();
       return body.product as Record<string, unknown>;
     },
-    ...(seeded
+    ...(seeded && !isAdmin
       ? { initialData: seeded.product, initialDataUpdatedAt: seeded.at }
       : {}),
     staleTime: 5 * 60_000,
     gcTime: 30 * 60_000,
   });
 
-  /*
-    The server drew the shopper's copy. An admin's own copy — hidden fields,
-    the stored price rather than a deal's — is what this query fetches for
-    them, so once the session says admin it is fetched, exactly as before.
-  */
-  const isAdmin = Boolean((user as { isAdmin?: boolean } | null | undefined)?.isAdmin);
-  useEffect(() => {
-    if (seeded && isAdmin) {
-      void queryClient.invalidateQueries({ queryKey: ["product", productId], exact: true });
-    }
-  }, [seeded, isAdmin, queryClient, productId]);
+  // Staff payloads have a separate cache key and never seed the public query.
 
   // Merge: single full product takes precedence, fallback to cached product immediately
   const product = singleProductData || cachedProduct;
-  const isLoading = !product && isSingleLoading && !storeData;
+  const isLoading = !product && (sessionLoading || isSingleLoading);
 
   const lang = useI18n((s) => s.lang);
   const locale = lang === "ar" ? "ar" : "en";

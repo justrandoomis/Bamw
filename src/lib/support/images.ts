@@ -2,7 +2,8 @@
  * Screenshot handling — multilingual and robust.
  */
 
-import { pickArticleForCode } from "./kb";
+import { orderStage } from "./order-stage";
+import { BUILTIN_ARTICLES, pickArticleForCode } from "./kb";
 import { detectLang, findErrorCode } from "./normalize";
 import type { SupportContext, SupportReply, SupportMemory, KbArticle, SupportLang } from "./types";
 import { emptyMemory } from "./types";
@@ -18,7 +19,7 @@ export function imageAnswer(
   const memory: SupportMemory = context.memory ?? emptyMemory();
   const caption = input.caption ?? "";
   const code = findErrorCode(caption) ?? memory.lastErrorCode;
-  const articles: KbArticle[] = context.articles ?? [];
+  const articles: KbArticle[] = context.articles?.length ? context.articles : BUILTIN_ARTICLES;
   const lang: SupportLang = detectLang(caption, context.lang ?? "ar");
 
   const reply = (
@@ -99,6 +100,20 @@ export function imageAnswer(
   }
 
   // 2) Second screenshot with no signal → hand off to a human
+  const focused =
+    context.activeOrder ?? context.orders.find((order) => order.code === memory.focusOrderCode);
+  if (focused && orderStage(focused) === "send_proof" && !caption.trim()) {
+    return reply(
+      lang === "en"
+        ? "For " +
+            focused.code +
+            ", send the sign-in screen in the order chat. Keep it open while waiting for the code."
+        : "لطلبك " +
+            focused.code +
+            "، أرسل صورة شاشة تسجيل الدخول في محادثة الطلب وخلّ الشاشة مفتوحة بانتظار الرمز.",
+      { reason: "proof_in_order_chat" },
+    );
+  }
   if (input.imageCount >= 2) {
     const handoffText =
       lang === "en"

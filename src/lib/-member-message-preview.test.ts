@@ -97,8 +97,8 @@ describe("the send itself", () => {
   const db = readFileSync(resolve(process.cwd(), "src/lib/db.server.ts"), "utf8");
   const notify = readFileSync(resolve(process.cwd(), "src/lib/member-notify.server.ts"), "utf8");
   const block = notify.slice(
-    notify.indexOf("async function deliverTelegram"),
-    notify.indexOf("async function readReceiptFor"),
+    notify.indexOf("async function overTelegram"),
+    notify.indexOf("async function overBrowser"),
   );
 
   it("no longer falls back to describing everything as an image", () => {
@@ -117,7 +117,7 @@ describe("the send itself", () => {
   });
 
   it("escapes the thread subject, which a customer chose", () => {
-    expect(block).toContain("escapeHtml(notice.subject)");
-    expect(block).toContain("escapeHtml(notice.preview)");
+    expect(block).toContain("escapeHtml(copy.title)");
+    expect(block).toContain("copy.lines.map((line) => escapeHtml(line))");
   });
 });

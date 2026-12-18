@@ -1,3 +1,4 @@
+import { assignAccounts } from "./account-match";
 /**
  * Extraction and matching of account credentials from supplier lines.
  *
@@ -444,6 +445,7 @@ const GAME_ALIAS_CLUSTERS: string[][] = [
 ];
 
 export interface OrderItemMatchTarget {
+  supplierName?: string;
   id: string;
   title: string;
   quantity: number;
@@ -482,86 +484,9 @@ export function matchHintToOrderItems(
   hint: string,
   orderItems: OrderItemMatchTarget[],
 ): { item: OrderItemMatchTarget | null; confidence: number } {
-  if (!hint || orderItems.length === 0) return { item: null, confidence: 0 };
-
-  const normalizedHint = hint.toLowerCase().trim();
-
-  // 1. Direct contains check, with the same ambiguity guard used below.
-  const directCandidates = orderItems.filter((item) => {
-    const normTitle = item.title.toLowerCase();
-    return normTitle.includes(normalizedHint) || normalizedHint.includes(normTitle);
-  });
-  if (directCandidates.length === 1) {
-    return { item: directCandidates[0]!, confidence: 0.95 };
-  }
-  if (
-    directCandidates.length > 1 &&
-    new Set(directCandidates.map((item) => item.title.toLowerCase().trim())).size === 1
-  ) {
-    return { item: directCandidates[0]!, confidence: 0.95 };
-  }
-
-  // 2. Alias clusters check. A cluster is only confident when it identifies
-  // one game title (or duplicate slots of the exact same title). Franchise
-  // clusters must never pick the first of two different products.
-  for (const cluster of GAME_ALIAS_CLUSTERS) {
-    const hintMatchesCluster = cluster.some((alias) =>
-      normalizedHint.includes(alias.toLowerCase()),
-    );
-    if (!hintMatchesCluster) continue;
-
-    const candidates = orderItems.filter((item) => {
-      const normTitle = item.title.toLowerCase();
-      return cluster.some((alias) => normTitle.includes(alias.toLowerCase()));
-    });
-    if (candidates.length === 1) return { item: candidates[0]!, confidence: 0.9 };
-    if (
-      candidates.length > 1 &&
-      new Set(candidates.map((item) => item.title.toLowerCase().trim())).size === 1
-    ) {
-      return { item: candidates[0]!, confidence: 0.9 };
-    }
-  }
-
-  // 3. Token-based word overlap
-  let bestItem: OrderItemMatchTarget | null = null;
-  let bestScore = 0;
-  let bestTitles = new Set<string>();
-
-  const hintTokens = normalizedHint
-    .replace(/[^\w\u4e00-\u9fa5]/g, " ")
-    .split(/\s+/)
-    .filter((t) => t.length >= 2);
-
-  for (const item of orderItems) {
-    const titleTokens = item.title
-      .toLowerCase()
-      .replace(/[^\w\u4e00-\u9fa5]/g, " ")
-      .split(/\s+/)
-      .filter((t) => t.length >= 2);
-
-    let matches = 0;
-    for (const ht of hintTokens) {
-      if (titleTokens.some((tt) => tt.includes(ht) || ht.includes(tt))) {
-        matches += 1;
-      }
-    }
-
-    const score = matches / Math.max(hintTokens.length, 1);
-    if (score > bestScore) {
-      bestScore = score;
-      bestItem = item;
-      bestTitles = new Set([item.title.toLowerCase().trim()]);
-    } else if (score > 0 && score === bestScore) {
-      bestTitles.add(item.title.toLowerCase().trim());
-    }
-  }
-
-  if (bestScore >= ACCOUNT_GAME_MATCH_MIN_CONFIDENCE && bestItem && bestTitles.size === 1) {
-    return { item: bestItem, confidence: bestScore };
-  }
-
-  return { item: null, confidence: 0 };
+  const result = assignAccounts([hint], orderItems)[0];
+  const item = orderItems.find((i) => i.id === result?.itemId) ?? null;
+  return { item, confidence: item ? result!.score : 0 };
 }
 
 /**
@@ -572,38 +497,23 @@ export function matchAccountsToOrder(
   parsedAccounts: ParsedAccountLine[],
   orderItems: OrderItemMatchTarget[],
 ): MatchedAccountResult[] {
-  // Track how many accounts assigned to each item id
-  const assignedCounts: Record<string, number> = {};
-
-  return parsedAccounts.map((account) => {
-    const hint = account.label || "";
-    // Remove filled targets before matching. This makes quantity a hard
-    // capacity and also lets two separate order lines with the same title each
-    // receive exactly one matching account.
-    const availableItems = orderItems.filter(
-      (item) => (assignedCounts[item.id] ?? 0) < Math.max(1, item.quantity || 1),
-    );
-    const { item, confidence } = matchHintToOrderItems(hint, availableItems);
-
-    if (item && confidence >= ACCOUNT_GAME_MATCH_MIN_CONFIDENCE) {
-      const currentCount = assignedCounts[item.id] || 0;
-      const nextCount = currentCount + 1;
-      assignedCounts[item.id] = nextCount;
-
-      return {
-        account,
-        matchedItemId: item.id,
-        matchedItemTitle: item.title,
-        slotNumber: nextCount,
-        matchStatus: "matched",
-        confidence,
-      };
-    }
-
-    return {
-      account,
-      matchStatus: "needs_matching",
-      confidence: 0,
-    };
+  const assigned = assignAccounts(
+    parsedAccounts.map((a) => a.label || ""),
+    orderItems,
+  );
+  const items = new Map(orderItems.map((i) => [i.id, i]));
+  return parsedAccounts.map((account, index) => {
+    const match = assigned[index]!;
+    const item = match.itemId && items.get(match.itemId);
+    return item
+      ? {
+          account,
+          matchedItemId: item.id,
+          matchedItemTitle: item.title,
+          slotNumber: match.slotNumber,
+          matchStatus: "matched",
+          confidence: match.score,
+        }
+      : { account, matchStatus: "needs_matching", confidence: 0 };
   });
 }

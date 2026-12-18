@@ -1,11 +1,7 @@
-import { memo, useLayoutEffect, useMemo, useRef } from "react";
+import { Fragment, memo, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 
 import { proofAlreadySent, type DisplayMessage } from "./chatMessages";
-import {
-  MessageBubble,
-  type BubbleActions,
-  type BubbleCardContext,
-} from "./MessageBubble";
+import { MessageBubble, type BubbleActions, type BubbleCardContext } from "./MessageBubble";
 import { bubbleKey, dayKey, dayLabel, speakerFor } from "./threadLayout";
 
 export interface MessageListProps {
@@ -25,6 +21,12 @@ export interface MessageListProps {
   /** Sign-in proofs sent from this screen, by delivery item or order item. */
   proofSentItems: Readonly<Record<string, boolean>>;
   actions: BubbleActions;
+  /**
+   * Something that belongs to a moment of the conversation but is not a
+   * message: drawn after the bubble with this key (or after the last one if
+   * that bubble is not here). Must be memoised, like everything else.
+   */
+  aside?: { after: string; node: ReactNode } | undefined;
 }
 
 const CARD_TYPES = new Set(["digital_order_card", "review_request", "account_card"]);
@@ -50,6 +52,7 @@ export const MessageList = memo(function MessageList({
   card,
   proofSentItems,
   actions,
+  aside,
 }: MessageListProps) {
   /*
     Which bubbles animate in: those that appear at the end of a conversation
@@ -91,8 +94,16 @@ export const MessageList = memo(function MessageList({
         though none of them is the member: a change of speaker on the shop's
         side starts a new run, under its own name.
       */
-      const startsRun = !previous || previous.sender !== msg.sender || startsDay || (!isMine && previous.senderRole !== msg.senderRole);
-      const endsRun = !next || next.sender !== msg.sender || !sameDayAsNext || (!isMine && next.senderRole !== msg.senderRole);
+      const startsRun =
+        !previous ||
+        previous.sender !== msg.sender ||
+        startsDay ||
+        (!isMine && previous.senderRole !== msg.senderRole);
+      const endsRun =
+        !next ||
+        next.sender !== msg.sender ||
+        !sameDayAsNext ||
+        (!isMine && next.senderRole !== msg.senderRole);
       const isSystemNote = msg.senderRole === "system" && !msg.type;
       const speaker = isMine || isSystemNote ? null : speakerFor(msg, isHumanChat);
       return {
@@ -116,6 +127,9 @@ export const MessageList = memo(function MessageList({
   useLayoutEffect(() => {
     enterRef.current.settled = settled;
   }, [settled, threadKey, rows]);
+
+  let asideKey = aside?.after;
+  if (asideKey && !rows.some((row) => row.key === asideKey)) asideKey = rows[rows.length - 1]?.key;
 
   return (
     <>
@@ -146,24 +160,26 @@ export const MessageList = memo(function MessageList({
           });
         }
         return (
-          <MessageBubble
-            key={row.key}
-            msg={row.msg}
-            dayText={row.dayText}
-            startsRun={row.startsRun}
-            endsRun={row.endsRun}
-            speakerName={row.speakerName}
-            speakerBot={row.speakerBot}
-            highlighted={highlightedId === row.msg.id}
-            enter={row.enter}
-            reveal={row.enter && freshBotIds.has(row.msg.id)}
-            isRtl={isRtl}
-            lang={lang}
-            currencySymbol={currencySymbol}
-            card={isCard ? card : undefined}
-            proofSent={proofSent}
-            actions={actions}
-          />
+          <Fragment key={row.key}>
+            <MessageBubble
+              msg={row.msg}
+              dayText={row.dayText}
+              startsRun={row.startsRun}
+              endsRun={row.endsRun}
+              speakerName={row.speakerName}
+              speakerBot={row.speakerBot}
+              highlighted={highlightedId === row.msg.id}
+              enter={row.enter}
+              reveal={row.enter && freshBotIds.has(row.msg.id)}
+              isRtl={isRtl}
+              lang={lang}
+              currencySymbol={currencySymbol}
+              card={isCard ? card : undefined}
+              proofSent={proofSent}
+              actions={actions}
+            />
+            {asideKey === row.key && aside?.node}
+          </Fragment>
         );
       })}
     </>

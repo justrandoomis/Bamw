@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 /**
  * The catalogue has two homes, and the apply wrote to one of them.
  *
@@ -32,7 +33,7 @@ import {
   writeOverlayProduct,
 } from "./lib/store-overlay.mjs";
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (file) => readFileSync(path.resolve(here, file), "utf8");
 
 /** A stand-in for the bundled app module, recording every statement. */

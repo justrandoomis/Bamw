@@ -196,6 +196,7 @@ export async function browserPushActive(): Promise<boolean> {
 
 /** What `/api/notifications` answers. */
 export interface NotificationStatus {
+  reach?: import("./member-reach.server").MemberReach;
   push: { enabled: boolean; publicKey: string | null; devices: number };
   email: { configured: boolean; enabled: boolean; address: string | null };
   preferences: { orders: boolean; messages: boolean; promotions: boolean };

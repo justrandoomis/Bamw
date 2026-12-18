@@ -108,6 +108,6 @@ describe("the thread", () => {
   });
 
   it("keeps to a readable column on a wide screen", () => {
-    expect(chat).toContain('<div className="mx-auto flex w-full max-w-3xl flex-col">');
+    expect(chat).toContain('<div ref={messagesContentRef} className="mx-auto flex w-full max-w-3xl flex-col">');
   });
 });

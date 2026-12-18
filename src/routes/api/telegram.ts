@@ -3,8 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { d1First, d1Run, ensureTelegramSchema } from "@/lib/d1.server";
 import { body, guard, json } from "@/lib/http.server";
 import { getSessionUser } from "@/lib/session.server";
+import { memberTelegram } from "@/lib/member-reach.server";
 import { createLinkToken } from "@/lib/telegram-link.server";
-import { getUserTelegramChatId } from "@/lib/telegram-notifications.server";
 import { telegramBotUsername } from "@/lib/telegram.server";
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
 
@@ -18,6 +18,7 @@ async function statusFor(userId: string) {
        FROM telegram_links WHERE user_id = ? AND verified = 1`,
     userId,
   );
+  const telegram = await memberTelegram(userId);
   return {
     linked: !!link,
     /*
@@ -27,9 +28,11 @@ async function statusFor(userId: string) {
       `linked` is narrower: it is the row this account's own «إلغاء الربط»
       removes. A member reached through a link filed under their phone is not
       `linked`, and is reachable — the alert after an order must not tell them
-      Telegram is off when their notifications already arrive.
+      Telegram is off when their notifications already arrive. And a member who
+      blocked the bot is linked and NOT reachable, which `blocked` explains.
     */
-    reachable: link ? true : Boolean(await getUserTelegramChatId(userId)),
+    reachable: telegram.state === "on",
+    blocked: telegram.state === "blocked",
     telegram_username: link?.telegram_username ?? null,
     linked_at: link?.linked_at ?? null,
     bot_username: telegramBotUsername(),

@@ -3,6 +3,7 @@ import { ChevronLeft, MessageSquare, ShoppingBag } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import type { GuaranteeView } from "@/lib/delivery-guarantee";
 import type { Order, OrderStatus, PaymentStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +30,7 @@ import {
   ORDER_TABS,
   PAYMENT_FILTERS,
   createdAtOf,
+  guaranteeBadge,
   inTab,
   itemCount,
   matchesPayment,
@@ -49,6 +51,8 @@ interface OrdersManagerViewProps {
 
 const LIST_KEY = ["admin-orders-list"];
 const PAGE = 30;
+
+type Guarantees = Record<string, GuaranteeView>;
 
 type SortId = "newest" | "oldest" | "total";
 
@@ -102,13 +106,14 @@ export function OrdersManagerView({
         const fallback = await fetch("/api/orders?all=1", { credentials: "include" });
         if (!fallback.ok) return { orders: [] as Order[] };
         const data = await fallback.json();
-        return { orders: (data.orders || []) as Order[] };
+        return { orders: (data.orders || []) as Order[], guarantees: data.guarantees as Guarantees };
       }
-      return res.json() as Promise<{ orders: Order[] }>;
+      return res.json() as Promise<{ orders: Order[]; guarantees?: Guarantees }>;
     },
     refetchInterval: 10000,
   });
   const orders = useMemo(() => data?.orders ?? [], [data]);
+  const guarantees = data && "guarantees" in data ? data.guarantees : undefined;
 
   /* Opens the order a chat pointed at, once, as soon as the list holds it. */
   const openedInitial = useRef<string | null>(null);
@@ -452,7 +457,7 @@ export function OrdersManagerView({
               {
                 key: "status",
                 header: "الحالة",
-                cell: (order) => <Badges order={order} />,
+                cell: (order) => <Badges order={order} guarantee={guarantees?.[order.id]} />,
               },
               {
                 key: "total",
@@ -473,6 +478,7 @@ export function OrdersManagerView({
         ) : (
           <OrderCards
             rows={visible}
+            guarantees={guarantees}
             loading={isLoading}
             activeId={selectedId}
             empty={empty}
@@ -499,7 +505,8 @@ export function OrdersManagerView({
 
 /* ───────────────────────── Pieces ───────────────────────── */
 
-function Badges({ order }: { order: Order }) {
+function Badges({ order, guarantee }: { order: Order; guarantee?: GuaranteeView }) {
+  const clock = guaranteeBadge(guarantee);
   const status = orderStatus(order.status);
   const pay = paymentStatus(order);
   return (
@@ -509,6 +516,7 @@ function Badges({ order }: { order: Order }) {
       {order.paymentStatus !== "paid" && order.status !== "cancelled" ? (
         <StatusBadge tone={pay.tone}>{pay.label}</StatusBadge>
       ) : null}
+      {clock ? <StatusBadge tone={clock.tone}>{clock.label}</StatusBadge> : null}
       {order.isGift ? <StatusBadge tone="brand">هدية</StatusBadge> : null}
     </span>
   );
@@ -565,6 +573,7 @@ function NextButton({
  */
 function OrderCards({
   rows,
+  guarantees,
   loading,
   activeId,
   empty,
@@ -574,6 +583,7 @@ function OrderCards({
   onMore,
 }: {
   rows: Order[];
+  guarantees?: Guarantees;
   loading: boolean;
   activeId: string | null;
   empty: ReactNode;
@@ -640,7 +650,7 @@ function OrderCards({
                     </span>
                     <Money value={order.total} className="shrink-0 text-[15px] font-bold" />
                   </span>
-                  <Badges order={order} />
+                  <Badges order={order} guarantee={guarantees?.[order.id]} />
                   <span className="block truncate text-[12.5px] text-muted-foreground">
                     {meta.join(" · ")}
                     {order.items?.[0]?.title ? ` · ${order.items[0].title}` : ""}

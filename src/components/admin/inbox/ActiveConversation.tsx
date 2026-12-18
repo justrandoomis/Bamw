@@ -46,6 +46,9 @@ import { Thread, ChatMessage, ThreadMode, Order } from "@/lib/types";
 import { isFullyDigitalOrder } from "@/lib/delivery-kinds";
 import { api, type AdminReplySuggestion } from "@/lib/api";
 import { useQueryClient } from "@tanstack/react-query";
+import { prefersReducedMotion } from "@/components/chat/chatMotion";
+import { TypingDots, TypingIndicator } from "@/components/chat/TypingIndicator";
+import { createTypingBeacon } from "@/components/chat/typingSignal";
 import { MessageCard } from "./MessageCard";
 import { AccountToolsModal } from "./AccountToolsModal";
 import { QuickRepliesModal } from "./QuickRepliesModal";
@@ -977,6 +980,7 @@ export function ActiveConversation({
           isLoadingOlder={isLoadingOlder}
           hasMore={hasMore}
           isCustomerTyping={isCustomerTyping}
+          customerInitial={thread.userName?.trim().charAt(0).toUpperCase()}
           customerLastReadAt={customerLastReadAt}
           onLoadOlder={onLoadOlder}
           onRetry={retryMessage}
@@ -1141,6 +1145,7 @@ interface MessageListProps {
   isLoadingOlder: boolean;
   hasMore: boolean;
   isCustomerTyping: boolean;
+  customerInitial?: string | undefined;
   customerLastReadAt: string | null;
   onLoadOlder?: (container: HTMLDivElement | null) => void;
   onRetry: (message: any) => void;
@@ -1177,6 +1182,7 @@ const MessageList = memo(function MessageList({
   isLoadingOlder,
   hasMore,
   isCustomerTyping,
+  customerInitial,
   onLoadOlder,
   onRetry,
   onSendOtp,
@@ -1190,12 +1196,18 @@ const MessageList = memo(function MessageList({
   const atBottom = useRef(true);
   const lastSeen = useRef<{ thread: string; first?: string; last?: string }>({ thread: "" });
   const [unseen, setUnseen] = useState(0);
+  /* Reading older messages: «يكتب الآن» is then said on the button that leads down. */
+  const [away, setAway] = useState(false);
 
   const toBottom = (smooth: boolean) => {
     const el = containerRef.current;
     if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+    el.scrollTo({
+      top: el.scrollHeight,
+      behavior: smooth && !prefersReducedMotion() ? "smooth" : "auto",
+    });
     atBottom.current = true;
+    setAway(false);
     setUnseen(0);
   };
 
@@ -1271,6 +1283,7 @@ const MessageList = memo(function MessageList({
     const el = containerRef.current;
     if (!el) return;
     atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
+    setAway(!atBottom.current);
     if (atBottom.current && unseen) setUnseen(0);
     if (el.scrollTop < 80 && hasMore && !isLoadingOlder && onLoadOlder) onLoadOlder(el);
   };
@@ -1336,27 +1349,13 @@ const MessageList = memo(function MessageList({
             </>
           )}
 
-          {/* Animated Typing Indicator */}
+          {/*
+            The customer is writing: the last row, on the customer's side
+            (left, where their bubbles are) with their initial. It stood on
+            the admin's own side, under whatever the admin had sent.
+          */}
           {isCustomerTyping && (
-            <div className="flex justify-start mb-2 px-1">
-              <div className="flex w-fit items-center gap-1.5 rounded-2xl rounded-tr-sm bg-card border border-border px-4 py-3">
-                <span className="flex gap-1">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
-                    style={{ animationDelay: "0ms" }}
-                  />
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
-                    style={{ animationDelay: "150ms" }}
-                  />
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500/60 animate-bounce"
-                    style={{ animationDelay: "300ms" }}
-                  />
-                </span>
-                <span className="text-xs text-muted-foreground">العميل يكتب الآن...</span>
-              </div>
-            </div>
+            <TypingIndicator who="customer" label="العميل يكتب الآن" initial={customerInitial} />
           )}
         </div>
       </div>
@@ -1371,14 +1370,20 @@ const MessageList = memo(function MessageList({
           الانتقال إلى آخر الرسائل
         </button>
       )}
-      {unseen > 0 && !(hasNewer && onJumpToLatest) && (
+      {(unseen > 0 || (isCustomerTyping && away)) && !(hasNewer && onJumpToLatest) && (
         <button
           type="button"
           onClick={() => toBottom(true)}
-          className="absolute bottom-3 left-1/2 flex h-10 -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground shadow-md cursor-pointer"
+          className="absolute bottom-3 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground shadow-md cursor-pointer"
         >
           <ArrowDown className="size-4" />
-          {unseen === 1 ? "رسالة جديدة" : `${unseen} رسائل جديدة`}
+          {unseen > 0 && <span>{unseen === 1 ? "رسالة جديدة" : `${unseen} رسائل جديدة`}</span>}
+          {isCustomerTyping && away && (
+            <>
+              <span>{unseen > 0 ? "· يكتب الآن" : "العميل يكتب الآن"}</span>
+              <TypingDots />
+            </>
+          )}
         </button>
       )}
     </div>
@@ -1467,7 +1472,11 @@ export const Composer = memo(
     const voice = useVoiceRecorder();
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
-    const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    /* «الدعم يكتب» to the customer, repeated while the admin keeps typing. */
+    const typingBeacon = useMemo(
+      () => createTypingBeacon((id, typing) => void api.sendTyping(id, typing, "admin")),
+      [],
+    );
     const textRef = useRef(text);
     textRef.current = text;
     const draftTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1486,13 +1495,9 @@ export const Composer = memo(
       return () => {
         if (draftTimer.current) clearTimeout(draftTimer.current);
         writeDraft(threadId, textRef.current);
-        if (typingTimeoutRef.current) {
-          clearTimeout(typingTimeoutRef.current);
-          typingTimeoutRef.current = null;
-          void api.sendTyping(threadId, false, "admin");
-        }
+        typingBeacon.stop();
       };
-    }, [threadId]);
+    }, [threadId, typingBeacon]);
 
     useLayoutEffect(autosize, [text, autosize]);
 
@@ -1550,17 +1555,7 @@ export const Composer = memo(
       });
     };
 
-    const signalTyping = () => {
-      if (!typingTimeoutRef.current) {
-        void api.sendTyping(threadId, true, "admin");
-      } else {
-        clearTimeout(typingTimeoutRef.current);
-      }
-      typingTimeoutRef.current = setTimeout(() => {
-        void api.sendTyping(threadId, false, "admin");
-        typingTimeoutRef.current = null;
-      }, 2500);
-    };
+    const signalTyping = () => typingBeacon.key(threadId);
 
     const handleSend = () => {
       const value = textRef.current.trim();
@@ -1569,11 +1564,7 @@ export const Composer = memo(
       updateText("");
       if (draftTimer.current) clearTimeout(draftTimer.current);
       writeDraft(threadId, "");
-      if (typingTimeoutRef.current) {
-        clearTimeout(typingTimeoutRef.current);
-        typingTimeoutRef.current = null;
-        void api.sendTyping(threadId, false, "admin");
-      }
+      typingBeacon.stop();
     };
 
     const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {

@@ -49,7 +49,7 @@ vi.mock("./chat-realtime.server", () => ({
   chatRealtime: { broadcast: () => undefined },
 }));
 
-const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
+const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8").replaceAll("\r\n","\n");
 
 const delivery = read("src/lib/order-delivery-items.server.ts");
 const completion = read("src/lib/order-completion.server.ts");

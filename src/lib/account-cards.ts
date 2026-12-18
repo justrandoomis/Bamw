@@ -1,3 +1,4 @@
+import { readTutorial, type Tutorial } from "./tutorial";
 /**
  * Normalization for legacy "account delivery" chat cards.
  *
@@ -19,6 +20,7 @@ export interface NormalizedAccountCard {
   verificationCode: string | null;
   text: string | null;
   images: string[];
+  tutorial?: Tutorial;
   /** true when a legacy ciphertext exists but cannot be shown */
   hasProtectedLegacyPassword: boolean;
   legacyOrderItemId: string | null;
@@ -86,6 +88,7 @@ export function normalizeAccountCard(
   if (!type) return null;
   const body = rawBody ?? {};
 
+  const tutorial = type === "instructions" ? readTutorial(body) : null;
   const accountUser =
     cleanFieldValue(body["accountUser"]) ??
     cleanFieldValue(body["account_user"]) ??
@@ -107,7 +110,8 @@ export function normalizeAccountCard(
         ? (cleanFieldValue(body["verificationCode"]) ?? cleanFieldValue(body["code"]))
         : null,
     text: cleanFieldValue(body["text"]) ?? cleanFieldValue(body["instructions"]),
-    images,
+    images: type === "instructions" ? (tutorial?.images ?? []) : images,
+    ...(tutorial ? { tutorial } : {}),
     hasProtectedLegacyPassword: type === "credentials" && hasProtectedLegacyPassword(body),
     legacyOrderItemId:
       cleanFieldValue(body["legacyOrderItemId"]) ?? cleanFieldValue(body["sourceOrderItemId"]),
@@ -123,7 +127,7 @@ export function isRenderableAccountCard(card: NormalizedAccountCard): boolean {
   if (card.type === "verification") {
     return Boolean(card.verificationCode || card.accountUser || card.title);
   }
-  return Boolean(card.text || card.images.length);
+  return Boolean(card.text || card.images.length || card.tutorial?.steps.length);
 }
 
 export interface LegacyDeliveryCardRow {

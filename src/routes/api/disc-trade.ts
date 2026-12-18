@@ -10,6 +10,7 @@ import {
   canTransition,
   initialTradeStatus,
   normalizeTradeStatus,
+  TRADE_STATUS_LABEL_AR,
   type TradeRule,
   type TradeStatus,
 } from "@/lib/trade-calc";
@@ -50,26 +51,20 @@ const OPEN_DURING_MAINTENANCE = new Set([
   "admin_update",
 ]);
 
-async function notify(text: string, userId?: string) {
-  try {
-    const { sendTelegramMessage } = await import("@/lib/telegram.server");
-    const { d1First } = await import("@/lib/d1.server");
-
-    let chatId: string | undefined;
-    if (userId) {
-      const link = await d1First<{ telegram_chat_id: number }>(
-        "SELECT telegram_chat_id FROM telegram_links WHERE user_id = ?",
-        userId,
-      );
-      if (link) chatId = String(link.telegram_chat_id);
-    }
-
-    if (chatId) {
-      await sendTelegramMessage(chatId, text);
-    }
-  } catch {
-    // Notifications must never break the trade lifecycle.
-  }
+/** Tell the member where their trade stands. Never breaks the trade lifecycle. */
+async function notify(tradeId: string, what: string, text: string, userId?: string) {
+  if (!userId) return;
+  const { notifyMember } = await import("@/lib/member-notify.server");
+  await notifyMember({
+    type: "request_update",
+    userId,
+    // A reopened trade can reach the same state again on another day.
+    key: `trade:${tradeId}:${what}:${now().slice(0, 13)}`,
+    title: "تحديث على مقايضتك",
+    body: text,
+    path: "/disc_trade",
+    button: "فتح المقايضة",
+  });
 }
 
 async function appendStatus(tradeId: string, status: string, actor: string, note?: string) {
@@ -371,7 +366,6 @@ export const Route = createFileRoute("/api/disc-trade")({
               tradeId,
             );
             await appendStatus(tradeId, "customer_approved", user.id, `payout:${payout}`);
-            await notify(`🔄 المستخدم قبل عرض المقايضة ${tradeId} (${payout})`);
             return json({ success: true });
           }
 
@@ -477,7 +471,14 @@ export const Route = createFileRoute("/api/disc-trade")({
                 actor,
                 data["note"] ? String(data["note"]) : undefined,
               );
-              await notify(`🔄 تحديث حالة المقايضة ${tradeId}: ${next}`, trade.user_id);
+              await notify(
+                tradeId,
+                next,
+                next === "awaiting_customer_approval"
+                  ? "وصلك عرض على قرصك، وننتظر موافقتك."
+                  : `الحالة الآن: ${TRADE_STATUS_LABEL_AR[next]}`,
+                trade.user_id,
+              );
 
               /*
                 Settlement happens when the trade completes. The three former
@@ -539,7 +540,9 @@ export const Route = createFileRoute("/api/disc-trade")({
                   );
                   await appendStatus(tradeId, "completed", "system", "تسوية نقدية");
                   await notify(
-                    `✅ اكتملت مقايضتك. المبلغ ${creditAmount.toLocaleString()} د.ع يُسلَّم نقداً حسب اختيارك، وليس رصيداً في المحفظة.`,
+                    tradeId,
+                    "cash",
+                    `اكتملت مقايضتك. المبلغ ${creditAmount.toLocaleString()} د.ع يُسلَّم نقداً حسب اختيارك، وليس رصيداً في المحفظة.`,
                     trade.user_id,
                   );
                   try {
@@ -588,7 +591,9 @@ export const Route = createFileRoute("/api/disc-trade")({
 
                     await appendStatus(tradeId, "completed", "system", "تم الدفع تلقائياً");
                     await notify(
-                      `🎉 تم إيداع رصيد المقايضة (${creditAmount.toLocaleString()} د.ع) في محفظتك بنجاح!`,
+                      tradeId,
+                      "credited",
+                      `تم إيداع رصيد المقايضة (${creditAmount.toLocaleString()} د.ع) في محفظتك بنجاح!`,
                       trade.user_id,
                     );
                   } catch (walletErr: any) {

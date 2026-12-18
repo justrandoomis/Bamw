@@ -374,7 +374,18 @@ export interface AccountBundle {
    * replaces the plain name, and this entry stops being rendered — the bundle
    * updates itself with no second edit.
    */
-  pendingGames?: { id: string; name: string }[];
+  pendingGames?: {
+    id: string;
+    name: string;
+    /** Its picture. Added to what shoppers get (`publicBundles`), never stored. */
+    image?: string;
+  }[];
+  /**
+   * Whose picture the bundle shows: `auto` draws all of its games, `custom`
+   * shows `image`. Absent on bundles saved before the admin was asked; see
+   * `hasCustomPicture`.
+   */
+  imageMode?: "auto" | "custom";
   isActive: boolean;
   badge?: string;
   badgeEn?: string;
@@ -1000,6 +1011,14 @@ export interface Order {
   needsAddress: boolean;
   threadId: string;
   cancelledAt?: string;
+  /** What a refund gave back to the wallet. Read by `finance.ts`. */
+  refundedAmount?: number;
+  /**
+   * The customer's answer when the order missed its 24 hours: called off, or
+   * kept for nothing. Written with the refund itself — see
+   * `delivery-guarantee.server.ts` — and never overwritten by a later save.
+   */
+  guarantee?: { choice: "cancel" | "keep"; refundedIqd: number; at: string };
   completedAt?: string;
   customerConfirmedAt?: string;
   autoCompletedAt?: string;

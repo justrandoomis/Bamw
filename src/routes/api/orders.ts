@@ -109,6 +109,23 @@ export const Route = createFileRoute("/api/orders")({
           const url = new URL(request.url);
           const orderId = url.searchParams.get("orderId");
 
+          /*
+            The clock on its own, for a screen that already shows the order —
+            the chat asks for this instead of loading the conversation again.
+          */
+          const guaranteeId = url.searchParams.get("guarantee");
+          if (guaranteeId) {
+            const order = await getOrder(guaranteeId);
+            if (!order || order.userId !== user.id) {
+              return json({ error: "not_found" }, { status: 404 });
+            }
+            const { guaranteesFor } = await import("@/lib/delivery-guarantee.server");
+            return json(
+              { guarantee: (await guaranteesFor([order]))[order.id] ?? null },
+              { headers: { "cache-control": "private, no-store" } },
+            );
+          }
+
           if (orderId) {
             let order = await getOrder(orderId);
             if (!order || (order!.userId !== user.id && !user.isAdmin)) {
@@ -140,7 +157,13 @@ export const Route = createFileRoute("/api/orders")({
             user.isAdmin && url.searchParams.get("all")
               ? await listOrders()
               : await listOrdersByUser(user.id);
-          return json({ orders: orders.map((row) => redactOrder(row, user)) });
+          /* A clock that cannot be read must not take the order list with it. */
+          const { guaranteesFor } = await import("@/lib/delivery-guarantee.server");
+          const guarantees = await guaranteesFor(orders).catch((error) => {
+            console.error("[api:orders:guarantees_failed]", error);
+            return {};
+          });
+          return json({ orders: orders.map((row) => redactOrder(row, user)), guarantees });
         }),
       POST: async ({ request }) =>
         guard(async () => {
@@ -255,7 +278,10 @@ export const Route = createFileRoute("/api/orders")({
               | "confirm_received"
               | "submit_login_proof"
               | "account_next"
-              | "report_delivery_issue";
+              | "report_delivery_issue"
+              | "choose_guarantee";
+            /** With `choose_guarantee`: "cancel" or "keep". Never an amount. */
+            choice?: string;
             itemId?: string;
             deliveryItemId?: string;
             imageUrl?: string;
@@ -438,6 +464,33 @@ export const Route = createFileRoute("/api/orders")({
                 error instanceof Error ? error.message : error?.message || "delivery_issue_failed";
               return json({ error: code }, { status: 409 });
             }
+          }
+
+          /*
+            The order missed its 24 hours and the customer answers: call it off
+            and take the money back, or keep it for nothing. Whether the choice
+            is open, and what it is worth, are decided on the server.
+          */
+          if (data.action === "choose_guarantee") {
+            if (order!.userId !== user.id) return json({ error: "forbidden" }, { status: 403 });
+            if (data.choice !== "cancel" && data.choice !== "keep") {
+              return json({ error: "invalid_choice" }, { status: 400 });
+            }
+            const throttle = await consumeRateLimit(request, "order-guarantee", 10, 10 * 60, user.id);
+            if (!throttle.allowed) return rateLimitResponse(throttle.retryAfter);
+            const { chooseGuarantee } = await import("@/lib/delivery-guarantee.server");
+            const outcome = await chooseGuarantee({
+              orderId: order!.id,
+              userId: user.id,
+              choice: data.choice,
+            });
+            if (!outcome.ok) {
+              return json(
+                { error: outcome.code, guarantee: outcome.view },
+                { status: outcome.code === "not_found" ? 404 : 409 },
+              );
+            }
+            return json({ order: redactOrder(outcome.order, user), guarantee: outcome.view });
           }
 
           // Staff Actions
