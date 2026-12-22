@@ -29,7 +29,7 @@
   //   bunx wrangler secret put OWNER_PHONES
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pixel-cart-cloud",
-  "main": "dist/server/server.js",
+  "main": "worker.mjs",
   "compatibility_date": "2026-08-28",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {

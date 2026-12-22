@@ -114,7 +114,7 @@ jobs:
       #
       # Build is the one that answers the question a deploy asks: `npm run
       # build` is `vite build` plus scripts/verify-cloudflare-bundle.mjs, which
-      # checks the Worker entry points at dist/server/server.js and that fetch,
+      # checks the Worker entry points at worker.mjs and that fetch,
       # queue, scheduled and the ChatRealtimeDO binding are all exported. A
       # bundle that fails it cannot serve, so nothing is uploaded.
       #

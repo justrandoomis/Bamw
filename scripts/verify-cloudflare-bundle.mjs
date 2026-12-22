@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const expectedMain = "dist/server/server.js";
+const expectedMain = "worker.mjs";
 const config = readFileSync(resolve("wrangler.jsonc"), "utf8");
 
 function fail(message) {
@@ -21,7 +21,8 @@ if (!/"class_name"\s*:\s*"ChatRealtimeDO"/.test(config)) {
 }
 
 const bundlePath = resolve(expectedMain);
-if (!existsSync(bundlePath)) fail(`${expectedMain} was not produced by Vite`);
+if (!existsSync(bundlePath)) fail(`${expectedMain} is missing`);
+if (!existsSync(resolve("dist/server/server.js"))) fail("Vite did not produce the SSR bundle");
 
 let worker;
 try {
@@ -30,6 +31,8 @@ try {
   fail(`unable to import ${expectedMain}: ${error?.stack || error}`);
 }
 
+const unexpected = Object.keys(worker).filter((key) => !["default", "ChatRealtimeDO"].includes(key));
+if (unexpected.length) fail(`unexpected Worker exports: ${unexpected.join(", ")}`);
 if (typeof worker.ChatRealtimeDO !== "function") {
   fail("named export ChatRealtimeDO is missing");
 }
