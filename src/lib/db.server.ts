@@ -80,7 +80,7 @@ import { ADMIN_FINISHED_ORDER_STATUSES, ORDER_STATUSES } from "./types";
  * Executes multiple D1 statements in a single batch transaction.
  * Falls back to sequential execution in non-D1 environments.
  */
-export async function d1Batch(sqls: { sql: string; params: unknown[] }[]) {
+export async function d1Batch(sqls: { sql: string; params: unknown[] }[], options?: { atomic: boolean }) {
   const db = getD1();
   if (db && db.batch) {
     // `.bind()` with no arguments is not accepted by every D1 adapter, and a
@@ -90,6 +90,7 @@ export async function d1Batch(sqls: { sql: string; params: unknown[] }[]) {
     );
     return db.batch(stmts);
   } else {
+    if (options?.atomic) throw new Error("Transactional D1 batch required");
     for (const s of sqls) {
       await d1RawRun(s.sql, ...s.params);
     }

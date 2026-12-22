@@ -1,5 +1,4 @@
 import { useProgressiveList } from "@/hooks/useProgressiveList";
-import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import {
@@ -16,7 +15,7 @@ import {
 
 import AppShell from "@/components/AppShell";
 import { BundleCard } from "@/components/BundleCard";
-import { api } from "@/lib/api";
+import { useStoreData } from "@/hooks/useStoreData";
 import { getAccountTypeInfo } from "@/lib/bundles";
 import type { AccountBundle, Product } from "@/lib/types";
 import { playSound } from "@/utils/audio";
@@ -65,10 +64,7 @@ function BundlesIndexPage() {
     "featured",
   );
 
-  const { data: store, isLoading } = useQuery({
-    queryKey: ["store", "full"],
-    queryFn: () => api.store(),
-  });
+  const { data: store, isLoading } = useStoreData();
 
   const products = useMemo(() => (store?.products ?? []) as Product[], [store?.products]);
   const bundles = useMemo(() => (store?.bundles ?? []) as AccountBundle[], [store?.bundles]);

@@ -81,15 +81,14 @@ describe("the guard still drops what the shop composed wrongly", () => {
 
 describe("every customer-written field is scrubbed on the way in", () => {
   it.each([
-    ["the support card's message text", "redactSecrets(message.text"],
-    ["the escalation excerpt", "redactSecrets((params.lastUserText"],
     ["the game request's notes", "redactSecrets(request.notes)"],
     ["the game request's product name", "redactSecrets(request.productName)"],
   ])("%s", (_name, marker) => {
     expect(notifications).toContain(marker);
   });
 
-  it("scrubs before escaping, so the marker is not double-processed", () => {
-    expect(notifications).toContain("escapeHtml(redactSecrets(message.text");
+  it("keeps free-form chat and escalation content in the authenticated inbox", () => {
+    expect(notifications).not.toMatch(/message\.text|thread\.subject|params\.lastUserText/);
+    expect(notifications).toContain("escapeHtml(redactSecrets(request.productName)");
   });
 });

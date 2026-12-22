@@ -111,8 +111,6 @@ export async function callTelegram<T = any>(
   const url = `${host}/bot${token}/${method}`;
 
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
 
     const response = await fetch(url, {
       method: "POST",
@@ -120,10 +118,9 @@ export async function callTelegram<T = any>(
         "content-type": "application/json",
       },
       body: JSON.stringify(payload ?? {}),
-      signal: controller.signal,
+      signal: AbortSignal.timeout(10000),
     });
 
-    clearTimeout(timeoutId);
 
     let data: TelegramResponse<T>;
     try {
@@ -137,8 +134,7 @@ export async function callTelegram<T = any>(
     if (!response.ok || !data.ok) {
       console.error(`[telegram:error] ${method} failed`, {
         status: response.status,
-        error_code: data.error_code,
-        description: data.description,
+        error_code: Number.isInteger(data.error_code) ? data.error_code : undefined,
       });
     }
 
@@ -146,12 +142,12 @@ export async function callTelegram<T = any>(
   } catch (error: any) {
     console.error(
       `[telegram:error] ${method} network failure`,
-      error?.name === "AbortError" ? "TIMEOUT" : String(error),
+      (error?.name === "AbortError" || error?.name === "TimeoutError") ? "TIMEOUT" : "NETWORK_ERROR",
     );
 
     return {
       ok: false,
-      error: error?.name === "AbortError" ? "TIMEOUT" : "NETWORK_ERROR",
+      error: (error?.name === "AbortError" || error?.name === "TimeoutError") ? "TIMEOUT" : "NETWORK_ERROR",
     };
   }
 }
@@ -264,7 +260,6 @@ export async function sendTelegramMessage(
   */
   if (!res.ok && payload["reply_markup"] && /BUTTON/i.test(res.description ?? "")) {
     console.warn("[telegram:keyboard_rejected]", {
-      description: res.description,
       retrying_without_buttons: true,
     });
     const { reply_markup: _rejected, ...withoutButtons } = payload;
@@ -330,14 +325,11 @@ export async function sendTelegramPhoto(
   );
 
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 20000);
     const response = await fetch(`${telegramApiHost()}/bot${token}/sendPhoto`, {
       method: "POST",
       body: form,
-      signal: controller.signal,
+      signal: AbortSignal.timeout(20000),
     });
-    clearTimeout(timeoutId);
 
     let data: TelegramResponse;
     try {
@@ -349,17 +341,16 @@ export async function sendTelegramPhoto(
     if (!data.ok) {
       console.error("[telegram:error] sendPhoto failed", {
         status: response.status,
-        error_code: data.error_code,
-        description: data.description,
+        error_code: Number.isInteger(data.error_code) ? data.error_code : undefined,
       });
     }
     return data;
   } catch (error: any) {
     console.error(
       "[telegram:error] sendPhoto network failure",
-      error?.name === "AbortError" ? "TIMEOUT" : String(error),
+      (error?.name === "AbortError" || error?.name === "TimeoutError") ? "TIMEOUT" : "NETWORK_ERROR",
     );
-    return { ok: false, error: error?.name === "AbortError" ? "TIMEOUT" : "NETWORK_ERROR" };
+    return { ok: false, error: (error?.name === "AbortError" || error?.name === "TimeoutError") ? "TIMEOUT" : "NETWORK_ERROR" };
   }
 }
 
@@ -477,11 +468,8 @@ export async function reconcileTelegramWebhook(force = false): Promise<boolean> 
     let secret: string;
     try {
       secret = requireWebhookSecret();
-    } catch (error) {
-      console.error(
-        "[telegram:error] webhook reconciliation skipped: secret not configured",
-        error instanceof Error ? error.message : "unknown",
-      );
+    } catch {
+      console.error("[telegram:error] webhook reconciliation skipped: secret not configured");
       return false;
     }
 
@@ -630,11 +618,8 @@ export async function verifyTelegramInitData(initData: string): Promise<{
       authDate,
       ...(startParam ? { startParam } : {}),
     };
-  } catch (err) {
-    console.error(
-      "[telegram:error] initData verification failed:",
-      err instanceof Error ? err.message : String(err),
-    );
+  } catch {
+    console.error("[telegram:error] initData verification failed");
     return { valid: false, reason: "malformed" };
   }
 }

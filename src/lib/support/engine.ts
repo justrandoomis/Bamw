@@ -494,6 +494,8 @@ export function supportAnswer(
   ): SupportReply => {
     const nextMemory: SupportMemory = {
       ...memory,
+      lastIntent: detection.intent,
+      ...(detection.products[0] ? {focusProductId:detection.products[0].id}:{}),
       ...(options.memory ?? {}),
       offeredArticles: options.articleId
         ? [...new Set([...memory.offeredArticles, options.articleId])]
@@ -530,6 +532,8 @@ export function supportAnswer(
   */
   if (
     hint?.generatedResponse &&
+    !hint.needsHuman && detection.intent !== "human_agent" &&
+    !["charged_wrong","topup_missing","refund_cancel","order_status","order_where","verification_code"].includes(detection.intent) &&
     ![
       "charged_wrong",
       "topup_missing",
@@ -541,7 +545,7 @@ export function supportAnswer(
     !/انخصم.*مرتين|خصم.*مكرر|charged twice|double charged/i.test(input) &&
     !base.unknownOrderCode &&
     !looksLikeSecret(input) &&
-    generatedReplyIsSafe(hint.generatedResponse, ctx)
+    generatedReplyIsSafe(hint.generatedResponse, { ...ctx, products: detection.products, orders: [], activeOrder: undefined, wallet: undefined, delivery: undefined })
   ) {
     const cards: SupportCard[] = [];
     if (detection.products.length) {
@@ -659,8 +663,8 @@ export function supportAnswer(
   )
     return build(
       say(
-        "للطلبات المشمولة بالضمان، المهلة 24 ساعة من الدفع. راجع العدّاد في صفحة الطلب (/orders). إذا انتهت المهلة قبل التسليم تقدر تختار الإلغاء أو متابعة الطلب مجاناً واسترجاع المبلغ للمحفظة.",
-        "Covered orders have 24 hours from payment. Check /orders for the timer and available refund options.",
+        "للطلبات المشمولة بالضمان، المهلة 24 ساعة من بدء التجهيز. راجع العدّاد في صفحة الطلب (/orders). إذا انتهت المهلة قبل التسليم تقدر تختار الإلغاء أو متابعة الطلب مجاناً واسترجاع المبلغ للمحفظة.",
+        "Covered orders have 24 hours from the start of preparation. Check /orders for the timer and available refund options.",
       ),
       { reason: "guarantee_terms" },
     );

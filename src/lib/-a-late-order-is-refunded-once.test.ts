@@ -26,9 +26,11 @@ vi.mock("./telegram-notifications.server", () => ({
     sent.admin.push(text);
     return { ok: true };
   },
-  notifyUserOrderStatus: async (input: { statusText?: string }) => {
-    sent.member.push(input.statusText ?? "");
-    return true;
+}));
+vi.mock("./member-notify.server", () => ({
+  notifyMember: async (event: { type: string }) => {
+    sent.member.push(event.type);
+    return "sent";
   },
 }));
 
@@ -165,6 +167,9 @@ const viewOf = async (id: string, hours: number) =>
   (await guarantee.guaranteesFor([(await store.getOrder(id))!], PAID + hours * HOUR))[id];
 
 beforeEach(async () => {
+  db.raw.exec(
+    "CREATE TABLE IF NOT EXISTS order_preparation_starts(order_id TEXT PRIMARY KEY,started_at TEXT NOT NULL,staff_id TEXT NOT NULL); DELETE FROM order_preparation_starts;",
+  );
   sent.admin.length = 0;
   sent.member.length = 0;
   db.raw.exec(`DELETE FROM users; DELETE FROM orders; DELETE FROM wallet_transactions;
@@ -180,11 +185,12 @@ beforeEach(async () => {
   db.raw
     .prepare(`INSERT INTO store_kv VALUES ('delivery_guarantee_periods', ?, '')`)
     .run(JSON.stringify([{ from: at(-1000), to: null }]));
+  db.raw.prepare("INSERT INTO store_kv VALUES ('preparation_clock_from',?, '')").run(at(1000));
 });
 
 describe("the clock", () => {
   const clock = (slots: GuaranteeSlot[], hours: number) =>
-    guaranteeClock({ paidAt: at(0), slots, now: PAID + hours * HOUR });
+    guaranteeClock({ startedAt: at(0), slots, now: PAID + hours * HOUR });
 
   it("runs from the payment, and is late at exactly 24 hours", () => {
     expect(clock([{ status: "draft" }], 23).remainingMs).toBe(HOUR);
@@ -224,6 +230,29 @@ describe("the clock", () => {
 });
 
 describe("the customer's choice", () => {
+  it("uses the recorded manual completion time when there was no OTP", async () => {
+    seed(order("manual"), { status: "completed" });
+    db.raw
+      .prepare("UPDATE order_delivery_items SET completed_at=? WHERE order_id='manual'")
+      .run(at(25));
+    expect((await viewOf("manual", 26))?.choices).toEqual(["keep"]);
+    expect((await choose("manual", "cancel", 26)).ok).toBe(false);
+    expect((await choose("manual", "keep", 26)).ok).toBe(true);
+    expect(refunds("manual")).toBe(1);
+  });
+  it("waits for preparation, keeps the first staff start and locks early claims", async () => {
+    db.raw.prepare("UPDATE store_kv SET value=? WHERE key='preparation_clock_from'").run(at(-1));
+    seed(order("new"));
+    expect((await viewOf("new", 40))?.state).toBe("waiting");
+    expect((await choose("new", "cancel", 40)).ok).toBe(false);
+    db.raw.prepare("INSERT INTO order_preparation_starts VALUES ('new',?,'original')").run(at(36));
+    await guarantee.beginPreparation("new", "other");
+    expect((await viewOf("new", 40))?.remainingMs).toBe(20 * HOUR);
+    expect((await choose("new", "keep", 59.99)).ok).toBe(false);
+    expect((await choose("new", "keep", 60)).ok).toBe(true);
+    expect(refunds("new")).toBe(1);
+  });
+
   it("starts at the debit, not the order draft, and rejects ambiguous payments", async () => {
     seed(order("a"));
     db.raw.prepare("UPDATE wallet_transactions SET created_at=? WHERE order_id='a'").run(at(5));
@@ -269,6 +298,40 @@ describe("the customer's choice", () => {
     expect(await choose("a", "keep")).toMatchObject({ ok: true, view: { state: "refunded_kept" } });
     expect(balance()).toBe(10_000);
     expect((await store.getOrder("a"))?.status).toBe("processing");
+  });
+
+  it("rolls back a refund on audit failure and records one audit after concurrent retries", async () => {
+    seed(order("audit"));
+    db.raw.exec("CREATE TEMP TRIGGER fail_audit BEFORE INSERT ON audit_logs BEGIN SELECT RAISE(ABORT,'audit failed'); END");
+    try {
+      await expect(choose("audit", "cancel")).rejects.toThrow();
+      expect(balance()).toBe(1000);
+      expect(refunds("audit")).toBe(0);
+      expect((await viewOf("audit", 25))?.state).toBe("late");
+    } finally {
+      db.raw.exec("DROP TRIGGER fail_audit");
+    }
+    await Promise.all([choose("audit", "cancel"), choose("audit", "cancel")]);
+    expect(refunds("audit")).toBe(1);
+    expect(one<{ n: number }>("SELECT COUNT(*) AS n FROM audit_logs a JOIN wallet_transactions w ON w.id=json_extract(a.details,'$.refundTxId') WHERE a.entity_id='audit' AND a.action='delivery_guarantee'").n).toBe(1);
+  });
+
+  it("rolls back the entire refund when the final order write fails", async () => {
+    seed(order("rollback"));
+    db.raw.exec(
+      "CREATE TEMP TRIGGER fail_order BEFORE UPDATE ON orders WHEN OLD.id='rollback' BEGIN SELECT RAISE(ABORT,'write failed'); END",
+    );
+    try {
+      await expect(choose("rollback", "keep")).rejects.toThrow();
+      expect(balance()).toBe(1000);
+      expect(refunds("rollback")).toBe(0);
+      expect((await viewOf("rollback", 25))?.state).toBe("late");
+    } finally {
+      db.raw.exec("DROP TRIGGER fail_order");
+    }
+    expect((await choose("rollback", "keep")).ok).toBe(true);
+    expect(refunds("rollback")).toBe(1);
+    expect(sent.member).toEqual(["order_refunded"]);
   });
 
   it("pays once, whatever is pressed and however often", async () => {
@@ -409,7 +472,7 @@ describe("the sweep", () => {
       warned: 0,
       late: 0,
     });
-    expect(sent.member).toHaveLength(1);
+    expect(sent.member).toEqual(["delivery_overdue"]);
     expect(sent.admin).toHaveLength(2);
     expect(balance()).toBe(1000);
   });
@@ -433,4 +496,17 @@ describe("the admin's switch", () => {
     expect(await viewOf("after", 30)).toBeUndefined();
     expect((await guarantee.guaranteeSummary(PAID + 30 * HOUR)).on).toBe(false);
   });
+});
+
+it("can read the preparation clock before fulfillment initializes its slot table", async () => {
+  db.raw.prepare("UPDATE store_kv SET value=? WHERE key='preparation_clock_from'").run(at(-1));
+  seed(order("fresh"));
+  db.raw.exec("ALTER TABLE order_delivery_items RENAME TO saved_slots");
+  try {
+    expect((await viewOf("fresh", 25))?.state).toBe("waiting");
+    expect((await choose("fresh","keep",25)).ok).toBe(false);
+    expect(balance()).toBe(1000);
+  } finally {
+    db.raw.exec("DROP TABLE IF EXISTS order_delivery_items; ALTER TABLE saved_slots RENAME TO order_delivery_items");
+  }
 });

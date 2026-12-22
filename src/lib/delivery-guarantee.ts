@@ -1,4 +1,4 @@
-/** One elapsed day from the server-recorded payment. */
+/** One elapsed day from the first server-recorded preparation action. */
 export const DELIVERY_GUARANTEE_HOURS = 24;
 export const DELIVERY_GUARANTEE_MS = DELIVERY_GUARANTEE_HOURS * 60 * 60 * 1_000;
 
@@ -28,11 +28,6 @@ export interface GuaranteeClock {
   /** What is left of the shop's 24 hours. Never negative. */
   remainingMs: number;
   deliveredAt: number | null;
-  /**
-   * Closed by an admin as delivered outside the tool: the slots carry the time
-   * of the click, not of the delivery, so they cannot prove it was late.
-   */
-  closedByHand: boolean;
 }
 
 const time = (value: string | null | undefined): number | null => {
@@ -45,21 +40,20 @@ const finishedSlot = (slot: GuaranteeSlot) =>
   slot.status === "otp_sent" || slot.status === "completed";
 
 export function guaranteeClock(input: {
-  paidAt: string;
+  startedAt: string;
   slots: readonly GuaranteeSlot[];
   now: number;
 }): GuaranteeClock {
   const { slots, now } = input;
-  const paidAt = time(input.paidAt) ?? now;
+  const startedAt = time(input.startedAt) ?? now;
 
   const isDelivered = slots.length > 0 && slots.every(finishedSlot);
   const deliveredAt = isDelivered
-    ? Math.max(...slots.map((slot) => time(slot.otpSentAt) ?? time(slot.completedAt) ?? paidAt))
+    ? Math.max(...slots.map((slot) => time(slot.otpSentAt) ?? time(slot.completedAt) ?? startedAt))
     : null;
-  const closedByHand = isDelivered && slots.some((slot) => time(slot.otpSentAt) === null);
-  const end = Math.max(paidAt, deliveredAt ?? now);
+  const end = Math.max(startedAt, deliveredAt ?? now);
 
-  const deadline = paidAt + DELIVERY_GUARANTEE_MS;
+  const deadline = startedAt + DELIVERY_GUARANTEE_MS;
   const remainingMs = Math.max(0, deadline - end);
   // Delivery exactly at the deadline meets the promise. An open order at that instant is late.
   const late = deliveredAt === null ? now >= deadline : deliveredAt > deadline;
@@ -69,13 +63,12 @@ export function guaranteeClock(input: {
     deadlineAt: isDelivered || late ? null : deadline,
     remainingMs,
     deliveredAt,
-    closedByHand,
   };
 }
 
 /** What a member's screen is told. Nothing here is staff-only. */
 export interface GuaranteeView {
-  state: "running" | "late" | "refunded_cancelled" | "refunded_kept";
+  state: "waiting" | "running" | "late" | "refunded_cancelled" | "refunded_kept";
   /** Milliseconds left at `serverNow`, so the phone's own clock is not trusted. */
   remainingMs: number;
   deadlineAt: string | null;
@@ -99,7 +92,7 @@ export function guaranteeLateAt(
   clock: GuaranteeClock,
   recordedLateAt?: string | null,
 ): number | null {
-  return time(recordedLateAt) ?? (clock.closedByHand ? null : clock.lateAt);
+  return time(recordedLateAt) ?? clock.lateAt;
 }
 
 export function guaranteeView(input: {
@@ -144,7 +137,7 @@ export function guaranteeView(input: {
       claimUntil: clock.deliveredAt === null ? null : new Date(claimUntil).toISOString(),
     };
   }
-  /* Delivered in time, or closed by hand: the promise was kept. */
+  /* Delivered in time: the promise was kept. */
   if (clock.phase === "delivered" || !isGuaranteeCancellable(status)) return null;
   return { ...base, state: clock.phase };
 }

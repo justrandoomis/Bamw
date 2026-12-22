@@ -47,7 +47,7 @@ import { isFullyDigitalOrder } from "@/lib/delivery-kinds";
 import { api, type AdminReplySuggestion } from "@/lib/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { prefersReducedMotion } from "@/components/chat/chatMotion";
-import { TypingDots, TypingIndicator } from "@/components/chat/TypingIndicator";
+import { TypingIndicator } from "@/components/chat/TypingIndicator";
 import { createTypingBeacon } from "@/components/chat/typingSignal";
 import { MessageCard } from "./MessageCard";
 import { AccountToolsModal } from "./AccountToolsModal";
@@ -607,6 +607,8 @@ export function ActiveConversation({
                 <span className="truncate text-[13px] font-bold text-foreground">
                   {thread.userName || "عميل"}
                 </span>
+                <span className="inline-grid shrink-0 items-center"><TypingIndicator label="يكتب الآن…" active={isCustomerTyping}/>
+                <span className={`[grid-area:1/1] ${isCustomerTyping?"invisible":""}`}>
                 {isOrderConversation ? (
                   <span className="shrink-0 text-[10px] font-bold text-muted-foreground">طلب</span>
                 ) : isAiSupport ? (
@@ -620,10 +622,11 @@ export function ActiveConversation({
                     دعم
                   </span>
                 )}
+                </span></span>
               </span>
               <span className="block truncate text-[11px] text-muted-foreground">
                 {/* On a phone the wait lives here; the header has no room for a badge. */}
-                {customerSpokeLast && thread.status === "open" && !isCustomerTyping && (
+                {customerSpokeLast && thread.status === "open" && (
                   <span
                     className={`font-bold sm:hidden ${
                       level === "late"
@@ -636,9 +639,7 @@ export function ActiveConversation({
                     ينتظر {formatWait(waitMs)} ·{" "}
                   </span>
                 )}
-                {isCustomerTyping
-                  ? "يكتب الآن…"
-                  : isCustomerOnline
+                {isCustomerOnline
                     ? "متصل الآن"
                     : thread.subject || "محادثة الدعم"}
               </span>
@@ -979,8 +980,6 @@ export function ActiveConversation({
           isLoadingMessages={isLoadingMessages}
           isLoadingOlder={isLoadingOlder}
           hasMore={hasMore}
-          isCustomerTyping={isCustomerTyping}
-          customerInitial={thread.userName?.trim().charAt(0).toUpperCase()}
           customerLastReadAt={customerLastReadAt}
           onLoadOlder={onLoadOlder}
           onRetry={retryMessage}
@@ -1144,8 +1143,6 @@ interface MessageListProps {
   isLoadingMessages: boolean;
   isLoadingOlder: boolean;
   hasMore: boolean;
-  isCustomerTyping: boolean;
-  customerInitial?: string | undefined;
   customerLastReadAt: string | null;
   onLoadOlder?: (container: HTMLDivElement | null) => void;
   onRetry: (message: any) => void;
@@ -1181,8 +1178,6 @@ const MessageList = memo(function MessageList({
   isLoadingMessages,
   isLoadingOlder,
   hasMore,
-  isCustomerTyping,
-  customerInitial,
   onLoadOlder,
   onRetry,
   onSendOtp,
@@ -1197,7 +1192,6 @@ const MessageList = memo(function MessageList({
   const lastSeen = useRef<{ thread: string; first?: string; last?: string }>({ thread: "" });
   const [unseen, setUnseen] = useState(0);
   /* Reading older messages: «يكتب الآن» is then said on the button that leads down. */
-  const [away, setAway] = useState(false);
 
   const toBottom = (smooth: boolean) => {
     const el = containerRef.current;
@@ -1207,7 +1201,6 @@ const MessageList = memo(function MessageList({
       behavior: smooth && !prefersReducedMotion() ? "smooth" : "auto",
     });
     atBottom.current = true;
-    setAway(false);
     setUnseen(0);
   };
 
@@ -1231,9 +1224,7 @@ const MessageList = memo(function MessageList({
     // Only `first` changed: older messages above — AdminInboxView keeps the place.
   }, [messages, threadId]);
 
-  useEffect(() => {
-    if (isCustomerTyping && atBottom.current) toBottom(true);
-  }, [isCustomerTyping]);
+
 
   /*
     Stay pinned while the box changes size under the messages — the phone
@@ -1283,7 +1274,6 @@ const MessageList = memo(function MessageList({
     const el = containerRef.current;
     if (!el) return;
     atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
-    setAway(!atBottom.current);
     if (atBottom.current && unseen) setUnseen(0);
     if (el.scrollTop < 80 && hasMore && !isLoadingOlder && onLoadOlder) onLoadOlder(el);
   };
@@ -1349,14 +1339,7 @@ const MessageList = memo(function MessageList({
             </>
           )}
 
-          {/*
-            The customer is writing: the last row, on the customer's side
-            (left, where their bubbles are) with their initial. It stood on
-            the admin's own side, under whatever the admin had sent.
-          */}
-          {isCustomerTyping && (
-            <TypingIndicator who="customer" label="العميل يكتب الآن" initial={customerInitial} />
-          )}
+
         </div>
       </div>
 
@@ -1370,7 +1353,7 @@ const MessageList = memo(function MessageList({
           الانتقال إلى آخر الرسائل
         </button>
       )}
-      {(unseen > 0 || (isCustomerTyping && away)) && !(hasNewer && onJumpToLatest) && (
+      {unseen > 0 && !(hasNewer && onJumpToLatest) && (
         <button
           type="button"
           onClick={() => toBottom(true)}
@@ -1378,12 +1361,7 @@ const MessageList = memo(function MessageList({
         >
           <ArrowDown className="size-4" />
           {unseen > 0 && <span>{unseen === 1 ? "رسالة جديدة" : `${unseen} رسائل جديدة`}</span>}
-          {isCustomerTyping && away && (
-            <>
-              <span>{unseen > 0 ? "· يكتب الآن" : "العميل يكتب الآن"}</span>
-              <TypingDots />
-            </>
-          )}
+
         </button>
       )}
     </div>

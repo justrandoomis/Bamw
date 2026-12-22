@@ -1,3 +1,4 @@
+import { DELIVERY_SLOT_TABLE } from "./delivery-slot-schema.server";
 /**
  * The 24-hour delivery guarantee, on the server.
  *
@@ -18,7 +19,7 @@
  */
 import { randomId } from "./crypto.server";
 import { d1All, d1First, d1Run, d1RunChanges, getD1 } from "./d1.server";
-import { appendMessage, createAuditLog, createNotification, d1Batch, getOrder } from "./db.server";
+import { appendMessage, createNotification, d1Batch, getOrder } from "./db.server";
 import {
   DELIVERY_GUARANTEE_MS,
   GUARANTEE_CLAIM_MS,
@@ -60,6 +61,12 @@ async function ensureGuaranteeSchema(): Promise<void> {
     ready = (async () => {
       await d1Run(TABLE);
       await d1Run(UNSETTLED_INDEX);
+      await d1Run(
+        "CREATE TABLE IF NOT EXISTS order_preparation_starts (order_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, staff_id TEXT NOT NULL)",
+      );
+      await d1Run(
+        "INSERT OR IGNORE INTO store_kv(key,value,updated_at) SELECT 'preparation_clock_from',stamp,stamp FROM (SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now') AS stamp);",
+      );
     })().catch((error) => {
       ready = undefined;
       throw error;
@@ -180,9 +187,33 @@ export function isGuaranteedOrder(order: Order, periods: readonly GuaranteePerio
 
 /* ------------------------------------------------------ where orders stand */
 
+// Only authenticated staff transitions start preparation. Retries cannot reset it.
+export async function beginPreparation(orderId: string, staffId: string) {
+  const statement = await preparationStatement(orderId, staffId);
+  await d1Run(statement.sql, ...statement.params);
+}
+
+export async function preparationStatement(orderId: string, staffId: string) {
+  await ensureGuaranteeSchema();
+  return {
+    sql: `INSERT OR IGNORE INTO order_preparation_starts(order_id, started_at, staff_id)
+    SELECT id, strftime('%Y-%m-%dT%H:%M:%fZ','now'), ? FROM orders
+    WHERE id=? AND payment_status='paid' AND status IN ('pending','processing','delivering')`,
+    params: [staffId, orderId],
+  };
+}
+
+// Keep existing payment-based promises. New orders wait for the first staff action.
+// The same expression guards both the read and the atomic settlement.
+function clockStart(alias: "w" | "p") {
+  return `CASE WHEN ${alias}.created_at < (SELECT value FROM store_kv WHERE key='preparation_clock_from')
+    THEN ${alias}.created_at ELSE MAX(${alias}.created_at,
+      (SELECT started_at FROM order_preparation_starts WHERE order_id=${alias}.order_id)) END`;
+}
+
 interface GuaranteeRow {
   debit_id: string;
-  paid_at: string;
+  started_at: string | null;
   paid_iqd: number;
   payer: string;
   order_id: string;
@@ -193,7 +224,7 @@ interface GuaranteeRow {
 }
 
 async function readSlots(orderIds: readonly string[]): Promise<Map<string, GuaranteeSlot[]>> {
-  const rows = await d1All<{
+  const query = () => d1All<{
     order_id: string;
     status: string;
     sent_at: string | null;
@@ -207,6 +238,13 @@ async function readSlots(orderIds: readonly string[]): Promise<Map<string, Guara
        AND archived_at IS NULL AND order_item_id IS NOT NULL`,
     JSON.stringify(orderIds),
   );
+  // A new database can serve order status before the first delivery modal runs.
+  // Never turn unrelated read errors into empty (apparently undelivered) slots.
+  const rows = await query().catch(async (error: unknown) => {
+    if (!(error instanceof Error) || !/no such table: (?:main\.)?order_delivery_items\b/i.test(error.message)) throw error;
+    await d1Run(DELIVERY_SLOT_TABLE);
+    return query();
+  });
   const byOrder = new Map<string, GuaranteeSlot[]>();
   for (const row of rows) {
     const list = byOrder.get(row.order_id) ?? [];
@@ -225,7 +263,7 @@ async function readSlots(orderIds: readonly string[]): Promise<Map<string, Guara
 async function readRows(orderIds: readonly string[]): Promise<Map<string, GuaranteeRow>> {
   const rows = await d1All<GuaranteeRow>(
     `SELECT w.id AS debit_id, w.order_id, g.late_at, g.warned_at, g.choice, g.refunded_iqd,
-            w.created_at AS paid_at, -w.amount AS paid_iqd, w.user_id AS payer
+            ${clockStart("w")} AS started_at, -w.amount AS paid_iqd, w.user_id AS payer
      FROM wallet_transactions w LEFT JOIN delivery_guarantees g ON g.order_id = w.order_id
      WHERE w.order_id IN (SELECT value FROM json_each(?)) AND w.kind = 'payment' AND w.amount < 0
      GROUP BY w.order_id HAVING COUNT(*) = 1`,
@@ -265,16 +303,29 @@ export async function guaranteesFor(
       !row ||
       row.debit_id !== order.paymentReference ||
       row.payer !== order.userId ||
-      !Number.isFinite(Date.parse(row.paid_at)) ||
+      (row.started_at !== null && !Number.isFinite(Date.parse(row.started_at))) ||
       !Number.isSafeInteger(row.paid_iqd) ||
       row.paid_iqd <= 0
     )
       continue;
     if (!row.choice && (order.guarantee || Number(order.refundedAmount) > 0)) continue;
+    if (!row.started_at) {
+      if (isGuaranteeCancellable(order.status))
+        result[order.id] = {
+          state: "waiting",
+          remainingMs: DELIVERY_GUARANTEE_MS,
+          deadlineAt: null,
+          serverNow: new Date(now).toISOString(),
+          amountIqd: row.paid_iqd,
+          choices: [],
+          claimUntil: null,
+        };
+      continue;
+    }
     const view = guaranteeView({
       status: order.status,
       amountIqd: row.paid_iqd,
-      clock: guaranteeClock({ paidAt: row.paid_at, slots: slots.get(order.id) ?? [], now }),
+      clock: guaranteeClock({ startedAt: row.started_at, slots: slots.get(order.id) ?? [], now }),
       recordedLateAt: row?.late_at ?? null,
       decided: row?.choice
         ? { choice: row.choice, refundedIqd: Number(row.refunded_iqd ?? 0) }
@@ -370,7 +421,7 @@ export async function chooseGuarantee(input: {
                    WHERE p.order_id = delivery_guarantees.order_id AND p.kind = 'payment' AND p.amount < 0) = 1
               AND EXISTS (SELECT 1 FROM wallet_transactions p
                    WHERE p.order_id = delivery_guarantees.order_id AND p.user_id = delivery_guarantees.user_id
-                     AND p.id = ? AND p.kind = 'payment' AND p.amount = ? AND julianday(p.created_at) + 1 <= julianday(?))
+                     AND p.id = ? AND p.kind = 'payment' AND p.amount = ? AND julianday(${clockStart("p")}) + 1 <= julianday(?))
               AND NOT EXISTS (SELECT 1 FROM order_delivery_items d
                    WHERE d.order_id = delivery_guarantees.order_id AND d.archived_at IS NULL
                      AND d.order_item_id IS NOT NULL AND d.status IN ('otp_sent','completed')
@@ -378,7 +429,7 @@ export async function chooseGuarantee(input: {
                    HAVING COUNT(*) = (SELECT COUNT(*) FROM order_delivery_items a
                       WHERE a.order_id = d.order_id AND a.archived_at IS NULL AND a.order_item_id IS NOT NULL)
                      AND (? = 'cancel' OR MAX(julianday(COALESCE(d.otp_sent_at,d.completed_at))) <=
-                        (SELECT julianday(p.created_at) + 1 FROM wallet_transactions p
+                        (SELECT julianday(${clockStart("p")}) + 1 FROM wallet_transactions p
                          WHERE p.order_id = d.order_id AND p.kind = 'payment' AND p.amount < 0)))
               AND EXISTS (SELECT 1 FROM users AS u WHERE u.id = delivery_guarantees.user_id)
               AND NOT EXISTS (
@@ -436,7 +487,14 @@ export async function chooseGuarantee(input: {
                 WHERE id = ? AND changes() = 1`,
           params: [iso, iso, amount, record, order.id],
         },
-  ]);
+    {
+      // Only the winning order update writes an audit. Failure rolls back the credit.
+      sql: `INSERT INTO audit_logs (id, user_id, action, entity_type, entity_id, details, created_at)
+            SELECT ?, ?, 'delivery_guarantee', 'order', ?, ?, ? WHERE changes() = 1`,
+      params: [randomId("aud"), order.userId, order.id,
+        JSON.stringify({ choice: input.choice, refundedIqd: amount, refundTxId: txId }), iso],
+    },
+  ], { atomic: true });
   const claimed = Number(
     (results[0] as { meta?: { changes?: number } } | undefined)?.meta?.changes ?? 0,
   );
@@ -473,12 +531,11 @@ async function settleFollowUps(
   const step = async (name: string, run: () => Promise<unknown>, essential = true) => {
     try {
       await run();
-    } catch (error) {
+    } catch {
       if (essential) complete = false;
       console.error("[delivery-guarantee:follow_up_failed]", {
         orderId: order.id,
         step: name,
-        error: error instanceof Error ? error.message : String(error),
       });
     }
   };
@@ -547,15 +604,6 @@ async function settleFollowUps(
   if (first !== 1) return;
 
   /* Messages last, and once: only the run that closed the row sends them. */
-  await step(
-    "audit",
-    () =>
-      createAuditLog(order.userId, "delivery_guarantee", "order", order.id, null, null, {
-        choice,
-        refundedIqd: amount,
-      }),
-    false,
-  );
   await step("member", () => tellMemberRefunded(order, cancelling, money), false);
   await step(
     "staff",
@@ -593,10 +641,12 @@ async function tellMemberRefunded(order: Order, cancelling: boolean, money: stri
     "/orders",
     "order_refunded",
   );
-  const { notifyUserOrderStatus } = await import("./telegram-notifications.server");
-  await notifyUserOrderStatus({
+  const { notifyMember } = await import("./member-notify.server");
+  await notifyMember({
+    type: "order_refunded",
     userId: order.userId,
-    order,
+    orderId: order.id,
+    orderCode: String(order.code ?? ""),
     statusText: cancelling ? `ملغى — عاد ${money} إلى محفظتك` : `مجاني — عاد ${money} إلى محفظتك`,
   });
 }
@@ -609,11 +659,12 @@ async function tellMemberLate(order: Order) {
     "/orders",
     "delivery_overdue",
   );
-  const { notifyUserOrderStatus } = await import("./telegram-notifications.server");
-  await notifyUserOrderStatus({
+  const { notifyMember } = await import("./member-notify.server");
+  await notifyMember({
+    type: "delivery_overdue",
     userId: order.userId,
-    order,
-    statusText: "تأخر عن 24 ساعة — ألغه واسترجع مبلغه، أو احتفظ به مجانًا من صفحة طلباتي",
+    orderId: order.id,
+    orderCode: String(order.code ?? ""),
   });
 }
 
@@ -678,9 +729,12 @@ export async function sweepDeliveryGuarantees(now = Date.now()): Promise<Guarant
      LEFT JOIN delivery_guarantees AS g ON g.order_id = o.id
      WHERE o.status IN ('pending','processing','delivering')
        AND o.created_at >= ? AND o.created_at <= ?
+       AND (o.created_at < (SELECT value FROM store_kv WHERE key='preparation_clock_from')
+         OR EXISTS (SELECT 1 FROM order_preparation_starts s WHERE s.order_id=o.id AND s.started_at <= ?))
        AND o.payment_status = 'paid' AND g.notified_at IS NULL AND g.choice IS NULL
      ORDER BY o.created_at ASC LIMIT 100`,
     since,
+    new Date(now - (DELIVERY_GUARANTEE_MS - GUARANTEE_WARNING_MS)).toISOString(),
     new Date(now - (DELIVERY_GUARANTEE_MS - GUARANTEE_WARNING_MS)).toISOString(),
   );
   const orders = candidates
@@ -697,13 +751,14 @@ export async function sweepDeliveryGuarantees(now = Date.now()): Promise<Guarant
       !row ||
       row.debit_id !== order.paymentReference ||
       row.payer !== order.userId ||
-      !Number.isFinite(Date.parse(row.paid_at)) ||
+      (row.started_at !== null && !Number.isFinite(Date.parse(row.started_at))) ||
       !Number.isSafeInteger(row.paid_iqd) ||
       row.paid_iqd <= 0
     )
       continue;
+    if (!row.started_at) continue;
     const clock = guaranteeClock({
-      paidAt: row.paid_at,
+      startedAt: row.started_at,
       slots: slots.get(order.id) ?? [],
       now,
     });
@@ -739,8 +794,8 @@ export async function sweepDeliveryGuarantees(now = Date.now()): Promise<Guarant
     if (claimed !== 1) continue;
     result.late += 1;
     lines.push(`• ${order.code} — تأخر، وصار للعميل حق الإلغاء أو المجانية`);
-    await tellMemberLate(order).catch((error) =>
-      console.error("[delivery-guarantee:late_notice_failed]", { orderId: order.id, error }),
+    await tellMemberLate(order).catch(() =>
+      console.error("[delivery-guarantee:late_notice_failed]", { orderId: order.id }),
     );
   }
 

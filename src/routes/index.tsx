@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: "/cdn-cgi/image/width=650,quality=85,format=auto/https://assets.banan.to/Images/Services/Hang_Banner.webp",
+        href: "https://banan.to/cdn-cgi/image/width=650,quality=85,format=auto/https://assets.banan.to/Images/Services/Hang_Banner.webp",
         fetchPriority: "high",
       },
     ],

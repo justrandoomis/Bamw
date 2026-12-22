@@ -59,7 +59,7 @@ describe("an attachment in the assistant thread", () => {
   });
 });
 
-describe("forwarding the file", () => {
+describe("attachment alerts", () => {
   it("recognises a video rather than sending it as a photo", () => {
     expect(isVideoUploadUrl("/api/files/chat/usr_a1/clip.mp4")).toBe(true);
     expect(isVideoUploadUrl("/api/files/chat/usr_a1/shot.webp")).toBe(false);
@@ -68,12 +68,12 @@ describe("forwarding the file", () => {
 
   it("still tells the admin a video arrived and where to watch it", () => {
     const fn = notifications.slice(
-      notifications.indexOf("async function forwardAttachmentToAdmin"),
+      notifications.indexOf("export async function notifyAdminCustomerMessage"),
       notifications.indexOf("Notify Admin when a user submits a wallet recharge"),
     );
     expect(fn).toContain("مقطع فيديو");
-    // And returns rather than falling through to sendPhoto.
-    expect(fn.indexOf("مقطع فيديو")).toBeLessThan(fn.indexOf("sendTelegramPhoto"));
+    expect(fn).toContain("افتحه من لوحة الإدارة");
+    expect(fn).not.toContain("sendTelegramPhoto");
   });
 });
 

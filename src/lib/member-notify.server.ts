@@ -300,8 +300,9 @@ export async function notifyMemberOfReply(
     userId: String(thread.userId ?? ""),
     threadId: thread.id,
     orderId: thread.orderId,
-    subject: String(thread.subject ?? ""),
-    preview: memberMessagePreview({ kind: message.kind, body: message.body }),
+    // Free text and captions may contain credentials. Only the event kind may leave the app.
+    subject: "",
+    preview: memberMessagePreview({ kind: message.kind }),
     messageId: message.id,
     createdAt: message.createdAt,
   });

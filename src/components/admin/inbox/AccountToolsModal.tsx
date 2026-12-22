@@ -59,6 +59,7 @@ interface DeliveryStateView {
     id: string;
     productId: string;
     productTitle: string;
+    image?: string;
     kind: string;
     quantity: number;
     selection: {
@@ -213,7 +214,7 @@ export function AccountToolsModal({
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
-  const lastQuickPasteRef = useRef("");
+  const pasteInFlight = useRef(false);
   const deliveryStateRef = useRef<DeliveryStateView | null>(null);
   const draftsRef = useRef<Record<string, DraftFields>>({});
   const saveChainRef = useRef<Promise<DeliveryStateView | null>>(Promise.resolve(null));
@@ -262,8 +263,8 @@ export function AccountToolsModal({
       setError(null);
       try {
         const response = await fetch(
-          `/api/admin/orders?delivery=1&orderId=${encodeURIComponent(order.id)}`,
-          { credentials: "include", signal: request.signal },
+          background ? `/api/admin/orders?delivery=1&orderId=${encodeURIComponent(order.id)}` : "/api/admin/orders",
+          { credentials: "include", cache:"no-store", signal: request.signal, ...(!background ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"begin_preparation",orderId:order.id})}: {}) },
         );
         const payload = await readJsonResponse(response);
         if (!payload.state) throw new Error("لم تُرجع الخدمة حالة تجهيز صالحة");
@@ -495,7 +496,7 @@ export function AccountToolsModal({
         (it) => String(it.productId) === String(productId) && !!it.image,
       );
       return {
-        image: resolvePurchaseImage({ ...byId, ...byProduct }).url,
+        image: resolvePurchaseImage({ ...byId, ...byProduct, image: byProduct?.image || orderItemById.get(orderItemId)?.image }).url,
         productId: String(productId),
       };
     },
@@ -553,7 +554,8 @@ export function AccountToolsModal({
 
   const handleQuickPaste = useCallback(async () => {
     const rawText = quickPaste.trim();
-    if (!rawText || isQuickPasting || rawText === lastQuickPasteRef.current) return;
+    if (!rawText || isQuickPasting || pasteInFlight.current) return;
+    pasteInFlight.current = true;
     setIsQuickPasting(true);
     try {
       for (const timer of timersRef.current.values()) clearTimeout(timer);
@@ -564,7 +566,6 @@ export function AccountToolsModal({
         action: "delivery_quick_paste",
         rawText,
       });
-      lastQuickPasteRef.current = rawText;
       if (result.state) applyState(result.state);
       setQuickPaste((current) => (current.trim() === rawText ? "" : current));
       toast.success(
@@ -577,6 +578,7 @@ export function AccountToolsModal({
     } catch (pasteError) {
       toast.error(pasteError instanceof Error ? pasteError.message : "فشل اللصق السريع");
     } finally {
+      pasteInFlight.current = false;
       setIsQuickPasting(false);
     }
   }, [applyState, isQuickPasting, onStateChanged, postAction, quickPaste, saveOneDraft]);
@@ -823,11 +825,10 @@ export function AccountToolsModal({
                   </button>
                 </div>
                 <textarea
+                  autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} style={{overflowAnchor:"none"}}
                   value={quickPaste}
                   onChange={(event) => {
                     setQuickPaste(event.target.value);
-                    if (event.target.value.trim() !== lastQuickPasteRef.current)
-                      lastQuickPasteRef.current = "";
                   }}
                   rows={3}
                   dir="ltr"

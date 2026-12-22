@@ -13,7 +13,7 @@
  * The pictures are the very files the game cards ask for (same widths, same
  * options), so a bundle adds no new resized copies to the month's count.
  */
-import { useCallback, useState, type CSSProperties } from "react";
+import { useMemo, useCallback, useState, type CSSProperties } from "react";
 import { Gamepad2 } from "lucide-react";
 
 import type { BundleArtGame } from "@/lib/bundleArt";
@@ -71,7 +71,7 @@ export function BundleArt({
   className,
   tilesClassName,
 }: BundleArtProps) {
-  const tiles = bundleArtLayout(games.length, shape);
+  const tiles = useMemo(() => bundleArtLayout(games.length, shape), [games.length, shape]);
   const aspect = BUNDLE_ART_ASPECT[shape];
   const largest = tiles.reduce((best, t, i) => (t.w > tiles[best]!.w + 1e-6 ? i : best), 0);
 
@@ -121,7 +121,8 @@ function Tile({
   const [attempt, setAttempt] = useState(0);
   const [seen, setSeen] = useState<{ aspect: number; src: string } | null>(null);
   const tileAspect = (tile.w * frameAspect) / tile.h;
-  const picture = game.pictures[attempt];
+  const picture = game.pictures[Math.floor(attempt / 2)];
+  const raw = attempt % 2 === 1;
 
   /*
     Square until measured, which Nintendo's card pictures are. Only a picture
@@ -164,7 +165,7 @@ function Tile({
     })
     .join(", ");
   const inline = picture?.startsWith("data:");
-  const sources = picture && !inline ? (["avif", "webp"] as const) : [];
+  const sources = picture && !inline && !raw ? (["avif", "webp"] as const) : [];
 
   return (
     <div className="absolute" style={style} data-bundle-tile={game.id}>
@@ -178,7 +179,7 @@ function Tile({
                 style={{ backgroundImage: `url(${JSON.stringify(seen.src)})` }}
               />
             ) : null}
-            <picture key={picture}>
+            <picture key={attempt}>
               {sources.map((format) => (
                 <source
                   key={format}
@@ -189,13 +190,21 @@ function Tile({
               ))}
               <img
                 ref={measure}
-                src={cdnImage(picture, { width: 360, trim: true })}
+                src={raw ? picture : cdnImage(picture, { width: 360, trim: true })}
                 alt=""
                 decoding="async"
                 loading={eager ? "eager" : "lazy"}
                 {...(first ? { fetchPriority: "high" as const } : {})}
                 onLoad={(event) => measure(event.currentTarget)}
-                onError={() => setAttempt((n) => n + 1)}
+                onError={() => {
+                  setSeen(null);
+                  setAttempt(
+                    attempt +
+                      (!raw && (inline || cdnImage(picture, { width: 360, trim: true }) === picture)
+                        ? 2
+                        : 1),
+                  );
+                }}
                 className={cn(
                   "absolute inset-0 h-full w-full",
                   fills ? "object-cover" : "object-contain",
@@ -219,7 +228,10 @@ function NameTile({ name }: { name: string }) {
       data-bundle-name=""
       className="absolute inset-0 flex flex-col items-center justify-center gap-[4cqi] bg-[color-mix(in_oklab,var(--brand-red)_9%,var(--card))] p-[6cqi] text-center text-foreground"
     >
-      <Gamepad2 className="h-[22cqi] w-[22cqi] shrink-0 text-[var(--brand-red)]" aria-hidden="true" />
+      <Gamepad2
+        className="h-[22cqi] w-[22cqi] shrink-0 text-[var(--brand-red)]"
+        aria-hidden="true"
+      />
       <span
         dir="auto"
         className="line-clamp-3 hidden max-w-full text-[clamp(7px,11cqi,20px)] font-black leading-[1.15] [overflow-wrap:anywhere] @[2.5rem]:block"

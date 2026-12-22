@@ -29,6 +29,7 @@ const DELIVERY_PATH = [
   "src/lib/delivery-otp.ts",
   "src/lib/delivery-guarantee.ts",
   "src/lib/delivery-guarantee.server.ts",
+  "src/lib/delivery-slot-schema.server.ts",
   "src/lib/digital-delivery-state.ts",
   "src/lib/order-completion.server.ts",
   "src/lib/support/engine.ts",

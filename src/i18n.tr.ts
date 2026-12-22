@@ -138,6 +138,7 @@ export const LEGACY_TR: Record<string, string> = {
 
   // Orders & chat
   "العدّاد متوقف حتى ترسل صورة تسجيل الدخول": "Giriş ekranının fotoğrafını gönderene kadar süre durduruldu",
+  "يبدأ ضمان 24 ساعة عند بدء التجهيز": "24 saatlik garanti hazırlık başladığında başlar",
   "نسلّمك الطلب خلال": "Siparişinizi teslim süremiz",
   "أكمل الطلب مجانًا": "Siparişi ücretsiz sürdür",
   "نرجع {amount} إلى محفظتك، ويبقى طلبك قائمًا.": "{amount} cüzdanınıza iade edilir, siparişiniz devam eder.",

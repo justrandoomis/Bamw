@@ -4,15 +4,9 @@ import { BananaIcon } from "./Icons";
 import { m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
-import { preloadSound } from "../utils/audio";
+
 import { loadLayoutMotion } from "../lib/motionLayout";
 
-preloadSound("bumper_end");
-preloadSound("home");
-preloadSound("hover");
-preloadSound("hover_s");
-preloadSound("select");
-preloadSound("turn_on");
 
 const navItems = [
   { id: "home", icon: BananaIcon, label: "الرئيسية", sound: "select" },

@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { getStoreMeta } from "@/lib/db.server";
+import { readPublicPromotions } from "@/lib/promotions-seed.server";
 import { guard, json } from "@/lib/http.server";
-import { normalizePromotions } from "@/lib/promotions";
 
 /**
  * The shop's offer switches, for the cart and the home page — a few bytes,
@@ -17,8 +16,7 @@ export const Route = createFileRoute("/api/promotions")({
     handlers: {
       GET: async () =>
         guard(async () => {
-          const store = (await getStoreMeta()) as { content?: { promotions?: unknown } };
-          return json(normalizePromotions(store.content?.promotions), {
+          return json(await readPublicPromotions(), {
             headers: { "cache-control": "public, max-age=15, stale-while-revalidate=60" },
           });
         }),

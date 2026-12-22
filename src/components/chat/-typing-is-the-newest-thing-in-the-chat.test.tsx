@@ -108,22 +108,23 @@ describe("hearing that the other side is typing", () => {
 });
 
 describe("where it stands", () => {
-  it("is on the writer's side with their avatar, and pinned left in either direction", () => {
-    const { container } = render(
-      <div dir="rtl">
-        <TypingIndicator who="customer" label="العميل يكتب الآن" initial="ع" />
-      </div>,
-    );
-    const row = container.querySelector('[data-typing="customer"]')!;
+  it("keeps the same header track and live region across typing changes", () => {
+    const {container,rerender}=render(<TypingIndicator label="Typing" active={false}/>);
+    const row=container.querySelector('[data-typing="header"]')!;
     expect(row.getAttribute("role")).toBe("status");
-    expect(row.lastElementChild!.className).toContain("[&>*]:mr-auto");
-    expect(row.textContent).toContain("ع");
-    expect(row.innerHTML).not.toMatch(/justify-start|me-auto|ms-auto/);
+    expect(row.className).toContain("opacity-0");
+    rerender(<TypingIndicator label="Typing" active/>);
+    expect(container.querySelector('[role="status"]')).toBe(row);
+    expect(row.className).toContain("[grid-area:1/1]");
+    expect(row.className).toContain("opacity-100");
   });
 
-  it("carries the team's one name, as the message that replaces it will", () => {
-    const { container } = render(<TypingIndicator label="الدعم يكتب" name="فريق بنانا ستور" />);
-    expect(container.textContent).toContain("فريق بنانا ستور");
+  it("has a single header indicator and no typing-triggered scroll in either chat",()=>{
+    for(const file of ["ChatView.tsx","admin/inbox/ActiveConversation.tsx"]){
+      const source=readFileSync(resolve("src/components",file),"utf8");
+      expect(source.match(/<TypingIndicator /g)).toHaveLength(1);
+      expect(source).not.toContain("isCustomerTyping && atBottom.current");
+    }
   });
 
   it("is the last row: the card asking how to be notified stays with its own message", () => {

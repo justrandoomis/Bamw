@@ -24,6 +24,7 @@ import GlobalMusicPlayer from "../components/GlobalMusicPlayer";
 import { Toaster } from "../components/ui/sonner";
 import { useTelegramNudge } from "../lib/telegramNudge";
 import { isScriptImportError, handleModuleReload } from "../lib/polyfills";
+import { useAuth } from "../hooks/useAuth";
 import { useStoreData } from "../hooks/useStoreData";
 import { pageTitle } from "@/lib/pageTitle";
 
@@ -304,7 +305,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "dns-prefetch", href: "https://assets.banan.to" },
       { rel: "dns-prefetch", href: "https://assets.nintendo.com" },
       { rel: "dns-prefetch", href: "https://img-eshop.cdn.nintendo.net" },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.webp", type: "image/webp" },
       /*
         The store-services sign is preloaded by the home route (routes/index.tsx),
         the only page that draws it. From here it was downloaded on every page —
@@ -456,14 +457,15 @@ function RootInner() {
     return () => document.removeEventListener("error", onImgError, true);
   }, []);
 
-  // Seed any missing storefront sections from the catalogue already in hand.
+  // Only staff can seed missing sections. A shopper must never POST catalogue changes.
+  const canSeed = useAuth().user?.isAdmin === true;
   useEffect(() => {
-    if (!store) return;
+    if (!canSeed || !Array.isArray(store?.categories)) return;
     const categories = store.categories;
     void import("../lib/nintendo-setup")
       .then(({ ensureNintendoCategory }) => ensureNintendoCategory(categories))
       .catch((err) => console.error("Failed to ensure store categories", err));
-  }, [store]);
+  }, [canSeed, store?.categories]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

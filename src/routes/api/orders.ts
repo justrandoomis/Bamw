@@ -497,7 +497,7 @@ export const Route = createFileRoute("/api/orders")({
           if (data.action === "claim") {
             if (!user.isAdmin) return json({ error: "forbidden" }, { status: 403 });
             const { claimOrderTask } = await import("@/lib/orders.server");
-            await claimOrderTask(data.orderId, user.id);
+            if(!await claimOrderTask(data.orderId, user.id)) return json({error:"ORDER_ALREADY_CLAIMED"},{status:409});
             const next = await getOrder(data.orderId);
             return json({ order: redactOrder(next!, user) });
           }

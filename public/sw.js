@@ -253,8 +253,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: typeof data.body === "string" ? data.body : "",
-      icon: "/favicon.png",
-      badge: "/favicon.png",
+      icon: "/favicon.webp",
+      badge: "/favicon.webp",
       lang: "ar",
       dir: "rtl",
       // One notification per conversation: a second reply replaces the first,

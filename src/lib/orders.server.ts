@@ -1664,16 +1664,15 @@ export async function createOrderForUser(
 
 export async function claimOrderTask(orderId: string, staffId: string): Promise<boolean> {
   const now = new Date().toISOString();
-  await d1Run(
-    `UPDATE order_queue 
-     SET assigned_staff_id = ?, status = 'processing', updated_at = ? 
-     WHERE order_id = ? AND (status = 'waiting' OR assigned_staff_id = ?)`,
-    staffId,
-    now,
-    orderId,
-    staffId,
-  );
-
+  const {preparationStatement}=await import("./delivery-guarantee.server");
+  const start=await preparationStatement(orderId,staffId);
+  const result=await d1Batch([
+    {sql:`UPDATE order_queue SET assigned_staff_id=?,status='processing',updated_at=?
+      WHERE order_id=? AND (status='waiting' OR (status='processing' AND assigned_staff_id=?))`,
+      params:[staffId,now,orderId,staffId]},
+    {sql:start.sql+" AND changes()=1",params:start.params},
+  ], { atomic: true });
+  if(Number(result[0]?.meta?.changes ?? 0)!==1) return false;
   await createAuditLog(staffId, "claim_order", "order", orderId, { action: "claimed" });
   return true;
 }

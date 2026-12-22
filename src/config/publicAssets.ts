@@ -49,7 +49,7 @@ export const PUBLIC_SERVICES_IMAGES = {
     Same picture, same width and quality, same 13 KB.
   */
   hangBanner:
-    "/cdn-cgi/image/width=650,quality=85,format=auto/https://assets.banan.to/Images/Services/Hang_Banner.webp",
+    "https://banan.to/cdn-cgi/image/width=650,quality=85,format=auto/https://assets.banan.to/Images/Services/Hang_Banner.webp",
 } as const;
 
 export const UI_SOUND_MAP: Record<string, string> = {

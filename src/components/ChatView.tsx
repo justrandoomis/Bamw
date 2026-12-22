@@ -71,7 +71,7 @@ import {
   prefersReducedMotion,
 } from "@/components/chat/chatMotion";
 import { HandoffCountdown, HANDOFF_SECONDS } from "@/components/chat/HandoffCountdown";
-import { TypingDots, TypingIndicator } from "@/components/chat/TypingIndicator";
+import { TypingIndicator } from "@/components/chat/TypingIndicator";
 import { createTypingBeacon, usePeerTyping } from "@/components/chat/typingSignal";
 import { useStayAtEnd } from "@/components/chat/useStayAtEnd";
 import {
@@ -205,7 +205,7 @@ export default function ChatView({
   const { currency, getCurrencyInfo } = useCurrency();
   const activeCurrencyInfo = getCurrencyInfo(currency);
   const queryClient = useQueryClient();
-  const { user } = useAuth();
+  const { user, isLoading: isAuthLoading } = useAuth();
   const isAdmin = Boolean(user?.isAdmin);
 
   const [inputText, setInputText] = useState("");
@@ -230,7 +230,6 @@ export default function ChatView({
   const [unreadCountBelow, setUnreadCountBelow] = useState(0);
   const [showScrollBottomPill, setShowScrollBottomPill] = useState(false);
   /* Reading older messages. State, because «يكتب الآن…» floats over the thread only then. */
-  const [readerAway, setReaderAway] = useState(false);
 
   // Search state
   const [isSearching, setIsSearching] = useState(false);
@@ -330,6 +329,7 @@ export default function ChatView({
   const ordersQuery = useQuery({
     queryKey: ["orders"],
     queryFn: () => api.orders(),
+    refetchInterval: query => Object.values(query.state.data?.guarantees ?? {}).some(view => view?.state === "waiting") ? 15000 : false,
     enabled: Boolean(user),
   });
   const threadsQuery = useQuery({
@@ -446,6 +446,13 @@ export default function ChatView({
    * would silently undo the button they just pressed.
    */
   const startedBlankChatRef = useRef(false);
+  const openSupportThread = useMemo(() => threads.find(
+    (thread) =>
+      thread.chatType === "AUTOMATED_SUPPORT" && thread.status === "open" && !thread.orderId,
+  ), [threads]);
+  // Avoid flashing the empty greeting above a conversation during session restoration.
+  const restoringChat = !threadId && !startedBlankChatRef.current && !orderSeed && !initialThreadId &&
+    (isAuthLoading || Boolean(user && (threadsQuery.isLoading || openSupportThread)));
 
   useEffect(() => {
     if (!user || threadId) return;
@@ -459,12 +466,11 @@ export default function ChatView({
     */
     if (orderSeed || initialThreadId) return;
     if (startedBlankChatRef.current) return;
-    const existing = threads.find(
-      (thread) =>
-        thread.chatType === "AUTOMATED_SUPPORT" && thread.status === "open" && !thread.orderId,
-    );
-    if (existing) setThreadId(existing.id);
-  }, [user, threadId, orderSeed, initialThreadId, threads]);
+    if (openSupportThread) {
+      setIsThreadLoading(true);
+      setThreadId(openSupportThread.id);
+    }
+  }, [user, threadId, orderSeed, initialThreadId, openSupportThread]);
 
   const purchased = useMemo(() => {
     const ids = new Set(
@@ -928,7 +934,6 @@ export default function ChatView({
     if (!box) return;
     if (behavior === "auto" || prefersReducedMotion()) box.scrollTop = box.scrollHeight;
     else box.scrollTo?.({ top: box.scrollHeight, behavior });
-    setReaderAway(false);
   }, []);
 
   /* The keyboard, the composer, the chips and the typing dots never push the newest line out of view. */
@@ -1021,7 +1026,6 @@ export default function ChatView({
     setHighlightedMessageId(null);
     setUnreadCountBelow(0);
     setShowScrollBottomPill(false);
-    setReaderAway(false);
     setThreadLoadError(null);
 
     setHandoffPending(false);
@@ -1329,7 +1333,6 @@ export default function ChatView({
       // A scroll we started is still travelling: it is not the reader leaving.
       if (near || Date.now() > autoScrollUntilRef.current) {
         nearBottomRef.current = near;
-        setReaderAway(!near);
       }
       if (distanceFromBottom < 100 && pillVisibleRef.current) {
         pillVisibleRef.current = false;
@@ -2177,24 +2180,7 @@ export default function ChatView({
     [askHowToNotify, notifyAnchor],
   );
 
-  /* Who on the shop's side is at work right now, as the last row of the thread says it. */
-  const peerBusy = (() => {
-    if (!isPeerTyping && !isBotThinking && !isRequestingHuman) return null;
-    const who: "team" | "bot" = isPeerTyping || isRequestingHuman ? "team" : "bot";
-    const newest = messages[messages.length - 1];
-    const role = who === "team" ? "admin" : "assistant";
-    /* Their name over the dots only where it will stand over the message that follows. */
-    const startsRun = !newest || newest.sender === "user" || newest.senderRole !== role;
-    return {
-      who,
-      label: isPeerTyping
-        ? tr("الدعم يكتب")
-        : isRequestingHuman
-          ? say(CHAT_COPY.connectingToTeam)
-          : tr("المساعد الآلي يفكر"),
-      name: startsRun ? say(who === "team" ? CHAT_COPY.team : CHAT_COPY.bot) : null,
-    };
-  })();
+  const busyLabel = isPeerTyping ? tr("يكتب الآن...") : isRequestingHuman ? say(CHAT_COPY.connectingToTeam) : isBotThinking ? tr("المساعد الآلي يفكر") : null;
 
   const activeSuggestions = useMemo(() => {
     const lastMsg = messages[messages.length - 1];
@@ -2202,23 +2188,18 @@ export default function ChatView({
     const lastText = last?.text ?? "";
     const lastRole = last?.senderRole;
 
-    const hasSentProof = messages.some((message) => {
-      const m = readWireMessage(message);
-      return (
-        m.kind === "proof" ||
-        m.kind === "login_proof" ||
-        (Boolean(m.body["imageUrl"]) && m.senderRole === "user")
-      );
-    });
-
-    const hasCredsSent = messages.some((message) => {
-      const m = readWireMessage(message);
-      return (
-        m.kind === "item_credentials" ||
-        m.kind === "credentials" ||
-        (m.senderRole === "admin" && m.text.includes("بيانات الحساب"))
-      );
-    });
+    // Proof from an earlier delivery cannot complete the current account.
+    let hasSentProof = false;
+    let hasCredsSent = false;
+    for(let i=messages.length-1;i>=0;i--){
+      const m=readWireMessage(messages[i]!);
+      if(m.kind==="item_credentials" || m.kind==="credentials" || (m.senderRole==="admin" && m.text.includes("بيانات الحساب"))){
+        hasCredsSent=true;
+        break;
+      }
+      if(m.senderRole==="user" && (m.kind==="proof" || m.kind==="login_proof" || Boolean(m.body["imageUrl"]))) hasSentProof=true;
+    }
+    hasSentProof=hasSentProof && hasCredsSent;
 
     const dynamicChips = getSmartCustomerSuggestions({
       chatType:
@@ -2235,6 +2216,7 @@ export default function ChatView({
       orderId: activeOrderId || currentThread?.orderId,
       orderStatus: currentOrder?.status,
       paymentStatus: currentOrder?.paymentStatus,
+      cashOnDelivery: currentOrder?.paymentMethod === "cash_on_delivery",
       lastMessageText: lastText,
       lastSenderRole: lastRole,
       hasSentProof,
@@ -2443,7 +2425,7 @@ export default function ChatView({
         {/* Thread Info & Live Status Badge */}
         <div className="flex min-w-0 flex-1 flex-col items-center justify-center px-1.5 text-center">
           <div
-            className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5"
+            className="flex min-w-0 max-w-full items-center justify-center gap-1.5"
             dir={isRtl ? "rtl" : "ltr"}
           >
             <span className="max-w-full truncate text-[13.5px] font-bold tracking-[-0.01em] text-[var(--ink)]">
@@ -2460,8 +2442,8 @@ export default function ChatView({
               with every pause in the team's typing; the badge stays in place
               (hidden), so the header keeps its size either way.
             */}
-            <span className="inline-grid shrink-0 place-items-center">
-              <span className={`[grid-area:1/1] ${isPeerTyping ? "invisible" : ""}`}>
+            <span className="inline-grid min-w-0 max-w-[50%] place-items-center overflow-hidden">
+              <span className={`[grid-area:1/1] ${busyLabel ? "invisible" : ""}`}>
             {isOrderMode ? (
               /*
                 Who is on the other end. The queue place lives in the tracker
@@ -2526,16 +2508,7 @@ export default function ChatView({
               </span>
             )}
               </span>
-              {isPeerTyping && (
-                <m.span
-                  initial={{ opacity: 0, y: 3 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={FADE}
-                  className="whitespace-nowrap text-[11px] font-semibold text-emerald-600 [grid-area:1/1] dark:text-emerald-400"
-                >
-                  {tr("يكتب الآن...")}
-                </m.span>
-              )}
+              <TypingIndicator label={busyLabel ?? tr("يكتب الآن...")} active={Boolean(busyLabel)} />
             </span>
           </div>
         </div>
@@ -2783,12 +2756,10 @@ export default function ChatView({
         )}
 
         {/* 3. Hero Welcome Greeting (Visible in empty chat when there are no messages, never in order threads) */}
-        <AnimatePresence>
-          {!isThreadLoading && !isOrderMode && !currentThread?.orderId && messages.length === 0 && (
+          {!restoringChat && !threadLoadError && !isThreadLoading && !isOrderMode && !currentThread?.orderId && messages.length === 0 && (
             <m.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12, transition: { duration: 0.15 } }}
               transition={{ duration: 0.3, ease: "easeOut" }}
               className="flex flex-col gap-4 pt-2"
             >
@@ -2952,8 +2923,6 @@ export default function ChatView({
               )}
             </m.div>
           )}
-        </AnimatePresence>
-
         {/*
           One column, as wide as a conversation reads well. On a desktop the
           thread ran the full width of the screen, the member's messages at one
@@ -2978,7 +2947,7 @@ export default function ChatView({
                 {tr("إعادة المحاولة")}
               </button>
             </div>
-          ) : isThreadLoading ? (
+          ) : isThreadLoading || (restoringChat && messages.length === 0) ? (
             <div className="flex flex-col gap-4 py-8">
               <div className="flex items-center justify-center gap-2 text-xs font-bold text-[var(--muted-ink)]">
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--ink)] border-t-transparent" />
@@ -3013,28 +2982,13 @@ export default function ChatView({
             />
           )}
 
-          {/*
-            The shop's side is working: typing, thinking, or connecting the
-            member to a person. Always the last row of the thread — the card
-            that asks how to be notified used to stand under it, so «يكتب»
-            appeared above older things instead of after them.
-          */}
-          {peerBusy && (
-            <TypingIndicator
-              key={peerBusy.who}
-              who={peerBusy.who}
-              label={peerBusy.label}
-              {...(peerBusy.name ? { name: peerBusy.name } : {})}
-            />
-          )}
-
           <div className="h-2" />
         </div>
       </div>
 
       {/* Floating "Scroll to bottom / New messages" pill */}
       <AnimatePresence>
-        {(showScrollBottomPill || (readerAway && isPeerTyping)) && (
+        {showScrollBottomPill && (
           <m.button
             initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -3053,15 +3007,7 @@ export default function ChatView({
             className="absolute left-1/2 z-30 flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--ink)] px-4 py-2 text-xs font-bold text-[var(--page)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
           >
             <ChevronDown className="h-4 w-4" />
-            {/* Reading older messages while the team writes: said here, and nothing scrolls. */}
-            {isPeerTyping ? (
-              <>
-                <span>{tr("يكتب الآن...")}</span>
-                <TypingDots />
-              </>
-            ) : (
-              <span>{say(CHAT_COPY.newMessages)}</span>
-            )}
+            <span>{say(CHAT_COPY.newMessages)}</span>
             {unreadCountBelow > 0 && (
               <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-black text-black">
                 {unreadCountBelow}

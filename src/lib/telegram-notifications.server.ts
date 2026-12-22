@@ -1,3 +1,4 @@
+import { isVideoUploadUrl } from "./uploads";
 import { readOrderItemSelection, selectionSummary } from "./orderItemSelection";
 import { telegramAdminIds } from "./telegram-admin.server";
 import {
@@ -307,9 +308,7 @@ async function sendToAdminRoute(
       it — which this used to do, returning a bare boolean — is what made
       replying from Telegram impossible.
     */
-    const messageId = Number(
-      (res as { result?: { message_id?: unknown } }).result?.message_id,
-    );
+    const messageId = Number((res as { result?: { message_id?: unknown } }).result?.message_id);
     return {
       ok: true,
       chatId: route.chatId,
@@ -437,36 +436,18 @@ export async function notifyAdminCustomerMessage(params: {
   */
   if (message.senderRole !== "user") return { ok: false, skipped: true };
 
-
   const customerName = escapeHtml(user.name || user.username || "عميل بنانا");
-  /*
-    An attachment is announced even when it arrives with a caption.
-
-    This read `message.text || (imageUrl ? "📸 …" : "")`, so the placeholder
-    was reachable only when there was no text — and a customer who writes
-    "شوف الصورة" and attaches a receipt sends both. The admin was told the
-    sentence and never that anything came with it.
-  */
-  /*
-    Scrubbed before it is embedded, not judged after.
-
-    A member who writes "كلمة المرور: 1234" while asking for help tripped
-    `findForbiddenSecret` on the assembled body, and the guard drops the whole
-    notification — so the admin was never told that customer had written in at
-    all. Their words are untrusted input, and the boundary is the place to
-    clean them; the guard keeps dropping anything the shop itself composed
-    wrongly.
-  */
-  const textContent = escapeHtml(redactSecrets(message.text || ""));
-  const attachmentLine = message.imageUrl ? "\n📸 <i>مرفق صورة</i>" : "";
-  const threadSubject = escapeHtml(thread.subject || "محادثة الدعم");
+  // Keep free text and screenshots inside authenticated chat, including unlabeled credentials.
+  const path = message.imageUrl;
+  const attachmentLine = !path ? "" : isVideoUploadUrl(path)
+    ? "\n🎬 مقطع فيديو — افتحه من لوحة الإدارة."
+    : "\n📸 مرفق — افتحه من لوحة الإدارة.";
 
   const messageText =
     `💬 <b>رسالة جديدة من عميل في بنانا ستور!</b> 🍌\n\n` +
     `👤 <b>المرسل:</b> ${customerName} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
-    `📂 <b>الموضوع:</b> ${threadSubject}\n` +
     (thread.orderId ? `🔖 <b>مرتبط بطلب:</b> <code>${escapeHtml(thread.orderId)}</code>\n` : "") +
-    `\n📝 <b>نص الرسالة:</b>\n<i>${textContent || "—"}</i>${attachmentLine}\n\n` +
+    `${attachmentLine}\n\n` +
     `اضغط على الزر للرد على العميل مباشرة في MiniApp 👇`;
 
   const startParam = thread.orderId ? `order_${thread.orderId}` : `chat_${thread.id}`;
@@ -479,30 +460,6 @@ export async function notifyAdminCustomerMessage(params: {
   const sent = await sendAdminNotification("support", messageText, {
     reply_markup: replyMarkup,
   });
-
-  /*
-    And the picture itself.
-
-    Until now the entire representation of a customer's attachment in Telegram
-    was the string "📸 [صورة / مرفق]" — no photo, and not even the URL, so
-    there was nothing to tap. A repo-wide search for `sendPhoto` found nothing:
-    the outbound side had no photo primitive at all, while the inbound one
-    (a photo an admin sends from Telegram) was fully built.
-
-    The bytes are uploaded rather than a link handed over, because the file
-    lives behind a session guard Telegram cannot pass — and making it publicly
-    readable to solve that would publish every customer's receipt.
-
-    After the card, and never instead of it: the card carries who and which
-    conversation, and a photo that fails to send must not take that with it.
-  */
-  if (sent.ok && message.imageUrl) {
-    try {
-      await forwardAttachmentToAdmin(sent.chatId, message.imageUrl, customerName);
-    } catch (err) {
-      console.warn("[telegram:attachment_forward_failed]", err);
-    }
-  }
 
   /*
     Remember which customer this card is about.
@@ -524,68 +481,6 @@ export async function notifyAdminCustomerMessage(params: {
   }
 
   return sent;
-}
-
-/**
- * Put a customer's attachment in the admin's Telegram, as a picture.
- *
- * The stored URL is `/api/files/<folder>/<owner>/<name>` and the object key is
- * the same path under `files/`. Reading it back and uploading the bytes is
- * what makes it viewable without making it public.
- */
-async function forwardAttachmentToAdmin(
-  chatId: string | undefined,
-  imageUrl: string,
-  customerName: string,
-): Promise<void> {
-  if (!chatId) return;
-  const path = String(imageUrl).split("?")[0] ?? "";
-  if (!path.startsWith("/api/files/")) return;
-
-  /*
-    A video is not a photo, and `sendPhoto` refuses one.
-
-    The member's picker offers mp4, webm and mov, so this path really does see
-    them. Telling the admin where to watch it beats a refusal that leaves the
-    card saying an attachment arrived and never showing it.
-  */
-  const { isVideoUploadUrl } = await import("./uploads");
-  if (isVideoUploadUrl(path)) {
-    await sendAdminNotification(
-      "support",
-      `🎬 ${escapeHtml(customerName)} أرسل مقطع فيديو — افتحه من لوحة الإدارة.`,
-    );
-    return;
-  }
-
-  const { readBinary } = await import("./storage.server");
-  const stored = await readBinary(`files/${path.slice("/api/files/".length)}`);
-  if (!stored?.bytes?.length) return;
-
-  /*
-    Telegram refuses a photo over 10 MB. Every member upload is converted to
-    WebP well under that, so this is a guard rather than an expectation — and
-    losing the picture silently would put us back where we started.
-  */
-  if (stored.bytes.length > 10 * 1024 * 1024) {
-    await sendAdminNotification(
-      "support",
-      `📎 مرفق من ${customerName} أكبر من أن يُرسل في تليكرام — افتحه من لوحة الإدارة.`,
-    );
-    return;
-  }
-
-  const { sendTelegramPhoto } = await import("./telegram.server");
-  const route = await adminRoute("support");
-  const res = await sendTelegramPhoto(chatId, stored.bytes, {
-    mime: stored.mime,
-    filename: path.split("/").pop() || "attachment",
-    caption: `📸 مرفق من ${customerName}`,
-    ...(route.messageThreadId ? { messageThreadId: route.messageThreadId } : {}),
-  });
-  if (!res.ok) {
-    console.warn("[telegram:attachment_photo_failed]", { description: res.description });
-  }
 }
 
 /**
@@ -657,32 +552,18 @@ export async function notifyAdminHumanSupportRequest(params: {
   const { threadId, user } = params;
   const who = escapeHtml(user.name || user.username || user.id);
 
-  /*
-    A short excerpt, not the conversation. Enough for whoever picks it up to
-    know what they are walking into; not so much that the group becomes a
-    copy of the customer's messages.
-  */
-  /* Same reason as the support card: the customer wrote this, so it is scrubbed. */
-  const excerpt = redactSecrets((params.lastUserText ?? "").trim()).slice(0, 200);
-  const excerptLine = excerpt ? `\n\n💬 <i>${escapeHtml(excerpt)}</i>` : "";
-
   const text =
     `🙋 <b>طلب تحدث مع الدعم البشري</b>\n\n` +
     `👤 <b>العميل:</b> ${who}\n` +
-    `🔗 <b>المحادثة:</b> <code>${escapeHtml(threadId)}</code>` +
-    excerptLine;
+    `🔗 <b>المحادثة:</b> <code>${escapeHtml(threadId)}</code>`;
 
-  return sendAdminNotification(
-    "support",
-    text,
-    {
-      reply_markup: buildInlineAppButton(
-        "💬 فتح المحادثة",
-        `thread_${threadId}`,
-        `/admin/inbox?thread=${encodeURIComponent(threadId)}`,
-      ),
-    },
-  );
+  return sendAdminNotification("support", text, {
+    reply_markup: buildInlineAppButton(
+      "💬 فتح المحادثة",
+      `thread_${threadId}`,
+      `/admin/inbox?thread=${encodeURIComponent(threadId)}`,
+    ),
+  });
 }
 
 export async function notifyAdminWalletTopUp(params: {

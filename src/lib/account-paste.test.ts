@@ -202,3 +202,9 @@ describe("matchAccountsToOrder", () => {
     ).toEqual({ item: null, confidence: 0 });
   });
 });
+
+it("holds both conflicting supplier lines for review even across Unicode login variants",()=>{
+  const first=parseAccountLine("example123 密码 test123456 运动switch")!
+  const matches=matchAccountsToOrder([first,{...first,username:"Ｅxample123",password:"different"}],[{id:"sports",title:"Nintendo Switch Sports",quantity:2}])
+  expect(matches.map(m=>m.matchStatus)).toEqual(["needs_matching","needs_matching"])
+})

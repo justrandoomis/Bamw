@@ -16,6 +16,7 @@ export interface SuggestionContextParams {
   orderId?: string;
   orderStatus?: string;
   paymentStatus?: string;
+  cashOnDelivery?: boolean;
   lastMessageText?: string;
   lastSenderRole?: "user" | "admin" | "assistant" | "system";
   hasSentProof?: boolean;
@@ -40,6 +41,7 @@ export function getSmartCustomerSuggestions(params: SuggestionContextParams): st
 
   const isOrder = chatType === "ORDER_SUPPORT" || chatType === "DELIVERY" || Boolean(orderId);
   const isAuto = chatType === "AUTOMATED_SUPPORT" && !isOrder;
+  if (isOrder && orderStatus === "cancelled") return ["استرجاع", "👤 التحدث مع الإدارة"];
   const lastNorm = norm(lastMessageText);
   if (lastSenderRole === "admin" || lastSenderRole === "assistant") {
     if (/خصم مرتين|خصم مكرر|charged twice/i.test(lastMessageText))
@@ -59,7 +61,7 @@ export function getSmartCustomerSuggestions(params: SuggestionContextParams): st
       ];
     }
 
-    if (paymentStatus === "unpaid" || orderStatus === "pending") {
+    if (!params.cashOnDelivery && paymentStatus === "unpaid") {
       return [
         "💳 أرسلت إيصال التحويل",
         "⏳ استعجال تأكيد الدفع",
@@ -68,41 +70,8 @@ export function getSmartCustomerSuggestions(params: SuggestionContextParams): st
       ];
     }
 
-    // Checking last message from admin
-    if (lastSenderRole === "admin" || lastSenderRole === "system") {
-      if (
-        lastNorm.includes("بيانات الحساب") ||
-        lastNorm.includes("سجل الدخول") ||
-        lastNorm.includes("اثبات") ||
-        hasCredsSent
-      ) {
-        return [
-          "📸 أرسلت إثبات الدخول",
-          "🔑 أحتاج كود التحقق OTP",
-          "⚠️ واجهت مشكلة في الحساب",
-          "✅ تم تسجيل الدخول بنجاح",
-        ];
-      }
-
-      if (lastNorm.includes("كود") || lastNorm.includes("رمز") || lastNorm.includes("otp")) {
-        return [
-          "✅ تم تسجيل الدخول بنجاح",
-          "🔄 إعادة إرسال كود التحقق",
-          "❓ اللعبة تطلب اتصالاً بالإنترنت",
-          "👤 التحدث مع المشرف",
-        ];
-      }
-    }
-
-    // Default active order stage chips
-    if (hasSentProof) {
-      return [
-        "🔑 أحتاج كود التحقق OTP",
-        "✅ تم تسجيل الدخول بنجاح",
-        "⚠️ كلمة المرور خاطئة",
-        "👤 التحدث مع المشرف",
-      ];
-    }
+    if (!hasCredsSent) return ["حالة الطلب", "👤 التحدث مع المشرف"];
+    if (hasSentProof) return ["🔑 أحتاج كود التحقق OTP", "👤 التحدث مع المشرف"];
 
     return [
       "📸 أرسلت إثبات الدخول",

@@ -15,7 +15,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { payoutMethodOf } from "./tradeConditionView";
 
-const route = readFileSync(resolve(process.cwd(), "src/routes/api/disc-trade.ts"), "utf8");
+const route = readFileSync(
+  resolve(process.cwd(), "src/routes/api/disc-trade.ts"),
+  "utf8",
+).replaceAll("\r\n", "\n");
 const settlement = route.slice(
   route.indexOf('if (next === "completed"'),
   route.indexOf("/* ---------------- submit"),
@@ -92,8 +95,8 @@ describe("a store-credit trade", () => {
   });
 
   it("still pays the price an admin approved, never the estimate first", () => {
-    expect(settlement).toContain("data[\"approved_iqd\"] ??");
-    expect(settlement.indexOf('trade.approved_iqd')).toBeLessThan(
+    expect(settlement).toContain('data["approved_iqd"] ??');
+    expect(settlement.indexOf("trade.approved_iqd")).toBeLessThan(
       settlement.indexOf("trade.final_iqd"),
     );
   });

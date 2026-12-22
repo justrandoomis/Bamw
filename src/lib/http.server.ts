@@ -65,8 +65,9 @@ export function logServerError(scope: string, ref: string, error: unknown): void
   // so every handled server error also produced an unhandled rejection.
   // `wrangler tail` / Workers Logs is the log sink; the ref ties a user report
   // to a single line there.
-  const detail = error instanceof Error ? error : new Error(String(error));
-  console.error(`[${scope}:error] ref=${ref} ${detail.name}: ${detail.message}`, detail.stack);
+  // Error messages and stack headers can echo a pasted supplier line or SQL parameters.
+  const category = error instanceof Error && /^D1_ERROR/.test(error.message) ? "database" : "handler";
+  console.error(`[${scope}:error] ref=${ref} category=${category}`);
 }
 
 /** Turns a thrown Response (auth guards) into a real response. */
@@ -77,15 +78,6 @@ export async function guard(handler: () => Promise<Response>, scope = "api"): Pr
     if (error instanceof Response) return error;
     const ref = errorRef();
     logServerError(scope, ref, error);
-    const message = error instanceof Error ? error.message : String(error);
-    return json(
-      {
-        error: "server_error",
-        ref,
-        message,
-        details: message,
-      },
-      { status: 500 },
-    );
+    return json({ error: "server_error", ref }, { status: 500 });
   }
 }

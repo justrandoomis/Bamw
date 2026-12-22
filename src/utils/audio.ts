@@ -6,7 +6,7 @@ import { UI_SOUND_MAP } from "../config/publicAssets";
  *
  * Designed for immediate (<5ms) UI sound response:
  * 1. Singleton AudioContext created once and kept active.
- * 2. Two-tier asynchronous preloading (Critical Batch -> Secondary Batch).
+ * 2. On-demand audio with URL-level sharing.
  * 3. In-memory AudioBuffer caching (`audioBufferCache = Map<string, AudioBuffer>`).
  * 4. Inactive hardware wake-up (inaudible 0-gain keeper) to eliminate DAC spin-up lag.
  * 5. Instant synchronous playback from RAM via `AudioBufferSourceNode`.
@@ -71,35 +71,6 @@ export type SoundName =
   An import read at call time is always the finished value.
 */
 const soundMap = (): Record<string, string> => UI_SOUND_MAP;
-
-// Priority classification
-export const CRITICAL_SOUNDS = [
-  "hover",
-  "hover_s",
-  "klick",
-  "click",
-  "turn_on",
-  "turn_off",
-  "nock",
-  "home",
-  "user",
-  "settings",
-  "news",
-  "album",
-  "message_toast",
-  "typing",
-  "error",
-  "bumper_end",
-  "loading",
-] as const;
-
-export const SECONDARY_SOUNDS = [
-  "hide_modal",
-  "switch_click",
-  "complete_task",
-  "receive_message",
-  "send_message",
-] as const;
 
 // Singletons & Memory Caches
 let audioContext: AudioContext | null = null;
@@ -221,12 +192,12 @@ export function findFirstAudibleTime(buf: AudioBuffer): number {
  * Fetch raw ArrayBuffer with deduplicating Promise cache.
  */
 async function fetchRawAudio(soundName: string): Promise<ArrayBuffer | null> {
-  if (rawArrayBufferCache.has(soundName)) {
-    return rawArrayBufferCache.get(soundName)!;
+  if (rawArrayBufferCache.has(soundMap()[soundName] ?? soundName)) {
+    return rawArrayBufferCache.get(soundMap()[soundName] ?? soundName)!;
   }
 
-  if (fetchPromises.has(soundName)) {
-    return fetchPromises.get(soundName)!;
+  if (fetchPromises.has(soundMap()[soundName] ?? soundName)) {
+    return fetchPromises.get(soundMap()[soundName] ?? soundName)!;
   }
 
   const url = soundMap()[soundName];
@@ -240,16 +211,16 @@ async function fetchRawAudio(soundName: string): Promise<ArrayBuffer | null> {
       });
       if (!response.ok) return null;
       const arrayBuf = await response.arrayBuffer();
-      rawArrayBufferCache.set(soundName, arrayBuf);
+      rawArrayBufferCache.set(soundMap()[soundName] ?? soundName, arrayBuf);
       return arrayBuf;
     } catch {
       return null;
     } finally {
-      fetchPromises.delete(soundName);
+      fetchPromises.delete(soundMap()[soundName] ?? soundName);
     }
   })();
 
-  fetchPromises.set(soundName, promise);
+  fetchPromises.set(soundMap()[soundName] ?? soundName, promise);
   return promise;
 }
 
@@ -257,12 +228,12 @@ async function fetchRawAudio(soundName: string): Promise<ArrayBuffer | null> {
  * Decode ArrayBuffer into AudioBuffer and store in RAM memory cache.
  */
 async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null> {
-  if (audioBufferCache.has(soundName)) {
-    return audioBufferCache.get(soundName)!;
+  if (audioBufferCache.has(soundMap()[soundName] ?? soundName)) {
+    return audioBufferCache.get(soundMap()[soundName] ?? soundName)!;
   }
 
-  if (decodePromises.has(soundName)) {
-    return decodePromises.get(soundName)!;
+  if (decodePromises.has(soundMap()[soundName] ?? soundName)) {
+    return decodePromises.get(soundMap()[soundName] ?? soundName)!;
   }
 
   const ctx = getAudioContext();
@@ -270,7 +241,7 @@ async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null>
 
   const promise = (async () => {
     try {
-      let arrayBuf = rawArrayBufferCache.get(soundName);
+      let arrayBuf = rawArrayBufferCache.get(soundMap()[soundName] ?? soundName);
       if (!arrayBuf) {
         arrayBuf = (await fetchRawAudio(soundName)) || undefined;
       }
@@ -290,7 +261,8 @@ async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null>
         }
       });
 
-      audioBufferCache.set(soundName, decoded);
+      audioBufferCache.set(soundMap()[soundName] ?? soundName, decoded);
+      rawArrayBufferCache.delete(soundMap()[soundName] ?? soundName);
 
       if (startOffsets[soundName] === undefined) {
         startOffsets[soundName] = findFirstAudibleTime(decoded);
@@ -300,11 +272,11 @@ async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null>
     } catch {
       return null;
     } finally {
-      decodePromises.delete(soundName);
+      decodePromises.delete(soundMap()[soundName] ?? soundName);
     }
   })();
 
-  decodePromises.set(soundName, promise);
+  decodePromises.set(soundMap()[soundName] ?? soundName, promise);
   return promise;
 }
 
@@ -318,8 +290,7 @@ async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null>
   145 KB, in Google's phone test of the home page (2026-12-05), for a visitor
   who had not touched anything. Nothing plays before a touch, a key, a turn
   of the mouse wheel or (on a computer) a move of the mouse, so they are asked
-  for at the first of those; the first touch also fetches and decodes every one
-  of them at once (`performUserGestureWarmup`). Not `scroll`: the page scrolls
+  for on demand. Ignore `scroll`: the page scrolls
   itself as it opens (the router restoring the position), which fetched them
   all two seconds into the same test.
 */
@@ -351,20 +322,18 @@ function afterPageSettles(): Promise<void> {
  */
 export async function preloadSound(soundName: string): Promise<AudioBuffer | null> {
   if (typeof window === "undefined") return null;
-  if (audioBufferCache.has(soundName)) return audioBufferCache.get(soundName)!;
   await afterPageSettles();
+  if (!useSettingsStore.getState().soundEnabled) return null;
   return loadSound(soundName);
 }
 
 /** Fetch + decode now: a sound somebody just asked to hear. */
 async function loadSound(soundName: string): Promise<AudioBuffer | null> {
   if (typeof window === "undefined") return null;
-  if (audioBufferCache.has(soundName)) return audioBufferCache.get(soundName)!;
+  if (audioBufferCache.has(soundMap()[soundName] ?? soundName))
+    return audioBufferCache.get(soundMap()[soundName] ?? soundName)!;
 
-  // 1. Fetch raw bytes
-  await fetchRawAudio(soundName);
-
-  // 2. Decode if AudioContext is ready or can be instantiated
+  // Decode if AudioContext is ready or can be instantiated
   const ctx = getAudioContext();
   if (ctx && ctx.state !== "closed") {
     return decodeAudioBuffer(soundName);
@@ -372,68 +341,9 @@ async function loadSound(soundName: string): Promise<AudioBuffer | null> {
   return null;
 }
 
-/**
- * Two-stage asynchronous preloading engine.
- * Stage 1: Critical UI sounds (hover, klick, turn_on, etc.)
- * Stage 2: Secondary UI sounds (home, user, bumper_end, loading)
- */
-let isCriticalPreloadTriggered = false;
-let isPreloadAllTriggered = false;
-/**
- * @param onlyCritical when true, only stage 1 (critical UI sounds) is fetched.
- */
-export async function preloadAllSounds(onlyCritical = false): Promise<void> {
-  if (typeof window === "undefined") return;
-  if (onlyCritical ? isCriticalPreloadTriggered : isPreloadAllTriggered) return;
-  isCriticalPreloadTriggered = true;
-  if (!onlyCritical) isPreloadAllTriggered = true;
-
-  try {
-    // Stage 1: Critical UI sounds in parallel
-    await Promise.all(
-      CRITICAL_SOUNDS.map((name) => (soundMap()[name] ? fetchRawAudio(name) : Promise.resolve(null))),
-    );
-
-    // If context is already unblocked, decode Stage 1 immediately
-    const ctx = getAudioContext();
-    if (ctx && ctx.state === "running") {
-      void Promise.all(CRITICAL_SOUNDS.map((name) => decodeAudioBuffer(name)));
-    }
-
-    if (onlyCritical) return;
-
-    // Stage 2: Secondary UI sounds immediately after
-    await Promise.all(
-      SECONDARY_SOUNDS.map((name) =>
-        soundMap()[name] ? fetchRawAudio(name) : Promise.resolve(null),
-      ),
-    );
-
-    if (ctx && ctx.state === "running") {
-      void Promise.all(SECONDARY_SOUNDS.map((name) => decodeAudioBuffer(name)));
-    }
-  } catch {
-    // Background preload failure is non-fatal
-  }
-}
-
-/**
- * Perform first user gesture warm-up:
- * 1. Resumes AudioContext
- * 2. Decodes all pending UI sounds into RAM
- * 3. Keeps hardware active with sub-audible keeper
- */
 let isWarmupComplete = false;
 function performUserGestureWarmup(): void {
   if (isWarmupComplete || typeof window === "undefined") return;
-
-  // Decoding is idempotent and worth doing on the first gesture either way.
-  const allSoundNames = Object.keys(soundMap());
-  for (const name of allSoundNames) {
-    if (!audioBufferCache.has(name)) {
-      void decodeAudioBuffer(name);
-    }
-  }
 
   // `resume()` is asynchronous and can be refused — a tab restored from
   // bfcache or opened in the background comes back suspended. Only treat the
@@ -454,7 +364,8 @@ let detachFirstGestureListeners: () => void = () => {};
 // Bootstrap lifecycle: Kick off background fetch immediately upon script evaluation
 if (typeof window !== "undefined") {
   // Start preloading once the visitor does something (see afterPageSettles).
-  void afterPageSettles().then(() => preloadAllSounds());
+  void preloadSound("select");
+  void preloadSound("hover");
 
   // Warm up on first user gesture across all modern input types
   const gestureEvents = ["pointerdown", "touchstart", "keydown", "click", "mousedown"];
@@ -631,7 +542,7 @@ export function playSound(
   globalLastPlayTime = now;
 
   // Check if buffer is ready in RAM
-  const cachedBuffer = audioBufferCache.get(soundName);
+  const cachedBuffer = audioBufferCache.get(soundMap()[soundName] ?? soundName);
   if (cachedBuffer) {
     lastStarted.set(soundName, now);
     playCachedBuffer(soundName, cachedBuffer, volume, channel);

@@ -60,7 +60,7 @@ export const loadCategorySeed = createIsomorphicFn()
  */
 export const loadPromotionsSeed = createIsomorphicFn()
   .server(async (): Promise<{ promotions: PromotionsData; fresh: boolean } | null> => {
-    const { promotionsSeed } = await import("./page-seed.server");
+    const { promotionsSeed } = await import("./promotions-seed.server");
     return promotionsSeed().catch(() => null);
   })
   .client(async (): Promise<{ promotions: PromotionsData; fresh: boolean } | null> => null);

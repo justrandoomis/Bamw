@@ -61,14 +61,14 @@ function ClockLine({ view, onZero }: { view: GuaranteeView; onZero?: () => void 
   return (
     <div
       data-guarantee={view.state}
-      className="flex min-h-10 items-center gap-2 rounded-2xl bg-muted/60 px-3 py-2 text-xs font-bold text-muted-foreground"
+      className="flex min-h-10 items-center gap-2 rounded-2xl bg-amber-400/15 border border-amber-500/40 px-3 py-2 text-xs font-bold text-foreground"
     >
       <Icon className="h-4 w-4 shrink-0" aria-hidden />
       <span className="min-w-0 flex-1 leading-snug">{tr("نسلّمك الطلب خلال")}</span>
       <span
         dir="ltr"
         role="timer"
-        className={cn("shrink-0 text-sm font-black tabular-nums text-foreground")}
+        className={cn("shrink-0 text-base font-black tabular-nums text-foreground")}
       >
         {formatCountdown(remaining)}
       </span>
@@ -210,6 +210,7 @@ export function GuaranteePanel({
   onChanged: (view: GuaranteeView | null) => void;
   onZero?: () => void;
 }) {
+  if (view.state === "waiting") return <div data-guarantee="waiting" className="flex items-center gap-2 rounded-xl bg-muted p-3 text-xs font-bold"><Timer className="size-4"/>{tr("يبدأ ضمان 24 ساعة عند بدء التجهيز")}</div>;
   if (view.state === "running") {
     return <ClockLine view={view} onZero={onZero} />;
   }

@@ -116,6 +116,11 @@ export function StoreServices() {
         <div className="relative w-[85%] max-w-[320px] sm:max-w-[420px] md:max-w-[540px] lg:max-w-[650px] flex justify-center shrink-0">
           <img
             src={PUBLIC_SERVICES_IMAGES.hangBanner}
+            onError={({ currentTarget }) => {
+              if (currentTarget.src === PUBLIC_SERVICES_IMAGES.hangBanner) {
+                currentTarget.src = "https://assets.banan.to/Images/Services/Hang_Banner.webp";
+              }
+            }}
             alt={tr("خدمات وإرشادات المتجر")}
             width={650}
             height={220}

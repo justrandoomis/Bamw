@@ -106,15 +106,22 @@ export function createSqliteD1(schema: string[] = []): FakeD1 {
     prepare: (sql: string) => makeStatement(sql),
     batch: async (statements: unknown[]) => {
       const out: unknown[] = [];
-      for (const statement of statements) {
-        const s = statement as { _sql: string; _params: unknown[] };
-        log.push(s._sql.replace(/\s+/g, " ").trim());
-        enforceD1Limit(s._sql, s._params);
-        const prepared = db.prepare(s._sql);
-        if (isRead(s._sql)) out.push({ results: prepared.all(...(s._params as never[])) });
-        else out.push({ success: true, meta: { changes: prepared.run(...(s._params as never[])).changes } });
+      db.exec("SAVEPOINT d1_batch");
+      try {
+        for (const statement of statements) {
+          const s = statement as { _sql: string; _params: unknown[] };
+          log.push(s._sql.replace(/\s+/g, " ").trim());
+          enforceD1Limit(s._sql, s._params);
+          const prepared = db.prepare(s._sql);
+          if (isRead(s._sql)) out.push({ results: prepared.all(...(s._params as never[])) });
+          else out.push({ success: true, meta: { changes: prepared.run(...(s._params as never[])).changes } });
+        }
+        db.exec("RELEASE d1_batch");
+        return out;
+      } catch (error) {
+        db.exec("ROLLBACK TO d1_batch; RELEASE d1_batch");
+        throw error;
       }
-      return out;
     },
     log,
     reset: () => {

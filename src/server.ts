@@ -56,7 +56,6 @@ export default {
             pathname.startsWith("/illustrations/") ||
             pathname.startsWith("/textures/") ||
             pathname.startsWith("/templates/") ||
-            pathname === "/favicon.png" ||
             pathname === "/favicon.ico" ||
             pathname === "/robots.txt" ||
             pathname === "/sw.js" ||
@@ -67,7 +66,11 @@ export default {
             ));
 
         if (isStaticAsset) {
-          const assetResponse = await env.ASSETS.fetch(request);
+          // Old push clients and saved image paths still request the original icon.
+          const assetRequest = pathname === "/favicon.png" || pathname === "/favicon.ico"
+            ? new Request(new URL("/favicon.webp", request.url), request)
+            : request;
+          const assetResponse = await env.ASSETS.fetch(assetRequest);
           if (assetResponse.status < 400) return withAssetCaching(pathname, assetResponse);
         }
       } catch (error) {

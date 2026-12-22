@@ -105,6 +105,17 @@ export default function OrderCard({
       animate={{ opacity: 1, y: 0 }}
       className="rounded-[2rem] border border-border/60 bg-card shadow-sm transition-shadow hover:shadow-md"
     >
+      {/* Outside the link: its buttons must not open the chat. */}
+      {guarantee ? (
+        <div className="px-4 pt-4">
+          <GuaranteePanel
+            orderId={order.id}
+            view={guarantee}
+            onChanged={() => onGuaranteeChanged?.()}
+            onZero={onGuaranteeChanged}
+          />
+        </div>
+      ) : null}
       <Link
         to="/chat"
         search={{ initialOrderId: order.id }}
@@ -182,17 +193,6 @@ export default function OrderCard({
           </div>
         </div>
       </Link>
-      {/* Outside the link: its buttons must not open the chat. */}
-      {guarantee ? (
-        <div className="px-4 pb-4">
-          <GuaranteePanel
-            orderId={order.id}
-            view={guarantee}
-            onChanged={() => onGuaranteeChanged?.()}
-            onZero={onGuaranteeChanged}
-          />
-        </div>
-      ) : null}
     </m.div>
   );
 }

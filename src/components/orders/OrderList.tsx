@@ -70,7 +70,6 @@ export default function OrderList({
 
   return (
     <div className="space-y-6">
-      <NotifyNudge place="order" />
       <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar px-1">
         {(["all", "active", "completed"] as const).map((f) => (
           <button
@@ -109,6 +108,7 @@ export default function OrderList({
           )}
         </AnimatePresence>
       </div>
+      <NotifyNudge place="order" />
     </div>
   );
 }

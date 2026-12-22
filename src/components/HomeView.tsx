@@ -6,7 +6,7 @@ import { tr, useTranslation } from "../i18n";
 import { useCurrency } from "../context/CurrencyContext";
 import { BananaIcon } from "./Icons";
 import { Headset, CreditCard, Wallet, Star, Trophy, Sparkles } from "lucide-react";
-import { playSound, preloadSound } from "../utils/audio";
+import { playSound } from "../utils/audio";
 import { onlyPictured, squareCardFirst } from "@/lib/listingOrder";
 import { filterPurchasable } from "@/lib/purchasable";
 import { getProductCategory, isGameProduct } from "@/lib/productSection";
@@ -38,8 +38,6 @@ import { PROMO_SLIDE_MS, PromoSlideView, isPromoSlide, promoSlides } from "./Hom
 import { pageHasSettled, usePageSettled } from "@/hooks/usePageSettled";
 import type { PromotionsData } from "@/lib/promotions";
 
-preloadSound("hover");
-preloadSound("hover_s");
 
 const iconMap: Record<string, any> = {
   Headset,

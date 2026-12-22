@@ -1,3 +1,4 @@
+import { getSmartCustomerSuggestions } from "./contextual-suggestions";
 import { describe, expect, it } from "vitest";
 
 import { suggestAdminReplies } from "./admin-suggestions";
@@ -166,4 +167,24 @@ describe("admin reply suggestions", () => {
     const out = suggestAdminReplies({ messages: [msg("متى يوصل؟")], ctx: ctx() });
     expect(out.every((s) => s.reason.trim().length > 0)).toBe(true);
   });
+});
+
+it("does not ask a paid customer in the queue for receipts or login proof", () => {
+  const replies = getSmartCustomerSuggestions({
+    orderId: "a",
+    orderStatus: "pending",
+    paymentStatus: "paid",
+  });
+  expect(replies).toContain("حالة الطلب");
+  expect(replies.join(" ")).not.toMatch(/إيصال|إثبات|OTP/);
+});
+it.each(["cancelled", "completed"] as const)("prevents stale actions for %s orders", (status) => {
+  const replies = suggestAdminReplies({
+    ctx: ctx(),
+    messages: [msg("وين طلبي")],
+    order: order({ status, paymentStatus: "unpaid", needsAddress: true }),
+  });
+  expect(replies.map((r) => r.id)).not.toContain("payment_pending");
+  expect(replies.map((r) => r.id)).not.toContain("creds_coming");
+  expect(replies.map((r) => r.id)).not.toContain("delivery_address");
 });

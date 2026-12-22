@@ -48,12 +48,12 @@ const COPY: Record<string, Record<"ar" | "en", string>> = {
     en: "Which console and game should I check for compatibility?",
   },
   ack_checking: {
-    ar: "أتحقق من طلبك الآن وأعود إليك خلال دقائق.",
-    en: "I'm checking your order now and will get back to you in a few minutes.",
+    ar: "خلّيني أراجع تفاصيل طلبك وأرد عليك.",
+    en: "Let me check the order details and get back to you.",
   },
   payment_pending: {
-    ar: "لم نستلم تأكيد الدفع بعد. أرسل صورة إيصال التحويل من زر المرفقات وسنؤكده فوراً.",
-    en: "We haven't received payment confirmation yet. Send the transfer receipt using the attachment button and we'll confirm it right away.",
+    ar: "لم نستلم تأكيد الدفع بعد. أرسل صورة إيصال التحويل من زر المرفقات حتى نراجعه.",
+    en: "We haven't received payment confirmation yet. Send the transfer receipt using the attachment button and we'll review it.",
   },
   payment_confirmed: {
     ar: "تم تأكيد الدفع ✅ ويجري تجهيز طلبك الآن.",
@@ -72,8 +72,8 @@ const COPY: Record<string, Record<"ar" | "en", string>> = {
     en: "Please send a screenshot confirming you signed in so we can move to the next step.",
   },
   send_code: {
-    ar: "سنرسل رمز التحقق هنا خلال لحظات، انتظر قليلاً من فضلك.",
-    en: "We'll post the verification code here in a moment, please hold on.",
+    ar: "خلّيني أتحقق من حالة رمز الدخول.",
+    en: "Let me check the sign-in code status.",
   },
   login_help: {
     ar: "جرّب تسجيل الخروج ثم الدخول مرة أخرى، وتأكد من كتابة البريد وكلمة المرور كما أُرسلا تماماً. أخبرنا بنص رسالة الخطأ إن ظهرت.",
@@ -174,9 +174,9 @@ const BY_INTENT: Partial<Record<SupportIntent, { key: keyof typeof COPY; reason:
   verification_code: [{ key: "send_code", reason: "asked for the verification code" }],
   refund_cancel: [{ key: "refund_policy", reason: "refund or cancellation" }],
   banana_wallet: [{ key: "wallet_topup", reason: "wallet question" }],
-  charged_wrong: [{ key:"payment_review",reason:"possible duplicate debit" }],
-  topup_missing: [{ key:"payment_review",reason:"missing credit" }],
-  compatibility: [{key:"device_check",reason:"check platform compatibility"}],
+  charged_wrong: [{ key: "payment_review", reason: "possible duplicate debit" }],
+  topup_missing: [{ key: "payment_review", reason: "missing credit" }],
+  compatibility: [{ key: "device_check", reason: "check platform compatibility" }],
   thanks: [{ key: "closing", reason: "customer said thanks" }],
 };
 
@@ -191,7 +191,33 @@ export function suggestAdminReplies(input: AdminSuggestionInput, limit = 5): Adm
   const text = lastCustomerText(messages);
 
   const out: AdminSuggestion[] = [];
+  const active =
+    order &&
+    !["completed", "cancelled", "delivery_issue", "awaiting_customer_confirmation"].includes(
+      order.status,
+    );
   const push = (key: keyof typeof COPY, reason: string, score: number) => {
+    if (key === "payment_confirmed" && (!active || order.paymentStatus !== "paid")) return;
+    if (
+      key === "payment_pending" &&
+      (!active || order.cashOnDelivery || order.paymentStatus !== "unpaid")
+    )
+      return;
+    if (
+      key === "creds_coming" &&
+      (!active ||
+        order.paymentStatus !== "paid" ||
+        !order.items.some(
+          (item) => item.kind.includes("account") && !item.credsSentAt && !item.completedAt,
+        ))
+    )
+      return;
+    if (
+      ["ask_proof", "send_code", "creds_sent"].includes(key) &&
+      (!active || !order.items.some((item) => item.credsSentAt && !item.completedAt))
+    )
+      return;
+    if (key === "delivery_address" && (!active || !order.needsAddress || order.hasAddress)) return;
     out.push({ id: key, text: say(key, lang), reason, score });
   };
 
@@ -205,7 +231,7 @@ export function suggestAdminReplies(input: AdminSuggestionInput, limit = 5): Adm
 
   // 2. Where the order actually stands. These outrank generic phrasing matches
   //    because they reflect what is really blocking the customer.
-  if (order) {
+  if (active) {
     if (order.paymentStatus !== "paid") {
       push("payment_pending", "payment not confirmed yet", 95);
     }

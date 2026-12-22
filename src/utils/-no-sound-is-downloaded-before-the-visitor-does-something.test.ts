@@ -36,6 +36,9 @@ describe("the shop's sounds", () => {
     window.dispatchEvent(new Event("scroll"));
     await vi.advanceTimersByTimeAsync(60_000);
     expect(fetch).not.toHaveBeenCalled();
+    // Release this isolated module’s gesture listeners before the next module loads.
+    window.dispatchEvent(new Event("wheel"));
+    await vi.advanceTimersByTimeAsync(1);
   });
 
   it("are downloaded at the visitor's first touch", async () => {
@@ -43,6 +46,7 @@ describe("the shop's sounds", () => {
     expect(mod.SOUND_FETCH_EVENTS).toContain("pointerdown");
     window.dispatchEvent(new Event("pointerdown"));
     await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
+    expect(fetch.mock.calls.length).toBeLessThanOrEqual(2);
   });
 
   it("are downloaded at the first turn of the mouse wheel, for a visitor who only reads", async () => {

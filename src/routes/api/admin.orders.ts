@@ -56,6 +56,7 @@ type Action =
   | "stage_credentials"
   | "send_credentials"
   | "send_verification_code"
+  | "begin_preparation"
   | "delivery_quick_paste"
   | "save_delivery_draft"
   | "map_delivery_item"
@@ -122,7 +123,7 @@ export const Route = createFileRoute("/api/admin/orders")({
           const deliveryOrderId = url.searchParams.get("orderId");
           if (deliveryOrderId && url.searchParams.get("delivery") === "1") {
             try {
-              return json({ state: await getDeliveryOrderState(deliveryOrderId) });
+              return json({ state: await getDeliveryOrderState(deliveryOrderId) },{headers:{"Cache-Control":"private, no-store"}});
             } catch (error) {
               const code = error instanceof Error ? error.message : "DELIVERY_STATE_FAILED";
               console.error("[admin.orders:delivery_state_failed]", {
@@ -242,12 +243,23 @@ export const Route = createFileRoute("/api/admin/orders")({
           let deliveryCompletion:
             import("@/lib/order-delivery.server").DeliveryCompletion | undefined;
 
+          const preparationOrderId = order.id;
+          const recordPreparation = async () => {
+            const { beginPreparation } = await import("@/lib/delivery-guarantee.server");
+            await beginPreparation(preparationOrderId, admin.id);
+          };
           switch (data.action) {
+            case "begin_preparation": {
+              const state = await getDeliveryOrderState(order);
+              await recordPreparation();
+              return json({ state }, { headers: { "Cache-Control": "private, no-store" } });
+            }
             case "delivery_quick_paste": {
               if (!data.rawText?.trim()) {
                 return json({ error: "نص اللصق السريع مطلوب" }, { status: 400 });
               }
               const result = await saveQuickPaste(order.id, data.rawText);
+              await recordPreparation();
               return json({ success: true, ...result });
             }
             case "save_delivery_draft": {
@@ -260,6 +272,7 @@ export const Route = createFileRoute("/api/admin/orders")({
                 username: String(data.email ?? ""),
                 password: String(data.password ?? ""),
               });
+              await recordPreparation();
               return json({ success: true, state });
             }
             case "map_delivery_item": {
@@ -271,12 +284,14 @@ export const Route = createFileRoute("/api/admin/orders")({
                 sourceDeliveryItemId: data.sourceDeliveryItemId,
                 targetDeliveryItemId: data.targetDeliveryItemId,
               });
+              await recordPreparation();
               return json({ success: true, state });
             }
             case "send_delivery_credentials": {
               if (!data.deliveryItemId) {
                 return json({ error: "معرف عنصر التسليم مطلوب" }, { status: 400 });
               }
+              await recordPreparation();
               const result = await sendDeliveryCredentials({
                 orderId: order.id,
                 deliveryItemId: data.deliveryItemId,
@@ -290,6 +305,7 @@ export const Route = createFileRoute("/api/admin/orders")({
               if (!data.deliveryItemId || !data.code?.trim()) {
                 return json({ error: "عنصر التسليم وكود OTP مطلوبان" }, { status: 400 });
               }
+              await recordPreparation();
               const result = await sendDeliveryOtp({
                 orderId: order.id,
                 deliveryItemId: data.deliveryItemId,
@@ -304,6 +320,7 @@ export const Route = createFileRoute("/api/admin/orders")({
               if (!data.deliveryItemId || !data.code?.trim()) {
                 return json({ error: "عنصر التسليم والكود مطلوبان" }, { status: 400 });
               }
+              await recordPreparation();
               const result = await sendDigitalDeliveryCode({
                 orderId: order.id,
                 deliveryItemId: data.deliveryItemId,
@@ -655,7 +672,7 @@ export const Route = createFileRoute("/api/admin/orders")({
                         sql: `UPDATE orders SET status = 'cancelled', payment_status = 'rejected', updated_at = ?, cancelled_at = ? WHERE id = ?`,
                         params: [now, now, order.id],
                       },
-                    ]);
+                    ], { atomic: true });
                   } catch (refundErr: any) {
                     console.error("[cancel_order:d1_batch_error]", refundErr);
                     return json(
@@ -876,6 +893,7 @@ export const Route = createFileRoute("/api/admin/orders")({
                 username: data.email,
                 password: data.password,
               });
+              await recordPreparation();
               const result = await sendDeliveryCredentials({
                 orderId: order.id,
                 deliveryItemId: candidates[0]!.id,
@@ -911,6 +929,7 @@ export const Route = createFileRoute("/api/admin/orders")({
                 username: data.email,
                 password: data.password,
               });
+              await recordPreparation();
               return json({ success: true, state: nextState });
             }
             case "send_credentials": {
@@ -924,6 +943,7 @@ export const Route = createFileRoute("/api/admin/orders")({
                   { status: 409 },
                 );
               }
+              await recordPreparation();
               const result = await sendDeliveryCredentials({
                 orderId: order.id,
                 deliveryItemId: candidates[0]!.id,

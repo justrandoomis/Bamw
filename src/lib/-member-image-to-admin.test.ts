@@ -33,7 +33,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { isOwnUploadUrl } from "./uploads";
 
-const source = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
+const source = (file: string) =>
+  readFileSync(resolve(process.cwd(), file), "utf8").replaceAll("\r\n", "\n");
 const upload = source("src/routes/api/upload.ts");
 const chatView = source("src/components/ChatView.tsx");
 const telegram = source("src/lib/telegram.server.ts");
@@ -136,12 +137,10 @@ describe("the admin's Telegram", () => {
     expect(fn).toContain("slice(0, 1024)");
   });
 
-  it("forwards a customer's attachment after the card, never instead of it", () => {
-    expect(notifications).toContain("forwardAttachmentToAdmin(");
-    const call = notifications.indexOf("forwardAttachmentToAdmin(sent.chatId");
-    const card = notifications.indexOf('sendAdminNotification("support", messageText');
-    expect(card).toBeLessThan(call);
-    expect(notifications).toContain("if (sent.ok && message.imageUrl)");
+  it("links to authenticated chat without forwarding screenshots", () => {
+    expect(notifications).not.toContain("sendTelegramPhoto");
+    expect(notifications).toContain("/chat?threadId=");
+    expect(notifications).toContain('sendAdminNotification("support", messageText');
   });
 
   it("says an attachment arrived even when it came with a caption", () => {
@@ -154,7 +153,7 @@ describe("the admin's Telegram", () => {
   });
 
   it("does not make the file public to get it into Telegram", () => {
-    expect(notifications).toContain("readBinary(");
+    expect(notifications).not.toContain("readBinary(");
     expect(notifications).not.toMatch(/publicUrl|makePublic|signed[Uu]rl/);
   });
 });

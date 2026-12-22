@@ -332,9 +332,11 @@ export const translations: Record<string, LegacyEntry> = {
   "دولار أسترالي": { en: "Australian Dollar", ku: "Dolarê Avusturalî" },
   "ين ياباني": { en: "Japanese Yen", ku: "Yenê Japonî" },
 
+  "صورة": { en: "Image", ku: "وێنە" },
   // Orders & chat
   /* The 24-hour delivery guarantee. */
   "العدّاد متوقف حتى ترسل صورة تسجيل الدخول": { en: "The timer is paused until you send the sign-in photo", ku: "کاتژمێرەکە وەستاوە تا وێنەی چوونەژوورەوە دەنێریت" },
+  "يبدأ ضمان 24 ساعة عند بدء التجهيز": { en:"The 24-hour guarantee starts when preparation begins", ku:"گەرەنتی ٢٤ کاتژمێر لە دەستپێکی ئامادەکردن دەست پێدەکات" },
   "نسلّمك الطلب خلال": { en: "We deliver your order within", ku: "داواکارییەکەت دەگەیەنین لە ماوەی" },
   "أكمل الطلب مجانًا": { en: "Keep the order for free", ku: "داواکارییەکە بە خۆڕایی بهێڵەوە" },
   "نرجع {amount} إلى محفظتك، ويبقى طلبك قائمًا.": { en: "We return {amount} to your wallet and your order stays open.", ku: "{amount} دەگەڕێنینەوە بۆ جزدانەکەت و داواکارییەکەت دەمێنێتەوە." },

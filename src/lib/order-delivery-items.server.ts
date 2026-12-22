@@ -1,3 +1,4 @@
+import { DELIVERY_SLOT_TABLE } from "./delivery-slot-schema.server";
 import { DELIVERY_OTP_TTL_MINUTES, deliveryOtpExpiry } from "./delivery-otp";
 import {
   readOrderItemSelection,
@@ -52,17 +53,7 @@ const DELIVERY_SCHEMA_STATEMENTS = [
   )`,
   `CREATE INDEX IF NOT EXISTS order_items_order_idx ON order_items (order_id, id)`,
   `CREATE INDEX IF NOT EXISTS order_items_product_idx ON order_items (product_id, order_id)`,
-  `CREATE TABLE IF NOT EXISTS order_delivery_items (
-    id TEXT PRIMARY KEY, order_id TEXT NOT NULL, order_item_id TEXT, product_id TEXT,
-    slot_number INTEGER, kind TEXT NOT NULL DEFAULT 'account',
-    status TEXT NOT NULL DEFAULT 'draft' CHECK (
-      status IN ('draft','needs_mapping','ready','sent','proof_received','otp_sent','completed')
-    ),
-    username TEXT, password_enc TEXT, detected_game TEXT, match_confidence REAL,
-    source_fingerprint TEXT, sent_at TEXT, proof_received_at TEXT, proof_url TEXT,
-    otp_sent_at TEXT, completed_at TEXT, revision INTEGER NOT NULL DEFAULT 0,
-    archived_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
-  )`,
+  DELIVERY_SLOT_TABLE,
   `CREATE UNIQUE INDEX IF NOT EXISTS order_delivery_items_slot_idx
     ON order_delivery_items (order_id, order_item_id, slot_number)
     WHERE archived_at IS NULL AND order_item_id IS NOT NULL`,
@@ -189,7 +180,7 @@ export async function ensureDigitalOrderQueueEntry(order: Order): Promise<boolea
          WHEN order_queue.status = 'completed' THEN 'waiting'
          ELSE order_queue.status
        END,
-       updated_at = excluded.updated_at`,
+       updated_at = excluded.updated_at WHERE order_queue.status = 'completed'`,
     `queue:${order.id}`,
     order.id,
     order.createdAt || now,
@@ -337,6 +328,23 @@ async function resolveCanonicalTitle(order: Order, item: OrderItem): Promise<str
  */
 export async function ensureOrderDeliveryRecords(order: Order): Promise<void> {
   await ensureDigitalDeliverySchema();
+  // Check the canonical snapshot and every slot in one read before attempting repairs.
+  const saved = await d1All<{id:string;product_id:string;product_title:string;quantity:number;slots:number}>(
+    `SELECT i.id,i.product_id,i.product_title,i.quantity,
+      (SELECT COUNT(DISTINCT d.slot_number) FROM order_delivery_items d
+       WHERE d.order_id=i.order_id AND d.order_item_id=i.id AND d.product_id=i.product_id
+       AND d.archived_at IS NULL AND d.slot_number BETWEEN 1 AND i.quantity) AS slots
+     FROM order_items i WHERE i.order_id=?`,order.id);
+  const byId=new Map(saved.map(row=>[row.id,row]));
+  if(order.items.length && order.items.every(item=>{
+    const row=byId.get(item.id);
+    return row && item.productId!=null && String(item.productId)!=="" && row.product_id===String(item.productId)
+      && validCanonicalTitle(row.product_title) && row.quantity===Math.max(1,Math.min(99,Math.floor(Number(item.quantity)||1)))
+      && (!isDigitalItem(item)||row.slots===row.quantity);
+  })){
+    await ensureDigitalOrderQueueEntry(order);
+    return;
+  }
   for (const item of order.items) {
     if (item.productId === undefined || item.productId === null || item.productId === "") {
       console.error("[delivery:canonical_product_relation_missing]", {
@@ -460,6 +468,7 @@ interface DeliveryRow {
 }
 
 interface CanonicalOrderItemRow {
+  image_url?: string|null;
   id: string;
   product_id: string;
   product_title: string;
@@ -510,6 +519,7 @@ export interface DeliveryOrderState {
     id: string;
     productId: string;
     productTitle: string;
+    image?: string;
     kind: string;
     quantity: number;
     /** What was actually bought — read from the checkout snapshot. */
@@ -622,7 +632,7 @@ export async function getDeliveryOrderState(
 
   const [canonicalItems, rows] = await Promise.all([
     d1All<CanonicalOrderItemRow>(
-      `SELECT id, product_id, product_title, kind, quantity, metadata_json
+      `SELECT id, product_id, product_title, kind, quantity, metadata_json, image_url
        FROM order_items WHERE order_id = ? ORDER BY created_at ASC, id ASC`,
       order.id,
     ),
@@ -660,6 +670,7 @@ export async function getDeliveryOrderState(
       id: item.id,
       productId: item.product_id,
       productTitle: item.product_title,
+      image: item.image_url || undefined,
       kind: item.kind,
       quantity: Number(item.quantity || 1),
       selection: readOrderItemSelection(item.metadata_json),
@@ -757,7 +768,7 @@ export async function saveQuickPaste(orderId: string, rawText: string): Promise<
          SET username = ?, password_enc = ?, detected_game = ?, match_confidence = ?,
              source_fingerprint = ?, status = 'ready', updated_at = ?, revision = revision + 1
          WHERE id = ? AND order_id = ? AND archived_at IS NULL
-           AND status IN ('draft','ready')
+           AND status IN ('draft','ready') AND revision = ?
            AND (username IS NULL OR trim(username) = '' OR lower(username) = lower(?))`,
         account.username,
         passwordEnc,
@@ -767,6 +778,7 @@ export async function saveQuickPaste(orderId: string, rawText: string): Promise<
         now,
         candidate.id,
         order.id,
+        candidate.revision,
         account.username,
       );
       if (changed > 0) {

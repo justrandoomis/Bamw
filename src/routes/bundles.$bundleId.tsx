@@ -1,6 +1,6 @@
 import BundleArt from "@/components/BundleArt";
 import { bundleArtGames } from "@/lib/bundleArt";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useMemo, useRef, type KeyboardEvent } from "react";
 import {
@@ -20,7 +20,7 @@ import {
 import { toast } from "sonner";
 
 import AppShell from "@/components/AppShell";
-import { api } from "@/lib/api";
+import { useStoreData } from "@/hooks/useStoreData";
 import type { AccountBundle, Product } from "@/lib/types";
 import {
   bundleAccountLabel,
@@ -102,10 +102,7 @@ function BundleDetailPage() {
   const [isAdding, setIsAdding] = useState(false);
   const [added, setAdded] = useState(false);
 
-  const { data: store, isLoading } = useQuery({
-    queryKey: ["store", "full"],
-    queryFn: () => api.store(),
-  });
+  const { data: store, isLoading } = useStoreData();
 
   const products = useMemo(() => (store?.products ?? []) as Product[], [store?.products]);
   const bundles = useMemo(() => (store?.bundles ?? []) as AccountBundle[], [store?.bundles]);

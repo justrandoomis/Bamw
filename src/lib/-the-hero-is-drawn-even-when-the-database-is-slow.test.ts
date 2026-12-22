@@ -15,6 +15,13 @@ const meta = vi.hoisted(() => ({
   read: (): Promise<unknown> => Promise.resolve({}),
 }));
 
+vi.mock("@/lib/d1.server", async (original) => ({
+  ...(await original<typeof import("@/lib/d1.server")>()),
+  d1First: async () => {
+    const doc = (await meta.read()) as { content?: { promotions?: unknown } };
+    return { flags: JSON.stringify(doc.content?.promotions) };
+  },
+}));
 vi.mock("@/lib/db.server", () => ({
   getStore: async () => ({ products: [], settings: {} }),
   getStoreMeta: () => meta.read(),

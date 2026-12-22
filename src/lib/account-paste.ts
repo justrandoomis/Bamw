@@ -236,7 +236,7 @@ export function parseAccountPaste(input: string): ParsedAccountPaste {
       skipped.push({ line: index + 1, raw: trimmed });
       return;
     }
-    const loginKey = parsed.username.toLowerCase();
+    const loginKey = parsed.username.normalize("NFKC").trim().toLowerCase();
     // Passwords are case-sensitive, so the exact-line key must preserve case.
     const lineKey = parsed.raw.trim().replace(/\s+/g, " ");
     if (seenLogins.has(loginKey)) {
@@ -255,194 +255,6 @@ export function parseAccountPaste(input: string): ParsedAccountPaste {
 
   return { accounts, skipped, duplicates };
 }
-
-/** Comprehensive Game Alias Dictionary for non-AI matching */
-const GAME_ALIAS_CLUSTERS: string[][] = [
-  // Zelda
-  [
-    "zelda",
-    "塞尔达",
-    "塞尔达传说",
-    "旷野之息",
-    "荒野之息",
-    "王国之泪",
-    "织梦岛",
-    "御天之剑",
-    "智慧的再现",
-    "tears of the kingdom",
-    "breath of the wild",
-    "echoes of wisdom",
-    "links awakening",
-    "skyward sword",
-  ],
-  // Switch Sports
-  [
-    "switch sports",
-    "nintendo switch sports",
-    "运动",
-    "体感",
-    "switch运动",
-    "运动switch",
-    "体感运动",
-    "ns运动",
-  ],
-  // Animal Crossing
-  ["animal crossing", "new horizons", "动森", "动物森友会", "集合啦"],
-  // Tomodachi Life. Keep this separate from Animal Crossing: suppliers use
-  // unrelated Chinese names and combining both creates a confident false hit
-  // whenever an order contains the two games together.
-  ["朋友收集", "梦想生活", "tomodachi", "tomodachi life"],
-  // Star Wars Outlaws
-  ["star wars outlaws", "outlaws", "亡命之徒"],
-  // Star Wars Jedi
-  ["star wars jedi", "绝地", "jedi", "survivor", "fallen order"],
-  // EA FC / FIFA
-  [
-    "fc 26",
-    "fc26",
-    "fc 25",
-    "fc25",
-    "fc 24",
-    "fc24",
-    "ea sports fc",
-    "ea sports fc 26",
-    "ea sports fc 25",
-    "fifa",
-    "fifa 24",
-    "fifa 25",
-    "fifa 26",
-    "足球",
-  ],
-  // Mario Series
-  [
-    "mario",
-    "super mario",
-    "马里奥",
-    "马力欧",
-    "奥德赛",
-    "odyssey",
-    "惊奇",
-    "wonder",
-    "赛车8",
-    "mario kart",
-    "kart",
-    "派对",
-    "mario party",
-    "party",
-    "狂欢",
-    "jamboree",
-    "3d世界",
-    "3d world",
-    "狂怒世界",
-    "bowser",
-    "路易吉",
-    "luigi",
-    "洋馆",
-    "mansion",
-    "maker",
-    "制造",
-    "rpg",
-    "碧姬",
-    "peach",
-  ],
-  // Pokémon
-  [
-    "pokemon",
-    "pokémon",
-    "宝可梦",
-    "口袋妖怪",
-    "朱紫",
-    "scarlet",
-    "violet",
-    "阿尔宙斯",
-    "arceus",
-    "剑盾",
-    "sword",
-    "shield",
-    "明亮珍珠",
-    "晶灿钻石",
-    "皮卡丘",
-    "let's go",
-    "lets go",
-    "za",
-    "legends",
-  ],
-  // It Takes Two
-  ["it takes two", "双人成行", "成行"],
-  // Monster Hunter
-  [
-    "monster hunter",
-    "怪猎",
-    "怪物猎人",
-    "崛起",
-    "rise",
-    "荒野",
-    "wilds",
-    "世界",
-    "world",
-    "曙光",
-    "sunbreak",
-    "now",
-  ],
-  // Hogwarts Legacy
-  ["hogwarts", "hogwarts legacy", "霍格沃茨", "霍格华兹", "哈利波特", "harry potter"],
-  // Resident Evil
-  ["resident evil", "生化危机", "biohazard", "re4", "re2", "village"],
-  // Red Dead Redemption
-  ["red dead", "red dead redemption", "rdr", "rdr2", "荒野大镖客", "大镖客"],
-  // Black Myth: Wukong
-  ["black myth", "wukong", "黑神话", "悟空", "黑悟空"],
-  // Elden Ring
-  ["elden ring", "elden", "艾尔登", "法环", "黄金树", "erdtree", "shadow of the erdtree"],
-  // GTA
-  ["gta", "grand theft auto", "侠盗", "侠盗猎车", "gta5", "gta 5", "gta6", "gta 6"],
-  // God of War
-  ["god of war", "gow", "战神", "诸神黄昏", "ragnarok"],
-  // Spider-Man
-  ["spider-man", "spiderman", "蜘蛛侠", "miles morales", "迈尔斯"],
-  // Cyberpunk
-  ["cyberpunk", "cyberpunk 2077", "赛博朋克", "2077", "往日之影", "phantom liberty"],
-  // Super Smash Bros
-  ["smash bros", "super smash", "大乱斗", "任天堂明星大乱斗", "任天堂大乱斗"],
-  // Kirby
-  ["kirby", "卡比", "星之卡比", "探索发现", "forgotten land"],
-  // Pikmin
-  ["pikmin", "皮克敏", "皮克敏4", "pikmin 4"],
-  // Splatoon
-  ["splatoon", "splatoon 3", "喷射战士", "斯普拉遁", "喷射3"],
-  // Xenoblade
-  ["xenoblade", "异度之刃", "异度神剑", "xenoblade chronicles"],
-  // Persona
-  ["persona", "女神异闻录", "p5r", "p3r", "persona 5", "persona 3"],
-  // Dark Souls / Sekiro
-  ["dark souls", "黑暗之魂", "黑魂", "只狼", "sekiro", "bloodborne", "血源"],
-  // Assassin's Creed
-  ["assassin's creed", "assassins creed", "刺客信条", "shadows", "mirage", "valhalla"],
-  // Call of Duty
-  ["call of duty", "cod", "使命召唤", "black ops", "warzone"],
-  // Final Fantasy
-  ["final fantasy", "ff7", "ff16", "最终幻想", "rebirth", "remake"],
-  // Diablo
-  ["diablo", "暗黑", "暗黑破坏神", "diablo 4", "暗黑4"],
-  // Dragon Ball
-  ["dragon ball", "龙珠", "七龙珠", "sparking", "电光炸裂", "kakarot"],
-  // Naruto
-  ["naruto", "火影", "火影忍者", "connections", "storm"],
-  // One Piece
-  ["one piece", "海贼王", "航海王", "odyssey"],
-  // Sonic
-  ["sonic", "索尼克", "音速小子", "shadow", "frontiers"],
-  // Minecraft
-  ["minecraft", "我的世界"],
-  // Overcooked
-  ["overcooked", "胡闹厨房", "煮糊了", "分手厨房"],
-  // Hollow Knight
-  ["hollow knight", "空洞骑士", "silksong", "丝之歌"],
-  // Astro Bot
-  ["astro bot", "宇宙机器人", "astro"],
-  // Silent Hill
-  ["silent hill", "寂静岭", "silent hill 2"],
-];
 
 export interface OrderItemMatchTarget {
   supplierName?: string;
@@ -497,12 +309,21 @@ export function matchAccountsToOrder(
   parsedAccounts: ParsedAccountLine[],
   orderItems: OrderItemMatchTarget[],
 ): MatchedAccountResult[] {
+  const seen = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const account of parsedAccounts) {
+    const key = account.username.normalize("NFKC").trim().toLowerCase();
+    if (seen.has(key)) duplicates.add(key);
+    seen.add(key);
+  }
   const assigned = assignAccounts(
     parsedAccounts.map((a) => a.label || ""),
     orderItems,
   );
   const items = new Map(orderItems.map((i) => [i.id, i]));
   return parsedAccounts.map((account, index) => {
+    if (duplicates.has(account.username.normalize("NFKC").trim().toLowerCase()))
+      return { account, matchStatus: "needs_matching", confidence: 0 };
     const match = assigned[index]!;
     const item = match.itemId && items.get(match.itemId);
     return item
