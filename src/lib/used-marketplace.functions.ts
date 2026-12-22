@@ -72,7 +72,7 @@ const draftFields = z.object({
     when a channel is added, and the stricter of the two is the one that builds
     the link.
   */
-  contact: z.record(z.string().max(200)).optional(),
+  contact: z.record(z.string(), z.string().max(200)).optional(),
 });
 
 /**
