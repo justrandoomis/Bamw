@@ -1,5 +1,6 @@
 import { resolvePurchaseImage } from "@/lib/nintendoImages";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertCircle,
   Check,
@@ -22,6 +23,7 @@ import type { Order } from "@/lib/types";
 import type { DeliveryItemStatus } from "@/lib/digital-delivery-state";
 
 import { PrepThumbnail } from "./PrepThumbnail";
+import { usePhoneFrame } from "./usePhoneFrame";
 import { SupplierNameCopy, copySilently } from "./SupplierNameCopy";
 import type { ManualCompletionRequest } from "./types";
 
@@ -206,6 +208,30 @@ export function AccountToolsModal({
   const [drafts, setDrafts] = useState<Record<string, DraftFields>>({});
   const [otpById, setOtpById] = useState<Record<string, string>>({});
   const [quickPaste, setQuickPaste] = useState("");
+  // The chat's transformed phone frame would otherwise become the containing
+  // block for this fixed overlay. Track the visual viewport once, at body level.
+  const frame = usePhoneFrame(isOpen);
+  const compact = typeof frame?.height === "number" && frame.height < 500;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const pasteRef = useRef<HTMLTextAreaElement>(null);
+
+  const revealPaste = useCallback(() => {
+    const input = pasteRef.current;
+    const scroller = compact ? dialogRef.current : contentRef.current;
+    if (!input || !scroller || document.activeElement !== input) return;
+    // Move only this sheet. scrollIntoView also pans the page on iOS.
+    const bounds = scroller.getBoundingClientRect();
+    const field = input.getBoundingClientRect();
+    const section = input.parentElement!.getBoundingClientRect();
+    const bottom = field.bottom - bounds.bottom + 8;
+    const top = section.top - bounds.top;
+    if (bottom > 0) scroller.scrollTop += bottom;
+    else if (top < 0 && field.bottom - section.top + 8 <= bounds.height) scroller.scrollTop += top;
+    else if (field.top < bounds.top) scroller.scrollTop += field.top - bounds.top - 4;
+  }, [compact]);
+
+  useLayoutEffect(revealPaste, [revealPaste, frame?.height, frame?.transform]);
   const [isLoading, setIsLoading] = useState(false);
   const [isQuickPasting, setIsQuickPasting] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -735,18 +761,20 @@ export function AccountToolsModal({
     toast.success("تم توليد كلمة مرور جديدة");
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      style={frame}
+      className="fixed inset-x-0 top-0 z-50 flex items-end justify-center overflow-clip overscroll-none bg-black/60 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       dir="rtl"
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="أداة تسليم الطلب"
-        className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-2xl sm:max-h-[90vh] sm:rounded-2xl"
+        className={`flex max-h-[min(94dvh,100%)] w-full max-w-3xl flex-col overscroll-contain rounded-t-2xl border border-border bg-card shadow-2xl sm:max-h-[min(90vh,100%)] sm:rounded-2xl ${compact ? "overflow-y-auto" : "overflow-clip"}`}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-border bg-muted/20 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -775,7 +803,10 @@ export function AccountToolsModal({
           </button>
         </div>
 
-        <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-6">
+        <div
+          ref={contentRef}
+          className={`space-y-5 p-4 sm:p-6 ${compact ? "flex-none" : "min-h-0 flex-1 overflow-y-auto overscroll-contain"}`}
+        >
           {isLoading ? (
             <div className="flex min-h-48 items-center justify-center gap-2 text-xs font-bold text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" /> تحميل المسودات من D1...
@@ -825,6 +856,9 @@ export function AccountToolsModal({
                   </button>
                 </div>
                 <textarea
+                  ref={pasteRef}
+                  onFocus={revealPaste}
+                  aria-label="اللصق السريع"
                   autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} style={{overflowAnchor:"none"}}
                   value={quickPaste}
                   onChange={(event) => {
@@ -1273,7 +1307,8 @@ export function AccountToolsModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
