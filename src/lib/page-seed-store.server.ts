@@ -65,7 +65,7 @@ export const SEED_RECORD_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 /** A record is a few kilobytes; anything far larger is not one of ours. */
 const SEED_RECORD_MAX_BYTES = 512 * 1024;
 
-export type SeedKind = "category" | "product" | "home";
+export type SeedKind = "category" | "product";
 
 export interface SeedRecord<T> {
   shape: number;

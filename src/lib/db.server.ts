@@ -1,3 +1,4 @@
+import { HOME_ROW, homeRow } from "./home-row.server";
 import type { Product } from "./types";
 import { randomAvatar, randomDisplayName } from "./avatars";
 import { readMessageRow } from "./chat-message-row";
@@ -1207,6 +1208,9 @@ async function persistStore(next: StoreDoc, expectedRev: number): Promise<number
   const base = { ...(next as unknown as Record<string, unknown>) };
   for (const section of HEAVY_SECTIONS) delete base[section];
   write("store", JSON.stringify(base));
+  // Commit the first screen with its catalogue, independent of Worker or R2 caches.
+  const shelf = JSON.stringify(homeRow(next, nextRev));
+  if (new TextEncoder().encode(shelf).length <= 400_000) write(HOME_ROW, shelf);
 
   for (const section of HEAVY_SECTIONS) {
     const parts = chunkJson((next as unknown as Record<string, unknown>)[section]);

@@ -1,65 +1,60 @@
-import type { DealsConfig } from "./deals";
-import { homeGames } from "./homeShelf";
-import {
-  keepAlive,
-  knownBuild,
-  readCurrentRevision,
-  readSeedRecord,
-  SEED_RECORD_SHAPE,
-  seedRecordIsCurrent,
-  writeSeedRecord,
-  type SeedRecord,
-} from "./page-seed-store.server";
+import { d1First, d1Run } from "./d1.server";
+import { getStore, storeDocRevision } from "./db.server";
+import { HOME_ROW, homeRow, publicCards } from "./home-row.server";
+import { keepAlive, readCurrentRevision } from "./page-seed-store.server";
 import { withinDeadline } from "./seed-deadline.server";
 
-type Cards = ReturnType<typeof homeGames>;
-const page = { kind: "home", page: "games" } as const;
-let recent: SeedRecord<Cards> | null = null;
-
-// Only called with the redacted, unpaginated shopper projection. Never read
-// the full catalogue in the home loader or put these cards in the store query.
-export function rememberHomeShelf(
-  products: Record<string, unknown>[],
-  rev: number,
-  deals: DealsConfig,
-  dealsKey: string,
-) {
-  const build = knownBuild();
-  if (!build || !(rev > 0) || seedRecordIsCurrent(recent, { ...page, rev, build })) return;
-  const record = {
-    ...page,
-    shape: SEED_RECORD_SHAPE,
-    rev,
-    build,
-    deals,
-    dealsKey,
-    builtAt: Date.now(),
-    seed: homeGames(products).slice(0, 8),
-  };
-  if (!record.seed.length || !seedRecordIsCurrent(record, { ...page, rev, build })) return;
-  recent = record;
-  keepAlive(writeSeedRecord(record));
+function decode(value: string | null, rev: number): ReturnType<typeof homeRow> | null {
+  if (!value) return null;
+  try {
+    const row = JSON.parse(value);
+    if (
+      row?.rev === rev &&
+      Array.isArray(row.products) &&
+      row.products.length <= 8 &&
+      row.products.every((p: unknown) => p && typeof p === "object") &&
+      Array.isArray(row.deals?.campaigns)
+    )
+      return row;
+  } catch {
+    // Rebuild a damaged projection from the primary records.
+  }
+  return null;
 }
 
-async function readShelf(): Promise<Cards | null> {
-  const build = knownBuild();
-  if (!build) return null;
-  const local = recent;
-  const [rev, record] = await Promise.all([
-    readCurrentRevision(),
-    local ?? readSeedRecord<Cards>(page.kind, page.page),
-  ]);
-  const expected = { ...page, rev, build };
-  if (!rev) return null;
-  const candidate =
-    local && !seedRecordIsCurrent(local, expected)
-      ? await readSeedRecord<Cards>(page.kind, page.page)
-      : record;
-  if (!seedRecordIsCurrent(candidate, expected) || !Array.isArray(candidate.seed)) return null;
-  recent = candidate;
-  return candidate.seed;
+async function readShelf() {
+  // One snapshot, one indexed lookup. No cache, session or catalogue dependency.
+  const snapshot = await d1First<{ rev: number; value: string | null }>(
+    "SELECT MAX(rev) AS rev, (SELECT value FROM store_kv WHERE key = ?) AS value FROM store_rev",
+    HOME_ROW,
+  );
+  if (!snapshot?.rev) return null;
+  const row = decode(snapshot.value, snapshot.rev);
+  if (row) return publicCards(row);
+
+  // One-time upgrade for existing databases and recovery after granular deletes.
+  const doc = await getStore();
+  const rev = storeDocRevision(doc);
+  if (rev !== snapshot.rev || (await readCurrentRevision()) !== rev) return null;
+  const rebuilt = homeRow(doc, rev);
+  const value = JSON.stringify(rebuilt);
+  if (new TextEncoder().encode(value).length <= 400_000) {
+    keepAlive(
+      d1Run(
+        "INSERT INTO store_kv (key, value, updated_at) SELECT ?, ?, ? WHERE (SELECT MAX(rev) FROM store_rev) = ? " +
+          "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
+        HOME_ROW,
+        value,
+        new Date().toISOString(),
+        rev,
+      ),
+    );
+  }
+  return publicCards(rebuilt);
 }
 
 export function homeShelfSeed() {
-  return withinDeadline(readShelf(), 120);
+  const read = readShelf();
+  keepAlive(read);
+  return withinDeadline(read, 1800);
 }
