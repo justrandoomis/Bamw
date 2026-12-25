@@ -430,6 +430,12 @@ export const api = {
       body: JSON.stringify({ create: true, subject, chatType, orderId }),
     }),
 
+  recordAdminActivity: () =>
+    request<{ success: boolean }>("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ action: "admin_activity" }),
+    }),
+
   getAdminAvailability: () =>
     request<{ availability: AdminAvailabilityStatus; config?: AdminAvailabilityConfig }>(
       "/api/chat",

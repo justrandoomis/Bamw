@@ -13,6 +13,7 @@ import {
   listThreadsByUser,
   saveThread,
   getAdminAvailabilityStatus,
+  recordAdminActivity,
   getAdminAvailabilityConfig,
   saveAdminAvailabilityConfig,
   findUserById,
@@ -88,15 +89,15 @@ const UNAVAILABLE = {
   message: "تعذر تحميل المحادثات الآن، حاول مرة أخرى بعد قليل",
 };
 
-/** Availability, or "available" when the setting cannot be read: never fails a chat read. */
+/** A failed status read must not promise a live agent or prevent opening chat. */
 async function readAvailability(): Promise<
-  AdminAvailabilityStatus | { isAvailable: true; workingHoursText: string }
+  AdminAvailabilityStatus | { isAvailable: false; workingHoursText: string }
 > {
   try {
     return await getAdminAvailabilityStatus();
   } catch (availErr) {
     console.warn("[chat:GET:availability_failed]", availErr);
-    return { isAvailable: true, workingHoursText: "" };
+    return { isAvailable: false, workingHoursText: "" };
   }
 }
 
@@ -531,11 +532,11 @@ export const Route = createFileRoute("/api/chat")({
             console.warn("[chat:GET:typers_failed]", typerErr);
           }
 
-          let isOtherOnline = true;
+          let isOtherOnline = false;
           try {
             isOtherOnline = user.isAdmin
               ? await chatRealtime.isUserOnline(thread.id, thread.userId)
-              : true; // In store chat, admin availability config governs
+              : availability.isAvailable;
           } catch (onlineErr) {
             console.warn("[chat:GET:isUserOnline_failed]", onlineErr);
           }
@@ -584,6 +585,7 @@ export const Route = createFileRoute("/api/chat")({
             action?:
               | "request_human"
               | "get_admin_availability"
+              | "admin_activity"
               | "set_admin_availability"
               | "create_thread"
               | "typing"
@@ -733,6 +735,12 @@ export const Route = createFileRoute("/api/chat")({
           }
 
           // Availability queries / updates
+          if (data.action === "admin_activity") {
+            await requireAdmin(request);
+            await recordAdminActivity();
+            return json({ success: true });
+          }
+
           if (data.action === "get_admin_availability") {
             const availability = await getAdminAvailabilityStatus();
             return json({

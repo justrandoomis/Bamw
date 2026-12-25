@@ -3,6 +3,7 @@ import {
   appendMessage,
   findUserById,
   getStore,
+  getAdminAvailabilityStatus,
   saveOrder,
   saveThread,
   d1Run,
@@ -1524,7 +1525,10 @@ export async function createOrderForUser(
         },
       });
     } else {
-      const intro = store.adminPresence?.online
+      const online = await getAdminAvailabilityStatus()
+        .then((status) => status.isAvailable)
+        .catch(() => store.adminPresence?.online);
+      const intro = online
         ? (store.autoReplies?.onlineIntro ?? "")
         : (store.autoReplies?.offlineIntro ?? "");
 

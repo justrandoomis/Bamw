@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 
 import mascot from "@/assets/bananto_logo.webp.asset.json";
 import { useAuth } from "@/hooks/useAuth";
+import { useAdminActivity } from "@/hooks/useAdminActivity";
 import { cn } from "@/lib/utils";
 
 import "../kit/admin.css";
@@ -84,6 +85,7 @@ export function AdminShell({
   children: ReactNode;
 }) {
   const { user } = useAuth();
+  useAdminActivity(Boolean(user?.isAdmin));
   const [collapsed, setCollapsed] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);

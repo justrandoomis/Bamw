@@ -152,10 +152,10 @@ describe("a cash order is not asked to pay twice", () => {
   */
   it("sends a cash confirmation instead of a transfer prompt", () => {
     expect(orders).toContain('} else if (paymentMethod === "cash_on_delivery") {');
-    const branch = orders.slice(
-      orders.indexOf('} else if (paymentMethod === "cash_on_delivery") {'),
-      orders.indexOf("      const intro = store.adminPresence?.online"),
-    );
+    const start = orders.indexOf('} else if (paymentMethod === "cash_on_delivery") {');
+    const end = orders.indexOf("    } else {", start);
+    expect(end).toBeGreaterThan(start);
+    const branch = orders.slice(start, end);
     expect(branch).toContain("الدفع عند الاستلام");
     expect(branch).toContain("لم يُخصم من محفظتك شيء");
     // The branch's own comment names the card it is avoiding, so this asks

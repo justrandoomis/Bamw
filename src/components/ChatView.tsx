@@ -522,7 +522,7 @@ export default function ChatView({
   const adminAvailability = (threadsQuery.data as any)?.adminAvailability;
   const adminPresenceOnline = (storeQuery.data as any)?.adminPresence?.online ?? true;
   const adminStatus: "available" | "busy" | "offline" = useMemo(() => {
-    if (adminAvailability && !adminAvailability.isAvailable) return "offline";
+    if (adminAvailability) return adminAvailability.isAvailable ? "available" : "offline";
     if (!adminPresenceOnline) return "offline";
     return "available";
   }, [adminAvailability, adminPresenceOnline]);
@@ -2495,13 +2495,18 @@ export default function ChatView({
                 <Sparkles className="h-3 w-3" />
                 {tr("رد فوري")}
               </span>
+            ) : adminAvailability?.status === "activity" ? (
+              <span
+                className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                  adminAvailability.isAvailable
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                    : "bg-stone-500/15 text-stone-600 dark:text-stone-400"
+                }`}
+              >
+                <Headset className="h-3 w-3" aria-hidden="true" />
+                {adminAvailability.isAvailable ? tr("المشرف متاح") : tr("المشرف غير متصل")}
+              </span>
             ) : (
-              /*
-                Which conversation this is — not whether anyone is there. The
-                green «متصل الآن» was always on: the server answers "online"
-                for every member request, so it promised a person who might be
-                asleep. Whether one is coming is the strip under the header.
-              */
               <span className="flex items-center gap-1 rounded-full bg-[var(--surface-3)] px-2 py-0.5 text-[10px] font-bold text-[var(--ink)]/80">
                 <Headset className="h-3 w-3" aria-hidden="true" />
                 {say(CHAT_COPY.humanSupport)}

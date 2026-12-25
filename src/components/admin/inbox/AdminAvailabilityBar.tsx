@@ -85,7 +85,7 @@ export function AdminAvailabilityBar() {
     },
   });
 
-  const handleQuickModeChange = (mode: "available" | "unavailable" | "schedule") => {
+  const handleQuickModeChange = (mode: AdminAvailabilityConfig["mode"]) => {
     mutation.mutate({ mode });
   };
 
@@ -128,7 +128,9 @@ export function AdminAvailabilityBar() {
               توقيت بغداد:{" "}
               <strong className="text-foreground">{availability.currentBaghdadTime}</strong>
               <span className="mx-1.5 opacity-40">|</span>
-              {availability.status === "schedule" ? (
+              {availability.status === "activity" ? (
+                <span>حسب نشاط الإدارة</span>
+              ) : availability.status === "schedule" ? (
                 <span>الجدول: {availability.workingHoursText}</span>
               ) : availability.status === "available" ? (
                 <span className="text-emerald-600 font-semibold">تثبيت متاح يدوياً</span>
@@ -140,8 +142,18 @@ export function AdminAvailabilityBar() {
         </div>
 
         {/* Quick Actions & Settings Button */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <div className="inline-flex bg-muted/70 p-0.5 rounded-lg border border-border/40">
+        <div className="flex max-w-full items-center gap-1.5">
+          <div className="inline-flex flex-wrap bg-muted/70 p-0.5 rounded-lg border border-border/40">
+            <button
+              type="button"
+              disabled={!data?.config || mutation.isPending}
+              aria-pressed={config.mode === "activity"}
+              onClick={() => handleQuickModeChange("activity")}
+              className="rounded-md px-2 py-1 text-[11px] font-semibold hover:text-foreground aria-pressed:bg-card aria-pressed:text-primary aria-pressed:shadow-2xs"
+              title="متاح عند فتح لوحة الإدارة، وغير متاح بعد دقيقتين من الخمول"
+            >
+              حسب النشاط
+            </button>
             <button
               type="button"
               disabled={mutation.isPending}
@@ -184,7 +196,7 @@ export function AdminAvailabilityBar() {
               title="اتباع جدول ساعات العمل بتوقيت بغداد تلقائياً"
             >
               <Calendar className="w-3 h-3" />
-              <span>الجدول التلقائي</span>
+              <span>الجدول</span>
             </button>
           </div>
 
@@ -253,7 +265,18 @@ export function AdminAvailabilityBar() {
             {/* Availability Mode Selector */}
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-foreground">وضع التوفر العام:</label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  aria-pressed={draftConfig.mode === "activity"}
+                  onClick={() => setDraftConfig({ ...draftConfig, mode: "activity" })}
+                  className="rounded-xl border p-2.5 text-right transition-all aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                >
+                  <div className="mb-0.5 text-xs font-bold">حسب النشاط</div>
+                  <div className="text-[10px] opacity-80">
+                    متاح عند فتح لوحة الإدارة أو العودة إليها على أي جهاز. يتوقف التوفر بعد دقيقتين من الخمول.
+                  </div>
+                </button>
                 <button
                   type="button"
                   onClick={() => setDraftConfig({ ...draftConfig, mode: "schedule" })}

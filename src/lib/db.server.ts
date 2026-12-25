@@ -1816,9 +1816,37 @@ export async function saveAdminAvailabilityConfig(
   return next;
 }
 
+// One server timestamp for the whole support team. Closing a tab cannot mark
+// another active device offline. Never store staff identities or input events.
+let localAdminActivity: number | undefined;
+
+export async function recordAdminActivity() {
+  if ((await getAdminAvailabilityConfig()).mode !== "activity") return;
+  const now = Date.now();
+  if (!(await d1Ready())) {
+    localAdminActivity = now;
+    return;
+  }
+  await d1Execute(
+    `INSERT INTO store_kv (key, value, updated_at) VALUES ('admin_last_activity', ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+     WHERE excluded.updated_at > store_kv.updated_at`,
+    String(now),
+    new Date(now).toISOString(),
+  );
+}
+
 export async function getAdminAvailabilityStatus(): Promise<AdminAvailabilityStatus> {
   const config = await getAdminAvailabilityConfig();
-  return checkAdminAvailability(config);
+  if (config.mode !== "activity") return checkAdminAvailability(config);
+  const lastActivity = (await d1Ready())
+    ? Number(
+        (await d1First<{ value: string }>(
+          "SELECT value FROM store_kv WHERE key = 'admin_last_activity'",
+        ))?.value,
+      )
+    : localAdminActivity;
+  return checkAdminAvailability(config, lastActivity);
 }
 
 /* ---------------------------------- users --------------------------------- */

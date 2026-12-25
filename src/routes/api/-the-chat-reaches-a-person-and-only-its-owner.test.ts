@@ -123,7 +123,7 @@ const member = { id: "usr_buyer", name: "المشتري" };
 const admin = { id: "usr_admin", name: "المدير", isAdmin: true };
 const minutesAgo = (n: number) => new Date(Date.now() - n * 60_000).toISOString();
 
-function setAvailability(mode: "available" | "unavailable") {
+function setAvailability(mode: "available" | "unavailable" | "activity") {
   db.raw
     .prepare(
       `INSERT INTO store_kv (key, value, updated_at) VALUES ('admin_availability', ?, ?)
@@ -191,6 +191,51 @@ beforeEach(() => {
   nextReply = { text: "أهلاً", escalate: false };
   setAvailability("available");
   viewer = member;
+});
+
+describe("automatic team availability", () => {
+  it("only accepts admin activity and expires by server time across devices", async () => {
+    db.raw.exec("DELETE FROM store_kv WHERE key = 'admin_last_activity'");
+    viewer = admin;
+    const saved = await post({
+      action: "set_admin_availability",
+      adminAvailabilityConfig: { mode: "activity" },
+    });
+    expect(saved.status).toBe(200);
+    expect(saved.body.config.mode).toBe("activity");
+    viewer = member;
+    const pulse = { action: "admin_activity", timestamp: "2099-01-01" };
+    expect((await post(pulse)).status).toBe(403);
+    expect((await store.getAdminAvailabilityStatus()).isAvailable).toBe(false);
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const start = Date.now();
+      viewer = admin;
+      expect((await post(pulse)).status).toBe(200);
+      vi.setSystemTime(start + 90_000);
+      viewer = { ...admin, id: "second-admin" };
+      expect((await post(pulse)).status).toBe(200);
+      viewer = member;
+      vi.setSystemTime(start + 120_000);
+      const result = await post({ action: "get_admin_availability" });
+      expect(result.body.config).toBeUndefined();
+      expect(result.body.availability).toMatchObject({
+        status: "activity",
+        isAvailable: true,
+        workingHoursText: "",
+      });
+      vi.setSystemTime(start + 210_000);
+      expect((await store.getAdminAvailabilityStatus()).isAvailable).toBe(false);
+      viewer = admin;
+      await post(pulse);
+      expect((await store.getAdminAvailabilityStatus()).isAvailable).toBe(true);
+      setAvailability("unavailable");
+      await post(pulse);
+      expect((await store.getAdminAvailabilityStatus()).isAvailable).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("opening a conversation about an order", () => {

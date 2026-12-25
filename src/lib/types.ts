@@ -1101,7 +1101,7 @@ export interface ChatMessage {
 
 export type ChatType = "GENERAL_SUPPORT" | "AUTOMATED_SUPPORT" | "ORDER_SUPPORT" | "DELIVERY";
 
-export type AdminAvailabilityMode = "available" | "unavailable" | "schedule";
+export type AdminAvailabilityMode = "available" | "unavailable" | "schedule" | "activity";
 
 export interface AdminAvailabilityConfig {
   mode: AdminAvailabilityMode;

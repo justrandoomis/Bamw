@@ -39,13 +39,12 @@ export function formatTimeAr(hour: number, minute: number = 0): string {
   return `${h12}${mStr} ${period}`;
 }
 
-export function checkAdminAvailability(config?: Partial<AdminAvailabilityConfig>): {
-  isAvailable: boolean;
-  status: "available" | "unavailable" | "schedule";
-  workingHoursText: string;
-  offlineMessage: string;
-  currentBaghdadTime: string;
-} {
+export const ADMIN_IDLE_MS = 120_000;
+
+export function checkAdminAvailability(
+  config?: Partial<AdminAvailabilityConfig>,
+  lastActivity?: number,
+): AdminAvailabilityStatus {
   const mode = config?.mode ?? DEFAULT_AVAILABILITY_CONFIG.mode;
   const startHour = config?.startHour ?? DEFAULT_AVAILABILITY_CONFIG.startHour;
   const startMinute = config?.startMinute ?? 0;
@@ -96,6 +95,19 @@ export function checkAdminAvailability(config?: Partial<AdminAvailabilityConfig>
     currentBaghdadTime = formatTimeAr(baghdadHour, baghdadMinute);
   } catch {
     currentBaghdadTime = "توقيت بغداد";
+  }
+
+  if (mode === "activity") {
+    const age = Date.now() - (lastActivity ?? -Infinity);
+    return {
+      isAvailable: age >= 0 && age < ADMIN_IDLE_MS,
+      status: mode,
+      workingHoursText: "",
+      offlineMessage:
+        config?.offlineMessage?.trim() ||
+        "فريق الدعم غير متاح حالياً. يمكنك ترك رسالة أو استخدام المساعد الآلي.",
+      currentBaghdadTime,
+    };
   }
 
   if (mode === "available") {
