@@ -150,7 +150,7 @@ export function NintendoGameStrip({
           key={String(product.id ?? product.slug ?? index)}
           className="shrink-0 snap-start"
           delay={delayFor(index)}
-          animate={index % batchSize < ANIMATED_PER_BATCH}
+          animate={index >= batchSize && index % batchSize < ANIMATED_PER_BATCH}
         >
           <NintendoGameCard
             product={product}

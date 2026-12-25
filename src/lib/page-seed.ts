@@ -12,6 +12,14 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
 
 import type { PromotionsData } from "@/lib/promotions";
+import type { homeGames } from "./homeShelf";
+
+export const loadHomeShelf = createIsomorphicFn()
+  .server(async () => {
+    const { homeShelfSeed } = await import("./home-shelf.server");
+    return homeShelfSeed();
+  })
+  .client(async (): Promise<ReturnType<typeof homeGames> | null> => null);
 
 export interface ProductSeed {
   /** The id or slug the page was asked for, as it appeared in the URL. */

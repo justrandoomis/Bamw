@@ -24,7 +24,7 @@ import { rankByPreference } from "@/lib/recommend";
 import { useAuth } from "@/hooks/useAuth";
 import { cdnImage } from "@/lib/img";
 import { getNintendoMediaUrl, resolveNintendoImageUrl } from "@/lib/nintendoImages";
-import { sortNintendoGamesForHome } from "@/lib/nintendoListing";
+import { homeGames } from "@/lib/homeShelf";
 import { preloadImage } from "@/lib/imagePreloader";
 import { LazySection } from "./LazySection";
 import NintendoNews from "./NintendoNews";
@@ -67,11 +67,13 @@ export function getNintendoCardImage(product: Record<string, any>): string {
 }
 
 export default function HomeView({
+  initialGames,
   onGameClick,
   promotionsSeed = null,
   promotionsSeedFresh = true,
 }: {
   onGameClick: (game: any, withTransition?: boolean) => void;
+  initialGames?: ReturnType<typeof homeGames> | null;
   /** The offer switches the server read for this page, when it did. */
   promotionsSeed?: PromotionsData | null;
   /** False when the server drew from its location's last answer: checked once on arrival. */
@@ -122,12 +124,8 @@ export default function HomeView({
   );
   const nintendoGames: any[] = useMemo(
     () =>
-      sortNintendoGamesForHome(
-        filterPurchasable<any>(Array.isArray(store?.products) ? store.products : []).filter(
-          (product) => isGameProduct(product),
-        ),
-      ),
-    [store?.products],
+      Array.isArray(store?.products) ? homeGames(store.products) : (initialGames ?? []),
+    [store?.products, initialGames],
   );
   const adminCategories: any[] = useMemo(
     () => (Array.isArray(store?.categories) ? store.categories : []),
@@ -465,29 +463,27 @@ export default function HomeView({
         {/* Section 1: Square Nintendo Switch game cards */}
         {shows(nintendoGames) ? (
           <SectionErrorBoundary sectionName="NintendoGameShelf">
-            <LazySection>
-              <section className="mt-2 w-full max-w-full">
-                <div className="mb-3 flex items-center justify-between gap-2 px-4 sm:px-8">
-                  <h3 className="truncate text-xl font-bold text-foreground">
-                    {t("home.nintendoSwitchGames")}
-                  </h3>
-                  <Link
-                    to="/category/$categoryId"
-                    params={{ categoryId: "nintendo_games" }}
-                    className="shrink-0 px-2 py-1 text-sm font-bold text-orange-700 transition-colors hover:text-orange-800 dark:text-orange-500 dark:hover:text-orange-400"
-                  >
-                    {t("common.viewAll")}
-                    <span className="sr-only"> — {t("home.nintendoSwitchGames")}</span>
-                  </Link>
-                </div>
+            <section className="mt-2 w-full max-w-full">
+              <div className="mb-3 flex items-center justify-between gap-2 px-4 sm:px-8">
+                <h3 className="truncate text-xl font-bold text-foreground">
+                  {t("home.nintendoSwitchGames")}
+                </h3>
+                <Link
+                  to="/category/$categoryId"
+                  params={{ categoryId: "nintendo_games" }}
+                  className="shrink-0 px-2 py-1 text-sm font-bold text-orange-700 transition-colors hover:text-orange-800 dark:text-orange-500 dark:hover:text-orange-400"
+                >
+                  {t("common.viewAll")}
+                  <span className="sr-only"> — {t("home.nintendoSwitchGames")}</span>
+                </Link>
+              </div>
 
-                <NintendoGameStrip
-                  products={nintendoGames}
-                  formatPrice={formatGenericPrice}
-                  direction={dir}
-                />
-              </section>
-            </LazySection>
+              <NintendoGameStrip
+                products={nintendoGames}
+                formatPrice={formatGenericPrice}
+                direction={dir}
+              />
+            </section>
           </SectionErrorBoundary>
         ) : null}
 

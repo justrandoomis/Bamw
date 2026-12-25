@@ -1,11 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { useServerFn } from "@tanstack/react-start";
 
 import AppShell from "@/components/AppShell";
 import HomeView from "@/components/HomeView";
 import { pageTitle } from "@/lib/pageTitle";
-import { loadPromotionsSeed } from "@/lib/page-seed";
+import { loadHomeShelf, loadPromotionsSeed } from "@/lib/page-seed";
 
 export const Route = createFileRoute("/")({
   /*
@@ -15,8 +13,8 @@ export const Route = createFileRoute("/")({
     browser then checks it once as the page starts.
   */
   loader: async () => {
-    const seed = await loadPromotionsSeed();
-    return { promotions: seed?.promotions ?? null, promotionsFresh: seed?.fresh ?? true };
+    const [seed, games] = await Promise.all([loadPromotionsSeed(), loadHomeShelf()]);
+    return { promotions: seed?.promotions ?? null, promotionsFresh: seed?.fresh ?? true, games };
   },
   head: () => ({
     meta: [
@@ -52,17 +50,12 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const navigate = useNavigate();
-  const { promotions, promotionsFresh } = Route.useLoaderData();
-
-  useEffect(() => {
-    // We removed the auto-trigger on every home page visit to focus on
-    // the extraction triggered from the admin dashboard or this specific session.
-    // The user wants the extraction to happen "inside the prompt" logic.
-  }, []);
+  const { promotions, promotionsFresh, games } = Route.useLoaderData();
 
   return (
     <AppShell currentView="home">
       <HomeView
+        initialGames={games}
         promotionsSeed={promotions}
         promotionsSeedFresh={promotionsFresh}
         onGameClick={(game: { id?: string | number }) => {

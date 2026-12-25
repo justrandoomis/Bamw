@@ -1,4 +1,5 @@
 import { buildCommit } from "@/lib/build-commit";
+import { rememberHomeShelf } from "@/lib/home-shelf.server";
 import { catalogueCacheKey } from "@/lib/catalogueCacheKey";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -370,6 +371,7 @@ function publicPayload(
   options?: { page?: number; limit?: number; category?: string },
   deals: DealsConfig = { enabled: false, campaigns: [] },
   dealsKey = "",
+  revision = 0,
 ): string {
   const availabilityKey = JSON.stringify(availability ?? null);
   const currentVersion = getStoreCacheVersion();
@@ -392,7 +394,14 @@ function publicPayload(
   if (options?.page || options?.category) {
     return JSON.stringify(slimStore(cache.visible, options, true));
   }
-  if (slim) return (cache.slim ??= JSON.stringify(slimStore(cache.visible, undefined, true)));
+  if (slim) {
+    if (!cache.slim) {
+      const listing = slimStore(cache.visible, undefined, true);
+      cache.slim = JSON.stringify(listing);
+      rememberHomeShelf(listing.products, revision, deals, dealsKey);
+    }
+    return cache.slim;
+  }
   return (cache.full ??= JSON.stringify(cache.visible));
 }
 
@@ -432,8 +441,10 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
     const limit = parseInt(url.searchParams.get("limit") || "0", 10);
     const category = url.searchParams.get("category") || undefined;
 
-    const viewer = await getSessionUser(request);
-    const availability = await getAdminAvailabilityStatus();
+    const [viewer, availability] = await Promise.all([
+      getSessionUser(request),
+      getAdminAvailabilityStatus(),
+    ]);
     const availabilityConfig = viewer?.isAdmin
       ? await getAdminAvailabilityConfig()
       : undefined;
@@ -658,7 +669,15 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
       };
       payload = JSON.stringify(slim ? slimStore(visibleStore, paginationOpts) : visibleStore);
     } else {
-      payload = publicPayload(store, availability, slim, paginationOpts, deals, dealsKey);
+      payload = publicPayload(
+        store,
+        availability,
+        slim,
+        paginationOpts,
+        deals,
+        dealsKey,
+        labelHolds ? builtFrom : 0,
+      );
     }
     /*
       Only a catalogue with something in it is worth holding at the edge.

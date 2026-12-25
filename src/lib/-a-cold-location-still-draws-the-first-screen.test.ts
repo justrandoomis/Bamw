@@ -74,6 +74,8 @@ vi.mock("@/routes/api/data", () => ({
 }));
 
 import { categorySeed, forgetPageSeedsForTests, productSeed } from "./page-seed.server";
+import { dealsCacheKey } from "./deals";
+import { homeGames } from "./homeShelf";
 import {
   SEED_RECORD_MAX_AGE_MS,
   SEED_RECORD_SHAPE,
@@ -122,6 +124,31 @@ beforeEach(() => {
   state.gets = 0;
   state.puts = 0;
   setCatalogue(shelfOf("a"), 7);
+});
+
+it("serves eight current home games across isolates without waiting for the catalogue", async () => {
+  const { homeShelfSeed, rememberHomeShelf } = await import("./home-shelf.server");
+  const products = [game("unpriced", { price: 0 }), ...shelfOf("home")];
+  const deals = { enabled: false, campaigns: [] };
+  const key = dealsCacheKey(deals);
+  rememberHomeShelf(products, 0, deals, key);
+  expect(await homeShelfSeed()).toBeNull();
+  rememberHomeShelf(products, state.rev, deals, key);
+  const expected = homeGames(products).slice(0, 8);
+  expect(expected).toHaveLength(8);
+  expect(expected.some((item) => item.id === "unpriced")).toBe(false);
+  expect(await homeShelfSeed()).toEqual(expected);
+  await settle();
+  expect(state.puts).toBe(1);
+  vi.resetModules();
+  const cold = await import("./home-shelf.server");
+  expect(await cold.homeShelfSeed()).toEqual(expected);
+  state.rev++;
+  expect(await cold.homeShelfSeed()).toBeNull();
+  state.rev--;
+  state.build = "another-build";
+  expect(await cold.homeShelfSeed()).toBeNull();
+  expect(state.catalogueReads + state.storeReads).toBe(0);
 });
 
 describe("a category page in a cold location", () => {
