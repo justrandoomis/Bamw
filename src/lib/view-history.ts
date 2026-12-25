@@ -1,4 +1,4 @@
-import { trackBrowsing, getSessionId } from "./activity.functions";
+import { syncBrowsing } from "./browsing-sync";
 
 const KEY = "bnt_view_history";
 const LIMIT = 12;
@@ -36,16 +36,12 @@ export function recordView(productId: string | number, title: string) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));
 
-    // Server-side sync
-    trackBrowsing({
-      data: {
-        path: window.location.pathname,
-        entityType: "product",
-        entityId: id,
-        sessionId: getSessionId() || undefined,
-        metadata: { title },
-      },
-    }).catch(() => {});
+    void syncBrowsing({
+      path: window.location.pathname,
+      entityType: "product",
+      entityId: id,
+      metadata: { title },
+    });
   } catch {
     /* storage full or blocked — history is optional */
   }

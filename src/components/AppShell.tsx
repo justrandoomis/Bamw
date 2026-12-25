@@ -24,7 +24,7 @@ import FlowerMenu from "./FlowerMenu";
 import { cdnImage } from "@/lib/img";
 import BottomNav from "./BottomNav";
 import Header from "./Header";
-import { trackBrowsing, getSessionId } from "@/lib/activity.functions";
+import { syncBrowsing } from "@/lib/browsing-sync";
 
 const viewToPath: Record<string, string> = {
   home: "/",
@@ -84,14 +84,7 @@ export default function AppShell({
 
   // Track browsing history on route change
   useEffect(() => {
-    const sid = getSessionId();
-    trackBrowsing({
-      data: {
-        path: pathname,
-        sessionId: sid || undefined,
-        metadata: { referrer: document.referrer },
-      },
-    }).catch(console.error);
+    void syncBrowsing({ path: pathname, metadata: { referrer: document.referrer } });
   }, [pathname]);
 
   const handleNavigate = (view: string) => {
