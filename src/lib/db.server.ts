@@ -1,4 +1,4 @@
-import { advanceHomeRow, decodeHomeRow, HOME_ROW, homeRow, type HomeChange } from "./home-row.server";
+import { advanceHomeRow, decodeHomeRow, HOME_SNAPSHOT_SQL, HOME_ROW, homeRow, type HomeChange } from "./home-row.server";
 import type { Product } from "./types";
 import { randomAvatar, randomDisplayName } from "./avatars";
 import { readMessageRow } from "./chat-message-row";
@@ -1380,7 +1380,7 @@ export async function bumpCatalogVersion(change?: HomeChange): Promise<number> {
   }
   const snapshot = change
     ? await d1RawFirst<{ rev: number; value: string | null }>(
-        "SELECT MAX(rev) AS rev, (SELECT value FROM store_kv WHERE key = ?) AS value FROM store_rev",
+        HOME_SNAPSHOT_SQL,
         HOME_ROW,
       )
     : null;

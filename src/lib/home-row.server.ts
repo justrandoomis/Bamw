@@ -6,6 +6,7 @@ import type { StoreDoc } from "./types";
 
 // Outside the store: namespace so this derived row cannot be loaded as a store section.
 // Bump the key if the ranking or required inputs change.
+export const HOME_SNAPSHOT_SQL = `SELECT MAX(rev) AS rev, (SELECT value FROM store_kv WHERE key = ?) AS value FROM store_rev`;
 export const HOME_ROW = "listing:home:v1";
 type Product = Record<string, unknown>;
 const cardFields = new Set([

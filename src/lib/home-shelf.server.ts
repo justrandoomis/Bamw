@@ -1,13 +1,13 @@
 import { d1First, d1Run } from "./d1.server";
 import { getStore, storeDocRevision } from "./db.server";
-import { decodeHomeRow, HOME_ROW, homeRow, publicCards } from "./home-row.server";
+import { decodeHomeRow, HOME_SNAPSHOT_SQL, HOME_ROW, homeRow, publicCards } from "./home-row.server";
 import { keepAlive, readCurrentRevision } from "./page-seed-store.server";
 import { withinDeadline } from "./seed-deadline.server";
 
 async function readShelf() {
   // One snapshot, one indexed lookup. No cache, session or catalogue dependency.
   const snapshot = await d1First<{ rev: number; value: string | null }>(
-    "SELECT MAX(rev) AS rev, (SELECT value FROM store_kv WHERE key = ?) AS value FROM store_rev",
+    HOME_SNAPSHOT_SQL,
     HOME_ROW,
   );
   if (!snapshot?.rev) return null;

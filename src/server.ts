@@ -132,13 +132,13 @@ export default {
         called, so banan.to sent none of them. A fault in the headers must
         never cost the member the page: the answer goes out as it was.
       */
+      if (request.method === "GET" && new URL(request.url).pathname === "/" && response.status === 200) {
+        const headers = new Headers(response.headers);
+        headers.append("Server-Timing", "render;dur=" + (rendered - started) + ", css;dur=" + (Date.now() - rendered));
+        response = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+      }
       try {
-        const url = new URL(request.url);
-        const secure = withSecurityHeaders(response, url);
-        if (url.pathname === "/" && request.method === "GET" && secure.status === 200) {
-          secure.headers.append("Server-Timing", "render;dur=" + (rendered - started) + ", css;dur=" + (Date.now() - rendered));
-        }
-        return secure;
+        return withSecurityHeaders(response, new URL(request.url));
       } catch (error) {
         console.warn("[worker:security_headers_error]", error);
         return response;
