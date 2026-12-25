@@ -109,9 +109,12 @@ function card(product: Product) {
 
 // Price floors must be applied at request time, even on a scheduled deal boundary.
 // Only prices and costs are needed from variants. Never serialize these inputs to HTML.
-export function homeRow(doc: Pick<StoreDoc, "products" | "settings">, rev: number) {
-  const products = homeGames(doc.products as Product[])
-    .slice(0, 8)
+export const HOME_LIMIT = 8;
+// Keep a second row in D1 so a delete can promote the next game without scanning the store.
+export const HOME_RESERVE = 2 * HOME_LIMIT;
+function candidates(source: Product[]) {
+  return homeGames(source)
+    .slice(0, HOME_RESERVE)
     .map((p) => {
       const row: Product = card(p);
       for (const key of priceInputs) row[key] = p[key];
@@ -127,12 +130,54 @@ export function homeRow(doc: Pick<StoreDoc, "products" | "settings">, rev: numbe
       }
       return row;
     });
-  return { rev, products, deals: readDealsConfig(doc.settings) };
+}
+
+export function homeRow(doc: Pick<StoreDoc, "products" | "settings">, rev: number) {
+  return {
+    rev,
+    products: candidates(doc.products as Product[]),
+    deals: readDealsConfig(doc.settings),
+  };
+}
+
+export function decodeHomeRow(
+  value: string | null,
+  rev: number,
+): ReturnType<typeof homeRow> | null {
+  if (!value) return null;
+  try {
+    const row = JSON.parse(value);
+    if (
+      row?.rev === rev &&
+      Array.isArray(row.products) &&
+      row.products.length <= HOME_RESERVE &&
+      row.products.every((p: unknown) => p && typeof p === "object") &&
+      Array.isArray(row.deals?.campaigns)
+    )
+      return row;
+  } catch {
+    // Leave malformed projections to the recovery path.
+  }
+  return null;
+}
+
+export type HomeChange = { saved: Product; source?: StoreDoc } | { deleted: string };
+
+export function advanceHomeRow(row: ReturnType<typeof homeRow>, change: HomeChange, rev: number) {
+  const saved = "saved" in change ? change.saved : null;
+  const id = String("deleted" in change ? change.deleted : change.saved.id);
+  const source = ("source" in change && change.source?.products) || row.products;
+  const index = source.findIndex((p) => String(p.id) === id);
+  const products = [...source] as Product[];
+  if (index !== -1) products.splice(index, 1);
+  if (saved) products.splice(Math.max(index, 0), 0, saved);
+  return { ...row, rev, products: candidates(products) };
 }
 
 export function publicCards(row: ReturnType<typeof homeRow>) {
   const now = Date.now();
   return row.products
     .filter(isProductPurchasable)
+    .slice(0, HOME_LIMIT)
     .map((product) => card(toPublicProduct(applyDealToProduct(product, row.deals, now))));
 }

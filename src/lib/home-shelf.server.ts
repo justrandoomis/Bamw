@@ -1,26 +1,8 @@
 import { d1First, d1Run } from "./d1.server";
 import { getStore, storeDocRevision } from "./db.server";
-import { HOME_ROW, homeRow, publicCards } from "./home-row.server";
+import { decodeHomeRow, HOME_ROW, homeRow, publicCards } from "./home-row.server";
 import { keepAlive, readCurrentRevision } from "./page-seed-store.server";
 import { withinDeadline } from "./seed-deadline.server";
-
-function decode(value: string | null, rev: number): ReturnType<typeof homeRow> | null {
-  if (!value) return null;
-  try {
-    const row = JSON.parse(value);
-    if (
-      row?.rev === rev &&
-      Array.isArray(row.products) &&
-      row.products.length <= 8 &&
-      row.products.every((p: unknown) => p && typeof p === "object") &&
-      Array.isArray(row.deals?.campaigns)
-    )
-      return row;
-  } catch {
-    // Rebuild a damaged projection from the primary records.
-  }
-  return null;
-}
 
 async function readShelf() {
   // One snapshot, one indexed lookup. No cache, session or catalogue dependency.
@@ -29,7 +11,7 @@ async function readShelf() {
     HOME_ROW,
   );
   if (!snapshot?.rev) return null;
-  const row = decode(snapshot.value, snapshot.rev);
+  const row = decodeHomeRow(snapshot.value, snapshot.rev);
   if (row) return publicCards(row);
 
   // One-time upgrade for existing databases and recovery after granular deletes.
@@ -56,5 +38,7 @@ async function readShelf() {
 export function homeShelfSeed() {
   const read = readShelf();
   keepAlive(read);
-  return withinDeadline(read, 1800);
+  // Never spend the old 1.8 s budget reconstructing an absent projection on a visit.
+  // The repair continues under waitUntil and the browser already preloads the catalogue.
+  return withinDeadline(read, 450);
 }

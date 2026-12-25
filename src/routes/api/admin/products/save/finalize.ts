@@ -189,7 +189,7 @@ export const Route = createFileRoute("/api/admin/products/save/finalize")({
           // The admin listing reads product_index; keep its row in line with
           // the document just written or the list shows the old flags.
           await refreshProductIndexRow(productToSave as Record<string, unknown>);
-          const catalogVersion = await bumpCatalogVersion();
+          const catalogVersion = await bumpCatalogVersion({ saved: productToSave as Record<string, unknown> });
 
           // Sync game device performance in background/await safely
           try {

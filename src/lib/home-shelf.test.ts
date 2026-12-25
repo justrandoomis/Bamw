@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { listingPricing } from "./productPricing";
-import { homeRow, publicCards } from "./home-row.server";
+import { advanceHomeRow, homeRow, publicCards } from "./home-row.server";
 import { homeShelfSeed } from "./home-shelf.server";
 import type { StoreDoc } from "./types";
 
@@ -80,4 +80,30 @@ it("tolerates a failed repair write and fails closed on read errors", async () =
   expect(await homeShelfSeed()).toHaveLength(8);
   db.first.mockRejectedValue(new Error("offline"));
   expect(await homeShelfSeed()).toBeNull();
+});
+
+it("removes hidden games and ranks new games without copying their private fields", () => {
+  const initial = homeRow(doc, 7);
+  const hidden = advanceHomeRow(initial, { saved: { ...initial.products[0], hidden: true } }, 8);
+  expect(publicCards(hidden).map((p) => p.id)).toEqual(initial.products.slice(1, 9).map((p) => p.id));
+  const added = advanceHomeRow(hidden, { saved: { ...game("new"), sales: 800 } }, 9);
+  expect(publicCards(added)[0].id).toBe("new");
+  expect(JSON.stringify(publicCards(added))).not.toMatch(/private-marker|cost|5500|supplier/);
+  expect(initial.rev).toBe(7);
+});
+
+it("limits a stalled recovery without cancelling the database repair", async () => {
+  vi.useFakeTimers();
+  try {
+    let resume!: (doc: StoreDoc) => void;
+    db.load.mockReturnValue(new Promise<StoreDoc>((resolve) => { resume = resolve; }));
+    const result = homeShelfSeed();
+    await vi.advanceTimersByTimeAsync(451);
+    expect(await result).toBeNull();
+    resume(doc);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(db.write).toHaveBeenCalledOnce();
+  } finally {
+    vi.useRealTimers();
+  }
 });

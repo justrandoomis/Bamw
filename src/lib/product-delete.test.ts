@@ -90,13 +90,13 @@ describe("the owner deletes in an order that never uncovers the product", () => 
     */
     expect(OWNER).not.toContain("updateStore(");
     expect(OWNER).not.toMatch(/await getStore\(\)/);
-    expect(OWNER).toContain("bumpCatalogVersion()");
+    expect(OWNER).toContain("bumpCatalogVersion({ deleted: id })");
   });
 
   it("moves the catalogue revision so every cache key changes at once", () => {
     // One version bump, not a sweep of individual cache entries.
     expect(OWNER).toContain("catalogVersion");
-    expect(OWNER.match(/bumpCatalogVersion\(\)/g) ?? []).toHaveLength(1);
+    expect(OWNER.match(/bumpCatalogVersion\(/g) ?? []).toHaveLength(1);
   });
 });
 

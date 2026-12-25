@@ -32,6 +32,8 @@ const MEMO_SIZE = 48;
  * so an entry never goes stale. A stylesheet that failed to parse is kept as
  * `null` (it would fail again); a failed fetch is forgotten and tried again.
  */
+// Vite inserts the exact client assets during SSR compilation. Unknown links use ASSETS.
+const builtSheets: Record<string, string> = /* storefront-sheets */ {};
 const sheets = new Map<string, Promise<ParsedSheet | null>>();
 
 /** Inline CSS by stylesheet and class set: many pages share one class set. */
@@ -45,9 +47,12 @@ function loadSheet(
   let pending = sheets.get(href);
   if (!pending) {
     pending = (async () => {
-      const response = await assets.fetch(new Request(new URL(href, pageUrl).toString()));
-      if (response.status !== 200) throw new Error(`stylesheet ${href}: ${response.status}`);
-      const css = await response.text();
+      let css = builtSheets[href];
+      if (css === undefined) {
+        const response = await assets.fetch(new Request(new URL(href, pageUrl).toString()));
+        if (response.status !== 200) throw new Error(`stylesheet ${href}: ${response.status}`);
+        css = await response.text();
+      }
       if (css.length > MAX_CSS_BYTES) return null;
       try {
         return parseStylesheet(css);

@@ -1,10 +1,32 @@
 import { execSync } from "node:child_process";
 
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+
+function storefrontSheets(): Plugin {
+  const sheets: Record<string, string> = {};
+  return {
+    name: "storefront-sheets",
+    apply: "build",
+    enforce: "pre",
+    writeBundle(_, bundle) {
+      if (this.environment.name !== "client") return;
+      for (const asset of Object.values(bundle)) {
+        if (asset.type === "asset" && /^assets\/(styles|shared)-[\w-]+\.css$/.test(asset.fileName)) {
+          sheets["/" + asset.fileName] = typeof asset.source === "string"
+            ? asset.source : new TextDecoder().decode(asset.source);
+        }
+      }
+    },
+    transform(source, id) {
+      if (!id.endsWith("/critical-css.server.ts") || !Object.keys(sheets).length) return;
+      return source.replace("/* storefront-sheets */ {}", () => JSON.stringify(sheets));
+    },
+  };
+}
 
 /**
  * Which commit is banan.to running?
@@ -46,6 +68,7 @@ const buildCommit = () => {
 
 export default defineConfig({
   plugins: [
+    storefrontSheets(),
     tsconfigPaths(),
     tailwindcss(),
     tanstackStart(),

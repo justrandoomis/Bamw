@@ -236,3 +236,26 @@ describe("twenty deletes, one after another", () => {
     expect(products).toHaveLength(CATALOGUE - 20);
   });
 });
+
+it("serves the edited price and promotes the next game after a delete with just one read per visit", async () => {
+  const { homeShelfSeed } = await import("./home-shelf.server");
+  const { HOME_ROW, homeRow } = await import("./home-row.server");
+  const doc = await store.getStore();
+  const row = homeRow(doc, 1);
+  expect(row.products.length).toBeGreaterThan(8);
+  db.prepare("INSERT INTO store_kv (key, value, updated_at) VALUES (?, ?, 'now')")
+    .run(HOME_ROW, JSON.stringify(row));
+  const first = row.products[0];
+  const saved = { ...first, price: 45678 };
+  db.prepare("INSERT OR REPLACE INTO store_kv (key, value, updated_at) VALUES (?, ?, 'now')")
+    .run("store:product:" + first.id, JSON.stringify(saved));
+  await store.bumpCatalogVersion({ saved, source: doc });
+  log = [];
+  expect((await homeShelfSeed())?.[0]).toMatchObject({ id: first.id, price: 45678 });
+  expect(log).toHaveLength(1);
+  await deleteProductEverywhere(String(first.id));
+  log = [];
+  const cards = await homeShelfSeed();
+  expect(cards?.map((p) => p.id)).toEqual(row.products.slice(1, 9).map((p) => p.id));
+  expect(log).toHaveLength(1);
+});

@@ -1,4 +1,4 @@
-import { HOME_ROW, homeRow } from "./home-row.server";
+import { advanceHomeRow, decodeHomeRow, HOME_ROW, homeRow, type HomeChange } from "./home-row.server";
 import type { Product } from "./types";
 import { randomAvatar, randomDisplayName } from "./avatars";
 import { readMessageRow } from "./chat-message-row";
@@ -1366,23 +1366,50 @@ export function invalidateStoreMetaCache() {
  * A delete does not change the products blob any more — it writes a tombstone,
  * which every read already honours — but it *is* a catalogue change, and every
  * isolate's snapshot, the edge ETag and the browser's stored snapshot are all
- * keyed on this number. So the revision moves on its own: two small writes
+ * keyed on this number. Move the revision and the bounded homepage row together
  * instead of a full rewrite of a document that can run to ten megabytes.
  *
  * Returns the new revision so the caller can hand it to the client, which uses
  * it to refuse a snapshot older than the change it just made.
  */
-export async function bumpCatalogVersion(): Promise<number> {
+export async function bumpCatalogVersion(change?: HomeChange): Promise<number> {
   if (!(await d1Ready())) {
     storeRev += 1;
     invalidateStoreCache();
     return storeRev;
   }
-  const current = await readStoreRev();
+  const snapshot = change
+    ? await d1RawFirst<{ rev: number; value: string | null }>(
+        "SELECT MAX(rev) AS rev, (SELECT value FROM store_kv WHERE key = ?) AS value FROM store_rev",
+        HOME_ROW,
+      )
+    : null;
+  const current = Number(snapshot?.rev ?? (await readStoreRev()));
   const next = current + 1;
   const now = new Date().toISOString();
+  const projection: { sql: string; params: string[] }[] = [];
+  if (change) {
+    // Only reuse an editor's full snapshot if no intervening write changed it.
+    const source = "source" in change && change.source && current > 0 &&
+      storeDocRevision(change.source) === current ? change.source : undefined;
+    const previous = decodeHomeRow(snapshot?.value ?? null, current) ??
+      (source ? homeRow(source, current) : null);
+    if (previous) {
+      const delta = "saved" in change ? { saved: change.saved, source } : change;
+      const updated = advanceHomeRow(previous, delta, next);
+      const value = JSON.stringify(updated);
+      if (updated.products.length && new TextEncoder().encode(value).length <= 400_000) {
+        projection.push({
+          sql: "INSERT INTO store_kv (key, value, updated_at) VALUES (?, ?, ?) " +
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
+          params: [HOME_ROW, value, now],
+        });
+      }
+    }
+  }
   await d1Batch([
     { sql: `INSERT INTO store_rev (rev, updated_at) VALUES (?, ?)`, params: [next, now] },
+    ...projection,
     { sql: `DELETE FROM store_rev WHERE rev < ?`, params: [next] },
   ]);
   storeRev = next;

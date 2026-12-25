@@ -98,6 +98,7 @@ export default {
         only. The value is right and the runtime contract is real; the cast
         says so rather than pretending the bindings are optional.
       */
+      const started = Date.now();
       let response = await fetchHandler(request, {
         context: { env, ctx } as unknown as { nonce?: string },
       });
@@ -110,6 +111,7 @@ export default {
         the page as it was drawn, and the variable CRITICAL_CSS=off (set in
         the dashboard, no deploy) turns it off.
       */
+      const rendered = Date.now();
       if (env?.CRITICAL_CSS !== "off") {
         try {
           response = await withCriticalCss(request, response, env?.ASSETS, {
@@ -131,7 +133,12 @@ export default {
         never cost the member the page: the answer goes out as it was.
       */
       try {
-        return withSecurityHeaders(response, new URL(request.url));
+        const url = new URL(request.url);
+        const secure = withSecurityHeaders(response, url);
+        if (url.pathname === "/" && request.method === "GET" && secure.status === 200) {
+          secure.headers.append("Server-Timing", "render;dur=" + (rendered - started) + ", css;dur=" + (Date.now() - rendered));
+        }
+        return secure;
       } catch (error) {
         console.warn("[worker:security_headers_error]", error);
         return response;

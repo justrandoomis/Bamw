@@ -526,7 +526,7 @@ export const Route = createFileRoute("/api/admin/products")({
                 );
                 invalidateStoreCache();
                 await refreshProductIndexRow(imgVerification.product as Record<string, unknown>);
-                await bumpCatalogVersion();
+                await bumpCatalogVersion({ saved: imgVerification.product as Record<string, unknown> });
               }
             } catch (imgErr) {
               console.warn("[BackgroundImgIngestError]", imgErr);
@@ -550,7 +550,7 @@ export const Route = createFileRoute("/api/admin/products")({
             // skips it leaves the list showing the old flags until a full
             // rebuild. One row, same request, before the success response.
             await refreshProductIndexRow(productToSave as unknown as Record<string, unknown>);
-            const catalogVersion = await bumpCatalogVersion();
+            const catalogVersion = await bumpCatalogVersion({ saved: productToSave as unknown as Record<string, unknown>, source: currentStore });
 
             const saved = productToSave;
 
@@ -698,7 +698,7 @@ export const Route = createFileRoute("/api/admin/products")({
             // skips it leaves the list showing the old flags until a full
             // rebuild. One row, same request, before the success response.
             await refreshProductIndexRow(productToSave as unknown as Record<string, unknown>);
-            const catalogVersion = await bumpCatalogVersion();
+            const catalogVersion = await bumpCatalogVersion({ saved: productToSave as unknown as Record<string, unknown>, source: currentStore });
 
             // Background syncing for Game Device Performance (only if performance arrays changed)
             if (
@@ -995,7 +995,7 @@ export const Route = createFileRoute("/api/admin/products")({
                 );
                 invalidateStoreCache();
                 await refreshProductIndexRow(imgVerification.product as Record<string, unknown>);
-                await bumpCatalogVersion();
+                await bumpCatalogVersion({ saved: imgVerification.product as Record<string, unknown> });
               }
             } catch (imgErr) {
               console.warn("[BackgroundImgIngestError]", imgErr);
@@ -1018,7 +1018,7 @@ export const Route = createFileRoute("/api/admin/products")({
             // skips it leaves the list showing the old flags until a full
             // rebuild. One row, same request, before the success response.
             await refreshProductIndexRow(productToSave as unknown as Record<string, unknown>);
-            const catalogVersion = await bumpCatalogVersion();
+            const catalogVersion = await bumpCatalogVersion({ saved: productToSave as unknown as Record<string, unknown>, source: currentStore });
 
             const saved = productToSave;
 

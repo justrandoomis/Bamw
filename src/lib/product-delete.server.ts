@@ -226,7 +226,7 @@ export async function deleteProductEverywhere(
   */
   let catalogVersion = 0;
   try {
-    catalogVersion = await bumpCatalogVersion();
+    catalogVersion = await bumpCatalogVersion({ deleted: id });
   } catch (err) {
     console.warn("[product-delete:version_bump_failed]", { id }, err);
     invalidateStoreCache();
