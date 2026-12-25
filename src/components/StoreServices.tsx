@@ -2,6 +2,7 @@ import React from "react";
 import { m } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import {
+  originalServiceTile,
   PUBLIC_SERVICES_IMAGES,
   SERVICES_TILE_SIZES,
   SERVICES_TILE_WIDTH,
@@ -189,7 +190,15 @@ export function StoreServices() {
                   width={320}
                   height={200}
                   onError={(e) => {
-                    e.currentTarget.style.display = "none";
+                    const image = e.currentTarget;
+                    // A failed transformation gets one retry from the public original.
+                    const original = originalServiceTile(service.image);
+                    if (original && image.hasAttribute("srcset")) {
+                      image.removeAttribute("srcset");
+                      image.src = original;
+                    } else {
+                      image.style.display = "none";
+                    }
                   }}
                 />
               ) : (

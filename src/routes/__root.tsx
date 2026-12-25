@@ -293,18 +293,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: cairoLatinFont,
         crossOrigin: "anonymous" as const,
       },
-      /*
-        Warm the TLS handshake for the picture host before the first <img>
-        renders. Without `crossorigin`: an <img> is a no-CORS request, and the
-        browser keeps those on a different connection from CORS ones, so the
-        `anonymous` preconnect this used to be warmed a connection no picture
-        ever used. Nintendo's hosts are only DNS-warmed — their pictures come
-        through /api/img on this origin, so a full preconnect sat idle.
-      */
-      { rel: "preconnect", href: "https://assets.banan.to" },
-      { rel: "dns-prefetch", href: "https://assets.banan.to" },
-      { rel: "dns-prefetch", href: "https://assets.nintendo.com" },
-      { rel: "dns-prefetch", href: "https://img-eshop.cdn.nintendo.net" },
       { rel: "icon", href: "/favicon.webp", type: "image/webp" },
       /*
         The store-services sign is preloaded by the home route (routes/index.tsx),

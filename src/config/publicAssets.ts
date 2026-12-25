@@ -11,7 +11,7 @@ export const ASSET_BASE_URL = "https://assets.banan.to";
   The originals are drawn at 140-210 CSS px but stored at full size — 75 to
   300 KB of WebP apiece, about 1 MB for the row, all of it downloading beside
   the sign that is the home page's largest paint. Image Transformations is on
-  for the zone, so `/cdn-cgi/image/` on the assets host resizes them once,
+  for the zone, so `/cdn-cgi/image/` on the storefront resizes them once,
   serves AVIF/WebP by the browser's Accept, and keeps the result at the edge
   (Support.webp: 300 KB -> 18 KB). One fixed width per picture: each distinct
   URL is one billed "unique transformation", and eight of them is nothing.
@@ -22,11 +22,22 @@ export const ASSET_BASE_URL = "https://assets.banan.to";
   140 px (2026-12-05). Seven new transformations, once.
 */
 const servicesArt = (file: string, width: number) =>
-  `${ASSET_BASE_URL}/cdn-cgi/image/width=${width},quality=65,format=auto/Images/Services/${file}`;
+  `https://banan.to/cdn-cgi/image/width=${width},quality=65,format=auto/${ASSET_BASE_URL}/Images/Services/${file}`;
 
 /** The services tiles' drawn width at each breakpoint (StoreServices). */
 export const SERVICES_TILE_SIZES =
   "(min-width: 1024px) 210px, (min-width: 768px) 190px, (min-width: 640px) 160px, 140px";
+
+/** Recover only a known public service tile if edge resizing fails. */
+export function originalServiceTile(src: string): string | null {
+  const prefix = ASSET_BASE_URL + "/Images/Services/";
+  const start = src.indexOf(prefix);
+  if (start < 0) return null;
+  const file = src.slice(start + prefix.length);
+  return /^[A-Za-z0-9_]+\.webp$/.test(file) && src === servicesArt(file, SERVICES_TILE_WIDTH)
+    ? prefix + file
+    : null;
+}
 
 /** 320 px: a phone tile (140 CSS px) at 2x, and a desktop tile (210) at 1.5x. */
 export const SERVICES_TILE_WIDTH = 320;

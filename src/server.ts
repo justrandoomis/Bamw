@@ -1,3 +1,4 @@
+import { PUBLIC_SERVICES_IMAGES } from "./config/publicAssets";
 import { createStartHandler, defaultStreamHandler } from "@tanstack/react-start/server";
 import { ChatRealtimeDO } from "./lib/chat-realtime.server";
 import { withCriticalCss } from "./lib/critical-css.server";
@@ -134,6 +135,10 @@ export default {
       */
       if (request.method === "GET" && new URL(request.url).pathname === "/" && response.status === 200) {
         const headers = new Headers(response.headers);
+        // Cloudflare may reuse these hints across query strings. Only hint static public art.
+        if (headers.get("content-type")?.startsWith("text/html")) {
+          headers.append("Link", "<" + PUBLIC_SERVICES_IMAGES.hangBanner + ">; rel=preload; as=image; fetchpriority=high");
+        }
         headers.append("Server-Timing", "render;dur=" + (rendered - started) + ", css;dur=" + (Date.now() - rendered));
         response = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
       }
