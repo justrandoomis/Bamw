@@ -88,9 +88,14 @@ if (TARGET === "--all") {
   for (const p of cards.values()) {
     say(JSON.stringify({
       id: p.id, title: p.title, category: p.categoryId, currency: p.cardCurrency, region: p.cardRegion,
-      face: p.cardValue, hidden: !!p.hidden, removed: !!p._deleted, status: p.status, price: p.price,
-      options: list(p.options).map(o => o.name), types: list(p.types).map(o => o.name),
-      image: !!(p.coverImage || p.mainImage),
+      face: p.cardValue, hidden: !!(p.isHidden || p.is_hidden || p.hidden), removed: !!p._deleted,
+      status: p.status, active: p.isActive, visibility: p.visibility, price: p.price,
+      options: list(p.options).map(o => [o.id, o.name, o.price]),
+      types: list(p.types).map(o => [o.id, o.name, o.price, o.optionId]),
+      variants: list(p.variants).map(o => o.name), editions: list(p.editions).map(o => o.name),
+      typeFields: Object.keys(p.types?.[0] ?? {}).filter(k => !/cost|supplier/i.test(k)),
+      image: !!(p.coverImage || p.mainImage), infinite: p.isInfiniteStock, method: p.deliveryMethod,
+      slug: p.slug, schema: p.schemaId, kind: p.kind, source: overlays.some(r=>JSON.parse(r.value)?.id === p.id) ? "overlay" : "base",
     }));
   }
   const affected = [];
