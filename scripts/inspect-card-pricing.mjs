@@ -53,28 +53,6 @@ const say = (t = "") => {
   console.log(t);
 };
 
-// Read-only follow-up for legacy wallet images and the default music list.
-// Never list receipts or read file contents. Only check the configured basename.
-if (TARGET === "--all") {
-  const { listPrefix } = await import("./lib/r2-listing.mjs");
-  const access = {account: process.env.CLOUDFLARE_ACCOUNT_ID, token: process.env.CLOUDFLARE_API_TOKEN};
-  const key = "wallets/f_40ed00326bff4b38";
-  for (const bucket of ["bananto-private", "bananto"]) {
-    for (const prefix of ["files/"+key, key]) {
-      const found = await listPrefix(bucket, prefix, access);
-      console.log("configured image", bucket, prefix.startsWith("files/") ? "files" : "root",
-        found ? Array.from(found).map(x => x.slice(prefix.length).replace(/[^a-z0-9.]/gi,"").slice(0,8)) : "unknown");
-    }
-  }
-  const files = await listPrefix("bananto", "Audio/Music/", access);
-  console.log("Radio objects",files?.size ?? "unknown");
-  if(files) for(const name of files) {
-    if(/^Audio\/Music\/(002|003|007|009|013|014|015|023|041|045|046|049)_/.test(name)) {
-      console.log("Radio replacement",JSON.stringify(name.slice(0,155)));
-    }
-  }
-}
-
 const chunkKeys = d1(
   "SELECT key FROM store_kv WHERE key = 'store:products' OR key LIKE 'store:products#%' ORDER BY key",
 ).map((r) => String(r.key));

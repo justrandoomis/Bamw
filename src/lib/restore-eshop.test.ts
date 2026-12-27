@@ -71,6 +71,30 @@ beforeEach(() => {
 });
 afterAll(() => db.close());
 
+it("updates the original USA range without changing its URL, SKU, prices or Japan", async () => {
+  await restoreEshopCards();
+  const original = {
+    ...read(us),
+    slug: "usa-5-200",
+    sku: "USA-200",
+    seoTitle: "Card $5–$200",
+    highlights: ["$5 to $200 options", "USA region"],
+  };
+  db.raw
+    .prepare("UPDATE store_kv SET value=? WHERE key=?")
+    .run(JSON.stringify(original), "store:product:" + us);
+  const japan = read(jp);
+  const { correctEshopDescription } = await import("./restore-eshop.server");
+  expect(await correctEshopDescription()).toBe(true);
+  expect(await correctEshopDescription()).toBe(false);
+  expect(read(jp)).toEqual(japan);
+  expect(read(us)).toEqual({
+    ...original,
+    seoTitle: "Card $5–$100",
+    highlights: ["$5 to $100 options", "USA region"],
+  });
+});
+
 it("refuses removed face values from an older cart before any wallet debit", async () => {
   await restoreEshopCards();
   const store = await import("./db.server");

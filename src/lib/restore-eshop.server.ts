@@ -100,25 +100,67 @@ export function restoredCard(product: Product, now: string) {
   return result;
 }
 
+export function restoreEshopCards() {
+  return updateListings(
+    marker,
+    cards.map((c) => c.id),
+    restoredCard,
+  );
+}
+
+/** Keep the established URL and SKU. Only the original marketing copy
+ * still advertised a $200 option after the six new amounts went live. */
+export function correctEshopDescription() {
+  return updateListings(marker + ":description", [cards[0].id], (product) => {
+    if (
+      product.id !== cards[0].id ||
+      product.cardValue !== "$5–$100" ||
+      product.cardCurrency !== "USD" ||
+      !Array.isArray(product.types) ||
+      product.types.map(face).join(",") !== cards[0].amounts.join(",")
+    ) {
+      throw new Error("eShop denominations have changed");
+    }
+    const corrected = { ...product };
+    const range = (text: string) =>
+      text.replace(/\$5( to |–)\$200/g, (_match, join) => "$5" + join + "$100");
+    for (const field of ["description_short", "seoTitle", "seoDescription", "ogDescription"]) {
+      const value = product[field];
+      if (typeof value === "string") corrected[field] = range(value);
+    }
+    if (Array.isArray(product.highlights)) {
+      corrected.highlights = product.highlights.map((x) => (typeof x === "string" ? range(x) : x));
+    }
+    return corrected;
+  });
+}
+
 /** One native D1 transaction. The unique receipt prevents repeat deliveries of
  * the cron from overwriting later edits. A revision or overlay change between
  * reading and committing must roll the entire change back. */
-export async function restoreEshopCards() {
+async function updateListings(
+  marker: string,
+  ids: string[],
+  transform: (product: Product, now: string) => Product,
+) {
   if (await d1First(`SELECT 1 FROM store_kv WHERE key = ?`, marker)) return false;
-  const keys = cards.map((c) => "store:product:" + c.id);
+  const keys = ids.map((id) => "store:product:" + id);
   const snapshot = await d1First<{ rev: number; value: string | null }>(
     HOME_SNAPSHOT_SQL,
     HOME_ROW,
   );
   if (!snapshot?.rev) throw new Error("No catalogue revision");
   const rows = await d1All<{ key: string; value: string }>(
-    "SELECT key, value FROM store_kv WHERE key IN (?, ?) ORDER BY key",
+    `SELECT key, value FROM store_kv WHERE key IN (${keys.map(() => "?").join(",")}) ORDER BY key`,
     ...keys,
   );
   const now = new Date().toISOString();
-  const products = rows.map((r) => restoredCard(JSON.parse(r.value), now));
-  if (rows.length !== 2 || products.some((p, i) => rows[i].key !== "store:product:" + p.id))
-    throw new Error("Expected two existing eShop overlays");
+  const products = rows.map((r) => transform(JSON.parse(r.value), now));
+  if (
+    rows.length !== keys.length ||
+    products.some((p, i) => rows[i].key !== "store:product:" + p.id)
+  )
+    throw new Error("Expected existing eShop overlays");
   const next = snapshot.rev + 1;
   const home = decodeHomeRow(snapshot.value, snapshot.rev);
   // The home snapshot contains games only. Carry its revision forward without
