@@ -121,9 +121,34 @@ export const Route = createFileRoute("/api/admin/orders")({
             return json({ summary: await guaranteeSummary() });
           }
           const deliveryOrderId = url.searchParams.get("orderId");
+          if (deliveryOrderId && url.searchParams.get("deliveryPreview") === "1") {
+            // Warm copy targets without reading credentials, repairing the queue
+            // or starting the order's preparation clock.
+            const items = await d1All<{
+              id: string;
+              productId: string;
+              productTitle: string;
+              supplierNameZhCn: string;
+            }>(
+              `SELECT i.id, i.product_id AS productId, i.product_title AS productTitle,
+                      COALESCE(m.supplier_name_zh_cn, '') AS supplierNameZhCn
+                 FROM order_items AS i
+                 LEFT JOIN product_admin_metadata AS m ON m.product_id = i.product_id
+                WHERE i.order_id = ?
+                ORDER BY i.created_at, i.id LIMIT 50`,
+              deliveryOrderId,
+            );
+            return json(
+              { orderId: deliveryOrderId, items },
+              { headers: { "cache-control": "private, no-store" } },
+            );
+          }
           if (deliveryOrderId && url.searchParams.get("delivery") === "1") {
             try {
-              return json({ state: await getDeliveryOrderState(deliveryOrderId) },{headers:{"Cache-Control":"private, no-store"}});
+              return json(
+                { state: await getDeliveryOrderState(deliveryOrderId) },
+                { headers: { "cache-control": "private, no-store" } },
+              );
             } catch (error) {
               const code = error instanceof Error ? error.message : "DELIVERY_STATE_FAILED";
               console.error("[admin.orders:delivery_state_failed]", {
@@ -252,7 +277,7 @@ export const Route = createFileRoute("/api/admin/orders")({
             case "begin_preparation": {
               const state = await getDeliveryOrderState(order);
               await recordPreparation();
-              return json({ state }, { headers: { "Cache-Control": "private, no-store" } });
+              return json({ state }, { headers: { "cache-control": "private, no-store" } });
             }
             case "delivery_quick_paste": {
               if (!data.rawText?.trim()) {

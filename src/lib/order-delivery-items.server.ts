@@ -100,7 +100,7 @@ export async function ensureDigitalDeliverySchema(): Promise<void> {
   requireD1();
   if (!deliverySchemaPromise) {
     deliverySchemaPromise = (async () => {
-      for (const sql of DELIVERY_SCHEMA_STATEMENTS) await d1Run(sql);
+      await d1Batch(DELIVERY_SCHEMA_STATEMENTS.map((sql) => ({ sql, params: [] })));
       const orderColumns = await d1All<{ name: string }>(`PRAGMA table_info(orders)`);
       const existing = new Set(orderColumns.map((column) => column.name));
       for (const definition of ORDER_DELIVERY_COLUMNS) {
@@ -257,19 +257,13 @@ function validCanonicalTitle(title: unknown): title is string {
   return Boolean(value && value !== "undefined" && value !== "null");
 }
 
-async function resolveCanonicalTitle(order: Order, item: OrderItem): Promise<string> {
-  // Once created, the canonical relation itself is the source of truth. Check
-  // both order_id and product_id so an unrelated/stale row can never supply a
-  // title merely because an identifier happened to collide.
-  const canonical = await d1First<{
-    product_id: string;
-    product_title: string | null;
-  }>(
-    `SELECT product_id, product_title FROM order_items
-     WHERE id = ? AND order_id = ? LIMIT 1`,
-    item.id,
-    order.id,
-  );
+async function resolveCanonicalTitle(
+  order: Order,
+  item: OrderItem,
+  canonical: CanonicalOrderItemRow | undefined,
+): Promise<string> {
+  // The snapshot is already restricted to this order and keyed by item id.
+  // Check the product too before accepting an existing title.
   if (canonical) {
     if (String(canonical.product_id) !== String(item.productId)) {
       console.error("[delivery:canonical_product_relation_mismatch]", {
@@ -322,28 +316,38 @@ async function resolveCanonicalTitle(order: Order, item: OrderItem): Promise<str
   throw new Error("DELIVERY_PRODUCT_TITLE_MISSING");
 }
 
-/**
- * Persist the checkout-validated order relation and expand quantity into slots.
- * Existing canonical titles are never overwritten from a later JSON/cache copy.
- */
-export async function ensureOrderDeliveryRecords(order: Order): Promise<void> {
-  await ensureDigitalDeliverySchema();
-  // Check the canonical snapshot and every slot in one read before attempting repairs.
-  const saved = await d1All<{id:string;product_id:string;product_title:string;quantity:number;slots:number}>(
-    `SELECT i.id,i.product_id,i.product_title,i.quantity,
+function readDeliverySnapshot(orderId: string) {
+  return d1All<CanonicalOrderItemRow & { slots: number }>(
+    `SELECT i.id, i.product_id, i.product_title, i.quantity, i.kind, i.metadata_json, i.image_url,
       (SELECT COUNT(DISTINCT d.slot_number) FROM order_delivery_items d
        WHERE d.order_id=i.order_id AND d.order_item_id=i.id AND d.product_id=i.product_id
        AND d.archived_at IS NULL AND d.slot_number BETWEEN 1 AND i.quantity) AS slots
-     FROM order_items i WHERE i.order_id=?`,order.id);
-  const byId=new Map(saved.map(row=>[row.id,row]));
-  if(order.items.length && order.items.every(item=>{
-    const row=byId.get(item.id);
-    return row && item.productId!=null && String(item.productId)!=="" && row.product_id===String(item.productId)
-      && validCanonicalTitle(row.product_title) && row.quantity===Math.max(1,Math.min(99,Math.floor(Number(item.quantity)||1)))
-      && (!isDigitalItem(item)||row.slots===row.quantity);
-  })){
-    await ensureDigitalOrderQueueEntry(order);
-    return;
+     FROM order_items i WHERE i.order_id = ? ORDER BY i.created_at ASC, i.id ASC`,
+    orderId,
+  );
+}
+
+/** Reuse the slot integrity check as the admin screen's ordered checkout snapshot. */
+async function ensureDeliverySnapshot(order: Order): Promise<CanonicalOrderItemRow[]> {
+  await ensureDigitalDeliverySchema();
+  const saved = await readDeliverySnapshot(order.id);
+  const byId = new Map(saved.map((row) => [row.id, row]));
+  if (
+    order.items.length &&
+    order.items.every((item) => {
+      const row = byId.get(item.id);
+      return (
+        row &&
+        item.productId != null &&
+        String(item.productId) !== "" &&
+        row.product_id === String(item.productId) &&
+        validCanonicalTitle(row.product_title) &&
+        row.quantity === Math.max(1, Math.min(99, Math.floor(Number(item.quantity) || 1))) &&
+        (!isDigitalItem(item) || row.slots === row.quantity)
+      );
+    })
+  ) {
+    return saved;
   }
   for (const item of order.items) {
     if (item.productId === undefined || item.productId === null || item.productId === "") {
@@ -353,28 +357,32 @@ export async function ensureOrderDeliveryRecords(order: Order): Promise<void> {
       });
       throw new Error("DELIVERY_PRODUCT_RELATION_MISSING");
     }
-    const canonicalTitle = await resolveCanonicalTitle(order, item);
+    const canonicalTitle = await resolveCanonicalTitle(order, item, byId.get(item.id));
 
     const quantity = Math.max(1, Math.min(99, Math.floor(Number(item.quantity) || 1)));
-    await d1Run(
-      `INSERT OR IGNORE INTO order_items (
-        id, order_id, product_id, product_title, kind, quantity, unit_price,
-        image_url, metadata_json, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      item.id,
-      order.id,
-      String(item.productId),
-      canonicalTitle,
-      String(item.kind || "account"),
-      quantity,
-      Number(item.unitPrice || 0),
-      item.image || null,
-      JSON.stringify(item.meta || {}),
-      order.createdAt,
-      order.updatedAt,
-    );
+    const inserts: { sql: string; params: unknown[] }[] = [
+      {
+        sql: `INSERT OR IGNORE INTO order_items (
+          id, order_id, product_id, product_title, kind, quantity, unit_price,
+          image_url, metadata_json, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        params: [
+          item.id,
+          order.id,
+          String(item.productId),
+          canonicalTitle,
+          String(item.kind || "account"),
+          quantity,
+          Number(item.unitPrice || 0),
+          item.image || null,
+          JSON.stringify(item.meta || {}),
+          order.createdAt,
+          order.updatedAt,
+        ],
+      },
+    ];
 
-    if (!isDigitalItem(item)) continue;
+    const slots = isDigitalItem(item) ? quantity : 0;
     // Seed at most the first slot from the one account represented by the old
     // shared OrderItem fields. Putting the seed in INSERT OR IGNORE makes this
     // a one-time migration operation: subsequent reads can never copy a later
@@ -390,43 +398,47 @@ export async function ensureOrderDeliveryRecords(order: Order): Promise<void> {
             : item.deliveryEmail && item.deliveryPasswordEnc
               ? "ready"
               : "draft";
-    for (let slot = 1; slot <= quantity; slot += 1) {
+    for (let slot = 1; slot <= slots; slot += 1) {
       const deliveryItemId = `${item.id}:delivery:${slot}`;
       const seedLegacy = slot === 1;
-      await d1Run(
-        `INSERT OR IGNORE INTO order_delivery_items (
+      inserts.push({
+        sql: `INSERT OR IGNORE INTO order_delivery_items (
           id, order_id, order_item_id, product_id, slot_number, kind, status,
           username, password_enc, sent_at, proof_received_at, proof_url,
           otp_sent_at, completed_at, created_at, updated_at
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        deliveryItemId,
-        order.id,
-        item.id,
-        String(item.productId),
-        slot,
-        String(item.kind || "account"),
-        seedLegacy ? legacyStatus : "draft",
-        seedLegacy ? item.deliveryEmail || null : null,
-        seedLegacy ? item.deliveryPasswordEnc || null : null,
-        seedLegacy ? item.credsSentAt || null : null,
-        seedLegacy ? item.loginProofAt || null : null,
-        seedLegacy ? item.loginProofUrl || null : null,
-        seedLegacy ? item.verificationCodeSentAt || null : null,
-        seedLegacy ? item.completedAt || null : null,
-        order.createdAt,
-        order.updatedAt,
-      );
+        params: [
+          deliveryItemId,
+          order.id,
+          item.id,
+          String(item.productId),
+          slot,
+          String(item.kind || "account"),
+          seedLegacy ? legacyStatus : "draft",
+          seedLegacy ? item.deliveryEmail || null : null,
+          seedLegacy ? item.deliveryPasswordEnc || null : null,
+          seedLegacy ? item.credsSentAt || null : null,
+          seedLegacy ? item.loginProofAt || null : null,
+          seedLegacy ? item.loginProofUrl || null : null,
+          seedLegacy ? item.verificationCodeSentAt || null : null,
+          seedLegacy ? item.completedAt || null : null,
+          order.createdAt,
+          order.updatedAt,
+        ],
+      });
+    }
+    // One trip for a typical legacy line, with bounded batches for large quantities.
+    const batchSize = 40;
+    for (let start = 0; start < inserts.length; start += batchSize) {
+      await d1Batch(inserts.slice(start, start + batchSize));
     }
   }
 
   // A partial relation must fail loudly; silently returning fewer tabs makes a
   // multi-game order look complete before every real order item is handled.
-  const persisted = await d1All<{ id: string }>(
-    `SELECT id FROM order_items WHERE order_id = ?`,
-    order.id,
-  );
-  const persistedIds = new Set(persisted.map((row) => row.id));
-  const missing = order.items.filter((item) => !persistedIds.has(item.id));
+  const persisted = await readDeliverySnapshot(order.id);
+  const productByItem = new Map(persisted.map((row) => [row.id, row.product_id]));
+  const missing = order.items.filter((item) => productByItem.get(item.id) !== String(item.productId));
   if (missing.length) {
     console.error("[delivery:canonical_order_items_incomplete]", {
       orderId: order.id,
@@ -438,6 +450,12 @@ export async function ensureOrderDeliveryRecords(order: Order): Promise<void> {
     throw new Error("DELIVERY_PRODUCT_RELATION_MISSING");
   }
 
+  return persisted;
+}
+
+/** Persist the checkout relation and slots, then repair the queue for active digital orders. */
+export async function ensureOrderDeliveryRecords(order: Order): Promise<void> {
+  await ensureDeliverySnapshot(order);
   await ensureDigitalOrderQueueEntry(order);
 }
 
@@ -628,25 +646,14 @@ export async function getDeliveryOrderState(
 ): Promise<DeliveryOrderState> {
   const order = typeof orderOrId === "string" ? await getOrder(orderOrId) : orderOrId;
   if (!order) throw new Error("ORDER_NOT_FOUND");
-  await ensureOrderDeliveryRecords(order);
-
-  const [canonicalItems, rows] = await Promise.all([
-    d1All<CanonicalOrderItemRow>(
-      `SELECT id, product_id, product_title, kind, quantity, metadata_json, image_url
-       FROM order_items WHERE order_id = ? ORDER BY created_at ASC, id ASC`,
-      order.id,
-    ),
+  const canonicalItems = await ensureDeliverySnapshot(order);
+  // Queue repair only touches the queue and conversation, independent of
+  // the admin-only supplier names and delivery slots. Await all three.
+  const [rows, supplierNames] = await Promise.all([
     deliveryRows(order.id),
+    supplierNamesFor(canonicalItems),
+    ensureDigitalOrderQueueEntry(order),
   ]);
-
-  /*
-    The Chinese names for everything on this order, in one query.
-
-    Read here rather than per card so the fulfilment screen makes one round
-    trip, and read from the admin table rather than the catalogue so there is
-    no path by which it could reach a customer.
-  */
-  const supplierNames = await supplierNamesFor(canonicalItems);
   for (const item of canonicalItems) {
     if (!validCanonicalTitle(item.product_title)) {
       console.error("[delivery:canonical_order_item_title_missing]", {

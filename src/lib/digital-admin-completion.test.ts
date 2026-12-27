@@ -12,7 +12,7 @@ const db: FakeD1 = createSqliteD1();
 (globalThis as Record<string, unknown>)["__DIGITAL_COMPLETION_TEST_D1__"] = db;
 
 vi.mock("./env.server", () => ({
-  env: () => undefined,
+  env: (name: string) => (name === "ACCOUNT_ENC_KEY" ? "test-only".repeat(4) : undefined),
   getEnv: () => ({
     bananto: (globalThis as Record<string, unknown>)["__DIGITAL_COMPLETION_TEST_D1__"],
   }),
@@ -203,6 +203,86 @@ beforeEach(() => {
     db.raw.exec(`DELETE FROM ${table}`);
   }
   db.reset();
+});
+
+describe("opening the delivery tool", () => {
+  it("reuses one checked snapshot and returns the saved drafts while repairing the queue", async () => {
+    const { getDeliveryOrderState, saveDeliveryDraft } = await import("./order-delivery-items.server");
+    const value = order({ id: "reopen", threadId: "thr-reopen" });
+    const item = value.items[0]!;
+    item.quantity = 2;
+    item.meta = { optionName: "حساب أوفلاين" };
+    item.image = "/cover.webp";
+    seedOrder(value);
+    seedThread("thr-reopen", value.id);
+    db.raw.prepare(
+      `INSERT INTO product_admin_metadata (product_id, supplier_name_zh_cn, created_at, updated_at)
+       VALUES (?, ?, ?, ?)`,
+    ).run(item.productId, "  密特罗德  ", NOW, NOW);
+
+    const initial = await getDeliveryOrderState(value);
+    await saveDeliveryDraft({
+      orderId: value.id,
+      deliveryItemId: initial.deliveryItems[1]!.id,
+      username: "second",
+      password: "saved draft",
+    });
+    db.raw.prepare("UPDATE order_queue SET status='completed' WHERE order_id=?").run(value.id);
+    item.meta = {};
+    item.title = "Stale order document";
+    db.reset();
+    const reopened = await getDeliveryOrderState(value);
+    expect(reopened.orderItems).toMatchObject([
+      {
+        productTitle: "Product reopen 0",
+        supplierNameZhCn: "密特罗德",
+        selection: { optionName: "حساب أوفلاين" },
+        image: "/cover.webp",
+      },
+    ]);
+    expect(reopened.deliveryItems).toMatchObject([
+      { slotNumber: 1, username: "", password: "", status: "draft" },
+      { slotNumber: 2, username: "second", password: "saved draft", status: "ready", revision: 1 },
+    ]);
+    expect(db.log.filter((sql) => /FROM order_items\b/i.test(sql))).toHaveLength(1);
+    expect(db.log.filter((sql) => /FROM product_admin_metadata\b/i.test(sql))).toHaveLength(1);
+    expect(db.log.some((sql) => /INSERT OR IGNORE INTO order_delivery_items/i.test(sql))).toBe(false);
+    expect(db.raw.prepare("SELECT status FROM order_queue WHERE order_id=?").get(value.id))
+      .toMatchObject({ status: "waiting" });
+  });
+
+  it("batches legacy slots, seeds only the first and restores a missing slot without batch support", async () => {
+    const { getDeliveryOrderState } = await import("./order-delivery-items.server");
+    const value = order({ id: "legacy-slots" });
+    const item = value.items[0]!;
+    item.quantity = 41;
+    item.deliveryEmail = "first-only";
+    seedOrder(value);
+    await getOrder(value.id);
+    const batch = vi.spyOn(db, "batch");
+    try {
+      const initial = await getDeliveryOrderState(value);
+      expect(initial.deliveryItems).toHaveLength(41);
+      expect(initial.deliveryItems[0]?.username).toBe("first-only");
+      expect(initial.deliveryItems.slice(1).every((slot) => !slot.username)).toBe(true);
+      expect(batch.mock.calls.map(([entries]) => entries.length)).toEqual([40, 2]);
+    } finally {
+      batch.mockRestore();
+    }
+
+    db.raw.prepare("DELETE FROM order_delivery_items WHERE order_id=? AND slot_number=41").run(value.id);
+    item.deliveryEmail = "stale";
+    const original = db.batch;
+    try {
+      delete (db as Partial<FakeD1>).batch;
+      const restored = await getDeliveryOrderState(value);
+      expect(restored.deliveryItems).toHaveLength(41);
+      expect(restored.deliveryItems[0]?.username).toBe("first-only");
+      expect(restored.deliveryItems[40]?.username).toBe("");
+    } finally {
+      db.batch = original;
+    }
+  });
 });
 
 describe("admin digital completion", () => {

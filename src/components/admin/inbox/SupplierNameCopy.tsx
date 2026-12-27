@@ -1,35 +1,6 @@
-/**
- * The game name in the order-prep tool, which copies the supplier's name for it.
- *
- * One component for both places it appears — the short card in the strip and
- * the opened delivery-item card — because the rules below only hold if they
- * hold in both, and two copies of them would drift.
- *
- * What an admin sees is a game name. What the clipboard gets is the Chinese
- * name the order is placed with at the supplier. There is no button, no icon,
- * no "copy" label, no tooltip, no toast, no change of colour or cursor, and
- * the Chinese name is never rendered.
- *
- * Two rules cost money if they break:
- *
- *   - **The English title is never copied as a fallback.** An order placed
- *     against an English title is an order placed for the wrong game. When
- *     there is no Chinese name the clipboard is left alone and the gap is
- *     logged for an admin — never shown as an error, because an error the
- *     admin cannot act on mid-delivery is just noise.
- *   - **The click does not reach the card.** The card is itself the selector,
- *     so without `stopPropagation` an admin trying to copy would change what
- *     they are looking at.
- *
- * It renders a plain `<span>` rather than anything with a button role. The
- * short card *is* a `<button>`, and a button may not contain another
- * interactive element — browsers disagree about what to do when it does. The
- * cost is that there is no keyboard path to the copy; the card itself stays
- * fully keyboard-operable, and an invisible affordance that no keyboard user
- * can discover was never the accessible option anyway.
- */
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import type { ReactNode } from "react";
+let latestCopy = 0;
 
 /**
  * Put text on the clipboard without saying anything about it.
@@ -42,6 +13,7 @@ import type { ReactNode } from "react";
  */
 export async function copySilently(text: string): Promise<boolean> {
   if (!text) return false;
+  const request = ++latestCopy;
 
   try {
     if (navigator.clipboard?.writeText) {
@@ -49,7 +21,8 @@ export async function copySilently(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    /* Denied or unavailable — fall through rather than give up. */
+    // A late refusal must not overwrite a newer copy through the fallback.
+    if (request !== latestCopy) return false;
   }
 
   try {
@@ -60,11 +33,13 @@ export async function copySilently(text: string): Promise<boolean> {
     area.style.top = "-1000px";
     area.style.opacity = "0";
     document.body.appendChild(area);
-    area.select();
-    area.setSelectionRange(0, text.length);
-    const ok = document.execCommand("copy");
-    document.body.removeChild(area);
-    return ok;
+    try {
+      area.select();
+      area.setSelectionRange(0, text.length);
+      return document.execCommand("copy");
+    } finally {
+      area.remove();
+    }
   } catch {
     return false;
   }
@@ -80,27 +55,78 @@ export interface SupplierNameCopyProps {
   children: ReactNode;
 }
 
+const feedbackText = {
+  pending: "جارٍ النسخ…",
+  copied: "✓ تم النسخ",
+  failed: "تعذّر النسخ",
+  missing: "الاسم الصيني غير متوفر",
+};
+
+/**
+ * The strip title sits inside a selector button. Keep the copy target a span
+ * and put feedback before the title so a long, truncated name cannot hide it.
+ * Only the supplier name goes to the clipboard, never the displayed title.
+ */
 export function SupplierNameCopy({
   supplierName,
   onMissing,
   className,
   children,
 }: SupplierNameCopyProps) {
+  const [feedback, setFeedback] = useState<keyof typeof feedbackText | null>(null);
+  const pending = useRef<Promise<boolean> | null>(null);
+  const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => {
+    setFeedback(null);
+    return () => {
+      pending.current = null;
+      clearTimeout(reset.current);
+    };
+  }, [supplierName]);
+
+  async function copyName() {
+    if (pending.current) return;
+    clearTimeout(reset.current);
+    const name = supplierName.trim();
+    if (name) {
+      // Start the write on the tap itself, while the browser grants clipboard access.
+      setFeedback("pending");
+      const write = copySilently(name);
+      pending.current = write;
+      const ok = await write;
+      if (pending.current !== write) return;
+      pending.current = null;
+      setFeedback(ok ? "copied" : "failed");
+    } else {
+      onMissing?.();
+      setFeedback("missing");
+    }
+    reset.current = setTimeout(() => setFeedback(null), 1800);
+  }
+
   return (
     <span
       data-supplier-copy=""
-      className={className}
+      className={`touch-manipulation select-none ${className ?? ""}`}
       onClick={(event) => {
-        /* The name copies; it does not select the card. */
         event.stopPropagation();
-        const name = supplierName.trim();
-        if (!name) {
-          onMissing?.();
-          return;
-        }
-        void copySilently(name);
+        void copyName();
       }}
     >
+      <span
+        role="status"
+        dir="rtl"
+        className={`shrink-0 whitespace-nowrap text-[11px] font-bold empty:hidden ${
+          feedback === "copied"
+            ? "text-emerald-700 dark:text-emerald-300"
+            : feedback === "pending"
+              ? "text-muted-foreground"
+              : "text-red-700 dark:text-red-300"
+        }`}
+      >
+        {feedback && feedbackText[feedback]}
+      </span>
       {children}
     </span>
   );

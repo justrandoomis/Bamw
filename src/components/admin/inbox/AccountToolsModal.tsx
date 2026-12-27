@@ -21,6 +21,8 @@ import {
 import { toast } from "sonner";
 import type { Order } from "@/lib/types";
 import type { DeliveryItemStatus } from "@/lib/digital-delivery-state";
+import { isDigitalOrderKind } from "@/lib/delivery-kinds";
+import { readOrderItemSelection } from "@/lib/orderItemSelection";
 
 import { PrepThumbnail } from "./PrepThumbnail";
 import { usePhoneFrame } from "./usePhoneFrame";
@@ -191,7 +193,18 @@ function selectionLine(selection: {
     .join(" • ");
 }
 
-export function AccountToolsModal({
+type PreviewItem = Pick<
+  DeliveryStateView["orderItems"][number],
+  "id" | "productId" | "productTitle" | "supplierNameZhCn"
+>;
+
+export function AccountToolsModal(props: AccountToolsModalProps) {
+  // The inbox reuses the conversation component when switching orders. Scope
+  // pending requests, draft timers, copy targets and pasted text to one order.
+  return <OrderTools key={props.order?.id} {...props} />;
+}
+
+function OrderTools({
   isOpen,
   onClose,
   order,
@@ -232,7 +245,7 @@ export function AccountToolsModal({
   }, [compact]);
 
   useLayoutEffect(revealPaste, [revealPaste, frame?.height, frame?.transform]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [preview, setPreview] = useState<PreviewItem[]>([]);
   const [isQuickPasting, setIsQuickPasting] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [savingIds, setSavingIds] = useState<Record<string, boolean>>({});
@@ -245,10 +258,45 @@ export function AccountToolsModal({
   const draftsRef = useRef<Record<string, DraftFields>>({});
   const saveChainRef = useRef<Promise<DeliveryStateView | null>>(Promise.resolve(null));
 
+  // The tool stays mounted for the active conversation. Only prefetch the
+  // admin-only names. Opening the sheet is still the first preparation action.
+  const previewOrderId =
+    order?.paymentStatus === "paid" &&
+    !["completed", "cancelled"].includes(order.status) &&
+    order.items?.some((item) => isDigitalOrderKind(item.kind))
+      ? order.id
+      : null;
+  useEffect(() => {
+    if (!previewOrderId) return;
+    const request = new AbortController();
+    void fetch(`/api/admin/orders?deliveryPreview=1&orderId=${encodeURIComponent(previewOrderId)}`, {
+      credentials: "include",
+      cache: "no-store",
+      signal: request.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const data = (await response.json()) as { orderId: string; items: PreviewItem[] };
+        if (
+          !request.signal.aborted &&
+          !deliveryStateRef.current &&
+          data.orderId === previewOrderId &&
+          Array.isArray(data.items)
+        ) {
+          setPreview(data.items);
+        }
+      })
+      .catch(() => {
+        // Optional. The normal opening request also returns the names.
+      });
+    return () => request.abort();
+  }, [previewOrderId]);
+
   const applyState = useCallback(
     (next: DeliveryStateView, preserveDirty = false) => {
       deliveryStateRef.current = next;
       setDeliveryState(next);
+      setPreview(next.orderItems);
       const result: Record<string, DraftFields> = {};
       for (const item of next.deliveryItems) {
         const pending = draftsRef.current[item.id];
@@ -285,21 +333,30 @@ export function AccountToolsModal({
       activeLoad.current?.abort();
       const request = new AbortController();
       activeLoad.current = request;
-      setIsLoading(!background || !deliveryStateRef.current);
       setError(null);
       try {
         const response = await fetch(
-          background ? `/api/admin/orders?delivery=1&orderId=${encodeURIComponent(order.id)}` : "/api/admin/orders",
-          { credentials: "include", cache:"no-store", signal: request.signal, ...(!background ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"begin_preparation",orderId:order.id})}: {}) },
+          background
+            ? `/api/admin/orders?delivery=1&orderId=${encodeURIComponent(order.id)}`
+            : "/api/admin/orders",
+          {
+            credentials: "include",
+            cache: "no-store",
+            signal: request.signal,
+            ...(!background && {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "begin_preparation", orderId: order.id }),
+            }),
+          },
         );
         const payload = await readJsonResponse(response);
-        if (!payload.state) throw new Error("لم تُرجع الخدمة حالة تجهيز صالحة");
+        if (!payload.state || payload.state.orderId !== order.id)
+          throw new Error("لم تُرجع الخدمة حالة تجهيز صالحة");
         if (!request.signal.aborted) applyState(payload.state, background);
       } catch (loadError) {
         if (request.signal.aborted) return;
         setError(loadError instanceof Error ? loadError.message : "تعذر تحميل بيانات التجهيز");
-      } finally {
-        if (!request.signal.aborted) setIsLoading(false);
       }
     },
     [applyState, order?.id],
@@ -307,8 +364,11 @@ export function AccountToolsModal({
 
   useEffect(() => {
     if (isOpen) {
-      refreshSeen.current = deliveryRefreshKey;
       void loadState();
+    } else {
+      // Never offer actions against the previous snapshot while reopening.
+      setDeliveryState(null);
+      setError(null);
     }
     return () => activeLoad.current?.abort();
   }, [isOpen, loadState]);
@@ -329,8 +389,12 @@ export function AccountToolsModal({
     typing with what the server last saw.
   */
   useEffect(() => {
+    if (!isOpen) {
+      refreshSeen.current = deliveryRefreshKey;
+      return;
+    }
     if (
-      !isOpen ||
+      !deliveryState ||
       !deliveryRefreshKey ||
       busyId ||
       isQuickPasting ||
@@ -339,7 +403,7 @@ export function AccountToolsModal({
       return;
     refreshSeen.current = deliveryRefreshKey;
     void loadState(true);
-  }, [isOpen, deliveryRefreshKey, busyId, isQuickPasting, loadState]);
+  }, [isOpen, deliveryState, deliveryRefreshKey, busyId, isQuickPasting, loadState]);
 
   useEffect(
     () => () => {
@@ -469,10 +533,25 @@ export function AccountToolsModal({
     scans per card.
   */
   const orderItemById = useMemo(() => {
-    const map = new Map<string, NonNullable<typeof deliveryState>["orderItems"][number]>();
-    for (const item of deliveryState?.orderItems ?? []) map.set(item.id, item);
+    const map = new Map<string, DeliveryStateView["orderItems"][number]>();
+    if (deliveryState) {
+      for (const item of deliveryState.orderItems) map.set(item.id, item);
+      return map;
+    }
+    const lines = new Map(order?.items?.map((item) => [item.id, item]));
+    for (const item of preview) {
+      const line = lines.get(item.id);
+      if (!line || String(line.productId) !== item.productId || !isDigitalOrderKind(line.kind))
+        continue;
+      map.set(item.id, {
+        ...item,
+        kind: line.kind,
+        quantity: line.quantity,
+        selection: readOrderItemSelection(line.meta),
+      });
+    }
     return map;
-  }, [deliveryState?.orderItems]);
+  }, [deliveryState, order?.items, preview]);
 
   const selectionFor = useCallback(
     (orderItemId: string | null) => {
@@ -529,13 +608,7 @@ export function AccountToolsModal({
     [order?.items, orderItemById],
   );
 
-  /**
-   * A game with no Chinese name yet.
-   *
-   * Logged, never shown. The admin is mid-delivery and cannot act on it there;
-   * an error on the screen would be noise, and copying the English title
-   * instead would place the order for the wrong game.
-   */
+  // Log the catalogue gap without ever substituting the English name.
   const reportMissingSupplierName = useCallback(
     (orderItemId: string | null) => {
       const item = orderItemId ? orderItemById.get(orderItemId) : undefined;
@@ -551,6 +624,17 @@ export function AccountToolsModal({
     () => deliveryState?.deliveryItems.filter((item) => Boolean(item.orderItemId)) || [],
     [deliveryState?.deliveryItems],
   );
+  // Show one copy target per purchase while waiting for the actual slots.
+  // These rows have no delivery id, draft, status or send action.
+  const gameCards = deliveryState
+    ? mappedItems
+    : Array.from(orderItemById.values(), (item) => ({
+        id: null,
+        orderItemId: item.id,
+        productTitle: item.productTitle,
+        slotNumber: null,
+        status: null,
+      }));
   const unmappedItems = useMemo(
     () => deliveryState?.deliveryItems.filter((item) => item.status === "needs_mapping") || [],
     [deliveryState?.deliveryItems],
@@ -580,7 +664,7 @@ export function AccountToolsModal({
 
   const handleQuickPaste = useCallback(async () => {
     const rawText = quickPaste.trim();
-    if (!rawText || isQuickPasting || pasteInFlight.current) return;
+    if (!deliveryState || !rawText || isQuickPasting || pasteInFlight.current) return;
     pasteInFlight.current = true;
     setIsQuickPasting(true);
     try {
@@ -607,7 +691,7 @@ export function AccountToolsModal({
       pasteInFlight.current = false;
       setIsQuickPasting(false);
     }
-  }, [applyState, isQuickPasting, onStateChanged, postAction, quickPaste, saveOneDraft]);
+  }, [applyState, deliveryState, isQuickPasting, onStateChanged, postAction, quickPaste, saveOneDraft]);
 
   const mapItem = async (sourceDeliveryItemId: string, targetDeliveryItemId: string) => {
     setBusyId(sourceDeliveryItemId);
@@ -728,13 +812,7 @@ export function AccountToolsModal({
     }
   };
 
-  /*
-    The credentials copy, which is the loud one on purpose — it has a button, a
-    tick and a toast, because an admin handing over an account needs to know it
-    landed. It goes through the same helper as the silent one only for the
-    fallback: `navigator.clipboard` is refused inside a modal on mobile Safari,
-    and this used to throw there and report success by showing the toast anyway.
-  */
+  // Credentials and game titles share the mobile clipboard fallback.
   const copyValue = async (value: string, key: string) => {
     if (!value) return;
     const ok = await copySilently(value);
@@ -774,7 +852,7 @@ export function AccountToolsModal({
         role="dialog"
         aria-modal="true"
         aria-label="أداة تسليم الطلب"
-        className={`flex max-h-[min(94dvh,100%)] w-full max-w-3xl flex-col overscroll-contain rounded-t-2xl border border-border bg-card shadow-2xl sm:max-h-[min(90vh,100%)] sm:rounded-2xl ${compact ? "overflow-y-auto" : "overflow-clip"}`}
+        className={`flex h-[min(94dvh,100%)] w-full max-w-3xl flex-col overscroll-contain rounded-t-2xl border border-border bg-card shadow-2xl sm:h-[min(90vh,100%,850px)] sm:rounded-2xl ${compact ? "overflow-y-auto" : "overflow-clip"}`}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-border bg-muted/20 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -789,7 +867,7 @@ export function AccountToolsModal({
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground">
-                المصدر: order → order_items → product_id → product.title
+                اضغط على اسم اللعبة لنسخ اسمها بالصينية
               </p>
             </div>
           </div>
@@ -807,11 +885,7 @@ export function AccountToolsModal({
           ref={contentRef}
           className={`space-y-5 p-4 sm:p-6 ${compact ? "flex-none" : "min-h-0 flex-1 overflow-y-auto overscroll-contain"}`}
         >
-          {isLoading ? (
-            <div className="flex min-h-48 items-center justify-center gap-2 text-xs font-bold text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> تحميل المسودات من D1...
-            </div>
-          ) : error ? (
+          {error && (
             <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-700 dark:text-red-300">
               <div className="flex items-center gap-2 font-bold">
                 <AlertCircle className="h-4 w-4" />
@@ -819,22 +893,29 @@ export function AccountToolsModal({
               </div>
               <button
                 type="button"
-                onClick={() => void loadState()}
+                onClick={() => void loadState(Boolean(deliveryState))}
                 className="mt-3 inline-flex items-center gap-1 rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-bold cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" /> إعادة المحاولة
               </button>
             </div>
-          ) : deliveryState ? (
+          )}
+          {order ? (
             <>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-800 dark:text-amber-300">
-                  تم تجهيز {deliveryState.progress.prepared} من {deliveryState.progress.total}
+              {deliveryState ? (
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-800 dark:text-amber-300">
+                    تم تجهيز {deliveryState.progress.prepared} من {deliveryState.progress.total}
+                  </div>
+                  <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                    تم تسليم {deliveryState.progress.delivered} من {deliveryState.progress.total}
+                  </div>
                 </div>
-                <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                  تم تسليم {deliveryState.progress.delivered} من {deliveryState.progress.total}
+              ) : !error ? (
+                <div role="status" className="flex h-9 items-center gap-2 text-xs text-muted-foreground">
+                  <Loader2 className="h-4 w-4 animate-spin" /> جارٍ تحديث المسودات…
                 </div>
-              </div>
+              ) : null}
 
               <div className="space-y-2 rounded-2xl border border-amber-500/25 bg-amber-500/5 p-3.5">
                 <div className="flex items-center justify-between gap-2">
@@ -844,7 +925,7 @@ export function AccountToolsModal({
                   <button
                     type="button"
                     onClick={() => void handleQuickPaste()}
-                    disabled={!quickPaste.trim() || isQuickPasting}
+                    disabled={!deliveryState || !quickPaste.trim() || isQuickPasting}
                     className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1 text-[11px] font-bold disabled:opacity-50 cursor-pointer"
                   >
                     {isQuickPasting ? (
@@ -939,15 +1020,15 @@ export function AccountToolsModal({
                   <span className="flex items-center gap-1.5">
                     <Gamepad2 className="h-4 w-4 text-primary" /> الألعاب وعناصر التسليم
                   </span>
-                  <span>{mappedItems.length} خانة مستقلة</span>
+                  {deliveryState && <span>{mappedItems.length} خانة مستقلة</span>}
                 </div>
                 <div className="flex gap-2 overflow-x-auto pb-1">
-                  {mappedItems.map((item) => (
+                  {gameCards.map((item) => (
                     <button
                       type="button"
-                      key={item.id}
-                      onClick={() => setSelectedId(item.id)}
-                      className={`flex min-w-[185px] items-start gap-2 rounded-xl border px-3 py-2 text-right transition-colors cursor-pointer ${
+                      key={`${item.orderItemId}:${item.slotNumber || 1}`}
+                      onClick={() => item.id && setSelectedId(item.id)}
+                      className={`flex min-w-[185px] max-w-full items-start gap-2 rounded-xl border px-3 py-2 text-right transition-colors cursor-pointer ${
                         selectedId === item.id
                           ? "border-primary bg-primary/10"
                           : "border-border bg-card hover:bg-muted/50"
@@ -968,13 +1049,15 @@ export function AccountToolsModal({
                         <SupplierNameCopy
                           supplierName={supplierNameFor(item.orderItemId)}
                           onMissing={() => reportMissingSupplierName(item.orderItemId)}
-                          className="block truncate text-[11px] font-bold text-foreground"
+                          className="flex items-center gap-1 text-[11px] font-bold text-foreground"
                         >
-                          {item.productTitle}
+                          <span dir="auto" className="truncate">{item.productTitle}</span>
                         </SupplierNameCopy>
-                        <span className="mt-0.5 block text-[10px] text-muted-foreground">
-                          #{item.slotNumber || 1} • {STATUS_LABEL[item.status]}
-                        </span>
+                        {item.status && (
+                          <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                            #{item.slotNumber || 1} • {STATUS_LABEL[item.status]}
+                          </span>
+                        )}
                         {/*
                         What was actually sold. The title alone is not enough
                         to prepare an account: an offline account and an online
@@ -997,9 +1080,9 @@ export function AccountToolsModal({
               {selected && selected.orderItemId && selectedDraft && (
                 <div className="space-y-4 rounded-2xl border border-border bg-muted/10 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
+                    <div className="min-w-0 max-w-full">
                       <span className="text-[10px] font-bold text-muted-foreground">
-                        اسم اللعبة من D1
+                        اسم اللعبة
                       </span>
                       <div className="mt-1 flex items-center gap-2 text-sm font-black text-foreground">
                         {/*
@@ -1014,17 +1097,15 @@ export function AccountToolsModal({
                           size="md"
                         />
                         <Gamepad2 className="h-4 w-4 shrink-0 text-primary" />
-                        {/*
-                          Same silent copy as the chip. Identical styling to
-                          before — no icon, no tooltip, no colour change: the
-                          only thing that happens is the clipboard.
-                        */}
                         <SupplierNameCopy
+                          key={selected.id}
                           supplierName={supplierNameFor(selected.orderItemId)}
                           onMissing={() => reportMissingSupplierName(selected.orderItemId)}
-                          className="min-w-0 truncate"
+                          className="flex min-w-0 cursor-pointer items-center gap-1"
                         >
-                          {selected.productTitle}
+                          <span dir="auto" className="min-w-0 text-start [overflow-wrap:anywhere]">
+                            {selected.productTitle}
+                          </span>
                         </SupplierNameCopy>
                       </div>
                       {/*
@@ -1218,7 +1299,9 @@ export function AccountToolsModal({
                 </div>
               )}
             </>
-          ) : null}
+          ) : (
+            <p role="status" className="text-sm text-muted-foreground">بانتظار بيانات الطلب…</p>
+          )}
         </div>
 
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border bg-muted/20 p-4">
@@ -1235,7 +1318,7 @@ export function AccountToolsModal({
               exactly the state an admin who delivered by hand lands in, and
               without this the order has no way out of the tool.
             */}
-            {order && onCompleteOrderManually && !canCompleteOrder ? (
+            {deliveryState && order && onCompleteOrderManually && !canCompleteOrder ? (
               <button
                 type="button"
                 onClick={() =>

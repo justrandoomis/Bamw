@@ -37,11 +37,8 @@ describe("the game name in the prep tool", () => {
 
   it("has no copy of the clipboard logic of its own", () => {
     /*
-      Both copies in this tool go through `copySilently` — the silent one on the
-      game name and the loud one on the credentials, which keeps its button and
-      its toast but borrows the fallback. `navigator.clipboard` is refused
-      inside a modal on mobile Safari, and the credentials copy used to throw
-      there and then show the success toast anyway.
+      Game names and credentials both use the same clipboard fallback.
+      Each control confirms success only after the write succeeds.
     */
     expect(code).not.toContain("navigator.clipboard");
     expect(code).not.toContain("execCommand");

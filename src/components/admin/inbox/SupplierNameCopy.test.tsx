@@ -11,7 +11,7 @@
  * altogether, because the chip a thousand lines above it had one.
  */
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SupplierNameCopy, copySilently } from "./SupplierNameCopy";
@@ -38,6 +38,8 @@ function Card({
 }
 
 let written: string[] = [];
+const originalCopy = Object.getOwnPropertyDescriptor(document, "execCommand");
+const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
 
 beforeEach(() => {
   written = [];
@@ -53,7 +55,12 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.restoreAllMocks();
+  if (originalCopy) Object.defineProperty(document, "execCommand", originalCopy);
+  else Reflect.deleteProperty(document, "execCommand");
+  if (originalClipboard) Object.defineProperty(navigator, "clipboard", originalClipboard);
+  else Reflect.deleteProperty(navigator, "clipboard");
 });
 
 describe("clicking the game name", () => {
@@ -61,7 +68,8 @@ describe("clicking the game name", () => {
     render(<Card supplierName={ZELDA_ZH} onSelect={() => {}} />);
 
     fireEvent.click(screen.getByText("The Legend of Zelda: Tears of the Kingdom"));
-    await vi.waitFor(() => expect(written).toEqual([ZELDA_ZH]));
+    expect(written).toEqual([ZELDA_ZH]);
+    expect(await screen.findByText("✓ تم النسخ")).toBeTruthy();
   });
 
   it("copies the name for this edition, not the one beside it", async () => {
@@ -80,14 +88,17 @@ describe("clicking the game name", () => {
 
     const [, second] = screen.getAllByText("The Legend of Zelda: Tears of the Kingdom");
     fireEvent.click(second!);
-    await vi.waitFor(() => expect(written).toEqual([switch2]));
+    expect(written).toEqual([switch2]);
+    expect(await screen.findByText("✓ تم النسخ")).toBeTruthy();
+    expect(screen.getAllByRole("status")[0]?.textContent).toBe("");
   });
 
-  it("does not select or open the card", () => {
+  it("does not select or open the card", async () => {
     const onSelect = vi.fn();
     render(<Card supplierName={ZELDA_ZH} onSelect={onSelect} />);
 
     fireEvent.click(screen.getByText("The Legend of Zelda: Tears of the Kingdom"));
+    await screen.findByText("✓ تم النسخ");
     expect(onSelect).not.toHaveBeenCalled();
   });
 
@@ -120,12 +131,7 @@ describe("what the admin sees", () => {
     expect(container.innerHTML).not.toContain(ZELDA_ZH);
   });
 
-  it("carries no tooltip and no styling of its own", () => {
-    /*
-      The name has to look exactly as it did before the copy existed — no
-      title attribute, no cursor change, nothing that hints at a hidden action.
-      The class it is given is the caller's, unchanged.
-    */
+  it("keeps the caller's layout and prevents touch selection on the name", () => {
     render(
       <SupplierNameCopy supplierName={ZELDA_ZH} className="block truncate">
         Splatoon 3
@@ -134,28 +140,111 @@ describe("what the admin sees", () => {
 
     const name = screen.getByText("Splatoon 3");
     expect(name.getAttribute("title")).toBeNull();
-    expect(name.className).toBe("block truncate");
+    expect(name.classList.contains("truncate")).toBe(true);
+    expect(name.classList.contains("touch-manipulation")).toBe(true);
+    expect(name.classList.contains("select-none")).toBe(true);
     expect(name.getAttribute("style")).toBeNull();
     expect(name.getAttribute("role")).toBeNull();
   });
 
-  it("says nothing when the name is missing, and copies nothing", async () => {
+  it("reports a missing name without replacing the clipboard with English", () => {
     const onMissing = vi.fn();
     render(
-      <SupplierNameCopy supplierName="" onMissing={onMissing}>
+      <SupplierNameCopy supplierName="  " onMissing={onMissing}>
         Rotwood
       </SupplierNameCopy>,
     );
 
     fireEvent.click(screen.getByText("Rotwood"));
     expect(onMissing).toHaveBeenCalledTimes(1);
-    /* The English title is never the fallback — an order placed against it is
-       an order placed for the wrong game. */
-    await vi.waitFor(() => expect(written).toEqual([]));
+    expect(written).toEqual([]);
+    expect(screen.getByRole("status").textContent).toContain("الاسم الصيني غير متوفر");
+  });
+
+  it("starts on tap, ignores repeated taps while pending and confirms only a successful write", async () => {
+    let finish!: () => void;
+    vi.mocked(navigator.clipboard.writeText).mockImplementationOnce(
+      () => new Promise<void>((resolve) => (finish = resolve)),
+    );
+    const { container } = render(
+      <SupplierNameCopy supplierName={` ${ZELDA_ZH} `}>Zelda</SupplierNameCopy>,
+    );
+    fireEvent.click(screen.getByText("Zelda"));
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(ZELDA_ZH);
+    expect(screen.getByRole("status").textContent).toContain("جارٍ النسخ");
+    fireEvent.click(screen.getByText("Zelda"));
+    expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(1);
+    await act(async () => finish());
+    expect(screen.getByRole("status").textContent).toContain("✓ تم النسخ");
+    expect(container.innerHTML).not.toContain(ZELDA_ZH);
+  });
+
+  it("shows failure and clears the temporary field when neither clipboard method works", async () => {
+    vi.mocked(navigator.clipboard.writeText).mockRejectedValueOnce(new Error("NotAllowedError"));
+    document.execCommand = () => {
+      throw new Error("Blocked");
+    };
+    render(<SupplierNameCopy supplierName={ZELDA_ZH}>Zelda</SupplierNameCopy>);
+    fireEvent.click(screen.getByText("Zelda"));
+    await screen.findByText("تعذّر النسخ");
+    expect(screen.queryByText("✓ تم النسخ")).toBeNull();
+    expect(document.querySelector("textarea")).toBeNull();
+  });
+
+  it("restarts feedback after a new copy and cancels its timer when removed", async () => {
+    vi.useFakeTimers();
+    const { unmount } = render(<SupplierNameCopy supplierName={ZELDA_ZH}>Zelda</SupplierNameCopy>);
+    const copy = async () => {
+      await act(async () => {
+        fireEvent.click(screen.getByText("Zelda"));
+      });
+    };
+    await copy();
+    act(() => {
+      vi.advanceTimersByTime(1200);
+    });
+    await copy();
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByRole("status").textContent).toContain("✓ تم النسخ");
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByRole("status").textContent).toBe("");
+    await copy();
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("does not confirm a late result on another game", async () => {
+    let finish!: () => void;
+    vi.mocked(navigator.clipboard.writeText).mockImplementationOnce(
+      () => new Promise<void>((resolve) => (finish = resolve)),
+    );
+    const { rerender } = render(<SupplierNameCopy supplierName={ZELDA_ZH}>Zelda</SupplierNameCopy>);
+    fireEvent.click(screen.getByText("Zelda"));
+    rerender(<SupplierNameCopy supplierName="星之卡比">Kirby</SupplierNameCopy>);
+    await act(async () => finish());
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 });
 
 describe("copySilently", () => {
+  it("never retries an older denied write over a newer successful copy", async () => {
+    let deny!: (reason: Error) => void;
+    vi.mocked(navigator.clipboard.writeText).mockImplementationOnce(
+      () => new Promise<void>((_, reject) => (deny = reject)),
+    );
+    document.execCommand = vi.fn(() => true);
+    const old = copySilently(ZELDA_ZH);
+    await expect(copySilently("星之卡比")).resolves.toBe(true);
+    deny(new Error("NotAllowedError"));
+    await expect(old).resolves.toBe(false);
+    expect(document.execCommand).not.toHaveBeenCalled();
+    expect(written).toEqual(["星之卡比"]);
+  });
+
   it("uses the clipboard API when the browser allows it", async () => {
     await expect(copySilently(ZELDA_ZH)).resolves.toBe(true);
     expect(written).toEqual([ZELDA_ZH]);

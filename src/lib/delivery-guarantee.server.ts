@@ -59,14 +59,13 @@ let ready: Promise<void> | undefined;
 async function ensureGuaranteeSchema(): Promise<void> {
   if (!ready) {
     ready = (async () => {
-      await d1Run(TABLE);
-      await d1Run(UNSETTLED_INDEX);
-      await d1Run(
+      const statements = [
+        TABLE,
+        UNSETTLED_INDEX,
         "CREATE TABLE IF NOT EXISTS order_preparation_starts (order_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, staff_id TEXT NOT NULL)",
-      );
-      await d1Run(
         "INSERT OR IGNORE INTO store_kv(key,value,updated_at) SELECT 'preparation_clock_from',stamp,stamp FROM (SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now') AS stamp);",
-      );
+      ];
+      await d1Batch(statements.map((sql) => ({ sql, params: [] })));
     })().catch((error) => {
       ready = undefined;
       throw error;
