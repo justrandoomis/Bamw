@@ -275,6 +275,12 @@ async function validateLine(
     ? types.find((type: any) => String(type?.id) === String(line.typeId))
     : undefined;
 
+  // A removed denomination in a saved cart must never become the cheapest
+  // code or silently disappear from an otherwise valid multi-line order.
+  if (product.schemaId === "gift_card" && line.typeId && !selectedType) {
+    throw new Error("card_value_unavailable");
+  }
+
   /*
     The cost is snapshotted alongside the price, and resolved the same way: a
     variant that carries its own cost is what this line actually cost us, not

@@ -8,7 +8,7 @@ import {
 } from "@/lib/adminProductsLoad";
 import { productSortQuery, readProductSort } from "@/lib/productSort.browser";
 import { useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useAdminInboxLists } from "./admin/inbox/useAdminInboxLists";
 import { toast } from "sonner";
 import { AccountBundle } from "@/lib/types";
 import { AdminShell } from "./admin/shell/AdminShell";
@@ -184,50 +184,10 @@ export default function AdminDashboard() {
   const [discTrades, setDiscTrades] = useState<any[]>([]);
   const [problemSolutions, setProblemSolutions] = useState<ProblemSolution[]>([]);
 
-  // Real database queries for orders and messages to ensure accurate statistics
-  const { data: dbOrdersData } = useQuery({
-    queryKey: ["admin_db_orders"],
-    queryFn: async () => {
-      const res = await fetch("/api/orders?all=true", { credentials: "include" });
-      if (!res.ok) return { orders: [] };
-      return (await res.json()) as { orders?: any[] };
-    },
-    staleTime: 10_000,
-    refetchInterval: 15_000,
-  });
-
-  const { data: dbThreadsData } = useQuery({
-    queryKey: ["admin_db_threads"],
-    queryFn: async () => {
-      const res = await fetch("/api/chat?surface=admin", { credentials: "include" });
-      if (!res.ok) return { threads: [] };
-      return (await res.json()) as { threads?: any[] };
-    },
-    staleTime: 10_000,
-    refetchInterval: 15_000,
-  });
-
-  const effectiveOrders = React.useMemo(() => {
-    if (
-      dbOrdersData?.orders &&
-      Array.isArray(dbOrdersData.orders) &&
-      dbOrdersData.orders.length > 0
-    ) {
-      return dbOrdersData.orders;
-    }
-    return orders;
-  }, [dbOrdersData?.orders, orders]);
-
-  const effectiveMessages = React.useMemo(() => {
-    if (
-      dbThreadsData?.threads &&
-      Array.isArray(dbThreadsData.threads) &&
-      dbThreadsData.threads.length > 0
-    ) {
-      return dbThreadsData.threads;
-    }
-    return messages;
-  }, [dbThreadsData?.threads, messages]);
+  const inbox = useAdminInboxLists(activeSidebar === "messages" ? "observe" : "dashboard");
+  // An empty response is authoritative too. Never resurrect an older badge.
+  const effectiveOrders: any[] = inbox.orders ?? orders;
+  const effectiveMessages: any[] = inbox.threads ?? messages;
 
   // true only after a SUCCESSFUL read; a failed read must never trigger writes
   const canWrite = React.useRef(false);

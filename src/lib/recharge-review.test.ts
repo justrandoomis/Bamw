@@ -144,6 +144,16 @@ describe("approveRechargeRequest", () => {
     expect(credits[0]!.sql).toMatch(/wallet_balance\s*=\s*wallet_balance\s*\+\s*\?/);
   });
 
+  it("leaves the request pending if the displayed IQD credit no longer matches", async () => {
+    const stub = stubD1();
+    mockSchemaBootstrap();
+    publishEnv({ DB: stub.db, bananto: stub.db });
+    const { approveRechargeRequest } = await import("./db.server");
+    const result = await approveRechargeRequest("rrq_1", { ...reviewer, expectedIqd: 24999 });
+    expect(result).toMatchObject({ ok: false, reason: "rate_changed" });
+    expect(stub.all(/UPDATE recharge_requests|UPDATE users SET wallet_balance/)).toHaveLength(0);
+  });
+
   it("refuses a request another reviewer already claimed, and credits nothing", async () => {
     const stub = stubD1({ claimChanges: 0 });
     mockSchemaBootstrap();

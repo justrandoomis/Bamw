@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 import { usePageSettled } from "@/hooks/usePageSettled";
 import { cdnImage } from "@/lib/img";
@@ -91,7 +92,7 @@ export function CategoryBannerSlideshow({
     and the swap costs nothing.
   */
   useEffect(() => {
-    if (banners.length <= 1 || !settled) return;
+    if (banners.length <= 1 || !settled || reduceMotion) return;
     const next = banners[(index + 1) % banners.length];
     if (!next) return;
     const img = new Image();
@@ -100,7 +101,7 @@ export function CategoryBannerSlideshow({
     img.sizes = BANNER_SIZES;
     img.srcset = bannerSrcSet(next);
     img.src = cdnImage(next, { width: 800 });
-  }, [banners, index, settled]);
+  }, [banners, index, settled, reduceMotion]);
 
   useEffect(() => {
     if (banners.length <= 1 || !settled) return;

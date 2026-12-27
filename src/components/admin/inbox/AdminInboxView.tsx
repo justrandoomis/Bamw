@@ -2,14 +2,16 @@ import React, {
   useState,
   useEffect,
   useRef,
-  useTransition,
+  useLayoutEffect,
   useMemo,
   useDeferredValue,
   useCallback,
 } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useChatRealtime } from "@/hooks/useChatRealtime";
-import { Thread, ChatMessage, ThreadMode, Order } from "@/lib/types";
+import { useAuth } from "@/hooks/useAuth";
+import { Thread, ChatMessage, ThreadMode } from "@/lib/types";
+import { useAdminInboxLists } from "./useAdminInboxLists";
 
 interface ThreadMessagesPage {
   messages: ChatMessage[];
@@ -18,7 +20,6 @@ interface ThreadMessagesPage {
 }
 import { api } from "@/lib/api";
 import {
-  getAdminThreads,
   getThreadMessages,
   setThreadMode,
   setThreadStatus,
@@ -54,6 +55,18 @@ import { OPEN_CHAT_SEARCH_EVENT, takeChatSearchRequest } from "./chatSearchModel
 
 const FILTER_KEY = "bn-admin-inbox-filter";
 
+async function readInboxPage(threadId: string, signal: AbortSignal) {
+  const res = (await getThreadMessages({
+    data: { threadId, limit: 20 },
+    signal,
+  })) as ThreadMessagesPage;
+  return {
+    messages: res.messages.map((message) => normalizeMessage(message, threadId)),
+    hasMore: res.hasMore,
+    nextCursor: res.nextCursor,
+  };
+}
+
 interface AdminInboxViewProps {
   initialThreadId?: string | null;
   onNavigateToOrder?: (orderId: string) => void;
@@ -61,6 +74,8 @@ interface AdminInboxViewProps {
 
 export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: AdminInboxViewProps) {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const viewerId = user?.isAdmin ? user.id : null;
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(initialThreadId);
   const [activeFilter, setActiveFilterState] = useState<InboxFilter>(DEFAULT_FILTER);
   /*
@@ -105,7 +120,6 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
   const [searchTerm, setSearchTerm] = useState("");
   const activeFilterRef = useRef(activeFilter);
   activeFilterRef.current = activeFilter;
-  const [, startTransition] = useTransition();
 
   // State to hold active messages for selected thread
   const [liveMessages, setLiveMessages] = useState<ChatMessage[]>([]);
@@ -160,36 +174,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     }
   }, [initialThreadId]);
 
-  // 1. Fetch all admin threads with 8s polling interval
-  const { data: threads = [], isLoading: isThreadsLoading } = useQuery({
-    queryKey: ["admin-threads"],
-    queryFn: async () => {
-      try {
-        const res = await getAdminThreads();
-        return (res || []) as Thread[];
-      } catch (err) {
-        console.error("Error fetching admin threads:", err);
-        return [] as Thread[];
-      }
-    },
-    refetchInterval: 8000,
-  });
-
-  // 2. Fetch admin orders to cross-reference customer history & linked orders
-  const { data: orders = [] } = useQuery({
-    queryKey: ["admin-orders"],
-    queryFn: async () => {
-      try {
-        const res = await fetch("/api/orders?all=1", { credentials: "include" });
-        if (!res.ok) return [] as Order[];
-        const data = await res.json();
-        return (data.orders || []) as Order[];
-      } catch {
-        return [] as Order[];
-      }
-    },
-    refetchInterval: 15000,
-  });
+  const { threads = [], orders = [], isThreadsLoading } = useAdminInboxLists("inbox");
 
   const orderLookup = useMemo(() => buildOrderLookup(orders), [orders]);
   const deferredSearch = useDeferredValue(searchTerm);
@@ -229,9 +214,10 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
   // Reset message state, reset typing & presence, abort previous query
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Clear state on conversation change to prevent state bleed
     setLiveMessages([]);
+    setIsLoadingOlder(false);
     setHasMore(false);
     setNextCursor(null);
     setHasNewer(false);
@@ -250,12 +236,12 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       }
     };
     // A new search result in the same conversation reloads around the new message.
-  }, [selectedThreadId, focusKey, noteCustomerTyping]);
+  }, [selectedThreadId, focusKey, viewerId, noteCustomerTyping]);
 
   // 5. Fetch initial messages strictly by selectedThreadId
   const { data: initialMessagesData, isLoading: isMessagesLoading } = useQuery({
-    queryKey: ["thread-messages", selectedThreadId, focusKey],
-    queryFn: async () => {
+    queryKey: ["thread-messages", selectedThreadId, focusKey, viewerId],
+    queryFn: async ({ signal }) => {
       if (!selectedThreadId) return null;
       const opened = focusRef.current;
       if (opened) {
@@ -265,7 +251,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
           reads the messages around the one that was found.
         */
         try {
-          const params = new URLSearchParams({ threadId: selectedThreadId, surface: "admin" });
+          const params = new URLSearchParams({ threadId: selectedThreadId, surface: "admin", pageOnly: "1" });
           if (opened.messageId) {
             params.set("around", opened.messageId);
             params.set("limit", "50");
@@ -274,7 +260,9 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
           }
           const res = await api.fetch<ThreadMessagesPage & { thread?: Thread }>(
             `/api/chat?${params.toString()}`,
+            { signal },
           );
+          if (signal.aborted) return null;
           if (res?.thread) setFocusThread(res.thread);
           return {
             messages: (res?.messages || []).map((m) => normalizeMessage(m, selectedThreadId)),
@@ -288,36 +276,28 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
           return null;
         }
       }
-      try {
-        const res = (await getThreadMessages({
-          data: { threadId: selectedThreadId, limit: 20 },
-        })) as ThreadMessagesPage;
-
-        // Pass every message through centralized normalizer
-        const normalized = (res?.messages || []).map((m) => normalizeMessage(m, selectedThreadId));
-        return {
-          messages: normalized,
-          hasMore: Boolean(res?.hasMore),
-          nextCursor: res?.nextCursor || null,
-        };
-      } catch (err) {
-        console.error("Error fetching thread messages:", err);
-        return null;
-      }
+      return readInboxPage(selectedThreadId, signal);
     },
-    enabled: !!selectedThreadId,
-    staleTime: 0,
-    gcTime: 0,
+    enabled: Boolean(selectedThreadId && viewerId),
+    staleTime: 1_000,
+    gcTime: focusKey ? 0 : 60_000,
   });
 
-  // Populate liveMessages upon query resolution
-  useEffect(() => {
+  // Restore the matching page before paint and revalidate in the background.
+  // Incoming stream events or a pending send can race the page response.
+  useLayoutEffect(() => {
     if (initialMessagesData && selectedThreadId) {
-      startTransition(() => {
-        setLiveMessages(initialMessagesData.messages);
-        setHasMore(initialMessagesData.hasMore);
-        setNextCursor(initialMessagesData.nextCursor);
+      setLiveMessages((current) => {
+        const page = initialMessagesData.messages;
+        if (!current.length) return page;
+        const byId = new Set(page.map((message) => message.id));
+        const pendingIds = new Set(page.map((m) => m.body?.clientMessageId).filter(Boolean));
+        const preserved = current.filter((m) => !byId.has(m.id) && !pendingIds.has(m.id));
+        if (!preserved.length) return page;
+        return [...preserved, ...page].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
       });
+      setHasMore(initialMessagesData.hasMore);
+      setNextCursor(initialMessagesData.nextCursor);
     }
   }, [initialMessagesData, selectedThreadId]);
 
@@ -332,20 +312,26 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
 
     const prevScrollHeight = container ? container.scrollHeight : 0;
     const prevScrollTop = container ? container.scrollTop : 0;
+    const signal = abortControllerRef.current?.signal;
 
     try {
       const res = (await getThreadMessages({
         data: { threadId: selectedThreadId, before: nextCursor, limit: 15 },
+        signal,
       })) as ThreadMessagesPage;
+      if (signal?.aborted) return;
 
       const normalized = (res?.messages || []).map((m) => normalizeMessage(m, selectedThreadId));
 
-      setLiveMessages((prev) => [...normalized, ...prev]);
+      setLiveMessages((prev) => {
+        const seen = new Set(prev.map((m) => m.id));
+        return [...normalized.filter((m) => !seen.has(m.id)), ...prev];
+      });
       setHasMore(res.hasMore);
       setNextCursor(res.nextCursor);
 
       requestAnimationFrame(() => {
-        if (container) {
+        if (container && !signal?.aborted) {
           const newScrollHeight = container.scrollHeight;
           container.scrollTop = prevScrollTop + (newScrollHeight - prevScrollHeight);
         }
@@ -353,7 +339,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     } catch (err) {
       console.error("Failed to load older messages", err);
     } finally {
-      setIsLoadingOlder(false);
+      if (!signal?.aborted) setIsLoadingOlder(false);
     }
   };
 
@@ -456,6 +442,18 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     [],
   );
 
+  // A message and the thread update for that message are often delivered
+  // together. Refresh the inbox once per burst instead of restarting it.
+  const refreshTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const refreshInbox = () => {
+    if (refreshTimer.current) return;
+    refreshTimer.current = setTimeout(() => {
+      refreshTimer.current = undefined;
+      void queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
+    }, 300);
+  };
+  useEffect(() => () => clearTimeout(refreshTimer.current), []);
+
   // 6. Realtime subscription strictly scoped to selectedThreadId
   const { isConnected: isStreamConnected } = useChatRealtime({
     threadId: selectedThreadId,
@@ -479,11 +477,9 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
         }
         return [...prev, safeMsg];
       });
-      queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
+      refreshInbox();
     },
-    onThreadUpdated: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
-    },
+    onThreadUpdated: refreshInbox,
     onTypingUpdate: (typers) => {
       noteCustomerTyping(typers.some((t) => t.senderRole === "user"));
     },
@@ -537,23 +533,28 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
   useEffect(() => {
     if (!selectedThreadId) return;
     const presenceInterval = setInterval(() => {
-      void api.sendPresence(selectedThreadId, "admin");
+      if (document.visibilityState === "visible") void api.sendPresence(selectedThreadId, "admin");
     }, 45_000);
-    void api.sendPresence(selectedThreadId, "admin");
     return () => clearInterval(presenceInterval);
   }, [selectedThreadId]);
 
   // 7. Mark thread as read when selected
   const markReadMutation = useMutation({
     mutationFn: (threadId: string) => markThreadAsRead({ data: { threadId } }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
-    },
+    onSuccess: refreshInbox,
   });
 
   const openThread = useCallback(
     (threadId: string | null) => {
       // Picked from the list: the newest messages, not a search result's place.
+      if (threadId && viewerId && threadId !== selectedIdRef.current) {
+        void queryClient.prefetchQuery({
+          queryKey: ["thread-messages", threadId, null, viewerId],
+          queryFn: ({ signal }) => readInboxPage(threadId, signal),
+          gcTime: 60_000,
+          staleTime: 2_000,
+        });
+      }
       setFocus(null);
       setSelectedThreadId(threadId);
       if (threadId) {
@@ -562,7 +563,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
+    [viewerId, queryClient],
   );
   const handleSelectThread = openThread;
 

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * Counts a number up once the element scrolls into view.
@@ -9,11 +8,12 @@ const prefersReducedMotion = () =>
  */
 export function useCountUp(target: number, durationMs = 900) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const [value, setValue] = useState(() => (prefersReducedMotion() ? target : 0));
+  const reduced = useReducedMotion();
+  const [value, setValue] = useState(() => (reduced ? target : 0));
   const started = useRef(false);
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
+    if (reduced) {
       setValue(target);
       return;
     }
@@ -54,7 +54,7 @@ export function useCountUp(target: number, durationMs = 900) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [target, durationMs]);
+  }, [target, durationMs, reduced]);
 
   return { ref, value };
 }

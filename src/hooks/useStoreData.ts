@@ -133,6 +133,8 @@ async function fetchStoreData(): Promise<StoreData> {
       const canWait =
         typeof window !== "undefined" &&
         (window.location.pathname.startsWith("/product/") ||
+          // Messages, purchases and balances have their own critical requests.
+          /^\/(chat|orders|library|wallet)(?:\/|$)/.test(window.location.pathname) ||
           document.querySelector("[data-server-shelf]") !== null);
       const res = await fetch("/api/data?slim=1", {
         credentials: "include",

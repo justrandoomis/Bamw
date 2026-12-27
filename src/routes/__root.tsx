@@ -9,7 +9,8 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
-import { LazyMotion } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useLayoutMotionFeatures } from "../lib/motionLayout";
 
 import appCss from "../styles.css?url";
@@ -542,9 +543,10 @@ function RootInner() {
 */
 function MotionEngine({ children }: { children: ReactNode }) {
   const whole = useLayoutMotionFeatures();
+  const reduced = useReducedMotion();
   return (
     <LazyMotion features={whole ?? loadMotionFeatures} strict>
-      {children}
+      <MotionConfig reducedMotion={reduced ? "always" : "user"}>{children}</MotionConfig>
     </LazyMotion>
   );
 }

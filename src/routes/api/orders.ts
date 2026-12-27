@@ -149,6 +149,12 @@ export const Route = createFileRoute("/api/orders")({
             });
           }
 
+          // The inbox cross-references orders every 15 seconds. It displays
+          // neither guarantee clocks nor their actions. Keep that poll read-only.
+          if (user.isAdmin && url.searchParams.get("all") && url.searchParams.get("inbox") === "1") {
+            const orders = await listOrders();
+            return json({ orders: orders.map((row) => redactOrder(row, user)) });
+          }
           if (user.isAdmin && url.searchParams.get("all")) {
             void cleanupExpiredCancelledOrders().catch(() => {});
           }
@@ -256,6 +262,7 @@ export const Route = createFileRoute("/api/orders")({
             const code = error instanceof Error ? error.message : "order_failed";
             const safe = new Set([
               "cart_empty",
+              "card_value_unavailable",
               "insufficient_balance",
               "invalid_total",
               "coupon_invalid",

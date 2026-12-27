@@ -54,7 +54,13 @@ export function usdIqdRateSettings(rate: number): { usdExchangeRate: number; usd
 /** Convert a USD amount to whole IQD. Rounded down so a rate change can never overpay. */
 export function usdToIqd(amountUsd: number, rate: number): number {
   if (!Number.isFinite(amountUsd) || amountUsd <= 0) return 0;
-  return Math.floor(amountUsd * normalizeUsdIqdRate(rate));
+  const normalized = normalizeUsdIqdRate(rate);
+  // Decimal cents can land just below a whole dinar (4.52 × 1550 = 7006).
+  const cents = Math.round(amountUsd * 100);
+  if (cents / 100 === amountUsd && Number.isSafeInteger(cents * normalized)) {
+    return Math.floor((cents * normalized) / 100);
+  }
+  return Math.floor(amountUsd * normalized);
 }
 
 /**

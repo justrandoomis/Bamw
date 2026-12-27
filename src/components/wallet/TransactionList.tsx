@@ -16,6 +16,7 @@ import { tr } from "@/i18n";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useCurrency } from "@/context/CurrencyContext";
 import { methodInfo } from "@/components/wallet/methods";
+import { requestedAmount } from "@/lib/wallet-money";
 import { cn } from "@/lib/utils";
 
 export interface Transaction {
@@ -129,13 +130,12 @@ export function TransactionList({
       })
       .map((req) => {
         const info = methodInfo(req.method);
-        const dollars = info?.dollars ?? false;
         return {
           id: req.id,
           at: toMillis(req.createdAt),
           title: req.status === "pending" ? tr("طلب شحن قيد المراجعة") : tr("طلب شحن مرفوض"),
           method: info?.label ? tr(info.label) : req.method,
-          amount: `+${dollars ? `$${Number(req.amount).toFixed(2)}` : formatIQDPrice(Number(req.amount))}`,
+          amount: `+${requestedAmount(req)}`,
           incoming: true,
           status: req.status === "pending" ? "pending" : "rejected",
           icon: req.status === "pending" ? Clock : XCircle,
@@ -162,7 +162,7 @@ export function TransactionList({
                 title:
                   tx.description ||
                   (tx.kind === "refund" ? tr("استرجاع") : incoming ? tr("إيداع رصيد") : tr("شراء")),
-                amount: `${incoming ? "+" : "−"}${formatIQDPrice(Math.abs(tx.amount))}`,
+                amount: `${incoming ? "+" : "−"}${formatIQDPrice(Math.abs(tx.amount), "IQD")}`,
                 incoming,
                 icon: tx.kind === "refund" ? RotateCcw : incoming ? ArrowDownToLine : ShoppingBag,
                 orderId: tx.orderId,

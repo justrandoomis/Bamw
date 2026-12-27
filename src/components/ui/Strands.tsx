@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * Lightweight animated waveform "strands" used while recording a voice note.
@@ -26,19 +27,24 @@ export default function Strands({
   opacity?: number;
 }) {
   const [t, setT] = useState(0);
+  const reduced = useReducedMotion();
   const raf = useRef<number>(0);
 
   useEffect(() => {
+    if (reduced) return;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = (now - last) / 1000;
-      last = now;
-      setT((prev) => prev + dt * (speed || 0.05));
+      // Redrawing hundreds of SVG points at 120 Hz stalls recording on phones.
+      if (now - last >= 1000 / 30) {
+        const dt = (now - last) / 1000;
+        last = now;
+        setT((prev) => prev + dt * (speed || 0.05));
+      }
       raf.current = requestAnimationFrame(loop);
     };
     raf.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf.current);
-  }, [speed]);
+  }, [speed, reduced]);
 
   const width = 300;
   const height = 80;

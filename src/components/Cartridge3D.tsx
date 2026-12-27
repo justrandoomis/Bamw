@@ -2,7 +2,7 @@ import { m } from "motion/react";
 import { useState } from "react";
 import { cdnImage } from "@/lib/img";
 
-import { useSettingsStore } from "../store/useSettingsStore";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * Interactive pseudo-3D Nintendo Switch cartridge. Drag / hover tilts the
@@ -17,11 +17,12 @@ export default function Cartridge3D({
   title: string;
   isSwitch2?: boolean | undefined;
 }) {
-  const liteMotion = useSettingsStore((s) => s.liteMotion);
+  const liteMotion = useReducedMotion();
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isLoaded, setIsLoaded] = useState(false);
 
   const handleMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (liteMotion) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;

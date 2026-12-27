@@ -10,6 +10,8 @@ import { randomId } from "./crypto.server";
 import { d1Run } from "./d1.server";
 import { env } from "./env.server";
 import { isAdminCallback, isAdminPrivateMessage } from "./telegram-admin.server";
+import { requestedAmount } from "./wallet-money";
+import { buildRechargeReviewKeyboard } from "./telegram-wallet.server";
 import {
   answerCallbackQuery,
   callTelegram,
@@ -71,7 +73,10 @@ function requestSummary(request: Awaited<ReturnType<typeof getRechargeRequestWit
     `💳 <b>طلب تعبئة</b>\n` +
     `👤 ${escapeHtml(user?.name || request.userId)}` +
     (user?.phone ? ` — <code>${escapeHtml(user.phone)}</code>` : "") +
-    `\n💰 ${money(request.amount)}\n` +
+    `\n💰 ${requestedAmount(request)}\n` +
+    (request.expectedIqd != null && request.expectedIqd !== request.amount
+      ? `👛 يُضاف ${money(request.expectedIqd)}\n`
+      : "") +
     `🏦 ${escapeHtml(METHOD_LABEL[request.method] ?? request.method)}\n` +
     (user ? `👛 الرصيد الحالي: ${money(user.walletBalance)}\n` : "") +
     `<code>${escapeHtml(request.id)}</code>`
@@ -88,10 +93,28 @@ function requestSummary(request: Awaited<ReturnType<typeof getRechargeRequestWit
 async function handleRechargeDecision(callback: any): Promise<void> {
   const parts = String(callback.data ?? "").split(":");
   const action = parts[1];
-  const requestId = parts.slice(2).join(":");
+  const requestId = parts[2];
+  const expectedIqd = action === "ok" && parts[3] != null ? Number(parts[3]) : undefined;
   const chatId = callback.message?.chat?.id;
   const messageId = callback.message?.message_id;
 
+  // This callback runs after isAdminCallback. A Telegram alert is visible only
+  // to the operator who tapped. Never persist a redeemable code in a group.
+  if (requestId && action === "code") {
+    const request = await getRechargeRequestWithUser(requestId);
+    const code =
+      request?.status === "pending" && request.method === "eshop_card"
+        ? request.eshopCode
+        : undefined;
+    if (callback.id)
+      await answerCallbackQuery(callback.id, {
+        text: code
+          ? `Nintendo eShop\n${code.slice(0, 100)}`
+          : "الكود غير متاح أو سبق أن تمت معالجة الطلب",
+        show_alert: true,
+      });
+    return;
+  }
   if (!requestId || (action !== "ok" && action !== "no")) {
     if (callback.id) await answerCallbackQuery(callback.id, { text: "طلب غير صالح" });
     return;
@@ -100,8 +123,17 @@ async function handleRechargeDecision(callback: any): Promise<void> {
   const reviewer = reviewerFrom(callback.from);
   const result =
     action === "ok"
-      ? await approveRechargeRequest(requestId, reviewer)
+      ? await approveRechargeRequest(requestId, { ...reviewer, expectedIqd })
       : await rejectRechargeRequest(requestId, reviewer);
+
+  if (result.reason === "rate_changed") {
+    if (callback.id)
+      await answerCallbackQuery(callback.id, {
+        text: "تغيّر سعر الصرف. افتح المراجعة في التطبيق للتحقق من الرصيد قبل الموافقة.",
+        show_alert: true,
+      });
+    return;
+  }
 
   let notice: string;
   let outcome: string;
@@ -317,7 +349,7 @@ async function sendAdminMenu(chatId: number): Promise<void> {
     `🛠️ <b>لوحة المشرف</b>\n\n` +
       `💳 طلبات تعبئة معلقة: <b>${pending.length}</b>\n` +
       (pending.length > 0
-        ? `💰 بمجموع ${money(pending.reduce((sum, r) => sum + r.amount, 0))}\n`
+        ? `💰 بمجموع ${money(pending.reduce((sum, r) => sum + (r.expectedIqd ?? r.amount), 0))}\n`
         : "") +
       `\nالأوامر المتاحة:\n` +
       `<code>/pending</code> — طلبات التعبئة المعلقة\n` +
@@ -348,32 +380,14 @@ async function sendPendingRequests(chatId: number): Promise<void> {
     return;
   }
 
-  const origin = telegramPublicOrigin();
   for (const request of pending) {
     await sendTelegramMessage(chatId, requestSummary(request), {
       parse_mode: "HTML",
-      reply_markup: {
-        inline_keyboard: [
-          [
-            { text: "✅ موافقة فورية", callback_data: `rq:ok:${request.id}` },
-            { text: "❌ رفض", callback_data: `rq:no:${request.id}` },
-          ],
-          /*
-            A link, not a `web_app` button. The console answers wherever the
-            operator typed the command, and that is often the admin group,
-            where Telegram refuses a `web_app` button — and refuses the whole
-            message with it. `sendTelegramMessage` converts one bound for a
-            group anyway; writing it as a link here means the two paths do not
-            differ in what they intend to send.
-          */
-          [
-            {
-              text: "🔍 مراجعة في التطبيق",
-              url: `${origin}/telegram/wallet-review?request=${encodeURIComponent(request.id)}`,
-            },
-          ],
-        ],
-      },
+      reply_markup: buildRechargeReviewKeyboard(
+        request.id,
+        Boolean(request.eshopCode),
+        request.expectedIqd,
+      ),
     });
   }
 }

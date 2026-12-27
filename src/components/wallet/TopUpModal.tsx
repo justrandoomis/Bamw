@@ -18,6 +18,7 @@ import { uploadFileWithProgress } from "@/lib/api";
 import { prepareImageForUpload } from "@/lib/imageForUpload";
 import { cn } from "@/lib/utils";
 import { DEPOSIT_BONUS_PERCENT, resolveUsdIqdRate, usdToIqd } from "@/lib/exchange-rate";
+import { eshopCardCode } from "@/lib/wallet-money";
 import {
   availableMethods,
   methodInfo,
@@ -230,17 +231,20 @@ export function TopUpModal({
   };
 
   const amountValue = Number(amount);
+  const invalidCard = method === "eshop_card" && !!eshopCode.trim() && !eshopCardCode(eshopCode);
+  const invalidUsd = (method === "eshop_card" || method === "crypto") && amountValue >= 10_000;
   const canSubmitRecharge =
     !isPending &&
     !isUploading &&
     amountValue > 0 &&
+    !invalidCard && !invalidUsd &&
     (method === "eshop_card" ? Boolean(eshopCode.trim() || proofUrl) : Boolean(proofUrl));
 
   const handleRechargeSubmit = async () => {
     if (!canSubmitRecharge || !method) return;
     try {
       await Promise.resolve(
-        onRecharge({ amount: amountValue, method, proofUrl, eshopCode: eshopCode.trim() }),
+        onRecharge({ amount: amountValue, method, proofUrl, eshopCode: eshopCardCode(eshopCode) }),
       );
       // Reset form ONLY on success
       resetForm();
@@ -414,6 +418,7 @@ export function TopUpModal({
                       </button>
                     ))}
                   </div>
+                  {invalidUsd && <p role="alert" className="text-sm font-semibold text-destructive">{tr("أدخل المبلغ بالدولار، أقل من 10,000 دولار.")}</p>}
                   {method === "eshop_card" && nintendoBonusEnabled && amountValue > 0 && (
                     <div className="flex items-center gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-3">
                       <Sparkles className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -453,6 +458,8 @@ export function TopUpModal({
                   <Step n={2} title={tr("كود البطاقة")}>
                     <input
                       value={eshopCode}
+                      aria-invalid={invalidCard}
+                      maxLength={40}
                       onChange={(e) => setEshopCode(latinDigits(e.target.value).toUpperCase())}
                       onFocus={handleInputFocus}
                       placeholder="XXXX-XXXX-XXXX-XXXX"
@@ -462,6 +469,7 @@ export function TopUpModal({
                       spellCheck={false}
                       className="h-12 w-full rounded-2xl border border-input bg-background px-4 text-center font-mono text-base font-bold tracking-wider text-foreground outline-none transition-shadow placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-ring/40"
                     />
+                    {invalidCard && <p role="alert" className="text-sm font-semibold text-destructive">{tr("يتكون كود البطاقة من 16 حرفاً أو رقماً. يمكنك أيضاً إرفاق صورة البطاقة بدلاً منه.")}</p>}
                   </Step>
                 )}
 
@@ -600,6 +608,7 @@ function TransferStep({
   onToggleQr: () => void;
   onCopy: (text: string) => void;
 }) {
+  const [failedQr, setFailedQr] = useState("");
   const what =
     method.key === "zain_cash"
       ? tr("رقم زين كاش")
@@ -633,20 +642,28 @@ function TransferStep({
         <div className="space-y-2">
           <button
             type="button"
-            onClick={onToggleQr}
+            onClick={() => {
+              setFailedQr("");
+              onToggleQr();
+            }}
             className="flex cursor-pointer items-center gap-1.5 text-xs font-bold text-primary"
             aria-expanded={showQr}
           >
             <QrCode className="size-4" />
             {showQr ? tr("إخفاء رمز QR") : tr("عرض رمز QR")}
           </button>
-          {showQr && (
+          {showQr && (failedQr === target.qr ? (
+            <p role="alert" className="text-sm text-muted-foreground">
+              {tr("تعذّر عرض الباركود. يمكنك نسخ الرقم أعلاه أو إعادة المحاولة.")}
+            </p>
+          ) : (
             <img
               src={target.qr}
+              onError={() => setFailedQr(target.qr)}
               alt={`${tr("رمز QR")} — ${tr(method.label)}`}
-              className="mx-auto size-48 rounded-2xl border border-border bg-white object-contain p-2"
+              className="mx-auto aspect-square w-64 max-w-full rounded-2xl border border-border bg-white object-contain p-3"
             />
-          )}
+          ))}
         </div>
       )}
     </Step>

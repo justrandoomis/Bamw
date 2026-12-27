@@ -5,7 +5,9 @@ import { toast } from "sonner";
 
 import type { RechargeRequestWithUser } from "@/lib/types";
 
-import { Button, formatMoney, KeyValue, Money } from "./kit";
+import { Button, formatMoney, KeyValue } from "./kit";
+import { EshopProof, RechargeAmount } from "@/components/wallet/RechargeDetails";
+import { requestedAmount } from "@/lib/wallet-money";
 import { methodLabel } from "./rechargeMethods";
 
 /**
@@ -54,7 +56,7 @@ function Centered({ children }: { children: ReactNode }) {
 }
 
 export default function AdminWalletReview({ id }: { id: string }) {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: ["tg_wallet_review", id],
     queryFn: () =>
       reviewApi<{ request: RechargeRequestWithUser }>({ action: "get", requestId: id }),
@@ -70,7 +72,7 @@ export default function AdminWalletReview({ id }: { id: string }) {
 
   const settle = (action: "approve" | "reject") => ({
     mutationFn: (requestId: string) =>
-      reviewApi<{ creditedAmount?: number }>({ action, requestId }),
+      reviewApi<{ creditedAmount?: number }>({ action, requestId, expectedIqd: req?.expectedIqd }),
     onSuccess: (result: { creditedAmount?: number }) => {
       toast.success(
         action === "approve"
@@ -81,12 +83,19 @@ export default function AdminWalletReview({ id }: { id: string }) {
       haptic();
     },
     onError: (error: Error) => {
+      const reason = String(error.message);
+      setAsking(null);
+      if (reason.includes("already_settled")) {
+        toast.error("سبق أن تمت معالجة هذا الطلب");
+        setFinished(true);
+        return;
+      }
       toast.error(
-        String(error.message).includes("already_settled")
-          ? "سبق أن تمت معالجة هذا الطلب"
+        reason.includes("rate_changed")
+          ? "تغيّر سعر الصرف، راجع المبلغ المحدّث قبل الموافقة"
           : "تعذر تنفيذ العملية",
       );
-      setFinished(true);
+      void refetch();
     },
   });
 
@@ -127,7 +136,7 @@ export default function AdminWalletReview({ id }: { id: string }) {
   }
 
   const name = req.user?.name || req.userName || req.userId;
-  const amount = Math.round(Number(req.amount));
+  const amount = req.expectedIqd != null ? formatMoney(req.expectedIqd) : requestedAmount(req);
 
   return (
     <div className="admin-flat mx-auto max-w-md space-y-4 p-4" dir="rtl">
@@ -137,11 +146,12 @@ export default function AdminWalletReview({ id }: { id: string }) {
           <h1 className="truncate text-[18px] font-bold">{name}</h1>
         </div>
         <div className="shrink-0 text-end">
-          <Money value={amount} className="text-[22px] font-extrabold" />
+          <RechargeAmount request={req} />
           <p className="text-[13px] text-muted-foreground">{methodLabel(req.method)}</p>
         </div>
       </header>
 
+      {req.eshopCode && <EshopProof key={req.id} code={req.eshopCode} />}
       {req.proofUrl ? (
         proofFailed ? (
           <a
@@ -173,19 +183,14 @@ export default function AdminWalletReview({ id }: { id: string }) {
             </span>
           </a>
         )
-      ) : (
+      ) : !req.eshopCode ? (
         <div className="flex h-20 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-muted text-[14px] font-semibold text-muted-foreground">
           <ImageOff className="h-5 w-5" aria-hidden="true" />
           بلا إثبات
         </div>
-      )}
+      ) : null}
 
-      <KeyValue
-        items={[
-          { label: "رقم الطلب", value: req.id, ltr: true },
-          ...(req.eshopCode ? [{ label: "الكود", value: req.eshopCode, ltr: true }] : []),
-        ]}
-      />
+      <KeyValue items={[{ label: "رقم الطلب", value: req.id, ltr: true }]} />
 
       {asking ? (
         <div
@@ -195,7 +200,7 @@ export default function AdminWalletReview({ id }: { id: string }) {
         >
           <p className="text-[15px] font-bold">
             {asking === "approve"
-              ? `إضافة ${formatMoney(amount)} إلى محفظة ${name}؟`
+              ? `إضافة ${amount} إلى محفظة ${name}؟`
               : `رفض طلب ${name}؟ لن يُضاف شيء إلى محفظته.`}
           </p>
           <div className="flex gap-2">
@@ -208,7 +213,9 @@ export default function AdminWalletReview({ id }: { id: string }) {
               loading={busy}
               icon={asking === "approve" ? Check : X}
               onClick={() =>
-                asking === "approve" ? approveRecharge.mutate(req.id) : rejectRecharge.mutate(req.id)
+                asking === "approve"
+                  ? approveRecharge.mutate(req.id)
+                  : rejectRecharge.mutate(req.id)
               }
             >
               {asking === "approve" ? "نعم، أضف الرصيد" : "نعم، ارفض"}
@@ -217,7 +224,12 @@ export default function AdminWalletReview({ id }: { id: string }) {
         </div>
       ) : (
         <div className="flex gap-2">
-          <Button variant="dangerQuiet" icon={X} disabled={busy} onClick={() => setAsking("reject")}>
+          <Button
+            variant="dangerQuiet"
+            icon={X}
+            disabled={busy}
+            onClick={() => setAsking("reject")}
+          >
             رفض
           </Button>
           <Button

@@ -10,6 +10,27 @@
  */
 
 export const LEGACY_TR: Record<string, string> = {
+  // Wallet, support transfers, delivery addresses and gift cards
+  "نرسل طلب التحويل إلى محادثة الدعم البشري. إرسال الطلب لا يخصم من رصيدك.": "Transfer talebini sohbet üzerinden bir destek görevlisine ileteceğiz. Talebi gönderdiğinde bakiyenden para düşülmez.",
+  "المبلغ": "Tutar",
+  "عملة المبلغ": "Para birimi",
+  "الدعم غير متاح حالياً. لم يُرسل طلب التحويل.": "Destek şu anda kullanılamıyor. Transfer talebin gönderilmedi.",
+  "تعذر إرسال طلب التحويل للدعم": "Transfer talebi destek ekibine gönderilemedi.",
+  "سجل الدخول لإرسال الطلب": "Talebini göndermek için giriş yap",
+  "اسم العنوان": "Adres adı",
+  "أدخل الاسم ورقم الهاتف والمدينة": "Adını, telefon numaranı ve şehrini gir.",
+  "عنواني": "Adresim",
+  "جارٍ الحفظ...": "Kaydediliyor…",
+  "تم حفظ العنوان": "Adres kaydedildi",
+  "تعذر حفظ العنوان، حاول مرة أخرى": "Adres kaydedilemedi. Tekrar dene.",
+  "أدخل المبلغ بالدولار، أقل من 10,000 دولار.": "ABD doları cinsinden 10.000 doların altında bir tutar gir.",
+  "يتكون كود البطاقة من 16 حرفاً أو رقماً. يمكنك أيضاً إرفاق صورة البطاقة بدلاً منه.": "Kart kodu 16 harf veya rakamdan oluşur. Kod yerine kartın fotoğrafını da ekleyebilirsin.",
+  "تعذّر عرض الباركود. يمكنك نسخ الرقم أعلاه أو إعادة المحاولة.": "QR kodu görüntülenemedi. Yukarıdaki numarayı kopyala veya tekrar dene.",
+  "سيُضاف": "Eklenecek tutar",
+  "كود Nintendo eShop": "Nintendo eShop kodu",
+  "اضغط مطولاً على الكود لنسخه يدوياً": "Elle kopyalamak için koda basılı tut.",
+  "فئة البطاقة لم تعد متاحة. احذفها من السلة واختر فئة جديدة.": "Bu kart tutarı artık mevcut değil. Sepetinden kaldırıp başka bir tutar seç.",
+  "نسخ الكود": "Kodu kopyala",
   // Home & storefront
   "جديد ومتصدر: منتجات": "Yeni ve popüler",
   "الخدمات الأكثر شعبية": "En çok tercih edilen hizmetler",

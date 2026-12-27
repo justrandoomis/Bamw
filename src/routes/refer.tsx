@@ -289,25 +289,25 @@ function ReferPage() {
           <StatCard
             icon={<Clock className="h-3.5 w-3.5" />}
             label={tr("مكافآت معلقة")}
-            value={formatIQDPrice(stats?.pendingIqd ?? 0)}
+            value={formatIQDPrice(stats?.pendingIqd ?? 0, "IQD")}
             tone="warn"
           />
           <StatCard
             icon={<Wallet className="h-3.5 w-3.5" />}
             label={tr("مكافآت معتمدة")}
-            value={formatIQDPrice(stats?.approvedIqd ?? 0)}
+            value={formatIQDPrice(stats?.approvedIqd ?? 0, "IQD")}
             tone="good"
           />
           <StatCard
             icon={<XCircle className="h-3.5 w-3.5" />}
             label={tr("مكافآت ملغاة")}
-            value={formatIQDPrice(stats?.reversedIqd ?? 0)}
+            value={formatIQDPrice(stats?.reversedIqd ?? 0, "IQD")}
             tone="bad"
           />
           <StatCard
             icon={<Gift className="h-3.5 w-3.5" />}
             label={tr("إجمالي الرصيد المكتسب")}
-            value={formatIQDPrice(stats?.totalEarnedIqd ?? 0)}
+            value={formatIQDPrice(stats?.totalEarnedIqd ?? 0, "IQD")}
             tone="good"
           />
         </section>
@@ -330,7 +330,7 @@ function ReferPage() {
             ) : null}
             <li>• {tr("صلاحية رابط الدعوة")} {terms?.linkTtlDays ?? 30} {tr("يوماً من فتحه.")}</li>
             {terms?.maxRewardIqd ? (
-              <li>• {tr("الحد الأقصى للمكافأة")} {formatIQDPrice(terms.maxRewardIqd)} {tr("لكل إحالة.")}</li>
+              <li>• {tr("الحد الأقصى للمكافأة")} {formatIQDPrice(terms.maxRewardIqd, "IQD")} {tr("لكل إحالة.")}</li>
             ) : null}
             <li>• {tr("تُضاف المكافأة كرصيد متجر بعد إكمال الطلب، وتُلغى إذا أُلغي الطلب أو استُرجع.")}</li>
             <li>

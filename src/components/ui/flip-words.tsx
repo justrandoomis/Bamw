@@ -2,6 +2,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** Rotating word swap. */
 export function FlipWords({
@@ -14,11 +15,13 @@ export function FlipWords({
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
+    if (reduced || words.length < 2) return;
     const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), duration);
     return () => clearInterval(timer);
-  }, [words.length, duration]);
+  }, [words.length, duration, reduced]);
 
   return (
     <span className="relative inline-flex px-1">

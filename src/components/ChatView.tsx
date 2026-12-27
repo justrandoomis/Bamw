@@ -5,7 +5,7 @@ import { prepareImageForUpload, prepareServableImage } from "@/lib/imageForUploa
 import { useVoiceRecorder } from "@/hooks/useVoiceRecorder";
 import { microphoneErrorText, voiceFile } from "@/lib/voiceNotes";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AnimatePresence, m, MotionConfig } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import {
   Clock,
   FileText,
@@ -61,6 +61,7 @@ import {
 } from "@/components/chat/chatMessages";
 import { CHAT_COPY, say } from "@/components/chat/chatCopy";
 import { useChatResync } from "@/hooks/useChatResync";
+import { firstMessagePage } from "@/components/chat/firstMessagePage";
 import { MessageList } from "@/components/chat/MessageList";
 import { bubbleKey } from "@/components/chat/threadLayout";
 import type { BubbleActions, BubbleCardContext, QueueMetrics } from "@/components/chat/MessageBubble";
@@ -241,7 +242,15 @@ export default function ChatView({
   /** The chips the guest assistant offered with its last reply (guests have no thread). */
   const [guestChips, setGuestChips] = useState<string[]>([]);
   const [selectedNav, setSelectedNav] = useState<string | null>(null);
-  const [threadId, setThreadId] = useState<string | undefined>(initialThreadId);
+  const threadForOrder = useCallback((id?: string) => {
+    if (!id || !user?.id) return undefined;
+    return queryClient.getQueryData<{ orders: Order[] }>(["orders"])?.orders?.find(
+      (order) => order.userId === user.id && (order.id === id || order.code === id),
+    )?.threadId;
+  }, [queryClient, user?.id]);
+  const [threadId, setThreadId] = useState<string | undefined>(
+    () => initialThreadId || threadForOrder(initialOrderId),
+  );
   /**
    * The order named in the URL, until the member goes somewhere else.
    *
@@ -252,9 +261,13 @@ export default function ChatView({
    * of the member's own clears it.
    */
   const [orderSeed, setOrderSeed] = useState<string | undefined>(initialOrderId);
+  const previousSeed = useRef(initialOrderId);
   useEffect(() => {
+    if (previousSeed.current === initialOrderId) return;
+    previousSeed.current = initialOrderId;
     setOrderSeed(initialOrderId);
-  }, [initialOrderId]);
+    if (initialOrderId) setThreadId(initialThreadId || threadForOrder(initialOrderId));
+  }, [initialOrderId, initialThreadId, threadForOrder]);
   /*
     The open thread, readable from async code that outlived its render. A
     reply or an older page that lands after the member switched conversations
@@ -363,7 +376,6 @@ export default function ChatView({
    * thread. Each parameter is therefore consumed exactly once, and after that
    * the customer's own navigation decides which conversation is open.
    */
-  const resolvedOrderThreadRef = useRef<string | null>(null);
   const consumedThreadParamRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -374,50 +386,6 @@ export default function ChatView({
       setThreadId(initialThreadId);
     }
   }, [initialThreadId, threadId]);
-
-  useEffect(() => {
-    if (!orderSeed) return;
-    if (resolvedOrderThreadRef.current === orderSeed) return;
-
-    const fromOrder = orders.find(
-      (order) => order.id === orderSeed || order.code === orderSeed,
-    )?.threadId;
-    const fromThreads = threads.find(
-      (thread) => thread.orderId === orderSeed || thread.subject?.includes(orderSeed),
-    )?.id;
-    const target = fromOrder || fromThreads;
-    if (target) {
-      resolvedOrderThreadRef.current = orderSeed;
-      setThreadId(target);
-      return;
-    }
-
-    // Direct lookup fallback if query hasn't synced yet
-    let active = true;
-    api
-      .threadMessages(undefined, { orderId: orderSeed })
-      .then((res) => {
-        if (active && res?.thread?.id) {
-          resolvedOrderThreadRef.current = orderSeed;
-          setThreadId(res.thread.id);
-        }
-      })
-      .catch(() => {
-        api
-          .order(orderSeed)
-          .then((res) => {
-            if (active && res?.order?.threadId) {
-              resolvedOrderThreadRef.current = orderSeed;
-              setThreadId(res.order.threadId);
-            }
-          })
-          .catch(() => {});
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [orderSeed, orders, threads, threadId]);
 
   /**
    * Open a conversation because the member chose to: the URL's order no
@@ -491,14 +459,8 @@ export default function ChatView({
     if (currentThread) {
       return currentThread.orderId;
     }
-    if (!threadId && orderSeed) {
-      return orderSeed;
-    }
-    if (threadId && threadId === initialThreadId && orderSeed) {
-      return orderSeed;
-    }
-    return undefined;
-  }, [currentThread, threadId, orderSeed, initialThreadId]);
+    return orderSeed;
+  }, [currentThread, orderSeed]);
 
   const currentOrder = useMemo(
     () =>
@@ -989,8 +951,11 @@ export default function ChatView({
     [scrollToEnd, markOpenThreadRead],
   );
 
-  // Fetch initial paginated messages when threadId or activeOrderId changes with strict AbortController and state isolation
-  useEffect(() => {
+  // Resolving an order to its thread and loading that thread's first page
+  // are one request. Receiving the thread id must not restart the same load.
+  const directThreadId = orderSeed ? initialThreadId : threadId;
+  const viewerId = user?.id;
+  useLayoutEffect(() => {
     // 1. Cancel previous pending fetch if any
     if (activeAbortControllerRef.current) {
       activeAbortControllerRef.current.abort();
@@ -1002,12 +967,19 @@ export default function ChatView({
       the member's first bubble (and its progress) is already on screen and
       must stay. Anything else is a different conversation and starts clean.
     */
-    const adopting = Boolean(threadId) && adoptedThreadRef.current === threadId;
+    const targetId = directThreadId || threadForOrder(orderSeed);
+    const adopting = Boolean(targetId) && adoptedThreadRef.current === targetId;
     adoptedThreadRef.current = null;
+    const first = firstMessagePage(
+      viewerId ? { id: viewerId, isAdmin } : undefined,
+      targetId,
+      orderSeed,
+    );
+    const cached = viewerId && !adopting ? queryClient.getQueryData(first.queryKey) : undefined;
 
     // 2. Immediately purge state to ensure no cross-conversation contamination
     if (!adopting) {
-      setServerMessages([]);
+      setServerMessages(cached ? mapServerMessages(cached.messages) : []);
       setLocalMessages([]);
     }
     nearBottomRef.current = true;
@@ -1016,8 +988,8 @@ export default function ChatView({
     setGuestChips([]);
     setIsBotThinking(false);
     notePeerTyping(false);
-    setHasMore(false);
-    setNextCursor(null);
+    setHasMore(cached?.hasMore ?? false);
+    setNextCursor(cached?.nextCursor ?? null);
     setIsLoadingOlder(false);
     setLiveQueueMetrics(null);
     setIsSearching(false);
@@ -1030,49 +1002,52 @@ export default function ChatView({
 
     setHandoffPending(false);
 
-    const targetOrderId = activeOrderId || orderSeed;
-    if (!threadId && !targetOrderId) {
+    if (!targetId && !orderSeed) {
       setIsThreadLoading(false);
       return;
     }
 
-    // An adopted thread keeps its bubbles in view; the page merges in quietly.
-    setIsThreadLoading(!adopting);
+    setIsThreadLoading(!adopting && !cached);
+    if (!viewerId && isAuthLoading) return;
     const controller = new AbortController();
     activeAbortControllerRef.current = controller;
 
     void (async () => {
       try {
-        const res = await api.threadMessages(threadId, {
-          orderId: targetOrderId,
-          limit: 20,
-          signal: controller.signal,
-        });
+        const res = await queryClient.fetchQuery(first);
         if (controller.signal.aborted) return;
 
-        if (res.thread?.id && !threadId) {
+        if (res.thread?.id && orderSeed) {
           setThreadId(res.thread.id);
         }
         // Its kind and mode as they are now (a bot thread staff took over is GENERAL_SUPPORT).
         if (res.thread?.id) patchThread(res.thread);
 
         const page = mapServerMessages(res.messages);
-        setServerMessages((prev) => (adopting ? mergeNewestPage(prev, page) : page));
+        // A stream event or an optimistic send may have arrived during the read.
+        setServerMessages((prev) => (prev.length ? mergeNewestPage(prev, page) : page));
         setHasMore(res.hasMore ?? false);
         setNextCursor(res.nextCursor ?? null);
-        if ((res as any).queueMetrics) {
-          setLiveQueueMetrics((res as any).queueMetrics);
-        }
-        // Mark read
-        if (res.thread?.id || threadId) {
-          void api.markThreadRead((res.thread?.id || threadId)!);
+        const id = res.thread?.id || targetId;
+        if (id) {
+          void api.markThreadRead(id).catch(() => {});
+          // The queue requires several independent reads. Paint the messages
+          // immediately, then fill the order tracker when those reads finish.
+          if (res.thread?.orderId || orderSeed || res.thread?.chatType === "DELIVERY") {
+            void api.fetch<{ queueMetrics: QueueMetrics | null }>(
+              `/api/chat?action=queue&threadId=${encodeURIComponent(id)}`,
+              { signal: controller.signal },
+            ).then(({ queueMetrics }) => {
+              if (!controller.signal.aborted) setLiveQueueMetrics(queueMetrics);
+            }).catch(() => {});
+          }
         }
       } catch (err: any) {
         if (err?.name === "AbortError" || controller.signal.aborted) {
           return; // Aborted request, ignore safely
         }
         console.error(
-          `[chat:thread_load_failed] conversation_id=${threadId || "none"} order_id=${targetOrderId || "none"} user_id=${user?.id || "guest"} HTTP_status=${err?.status || 500} D1_error=${err?.message || String(err)} endpoint=/api/chat`,
+          `[chat:thread_load_failed] conversation_id=${targetId || "none"} order_id=${orderSeed || "none"} user_id=${viewerId || "guest"} HTTP_status=${err?.status || 500} D1_error=${err?.message || String(err)} endpoint=/api/chat`,
           err,
         );
         setThreadLoadError(String(err?.message || err) || "unknown_error");
@@ -1083,27 +1058,24 @@ export default function ChatView({
       }
     })();
 
-    // Heartbeat presence interval
-    const activeTargetId = threadId || targetOrderId;
-    const presenceInterval = setInterval(() => {
-      if (!controller.signal.aborted && activeTargetId) {
-        void api.sendPresence(activeTargetId);
-      }
-    }, 45_000);
-    if (activeTargetId) {
-      void api.sendPresence(activeTargetId);
-    }
-
     return () => {
       controller.abort();
+      void queryClient.cancelQueries({ queryKey: first.queryKey, exact: true });
       if (activeAbortControllerRef.current === controller) {
         activeAbortControllerRef.current = null;
       }
-      clearInterval(presenceInterval);
     };
-    // notePeerTyping only touches a ref and a setter.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [threadId, activeOrderId, orderSeed, threadReloadKey, mapServerMessages, user?.id]);
+  }, [directThreadId, orderSeed, threadReloadKey, mapServerMessages, viewerId, isAdmin,
+    isAuthLoading, threadForOrder, queryClient, notePeerTyping, patchThread]);
+
+  useEffect(() => {
+    if (!threadId || !viewerId) return;
+    // Opening the stream already records presence. Refresh only visible chats.
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") void api.sendPresence(threadId);
+    }, 45_000);
+    return () => clearInterval(interval);
+  }, [threadId, viewerId]);
 
   /*
     The newest page again, folded into what is shown. Single-flight and spaced
@@ -1133,11 +1105,11 @@ export default function ChatView({
       };
       let res: Page = cursor
         ? await api.fetch<Page>(
-            `/api/chat?threadId=${encodeURIComponent(id)}&limit=20&after=${encodeURIComponent(cursor)}`,
+            `/api/chat?threadId=${encodeURIComponent(id)}&limit=20&pageOnly=1&after=${encodeURIComponent(cursor)}`,
           )
-        : await api.threadMessages(id, { limit: 20 });
+        : await api.threadMessages(id, { limit: 20, pageOnly: true });
       if (cursor && res.totalCount === -1 && res.hasMore) {
-        res = await api.threadMessages(id, { limit: 20 });
+        res = await api.threadMessages(id, { limit: 20, pageOnly: true });
       }
       if (threadIdRef.current !== id) return;
       if (res.thread?.id === id) patchThread(res.thread);
@@ -1153,7 +1125,7 @@ export default function ChatView({
       );
       setServerMessages((prev) => mergeNewestPage(prev, page));
       if (res.queueMetrics !== undefined) setLiveQueueMetrics((res.queueMetrics as any) ?? null);
-      notePeerTyping(Boolean(res.typers?.some((t) => t.senderRole !== "user")));
+      if (res.typers) notePeerTyping(res.typers.some((t) => t.senderRole !== "user"));
       noteArrival(arrivals.length);
     } catch (err) {
       console.warn("[chat:resync_failed]", err);
@@ -1177,6 +1149,10 @@ export default function ChatView({
       }
       // The message takes the dots' place in the same render, so nothing jumps.
       if (mapped.senderRole === "admin") notePeerTyping(false);
+      if (mapped.senderRole === "admin" && rawMsg.body?.walletCreditIqd) {
+        void queryClient.invalidateQueries({ queryKey: ["me"] });
+        void queryClient.invalidateQueries({ queryKey: ["wallet-transactions"] });
+      }
 
       setServerMessages((prev) => {
         const existsById = prev.some((m) => m.id === rawMsg.id);
@@ -1223,7 +1199,7 @@ export default function ChatView({
     drawer, and when it knows of a message newer than any on screen, the live
     stream missed something.
   */
-  const currentThreadLastMessageAt = threads.find((t) => t.id === threadId)?.lastMessageAt;
+  const currentThreadLastMessageAt = currentThread?.lastMessageAt;
   useEffect(() => {
     if (!threadId || isThreadLoading) return;
     if (threadIsAhead(currentThreadLastMessageAt, serverMessagesRef.current)) void syncNewest();
@@ -1238,15 +1214,18 @@ export default function ChatView({
     const container = messagesContainerRef.current;
     const prevScrollHeight = container ? container.scrollHeight : 0;
     const prevScrollTop = container ? container.scrollTop : 0;
+    const signal = activeAbortControllerRef.current?.signal;
 
     try {
-      const res = await api.threadMessages(targetThreadId, { before: nextCursor, limit: 15 });
+      const res = await api.threadMessages(targetThreadId, {
+        before: nextCursor, limit: 15, pageOnly: true, signal,
+      });
       /*
         Drop results if the member switched threads while they loaded. This
         compared the captured id with itself — always equal — so an older page
         of one conversation could land at the top of another.
       */
-      if (threadIdRef.current !== targetThreadId) return;
+      if (signal?.aborted || threadIdRef.current !== targetThreadId) return;
 
       const olderMapped = mapServerMessages(res.messages);
 
@@ -1261,7 +1240,7 @@ export default function ChatView({
 
       // Restore scroll offset so view doesn't jump
       requestAnimationFrame(() => {
-        if (container) {
+        if (container && !signal?.aborted) {
           const newScrollHeight = container.scrollHeight;
           container.scrollTop = prevScrollTop + (newScrollHeight - prevScrollHeight);
           settleThreadSize();
@@ -1269,9 +1248,9 @@ export default function ChatView({
         prependingRef.current = false;
       });
     } catch (err) {
-      console.error("Failed to load older messages", err);
+      if (!signal?.aborted) console.error("Failed to load older messages", err);
     } finally {
-      setIsLoadingOlder(false);
+      if (!signal?.aborted) setIsLoadingOlder(false);
     }
   };
 
@@ -2016,7 +1995,7 @@ export default function ChatView({
     }
   };
 
-  const executeActualHumanSupport = async () => {
+  const executeActualHumanSupport = async (walletRequest?: string) => {
     /*
       Its own flag, not `isPeerTyping`: this finished by clearing the typing
       indicator, so an admin who really was typing at that moment vanished.
@@ -2027,11 +2006,21 @@ export default function ChatView({
       if (res.isAvailable) {
         if (res.thread) {
           startedBlankChatRef.current = false;
+          // The automated assistant cannot act on a transfer. Only send a
+          // request to the support conversation returned for this member.
+          if (walletRequest) {
+            await api.sendMessage({
+              threadId: res.thread.id,
+              text: walletRequest,
+              clientMessageId: newClientMessageId(),
+            });
+          }
           goToThread(res.thread.id);
           void queryClient.invalidateQueries({ queryKey: ["threads"] });
           toast.success(tr("تم إرسال طلبك للإدارة بنجاح — بانتظار المشرف"));
         }
       } else {
+        if (walletRequest) toast.error(tr("الدعم غير متاح حالياً. لم يُرسل طلب التحويل."));
         const stamp = Date.now();
         const offlineMsg =
           res.offlineMessage ||
@@ -2059,7 +2048,7 @@ export default function ChatView({
         else pushLocal(notice);
       }
     } catch {
-      toast.error(tr("تعذر إرسال طلب الدعم"));
+      toast.error(walletRequest ? tr("تعذر إرسال طلب التحويل للدعم") : tr("تعذر إرسال طلب الدعم"));
     } finally {
       setIsRequestingHuman(false);
     }
@@ -2250,6 +2239,7 @@ export default function ChatView({
     activeOrderId,
     currentOrder?.status,
     currentOrder?.paymentStatus,
+    currentOrder?.paymentMethod,
     messages,
     guestChips,
   ]);
@@ -2390,12 +2380,6 @@ export default function ChatView({
   };
 
   return (
-    /*
-      Every motion animation in the chat follows the visitor's "reduce motion"
-      setting: movement is dropped and only fades remain. The bubbles, dots
-      and text reveal check the same setting themselves (chatMotion).
-    */
-    <MotionConfig reducedMotion="user">
     <div
       className="relative flex h-full w-full flex-col overflow-hidden bg-[var(--page)] text-[var(--ink)]"
       dir={isRtl ? "rtl" : "ltr"}
@@ -3502,22 +3486,16 @@ export default function ChatView({
                       settings={storeQuery.data?.settings ?? {}}
                       onSend={(amount) => {
                         setSelectedNav(null);
-                        if (isAutomatedThread) {
-                          toast.error(
-                            tr("تحويل الرصيد متاح فقط في محادثة الدعم البشري مع الإدارة"),
-                          );
+                        if (!user) {
+                          toast.error(tr("سجل الدخول لإرسال الطلب"));
                           return;
                         }
-                        const text = `طلب تحويل رصيد بقيمة ${amount}`;
-                        if (isHumanChat) void handleSend(text);
-                        else
-                          pushLocal({
-                            id: Date.now().toString(),
-                            sender: "user",
-                            text: "طلب تحويل رصيد",
-                            type: "wallet",
-                            payload: { amount },
-                          });
+                        const request = `طلب تحويل رصيد بقيمة ${amount}`;
+                        if (isAutomatedThread) {
+                          void executeActualHumanSupport(request);
+                        } else {
+                          void sendMemberText(request);
+                        }
                       }}
                     />
                   )}
@@ -3603,6 +3581,5 @@ export default function ChatView({
         )}
       </AnimatePresence>
     </div>
-    </MotionConfig>
   );
 }

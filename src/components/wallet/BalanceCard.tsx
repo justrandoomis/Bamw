@@ -20,12 +20,12 @@ export function BalanceCard({ balance, reserved = 0 }: BalanceCardProps) {
         className="text-3xl sm:text-4xl font-black tracking-tight mb-4 flex items-center gap-2"
         dir="ltr"
       >
-        <span className="text-emerald-400">{formatIQDPrice(balance)}</span>
+        <span className="text-emerald-400">{formatIQDPrice(balance, "IQD")}</span>
       </div>
 
       {reserved > 0 && (
         <div className="text-zinc-400 text-xs font-bold border-t border-white/10 pt-4 mt-2">
-          {tr("الرصيد المحجوز")}: {formatIQDPrice(reserved)}
+          {tr("الرصيد المحجوز")}: {formatIQDPrice(reserved, "IQD")}
         </div>
       )}
     </div>

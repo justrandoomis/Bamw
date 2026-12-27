@@ -69,7 +69,7 @@ function WalletPage() {
   const methods = useMemo(() => availableMethods(settings), [settings]);
 
   const transactions = useQuery({
-    queryKey: ["wallet-transactions"],
+    queryKey: ["wallet-transactions", user?.id],
     queryFn: () => walletApi.getTransactions(),
     refetchInterval: 5000, // Polls every 5s so status updates automatically (قيد المراجعة -> مكتمل / مرفوض)
     refetchOnWindowFocus: true,
@@ -150,7 +150,7 @@ function WalletPage() {
           />
           <p className="relative text-sm font-bold text-muted-foreground">{tr("رصيدك المتاح")}</p>
           <p className="relative mt-1 text-4xl font-black tracking-tight text-foreground tabular-nums">
-            <span dir="ltr">{formatIQDPrice(user?.walletBalance || 0)}</span>
+            <span dir="ltr">{formatIQDPrice(user?.walletBalance || 0, "IQD")}</span>
           </p>
           {pendingCount > 0 && (
             <button

@@ -125,6 +125,7 @@ export const getThreadMessages = createServerFn({ method: "GET" })
     const result = await getPaginatedMessages(threadId, {
       ...(after ? { after } : { before }),
       limit: limit || 10,
+      includeTotal: false,
     });
 
     /*

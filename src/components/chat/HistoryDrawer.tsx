@@ -84,7 +84,7 @@ export default function HistoryDrawer({
           </div>
 
           <div className="space-y-3">
-            {threads.map((thread, idx) => {
+            {threads.map((thread) => {
               /*
                 One classifier, shared with the server: the label and the
                 deletion rule cannot disagree.
@@ -96,17 +96,9 @@ export default function HistoryDrawer({
               const isHuman = kind === "human_support";
 
               return (
-                <m.button
+                <button
                   key={thread.id}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 420,
-                    damping: 38,
-                    // The first screenful staggers in; the rest are already there.
-                    delay: 0.1 + Math.min(idx, 8) * 0.025,
-                  }}
+                  style={{ contentVisibility: "auto", containIntrinsicSize: "auto 78px" }}
                   onClick={() => onPick(thread.id)}
                   className={`group flex w-full items-center justify-between rounded-xl border p-4 text-right shadow-xs transition-colors cursor-pointer active:scale-[0.98] ${
                     threadId === thread.id
@@ -158,7 +150,7 @@ export default function HistoryDrawer({
                           : `👤 ${tr("دعم الإدارة")}`}
                     </span>
                   </span>
-                </m.button>
+                </button>
               );
             })}
             {threads.length === 0 && (

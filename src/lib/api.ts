@@ -487,6 +487,7 @@ export const api = {
       limit?: number;
       before?: string;
       around?: string;
+      pageOnly?: boolean;
       signal?: AbortSignal;
     },
   ) => {
@@ -496,6 +497,7 @@ export const api = {
     if (options?.limit) params.set("limit", String(options.limit));
     if (options?.before) params.set("before", options.before);
     if (options?.around) params.set("around", options.around);
+    if (options?.pageOnly) params.set("pageOnly", "1");
     return request<{
       thread: Thread;
       messages: ChatMessage[];
@@ -948,15 +950,15 @@ export const adminApi = {
     request<{ topups: any[]; intents: any[]; logs: any[] }>("/api/admin/binance-topups"),
   getUserLogs: (userId: string) =>
     request<{ logs: any[] }>(`/api/admin/users?userId=${encodeURIComponent(userId)}`),
-  adjustBalance: (payload: { userId: string; amount: number; description?: string }) =>
-    request<{ success: boolean; user: any }>("/api/admin/users", {
+  adjustBalance: (payload: import("./wallet-money").StaffAdjustment) =>
+    request<{ success: boolean; balance?: number; adjustedIqd: number; noticeSent: boolean }>("/api/admin/users", {
       method: "POST",
       body: JSON.stringify({ action: "adjust_balance", ...payload }),
     }),
-  approveRecharge: (requestId: string, adminNotes?: string) =>
+  approveRecharge: (requestId: string, adminNotes?: string, expectedIqd?: number) =>
     request<{ success: boolean }>("/api/admin/users", {
       method: "POST",
-      body: JSON.stringify({ action: "approve_recharge", requestId, adminNotes }),
+      body: JSON.stringify({ action: "approve_recharge", requestId, adminNotes, expectedIqd }),
     }),
   rejectRecharge: (requestId: string, adminNotes?: string) =>
     request<{ success: boolean }>("/api/admin/users", {

@@ -36,6 +36,7 @@ import { isUnderMaintenance } from "@/lib/maintenance";
 import { usePromotionsState } from "@/hooks/usePromotions";
 import { PROMO_SLIDE_MS, PromoSlideView, isPromoSlide, promoSlides } from "./HomePromoSlides";
 import { pageHasSettled, usePageSettled } from "@/hooks/usePageSettled";
+import { prefersReducedMotion, useReducedMotion } from "@/hooks/useReducedMotion";
 import type { PromotionsData } from "@/lib/promotions";
 
 
@@ -101,7 +102,6 @@ export default function HomeView({
   const { data: store, isPending, isError, refetch, isFetching } = useStoreData();
   const hasProducts = Array.isArray(store?.products) && store.products.length > 0;
 
-  const banners: any[] = Array.isArray(store?.banners) ? store.banners : [];
   const { user } = useAuth();
   // Suggestions follow the genres the member picked at signup / in preferences.
   /*
@@ -194,22 +194,21 @@ export default function HomeView({
 
   /*
     Stable for the same reason: a new function on every render made every
-    cartridge on the shelf re-render on every tap. The latest click state and
-    navigation callback are read through refs, so behaviour is unchanged.
+    cartridge on the shelf re-render on every tap. Start navigation on the tap
+    itself. The animation can run while the route arrives.
   */
-  const clickedCartridgeRef = useRef(clickedCartridgeId);
-  clickedCartridgeRef.current = clickedCartridgeId;
   const onGameClickRef = useRef(onGameClick);
   onGameClickRef.current = onGameClick;
   const selectCartridge = useCallback((game: any) => {
-    if (clickedCartridgeRef.current != null) return;
-    clickedCartridgeRef.current = game.id;
-    setClickedCartridgeId(game.id);
-    setTimeout(() => {
-      onGameClickRef.current(game, true);
-    }, 400);
-    setTimeout(() => setClickedCartridgeId(null), 6000);
+    const animate = !prefersReducedMotion();
+    if (animate) setClickedCartridgeId(game.id);
+    onGameClickRef.current(game, animate);
   }, []);
+  useEffect(() => {
+    if (clickedCartridgeId === null) return;
+    const clear = setTimeout(() => setClickedCartridgeId(null), 400);
+    return () => clearTimeout(clear);
+  }, [clickedCartridgeId]);
 
   /*
     The admin's own category shelves, built once per catalogue.
@@ -292,12 +291,13 @@ export default function HomeView({
   );
   const navigate = useNavigate();
   const activeBanners = useMemo(() => {
+    const banners = Array.isArray(store?.banners) ? store.banners : [];
     const drawn = promoSlides({
       buy3get1: promotions.buy3get1.enabled,
       wheel: !isUnderMaintenance("roulette"),
     });
     return drawn.length > 0 ? drawn : banners.filter((b) => b && b.isActive !== false);
-  }, [banners, promotions.buy3get1.enabled]);
+  }, [store?.banners, promotions.buy3get1.enabled]);
 
   /*
     No speculative downloads from the home page.
@@ -310,8 +310,8 @@ export default function HomeView({
     banners, which this hero does show, are warmed.
   */
   useEffect(() => {
-    // Preload active banners
-    activeBanners.slice(0, 3).forEach((b) => {
+    // When automatic rotation is off, only warm the visible image.
+    activeBanners.slice(0, prefersReducedMotion() ? 1 : 3).forEach((b) => {
       // The same width the hero <img> asks for, so the preload is the image it shows
       // (1200 here and 1400 there were two different URLs: two downloads, no warm-up).
       if (b?.imageUrl) preloadImage(b.imageUrl, { width: 1400 });
@@ -351,19 +351,6 @@ export default function HomeView({
 
   const playHoverSound1 = () => playSound("hover_s", 0.8);
   const playHoverSound2 = () => playSound("hover", 0.8);
-
-  const handleCartridgeClick = (game: any, isSwitch2: boolean) => {
-    if (isSwitch2) {
-      playSound("hover", 0.8);
-    } else {
-      playSound("hover_s", 0.8);
-    }
-
-    setClickedCartridgeId(game.id);
-
-    // Navigate immediately without artificial delay
-    onGameClick(game, true);
-  };
 
   const defaultHeroFallback = (
     <div className="w-full h-full flex flex-col justify-center items-center text-center p-6 pt-[calc(var(--header-h)+0.25rem)] sm:pt-6 bg-gradient-to-br from-[#E60012] via-[#C40010] to-[#80000A] text-white select-none">
@@ -812,10 +799,11 @@ function HomeHero({
     opened from inside the app, where there is nothing left to load.
   */
   const pageSettled = usePageSettled();
+  const reduced = useReducedMotion();
   const [arrivedSettled] = useState(pageHasSettled);
   const [advanced, setAdvanced] = useState(false);
   // The index test covers the render in which the hero first moves on (the effect below runs after it).
-  const enter = arrivedSettled || advanced || currentBannerIndex !== 0;
+  const enter = !reduced && (arrivedSettled || advanced || currentBannerIndex !== 0);
 
   /* A drawn slide stays up long enough for its animation to land. */
   const currentIsPromo = isPromoSlide(banners[currentBannerIndex]);
@@ -823,13 +811,13 @@ function HomeHero({
     if (currentBannerIndex !== 0) setAdvanced(true);
   }, [currentBannerIndex]);
   useEffect(() => {
-    if (banners.length <= 1 || !pageSettled) return;
+    if (banners.length <= 1 || !pageSettled || reduced) return;
     const timer = setTimeout(
       () => setCurrentBannerIndex((prev) => (prev + 1) % banners.length),
       currentIsPromo ? PROMO_SLIDE_MS : 5000,
     );
     return () => clearTimeout(timer);
-  }, [banners.length, currentBannerIndex, currentIsPromo, pageSettled]);
+  }, [banners.length, currentBannerIndex, currentIsPromo, pageSettled, reduced]);
 
   return (
     <div className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[270px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
@@ -855,7 +843,7 @@ function HomeHero({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
+                  transition={{ duration: reduced ? 0 : 0.4, ease: "easeInOut" }}
                   onClick={() => {
                     if (isPromoSlide(banner)) {
                       void navigate({ to: banner.to });

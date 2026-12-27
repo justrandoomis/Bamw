@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
 import { DEFAULT_USD_IQD_RATE, isValidUsdIqdRate } from "@/lib/exchange-rate";
+import { ceilUsdPrice } from "@/lib/usd-price";
 
 export interface CurrencyInfo {
   code: string;
@@ -140,6 +141,14 @@ export const KNOWN_CURRENCIES: CurrencyInfo[] = [
 /** Where the shop's last-known dollar rate is kept on the device. */
 const RATE_CACHE_KEY = "app_usd_iqd_rate";
 
+// A catalogue renders hundreds of prices with the same three decimal rules.
+const priceFormats: Record<number, Intl.NumberFormat> = Object.fromEntries(
+  [0, 2, 3].map((digits) => [
+    digits,
+    new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }),
+  ]),
+);
+
 const DEFAULT_RATES: Record<string, number> = {
   USD: 1,
   IQD: DEFAULT_USD_IQD_RATE,
@@ -258,6 +267,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const convertFromIQD = (iqdAmount: number, targetCurrency: string = currency): number => {
     const numericIqd = Number(iqdAmount) || 0;
+    if (targetCurrency.toUpperCase() === "IQD") return numericIqd;
     const effectiveIqdRate = rates["IQD"] || usdIqdRate || DEFAULT_USD_IQD_RATE;
     // Step 1: Convert IQD -> USD
     const usdAmount = numericIqd / effectiveIqdRate;
@@ -281,52 +291,19 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return numericUsd * targetRate;
   };
 
-  const formatIQDPrice = (iqdAmount: number, targetCurrency: string = currency): string => {
-    const converted = convertFromIQD(iqdAmount, targetCurrency);
-    const info = getCurrencyInfo(targetCurrency);
-
-    if (info.code === "IQD") {
-      return `${Math.round(converted).toLocaleString("en-US")} ${info.symbol}`;
-    }
-
-    const decimals = info.decimals !== undefined ? info.decimals : 2;
-    const formattedNum = converted.toLocaleString("en-US", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    });
-
-    if (info.code === "USD") {
-      return `${info.symbol}${formattedNum}`;
-    }
-
-    return `${formattedNum} ${info.symbol}`;
+  const formatPrice = (amount: number, target: string) => {
+    const { code, symbol, decimals = 2 } = getCurrencyInfo(target);
+    const number = priceFormats[decimals].format(
+      code === "USD" ? ceilUsdPrice(amount) : code === "IQD" ? Math.round(amount) : amount,
+    );
+    return code === "USD" ? `${symbol}${number}` : `${number} ${symbol}`;
   };
 
-  const formatUSDPrice = (usdAmount: number, targetCurrency: string = currency): string => {
-    const numeric = Number(usdAmount) || 0;
-    // Safety check: If amount is >= 500, it is an Iraqi Dinar price mistakenly passed to formatUSDPrice
-    if (numeric >= 500) {
-      return formatIQDPrice(numeric, targetCurrency);
-    }
-    const converted = convertFromUSD(numeric, targetCurrency);
-    const info = getCurrencyInfo(targetCurrency);
+  const formatIQDPrice = (amount: number, target: string = currency) =>
+    formatPrice(convertFromIQD(amount, target), target);
 
-    if (info.code === "IQD") {
-      return `${Math.round(converted).toLocaleString("en-US")} ${info.symbol}`;
-    }
-
-    const decimals = info.decimals !== undefined ? info.decimals : 2;
-    const formattedNum = converted.toLocaleString("en-US", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    });
-
-    if (info.code === "USD") {
-      return `${info.symbol}${formattedNum}`;
-    }
-
-    return `${formattedNum} ${info.symbol}`;
-  };
+  const formatUSDPrice = (amount: number, target: string = currency) =>
+    formatPrice(convertFromUSD(amount, target), target);
 
   /*
     Every amount the shop stores is in dinars — prices, savings, surcharges and

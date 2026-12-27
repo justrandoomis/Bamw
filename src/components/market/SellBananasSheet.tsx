@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 
 import { tr, trCount } from "@/i18n";
@@ -407,7 +408,7 @@ export function SellBananasSheet({
                   <div className="border-t border-border pt-2">
                     <Line label={tr("المبلغ المستلم")}>
                       <span dir="ltr" className="tabular-nums text-leaf">
-                        {formatIQDPrice(receipt.proceeds)}
+                        {formatIQDPrice(receipt.proceeds, "IQD")}
                       </span>
                     </Line>
                   </div>
@@ -537,7 +538,7 @@ export function SellBananasSheet({
                     <p className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 pt-1 text-center text-[12.5px] font-bold text-foreground">
                       <span className="text-muted-foreground">{tr("يُدفع لك")}</span>
                       <span dir="ltr" className="tabular-nums text-[14px] font-black">
-                        {formatIQDPrice(payable)}
+                        {formatIQDPrice(payable, "IQD")}
                       </span>
                     </p>
                     {payable !== gross ? (

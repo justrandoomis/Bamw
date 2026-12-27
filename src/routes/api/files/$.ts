@@ -39,6 +39,28 @@ export const Route = createFileRoute("/api/files/$")({
           const isPrivateFolder =
             /^(chat|uploads|wallets|orders|support|receipts|documents)\//i.test(path);
 
+          // Old staff QR uploads have a flat file name. Only the exact image
+          // selected in payment settings is public. Member receipts always
+          // have an owner folder and must pass the usual access checks below.
+          if (/^wallets\/f_[a-f0-9]{16}\.(png|jpe?g|webp)$/i.test(path)) {
+            const { getStoreSettings } = await import("@/lib/db.server");
+            const settings = await getStoreSettings();
+            const configured = [settings.rafidainQR, settings.zainCashQR];
+            if (configured.includes(`/api/files/${path}`)) {
+              const qr = await readBinaryStream(`files/${path}`);
+              const body = qr?.stream ?? qr?.bytes;
+              if (!body || !qr || !/^image\/(png|jpeg|webp)$/i.test(qr.mime)) {
+                return new Response("Not found", { status: 404 });
+              }
+              return new Response(body as BodyInit, {
+                headers: {
+                  "content-type": qr.mime,
+                  "x-content-type-options": "nosniff",
+                  "cache-control": "private, no-store",
+                },
+              });
+            }
+          }
           if (isPrivateFolder) {
             const viewer = await getSessionUser(request);
             if (!viewer) {

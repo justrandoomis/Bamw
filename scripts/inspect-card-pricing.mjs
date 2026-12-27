@@ -73,31 +73,6 @@ const products = JSON.parse(raw || "[]");
   anything ships, rather than discovered on the storefront.
 */
 if (TARGET === "--all") {
-  // Include hidden cards and the original denominations of removed listings.
-  // Do not print stock, redemption codes, supplier costs or private metadata.
-  const cards = new Map(products.filter((p) => p?.id && /e[- ]?shop/i.test(p.title)).map(p => [p.id, p]));
-  const overlays = d1(
-    "SELECT value FROM store_kv WHERE key LIKE 'store:product:%' AND (value LIKE '%eshop%' OR value LIKE '%\"_deleted\":true%')",
-  );
-  for (const { value } of overlays) {
-    const p = JSON.parse(value);
-    if (p?._deleted && cards.has(p.id)) cards.get(p.id)._deleted = true;
-    else if (p?.id && /e[- ]?shop/i.test(p.title)) cards.set(p.id, p);
-  }
-  say("# eShop listing inventory");
-  for (const p of cards.values()) {
-    say(JSON.stringify({
-      id: p.id, title: p.title, category: p.categoryId, currency: p.cardCurrency, region: p.cardRegion,
-      face: p.cardValue, hidden: !!(p.isHidden || p.is_hidden || p.hidden), removed: !!p._deleted,
-      status: p.status, active: p.isActive, visibility: p.visibility, price: p.price,
-      options: list(p.options).map(o => [o.id, o.name, o.price]),
-      types: list(p.types).map(o => [o.id, o.name, o.price, o.optionId]),
-      variants: list(p.variants).map(o => o.name), editions: list(p.editions).map(o => o.name),
-      typeFields: Object.keys(p.types?.[0] ?? {}).filter(k => !/cost|supplier/i.test(k)),
-      image: !!(p.coverImage || p.mainImage), infinite: p.isInfiniteStock, method: p.deliveryMethod,
-      slug: p.slug, schema: p.schemaId, kind: p.kind, source: overlays.some(r=>JSON.parse(r.value)?.id === p.id) ? "overlay" : "base",
-    }));
-  }
   const affected = [];
   for (const p of products) {
     if (!p?.id || p._deleted) continue;

@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { useSettingsStore } from "../store/useSettingsStore";
 import { useAuth } from "../hooks/useAuth";
-import { getDefaultRadioTracks, type RadioTrack } from "../config/publicAssets";
+import { getRadioTracks, type RadioTrack } from "../config/publicAssets";
 
 const TARGET_VOLUME = 0.35;
 const CROSSFADE_DURATION_MS = 1500;
@@ -16,295 +16,147 @@ function shuffleArray<T>(items: T[]): T[] {
   return arr;
 }
 
-export default function GlobalMusicPlayer({ musicList = [] }: { musicList?: any[] }) {
-  const { musicEnabled, musicTrack, setMusicTrack } = useSettingsStore();
+export default function GlobalMusicPlayer({ musicList }: { musicList?: RadioTrack[] }) {
   const { user } = useAuth();
+  const tracks = useMemo(() => getRadioTracks(musicList), [musicList]);
+  const preferredTrack = user?.settings?.musicTrack;
 
-  // Combine store custom tracks with the 49 public Bananto Radio tracks
-  const defaultTracks = useRef<RadioTrack[]>(getDefaultRadioTracks()).current;
-  const activeCustomTracks = musicList.filter((m) => m.active && m.fileUrl);
-  const allTracks: RadioTrack[] =
-    activeCustomTracks.length > 0 ? activeCustomTracks : defaultTracks;
+  useEffect(() => {
+    if (preferredTrack && preferredTrack !== useSettingsStore.getState().musicTrack) {
+      useSettingsStore.getState().setMusicTrack(preferredTrack);
+    }
+  }, [preferredTrack]);
 
-  // Dual audio elements for seamless streaming & crossfade
-  const audioARef = useRef<HTMLAudioElement | null>(null);
-  const audioBRef = useRef<HTMLAudioElement | null>(null);
-  const activeSlotRef = useRef<"A" | "B">("A");
+  useEffect(() => {
+    if (!tracks.length || typeof Audio === "undefined") return;
 
-  // Playback state & Shuffle Bag
-  const shuffleBagRef = useRef<RadioTrack[]>([]);
-  const lastTrackIdRef = useRef<string | null>(null);
-  const currentTrackRef = useRef<RadioTrack | null>(null);
-  const isTransitioningRef = useRef(false);
-  const userGesturePendingRef = useRef(false);
-  /**
-   * The element that actually holds the current track. `activeSlotRef` only
-   * catches up when the crossfade finishes 1.5s later, so anything that needs
-   * "the audio that should be playing right now" has to read this instead.
-   */
-  const playingAudioRef = useRef<HTMLAudioElement | null>(null);
-  /** True once the browser has really produced sound at least once. */
-  const hasEverPlayedRef = useRef(false);
+    let current: HTMLAudioElement | undefined;
+    let outgoing: HTMLAudioElement | undefined;
+    let currentId: string | undefined;
+    let started = false;
+    let frame = 0;
+    let bag: RadioTrack[] = [];
+    const failed = new Set<string>();
 
-  // Initialize or replenish the Shuffle Bag
-  const getNextTrack = (): RadioTrack | null => {
-    if (allTracks.length === 0) return null;
-    if (allTracks.length === 1) return allTracks[0]!;
-
-    if (shuffleBagRef.current.length === 0) {
-      const fresh = shuffleArray(allTracks);
-      // Ensure the first song of the new bag isn't the same as the last song of previous bag
-      if (lastTrackIdRef.current && fresh[0]?.id === lastTrackIdRef.current) {
-        const swapIdx = fresh.length > 1 ? 1 : 0;
-        [fresh[0], fresh[swapIdx]] = [fresh[swapIdx]!, fresh[0]!];
+    function nextTrack() {
+      if (!bag.length) {
+        bag = shuffleArray(tracks.filter((track) => !failed.has(track.fileUrl)));
+        if (bag.length > 1 && bag[0]!.id === currentId) {
+          [bag[0], bag[1]] = [bag[1]!, bag[0]!];
+        }
       }
-      shuffleBagRef.current = fresh;
+      return bag.shift();
     }
 
-    const next = shuffleBagRef.current.shift() || allTracks[0]!;
-    lastTrackIdRef.current = next.id;
-    return next;
-  };
-
-  // Helper to create & configure audio elements
-  const getAudioElements = () => {
-    if (typeof window === "undefined") return { a: null, b: null };
-
-    if (!audioARef.current) {
-      const a = new Audio();
-      a.preload = "auto";
-      a.volume = 0;
-      audioARef.current = a;
-    }
-    if (!audioBRef.current) {
-      const b = new Audio();
-      b.preload = "auto";
-      b.volume = 0;
-      audioBRef.current = b;
+    function release(audio: HTMLAudioElement | undefined) {
+      if (!audio) return;
+      audio.pause();
+      audio.removeAttribute?.("src");
+      audio.load?.();
     }
 
-    return { a: audioARef.current, b: audioBRef.current };
-  };
+    function finishFade() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      release(outgoing);
+      outgoing = undefined;
+      if (current) current.volume = TARGET_VOLUME;
+    }
 
-  // Smooth crossfade between outgoing and incoming audio
-  const performCrossfade = (
-    outgoing: HTMLAudioElement | null,
-    incoming: HTMLAudioElement,
-    onComplete?: () => void,
-  ) => {
-    isTransitioningRef.current = true;
-    const startTime = performance.now();
-    const startVolOut = outgoing ? outgoing.volume : 0;
+    function stop() {
+      const audio = current;
+      current = undefined;
+      currentId = undefined;
+      finishFade();
+      release(audio);
+    }
 
-    incoming.volume = 0;
-    playingAudioRef.current = incoming;
-    incoming.addEventListener(
-      "playing",
-      () => {
-        hasEverPlayedRef.current = true;
-      },
-      { once: true },
-    );
-    const playPromise = incoming.play();
-    if (playPromise) {
-      playPromise.catch(() => {
-        userGesturePendingRef.current = true;
+    // Safari can refuse play() until a tap. Keep the retry on the new
+    // element, and disarm it only once this particular track really plays.
+    function attemptPlay() {
+      const audio = current;
+      if (!audio || started || !audio.paused) return;
+      void audio.play()?.catch(() => {
+        if (audio === current && !started) finishFade();
       });
     }
 
-    const step = () => {
-      const elapsed = performance.now() - startTime;
-      const progress = Math.min(1, elapsed / CROSSFADE_DURATION_MS);
-
-      incoming.volume = progress * TARGET_VOLUME;
-      if (outgoing) {
-        outgoing.volume = Math.max(0, startVolOut * (1 - progress));
-      }
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        if (outgoing) {
-          outgoing.pause();
-          outgoing.currentTime = 0;
-          outgoing.volume = 0;
+    function play(track: RadioTrack | undefined) {
+      if (!track) return stop();
+      finishFade();
+      outgoing = current;
+      const audio = new Audio();
+      current = audio;
+      currentId = track.id;
+      started = false;
+      audio.volume = outgoing && !outgoing.paused ? 0 : TARGET_VOLUME;
+      audio.addEventListener("playing", () => {
+        if (audio !== current || started) return;
+        started = true;
+        failed.clear();
+        if (!outgoing || outgoing.paused || audio.volume !== 0) return finishFade();
+        const start = performance.now();
+        const fade = () => {
+          if (audio !== current || !outgoing) return;
+          const progress = Math.min(1, (performance.now() - start) / CROSSFADE_DURATION_MS);
+          audio.volume = TARGET_VOLUME * progress;
+          outgoing.volume = TARGET_VOLUME * (1 - progress);
+          if (progress < 1) frame = requestAnimationFrame(fade);
+          else finishFade();
+        };
+        frame = requestAnimationFrame(fade);
+      });
+      audio.addEventListener("timeupdate", () => {
+        if (current !== audio || frame || !started || audio.paused) return;
+        if (
+          audio.duration > TIMEUPDATE_FADE_THRESHOLD_SEC &&
+          audio.duration - audio.currentTime <= TIMEUPDATE_FADE_THRESHOLD_SEC
+        ) {
+          play(nextTrack());
         }
-        incoming.volume = TARGET_VOLUME;
-        isTransitioningRef.current = false;
-        if (onComplete) onComplete();
+      });
+      audio.addEventListener("ended", () => {
+        if (audio === current) play(nextTrack());
+      });
+      audio.addEventListener("error", () => {
+        if (audio !== current) return;
+        failed.add(track.fileUrl);
+        bag = bag.filter((item) => !failed.has(item.fileUrl));
+        // A missing file should not silence the radio. Bound retries if the
+        // network or the codec is unavailable across the entire playlist.
+        if (failed.size >= 3) return stop();
+        play(nextTrack());
+      });
+      audio.src = track.fileUrl;
+      attemptPlay();
+    }
+
+    // A synchronous store subscription keeps play() in the activating tap
+    // even when React defers rendering. Mute also cancels any pending fade.
+    function sync() {
+      const { musicEnabled, musicTrack } = useSettingsStore.getState();
+      if (!musicEnabled) return stop();
+      failed.clear();
+      bag = [];
+      const choice = tracks.find((track) => track.id === musicTrack) ?? nextTrack();
+      if (choice && currentId === choice.id) attemptPlay();
+      else play(choice);
+    }
+    const unsubscribe = useSettingsStore.subscribe((next, previous) => {
+      if (next.musicEnabled !== previous.musicEnabled || next.musicTrack !== previous.musicTrack) {
+        sync();
       }
-    };
-
-    requestAnimationFrame(step);
-  };
-
-  // Switch to a new track
-  const transitionToTrack = (track: RadioTrack) => {
-    const { a, b } = getAudioElements();
-    if (!a || !b) return;
-
-    currentTrackRef.current = track;
-
-    const isCurrentA = activeSlotRef.current === "A";
-    const outgoing = isCurrentA ? a : b;
-    const incoming = isCurrentA ? b : a;
-    const nextSlot = isCurrentA ? "B" : "A";
-
-    incoming.src = track.fileUrl;
-    incoming.currentTime = 0;
-
-    performCrossfade(outgoing, incoming, () => {
-      activeSlotRef.current = nextSlot;
     });
-  };
 
-  // Stop playback immediately
-  const stopAll = () => {
-    const { a, b } = getAudioElements();
-    if (a) {
-      a.pause();
-      a.currentTime = 0;
-      a.volume = 0;
-    }
-    if (b) {
-      b.pause();
-      b.currentTime = 0;
-      b.volume = 0;
-    }
-    currentTrackRef.current = null;
-    playingAudioRef.current = null;
-    isTransitioningRef.current = false;
-  };
-
-  // Start Radio playback
-  const startPlayback = () => {
-    if (!musicEnabled) return;
-
-    let targetTrack: RadioTrack | null = null;
-    if (musicTrack) {
-      targetTrack = allTracks.find((t) => t.id === musicTrack) || null;
-    }
-    if (!targetTrack) {
-      targetTrack = getNextTrack();
-    }
-
-    if (targetTrack) {
-      transitionToTrack(targetTrack);
-    }
-  };
-
-  // Timeupdate handler to trigger crossfade before track end
-  useEffect(() => {
-    const { a, b } = getAudioElements();
-    if (!a || !b) return;
-
-    const handleTimeUpdate = (e: Event) => {
-      if (!musicEnabled || isTransitioningRef.current) return;
-      const audio = e.target as HTMLAudioElement;
-
-      // When near the end of track, initiate crossfade to the next track
-      if (audio.duration && audio.duration - audio.currentTime <= TIMEUPDATE_FADE_THRESHOLD_SEC) {
-        const next = getNextTrack();
-        if (next) {
-          transitionToTrack(next);
-        }
-      }
-    };
-
-    const handleEnded = () => {
-      if (!musicEnabled || isTransitioningRef.current) return;
-      const next = getNextTrack();
-      if (next) {
-        transitionToTrack(next);
-      }
-    };
-
-    a.addEventListener("timeupdate", handleTimeUpdate);
-    a.addEventListener("ended", handleEnded);
-    b.addEventListener("timeupdate", handleTimeUpdate);
-    b.addEventListener("ended", handleEnded);
-
+    const gestures = ["pointerdown", "touchend", "keydown", "click"];
+    for (const event of gestures) window.addEventListener(event, attemptPlay, { passive: true });
+    sync();
     return () => {
-      a.removeEventListener("timeupdate", handleTimeUpdate);
-      a.removeEventListener("ended", handleEnded);
-      b.removeEventListener("timeupdate", handleTimeUpdate);
-      b.removeEventListener("ended", handleEnded);
+      unsubscribe();
+      for (const event of gestures) window.removeEventListener(event, attemptPlay);
+      stop();
     };
-  }, [musicEnabled, allTracks]);
-
-  // Handle play / stop when musicEnabled or musicTrack changes
-  useEffect(() => {
-    if (musicEnabled) {
-      if (musicTrack && currentTrackRef.current?.id !== musicTrack) {
-        const track = allTracks.find((t) => t.id === musicTrack);
-        if (track) {
-          transitionToTrack(track);
-          return;
-        }
-      }
-      if (!currentTrackRef.current) {
-        startPlayback();
-      }
-    } else {
-      stopAll();
-    }
-  }, [musicEnabled, musicTrack]);
-
-  // Autoplay recovery on user gesture (iOS / Safari policy)
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    /**
-     * Autoplay recovery.
-     *
-     * This used to fire only when a previous `play()` had been seen to reject,
-     * and then reached for the audio element of the *outgoing* slot — so a
-     * rejection that landed after the member's first tap, or a browser that
-     * simply left the element paused without rejecting, meant no music until
-     * the page was reloaded. It now looks at what is actually happening: if
-     * nothing has ever played, every gesture is another chance to start.
-     * Once sound has genuinely been produced, a pause is the member's own
-     * doing and is left alone.
-     */
-    const unlockGesture = () => {
-      if (!musicEnabled || hasEverPlayedRef.current) return;
-      userGesturePendingRef.current = false;
-
-      const active = playingAudioRef.current;
-      if (active?.src) {
-        if (active.paused) {
-          const resumed = active.play();
-          if (resumed) resumed.catch(() => {});
-        }
-        return;
-      }
-      startPlayback();
-    };
-
-    window.addEventListener("pointerdown", unlockGesture, { passive: true });
-    window.addEventListener("keydown", unlockGesture, { passive: true });
-    window.addEventListener("touchstart", unlockGesture, { passive: true });
-
-    return () => {
-      window.removeEventListener("pointerdown", unlockGesture);
-      window.removeEventListener("keydown", unlockGesture);
-      window.removeEventListener("touchstart", unlockGesture);
-    };
-  }, [musicEnabled]);
-
-  // Sync user's track setting from profile if changed
-  useEffect(() => {
-    if (user?.settings?.musicTrack && user.settings.musicTrack !== musicTrack) {
-      setMusicTrack(user.settings.musicTrack);
-    }
-  }, [user?.settings?.musicTrack]);
-
-  // Cleanup on component unmount
-  useEffect(() => {
-    return () => {
-      stopAll();
-    };
-  }, []);
+  }, [tracks]);
 
   return null;
 }

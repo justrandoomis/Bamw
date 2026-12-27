@@ -210,7 +210,7 @@ export default {
     const firedAt = new Date(Number(event?.scheduledTime) || Date.now());
     const slowSweeps = firedAt.getUTCMinutes() % 15 === 0;
 
-    const tasks = halfHourly
+    const tasks: Promise<unknown>[] = halfHourly
       ? [
           processReleaseAlerts(),
           processHeldReferralRewards(),
@@ -226,6 +226,14 @@ export default {
           processDueContests(),
         ];
 
+    // Release 2026-12-27 only. The native batch is atomic, guarded by a
+    // one-time receipt, and runs outside all customer and admin requests.
+    if (env.APP_ENV === "production" && env.bananto?.batch && cron === "* * * * *" &&
+        firedAt.getTime() < Date.UTC(2026, 11, 28)) {
+      tasks.push(import("./lib/restore-eshop.server").then(async ({ restoreEshopCards }) => {
+        await restoreEshopCards();
+      }));
+    }
     const results = await Promise.allSettled(tasks);
     for (const result of results) {
       if (result.status === "rejected") {

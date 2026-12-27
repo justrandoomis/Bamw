@@ -187,7 +187,7 @@ export default function FlowerMenu({
                 role="menuitem"
                 data-sfx-hover="hover_s"
                 aria-label={item.label}
-                tabIndex={isOpen && !activeSubMenuIndex ? 0 : -1}
+                tabIndex={isOpen && (activeSubMenuIndex === null || isActiveSubMenu) ? 0 : -1}
                 className={cn(
                   "flex size-full touch-manipulation cursor-pointer items-center justify-center rounded-full transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 active:scale-95",
                   isOpen ? "pointer-events-auto" : "pointer-events-none",
@@ -221,20 +221,25 @@ export default function FlowerMenu({
               {/* Sub Items radiating from this parent item */}
               {item.subItems && item.subItems.length > 0 && (
                 <ul
+                  inert={!isActiveSubMenu ? true : undefined}
                   className={cn(
-                    "absolute inset-0 m-0 list-none p-0",
-                    isActiveSubMenu ? "z-30 pointer-events-auto" : "-z-10 pointer-events-none",
+                    "absolute inset-0 m-0 list-none p-0 pointer-events-none",
+                    isActiveSubMenu ? "z-30" : "-z-10",
                   )}
                 >
                   {item.subItems.map((subItem, subIndex) => {
                     const subItemsCount = item.subItems!.length;
-                    const subAngleStep = 45;
-                    // Pointing towards center of screen (135 degrees relative to parent)
-                    const centerSubAngle = 135;
-                    const subAngle =
-                      centerSubAngle + (subIndex - (subItemsCount - 1) / 2) * subAngleStep;
+                    // Place children on a separate outer arc. A circle around the
+                    // parent put the music control directly over the profile icon.
+                    const subAngleStep = Math.min(22, (endAngle - startAngle) / subItemsCount);
+                    const arc = subAngleStep * (subItemsCount - 1);
+                    const first = Math.max(startAngle, Math.min(angle - arc / 2, endAngle - arc));
+                    const subAngle = ((first + subIndex * subAngleStep) * Math.PI) / 180;
+                    const parentAngle = (angle * Math.PI) / 180;
                     const subOpenDelay = 10 + subIndex * 20;
-                    const subRadius = itemSize * 1.5; // distance from parent icon
+                    const subRadius = orbitRadius + itemSize * 1.5;
+                    const x = Math.cos(subAngle) * subRadius - Math.cos(parentAngle) * orbitRadius;
+                    const y = Math.sin(subAngle) * subRadius - Math.sin(parentAngle) * orbitRadius;
 
                     return (
                       <li
@@ -251,8 +256,8 @@ export default function FlowerMenu({
                           height: itemSize * 1.1,
                           transitionDelay: isActiveSubMenu ? `${subOpenDelay}ms` : `0ms`,
                           transform: isActiveSubMenu
-                            ? `rotate(${subAngle}deg) translateX(${subRadius}px) rotate(-${subAngle}deg) scale(1)`
-                            : `rotate(${subAngle}deg) translateX(0px) rotate(-${subAngle}deg) scale(0.3)`,
+                            ? `translate(${x}px, ${y}px) scale(1)`
+                            : "translate(0, 0) scale(0.3)",
                         }}
                       >
                         <button

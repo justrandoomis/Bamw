@@ -16,6 +16,7 @@ import { useCurrency } from "@/context/CurrencyContext";
 import { useAuth } from "@/hooks/useAuth";
 import { tr } from "@/i18n";
 import { walletApi } from "@/lib/api";
+import { dinarText, walletAmountIqd, walletAmountText, type WalletUnit } from "@/lib/wallet-money";
 import { cdnImage } from "@/lib/img";
 import { lazyWithRetry } from "@/lib/lazyRetry";
 /*
@@ -54,6 +55,7 @@ export function OrderSelectionView({
         {orders.map((order) => (
           <div
             key={order.id}
+            style={{ contentVisibility: "auto", containIntrinsicSize: "auto 155px" }}
             className="flex flex-col gap-2 rounded-xl border border-[var(--line)] bg-card p-4 shadow-xs transition-colors hover:border-[var(--ink)]"
           >
             <div className="flex items-center justify-between">
@@ -397,8 +399,8 @@ export function WalletView({
   onSend: (value: string) => void;
   settings: Record<string, any>;
 }) {
-  const { currency, formatIQDPrice, getCurrencyInfo } = useCurrency();
-  const activeCurrencyInfo = getCurrencyInfo(currency);
+  const { usdIqdRate } = useCurrency();
+  const [unit, setUnit] = useState<WalletUnit>("IQD");
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [amount, setAmount] = useState("");
@@ -410,7 +412,7 @@ export function WalletView({
   const balance = Number(user?.walletBalance ?? 0);
 
   const transactions = useQuery({
-    queryKey: ["wallet-transactions"],
+    queryKey: ["wallet-transactions", user?.id],
     queryFn: () => walletApi.getTransactions(),
     enabled: Boolean(user),
   });
@@ -446,8 +448,10 @@ export function WalletView({
   });
 
   const numericAmount = Number(amount);
-  const amountIsValid = Boolean(amount) && Number.isFinite(numericAmount) && numericAmount > 0;
-  const overBalance = amountIsValid && numericAmount > balance;
+  const iqd = walletAmountIqd(numericAmount, unit, usdIqdRate);
+  const amountIsValid = iqd != null && iqd > 0;
+  const overBalance = amountIsValid && iqd > balance;
+  const amountLabel = amountIsValid ? walletAmountText(numericAmount, unit, iqd) : "";
   const recent = (transactions.data?.transactions ?? []).slice(0, 4);
 
   return (
@@ -464,7 +468,7 @@ export function WalletView({
         <div className="relative z-10 flex items-start justify-between">
           <div>
             <p className="mb-1 text-sm font-medium opacity-80">{tr("رصيد المحفظة")}</p>
-            <h3 className="mb-4 text-3xl font-black">{formatIQDPrice(balance)}</h3>
+            <h3 className="mb-4 text-3xl font-black">{dinarText(balance)}</h3>
           </div>
           <Wallet className="h-8 w-8 opacity-50" />
         </div>
@@ -497,7 +501,7 @@ export function WalletView({
                     }`}
                   >
                     {value < 0 ? "−" : "+"}
-                    {formatIQDPrice(Math.abs(value))}
+                    {dinarText(Math.abs(value))}
                   </span>
                 </div>
               );
@@ -512,23 +516,36 @@ export function WalletView({
             {tr("اطلب تحويل مبلغ عبر الدعم")}
           </h3>
           <p className="-mt-2 text-[11px] leading-relaxed text-[var(--muted-ink)]">
-            {tr("يصل الطلب للدعم في هذه المحادثة، ولا يُخصم أي مبلغ إلا بعد موافقتك مع الفريق.")}
+            {tr("نرسل طلب التحويل إلى محادثة الدعم البشري. إرسال الطلب لا يخصم من رصيدك.")}
           </p>
+          <div className="flex gap-2" role="group" aria-label={tr("عملة المبلغ")}>
+            {(["IQD", "USD"] as const).map(code => (
+              <button type="button" key={code} aria-pressed={unit === code}
+                onClick={() => { if (code !== unit) { setAmount(""); setUnit(code); } }}
+                className="min-h-11 flex-1 rounded-xl border border-border font-bold aria-pressed:bg-foreground aria-pressed:text-background">
+                {code === "IQD" ? tr("دينار عراقي") : tr("دولار أمريكي")}
+              </button>
+            ))}
+          </div>
           <div className="relative">
             <input
               type="number"
+              aria-label={tr("المبلغ")}
+              min={unit === "USD" ? 0.01 : 1}
+              step={unit === "USD" ? 0.01 : 1}
+              inputMode="decimal"
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
               placeholder="0.00"
               className="h-[56px] w-full rounded-xl border border-[var(--line)] bg-card px-4 text-right text-lg font-bold focus:border-[var(--ink)] focus:outline-none"
             />
             <span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-[var(--muted-ink)]">
-              {activeCurrencyInfo?.symbol || tr("د.ع")}
+              {unit === "USD" ? "$" : tr("د.ع")}
             </span>
           </div>
           {overBalance && (
             <p className="text-xs font-bold text-rose-600">
-              {tr("المبلغ أكبر من رصيدك الحالي")} — {formatIQDPrice(balance)}
+              {tr("المبلغ أكبر من رصيدك الحالي")} — {dinarText(balance)}
             </p>
           )}
           <button
@@ -559,7 +576,7 @@ export function WalletView({
             <p className="mt-2 text-[var(--ink)]/70">
               {tr("سنرسل للدعم طلب تحويل بقيمة")}{" "}
               <span className="text-lg font-bold text-[var(--ink)]">
-                {amount} {activeCurrencyInfo?.symbol || tr("د.ع")}
+                {amountLabel}
               </span>
             </p>
           </div>
@@ -571,7 +588,8 @@ export function WalletView({
               {tr("إلغاء")}
             </button>
             <button
-              onClick={() => onSend(amount)}
+              disabled={!amountIsValid || overBalance}
+              onClick={() => onSend(amountLabel)}
               className="h-[50px] flex-[2] rounded-xl bg-[var(--ink)] font-bold text-[var(--page)] transition-colors hover:bg-[var(--ink-strong)] cursor-pointer"
             >
               {tr("إرسال الطلب")}

@@ -3244,7 +3244,13 @@ export async function getMessageByClientId(
 
 export async function getPaginatedMessages(
   threadId: string,
-  options?: { limit?: number; before?: string; around?: string; after?: string },
+  options?: {
+    limit?: number;
+    before?: string;
+    around?: string;
+    after?: string;
+    includeTotal?: boolean;
+  },
 ): Promise<PaginatedMessagesResult> {
   const limit = Math.min(Math.max(Number(options?.limit) || 10, 1), 50);
 
@@ -3355,11 +3361,15 @@ export async function getPaginatedMessages(
   }
 
   // D1 Path
-  const countRes = await d1First<{ count: number }>(
-    `SELECT COUNT(*) as count FROM messages WHERE thread_id = ?`,
-    threadId,
-  );
-  const totalCount = countRes?.count || 0;
+  // Page readers already fetch one extra row for hasMore. Don't scan an
+  // entire conversation on each open or scroll just to count its messages.
+  const totalCount =
+    options?.includeTotal === false && !options.around
+      ? -1
+      : (await d1First<{ count: number }>(
+          `SELECT COUNT(*) as count FROM messages WHERE thread_id = ?`,
+          threadId,
+        ))?.count ?? 0;
 
   if (options?.around) {
     // Find the around message to get its created_at
@@ -3987,14 +3997,20 @@ export async function getRechargeRequestWithUser(
 ): Promise<RechargeRequestWithUser | undefined> {
   const request = await getRechargeRequest(requestId);
   if (!request) return undefined;
-  const user = await findUserById(request.userId);
-  return user ? { ...request, user: reviewerVisibleUser(user) } : request;
+  const [user, settings] = await Promise.all([
+    findUserById(request.userId),
+    request.status === "pending" && isDollarRechargeMethod(request.method) ? getStoreSettings() : undefined,
+  ]);
+  const expectedIqd = request.status === "pending"
+    ? rechargeCredit(request.method, request.amount, settings).credited
+    : undefined;
+  return { ...request, expectedIqd, ...(user ? { user: reviewerVisibleUser(user) } : {}) };
 }
 
 export interface RechargeReviewResult {
   ok: boolean;
   /** Why it did not go through, when it did not. */
-  reason?: "not_found" | "already_settled" | "credit_failed";
+  reason?: "not_found" | "already_settled" | "credit_failed" | "rate_changed";
   request?: WalletRechargeRequest;
   creditedAmount?: number;
   /** The member's balance after a successful approval. */
@@ -4002,6 +4018,7 @@ export interface RechargeReviewResult {
 }
 
 export interface RechargeReviewer {
+  expectedIqd?: number;
   id: string;
   name?: string;
   /** Where the decision was taken: "admin_panel", "telegram", ... */
@@ -4030,6 +4047,12 @@ export async function approveRechargeRequest(
     return { ok: false, reason: "already_settled", request: existing };
   }
 
+  // Calculate before claiming. A settings read failure must leave the request pending.
+  const settings = isDollarRechargeMethod(existing.method) ? await getStoreSettings() : undefined;
+  const finalAmount = rechargeCredit(existing.method, existing.amount, settings).credited;
+  if (reviewer.expectedIqd != null && reviewer.expectedIqd !== finalAmount) {
+    return { ok: false, reason: "rate_changed", request: existing };
+  }
   const now = new Date().toISOString();
   const claimed = await d1RunChanges(
     `UPDATE recharge_requests
@@ -4058,17 +4081,15 @@ export async function approveRechargeRequest(
     `rechargeCredit` is the one rule, shared with the reviewer's Telegram card.
     Settings only — the catalogue has nothing to say about a top-up.
   */
-  const settings = await getStoreSettings();
-  const finalAmount = rechargeCredit(existing.method, existing.amount, settings).credited;
-
   let updatedUser: User | undefined;
   try {
     updatedUser = await adjustUserWalletBalance(
       existing.userId,
       finalAmount,
       "deposit",
-      `Recharge approved: ${existing.method} (${requestId})${finalAmount > existing.amount ? " + Bonus" : ""}`,
+      `Recharge approved: ${existing.method} (${requestId})`,
     );
+    if (!updatedUser) throw new Error("wallet_user_not_found");
   } catch (error) {
     // Release the claim: an approved row with no credit is money the member
     // never receives and nobody notices.
@@ -4467,7 +4488,7 @@ export async function deleteBananCode(id: string): Promise<boolean> {
  * are the log of what was approved, by whom and for how much.
  */
 export async function listAllRechargeRequests(
-  options: { limit?: number } = {},
+  options: { limit?: number; users?: User[] } = {},
 ): Promise<RechargeRequestWithUser[]> {
   if (!(await d1Ready())) return [];
 
@@ -4476,13 +4497,19 @@ export async function listAllRechargeRequests(
     `SELECT * FROM recharge_requests ORDER BY created_at DESC LIMIT ?`,
     limit,
   );
-  const requests = rows.map(rowToRechargeRequest);
+  const requests: RechargeRequestWithUser[] = rows.map(rowToRechargeRequest);
   if (requests.length === 0) return [];
 
   // One pass over the members involved rather than a lookup per row.
-  const users = await getUsers();
+  const [users, settings] = await Promise.all([
+    options.users ?? getUsers(),
+    requests.some((r) => r.status === "pending" && isDollarRechargeMethod(r.method)) ? getStoreSettings() : undefined,
+  ]);
   const byId = new Map(users.map((user) => [user.id, user]));
   return requests.map((request) => {
+    if (request.status === "pending") {
+      request.expectedIqd = rechargeCredit(request.method, request.amount, settings).credited;
+    }
     const user = byId.get(request.userId);
     if (!user) return request;
     // `userName` is kept alongside the full member object because the Mini App

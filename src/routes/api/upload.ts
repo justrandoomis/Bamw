@@ -416,8 +416,9 @@ export const Route = createFileRoute("/api/upload")({
 
           const shouldSmartCrop = imageType === "front";
 
-          // Automatic transformation of all images to WebP
-          if (mime.startsWith("image/")) {
+          // Keep QR edges lossless. The original still passes type and size checks.
+          const paymentQr = user.isAdmin && root === "assets" && imageType === "payment-qr";
+          if (mime.startsWith("image/") && !paymentQr) {
             const converted = await processImageToWebP(bytes, mime, {
               highQuality: isHighQuality,
               preserveDimensions: true,

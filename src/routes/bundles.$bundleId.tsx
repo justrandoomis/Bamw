@@ -447,7 +447,7 @@ function BundleDetailPage() {
                     <span>{tr("إجمالي التوفير")}</span>
                     {/* Two isolated runs: one LTR run would pull «د.ع (» into Arabic order. */}
                     <span dir="ltr" className="tabular-nums">
-                      {formatGenericPrice(savings.amount)}
+                      {formatGenericPrice(savings.amount, "IQD")}
                     </span>
                     <span dir="ltr" className="tabular-nums">
                       ({savings.percentage}%)
@@ -551,7 +551,7 @@ function BundleDetailPage() {
                       <Wallet className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{tr("رصيد محفظتك:")}</span>
                       <span dir="ltr" className="font-bold tabular-nums text-foreground">
-                        {formatGenericPrice(walletBalance)}
+                        {formatGenericPrice(walletBalance, "IQD")}
                       </span>
                     </span>
                     {!isBalanceSufficient ? (

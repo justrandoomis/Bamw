@@ -239,7 +239,7 @@ export function ReferralCartField({
           </span>
           {state?.applicable && state.buyerDiscountIqd > 0 ? (
             <span className="text-[11px] font-bold text-muted-foreground" dir="ltr">
-              −{formatIQDPrice(state.buyerDiscountIqd)}
+              −{formatIQDPrice(state.buyerDiscountIqd, "IQD")}
             </span>
           ) : null}
         </div>

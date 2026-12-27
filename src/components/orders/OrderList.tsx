@@ -1,6 +1,6 @@
 import { NotifyNudge } from "@/components/notifications/NotifyNudge";
 import { useState } from "react";
-import { m, AnimatePresence } from "motion/react";
+import { m } from "motion/react";
 import type { GuaranteeView } from "@/lib/delivery-guarantee";
 import type { Order } from "@/lib/types";
 import OrderCard from "./OrderCard";
@@ -87,26 +87,20 @@ export default function OrderList({
       </div>
 
       <div className="space-y-4">
-        <AnimatePresence mode="popLayout">
-          {filteredOrders.length > 0 ? (
-            filteredOrders.map((order) => (
-              <OrderCard
-                key={order.id}
-                order={order}
-                guarantee={guarantees?.[order.id]}
-                onGuaranteeChanged={onGuaranteeChanged}
-              />
-            ))
-          ) : (
-            <m.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center py-10 text-sm text-muted-foreground font-bold"
-            >
-              {tr("لا توجد نتائج لهذا الفلتر")}
-            </m.p>
-          )}
-        </AnimatePresence>
+        {filteredOrders.length > 0 ? (
+          filteredOrders.map((order) => (
+            <OrderCard
+              key={order.id}
+              order={order}
+              guarantee={guarantees?.[order.id]}
+              onGuaranteeChanged={onGuaranteeChanged}
+            />
+          ))
+        ) : (
+          <p className="text-center py-10 text-sm text-muted-foreground font-bold">
+            {tr("لا توجد نتائج لهذا الفلتر")}
+          </p>
+        )}
       </div>
       <NotifyNudge place="order" />
     </div>

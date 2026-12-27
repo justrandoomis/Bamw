@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+export { prefersReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * Scroll-reveal primitive.
@@ -29,20 +31,16 @@ function getObserver(): IntersectionObserver | null {
   return sharedObserver;
 }
 
-export function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 export function useReveal<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
     // Motion off: show immediately rather than leaving content at opacity 0.
-    if (prefersReducedMotion()) {
+    if (reduced) {
       element.classList.add("is-visible");
       return;
     }
@@ -55,7 +53,7 @@ export function useReveal<T extends HTMLElement>() {
 
     observer.observe(element);
     return () => observer.unobserve(element);
-  }, []);
+  }, [reduced]);
 
   return ref;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useStoreData } from "../hooks/useStoreData";
 import {
   AtSign,
   Bell,
@@ -34,7 +34,7 @@ import { THEME_COOKIE, writeCookie } from "../lib/prefs";
 import { useCurrency } from "../context/CurrencyContext";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { useBananaMarket } from "../hooks/useBananaMarket";
-import { getDefaultRadioTracks } from "../config/publicAssets";
+import { getRadioTracks } from "../config/publicAssets";
 import { NotificationSettingsPanel } from "@/components/notifications/NotificationSettingsPanel";
 import { SecurityRows } from "./settings/AccountSecurity";
 import ContactForm from "./settings/ContactForm";
@@ -92,15 +92,7 @@ export default function ProfileView() {
   const { setCurrency, currency: currentCurrency } = useCurrency();
   const { snapshot } = useBananaMarket();
   const { states, track, fail, clear } = useSaveStates();
-  const { data: store } = useQuery({
-    queryKey: ["catalogue"],
-    queryFn: async () => {
-      const res = await fetch("/api/data?slim=1");
-      return res.json();
-    },
-    // Only the music picker reads it; nobody with the music off pays for it.
-    enabled: musicEnabled,
-  });
+  const { data: store } = useStoreData();
 
   const [localName, setLocalName] = useState(user?.name || "");
   const [localUsername, setLocalUsername] = useState(user?.username || "");
@@ -218,9 +210,7 @@ export default function ProfileView() {
   };
 
   const subtitle = user?.username ? `@${user.username}` : user?.phone || "";
-  const activeCustom = (store?.musicList ?? []).filter((m: { active?: boolean }) => m.active);
-  const tracks: { id: string; title: string }[] =
-    activeCustom.length > 0 ? activeCustom : getDefaultRadioTracks();
+  const tracks = musicEnabled ? getRadioTracks(store?.musicList) : [];
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col px-4 pb-28 pt-5 sm:px-6">
@@ -467,7 +457,7 @@ export default function ProfileView() {
             title={t("حركة مخففة")}
             detail={t("تقليل التأثيرات البصرية")}
             checked={liteMotion}
-            onPress={() => playSound(liteMotion ? "turn_off" : "turn_on", 0.8, true)}
+            onPress={() => playSound(liteMotion ? "turn_off" : "turn_on")}
             onChange={(next) => {
               setLiteMotion(next);
               void optimisticUpdate("liteMotion", { settings: { liteMotion: next } });
@@ -490,8 +480,10 @@ export default function ProfileView() {
             title={t("تشغيل الأصوات")}
             detail={t("أصوات الأزرار والتفاعلات")}
             checked={soundEnabled}
-            onPress={() => playSound(soundEnabled ? "turn_off" : "turn_on", 0.8, true)}
-            onChange={setSoundEnabled}
+            onChange={(next) => {
+              setSoundEnabled(next);
+              if (next) playSound("turn_on");
+            }}
           />
           <RowDivider />
           <ToggleRow
@@ -503,13 +495,13 @@ export default function ProfileView() {
             title={t("تشغيل الموسيقى")}
             detail={t("موسيقى الخلفية")}
             checked={musicEnabled}
-            onPress={() => playSound(musicEnabled ? "turn_off" : "turn_on", 0.8, true)}
+            onPress={() => playSound(musicEnabled ? "turn_off" : "turn_on")}
             onChange={setMusicEnabled}
           >
             {musicEnabled && (
               <div className="px-3 pb-3">
                 <Select
-                  value={musicTrack || tracks[0]?.id}
+                  value={tracks.find((track) => track.id === musicTrack)?.id ?? ""}
                   onValueChange={(val) => {
                     setMusicTrack(val);
                     void optimisticUpdate("musicTrack", { settings: { musicTrack: val } });
@@ -547,7 +539,7 @@ export default function ProfileView() {
               </RowIcon>
             }
             title={t("المحفظة")}
-            detail={`${t("الرصيد الحقيقي")}: ${user?.walletBalance || 0} $`}
+            detail={`${t("الرصيد الحقيقي")}: ${Number(user?.walletBalance || 0).toLocaleString("en-US")} د.ع`}
             onClick={() => {
               playSound("hover_s", 0.5);
               void navigate({ to: "/wallet" as any });

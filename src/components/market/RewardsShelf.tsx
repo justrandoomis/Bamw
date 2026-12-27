@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { CheckCircle2, Gift, Loader2 } from "lucide-react";
 
 import { tr, trCount } from "@/i18n";

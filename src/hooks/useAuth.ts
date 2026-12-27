@@ -132,6 +132,9 @@ export function useAuth() {
       clearCatalogSnapshot();
       clearAdminDrafts();
       queryClient.removeQueries({ queryKey: ["store"] });
+      for (const key of ["chat-first-page", "thread-messages", "admin-threads", "admin-orders", "threads", "orders"]) {
+        queryClient.removeQueries({ queryKey: [key] });
+      }
     },
   });
 

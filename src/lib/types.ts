@@ -811,6 +811,8 @@ export interface WalletRechargeRequest {
  * user id.
  */
 export interface RechargeRequestWithUser extends WalletRechargeRequest {
+  /** Current conversion for a pending request, in whole dinars. */
+  expectedIqd?: number;
   /** Convenience copy of the member's name for compact review cards. */
   userName?: string;
   user?: {

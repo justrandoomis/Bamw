@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { useAuth } from "@/hooks/useAuth";
+import { useSettingsStore } from "@/store/useSettingsStore";
 import { useI18n } from "@/i18n";
 import { DEFAULT_THEME, findTheme } from "@/lib/themes";
 import {
@@ -56,11 +57,21 @@ export default function ThemeApplier() {
     document.documentElement.dir = "rtl";
   }, [settings?.language, currentLanguage, setLang]);
 
-  // Motion mode for low-end devices.
+  // Hydrate the same preference that drives CSS, JS loops and Motion.
   useEffect(() => {
-    const lite = settings?.liteMotion ?? readCookie(MOTION_COOKIE) === "lite";
-    document.documentElement.dataset["motion"] = lite ? "lite" : "full";
-    writeCookie(MOTION_COOKIE, lite ? "lite" : "full");
+    const state = useSettingsStore.getState();
+    const cookie = readCookie(MOTION_COOKIE);
+    const lite = settings?.liteMotion ?? (cookie ? cookie === "lite" : state.liteMotion);
+    if (state.liteMotion !== lite) state.setLiteMotion(lite);
+    function applyMotion(value: boolean) {
+      const mode = value ? "lite" : "full";
+      document.documentElement.dataset["motion"] = mode;
+      writeCookie(MOTION_COOKIE, mode);
+    }
+    applyMotion(lite);
+    return useSettingsStore.subscribe((next, previous) => {
+      if (next.liteMotion !== previous.liteMotion) applyMotion(next.liteMotion);
+    });
   }, [settings?.liteMotion]);
 
   return null;

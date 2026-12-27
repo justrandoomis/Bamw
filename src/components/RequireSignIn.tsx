@@ -31,7 +31,14 @@ export default function RequireSignIn({ children }: { children: ReactNode }) {
   const { user, isLoading, isFetching } = useAuth();
   const navigate = useNavigate();
   const { t } = useI18n();
-  const path = useRouterState({ select: (state) => state.location.pathname });
+  const path = useRouterState({
+    select: ({ location }) => {
+      const address = location.search?.address;
+      return location.pathname === "/profile" && (address === "add" || address === "default")
+        ? `/profile?address=${address}`
+        : location.pathname;
+    },
+  });
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {

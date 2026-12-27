@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getPublicBinanceConfig } from "@/lib/binance-pay/config.server";
 import { getUsdIqdRate } from "@/lib/exchange-rate.server";
+import { isDollarRechargeMethod, rechargeCredit } from "@/lib/exchange-rate";
+import { eshopCardCode, walletAmountIqd } from "@/lib/wallet-money";
 import {
   cancelTopUpIntent,
   createTopUpIntent,
@@ -8,7 +10,6 @@ import {
   verifyTopUp,
 } from "@/lib/binance-pay/service.server";
 import {
-  adjustUserWalletBalance,
   consumeBananCode,
   createRechargeRequest,
   getWalletTransactions,
@@ -37,10 +38,13 @@ export const Route = createFileRoute("/api/wallet")({
       GET: async ({ request }) =>
         guard(async () => {
           const user = await requireUser(request);
-          const transactions = await getWalletTransactions(user.id);
-          const rechargeRequests = await listRechargeRequestsByUser(user.id);
-          const activeBinanceIntent = await getActiveTopUpIntent(user.id);
-          const binanceConfig = getPublicBinanceConfig(await getUsdIqdRate());
+          const [transactions, rechargeRequests, activeBinanceIntent, rate] = await Promise.all([
+            getWalletTransactions(user.id),
+            listRechargeRequestsByUser(user.id),
+            getActiveTopUpIntent(user.id),
+            getUsdIqdRate(),
+          ]);
+          const binanceConfig = getPublicBinanceConfig(rate);
 
           return json({
             transactions,
@@ -108,12 +112,25 @@ export const Route = createFileRoute("/api/wallet")({
             if (!isRechargeMethod(data.method)) {
               return json({ error: "invalid_recharge_method" }, { status: 400 });
             }
+            const dollars = isDollarRechargeMethod(data.method);
+            const credit = rechargeCredit(data.method, amount, undefined);
+            if (
+              credit.dollars !== dollars ||
+              !walletAmountIqd(amount, dollars ? "USD" : "IQD", credit.rate)
+            ) {
+              return json({ error: "invalid_amount" }, { status: 400 });
+            }
+            const card = data.method === "eshop_card";
+            const eshopCode = card ? eshopCardCode(data.eshopCode) : "";
+            if (card && !eshopCode && (!proofUrl || String(data.eshopCode ?? "").trim())) {
+              return json({ error: "invalid_eshop_code" }, { status: 400 });
+            }
             const req = await createRechargeRequest({
               userId: user.id,
               amount,
               method: data.method,
               proofUrl,
-              eshopCode: data.eshopCode,
+              eshopCode: eshopCode || undefined,
               bananCode: data.bananCode,
             });
 
@@ -128,6 +145,7 @@ export const Route = createFileRoute("/api/wallet")({
                 amount: req.amount,
                 method: req.method,
                 proofUrl: req.proofUrl,
+                hasEshopCode: Boolean(eshopCode),
                 user: { id: user.id, name: user.name, phone: user.phone },
               };
               const { enqueueNotification } = await import("@/lib/notification-outbox.server");
@@ -138,9 +156,8 @@ export const Route = createFileRoute("/api/wallet")({
                   dedupeKey: `wallet_topup:${req.id}`,
                 },
                 async () => {
-                  const { notifyAdminWalletTopUp } = await import(
-                    "@/lib/telegram-notifications.server"
-                  );
+                  const { notifyAdminWalletTopUp } =
+                    await import("@/lib/telegram-notifications.server");
                   return notifyAdminWalletTopUp(topUpPayload);
                 },
               );

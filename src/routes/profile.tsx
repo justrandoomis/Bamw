@@ -3,8 +3,11 @@ import AppShell from "@/components/AppShell";
 import ProfileView from "@/components/ProfileView";
 import RequireSignIn from "@/components/RequireSignIn";
 import { pageTitle } from "@/lib/pageTitle";
+import { AddressEditor } from "@/components/settings/AddressEditor";
 
 export const Route = createFileRoute("/profile")({
+  validateSearch: (search: Record<string, unknown>): { address?: "add" | "default" } =>
+    search.address === "add" || search.address === "default" ? { address: search.address } : {},
   head: () => ({
     meta: [
       { title: pageTitle("الملف الشخصي — بنانا ستور") },
@@ -22,10 +25,19 @@ export const Route = createFileRoute("/profile")({
   of them ends up bouncing a signed-in member to /auth on a hard refresh.
 */
 function ProfilePage() {
+  const { address } = Route.useSearch();
+  const navigate = Route.useNavigate();
   return (
     <RequireSignIn>
       <AppShell currentView="profile">
         <ProfileView />
+        {address && (
+          <AddressEditor
+            key={address}
+            mode={address}
+            onClose={() => void navigate({ search: {}, replace: true })}
+          />
+        )}
       </AppShell>
     </RequireSignIn>
   );

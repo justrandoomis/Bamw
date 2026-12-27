@@ -193,7 +193,12 @@ function AuthPage() {
     */
     if (action.type === "redirect") {
       const back = takeAfterSignIn();
-      void navigate({ to: back ?? action.to, replace: true });
+      if (back === "/profile?address=add" || back === "/profile?address=default") {
+        const address = back === "/profile?address=add" ? "add" : "default";
+        void navigate({ to: "/profile", search: { address }, replace: true });
+      } else {
+        void navigate({ to: back ?? action.to, replace: true });
+      }
     }
   }, [user, isLoading, isFetching, navigate, isNewRegistration, view, authData.mode, pendingCode]);
 

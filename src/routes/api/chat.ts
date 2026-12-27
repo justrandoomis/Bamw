@@ -262,6 +262,8 @@ export const Route = createFileRoute("/api/chat")({
           if (!threadId && !orderId) {
             // Store chat is always personal: even an admin only sees their own
             // threads here. All-customer inbox lives in the admin dashboard.
+            // The member's last conversation can only resume after this read.
+            const availability = readAvailability();
             let filtered: Thread[] = [];
             try {
               filtered = await listThreadsByUser(user.id);
@@ -277,8 +279,6 @@ export const Route = createFileRoute("/api/chat")({
               );
               return json(UNAVAILABLE, { status: 503 });
             }
-            const availability = await readAvailability();
-
             let adminAvailabilityConfig: any = undefined;
             if (user.isAdmin) {
               try {
@@ -290,7 +290,7 @@ export const Route = createFileRoute("/api/chat")({
 
             return json({
               threads: filtered,
-              adminAvailability: availability,
+              adminAvailability: await availability,
               ...(adminAvailabilityConfig ? { adminAvailabilityConfig } : {}),
             });
           }
@@ -312,7 +312,7 @@ export const Route = createFileRoute("/api/chat")({
           }
 
           // 2. Order lookup (if orderId is provided OR if threadId might be an order code/ID)
-          const targetOrderId = orderId || (!thread && threadId ? threadId : undefined);
+          const targetOrderId = !thread ? orderId || threadId : undefined;
           if (targetOrderId) {
             try {
               linkedOrder = await getOrder(targetOrderId);
@@ -327,8 +327,9 @@ export const Route = createFileRoute("/api/chat")({
             }
           }
 
-          // 3. If thread has orderId and linkedOrder wasn't loaded yet, load it to verify ownership
-          if (thread?.orderId && !linkedOrder) {
+          // An existing conversation owns its order relation. Staff and the
+          // thread owner already have access without a second document read.
+          if (thread?.orderId && !user.isAdmin && thread.userId !== user.id && !linkedOrder) {
             try {
               linkedOrder = await getOrder(thread.orderId);
             } catch (orderFetchErr) {
@@ -389,11 +390,23 @@ export const Route = createFileRoute("/api/chat")({
             );
           }
 
-          // Record presence for viewer safely
-          try {
-            await chatRealtime.recordPresence(thread.id, user.id);
-          } catch (pErr) {
-            console.warn("[chat:GET:recordPresence_failed]", pErr);
+          if (actionParam === "queue") {
+            return json({
+              queueMetrics: isOrderThread(thread)
+                ? await calculateQueueMetrics(thread.orderId || thread.id)
+                : null,
+            });
+          }
+
+          // Both chat screens already send a presence heartbeat and connect
+          // to the live stream. Their first page should only need messages.
+          const pageOnly = url.searchParams.get("pageOnly") === "1";
+          if (!pageOnly) {
+            try {
+              await chatRealtime.recordPresence(thread.id, user.id);
+            } catch (pErr) {
+              console.warn("[chat:GET:recordPresence_failed]", pErr);
+            }
           }
 
           // Handle Search Query
@@ -480,9 +493,6 @@ export const Route = createFileRoute("/api/chat")({
             });
           }
 
-          // Read only now: the stream and the search above never needed it.
-          const availability = await readAvailability();
-
           /*
             Paginated messages (default limit: 20).
 
@@ -503,7 +513,9 @@ export const Route = createFileRoute("/api/chat")({
             totalCount: number;
           };
           try {
-            paginated = await getPaginatedMessages(thread.id, { limit, before, around, after });
+            paginated = await getPaginatedMessages(thread.id, {
+              limit, before, around, after, includeTotal: !pageOnly,
+            });
           } catch (d1Err: any) {
             /*
               A 503, and no fallback. The fallback read the whole conversation
@@ -523,6 +535,17 @@ export const Route = createFileRoute("/api/chat")({
             ? paginated.messages
             : paginated.messages.map(redactMessageForMember);
 
+          if (pageOnly) {
+            return json({
+              thread,
+              messages: visible,
+              hasMore: paginated.hasMore,
+              nextCursor: paginated.nextCursor,
+              totalCount: paginated.totalCount,
+            });
+          }
+
+          const availability = await readAvailability();
           let typers: any[] = [];
           try {
             typers = (await chatRealtime.getActiveTypers(thread.id))

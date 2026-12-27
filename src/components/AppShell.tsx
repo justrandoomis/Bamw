@@ -24,6 +24,7 @@ import FlowerMenu from "./FlowerMenu";
 import { cdnImage } from "@/lib/img";
 import BottomNav from "./BottomNav";
 import Header from "./Header";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { syncBrowsing } from "@/lib/browsing-sync";
 
 const viewToPath: Record<string, string> = {
@@ -76,6 +77,7 @@ export default function AppShell({
   onBack?: () => void;
 }) {
   const navigate = useNavigate();
+  const reduced = useReducedMotion();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const lang = useI18n((state) => state.lang);
   const { t } = useI18n();
@@ -139,7 +141,7 @@ export default function AppShell({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.1 }}
+            transition={{ duration: reduced ? 0 : 0.1 }}
             className="flex-1"
           >
             {children}

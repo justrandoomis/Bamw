@@ -1,4 +1,3 @@
-import { m } from "motion/react";
 import {
   ChevronLeft,
   MessageCircle,
@@ -10,6 +9,8 @@ import {
   Zap,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { prepareOrderChat } from "@/components/chat/firstMessagePage";
 import type { Order } from "@/lib/types";
 import { tr } from "@/i18n";
 import type { GuaranteeView } from "@/lib/delivery-guarantee";
@@ -95,14 +96,14 @@ export default function OrderCard({
 }) {
   const status: StatusInfo = statusConfig[order.status] ?? statusConfig["pending"]!;
   const StatusIcon = status.icon;
+  const client = useQueryClient();
   const autoDeleteNotice = getAutoDeleteNotice(order);
 
   const isDigital = isFullyDigitalOrder(order.items);
 
   return (
-    <m.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+    <div
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 194px" }}
       className="rounded-[2rem] border border-border/60 bg-card shadow-sm transition-shadow hover:shadow-md"
     >
       {/* Outside the link: its buttons must not open the chat. */}
@@ -119,6 +120,7 @@ export default function OrderCard({
       <Link
         to="/chat"
         search={{ initialOrderId: order.id }}
+        onClick={() => prepareOrderChat(client, order)}
         className="group block rounded-[2rem] p-5 transition-transform active:scale-[0.99]"
       >
         <div className="flex items-center justify-between mb-4">
@@ -193,6 +195,6 @@ export default function OrderCard({
           </div>
         </div>
       </Link>
-    </m.div>
+    </div>
   );
 }

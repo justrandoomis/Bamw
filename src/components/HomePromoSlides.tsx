@@ -20,7 +20,8 @@
  * slide follows the offer's switch, the wheel slide the roulette's
  * maintenance line. Reduced motion shows one still frame.
  */
-import { AnimatePresence, m, useReducedMotion, type Transition } from "motion/react";
+import { AnimatePresence, m, type Transition } from "motion/react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 
 import { usePageSettled } from "@/hooks/usePageSettled";

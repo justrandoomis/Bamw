@@ -11,6 +11,7 @@ import type { CurrencyCode, Money, RegionCode } from "@/hub/types";
 import { formatAmount, formatMoney } from "@/hub/utils/format";
 import { useI18n } from "@/hub/i18n";
 import { useCurrency as useSiteCurrency } from "@/context/CurrencyContext";
+import { ceilUsdPrice } from "@/lib/usd-price";
 import { fetchExchangeRates, type ExchangeRates } from "@/hub/services/exchangeService";
 import { useClientReady } from "@/lib/hydration";
 
@@ -149,13 +150,14 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CurrencyValue>(() => {
     const convert = (amount: number, from: CurrencyCode, to: CurrencyCode = currency) => {
-      if (from === to) return amount;
+      if (from === to) return to === "USD" ? ceilUsdPrice(amount) : amount;
       if (!rates) return amount;
       const fromRate = rates.rates[from];
       const toRate = rates.rates[to];
       if (!fromRate || !toRate) return amount;
       const inUsd = amount / fromRate;
       const converted = inUsd * toRate;
+      if (to === "USD") return ceilUsdPrice(converted);
       // Yen-style currencies read wrong with decimals.
       return to === "JPY" ? Math.round(converted) : Math.round(converted * 100) / 100;
     };

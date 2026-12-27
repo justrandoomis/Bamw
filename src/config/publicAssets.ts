@@ -118,6 +118,17 @@ export interface RadioTrack {
   active: boolean;
 }
 
+/** The picker and the player must offer the same playable list. */
+export function getRadioTracks(musicList?: RadioTrack[]): RadioTrack[] {
+  const active = Array.isArray(musicList)
+    ? musicList.filter(
+        (track) =>
+          track?.active && track.id && track.fileUrl && !missingOriginals.has(track.fileUrl),
+      )
+    : [];
+  return active.length ? active : getDefaultRadioTracks();
+}
+
 const KNOWN_TRACKS: Array<{ num: string; name: string; title: string }> = [
   { num: "001", name: "Mii_Maker_Tomodachi_Life", title: "Mii Maker — Tomodachi Life" },
   { num: "002", name: "Dock_List_Tomodachi_Life", title: "Dock List — Tomodachi Life" },
@@ -178,7 +189,7 @@ const KNOWN_TRACKS: Array<{ num: string; name: string; title: string }> = [
 /**
  * Builds the complete list of 49 Bananto Radio tracks from assets.banan.to/Audio/Music/
  */
-export function getDefaultRadioTracks(): RadioTrack[] {
+function originalRadioTracks(): RadioTrack[] {
   const tracks: RadioTrack[] = [];
 
   // Tracks 1 to 22
@@ -208,6 +219,22 @@ export function getDefaultRadioTracks(): RadioTrack[] {
   }
 
   return tracks;
+}
+
+// These exact original R2 objects returned HTTP 404 for both normal and range
+// requests. Filter by URL, never by track id: a staff replacement is playable.
+const missingOriginals = new Set(
+  originalRadioTracks()
+    .filter((track) =>
+      ["002", "003", "007", "009", "013", "014", "015", "023", "041", "045", "046", "049"].includes(
+        track.id,
+      ),
+    )
+    .map((track) => track.fileUrl),
+);
+
+export function getDefaultRadioTracks(): RadioTrack[] {
+  return originalRadioTracks().filter((track) => !missingOriginals.has(track.fileUrl));
 }
 
 /* ------------------------------------------------------------------ *

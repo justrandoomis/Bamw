@@ -12,6 +12,83 @@ import { LEGACY_TR } from "./i18n.tr";
  * else, so no one sees a flash of untranslated text.
  */
 export const translations: Record<string, LegacyEntry> = {
+  /* Wallet, support transfers, delivery addresses and gift cards. */
+  "نرسل طلب التحويل إلى محادثة الدعم البشري. إرسال الطلب لا يخصم من رصيدك.": {
+    en: "We’ll send your transfer request to a support agent in chat. Sending it won’t deduct anything from your balance.",
+    ku: "داواکاری گواستنەوەکەت لە چاتدا بۆ کارمەندی پشتگیری دەنێرین. بە ناردنی داواکاری هیچ بڕێک لە باڵانسەکەت کەم نابێتەوە.",
+  },
+  "المبلغ": {
+    en: "Amount",
+    ku: "بڕی پارە",
+  },
+  "عملة المبلغ": {
+    en: "Currency",
+    ku: "دراو",
+  },
+  "الدعم غير متاح حالياً. لم يُرسل طلب التحويل.": {
+    en: "Support is unavailable right now. Your transfer request wasn’t sent.",
+    ku: "پشتگیری لە ئێستادا بەردەست نییە. داواکاری گواستنەوەکەت نەنێردرا.",
+  },
+  "تعذر إرسال طلب التحويل للدعم": {
+    en: "Couldn’t send the transfer request to support.",
+    ku: "نەتوانرا داواکاری گواستنەوە بۆ پشتگیری بنێردرێت.",
+  },
+  "سجل الدخول لإرسال الطلب": {
+    en: "Sign in to send your request",
+    ku: "بۆ ناردنی داواکارییەکەت بچۆ ژوورەوە",
+  },
+  "اسم العنوان": {
+    en: "Address label",
+    ku: "ناوی ناونیشان",
+  },
+  "أدخل الاسم ورقم الهاتف والمدينة": {
+    en: "Enter your name, phone number and city.",
+    ku: "ناو و ژمارەی مۆبایل و شارەکەت بنووسە.",
+  },
+  "عنواني": {
+    en: "My address",
+    ku: "ناونیشانم",
+  },
+  "جارٍ الحفظ...": {
+    en: "Saving…",
+    ku: "پاشەکەوت دەکرێت…",
+  },
+  "تم حفظ العنوان": {
+    en: "Address saved",
+    ku: "ناونیشانەکە پاشەکەوت کرا",
+  },
+  "تعذر حفظ العنوان، حاول مرة أخرى": {
+    en: "Couldn’t save the address. Try again.",
+    ku: "نەتوانرا ناونیشانەکە پاشەکەوت بکرێت. دووبارە هەوڵ بدە.",
+  },
+  "أدخل المبلغ بالدولار، أقل من 10,000 دولار.": {
+    en: "Enter an amount under $10,000 in US dollars.",
+    ku: "بڕەکە بە دۆلاری ئەمریکی بنووسە. دەبێت کەمتر بێت لە ١٠٬٠٠٠ دۆلار.",
+  },
+  "يتكون كود البطاقة من 16 حرفاً أو رقماً. يمكنك أيضاً إرفاق صورة البطاقة بدلاً منه.": {
+    en: "The card code has 16 letters or digits. You can also attach a photo of the card instead.",
+    ku: "کۆدی کارت پێکدێت لە ١٦ پیت یان ژمارە. دەتوانیت لەبری کۆد وێنەی کارت هاوپێچ بکەیت.",
+  },
+  "تعذّر عرض الباركود. يمكنك نسخ الرقم أعلاه أو إعادة المحاولة.": {
+    en: "Couldn’t display the QR code. Copy the number above or try again.",
+    ku: "کۆدی QR پیشان نەدرا. ژمارەکەی سەرەوە کۆپی بکە یان دووبارە هەوڵ بدە.",
+  },
+  "سيُضاف": {
+    en: "Amount to credit",
+    ku: "بڕی زیادکراو",
+  },
+  "كود Nintendo eShop": {
+    en: "Nintendo eShop code",
+    ku: "کۆدی Nintendo eShop",
+  },
+  "اضغط مطولاً على الكود لنسخه يدوياً": {
+    en: "Press and hold the code to copy it manually.",
+    ku: "بۆ کۆپیکردنی کۆدەکە بە دەستی، پەنجەت لەسەری بگرە.",
+  },
+  "فئة البطاقة لم تعد متاحة. احذفها من السلة واختر فئة جديدة.": {
+    en: "This card denomination is no longer available. Remove it from your cart and choose another amount.",
+    ku: "ئەم بڕەی کارتەکە چیتر بەردەست نییە. لە سەبەتەکەت بیسڕەوە و بڕێکی تر هەڵبژێرە.",
+  },
 "تم ربط تلغرام. سيصلك الخبر هناك.": {"en":"Telegram connected. You'll get alerts there.","ku":"تێلێگرام بەستراوە. لەوێ ئاگادار دەکرێیتەوە."},
 "تم. سيصلك الخبر على هذا الجهاز.": {"en":"Alerts are on for this device.","ku":"ئاگادارکردنەوە بۆ ئەم ئامێرە چالاک کرا."},
 "تعذّر التفعيل. أعد المحاولة.": {"en":"Could not enable alerts. Try again.","ku":"چالاک نەکرا. دووبارە هەوڵ بدە."},

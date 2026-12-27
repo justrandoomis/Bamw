@@ -17,4 +17,4 @@ export function useMediaQuery(query: string): boolean {
 }
 
 export const useIsDesktop = () => useMediaQuery("(min-width: 1024px)");
-export const usePrefersReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
+export { useReducedMotion as usePrefersReducedMotion } from "@/hooks/useReducedMotion";

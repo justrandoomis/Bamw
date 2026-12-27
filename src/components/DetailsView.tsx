@@ -22,11 +22,13 @@ import { useI18n, tr } from "../i18n";
 import { useCurrency } from "../context/CurrencyContext";
 import GlobalPriceTracker from "./GlobalPriceTracker";
 import { cdnImage } from "@/lib/img";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export default function DetailsView({ game }: { game: any }) {
   const { t } = useI18n();
   const { formatGenericPrice } = useCurrency();
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
+  const reduced = useReducedMotion();
 
   const title = game?.title || game?.name || "لعبة غير معنونة";
   const description =
@@ -70,14 +72,14 @@ export default function DetailsView({ game }: { game: any }) {
   const { embed: embedTrailerUrl, watch: watchTrailerUrl } = getEmbedAndWatchUrl(trailerUrl);
 
   useEffect(() => {
-    if (bannerImages.length > 1) {
+    if (!reduced && bannerImages.length > 1) {
       const interval = setInterval(() => {
         setCurrentBannerIndex((prev) => (prev + 1) % bannerImages.length);
       }, 4000);
       return () => clearInterval(interval);
     }
     return undefined;
-  }, [bannerImages.length]);
+  }, [bannerImages.length, reduced]);
 
   const platformText =
     game?.platform === "both"

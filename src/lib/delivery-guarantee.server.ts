@@ -288,10 +288,10 @@ export async function guaranteesFor(
 ): Promise<Record<string, GuaranteeView>> {
   const result: Record<string, GuaranteeView> = {};
   if (!getD1() || !orders.length) return result;
+  const candidates = orders.filter((order) => mayMatter(order, now));
+  if (!candidates.length) return result;
   const periods = await readGuaranteePeriods(now);
-  const relevant = orders.filter(
-    (order) => isGuaranteedOrder(order, periods) && mayMatter(order, now),
-  );
+  const relevant = candidates.filter((order) => isGuaranteedOrder(order, periods));
   if (!relevant.length) return result;
   await ensureGuaranteeSchema();
   const ids = relevant.map((order) => order.id);

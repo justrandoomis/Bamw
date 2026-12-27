@@ -19,6 +19,7 @@ import {
   telegramMiniAppDeepLink,
   telegramPublicOrigin,
 } from "./telegram.server";
+import { buildRechargeReviewKeyboard } from "./telegram-wallet.server";
 import { d1First } from "./d1.server";
 import { normalizePhone } from "./phone";
 import { gameRequestLabel } from "./gameDetailRequest";
@@ -519,56 +520,7 @@ export async function notifyAdminCustomerMessage(params: {
   return sent;
 }
 
-/**
- * Notify Admin when a user submits a wallet recharge request.
- */
-/**
- * The operator's controls for one top-up request.
- *
- * Three ways in, because the right one depends on where they are: the Mini App
- * for a full review with the receipt on screen, the browser for the dashboard,
- * and a direct approve that settles the request from the message itself without
- * opening anything. Every one of them is checked against the operator's own
- * Telegram id when it is used — these buttons carry no authority of their own.
- *
- * The `web_app` button stays a `web_app` button here. It only works in a
- * private chat, and Telegram refuses the entire message rather than the button
- * when it is sent anywhere else — which is what silenced every top-up
- * notification once they moved into the admin group. `sendTelegramMessage`
- * converts it to a plain link when the destination is a group, so the private
- * chat keeps the inline Mini App and the group gets the same page as a link.
- */
-export function buildRechargeReviewKeyboard(requestId: string) {
-  const origin = telegramPublicOrigin();
-  return {
-    inline_keyboard: [
-      [
-        {
-          text: "✅ موافقة فورية",
-          callback_data: `rq:ok:${requestId}`,
-        },
-        {
-          text: "❌ رفض",
-          callback_data: `rq:no:${requestId}`,
-        },
-      ],
-      [
-        {
-          text: "🔍 مراجعة في التطبيق",
-          web_app: {
-            url: `${origin}/telegram/wallet-review?request=${encodeURIComponent(requestId)}`,
-          },
-        },
-      ],
-      [
-        {
-          text: "🌐 فتح لوحة الإدارة",
-          url: `${origin}/admin`,
-        },
-      ],
-    ],
-  };
-}
+export { buildRechargeReviewKeyboard };
 
 /**
  * A customer asked to speak to a person.
@@ -610,8 +562,10 @@ export async function notifyAdminWalletTopUp(params: {
   method: string;
   user: { id: string; name?: string; phone?: string };
   proofUrl?: string;
+  hasEshopCode?: boolean;
 }): Promise<AdminNotificationResult> {
   const { requestId, amount, method, user, proofUrl } = params;
+  const hasEshopCode = method === "eshop_card" && params.hasEshopCode === true;
 
   const customerName = escapeHtml(user.name || "عميل بنانا");
   const methodLabel =
@@ -631,6 +585,7 @@ export async function notifyAdminWalletTopUp(params: {
     wallet will actually receive (bonus included) at the shop's rate.
   */
   let amountLine = `<b>${amount.toLocaleString()} د.ع</b>`;
+  let expectedIqd: number | undefined;
   if (isDollarRechargeMethod(method)) {
     // Imported here: db.server imports this module, so a static import would be a cycle.
     const settings = await import("./db.server")
@@ -638,6 +593,7 @@ export async function notifyAdminWalletTopUp(params: {
       .catch(() => ({}) as Record<string, unknown>);
     const credit = rechargeCredit(method, amount, settings);
     if (credit.dollars) {
+      expectedIqd = credit.credited;
       amountLine =
         `<b>$${amount.toLocaleString("en-US")}</b> ← يُضاف <b>${Math.floor(credit.credited).toLocaleString("en-US")} د.ع</b>` +
         (credit.bonusPercent ? ` (مع بونص ${credit.bonusPercent}%)` : "") +
@@ -650,10 +606,11 @@ export async function notifyAdminWalletTopUp(params: {
     `👤 <b>العميل:</b> ${customerName} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
     `💰 <b>المبلغ المطلوب:</b> ${amountLine}\n` +
     `🏦 <b>طريقة الدفع:</b> ${escapeHtml(methodLabel)}\n` +
+    (hasEshopCode ? "🎟 <b>كود eShop مرفق، راجع الكود قبل الموافقة.</b>\n" : "") +
     (proofUrl ? `📎 <b>يوجد صورة إيصال مرفقة مع الطلب</b>\n` : "") +
     `\n<code>${escapeHtml(requestId)}</code>`;
 
-  const replyMarkup = buildRechargeReviewKeyboard(requestId);
+  const replyMarkup = buildRechargeReviewKeyboard(requestId, hasEshopCode, expectedIqd);
 
   return sendAdminNotification("wallet", messageText, { reply_markup: replyMarkup });
 }

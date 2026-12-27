@@ -20,17 +20,20 @@ class FakeAudioContext {
     if (FakeAudioContext.allowResume) this.state = "running";
   }
   createGain() {
-    return { gain: { value: 0, setValueAtTime: () => {} }, connect: () => {} };
+    return {
+      gain: { value: 0, setValueAtTime: () => {}, linearRampToValueAtTime: () => {} },
+      connect: () => {},
+    };
   }
   createOscillator() {
-    return { frequency: { value: 0 }, connect: () => {}, start: () => {} };
+    return { frequency: { value: 0 }, connect: () => {}, start: cueStarted, stop: stopped };
   }
   createBufferSource() {
     return {
       buffer: null as unknown,
       connect: () => {},
       start: (...args: unknown[]) => started.push(args),
-      stop: () => {},
+      stop: stopped,
       onended: null,
     };
   }
@@ -40,6 +43,8 @@ class FakeAudioContext {
 }
 
 let started: unknown[][] = [];
+const cueStarted = vi.fn();
+const stopped = vi.fn();
 
 async function loadAudioModule() {
   started = [];
@@ -53,7 +58,54 @@ async function loadAudioModule() {
 
 describe("audio unlocking", () => {
   beforeEach(() => {
+    localStorage.clear();
+    cueStarted.mockClear();
+    stopped.mockClear();
     FakeAudioContext.allowResume = true;
+  });
+
+  it("plays on a cold tap, stops all sounds on mute and respects the switch even for a forced click", async () => {
+    const mod = await loadAudioModule();
+    const { useSettingsStore } = await import("../store/useSettingsStore");
+    const { setSoundEnabled } = useSettingsStore.getState();
+    mod.playSound("turn_on");
+    await vi.waitFor(() => expect(cueStarted).toHaveBeenCalledTimes(1));
+    stopped.mockClear();
+    setSoundEnabled(false);
+    expect(stopped).toHaveBeenCalledTimes(1);
+    mod.playSound("switch_click", 0.8, true);
+    expect(cueStarted).toHaveBeenCalledTimes(1);
+    setSoundEnabled(true);
+    mod.playSound("turn_on");
+    expect(cueStarted).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not replay an interrupted effect when a pending resume resolves after mute", async () => {
+    const mod = await loadAudioModule();
+    const { useSettingsStore } = await import("../store/useSettingsStore");
+    mod.playSound("turn_on");
+    useSettingsStore.getState().setSoundEnabled(false);
+    useSettingsStore.getState().setSoundEnabled(true);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(cueStarted).not.toHaveBeenCalled();
+  });
+
+  it("plays a decoded sample from data-sfx and stops an unchannelled sample immediately", async () => {
+    const mod = await loadAudioModule();
+    const { useSettingsStore } = await import("../store/useSettingsStore");
+    globalThis.fetch = vi.fn(async () => new Response(new ArrayBuffer(8)));
+    await mod.resumeAudioContext();
+    window.dispatchEvent(new Event("wheel"));
+    await mod.preloadSound("klick");
+    const button = document.createElement("button");
+    button.dataset.sfx = "klick";
+    document.body.append(button);
+    button.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    button.remove();
+    expect(started.length).toBeGreaterThan(0);
+    stopped.mockClear();
+    useSettingsStore.getState().setSoundEnabled(false);
+    expect(stopped).toHaveBeenCalledOnce();
   });
 
   it("reports the context running only after resume actually succeeds", async () => {

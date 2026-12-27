@@ -99,6 +99,7 @@ export const Route = createFileRoute("/api/public/telegram/wallet-review")({
             action?: "list" | "get" | "approve" | "reject";
             requestId?: string;
             notes?: string;
+            expectedIqd?: number;
           }>(request);
 
           const auth = await requireTelegramAdmin(data.initData);
@@ -106,6 +107,7 @@ export const Route = createFileRoute("/api/public/telegram/wallet-review")({
 
           const reviewer = {
             id: `telegram:${auth.telegramUserId}`,
+            expectedIqd: data.expectedIqd,
             ...(auth.name ? { name: auth.name } : {}),
             source: "telegram",
             ...(typeof data.notes === "string" && data.notes.trim()

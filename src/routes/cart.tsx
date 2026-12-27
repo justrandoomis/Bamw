@@ -159,7 +159,7 @@ function Buy3Get1Progress({ quote }: { quote: Buy3Get1Quote }) {
         </div>
         {quote.applied ? (
           <p className="mt-1.5 text-[11px] font-bold text-muted-foreground">
-            {tr("وفّرت")} <span className="text-foreground">{formatIQDPrice(quote.discount)}</span>
+            {tr("وفّرت")} <span className="text-foreground">{formatIQDPrice(quote.discount, "IQD")}</span>
           </p>
         ) : null}
       </div>
@@ -554,9 +554,15 @@ function CartPage() {
     });
   }, [localLines, dbItems, products, bundles]);
 
-  const [address, setAddress] = useState<Omit<Address, "id">>(
-    () => user?.addresses.find((a) => a.isDefault) ?? emptyAddress,
-  );
+  // The member can arrive after the cart renders. Follow the saved default
+  // until this member starts typing, then keep their in-progress edits.
+  const [addressEdit, setAddressEdit] = useState<{
+    owner?: string;
+    value: Omit<Address, "id">;
+  }>();
+  const address = addressEdit && addressEdit.owner === user?.id
+    ? addressEdit.value
+    : user?.addresses?.find((entry) => entry.isDefault) ?? user?.addresses?.[0] ?? emptyAddress;
   const [error, setError] = useState<string>();
 
   /*
@@ -886,6 +892,10 @@ function CartPage() {
           tr("الدفع عند الاستلام متاح للأجهزة والإكسسوارات فقط. أعد المحاولة بالدفع من المحفظة."),
         );
         setPayAtDoor(false);
+      } else if (err.message === "card_value_unavailable") {
+        const message = tr("فئة البطاقة لم تعد متاحة. احذفها من السلة واختر فئة جديدة.");
+        setError(message);
+        toast.error(message);
       } else if (err.message === "product_not_released") {
         /*
           A game in this cart has not come out yet. It can only have got here
@@ -1117,7 +1127,7 @@ function CartPage() {
                   id={`address-input-${field}`}
                   value={String(address[field] ?? "")}
                   onChange={(event) =>
-                    setAddress((prev) => ({ ...prev, [field]: event.target.value }))
+                    setAddressEdit({ owner: user?.id, value: { ...address, [field]: event.target.value } })
                   }
                   placeholder={tr(label)}
                   className="rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground"
@@ -1238,11 +1248,11 @@ function CartPage() {
                       ? `${tr("خصم")} ${appliedCoupon.discountValue}% ${tr("على لعبة واحدة")} (1x)`
                       : appliedCoupon.discountType === "percentage"
                         ? `${tr("خصم")} ${appliedCoupon.discountValue}% ${tr("على الطلب")}`
-                        : `${tr("خصم")} ${formatIQDPrice(appliedCoupon.discountValue)}`}
+                        : `${tr("خصم")} ${formatIQDPrice(appliedCoupon.discountValue, "IQD")}`}
                   </span>
                 </div>
                 <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                  - {formatIQDPrice(offerDiscount)}
+                  - {formatIQDPrice(offerDiscount, "IQD")}
                 </span>
               </div>
 
@@ -1254,7 +1264,7 @@ function CartPage() {
                     {appliedCoupon.singleUnitPrice && (
                       <span className="font-mono text-foreground font-bold">
                         {formatIQDPrice(appliedCoupon.singleUnitPrice)} ÷ 2 = -
-                        {formatIQDPrice(offerDiscount)}
+                        {formatIQDPrice(offerDiscount, "IQD")}
                       </span>
                     )}
                   </div>
@@ -1349,7 +1359,7 @@ function CartPage() {
                     </span>
                   </span>
                 </span>
-                <span className="shrink-0">- {formatIQDPrice(promotionDiscount)}</span>
+                <span className="shrink-0">- {formatIQDPrice(promotionDiscount, "IQD")}</span>
               </div>
             )}
 
@@ -1360,7 +1370,7 @@ function CartPage() {
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{referralWins ? tr("خصم الإحالة") : tr("الخصم المطبق")}:</span>
                 </span>
-                <span>- {formatIQDPrice(offerDiscount)}</span>
+                <span>- {formatIQDPrice(offerDiscount, "IQD")}</span>
               </div>
             )}
             {referralWins && couponDiscount > 0 && (
@@ -1391,7 +1401,7 @@ function CartPage() {
                     : "text-rose-600 dark:text-rose-400"
                 }`}
               >
-                {formatIQDPrice(walletBalance)}
+                {formatIQDPrice(walletBalance, "IQD")}
               </span>
             </div>
 
@@ -1560,7 +1570,7 @@ function CartPage() {
                   : "text-rose-600 dark:text-rose-400"
               }`}
             >
-              {formatIQDPrice(walletBalance)}
+              {formatIQDPrice(walletBalance, "IQD")}
             </div>
           </div>
         </div>
@@ -1798,7 +1808,7 @@ function CartPage() {
                         {tr("رصيدك الحالي")}:
                       </span>
                       <span className="text-muted-foreground font-bold">
-                        {formatIQDPrice(walletBalance)}
+                        {formatIQDPrice(walletBalance, "IQD")}
                       </span>
                     </div>
                     <div className="pt-2 border-t border-border flex justify-between items-center">
@@ -1806,7 +1816,7 @@ function CartPage() {
                         {tr("الرصيد المتبقي بعد الدفع")}:
                       </span>
                       <span className="text-emerald-600 dark:text-emerald-400 font-black">
-                        {formatIQDPrice(Math.max(0, walletBalance - totalPayable))}
+                        {formatIQDPrice(Math.max(0, walletBalance - totalPayable), "IQD")}
                       </span>
                     </div>
                   </>
@@ -1890,7 +1900,7 @@ function CartPage() {
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground font-medium">{tr("رصيدك الحالي")}:</span>
                   <span className="text-rose-600 dark:text-rose-400 font-bold">
-                    {formatIQDPrice(walletBalance)}
+                    {formatIQDPrice(walletBalance, "IQD")}
                   </span>
                 </div>
                 <div className="pt-2 border-t border-border flex justify-between items-center">

@@ -439,7 +439,7 @@ export function BundleCard({
             <p className="mt-1 text-[12px] font-bold text-emerald-700 dark:text-emerald-300">
               {tr("توفير")}{" "}
               <span dir="ltr" className="tabular-nums">
-                {formatGenericPrice(savingsAmount)}
+                {formatGenericPrice(savingsAmount, "IQD")}
               </span>
             </p>
           ) : null}

@@ -28,6 +28,7 @@ function mockDeps() {
     pinTelegramMessage: async () => true,
     telegramBotStartDeepLink: (param: string) => `https://t.me/bot?start=${param}`,
     telegramPublicOrigin: () => "https://banan.to",
+    telegramMiniAppDeepLink: (param: string) => `https://t.me/bot?startapp=${param}`,
   }));
 
   vi.doMock("./db.server", () => ({
@@ -43,8 +44,9 @@ function mockDeps() {
       id,
       userId: "usr_1",
       amount: 25000,
-      method: "zain_cash",
-      status: "pending",
+      method: id.startsWith("rrq_eshop") ? "eshop_card" : "zain_cash",
+      eshopCode: id.startsWith("rrq_eshop") ? "TEST1234TEST1234" : undefined,
+      status: id.endsWith("done") ? "approved" : "pending",
       createdAt: "",
       updatedAt: "",
       user: { id: "usr_1", name: "Member", walletBalance: 100000, isAdmin: false },
@@ -133,6 +135,32 @@ describe("operator buttons", () => {
     data,
     from: { id: fromId, first_name: "X" },
     message: { message_id: 9, chat: { id: fromId, type: chatType } },
+  });
+
+  it("links a pending code to the signed Mini App and locks direct approval to its displayed quote", async () => {
+    const { buildRechargeReviewKeyboard } = await import("./telegram-wallet.server");
+    const buttons = buildRechargeReviewKeyboard("rrq_eshop", true, 7006).inline_keyboard.flat();
+    expect(buttons).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ callback_data: "rq:code:rrq_eshop" }),
+        expect.objectContaining({ url: "https://t.me/bot?startapp=wallet_rrq_eshop" }),
+        expect.objectContaining({ callback_data: "rq:ok:rrq_eshop:7006" }),
+      ]),
+    );
+    expect(JSON.stringify(buttons)).not.toContain("TEST1234TEST1234");
+  });
+
+  it("only reveals an unsettled eShop code in a private operator alert", async () => {
+    const { handleAdminCallback } = await import("./telegram-admin-console.server");
+    await handleAdminCallback(press("rq:code:rrq_eshop", 555000111));
+    await handleAdminCallback(press("rq:code:rrq_eshop_done", 6404042791));
+    await handleAdminCallback(press("rq:code:rrq_eshop", 6404042791));
+    expect(answered[0]!.text).not.toContain("TEST1234TEST1234");
+    expect(answered[1]!.text).not.toContain("TEST1234TEST1234");
+    expect(answered[2]!.text).toContain("TEST1234TEST1234");
+    expect(sent).toHaveLength(0);
+    expect(approvals).toHaveLength(0);
+    expect(rejections).toHaveLength(0);
   });
 
   it("settles a request when the operator presses approve", async () => {

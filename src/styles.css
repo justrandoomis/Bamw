@@ -468,19 +468,25 @@
   --gray-4: var(--muted-foreground);
 }
 
-/* ------------------------------ Motion tuning ------------------------------
- * Optional "lite motion" setting: every animation still plays, it is just
- * cheaper — GPU-only properties, no animated blur/shadow, fewer paint layers.
- */
-[data-motion="lite"] * {
-  animation-timing-function: linear !important;
-  transition-property: transform, opacity !important;
+/* Finish transitions immediately while retaining animation-end events. */
+[data-motion="lite"],
+[data-motion="lite"] *,
+[data-motion="lite"] *::before,
+[data-motion="lite"] *::after {
+  animation-delay: 0s !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
   backdrop-filter: none !important;
-  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-[data-motion="lite"] .stagger-item {
-  transition-duration: 260ms !important;
+[data-motion="lite"] :is(.stagger-item, .bn-reveal, .bn-reveal-zoom) {
+  opacity: 1 !important;
+  transform: none !important;
+  will-change: auto;
 }
 
 @layer base {

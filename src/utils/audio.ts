@@ -2,16 +2,8 @@ import { useSettingsStore } from "../store/useSettingsStore";
 import { UI_SOUND_MAP } from "../config/publicAssets";
 
 /* ---------------------------------------------------------------------------
- * High-Performance Zero-Latency UI Web Audio Engine
- *
- * Designed for immediate (<5ms) UI sound response:
- * 1. Singleton AudioContext created once and kept active.
- * 2. On-demand audio with URL-level sharing.
- * 3. In-memory AudioBuffer caching (`audioBufferCache = Map<string, AudioBuffer>`).
- * 4. Inactive hardware wake-up (inaudible 0-gain keeper) to eliminate DAC spin-up lag.
- * 5. Instant synchronous playback from RAM via `AudioBufferSourceNode`.
- * 6. Non-blocking fallback: Missing buffers never stall or freeze UI interactions.
- * 7. Hover and pointer deduplication to prevent audio stacking.
+ * Share a context and decoded samples. Only fetch sounds on demand. A short
+ * local cue covers a cold sample or a browser without a WebM decoder.
  * ------------------------------------------------------------------------- */
 
 export type SoundName =
@@ -78,11 +70,34 @@ const audioBufferCache = new Map<string, AudioBuffer>();
 const rawArrayBufferCache = new Map<string, ArrayBuffer>();
 const fetchPromises = new Map<string, Promise<ArrayBuffer | null>>();
 const decodePromises = new Map<string, Promise<AudioBuffer | null>>();
+const unsupportedSamples = new Set<string>();
 
-const activeSources = new Map<string, AudioBufferSourceNode>();
+const activeSources = new Set<AudioScheduledSourceNode>();
+const channels = new Map<string, AudioScheduledSourceNode>();
 const lastPlayed = new Map<string, number>();
-const lastStarted = new Map<string, number>();
-let globalLastPlayTime = 0;
+let globalLastPlayTime = -Infinity;
+let muteGeneration = 0;
+let watchingMute = false;
+
+function watchMute() {
+  if (watchingMute) return;
+  watchingMute = true;
+  useSettingsStore.subscribe((next, previous) => {
+    if (next.soundEnabled || !previous.soundEnabled) return;
+    muteGeneration++;
+    globalLastPlayTime = -Infinity;
+    lastPlayed.clear();
+    for (const source of activeSources) {
+      try {
+        source.stop();
+      } catch {
+        /* already ended */
+      }
+    }
+    activeSources.clear();
+    channels.clear();
+  });
+}
 
 const HOVER_COOLDOWN_MS = 35;
 const GENERAL_DEDUPE_MS = 35;
@@ -92,7 +107,7 @@ const GENERAL_DEDUPE_MS = 35;
  */
 export function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
-  if (audioContext) return audioContext;
+  if (audioContext && audioContext.state !== "closed") return audioContext;
 
   try {
     const Ctor =
@@ -114,34 +129,8 @@ export const getCtx = getAudioContext;
  */
 export function resumeAudioContext(): Promise<void> {
   const ctx = getAudioContext();
-  if (!ctx || ctx.state !== "suspended") return Promise.resolve();
+  if (!ctx || ctx.state === "running") return Promise.resolve();
   return ctx.resume().catch(() => {});
-}
-
-/**
- * Inaudible zero-gain keeper node.
- * Prevents OS audio DSP / DAC hardware from entering power-save idle sleep,
- * eliminating the 100-300ms hardware wake-up spike on subsequent clicks.
- */
-let isHardwareWarmed = false;
-export function warmAudioHardware(): void {
-  const ctx = getAudioContext();
-  if (!ctx || isHardwareWarmed) return;
-  if (ctx.state === "suspended") return;
-
-  isHardwareWarmed = true;
-  try {
-    const silentGain = ctx.createGain();
-    silentGain.gain.value = 0;
-    silentGain.connect(ctx.destination);
-
-    const osc = ctx.createOscillator();
-    osc.frequency.value = 20; // 20Hz sub-audible
-    osc.connect(silentGain);
-    osc.start(0);
-  } catch {
-    // Non-critical optimization
-  }
 }
 
 /**
@@ -228,20 +217,18 @@ async function fetchRawAudio(soundName: string): Promise<ArrayBuffer | null> {
  * Decode ArrayBuffer into AudioBuffer and store in RAM memory cache.
  */
 async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null> {
-  if (audioBufferCache.has(soundMap()[soundName] ?? soundName)) {
-    return audioBufferCache.get(soundMap()[soundName] ?? soundName)!;
-  }
+  const url = soundMap()[soundName];
+  if (!url || unsupportedSamples.has(url)) return null;
+  if (audioBufferCache.has(url)) return audioBufferCache.get(url)!;
 
-  if (decodePromises.has(soundMap()[soundName] ?? soundName)) {
-    return decodePromises.get(soundMap()[soundName] ?? soundName)!;
-  }
+  if (decodePromises.has(url)) return decodePromises.get(url)!;
 
   const ctx = getAudioContext();
   if (!ctx) return null;
 
   const promise = (async () => {
     try {
-      let arrayBuf = rawArrayBufferCache.get(soundMap()[soundName] ?? soundName);
+      let arrayBuf = rawArrayBufferCache.get(url);
       if (!arrayBuf) {
         arrayBuf = (await fetchRawAudio(soundName)) || undefined;
       }
@@ -253,30 +240,33 @@ async function decodeAudioBuffer(soundName: string): Promise<AudioBuffer | null>
       const decoded = await new Promise<AudioBuffer>((resolve, reject) => {
         try {
           const res = ctx.decodeAudioData(bufToDecode, resolve, reject);
-          if (res && typeof res.catch === "function") {
-            res.catch(reject);
-          }
+          res?.then(resolve, reject);
         } catch (err) {
           reject(err);
         }
       });
 
-      audioBufferCache.set(soundMap()[soundName] ?? soundName, decoded);
-      rawArrayBufferCache.delete(soundMap()[soundName] ?? soundName);
+      audioBufferCache.set(url, decoded);
+      rawArrayBufferCache.delete(url);
 
       if (startOffsets[soundName] === undefined) {
         startOffsets[soundName] = findFirstAudibleTime(decoded);
       }
 
       return decoded;
-    } catch {
+    } catch (error) {
+      // Keep the short local cue on browsers that cannot decode this asset.
+      if (error instanceof Error && ["NotSupportedError", "EncodingError"].includes(error.name)) {
+        unsupportedSamples.add(url);
+        rawArrayBufferCache.delete(url);
+      }
       return null;
     } finally {
-      decodePromises.delete(soundMap()[soundName] ?? soundName);
+      decodePromises.delete(url);
     }
   })();
 
-  decodePromises.set(soundMap()[soundName] ?? soundName, promise);
+  decodePromises.set(url, promise);
   return promise;
 }
 
@@ -344,6 +334,7 @@ async function loadSound(soundName: string): Promise<AudioBuffer | null> {
 let isWarmupComplete = false;
 function performUserGestureWarmup(): void {
   if (isWarmupComplete || typeof window === "undefined") return;
+  if (!useSettingsStore.getState().soundEnabled) return;
 
   // `resume()` is asynchronous and can be refused — a tab restored from
   // bfcache or opened in the background comes back suspended. Only treat the
@@ -354,7 +345,6 @@ function performUserGestureWarmup(): void {
     const ctx = getAudioContext();
     if (!ctx || ctx.state !== "running") return;
     isWarmupComplete = true;
-    warmAudioHardware();
     detachFirstGestureListeners();
   });
 }
@@ -388,9 +378,9 @@ if (typeof window !== "undefined") {
     "pointerdown",
     (event) => {
       const target = event.target as Element | null;
-      const el = target?.closest?.("[data-ui-sound]") as HTMLElement | null;
-      if (!el) return;
-      const name = el.dataset["uiSound"];
+      const el = target?.closest?.("[data-ui-sound],[data-sfx]") as HTMLElement | null;
+      if (!el || el.matches(":disabled, [aria-disabled=true]")) return;
+      const name = el.dataset["uiSound"] || el.dataset["sfx"];
       if (!name) return;
 
       const volume = Number(el.dataset["uiVolume"] ?? "0.8");
@@ -405,9 +395,9 @@ if (typeof window !== "undefined") {
     "pointerenter",
     (event) => {
       const target = event.target as Element | null;
-      const el = target?.closest?.("[data-ui-sound-hover]") as HTMLElement | null;
-      if (!el) return;
-      const name = el.dataset["uiSoundHover"] || "hover_s";
+      const el = target?.closest?.("[data-ui-sound-hover],[data-sfx-hover]") as HTMLElement | null;
+      if (!el || el !== target || event.pointerType === "touch") return;
+      const name = el.dataset["uiSoundHover"] || el.dataset["sfxHover"] || "hover_s";
       const volume = Number(el.dataset["uiVolume"] ?? "0.5");
       playSound(name, Number.isFinite(volume) ? volume : 0.5, false);
     },
@@ -441,13 +431,9 @@ if (typeof window !== "undefined") {
   );
 }
 
-/**
- * Synchronous playback of cached AudioBuffer directly from RAM.
- * Absolute zero network or decode delay.
- */
-function playCachedBuffer(
+function playEffect(
   soundName: string,
-  buffer: AudioBuffer,
+  buffer: AudioBuffer | undefined,
   volume: number,
   channel?: string,
 ): void {
@@ -457,46 +443,46 @@ function playCachedBuffer(
   // A node started on a suspended context is simply lost — which is why the
   // first click after arriving on the page used to make no sound. Resume
   // first, then play, and drop the sound only if the context never comes back.
-  if (ctx.state === "suspended") {
+  if (ctx.state !== "running") {
+    const generation = muteGeneration;
     void resumeAudioContext().then(() => {
-      if (ctx.state === "running") playCachedBuffer(soundName, buffer, volume, channel);
+      if (ctx.state === "running" && generation === muteGeneration) {
+        playEffect(soundName, buffer, volume, channel);
+      }
     });
     return;
   }
-  warmAudioHardware();
-
-  // Channel management for mutually exclusive UI sounds
-  if (channel && activeSources.has(channel)) {
-    try {
-      activeSources.get(channel)?.stop();
-    } catch {
-      // Ignore if already stopped
-    }
-    activeSources.delete(channel);
-  }
 
   try {
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-
+    if (channel) channels.get(channel)?.stop();
     const gainNode = ctx.createGain();
     const clampedVolume = Math.max(0, Math.min(1, volume));
-    gainNode.gain.setValueAtTime(clampedVolume, ctx.currentTime);
-
-    source.connect(gainNode);
     gainNode.connect(ctx.destination);
 
-    const offset = startOffsets[soundName] ?? 0;
-    source.start(0, offset);
-
-    if (channel) {
-      activeSources.set(channel, source);
-      source.onended = () => {
-        if (activeSources.get(channel) === source) {
-          activeSources.delete(channel);
-        }
-      };
+    let source: AudioScheduledSourceNode;
+    if (buffer) {
+      const sample = ctx.createBufferSource();
+      sample.buffer = buffer;
+      gainNode.gain.setValueAtTime(clampedVolume, ctx.currentTime);
+      sample.connect(gainNode);
+      sample.start(0, startOffsets[soundName] ?? 0);
+      source = sample;
+    } else {
+      const cue = ctx.createOscillator();
+      cue.frequency.value = soundName === "error" ? 280 : soundName === "turn_on" ? 880 : 620;
+      gainNode.gain.setValueAtTime(0.08 * clampedVolume, ctx.currentTime);
+      gainNode.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.055);
+      cue.connect(gainNode);
+      cue.start();
+      cue.stop(ctx.currentTime + 0.06);
+      source = cue;
     }
+    activeSources.add(source);
+    if (channel) channels.set(channel, source);
+    source.onended = () => {
+      activeSources.delete(source);
+      if (channel && channels.get(channel) === source) channels.delete(channel);
+    };
   } catch {
     // Decorative UI sound — never throw
   }
@@ -520,14 +506,15 @@ export function playSound(
 
   // Check user settings
   const { soundEnabled } = useSettingsStore.getState();
-  if (!soundEnabled && !forcePlay) return;
+  if (!soundEnabled || !soundMap()[soundName]) return;
+  watchMute();
 
   const now = performance.now();
 
   // Deduplication / Cooldown
   // Global cooldown: prevent any two sounds from playing within 40ms of each other
   // to avoid double-playing on identical events
-  if (now - globalLastPlayTime < 40) {
+  if (!forcePlay && now - globalLastPlayTime < 40) {
     return;
   }
 
@@ -535,7 +522,7 @@ export function playSound(
   const cooldown = isHover ? HOVER_COOLDOWN_MS : GENERAL_DEDUPE_MS;
   const lastSoundTime = lastPlayed.get(soundName);
 
-  if (lastSoundTime !== undefined && now - lastSoundTime < cooldown) {
+  if (!forcePlay && lastSoundTime !== undefined && now - lastSoundTime < cooldown) {
     return;
   }
   lastPlayed.set(soundName, now);
@@ -543,20 +530,10 @@ export function playSound(
 
   // Check if buffer is ready in RAM
   const cachedBuffer = audioBufferCache.get(soundMap()[soundName] ?? soundName);
-  if (cachedBuffer) {
-    lastStarted.set(soundName, now);
-    playCachedBuffer(soundName, cachedBuffer, volume, channel);
-    return;
-  }
-
-  // Not yet in RAM -> trigger background load without blocking
-  void loadSound(soundName).then((buf) => {
-    // If the sound was requested but wasn't ready, it will now be in RAM for the very next time.
-    if (buf && !isHover && performance.now() - now < 30) {
-      // If loaded extremely fast (e.g. was already in decode queue <30ms), play it once
-      playCachedBuffer(soundName, buf, volume, channel);
-    }
-  });
+  // Start inside the gesture, before a fetch can consume user activation.
+  // A late download only warms the cache. It cannot undo a mute.
+  if (cachedBuffer || !isHover) playEffect(soundName, cachedBuffer, volume, channel);
+  if (!cachedBuffer) void loadSound(soundName);
 }
 
 // Named alias

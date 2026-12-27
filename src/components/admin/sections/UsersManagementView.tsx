@@ -9,7 +9,6 @@ import {
   DataList,
   EmptyState,
   Field,
-  FormSection,
   formatDate,
   formatRelative,
   KeyValue,
@@ -18,11 +17,10 @@ import {
   Sheet,
   SkeletonText,
   StatusBadge,
-  TextInput,
   Toolbar,
-  useConfirm,
 } from "@/components/admin/kit";
 import { RechargeReviewPanel } from "@/components/admin/RechargeReviewPanel";
+import { WalletAdjustment } from "@/components/admin/WalletAdjustment";
 import { adminApi } from "@/lib/api";
 import { LtrInput } from "@/components/admin/services/LtrInput";
 
@@ -57,8 +55,7 @@ const SORTS = [
 const nameOf = (u: Member) => String(u?.name || u?.username || u?.email || "بدون اسم");
 const balanceOf = (u: Member) => Number(u?.walletBalance) || 0;
 
-/** «+$50» / «−$20»: the wallet is in dollars, and the sign is the point. */
-function SignedUsd({ value }: { value: number }) {
+function SignedDinars({ value }: { value: number }) {
   const n = Number(value) || 0;
   return (
     <span
@@ -69,7 +66,7 @@ function SignedUsd({ value }: { value: number }) {
       }
     >
       {n > 0 ? "+" : n < 0 ? "−" : ""}
-      <Money value={Math.abs(n)} currency="USD" />
+      <Money value={Math.abs(n)} />
     </span>
   );
 }
@@ -268,7 +265,7 @@ export function UsersManagementView() {
                 key: "balance",
                 header: "الرصيد",
                 numeric: true,
-                cell: (u) => <Money value={balanceOf(u)} currency="USD" />,
+                cell: (u) => <Money value={balanceOf(u)} />,
               },
             ]}
             card={(u) => ({
@@ -277,7 +274,7 @@ export function UsersManagementView() {
               subtitle: (
                 <span dir="ltr">{u.phone || (u.username ? `@${u.username}` : u.email || "")}</span>
               ),
-              trailing: <Money value={balanceOf(u)} currency="USD" />,
+              trailing: <Money value={balanceOf(u)} />,
               badge: u.isAdmin ? <StatusBadge tone="info">مشرف</StatusBadge> : undefined,
             })}
             loadMore={{
@@ -327,9 +324,7 @@ function MemberSheet({
   onClose: () => void;
   onChanged: () => void;
 }) {
-  const [adjustAmount, setAdjustAmount] = useState("");
-  const [adjustNote, setAdjustNote] = useState("");
-  const { confirm, dialog } = useConfirm();
+  const [busy, setBusy] = useState(false);
   const userId = user ? String(user.id) : null;
 
   const logsQuery = useQuery({
@@ -338,56 +333,24 @@ function MemberSheet({
     enabled: !!userId,
   });
 
-  const adjustBalance = useMutation({
-    mutationFn: (payload: any) => adminApi.adjustBalance(payload),
-    onSuccess: () => {
-      toast.success("تم تحديث الرصيد");
-      setAdjustAmount("");
-      setAdjustNote("");
-      onChanged();
-      void logsQuery.refetch();
-    },
-    onError: (error: Error) => toast.error(error.message || "تعذّر تحديث الرصيد"),
-  });
-
-  const amount = Number(adjustAmount);
-  const amountOk = adjustAmount.trim() !== "" && Number.isFinite(amount) && amount !== 0;
-
-  const submit = async () => {
-    if (!user || !amountOk) return;
-    const ok = await confirm({
-      title: amount > 0 ? "إضافة إلى الرصيد؟" : "خصم من الرصيد؟",
-      description: `${amount > 0 ? "+" : "−"}$${Math.abs(amount)} على حساب ${nameOf(user)}. يظهر في سجل حركاته.`,
-      confirmLabel: amount > 0 ? "إضافة" : "خصم",
-    });
-    if (!ok) return;
-    adjustBalance.mutate({ userId: user.id, amount, description: adjustNote });
-  };
-
-  const close = () => {
-    setAdjustAmount("");
-    setAdjustNote("");
-    onClose();
-  };
-
   const logs = (logsQuery.data?.logs ?? []) as Member[];
 
   return (
     <>
       <Sheet
         open={!!user}
-        onOpenChange={(open) => (open ? null : close())}
+        onOpenChange={(open) => (open ? null : onClose())}
         title={user ? nameOf(user) : ""}
         description={user?.username ? <span dir="ltr">@{user.username}</span> : undefined}
         size="lg"
-        dismissible={!adjustBalance.isPending}
+        dismissible={!busy}
       >
         {user ? (
           <div className="space-y-6">
             <KeyValue
               columns={2}
               items={[
-                { label: "الرصيد", value: <Money value={balanceOf(user)} currency="USD" /> },
+                { label: "الرصيد", value: <Money value={balanceOf(user)} /> },
                 ...(user.bananaBalance !== undefined
                   ? [{ label: "الموز", value: String(user.bananaBalance ?? 0), ltr: true }]
                   : []),
@@ -403,40 +366,13 @@ function MemberSheet({
               ]}
             />
 
-            <FormSection
-              title="تعديل الرصيد يدوياً"
-              description="رقم موجب يضيف، وسالب يخصم. بالدولار."
-            >
-              <Field
-                label="المبلغ"
-                hint={
-                  <>
-                    مثال: <bdi dir="ltr">50</bdi> أو <bdi dir="ltr">-20</bdi>
-                  </>
-                }
-              >
-                <LtrInput
-                  dir="ltr"
-                  inputMode="decimal"
-                  type="number"
-                  start="$"
-                  value={adjustAmount}
-                  onChange={(e) => setAdjustAmount(e.target.value)}
-                />
-              </Field>
-              <Field label="السبب" hint="يظهر في سجل الحركات.">
-                <TextInput value={adjustNote} onChange={(e) => setAdjustNote(e.target.value)} />
-              </Field>
-              <Button
-                variant="primary"
-                block
-                loading={adjustBalance.isPending}
-                disabled={!amountOk}
-                onClick={() => void submit()}
-              >
-                تحديث الرصيد
-              </Button>
-            </FormSection>
+            <WalletAdjustment
+              key={user.id}
+              userId={user.id}
+              name={nameOf(user)}
+              onBusy={setBusy}
+              onChanged={onChanged}
+            />
 
             <section className="space-y-3" aria-labelledby="member-logs">
               <h3 id="member-logs" className="text-[15px] font-bold">
@@ -458,7 +394,7 @@ function MemberSheet({
                           {formatRelative(tx.createdAt)}
                         </p>
                       </div>
-                      <SignedUsd value={Number(tx.amount) || 0} />
+                      <SignedDinars value={Number(tx.amount) || 0} />
                     </li>
                   ))}
                 </ul>
@@ -467,12 +403,11 @@ function MemberSheet({
           </div>
         ) : null}
       </Sheet>
-      {dialog}
     </>
   );
 }
 
-/** A one-off banana code of a dollar value, made here and read out to a member. */
+/** A one-off code denominated in dinars. */
 function BananCodeSheet({
   open,
   onOpenChange,
@@ -502,14 +437,14 @@ function BananCodeSheet({
         onOpenChange(next);
       }}
       title="كود بنانتو جديد"
-      description="كود بقيمة بالدولار يُدخله العضو في محفظته."
+      description="كود بقيمة بالدينار العراقي يُدخله العضو في محفظته."
       dismissible={!createBananCodeAction.isPending}
       footer={
         <Button
           variant="primary"
           block
           loading={createBananCodeAction.isPending}
-          disabled={!bananAmount}
+          disabled={!Number.isSafeInteger(Number(bananAmount)) || Number(bananAmount) <= 0}
           onClick={() => createBananCodeAction.mutate(Number(bananAmount))}
         >
           إنشاء الكود
@@ -521,8 +456,9 @@ function BananCodeSheet({
           <LtrInput
             dir="ltr"
             type="number"
-            inputMode="decimal"
-            start="$"
+            inputMode="numeric"
+            step={1}
+            start="د.ع"
             value={bananAmount}
             onChange={(e) => setBananAmount(e.target.value)}
           />

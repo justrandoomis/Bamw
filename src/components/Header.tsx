@@ -368,7 +368,7 @@ export default function Header({
           icon: <span className="text-xs font-bold">🏠</span>,
           onClick: () => {
             playSound("bumper_end", 0.6);
-            void navigate({ to: "/profile" });
+            void navigate({ to: "/profile", search: { address: "default" } });
           },
         },
         {
@@ -376,7 +376,7 @@ export default function Header({
           icon: <span className="text-xs font-bold">+</span>,
           onClick: () => {
             playSound("bumper_end", 0.6);
-            void navigate({ to: "/profile" });
+            void navigate({ to: "/profile", search: { address: "add" } });
           },
         },
       ],
@@ -403,7 +403,7 @@ export default function Header({
           }`}
         >
           <div
-            className="mx-auto max-w-6xl px-4 h-16 flex items-center gap-3 w-full [&>*]:pointer-events-auto relative"
+            className="mx-auto max-w-6xl px-3 sm:px-4 h-16 flex items-center gap-2 sm:gap-3 w-full [&>*]:pointer-events-auto relative"
             dir="ltr"
           >
             {!isHome && (
@@ -423,7 +423,7 @@ export default function Header({
 
             {showSearch ? (
               <div
-                className={`flex-1 relative transition-all duration-300 z-0 ${isMenuOpen ? "opacity-30 blur-sm !pointer-events-none [&_*]:!pointer-events-none" : "opacity-100"}`}
+                className={`min-w-0 flex-1 relative transition-all duration-300 z-0 ${isMenuOpen ? "opacity-30 blur-sm !pointer-events-none [&_*]:!pointer-events-none" : "opacity-100"}`}
               >
                 <form
                   role="search"
@@ -556,6 +556,7 @@ export default function Header({
 
             {isHome && user?.isAdmin && (
               <button
+                style={{ visibility: isMenuOpen ? "hidden" : "visible" }}
                 onPointerDown={() => {
                   playSound("bumper_end", 0.6);
                   navigate({ to: "/admin" });
@@ -568,6 +569,19 @@ export default function Header({
               </button>
             )}
 
+            <button
+              type="button"
+              aria-label={t("المحفظة")}
+              style={{ visibility: isMenuOpen ? "hidden" : "visible" }}
+              onClick={() => {
+                playSound("bumper_end", 0.6);
+                onNavigate("wallet");
+              }}
+              className={`flex size-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full shadow-sm active:scale-95 ${chip}`}
+            >
+              <Wallet className="size-5" aria-hidden />
+            </button>
+
             {showProfile && (
               <FlowerMenu
                 className="z-[60] shrink-0"
@@ -576,13 +590,10 @@ export default function Header({
                 endAngle={180}
                 togglerSize={48}
                 itemSize={40}
-                petalGap={24}
+                petalGap={76}
                 backgroundColor="rgba(0, 0, 0, 0.55)"
                 iconColor="white"
-                onOpenChange={(isOpen) => {
-                  setIsMenuOpen(isOpen);
-                  if (isOpen) playSound("bumper_end", 0.6);
-                }}
+                onOpenChange={setIsMenuOpen}
               >
                 <div
                   className={`h-12 w-12 rounded-full overflow-hidden border-2 shrink-0 shadow-md relative group flex items-center justify-center ${

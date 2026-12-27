@@ -193,6 +193,41 @@ beforeEach(() => {
   viewer = member;
 });
 
+describe("the first page of a conversation", () => {
+  it("loads a known order thread and scrolls back without a count, queue or order scan", async () => {
+    await seedThread({ id: "thr_fast", orderId: "ord_fast", chatType: "ORDER_SUPPORT" });
+    seedOrder("ord_fast", member.id, "thr_fast");
+    for (const id of ["a", "b", "c"]) {
+      const createdAt = "2026-01-01T12:00:00.000Z";
+      const doc = { id, threadId: "thr_fast", senderRole: "user", text: id, createdAt };
+      db.raw
+        .prepare("INSERT INTO messages (id, thread_id, doc, created_at) VALUES (?, ?, ?, ?)")
+        .run(id, doc.threadId, JSON.stringify(doc), createdAt);
+    }
+    db.reset();
+    const url = "?threadId=thr_fast&orderId=ord_fast&pageOnly=1&limit=2";
+    const first = await get(url);
+    expect(first.status).toBe(200);
+    expect(first.body).toMatchObject({ hasMore: true, messages: [{ id: "b" }, { id: "c" }] });
+    expect(first.body.queueMetrics).toBeUndefined();
+    const older = await get(url + "&before=" + encodeURIComponent(first.body.nextCursor));
+    expect(older.body).toMatchObject({ hasMore: false, messages: [{ id: "a" }] });
+    expect(db.log.filter((sql) => /FROM messages/i.test(sql))).toHaveLength(2);
+    expect(db.log.join("\n")).not.toMatch(/COUNT\(|FROM orders|FROM store_kv/i);
+    const byOrder = await get("?orderId=ord_fast&pageOnly=1");
+    expect(byOrder.body.thread.id).toBe("thr_fast");
+    expect((await store.getPaginatedMessages("thr_fast")).totalCount).toBe(3);
+  });
+
+  it("does not grant access to a different thread through an owned order", async () => {
+    await seedThread({ id: "thr_private", userId: "another" });
+    seedOrder("ord_owned", member.id, "thr_owned");
+    const url = "?threadId=thr_private&orderId=ord_owned";
+    expect((await get(url + "&pageOnly=1")).status).toBe(404);
+    expect((await get(url + "&action=queue")).status).toBe(404);
+  });
+});
+
 describe("automatic team availability", () => {
   it("only accepts admin activity and expires by server time across devices", async () => {
     db.raw.exec("DELETE FROM store_kv WHERE key = 'admin_last_activity'");

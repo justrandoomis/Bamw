@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 
 import { TelegramLayout } from "@/components/telegram/TelegramLayout";
 import type { RechargeRequestWithUser } from "@/lib/types";
+import { EshopProof, RechargeAmount } from "@/components/wallet/RechargeDetails";
+import { requestedAmount } from "@/lib/wallet-money";
 
 /**
  * Operator review of wallet top-ups, inside the Telegram Mini App.
@@ -103,14 +105,15 @@ function RequestCard({
           </p>
         </div>
         <div className="shrink-0 text-left">
-          <p className="text-xl font-black text-[var(--brand-red)]">{money(request.amount)}</p>
+          <RechargeAmount request={request} />
           <p className="text-[11px] font-bold text-[var(--ink-mute)]">
             {METHOD_LABEL[request.method] ?? request.method}
           </p>
         </div>
       </div>
 
-      <ProofImage requestId={request.id} />
+      {!settled && request.eshopCode && <EshopProof key={request.id} code={request.eshopCode} />}
+      {request.proofUrl && <ProofImage requestId={request.id} />}
 
       {settled ? (
         <div className="flex items-center justify-center gap-2 rounded-2xl bg-surface-2 py-3 text-sm font-black">
@@ -118,7 +121,10 @@ function RequestCard({
             <>
               <BadgeCheck className="h-4 w-4 text-emerald-600" />
               <span className="text-emerald-600">
-                تمت الموافقة — {money(request.creditedAmount ?? request.amount)}
+                تمت الموافقة —{" "}
+                {request.creditedAmount != null
+                  ? money(request.creditedAmount)
+                  : requestedAmount(request)}
               </span>
             </>
           ) : (
@@ -182,10 +188,19 @@ function WalletReviewPage() {
   });
 
   const decide = useMutation({
-    mutationFn: ({ id, approve }: { id: string; approve: boolean }) =>
+    mutationFn: ({
+      id,
+      approve,
+      expectedIqd,
+    }: {
+      id: string;
+      approve: boolean;
+      expectedIqd?: number;
+    }) =>
       reviewApi<{ creditedAmount?: number; balance?: number }>({
         action: approve ? "approve" : "reject",
         requestId: id,
+        expectedIqd,
       }),
     onSuccess: (result, variables) => {
       setMessage(
@@ -198,11 +213,13 @@ function WalletReviewPage() {
     onError: (error: Error) => {
       const code = String(error.message);
       setMessage(
-        code.includes("already_settled")
-          ? "سبق أن تمت معالجة هذا الطلب"
-          : code.includes("credit_failed")
-            ? "تعذر إضافة الرصيد — الطلب ما زال معلقاً"
-            : "تعذر تنفيذ العملية",
+        code.includes("rate_changed")
+          ? "تغيّر سعر الصرف، راجع المبلغ المحدّث قبل الموافقة"
+          : code.includes("already_settled")
+            ? "سبق أن تمت معالجة هذا الطلب"
+            : code.includes("credit_failed")
+              ? "تعذر إضافة الرصيد — الطلب ما زال معلقاً"
+              : "تعذر تنفيذ العملية",
       );
       void queryClient.invalidateQueries({ queryKey: ["tg-wallet-review"] });
     },
@@ -240,7 +257,9 @@ function WalletReviewPage() {
               key={request.id}
               request={request}
               busy={decide.isPending}
-              onDecide={(approve) => decide.mutate({ id: request.id, approve })}
+              onDecide={(approve) =>
+                decide.mutate({ id: request.id, approve, expectedIqd: request.expectedIqd })
+              }
             />
           ))}
 

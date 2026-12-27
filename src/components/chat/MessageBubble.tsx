@@ -546,7 +546,7 @@ export const MessageBubble = memo(function MessageBubble({
                   {String(msg.payload["amount"] ?? "")}
                 </span>
                 <span className="text-sm font-bold tracking-wide text-[var(--peach)]">
-                  {currencySymbol || tr("د.ع")}
+                  {msg.payload["currency"] === "USD" ? "$" : tr("د.ع")}
                 </span>
               </div>
             </div>

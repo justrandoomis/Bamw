@@ -457,7 +457,6 @@ export function isDigitalOrderPreparationThread(t: Thread): boolean {
  * Strictly calculates queue position, stage, and real timestamps.
  */
 export async function calculateQueueMetrics(threadOrOrderId: string): Promise<QueueMetrics> {
-  const availability = await getAdminAvailabilityStatus();
   /*
     The queue is made of open threads, and the one being asked about may not be
     one: a closed conversation can still ask for its metrics. So the queue is
@@ -465,9 +464,10 @@ export async function calculateQueueMetrics(threadOrOrderId: string): Promise<Qu
     both being found by scanning every thread in the shop, on a customer's
     request rather than on a cron.
   */
-  const [openThreads, unfinishedOrderIds] = await Promise.all([
+  const [openThreads, unfinishedOrderIds, availability] = await Promise.all([
     listOpenThreads(),
     listUnfinishedOrderIds(),
+    getAdminAvailabilityStatus(),
   ]);
   const targetThread =
     openThreads.find((t) => t.id === threadOrOrderId || t.orderId === threadOrOrderId) ??

@@ -62,6 +62,45 @@ describe("GlobalMusicPlayer autoplay recovery", () => {
     cleanup();
   });
 
+  it("starts synchronously from the switch, and stops both elements mid-fade", () => {
+    FakeAudio.allowPlay = true;
+    useSettingsStore.getState().setMusicEnabled(false);
+    const list = ["a", "b"].map((id) => ({
+      id,
+      title: id,
+      active: true,
+      filename: id,
+      fileUrl: "/" + id,
+    }));
+    render(<GlobalMusicPlayer musicList={list} />);
+    expect(created).toHaveLength(0);
+    const { setMusicTrack, setMusicEnabled } = useSettingsStore.getState();
+    setMusicTrack("a");
+    setMusicEnabled(true);
+    expect(created[0]).toMatchObject({ paused: false, src: "/a", volume: 0.35 });
+    setMusicTrack("b");
+    expect(created[1]).toMatchObject({ paused: false, src: "/b" });
+    setMusicEnabled(false);
+    window.dispatchEvent(new Event("click"));
+    expect(created.every((audio) => audio.paused)).toBe(true);
+    expect(created).toHaveLength(2);
+  });
+
+  it("recovers a new blocked track after the previous one was muted", async () => {
+    FakeAudio.allowPlay = true;
+    render(<GlobalMusicPlayer />);
+    const { setMusicEnabled } = useSettingsStore.getState();
+    setMusicEnabled(false);
+    FakeAudio.allowPlay = false;
+    setMusicEnabled(true);
+    await Promise.resolve();
+    expect(created[1]!.paused).toBe(true);
+    FakeAudio.allowPlay = true;
+    window.dispatchEvent(new Event("touchend"));
+    expect(created[0]!.paused).toBe(true);
+    expect(created[1]!.paused).toBe(false);
+  });
+
   it("starts the music on a user gesture after the browser refused autoplay", async () => {
     render(<GlobalMusicPlayer />);
     await new Promise((r) => setTimeout(r, 0));

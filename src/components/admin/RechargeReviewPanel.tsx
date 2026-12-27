@@ -23,6 +23,8 @@ import {
   useConfirm,
 } from "./kit";
 import { methodLabel } from "./rechargeMethods";
+import { EshopProof, RechargeAmount } from "@/components/wallet/RechargeDetails";
+import { requestedAmount } from "@/lib/wallet-money";
 
 const memberName = (request: RechargeRequestWithUser) =>
   request.user?.name || request.userName || "عضو غير معروف";
@@ -134,9 +136,17 @@ export function RechargeReviewPanel({
   };
 
   const review = useMutation({
-    mutationFn: ({ id, approve }: { id: string; approve: boolean }) =>
+    mutationFn: ({
+      id,
+      approve,
+      expectedIqd,
+    }: {
+      id: string;
+      approve: boolean;
+      expectedIqd?: number;
+    }) =>
       approve
-        ? adminApi.approveRecharge(id, notes[id]?.trim() || undefined)
+        ? adminApi.approveRecharge(id, notes[id]?.trim() || undefined, expectedIqd)
         : adminApi.rejectRecharge(id, notes[id]?.trim() || undefined),
     onMutate: ({ id }) => setBusyId(id),
     onSuccess: (result: any, variables) => {
@@ -155,7 +165,9 @@ export function RechargeReviewPanel({
       // A request settled a moment ago by someone else, or a credit that did
       // not go through, must never look like it worked.
       const code = String(error?.message || "");
-      if (code.includes("already_settled")) {
+      if (code.includes("rate_changed")) {
+        toast.error("تغيّر سعر الصرف، راجع المبلغ المحدّث قبل الموافقة");
+      } else if (code.includes("already_settled")) {
         toast.error("تمت معالجة هذا الطلب بالفعل — تم تحديث القائمة");
       } else if (code.includes("credit_failed")) {
         toast.error("تعذر إضافة الرصيد، أُعيد الطلب إلى قائمة الانتظار");
@@ -173,7 +185,7 @@ export function RechargeReviewPanel({
     const ok = await confirm(
       approve
         ? {
-            title: `إضافة ${formatMoney(request.amount)} إلى محفظة ${memberName(request)}؟`,
+            title: `إضافة ${request.expectedIqd != null ? formatMoney(request.expectedIqd) : requestedAmount(request)} إلى محفظة ${memberName(request)}؟`,
             description: `${methodLabel(request.method)} · الرصيد الآن ${formatMoney(request.user?.walletBalance)}. تأكد من الإثبات قبل الموافقة.`,
             confirmLabel: "موافقة وإضافة الرصيد",
             tone: "default",
@@ -184,7 +196,7 @@ export function RechargeReviewPanel({
             confirmLabel: "رفض الطلب",
           },
     );
-    if (ok) review.mutate({ id: request.id, approve });
+    if (ok) review.mutate({ id: request.id, approve, expectedIqd: request.expectedIqd });
   };
 
   return (
@@ -213,7 +225,7 @@ export function RechargeReviewPanel({
                       </p>
                     </div>
                     <div className="shrink-0 text-end">
-                      <Money value={current.amount} className="text-[22px] font-extrabold" />
+                      <RechargeAmount request={current} />
                       <p className="text-[13px] text-muted-foreground">
                         {methodLabel(current.method)}
                       </p>
@@ -224,12 +236,13 @@ export function RechargeReviewPanel({
                       key={current.id}
                       url={current.proofUrl}
                       onOpen={() => setProofUrl(current.proofUrl!)}
-                      className="h-44 w-full md:col-start-1 md:row-span-2 md:row-start-1 md:h-44"
+                      className="h-64 w-full md:col-start-1 md:row-span-2 md:row-start-1 md:h-56"
                     />
-                  ) : (
+                  ) : !current.eshopCode ? (
                     <NoProof className="h-16 w-full md:col-start-1 md:row-span-2 md:row-start-1 md:h-44" />
-                  )}
+                  ) : null}
                   <div className="min-w-0 space-y-3 md:col-start-2 md:row-start-2">
+                    {current.eshopCode && <EshopProof key={current.id} code={current.eshopCode} />}
                     <KeyValue
                       items={[
                         {
@@ -237,21 +250,16 @@ export function RechargeReviewPanel({
                           value: <Money value={current.user?.walletBalance} />,
                         },
                         { label: "وقت الطلب", value: formatRelative(current.createdAt) || "—" },
-                        ...(current.eshopCode
-                          ? [
-                              {
-                                label: "الكود",
-                                value: current.eshopCode,
-                                ltr: true,
-                                copy: current.eshopCode,
-                              },
-                            ]
-                          : []),
                         ...(current.user?.email
                           ? [{ label: "البريد", value: current.user.email, ltr: true }]
                           : []),
                         ...(current.user?.isAdmin
-                          ? [{ label: "الحساب", value: <StatusBadge tone="info">مشرف</StatusBadge> }]
+                          ? [
+                              {
+                                label: "الحساب",
+                                value: <StatusBadge tone="info">مشرف</StatusBadge>,
+                              },
+                            ]
                           : []),
                       ]}
                     />
@@ -307,7 +315,7 @@ export function RechargeReviewPanel({
                             {request.proofUrl ? "" : " · بلا إثبات"}
                           </span>
                         </span>
-                        <Money value={request.amount} className="font-bold" />
+                        <bdi className="font-bold">{requestedAmount(request)}</bdi>
                       </button>
                     </li>
                   ))}
@@ -416,7 +424,7 @@ export function RechargeReviewPanel({
             <KeyValue
               items={[
                 { label: "القرار", value: <Decision request={openSettled} /> },
-                { label: "المطلوب", value: <Money value={openSettled.amount} /> },
+                { label: "المطلوب", value: <bdi>{requestedAmount(openSettled)}</bdi> },
                 { label: "وصل إلى المحفظة", value: <CreditedAmount request={openSettled} /> },
                 { label: "بواسطة", value: reviewer(openSettled) },
                 {
@@ -465,14 +473,10 @@ function Decision({ request }: { request: RechargeRequestWithUser }) {
 }
 
 function CreditedAmount({ request }: { request: RechargeRequestWithUser }) {
-  const bonus = request.creditedAmount != null && request.creditedAmount !== request.amount;
-  return (
-    <span className="inline-flex items-baseline gap-1.5">
-      <Money value={request.creditedAmount ?? request.amount} />
-      {bonus ? (
-        <span className="text-[12px] font-bold text-[var(--adm-success-ink)]">+مكافأة</span>
-      ) : null}
-    </span>
+  return request.creditedAmount != null ? (
+    <Money value={request.creditedAmount} />
+  ) : (
+    <bdi>{requestedAmount(request)}</bdi>
   );
 }
 

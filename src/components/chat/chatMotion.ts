@@ -13,6 +13,9 @@
  * the browser has no Web Animations (the element simply appears).
  */
 
+import { prefersReducedMotion } from "@/hooks/useReducedMotion";
+export { prefersReducedMotion };
+
 /** A soft spring (about 0.5 s, a 3 % overshoot), as a CSS `linear()` curve. */
 const SPRING_CURVE =
   "linear(0, 0.042, 0.144, 0.274, 0.413, 0.547, 0.666, 0.767, 0.849, 0.912, 0.958, 0.991, 1.012, 1.024, 1.03, 1.032, 1.03, 1.027, 1.022, 1.018, 1.014, 1.01, 1.007, 1.004, 1.003, 1)";
@@ -29,28 +32,16 @@ export function spring(): string {
   return springEasing;
 }
 
-export function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 function canAnimate(el: Element | null): el is HTMLElement {
   return Boolean(el && typeof (el as HTMLElement).animate === "function");
 }
 
 /**
  * A message that has just arrived: up from below and in, growing from the
- * corner of its own side. Reduced motion: a short fade.
+ * corner of its own side.
  */
 export function animateBubbleIn(el: HTMLElement | null, mine: boolean): void {
-  if (!canAnimate(el)) return;
-  if (prefersReducedMotion()) {
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "linear" });
-    return;
-  }
+  if (!canAnimate(el) || prefersReducedMotion()) return;
   el.style.transformOrigin = mine ? "bottom right" : "bottom left";
   el.animate(
     [
@@ -80,14 +71,7 @@ export function revealText(el: HTMLElement | null): void {
 
 /** One of the three typing dots: an endless bob, a third of a beat after the last. */
 export function bobDot(el: HTMLElement | null, index: number): Animation | null {
-  if (!canAnimate(el)) return null;
-  if (prefersReducedMotion()) {
-    return el.animate([{ opacity: 0.35 }, { opacity: 1 }, { opacity: 0.35 }], {
-      duration: 1200,
-      delay: index * 200,
-      iterations: Infinity,
-    });
-  }
+  if (!canAnimate(el) || prefersReducedMotion()) return null;
   return el.animate(
     [
       { transform: "translate3d(0, 0, 0)", opacity: 0.45 },

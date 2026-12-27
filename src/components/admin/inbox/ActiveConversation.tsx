@@ -51,6 +51,7 @@ import { TypingIndicator } from "@/components/chat/TypingIndicator";
 import { createTypingBeacon } from "@/components/chat/typingSignal";
 import { MessageCard } from "./MessageCard";
 import { AccountToolsModal } from "./AccountToolsModal";
+import { ChatWalletCredit } from "../WalletAdjustment";
 import { QuickRepliesModal } from "./QuickRepliesModal";
 import { DEFAULT_QUICK_REPLIES } from "./QuickRepliesData";
 import { SendGuideButton } from "./SendGuideButton";
@@ -1021,7 +1022,11 @@ export function ActiveConversation({
           onUpload={handleFileUpload}
           onOpenQuickReplies={openQuickReplies}
           tools={
-            isOrderConversation ? (
+            <>
+            {thread.userId && thread.status === "open" && (
+              <ChatWalletCredit key={thread.id} threadId={thread.id} userId={thread.userId} name={thread.userName} />
+            )}
+            {isOrderConversation ? (
               <>
                 <button
                   type="button"
@@ -1045,7 +1050,8 @@ export function ActiveConversation({
                   />
                 ) : null}
               </>
-            ) : null
+            ) : null}
+            </>
           }
         />
 

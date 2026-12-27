@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { m, AnimatePresence } from "motion/react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * Cycles a short list of words in place, used for the market's animated
@@ -15,11 +16,13 @@ export default function TextFlip({
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
+    if (reduced || words.length < 2) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => clearInterval(id);
-  }, [words.length, interval]);
+  }, [words.length, interval, reduced]);
 
   return (
     <span className={`relative inline-flex h-[1.4em] items-center overflow-hidden ${className}`}>

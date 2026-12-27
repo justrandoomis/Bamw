@@ -12,6 +12,7 @@ import { toPublicUser } from "@/lib/db.server";
 import { body, guard, json } from "@/lib/http.server";
 import { membersByIds, searchMembers } from "@/lib/member-lookup.server";
 import { requireAdmin } from "@/lib/session.server";
+import { applyStaffAdjustment } from "@/lib/wallet-adjustment.server";
 
 export const Route = createFileRoute("/api/admin/users")({
   server: {
@@ -55,7 +56,7 @@ export const Route = createFileRoute("/api/admin/users")({
           }
 
           const users = await listAllUsers();
-          const rechargeRequests = await listAllRechargeRequests();
+          const rechargeRequests = await listAllRechargeRequests({ users });
           return json({ users: users.map(toPublicUser), rechargeRequests });
         }),
       POST: async ({ request }) =>
@@ -64,8 +65,12 @@ export const Route = createFileRoute("/api/admin/users")({
           const data = await body<any>(request);
 
           if (data.action === "adjust_balance") {
+            if (data.currency != null || data.operationId != null || data.threadId != null) {
+              const result = await applyStaffAdjustment(data, admin);
+              return "error" in result ? json(result, { status: 409 }) : json(result);
+            }
             const amount = Number(data.amount);
-            if (!Number.isFinite(amount) || Math.abs(amount) > 1_000_000_000 || amount === 0) {
+            if (!Number.isSafeInteger(amount) || Math.abs(amount) > 1_000_000_000 || amount === 0) {
               return json({ error: "invalid_amount" }, { status: 400 });
             }
             try {
@@ -92,6 +97,7 @@ export const Route = createFileRoute("/api/admin/users")({
 
             const reviewer = {
               id: admin.id,
+              expectedIqd: data.expectedIqd,
               name: admin.name,
               source: "admin_panel",
               ...(typeof data.adminNotes === "string" && data.adminNotes.trim()
@@ -123,7 +129,7 @@ export const Route = createFileRoute("/api/admin/users")({
 
           if (data.action === "create_banan_code") {
             const amount = Number(data.amount);
-            if (!Number.isFinite(amount) || amount <= 0 || amount > 1_000_000_000) {
+            if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 1_000_000_000) {
               return json({ error: "invalid_amount" }, { status: 400 });
             }
             const code = await createBananCode(amount);
