@@ -13,6 +13,15 @@ import { LEGACY_TR } from "./i18n.tr";
  */
 export const translations: Record<string, LegacyEntry> = {
   /* Wallet, support transfers, delivery addresses and gift cards. */
+  "اليابان": { en: "Japan", ku: "ژاپۆن" },
+  "اختر فئة البطاقة": {
+    en: "Choose a card value",
+    ku: "بەهای کارتەکە هەڵبژێرە",
+  },
+  "عرض كل الفئات": {
+    en: "Show all denominations",
+    ku: "هەموو بەهاکان پیشان بدە",
+  },
   "نرسل طلب التحويل إلى محادثة الدعم البشري. إرسال الطلب لا يخصم من رصيدك.": {
     en: "We’ll send your transfer request to a support agent in chat. Sending it won’t deduct anything from your balance.",
     ku: "داواکاری گواستنەوەکەت لە چاتدا بۆ کارمەندی پشتگیری دەنێرین. بە ناردنی داواکاری هیچ بڕێک لە باڵانسەکەت کەم نابێتەوە.",

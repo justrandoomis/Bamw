@@ -67,6 +67,31 @@ export function getNintendoCardImage(product: Record<string, any>): string {
   return resolveNintendoImageUrl(product, "listing-card");
 }
 
+// Mount inside LazySection so square-art sorting and image resolution wait
+// for the shelf to approach the viewport. Keep the same cards across taps.
+function CartridgeShelf({
+  adminProducts,
+  clickedId,
+  onSelect,
+}: Omit<React.ComponentProps<typeof CartridgeStrip>, "games"> & { adminProducts: any[] }) {
+  const cartridgeCards = useMemo(
+    () =>
+      squareCardFirst(adminProducts.filter((p) => isGameProduct(p))).map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        title: p.titleEn || p.english_name || p.title || "Game",
+        price: p.price ?? 0,
+        image: getNintendoMediaUrl(p, "square-card"),
+        source: p,
+        subtitle: p.developer || p.publisher || "Nintendo Switch",
+        rating: p.metacriticRating ?? null,
+        platform: p.platform,
+      })),
+    [adminProducts],
+  );
+  return <CartridgeStrip games={cartridgeCards} clickedId={clickedId} onSelect={onSelect} />;
+}
+
 export default function HomeView({
   initialGames,
   onGameClick,
@@ -162,38 +187,14 @@ export default function HomeView({
     () => adminProducts.filter((p) => getProductCategory(p) === "used").slice(0, 12),
     [adminProducts],
   );
-  const cartridgeGames = useMemo(
-    () => squareCardFirst(adminProducts.filter((p) => isGameProduct(p))),
+  const hasCartridges = useMemo(
+    () => adminProducts.some((p) => isGameProduct(p)),
     [adminProducts],
   );
   const shows = (items: unknown[]) => shelvesLoading || items.length > 0;
 
   /*
-    The cartridge shelf's cards, built once per catalogue.
-
-    This mapping was inline in the JSX, so every render of the home page —
-    each tap on a cartridge, each catalogue answer — rebuilt two thousand
-    card objects with an artwork lookup each, and handed the strip a new
-    list, so none of its (memoised) cartridges could skip re-rendering.
-  */
-  const cartridgeCards = useMemo(
-    () =>
-      cartridgeGames.map((p) => ({
-        id: p.id,
-        slug: p.slug,
-        title: p.titleEn || p.english_name || p.title || "Game",
-        price: p.price ?? 0,
-        image: getNintendoMediaUrl(p, "square-card"),
-        source: p,
-        subtitle: p.developer || p.publisher || "Nintendo Switch",
-        rating: p.metacriticRating ?? null,
-        platform: p.platform,
-      })),
-    [cartridgeGames],
-  );
-
-  /*
-    Stable for the same reason: a new function on every render made every
+    A new function on every render made every
     cartridge on the shelf re-render on every tap. Start navigation on the tap
     itself. The animation can run while the route arrives.
   */
@@ -485,7 +486,7 @@ export default function HomeView({
         </SectionErrorBoundary>
 
         {/* Section 3: Existing cartridge shelf, moved without changing its cards or order */}
-        {shows(cartridgeGames) ? (
+        {shelvesLoading || hasCartridges ? (
           <SectionErrorBoundary sectionName="CartridgeShelf">
             <section className="relative mt-2 pb-2 w-full max-w-full">
               <div className="mb-3 px-4 sm:px-8 flex items-center justify-between">
@@ -496,15 +497,8 @@ export default function HomeView({
 
               <div className="relative mb-6 mt-2 min-h-[200px] w-full max-w-full">
                 <LazySection placeholder={<CartridgeSkeleton />}>
-                  <CartridgeStrip
-                    /*
-                    Square art first here too. `adminProducts` is already
-                    `onlyPictured`, so nothing artwork-less reaches the front
-                    page at all — but a box-cover-only game still draws a
-                    placeholder in this square window, and it belongs behind
-                    the ones that fill it.
-                  */
-                    games={cartridgeCards}
+                  <CartridgeShelf
+                    adminProducts={adminProducts}
                     clickedId={clickedCartridgeId}
                     onSelect={selectCartridge}
                   />

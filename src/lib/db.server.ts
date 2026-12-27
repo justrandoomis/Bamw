@@ -1005,10 +1005,11 @@ async function loadStore(options?: {
       .filter(isValidProductRecord)
       .map(normalizeProductRecord);
 
-    // If products is completely empty, attempt recovery from game_catalog table
+    // Only a full catalogue can need recovery. Metadata reads deliberately
+    // leave products empty and must not load 2,000 game records instead.
     const currentProducts = doc.products as Product[];
     const productsFromRows = currentProducts.length > 0;
-    if (currentProducts.length === 0) {
+    if (!skipProducts && currentProducts.length === 0) {
       try {
         const catalogRows = await d1RawAll<any>(
           `SELECT id, game_id, title, english_name, canonical_name, slug, release_date, description_en, description_ar, publisher, developer, box_front_url, cover_front_url, cover_box_url, metacritic_score, genres, is_active FROM game_catalog WHERE is_active = 1 OR is_active IS NULL LIMIT 2000`,
@@ -1765,7 +1766,9 @@ export async function getAdminAvailabilityConfig(): Promise<AdminAvailabilityCon
       };
     }
   }
-  const store = await getStore();
+  // Legacy availability lives on the base store row. Keep the existing
+  // full-snapshot fallback if the independent metadata read fails.
+  const store = await getStoreMeta().catch(() => getStore());
   const raw = store.settings?.["admin_availability"];
   if (raw && typeof raw === "object") {
     return { ...DEFAULT_AVAILABILITY_CONFIG, ...(raw as Partial<AdminAvailabilityConfig>) };
@@ -1836,8 +1839,10 @@ export async function recordAdminActivity() {
   );
 }
 
-export async function getAdminAvailabilityStatus(): Promise<AdminAvailabilityStatus> {
-  const config = await getAdminAvailabilityConfig();
+export async function getAdminAvailabilityStatus(
+  loadedConfig?: AdminAvailabilityConfig,
+): Promise<AdminAvailabilityStatus> {
+  const config = loadedConfig ?? (await getAdminAvailabilityConfig());
   if (config.mode !== "activity") return checkAdminAvailability(config);
   const lastActivity = (await d1Ready())
     ? Number(

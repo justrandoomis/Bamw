@@ -11,6 +11,9 @@
 
 export const LEGACY_TR: Record<string, string> = {
   // Wallet, support transfers, delivery addresses and gift cards
+  "اليابان": "Japonya",
+  "اختر فئة البطاقة": "Kart tutarını seç",
+  "عرض كل الفئات": "Tüm tutarları göster",
   "نرسل طلب التحويل إلى محادثة الدعم البشري. إرسال الطلب لا يخصم من رصيدك.": "Transfer talebini sohbet üzerinden bir destek görevlisine ileteceğiz. Talebi gönderdiğinde bakiyenden para düşülmez.",
   "المبلغ": "Tutar",
   "عملة المبلغ": "Para birimi",

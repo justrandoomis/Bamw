@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { rememberAfterSignIn } from "@/lib/signInReturn";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 
 import AppShell from "@/components/AppShell";
@@ -180,9 +180,25 @@ function ProductPage() {
     [product, section, isGame],
   );
 
+  // Only similar games need a catalogue scan. Let the product paint first,
+  // including on client navigation when the catalogue is already in memory.
+  const products = storeData?.products;
+  const [similarFor, setSimilarFor] = useState<{ productId: string; products: typeof products }>();
+  useEffect(() => {
+    if (!isGame || !products?.length) return;
+    const ready = () => setSimilarFor({ productId, products });
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(ready, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(ready, 50);
+    return () => window.clearTimeout(timer);
+  }, [isGame, productId, products]);
+  const similarProducts =
+    similarFor?.productId === productId && similarFor.products === products ? products : undefined;
   const game = useMemo(
-    () => (product && isGame ? gameFromProduct(product, locale, storeData?.products as any) : null),
-    [product, isGame, locale, storeData?.products],
+    () => (product && isGame ? gameFromProduct(product, locale, similarProducts) : null),
+    [product, isGame, locale, similarProducts],
   );
 
   // Kept on the user's device; sent with a support message as a hint only.

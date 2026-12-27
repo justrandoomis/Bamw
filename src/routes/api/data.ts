@@ -1,6 +1,7 @@
 import { buildCommit } from "@/lib/build-commit";
 import { catalogueCacheKey } from "@/lib/catalogueCacheKey";
 import { createFileRoute } from "@tanstack/react-router";
+import { getGlobalStartContext } from "@tanstack/react-start";
 
 import {
   getCatalogVersion,
@@ -413,6 +414,24 @@ function workerCache(): Cache | undefined {
   return store?.default;
 }
 
+/** A Worker can finish the cache write after responding. Without a request
+ * context, keep awaiting the same write so it is never abandoned. */
+async function finishCacheWrite(write: Promise<void>): Promise<void> {
+  const settled = write.catch(() => undefined);
+  try {
+    const context = getGlobalStartContext() as
+      | { ctx?: { waitUntil?: (promise: Promise<unknown>) => void } }
+      | undefined;
+    if (context?.ctx?.waitUntil) {
+      context.ctx.waitUntil(settled);
+      return;
+    }
+  } catch {
+    // A request context may be unavailable or already closed.
+  }
+  await settled;
+}
+
 /**
  * The catalogue read behind `GET /api/data`, for whoever `request` is.
  *
@@ -432,21 +451,23 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
     const limit = parseInt(url.searchParams.get("limit") || "0", 10);
     const category = url.searchParams.get("category") || undefined;
 
-    const [viewer, availability] = await Promise.all([
-      getSessionUser(request),
-      getAdminAvailabilityStatus(),
+    // Activity and the shopper's deal settings can load independently. Use
+    // the same config for the staff editor and the status it describes.
+    const session = getSessionUser(request);
+    const config = getAdminAvailabilityConfig();
+    const [viewer, availability, loadedConfig, settings] = await Promise.all([
+      session,
+      config.then((value) => getAdminAvailabilityStatus(value)),
+      config,
+      session.then((user) => user?.isAdmin ? undefined : getStoreSettings().catch(() => ({}))),
     ]);
-    const availabilityConfig = viewer?.isAdmin
-      ? await getAdminAvailabilityConfig()
-      : undefined;
+    const availabilityConfig = viewer?.isAdmin ? loadedConfig : undefined;
     /*
       The occasion deals, from settings alone (no catalogue read). An
       admin's payload is what the editor saves back, so it is NEVER
       discounted — a deal price must not become the stored price.
     */
-    const deals = viewer?.isAdmin
-      ? readDealsConfig(undefined)
-      : readDealsConfig(await getStoreSettings().catch(() => ({})));
+    const deals = readDealsConfig(settings);
     const dealsKey = dealsCacheKey(deals);
 
     /*
@@ -701,10 +722,8 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
       momentary emptiness reaching here by some route this file does not
       know about cannot be pinned to a revision and handed to everyone.
 
-      The put is awaited rather than handed to `ctx.waitUntil`, because
-      `ctx` is not published to this layer — `server.ts` publishes `env`
-      and nothing else — and inventing a global to reach it would be a
-      worse trade than the few milliseconds this costs once per revision.
+      The request context published in server.ts keeps the copy alive after
+      the shopper has received the catalogue.
     */
     if (!labelHolds) {
       console.info("[catalog:label_mismatch_not_cached]", { reqId, read: catalogVersion, builtFrom });
@@ -724,9 +743,8 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
       */
       const stored = new Headers(headers);
       stored.set("cache-control", "public, max-age=86400");
-      await workerCache()
-        ?.put(cacheKey, new Response(payload, { headers: stored }))
-        .catch(() => {});
+      const cache = workerCache();
+      if (cache) await finishCacheWrite(cache.put(cacheKey, new Response(payload, { headers: stored })));
     }
     return response;
   });

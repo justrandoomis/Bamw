@@ -105,6 +105,41 @@ beforeEach(() => {
 });
 
 describe("what the admin endpoints read", () => {
+  it.each([
+    { presence: true, settings: {}, expected: "available" },
+    { presence: false, settings: {}, expected: "unavailable" },
+    { presence: false, settings: { admin_availability: { mode: "available" } }, expected: "available" },
+  ])("reads legacy presence and settings without product recovery ($expected)", async ({ presence, settings, expected }) => {
+    seed(12);
+    db.prepare("UPDATE store_kv SET value = ? WHERE key = 'store'").run(
+      JSON.stringify({ adminPresence: { online: presence }, settings }),
+    );
+    const config = await store.getAdminAvailabilityConfig();
+    expect(config.mode).toBe(expected);
+    expect(store.hasStoreSnapshot()).toBe(false);
+    expect((await store.getStoreMeta()).products).toEqual([]);
+    expect(readSql.join("\n")).not.toContain("FROM game_catalog");
+  });
+
+  it("reserves game recovery for a genuinely empty full catalogue", async () => {
+    seed(0);
+    db.exec(`CREATE TABLE game_catalog (
+      id TEXT, game_id TEXT, title TEXT, english_name TEXT, canonical_name TEXT, slug TEXT,
+      release_date TEXT, description_en TEXT, description_ar TEXT, publisher TEXT, developer TEXT,
+      box_front_url TEXT, cover_front_url TEXT, cover_box_url TEXT, metacritic_score REAL,
+      genres TEXT, is_active INTEGER
+    )`);
+    try {
+      db.exec("INSERT INTO game_catalog (id, title, is_active) VALUES ('recovered', 'Recovered', 1)");
+      expect((await store.getStoreMeta()).products).toEqual([]);
+      expect(readSql.join("\n")).not.toContain("FROM game_catalog");
+      expect((await store.getStore()).products).toMatchObject([{ id: "recovered" }]);
+      expect(readSql.filter((sql) => sql.includes("FROM game_catalog"))).toHaveLength(1);
+    } finally {
+      db.exec("DROP TABLE game_catalog");
+    }
+  });
+
   for (const count of [100, 500, 1000]) {
     it(`at ${count} products`, async () => {
       const catalogueBytes = seed(count);

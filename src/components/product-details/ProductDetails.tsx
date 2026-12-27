@@ -57,6 +57,7 @@ import {
   InspectionBlock,
 } from "./CategoryBlocks";
 import { ProductGallery } from "./ProductGallery";
+import { GiftCardSelector } from "./GiftCardSelector";
 import { HardwareProductDetails } from "./HardwareProductDetails";
 import { SectionNav } from "./SectionNav";
 import { BulletList, Section, SpecTable } from "./Section";
@@ -140,7 +141,19 @@ function DetailsBody({
   // Only variants belonging to the chosen option are offered, so the two
   // selectors can never combine into a variant that doesn't exist.
   const variantsForOption = view.variants.filter((v) => !v.optionId || v.optionId === optionId);
-  const selectedVariant = variantsForOption.find((v) => v.name === variantName);
+  const hasCardValues =
+    view.schema.id === "gift_card" &&
+    variantsForOption.length > 0 &&
+    variantsForOption.every((variant) => Number(variant.price) > 0) &&
+    !view.options.some((option) => Number(option.price) > 0);
+  const singleRegion = hasCardValues && view.options.length === 1 ? selectedOption : undefined;
+  // When switching regions, the previous region's lower headline price
+  // cannot be selected. Pick an actual value from the new region.
+  const activeName =
+    hasCardValues && !variantName
+      ? initialVariantName(variantsForOption, optionId === firstOptionId ? view.price : 0)
+      : variantName;
+  const selectedVariant = variantsForOption.find((v) => v.name === activeName);
 
   const resolvedPricing = resolveUnitPrice(product, {
     optionId: selectedOption?.id ?? null,
@@ -266,7 +279,13 @@ function DetailsBody({
             above the button, not below it, because that is the order the
             decision is made in.
           */}
-          <HeroFacts view={view} t={t} locale={locale} formatPrice={formatIQDPrice} />
+          <HeroFacts
+            view={view}
+            t={t}
+            locale={locale}
+            formatPrice={formatIQDPrice}
+            regionInSelector={!!singleRegion}
+          />
 
           {/*
             Everything the purchase needs, in one piece of clay: the price and
@@ -306,14 +325,14 @@ function DetailsBody({
                 {soldOut ? t("product.outOfStock") : t("product.inStock")}
               </span>
             </div>
-            {view.availability && !soldOut ? (
+            {view.availability && view.availability !== "in_stock" && !soldOut ? (
               <p className="mt-1.5 text-[12px] text-muted-foreground">
                 {t(`enums.availability.${view.availability}` as never)}
               </p>
             ) : null}
 
             {/* Options: one row each, the chosen one raised out of the card. */}
-            {view.options.length > 0 && (
+            {view.options.length > 0 && !singleRegion && (
               <div className="mt-4">
                 <p className="mb-2 text-[12px] font-bold text-muted-foreground">
                   {t("product.selectOption")}
@@ -332,6 +351,7 @@ function DetailsBody({
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => {
+                          if (hasCardValues && isSelected) return;
                           setOptionId(option.id);
                           setVariantName("");
                         }}
@@ -384,8 +404,16 @@ function DetailsBody({
               </div>
             )}
 
-            {/* Variants (denominations, sizes): chips, the chosen one filled. */}
-            {variantsForOption.length > 0 && (
+            {hasCardValues ? (
+              <GiftCardSelector
+                key={optionId}
+                region={singleRegion}
+                variants={variantsForOption}
+                selected={selectedVariant}
+                onSelect={setVariantName}
+                formatPrice={formatIQDPrice}
+              />
+            ) : variantsForOption.length > 0 && (
               <div className="mt-4">
                 <p className="mb-2 text-[12px] font-bold text-muted-foreground">
                   {t("product.selectVariant")}
@@ -443,7 +471,7 @@ function DetailsBody({
                 <ReleaseAlertPanel product={product} lang={locale} />
               </div>
             ) : (
-              <div className="mt-4 flex items-center gap-2.5">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
                 <div className="flex shrink-0 items-center gap-1 rounded-[18px] bg-muted/60 p-1">
                   <button
                     type="button"
@@ -474,9 +502,9 @@ function DetailsBody({
                   type="button"
                   onClick={handleAddToCart}
                   disabled={soldOut}
-                  className="flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 rounded-[18px] bg-[var(--brand-red)] px-5 text-[15px] font-black text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex min-h-[52px] min-w-0 grow basis-36 items-center justify-center gap-2 rounded-[18px] bg-[var(--brand-red)] px-2 py-2 text-[14px] font-black leading-5 text-primary-foreground min-[390px]:px-4 min-[390px]:text-[15px] disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                  <ShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {t("product.addToCart")}
                 </button>
               </div>
@@ -529,11 +557,13 @@ function HeroFacts({
   t,
   locale,
   formatPrice,
+  regionInSelector,
 }: {
   view: ProductView;
   t: ReturnType<typeof useTranslation>["t"];
   locale: ReturnType<typeof useTranslation>["locale"];
   formatPrice: (value: number) => string;
+  regionInSelector: boolean;
 }) {
   const enumLabel = (namespace: string, value: string) => {
     if (!value) return "";
@@ -559,7 +589,7 @@ function HeroFacts({
         label: t("giftCard.value"),
         value: [view.giftCard.value, view.giftCard.currency].filter(Boolean).join(" "),
       },
-      { label: t("giftCard.region"), value: view.giftCard.region },
+      { label: t("giftCard.region"), value: regionInSelector ? "" : view.giftCard.region },
       {
         label: t("giftCard.deliveryMethod"),
         value: enumLabel("deliveryMethod", view.giftCard.deliveryMethod),

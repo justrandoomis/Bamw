@@ -152,6 +152,25 @@ export default defineConfig({
                   test: /node_modules[\\/](@floating-ui|@radix-ui[\\/]react-(popper|collection|use-size|direction))[\\/]/,
                   priority: 2,
                 },
+                // Keep each framework together with its own small helpers.
+                // Both are used on the very first screen, including deep links.
+                {
+                  name: "shared-query",
+                  test: /node_modules[\\/]@tanstack[\\/](react-query|query-core)[\\/]/,
+                  priority: 2,
+                },
+                {
+                  name: "shared-router",
+                  test: /node_modules[\\/]@tanstack[\\/](react-router|router-core|history|react-store|store)[\\/]/,
+                  priority: 2,
+                },
+                // Pure, already eager catalogue helpers shared by the header,
+                // listings and details. Leave page components and lazy imports
+                // to the bundler so a visit doesn't fetch unrelated screens.
+                {
+                  name: "shared-catalogue",
+                  test: /src[\\/]lib[\\/](img|productPricing|purchasable|listingOrder|nintendoImages|imagePreloader|catalog-cache|exchange-rate|banana-price|pageTitle|maintenance)\.ts$/,
+                },
               ],
             },
           },
