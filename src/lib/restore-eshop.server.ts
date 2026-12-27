@@ -151,8 +151,9 @@ async function updateListings(
   );
   if (!snapshot?.rev) throw new Error("No catalogue revision");
   const rows = await d1All<{ key: string; value: string }>(
-    `SELECT key, value FROM store_kv WHERE key IN (${keys.map(() => "?").join(",")}) ORDER BY key`,
-    ...keys,
+    "SELECT key, value FROM store_kv WHERE key IN (?, ?) ORDER BY key",
+    keys[0],
+    keys[1] ?? keys[0],
   );
   const now = new Date().toISOString();
   const products = rows.map((r) => transform(JSON.parse(r.value), now));
