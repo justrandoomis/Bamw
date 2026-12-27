@@ -91,36 +91,6 @@ export default {
     if (crossSite) return withSecurityHeaders(crossSite, new URL(request.url));
 
     try {
-      // Temporary single-object recovery. Accept only the pre-authorized
-      // original image, and never replace a file uploaded by the merchant.
-      if (request.method === "PUT" && new URL(request.url).pathname === "/api/restore-payment-image") {
-        const url = new URL(request.url);
-        const done = (status: number) => withSecurityHeaders(
-          new Response(null, { status, headers: { "cache-control": "no-store" } }), url,
-        );
-        const fingerprint = async (bytes: ArrayBuffer | Uint8Array<ArrayBuffer>) =>
-          Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
-            b => b.toString(16).padStart(2, "0")).join("");
-        const bearer = request.headers.get("authorization") ?? "";
-        if (url.origin !== "https://banan.to" || env.APP_ENV !== "production" ||
-            Date.now() >= Date.UTC(2026, 11, 27, 18, 0) || !/^Bearer [0-9a-f]{64}$/.test(bearer) ||
-            await fingerprint(new TextEncoder().encode(bearer.slice(7))) !== "27676e32aafe05ffa4cb75c81ae43e0c2601a4351cb904760d14b1d6385be40f")
-          return done(403);
-        if (request.headers.get("content-length") !== "90458" || request.headers.get("content-type") !== "image/jpeg")
-          return done(400);
-        const bytes = await request.arrayBuffer();
-        if (await fingerprint(bytes) !== "3d71eb1901c7b6f50b7b3bf2ef045d76dd0709bc2b3a16324dc4d645807c53a9") return done(422);
-        const { getStoreSettings } = await import("./lib/db.server");
-        const configured = String((await getStoreSettings()).rafidainQR ?? "");
-        if (!/^\/api\/files\/wallets\/f_[a-f0-9]{16}\.png$/.test(configured) ||
-            await fingerprint(new TextEncoder().encode(configured)) !== "a8a31285fa7e01c374f289bd2e780578bf121749bb196722c0531f9a4d1c558b")
-          return done(409);
-        const object = await env.BANANTO_PRIVATE_BUCKET.put(configured.slice("/api/".length), bytes, {
-          onlyIf: { etagDoesNotMatch: "*" },
-          httpMetadata: { contentType: "image/jpeg", cacheControl: "private, no-store" },
-        });
-        return done(object ? 201 : 412);
-      }
       /*
         The Cloudflare bindings ride on the request context — `publishEnv(env)`
         downstream is what makes D1, R2 and the queue reachable. The handler
@@ -240,7 +210,7 @@ export default {
     const firedAt = new Date(Number(event?.scheduledTime) || Date.now());
     const slowSweeps = firedAt.getUTCMinutes() % 15 === 0;
 
-    const tasks: Promise<unknown>[] = halfHourly
+    const tasks = halfHourly
       ? [
           processReleaseAlerts(),
           processHeldReferralRewards(),
@@ -256,14 +226,6 @@ export default {
           processDueContests(),
         ];
 
-    // Release 2026-12-27 only. The native batch is atomic, guarded by a
-    // one-time receipt, and runs outside all customer and admin requests.
-    if (env.APP_ENV === "production" && env.bananto?.batch && cron === "* * * * *" &&
-        firedAt.getTime() < Date.UTC(2026, 11, 28)) {
-      tasks.push(import("./lib/restore-eshop.server").then(async ({ correctEshopDescription }) => {
-        await correctEshopDescription();
-      }));
-    }
     const results = await Promise.allSettled(tasks);
     for (const result of results) {
       if (result.status === "rejected") {
