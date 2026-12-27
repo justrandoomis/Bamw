@@ -208,9 +208,9 @@ async function threadOwner(threadId: string): Promise<string | undefined> {
 async function notifyHumanRequest(
   thread: Thread,
   user: { id: string; name?: string; phone?: string; username?: string },
-  lastText: string,
+  customerText?: string,
 ): Promise<void> {
-  const excerpt = clampPreview(lastText);
+  // Telegram checks the full customer message for sensitive content before shortening it.
   const payload = {
     thread: {
       id: thread.id,
@@ -219,7 +219,7 @@ async function notifyHumanRequest(
       ...(thread.chatType ? { chatType: thread.chatType } : {}),
     },
     message: {
-      text: `🙋 طلب التحدث مع الإدارة${excerpt ? `\n${excerpt}` : ""}`,
+      text: `🙋 طلب التحدث مع الإدارة${customerText ? `\n${customerText}` : ""}`,
       senderRole: "user" as const,
     },
     user: { id: user.id, name: user.name, phone: user.phone, username: user.username },
@@ -915,8 +915,9 @@ export const Route = createFileRoute("/api/chat")({
               through the outbox — which never throws — so a Telegram outage
               still cannot turn a customer's request for help into an error.
             */
-            if (announce) {
-              await notifyHumanRequest(humanThread, user, humanThread.lastMessagePreview ?? "");
+            if (announce && !user.isService) {
+              // The button supplies no message. The thread preview may be a staff reply.
+              await notifyHumanRequest(humanThread, user);
             }
 
             return json({
@@ -1358,7 +1359,7 @@ export const Route = createFileRoute("/api/chat")({
                 message: {
                   text: data.text || (audioUrl ? "🎤 رسالة صوتية" : undefined),
                   imageUrl: data.imageUrl,
-                  senderRole: "user" as const,
+                  senderRole,
                 },
                 user: { id: user.id, name: user.name, phone: user.phone, username: user.username },
               };
@@ -1542,7 +1543,9 @@ export const Route = createFileRoute("/api/chat")({
 
           current = await saveThread(current);
           if (handedOver) {
-            if (!hasAttachment) await notifyHumanRequest(current, user, data.text ?? "");
+            if (!hasAttachment && senderRole === "user") {
+              await notifyHumanRequest(current, user, data.text);
+            }
             await chatRealtime.broadcastThread(current);
           }
 

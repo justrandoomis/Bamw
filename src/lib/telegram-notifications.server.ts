@@ -1,4 +1,5 @@
 import { isVideoUploadUrl } from "./uploads";
+import { looksLikeSecret } from "./support/sensitive";
 import { readOrderItemSelection, selectionSummary } from "./orderItemSelection";
 import { telegramAdminIds } from "./telegram-admin.server";
 import {
@@ -232,14 +233,15 @@ async function sendToAdminRoute(
     the whole notification.
   */
   const TELEGRAM_MESSAGE_LIMIT = 4096;
+  const limit = TELEGRAM_MESSAGE_LIMIT - withRoutePrefix(route, "").length;
   let body = text;
-  if (body.length > TELEGRAM_MESSAGE_LIMIT) {
+  if (body.length > limit) {
     /*
       Cut on a line boundary, and never inside a tag or an entity: a slice
       through `<b>…` or `&amp;` is a message Telegram refuses whole with
       "can't parse entities" — the same total loss the trim exists to avoid.
     */
-    let cut = body.slice(0, TELEGRAM_MESSAGE_LIMIT - 60);
+    let cut = body.slice(0, limit - 60).replace(/[\uD800-\uDBFF]$/u, "");
     const lastBreak = cut.lastIndexOf("\n");
     if (lastBreak > cut.length * 0.6) cut = cut.slice(0, lastBreak);
     cut = cut.replace(/<[^>]*$/, "").replace(/&[^;\s]*$/, "");
@@ -420,6 +422,39 @@ export async function notifyAdminNewOrder(params: {
   return sent;
 }
 
+// Extra cases in customer chat, including pasted logins without field labels.
+const PRIVATE_CHAT_PATTERNS = [
+  /^\s*\d{4,8}\s*$/m,
+  /(?:رمز|كود|\bcode)\s*[:=-]?\s*\d{4,8}(?!\d|-\d)/i,
+  /(?:كلم[ةه]\s*(?:السر|المرور)|باسو+رد|\b(?:pass|passwd|pwd|pin|passcode)\b)\s*[:=]/i,
+  /[^\s@]@[^\s@]+\.[^\s@]+|(?:密码|密碼|\bbearer\b)\s*\S+/i,
+  /(?:^|\s)[\w.-]{3,}[|:;,][\w@!#$%*-]{4,}(?=\s|$)/,
+  /(?:^|\s)[\w.-]{3,}\s+(?=\S*[a-z])(?=\S*\d)[\w@!#$%*]{5,}(?=\s|$)/i,
+];
+
+/**
+ * Check the whole message before escaping or shortening it. A login and its
+ * password can span lines, and redacting just the label can expose the value.
+ */
+function customerMessagePreview(value?: string): string {
+  const text = typeof value === "string" ? value.trim() : "";
+  if (!text) return "";
+
+  const normalized = text
+    .normalize("NFKC")
+    .replace(/\p{Cf}/gu, "")
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+  if (
+    findForbiddenSecret(normalized) ||
+    looksLikeSecret(normalized) ||
+    PRIVATE_CHAT_PATTERNS.some((pattern) => pattern.test(normalized))
+  ) {
+    return "\n🔒 قد تحتوي الرسالة على بيانات حساسة. افتحها من لوحة الإدارة.";
+  }
+  return `\n📝 <b>نص الرسالة:</b>\n${escapeHtml(text)}`;
+}
+
 /**
  * Notify Admin when a customer sends a message in human/order/support chat.
  */
@@ -437,7 +472,7 @@ export async function notifyAdminCustomerMessage(params: {
   if (message.senderRole !== "user") return { ok: false, skipped: true };
 
   const customerName = escapeHtml(user.name || user.username || "عميل بنانا");
-  // Keep free text and screenshots inside authenticated chat, including unlabeled credentials.
+  // Attachments stay behind the authenticated inbox, even when captioned.
   const path = message.imageUrl;
   const attachmentLine = !path ? "" : isVideoUploadUrl(path)
     ? "\n🎬 مقطع فيديو — افتحه من لوحة الإدارة."
@@ -447,7 +482,7 @@ export async function notifyAdminCustomerMessage(params: {
     `💬 <b>رسالة جديدة من عميل في بنانا ستور!</b> 🍌\n\n` +
     `👤 <b>المرسل:</b> ${customerName} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
     (thread.orderId ? `🔖 <b>مرتبط بطلب:</b> <code>${escapeHtml(thread.orderId)}</code>\n` : "") +
-    `${attachmentLine}\n\n` +
+    `${attachmentLine}${customerMessagePreview(message.text)}\n\n` +
     `اضغط على الزر للرد على العميل مباشرة في MiniApp 👇`;
 
   const startParam = thread.orderId ? `order_${thread.orderId}` : `chat_${thread.id}`;
@@ -458,6 +493,7 @@ export async function notifyAdminCustomerMessage(params: {
   );
 
   const sent = await sendAdminNotification("support", messageText, {
+    link_preview_options: { is_disabled: true },
     reply_markup: replyMarkup,
   });
 
@@ -555,9 +591,11 @@ export async function notifyAdminHumanSupportRequest(params: {
   const text =
     `🙋 <b>طلب تحدث مع الدعم البشري</b>\n\n` +
     `👤 <b>العميل:</b> ${who}\n` +
-    `🔗 <b>المحادثة:</b> <code>${escapeHtml(threadId)}</code>`;
+    `🔗 <b>المحادثة:</b> <code>${escapeHtml(threadId)}</code>` +
+    customerMessagePreview(params.lastUserText);
 
   return sendAdminNotification("support", text, {
+    link_preview_options: { is_disabled: true },
     reply_markup: buildInlineAppButton(
       "💬 فتح المحادثة",
       `thread_${threadId}`,

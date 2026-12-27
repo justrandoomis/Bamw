@@ -31,7 +31,7 @@ import { createSqliteD1, type FakeD1 } from "@/test/sqlite-d1";
 const db: FakeD1 = createSqliteD1();
 (globalThis as Record<string, unknown>)["__TEST_D1__"] = db;
 
-let viewer: { id: string; name: string; isAdmin?: boolean } | undefined;
+let viewer: { id: string; name: string; isAdmin?: boolean; isService?: boolean } | undefined;
 
 vi.mock("@/lib/env.server", () => ({
   env: () => undefined,
@@ -293,6 +293,22 @@ describe("a member's message", () => {
     expect(stored.body).toEqual({ text: "مرحبا" });
   });
 
+  it("queues a customer's caption alongside the attachment", async () => {
+    await seedThread({ id: "thr_photo", chatType: "AUTOMATED_SUPPORT", mode: "AI_ACTIVE" });
+    const imageUrl = "/api/files/chat/usr_buyer/shot.png";
+    const text = "هذه صورة الخطأ";
+    await post({ threadId: "thr_photo", imageUrl, text });
+    expect(notifications).toHaveLength(1);
+    expect(notifications[0].payload.message).toEqual({ senderRole: "user", imageUrl, text });
+  });
+
+  it("preserves the system role so Telegram skips service messages", async () => {
+    viewer = { ...member, isService: true };
+    await seedThread({ id: "thr_service", chatType: "GENERAL_SUPPORT", mode: "ADMIN_ACTIVE" });
+    await post({ threadId: "thr_service", text: "تحديث تلقائي" });
+    expect(notifications[0].payload.message.senderRole).toBe("system");
+  });
+
   it("keeps the thread preview to one short line", async () => {
     await seedThread({ id: "thr_long", chatType: "GENERAL_SUPPORT", mode: "ADMIN_ACTIVE" });
     await post({ threadId: "thr_long", text: "ا".repeat(3000) });
@@ -385,7 +401,8 @@ describe("«سأحوّلك للإدارة»", () => {
   it("hands the conversation to a person and tells the admins once", async () => {
     nextReply = { text: "سأحوّلك إلى فريق الدعم والإدارة الآن", escalate: true };
     await seedThread({ id: "thr_esc", chatType: "AUTOMATED_SUPPORT", mode: "AI_ACTIVE" });
-    await post({ threadId: "thr_esc", text: "أريد مشرف" });
+    const text = "أريد مشرف\n" + "تم تأخير الطلب ".repeat(20) + "هل يمكنكم المساعدة؟";
+    await post({ threadId: "thr_esc", text });
 
     const thread = await store.getThread("thr_esc");
     expect(thread).toMatchObject({
@@ -396,6 +413,7 @@ describe("«سأحوّلك للإدارة»", () => {
     });
     const asks = notifications.filter((n) => n.dedupeKey.startsWith("human_request:thr_esc:"));
     expect(asks).toHaveLength(1);
+    expect(asks[0].payload.message.text).toBe(`🙋 طلب التحدث مع الإدارة\n${text}`);
 
     // And the assistant is silent from here; the next message goes to a person.
     supportAnswer.mockClear();
@@ -413,6 +431,18 @@ describe("«سأحوّلك للإدارة»", () => {
     expect(thread).toMatchObject({ chatType: "AUTOMATED_SUPPORT", mode: "AI_ACTIVE" });
     expect(thread!.needsAdmin).toBeFalsy();
     expect(messagesOf("thr_off").some((m) => m.body?.offlineNotice)).toBe(true);
+  });
+
+  it("does not attribute a previous staff reply to the member requesting help", async () => {
+    await seedThread({
+      id: "thr_reused",
+      chatType: "GENERAL_SUPPORT",
+      mode: "WAITING_FOR_USER",
+      lastMessagePreview: "رد المشرف السابق",
+    });
+    await post({ action: "request_human" });
+    expect(notifications[0].payload.thread.id).toBe("thr_reused");
+    expect(notifications[0].payload.message.text).toBe("🙋 طلب التحدث مع الإدارة");
   });
 
   it("is announced once when the member taps «تحدث مع الإدارة» twice", async () => {
