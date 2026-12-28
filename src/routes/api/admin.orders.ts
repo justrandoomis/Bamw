@@ -26,6 +26,7 @@ import {
   ensureDigitalOrderQueueEntry,
   getDeliveryOrderState,
   mapUnmatchedDeliveryItem,
+  resolveDeliveryIssue,
   saveDeliveryDraft,
   saveQuickPaste,
   sendDeliveryCredentials,
@@ -67,6 +68,7 @@ type Action =
   | "mark_logged_in"
   | "mark_shipped"
   | "mark_delivered"
+  | "resolve_delivery_issue"
   | "complete_digital_and_next"
   /* The second door, for an order delivered outside the tool. */
   | "complete_digital_manual"
@@ -79,6 +81,7 @@ interface AdminOrderBody {
   action?: Action;
   itemId?: string;
   deliveryItemId?: string;
+  issueOpenedAt?: string;
   sourceDeliveryItemId?: string;
   targetDeliveryItemId?: string;
   email?: string;
@@ -357,6 +360,31 @@ export const Route = createFileRoute("/api/admin/orders")({
               });
               return json({ success: true, ...result });
             }
+            case "resolve_delivery_issue": {
+              if (data.orderId !== order.id || !data.threadId || !data.issueOpenedAt) {
+                return json({ error: "حدّث المحادثة للتحقق من بلاغ التسليم." }, { status: 400 });
+              }
+              try {
+                const updated = await resolveDeliveryIssue({
+                  orderId: order.id,
+                  threadId: data.threadId,
+                  issueOpenedAt: data.issueOpenedAt,
+                  adminId: admin.id,
+                  now,
+                });
+                return json({ success: true, order: redactOrder(updated, ADMIN_VIEWER) });
+              } catch (error) {
+                const code = error instanceof Error ? error.message : "";
+                if (code === "THREAD_ORDER_MISMATCH" || code === "DELIVERY_ISSUE_CHANGED") {
+                  return json(
+                    { error: "تغيّر البلاغ أو المحادثة. راجع حالة الطلب قبل المحاولة مجددًا.", code },
+                    { status: 409 },
+                  );
+                }
+                console.error("[admin.orders:resolve_delivery_issue]", { orderId: order.id, error });
+                return json({ error: "تعذّر حل بلاغ التسليم. حاول مجددًا." }, { status: 500 });
+              }
+            }
             case "complete_digital_and_next": {
               try {
                 const result = await completeDigitalOrderAndNext({
@@ -383,7 +411,7 @@ export const Route = createFileRoute("/api/admin/orders")({
                       : code === "THREAD_ORDER_MISMATCH"
                         ? "المحادثة المفتوحة لا تتبع هذا الطلب. أعد تحميل الصفحة."
                         : code === "ORDER_HAS_OPEN_DELIVERY_ISSUE"
-                          ? "لا يمكن إكمال الطلب قبل حل بلاغ التسليم المفتوح."
+                          ? "اضغط «حل بلاغ التسليم» في المحادثة بعد معالجة مشكلة العميل، ثم أكمل الطلب."
                           : code === "ORDER_ALREADY_CANCELLED"
                             ? "لا يمكن إكمال طلب ملغي."
                             : "تعذر إكمال الطلب الرقمي والانتقال للطلب التالي.";
@@ -459,7 +487,7 @@ export const Route = createFileRoute("/api/admin/orders")({
                       : code === "ORDER_NOT_FULLY_DIGITAL"
                         ? "هذا الإجراء مخصص للطلبات الرقمية الكاملة فقط."
                         : code === "ORDER_HAS_OPEN_DELIVERY_ISSUE"
-                          ? "لا يمكن إكمال الطلب قبل حل بلاغ التسليم المفتوح."
+                          ? "اضغط «حل بلاغ التسليم» في المحادثة بعد معالجة مشكلة العميل، ثم أكمل الطلب."
                           : code === "ORDER_ALREADY_CANCELLED"
                             ? "لا يمكن إكمال طلب ملغي."
                             : code === "THREAD_ORDER_MISMATCH"

@@ -3,7 +3,7 @@
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createSqliteD1, type FakeD1 } from "@/test/sqlite-d1";
 import type { Order, ProductKind, Thread } from "./types";
@@ -30,6 +30,7 @@ vi.mock("./storage.server", () => ({
 vi.mock("./whatsapp.server", () => ({ sendWhatsappMessage: async () => undefined }));
 vi.mock("./telegram-notifications.server", () => ({
   getUserTelegramChatId: async () => null,
+  sendAdminNotification: async () => undefined,
 }));
 vi.mock("./telegram.server", () => ({
   escapeHtml: (value: string) => value,
@@ -526,6 +527,176 @@ describe("digital completion against real SQLite", () => {
     });
     expect(nextThread.status).toBe("open");
     expect((await getOrder(next.id))?.status).toBe("processing");
+  });
+});
+
+describe("resolving a delivery complaint", () => {
+  const reportedAt = "2026-09-20T12:15:00.000Z";
+  const resolvedAt = "2026-09-20T14:00:00.000Z";
+  const freshDeadline = "2026-09-20T15:00:00.000Z";
+  const admin = { orderId: "issue", threadId: "thr-issue", adminId: "adm-1", adminName: "Admin" };
+  const customer = { orderId: admin.orderId, userId: "usr-issue" };
+  const resolution = { ...admin, issueOpenedAt: reportedAt, now: resolvedAt };
+  const manual = { ...admin, confirmText: "BN-issue", reason: "تم تسليم الطلب يدوياً" };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(reportedAt);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  function seedAwaiting(terminal = true) {
+    const value: Order = {
+      ...order({ id: admin.orderId, threadId: admin.threadId, terminal: true }),
+      status: "awaiting_customer_confirmation",
+      lastOtpSentAt: NOW,
+      autoCompleteAt: "2026-09-20T13:00:00.000Z",
+    };
+    // The legacy OTP seeds the first slot only. A second slot is still owed.
+    if (!terminal) value.items[0]!.quantity = 2;
+    seedOrder(value);
+    seedThread(admin.threadId, value.id);
+    db.raw
+      .prepare("UPDATE orders SET auto_complete_at = ?, last_otp_sent_at = ? WHERE id = ?")
+      .run(value.autoCompleteAt!, NOW, value.id);
+  }
+
+  it("keeps both completion paths blocked until resolution, then starts a fresh hour", async () => {
+    const { openDeliveryIssue, resolveDeliveryIssue } = await import("./order-delivery-items.server");
+    const { getThread } = await import("./db.server");
+    seedAwaiting();
+    const opened = await openDeliveryIssue(customer);
+    expect(opened.deliveryIssueOpenedAt).toBe(reportedAt);
+    await expect(completeDigitalOrderAndNext(admin)).rejects.toThrow("ORDER_HAS_OPEN_DELIVERY_ISSUE");
+    await expect(completeDigitalOrderManually(manual)).rejects.toThrow("ORDER_HAS_OPEN_DELIVERY_ISSUE");
+
+    vi.setSystemTime(resolvedAt);
+    const resolved = await resolveDeliveryIssue(resolution);
+    expect(resolved).toMatchObject({
+      status: "awaiting_customer_confirmation",
+      lastOtpSentAt: NOW,
+      autoCompleteAt: freshDeadline,
+    });
+    expect(resolved.deliveryIssueOpenedAt).toBeFalsy();
+    expect(resolved.events.filter((e) => e.type === "delivery_issue_resolved")).toEqual([
+      expect.objectContaining({ at: resolvedAt }),
+    ]);
+    expect(db.raw.prepare("SELECT * FROM orders WHERE id = ?").get(admin.orderId)).toMatchObject({
+      status: "awaiting_customer_confirmation",
+      delivery_issue_opened_at: null,
+      last_otp_sent_at: NOW,
+      auto_complete_at: freshDeadline,
+    });
+    expect(
+      db.raw.prepare("SELECT * FROM order_delivery_issues WHERE order_id = ?").get(admin.orderId),
+    ).toMatchObject({
+      status: "resolved",
+      resolved_at: resolvedAt,
+      resolved_by_user_id: admin.adminId,
+    });
+    expect(await getThread(admin.threadId)).toMatchObject({
+      mode: "WAITING_FOR_USER",
+      needsAdmin: false,
+      status: "open",
+    });
+    expect((await completeDigitalOrderAndNext(admin)).order.status).toBe("completed");
+  });
+
+  it("cannot complete between the customer claiming a report and its final status write", async () => {
+    seedAwaiting();
+    const stale = (await getOrder(admin.orderId))!;
+    db.raw
+      .prepare("UPDATE orders SET auto_complete_at = NULL, delivery_issue_opened_at = ? WHERE id = ?")
+      .run(reportedAt, admin.orderId);
+    await expect(
+      completeOrder(stale, { by: admin.adminId, role: "ADMIN", note: "stale", message: "done" }),
+    ).rejects.toThrow("ORDER_COMPLETION_CONFLICT");
+    expect((await getOrder(admin.orderId))?.status).toBe("awaiting_customer_confirmation");
+    expect(scalar("SELECT COUNT(*) AS value FROM messages")).toBe(0);
+  });
+
+  it("refuses absent, mismatched, repeated and superseded confirmations without changes", async () => {
+    const { openDeliveryIssue, resolveDeliveryIssue } = await import("./order-delivery-items.server");
+    seedAwaiting();
+    const state = () =>
+      ["orders", "order_delivery_issues", "threads", "messages", "order_status_history"].map(
+        (table) => db.raw.prepare(`SELECT * FROM ${table}`).all(),
+      );
+    const before = state();
+    await expect(resolveDeliveryIssue(resolution)).rejects.toThrow();
+    expect(state()).toEqual(before);
+
+    await openDeliveryIssue(customer);
+    const pending = state();
+    await expect(resolveDeliveryIssue({ ...resolution, threadId: "other" })).rejects.toThrow();
+    await expect(resolveDeliveryIssue({ ...resolution, issueOpenedAt: NOW })).rejects.toThrow();
+    expect(state()).toEqual(pending);
+
+    vi.setSystemTime(resolvedAt);
+    await resolveDeliveryIssue(resolution);
+    const resolved = state();
+    await expect(resolveDeliveryIssue(resolution)).rejects.toThrow();
+    expect(state()).toEqual(resolved);
+
+    vi.setSystemTime("2026-09-20T14:05:00.000Z");
+    await openDeliveryIssue(customer);
+    const reopened = state();
+    await expect(
+      resolveDeliveryIssue({ ...resolution, now: new Date().toISOString() }),
+    ).rejects.toThrow();
+    expect(state()).toEqual(reopened);
+    await expect(completeDigitalOrderAndNext(admin)).rejects.toThrow("ORDER_HAS_OPEN_DELIVERY_ISSUE");
+  });
+
+  it("never reuses an expired OTP deadline when the conversation no longer needs an admin", async () => {
+    const { openDeliveryIssue, resolveDeliveryIssue } = await import("./order-delivery-items.server");
+    const { evaluateOrderAutoCompletion, hasOpenIssue } = await import("./order-completion.server");
+    seedAwaiting(false);
+    const opened = await openDeliveryIssue(customer);
+    vi.setSystemTime(resolvedAt);
+
+    async function checkPaused(current: Order) {
+      // Simulate a chat mode change unrelated to the delivery report.
+      db.raw
+        .prepare(
+          `UPDATE threads SET doc = json_set(doc, '$.mode', 'WAITING_FOR_USER',
+             '$.needsAdmin', json('false')) WHERE id = ?`,
+        )
+        .run(admin.threadId);
+      expect((await hasOpenIssue(current)).open).toBe(false);
+      expect(current.lastOtpSentAt).toBe(NOW);
+      expect(current.autoCompleteAt).toBeFalsy();
+      expect((await evaluateOrderAutoCompletion(current)).status).toBe(current.status);
+      expect((await getOrder(current.id))?.status).toBe(current.status);
+    }
+
+    await checkPaused(opened);
+    await checkPaused(await resolveDeliveryIssue(resolution));
+  });
+
+  it("returns unfinished delivery to processing without inventing an OTP or starting a timer", async () => {
+    const { openDeliveryIssue, resolveDeliveryIssue } = await import("./order-delivery-items.server");
+    seedAwaiting(false);
+    await openDeliveryIssue(customer);
+    vi.setSystemTime(resolvedAt);
+    const resolved = await resolveDeliveryIssue(resolution);
+    expect(resolved.status).toBe("processing");
+    expect(resolved.autoCompleteAt).toBeFalsy();
+    expect(resolved.deliveryIssueOpenedAt).toBeFalsy();
+    expect(db.raw.prepare("SELECT * FROM orders WHERE id = ?").get(admin.orderId)).toMatchObject({
+      status: "processing",
+      delivery_issue_opened_at: null,
+      auto_complete_at: null,
+    });
+    await expect(completeDigitalOrderAndNext(admin)).rejects.toThrow("DELIVERY_ITEMS_NOT_TERMINAL");
+    expect((await completeDigitalOrderManually(manual)).order.status).toBe("completed");
+    expect(
+      db.raw
+        .prepare("SELECT otp_sent_at FROM order_delivery_items WHERE order_id = ? AND slot_number = 2")
+        .get(admin.orderId),
+    ).toMatchObject({ otp_sent_at: null });
   });
 });
 

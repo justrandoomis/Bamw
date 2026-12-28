@@ -130,6 +130,7 @@ export interface AccountToolsModalProps {
     be forced and how many unmapped rows will be archived.
   */
   onCompleteOrderManually?: (order: ManualCompletionRequest) => void;
+  deliveryIssueAction?: React.ReactNode;
   isCompletingOrder?: boolean;
   onDeliveryFinished?: (payload: { nextOrder?: DeliveryActionResponse["nextOrder"] }) => void;
   onStateChanged?: () => void;
@@ -212,6 +213,7 @@ function OrderTools({
   deliveryRefreshKey = 0,
   onCompleteOrder,
   onCompleteOrderManually,
+  deliveryIssueAction,
   isCompletingOrder = false,
   onDeliveryFinished,
   onStateChanged,
@@ -1318,7 +1320,7 @@ function OrderTools({
               exactly the state an admin who delivered by hand lands in, and
               without this the order has no way out of the tool.
             */}
-            {deliveryState && order && onCompleteOrderManually && !canCompleteOrder ? (
+            {!deliveryIssueAction && deliveryState && order && onCompleteOrderManually && !canCompleteOrder ? (
               <button
                 type="button"
                 onClick={() =>
@@ -1336,7 +1338,7 @@ function OrderTools({
                 <ShieldCheck className="h-3.5 w-3.5" /> إكمال يدوي
               </button>
             ) : null}
-            {canCompleteOrder && order && onCompleteOrder ? (
+            {deliveryIssueAction || (canCompleteOrder && order && onCompleteOrder ? (
               <button
                 type="button"
                 onClick={() => void onCompleteOrder(order.id)}
@@ -1386,7 +1388,7 @@ function OrderTools({
                 )}{" "}
                 إرسال الحساب المحدد
               </button>
-            ) : null}
+            ) : null)}
           </div>
         </div>
       </div>

@@ -19,6 +19,7 @@ import { Order } from "@/lib/types";
 import type { ManualCompletionRequest } from "./types";
 import { toast } from "sonner";
 import { InboxSheet } from "./InboxSheet";
+import { orderStatus } from "../kit/tones";
 
 interface OrderPreviewDrawerProps {
   isOpen: boolean;
@@ -28,6 +29,7 @@ interface OrderPreviewDrawerProps {
   onComplete?: (orderId: string) => Promise<unknown> | void;
   /** The manual door, for an order handed over outside the delivery tool. */
   onCompleteManually?: (order: ManualCompletionRequest) => void;
+  deliveryIssueAction?: React.ReactNode;
   isCompleting?: boolean;
   onPrepare?: (orderId: string) => void;
   onOpenFullOrder?: () => void;
@@ -40,6 +42,7 @@ export function OrderPreviewDrawer({
   onClaim,
   onComplete,
   onCompleteManually,
+  deliveryIssueAction,
   isCompleting = false,
   onPrepare,
   onOpenFullOrder,
@@ -126,7 +129,7 @@ export function OrderPreviewDrawer({
                     ? "قيد التجهيز"
                     : order.status === "pending"
                       ? "معلق"
-                      : order.status}
+                      : orderStatus(order.status).label}
               </span>
               <span className="text-xs text-muted-foreground font-semibold">
                 حالة الدفع: {order.paymentStatus || "unpaid"}
@@ -143,7 +146,8 @@ export function OrderPreviewDrawer({
 
         {/* Quick Actions for Order */}
         <div className="flex flex-wrap gap-2">
-          {order.status !== "completed" && onComplete && (
+          {deliveryIssueAction}
+          {!deliveryIssueAction && order.status !== "completed" && order.status !== "cancelled" && onComplete && (
             <button
               type="button"
               onClick={() => void onComplete(order.id)}
@@ -154,7 +158,7 @@ export function OrderPreviewDrawer({
               {isCompleting ? "جارٍ الإكمال..." : "إكمال الطلب والانتقال للتالي"}
             </button>
           )}
-          {order.status !== "completed" && order.status !== "cancelled" && onCompleteManually && (
+          {!deliveryIssueAction && order.status !== "completed" && order.status !== "cancelled" && onCompleteManually && (
             <button
               type="button"
               onClick={() =>

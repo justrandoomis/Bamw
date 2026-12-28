@@ -2107,6 +2107,107 @@ export async function confirmDeliveredOrder(orderId: string, userId: string): Pr
   }
 }
 
+/**
+ * Resolve only the report the admin reviewed. A stale tab must never clear a
+ * later report. This action does not mark any items delivered or complete.
+ */
+export async function resolveDeliveryIssue(input: {
+  orderId: string;
+  adminId: string;
+  threadId?: string;
+  issueOpenedAt: string;
+  now?: string;
+}): Promise<Order> {
+  const order = await getOrder(input.orderId);
+  if (!order || order.id !== input.orderId) throw new Error("ORDER_NOT_FOUND");
+  if (!isFullyDigitalOrder(order.items)) throw new Error("ORDER_NOT_FULLY_DIGITAL");
+  if (
+    !input.issueOpenedAt ||
+    order.status !== "delivery_issue" ||
+    order.deliveryIssueOpenedAt !== input.issueOpenedAt
+  ) {
+    throw new Error("DELIVERY_ISSUE_CHANGED");
+  }
+  const threadId = await resolveOrderThreadId(order);
+  if (input.threadId && input.threadId !== threadId) throw new Error("THREAD_ORDER_MISMATCH");
+
+  await ensureOrderDeliveryRecords(order);
+  const delivered = await strictDeliveryIsComplete(order.id);
+  const now = input.now || new Date().toISOString();
+  const status = delivered ? "awaiting_customer_confirmation" : "processing";
+  // Keep the actual OTP timestamp. Its old deadline may already have passed.
+  const deadline = delivered ? autoCompleteAtFromLastOtp(now) : null;
+  const event = JSON.stringify({
+    type: "delivery_issue_resolved",
+    at: now,
+    payload: { by: input.adminId, issueOpenedAt: input.issueOpenedAt },
+  });
+
+  // Check both copies of the order and the one open report in a single D1
+  // transaction. Each write depends on the previous one winning.
+  const [claimed] = await d1Batch(
+    [
+      {
+        sql: `UPDATE orders
+              SET status = ?, auto_complete_at = ?, review_prompt_at = NULL,
+                  delivery_issue_opened_at = NULL, updated_at = ?,
+                  doc = json_set(doc, '$.status', ?, '$.autoCompleteAt', ?,
+                    '$.deliveryIssueOpenedAt', NULL, '$.updatedAt', ?,
+                    '$.events', json_insert(coalesce(json_extract(doc, '$.events'), '[]'), '$[#]', json(?)))
+              WHERE id = ? AND status = 'delivery_issue' AND delivery_issue_opened_at = ?
+                AND json_extract(doc, '$.status') = 'delivery_issue'
+                AND json_extract(doc, '$.deliveryIssueOpenedAt') = ?
+                AND (SELECT CASE WHEN COUNT(*) = 1 THEN MAX(created_at) END
+                     FROM order_delivery_issues WHERE order_id = orders.id AND status = 'open') = ?`,
+        params: [
+          status,
+          deadline,
+          now,
+          status,
+          deadline,
+          now,
+          event,
+          order.id,
+          input.issueOpenedAt,
+          input.issueOpenedAt,
+          input.issueOpenedAt,
+        ],
+      },
+      {
+        sql: `UPDATE order_delivery_issues
+              SET status = 'resolved', resolved_at = ?, resolved_by_user_id = ?
+              WHERE order_id = ? AND status = 'open' AND created_at = ? AND changes() = 1`,
+        params: [now, input.adminId, order.id, input.issueOpenedAt],
+      },
+      {
+        sql: `INSERT INTO order_status_history
+                (id, order_id, old_status, new_status, changed_by, note, created_at)
+              SELECT ?, ?, 'delivery_issue', ?, ?, ?, ? WHERE changes() = 1`,
+        params: [randomId("osh"), order.id, status, input.adminId, "تم حل بلاغ التسليم", now],
+      },
+      {
+        sql: `UPDATE threads
+              SET doc = json_set(doc, '$.mode', ?, '$.needsAdmin', json(?),
+                    '$.escalatedAt', NULL, '$.queueStatus', ?)
+              WHERE id = ? AND order_id = ? AND changes() = 1`,
+        params: [
+          delivered ? "WAITING_FOR_USER" : "ORDER_PREPARATION",
+          delivered ? "false" : "true",
+          delivered ? "completed" : "queued",
+          threadId || null,
+          order.id,
+        ],
+      },
+    ],
+    { atomic: true },
+  );
+  if (claimed?.meta?.changes !== 1) throw new Error("DELIVERY_ISSUE_CHANGED");
+  const updated = await getOrder(order.id);
+  if (!updated) throw new Error("ORDER_NOT_FOUND");
+  if (!delivered) await ensureDigitalOrderQueueEntry(updated);
+  return updated;
+}
+
 export async function openDeliveryIssue(input: {
   orderId: string;
   userId: string;

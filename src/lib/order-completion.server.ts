@@ -118,7 +118,7 @@ async function persistCompletionTransition(
   const claimed = await d1RunChanges(
     `UPDATE orders
      SET doc = ${KEEP_REFUND_DOC_SQL}, status = 'completed', updated_at = ?
-     WHERE id = ? AND status = ?`,
+     WHERE id = ? AND status = ? AND delivery_issue_opened_at IS NULL`,
     JSON.stringify(completed),
     JSON.stringify(completed),
     completed.updatedAt,
@@ -131,6 +131,9 @@ async function persistCompletionTransition(
   if (!latest) throw new Error("ORDER_NOT_FOUND");
   if (latest.status === "completed" || latest.status === "cancelled") {
     return { order: latest, changed: false };
+  }
+  if (latest.status === "delivery_issue" || latest.deliveryIssueOpenedAt) {
+    throw new Error("ORDER_HAS_OPEN_DELIVERY_ISSUE");
   }
   throw new Error("ORDER_COMPLETION_CONFLICT");
 }
@@ -432,6 +435,15 @@ export async function reconcileCompletedOrderReviewFollowups(
  * any read without thinking about it.
  */
 export async function evaluateOrderAutoCompletion(order: Order): Promise<Order> {
+  // Chat replies can change the thread mode while a delivery report is still
+  // open. Never infer a deadline from the old OTP during a dispute or rework.
+  if (order.status === "delivery_issue" || order.deliveryIssueOpenedAt) return order;
+  if (
+    !order.autoCompleteAt &&
+    order.events?.some((event) => event.type === "delivery_issue_resolved")
+  ) {
+    return order;
+  }
   const issue = await hasOpenIssue(order);
   const decision: AutoCompleteDecision = isAutoCompleteDue({
     status: order.status,

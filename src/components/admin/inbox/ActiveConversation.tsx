@@ -57,6 +57,8 @@ import { DEFAULT_QUICK_REPLIES } from "./QuickRepliesData";
 import { SendGuideButton } from "./SendGuideButton";
 import { CustomerDetailsDrawer } from "./CustomerDetailsDrawer";
 import { OrderPreviewDrawer } from "./OrderPreviewDrawer";
+import { ResolveDeliveryIssueButton } from "./ResolveDeliveryIssueButton";
+import { orderStatus } from "../kit/tones";
 import type { ManualCompletionRequest, QuickReply } from "./types";
 import { fillReplyTemplate, formatWait, waitLevel, waitingSince } from "./inboxModel";
 import { foldArabic } from "../shell/adminNav";
@@ -550,6 +552,15 @@ export function ActiveConversation({
     ? THREAD_MODES.filter((entry) => entry.mode !== "RESOLVED")
     : THREAD_MODES;
 
+  const deliveryIssueAction =
+    linkedOrder && isDigitalLinkedOrder && linkedOrder.status === "delivery_issue" ? (
+      <ResolveDeliveryIssueButton
+        key={`${linkedOrder.id}:${linkedOrder.deliveryIssueOpenedAt}`}
+        order={linkedOrder}
+        threadId={thread.id}
+      />
+    ) : null;
+
   const headerButton =
     "grid size-11 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:size-9 cursor-pointer";
   const stripButton =
@@ -814,11 +825,11 @@ export function ActiveConversation({
               <button
                 type="button"
                 onClick={() => setIsOrderDrawerOpen(true)}
-                className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-1 hover:bg-muted md:h-8 cursor-pointer"
+                className="flex h-9 min-w-0 items-center gap-1.5 rounded-lg px-1 hover:bg-muted md:h-8 cursor-pointer"
                 title="معاينة الطلب"
               >
                 <ShoppingBag className="size-4 shrink-0 text-muted-foreground" />
-                <span className="font-mono font-bold text-foreground" dir="ltr">
+                <span className="shrink-0 font-mono font-bold text-foreground" dir="ltr">
                   #{orderCode}
                 </span>
                 {linkedOrder?.items && linkedOrder.items.length > 0 && (
@@ -861,13 +872,14 @@ export function ActiveConversation({
                     ? "تم التسليم"
                     : linkedOrder.status === "processing"
                       ? "قيد التجهيز"
-                      : linkedOrder.status}
+                      : orderStatus(linkedOrder.status).label}
                 </span>
               )}
             </div>
             <span className="mx-1 hidden h-5 w-px shrink-0 bg-border md:block" aria-hidden />
             <div className="flex flex-nowrap items-center gap-2 overflow-x-auto px-3 pb-2 pt-1 no-scrollbar md:min-w-0 md:flex-1 md:py-2 md:ps-0">
-              {onCompleteOrder &&
+              {deliveryIssueAction}
+              {!deliveryIssueAction && onCompleteOrder &&
                 linkedOrder &&
                 isDigitalLinkedOrder &&
                 linkedOrder.status !== "completed" &&
@@ -894,7 +906,7 @@ export function ActiveConversation({
               whole point of it — so an order handed over by phone or
               WhatsApp needs its own way out, clearly labelled as manual.
             */}
-              {onCompleteOrderManually &&
+              {!deliveryIssueAction && onCompleteOrderManually &&
                 linkedOrder &&
                 isDigitalLinkedOrder &&
                 linkedOrder.status !== "completed" &&
@@ -1077,6 +1089,7 @@ export function ActiveConversation({
               act on it; it refuses while an action is in flight.
             */
             deliveryRefreshKey={customerMessageCount}
+            deliveryIssueAction={deliveryIssueAction}
             onCompleteOrder={onCompleteOrder}
             onCompleteOrderManually={onCompleteOrderManually}
             isCompletingOrder={isCompletingOrder}
@@ -1124,6 +1137,7 @@ export function ActiveConversation({
             isOpen={isOrderDrawerOpen}
             onClose={() => setIsOrderDrawerOpen(false)}
             order={linkedOrder}
+            deliveryIssueAction={deliveryIssueAction}
             onComplete={isDigitalLinkedOrder ? onCompleteOrder : undefined}
             onCompleteManually={isDigitalLinkedOrder ? onCompleteOrderManually : undefined}
             isCompleting={isCompletingOrder}

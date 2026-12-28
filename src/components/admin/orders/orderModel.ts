@@ -280,6 +280,7 @@ const EVENT_LABELS: Record<string, string> = {
   mark_delivered: "سُلِّم",
   delivery_issue: "فُتحت مشكلة تسليم",
   delivery_issue_opened: "فُتحت مشكلة تسليم",
+  delivery_issue_resolved: "حُلّ بلاغ التسليم",
   send_discount: "أُرسل كود خصم",
   telegram_admin_new_order: "وصل إشعار تيليجرام",
   digital_order_card: "أُرسلت بطاقة الطلب",

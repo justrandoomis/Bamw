@@ -1027,13 +1027,12 @@ export interface Order {
   /**
    * When the last item on this order was handed over.
    *
-   * Stamped once every item has been delivered, and the only thing the
-   * auto-completion hour runs from — see `order-completion.ts`.
+   * Retained even if a delivery complaint pauses the confirmation window.
    */
   lastOtpSentAt?: string;
-  /** `lastOtpSentAt` + 60 minutes: when the order closes itself. */
+  /** One hour after final delivery or resolution of a delivery complaint. */
   autoCompleteAt?: string;
-  /** Timestamp of the final expected delivery item's OTP/code. */
+  /** Identifies the current delivery complaint until an admin resolves it. */
   deliveryIssueOpenedAt?: string;
   deliveryViewedAt?: string;
   ratingCardSentAt?: string;

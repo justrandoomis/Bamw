@@ -342,7 +342,22 @@ export default function ChatView({
   const ordersQuery = useQuery({
     queryKey: ["orders"],
     queryFn: () => api.orders(),
-    refetchInterval: query => Object.values(query.state.data?.guarantees ?? {}).some(view => view?.state === "waiting") ? 15000 : false,
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      if (Object.values(data?.guarantees ?? {}).some((view) => view?.state === "waiting")) {
+        return 15_000;
+      }
+      // Resolving a report changes the confirmation controls without adding
+      // a message. Refresh while the member is watching that order in chat.
+      const active = data?.orders?.find((order) =>
+        threadId
+          ? order.threadId === threadId
+          : orderSeed && (order.id === orderSeed || order.code === orderSeed),
+      );
+      return active?.status === "delivery_issue" || active?.status === "awaiting_customer_confirmation"
+        ? 15_000
+        : false;
+    },
     enabled: Boolean(user),
   });
   const threadsQuery = useQuery({

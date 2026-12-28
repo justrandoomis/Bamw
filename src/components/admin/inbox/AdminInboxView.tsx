@@ -844,6 +844,16 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     staleTime: 60_000,
   });
 
+  const handleCompletionError = (error: unknown) => {
+    // A customer can report a problem while the manual dialog is already open.
+    if (error instanceof Error && "code" in error && error.code === "ORDER_HAS_OPEN_DELIVERY_ISSUE") {
+      setManualCompletion(null);
+      void queryClient.invalidateQueries({ queryKey: ["admin-orders"] });
+      void queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
+    }
+    toast.error(error instanceof Error ? error.message : "تعذّر إكمال الطلب.");
+  };
+
   const completeDigitalMutation = useMutation({
     mutationFn: ({ orderId, threadId }: { orderId: string; threadId?: string }) =>
       api.adminOrderAction({
@@ -868,9 +878,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
         toast.success("اكتمل الطلب. لا توجد طلبات أخرى تحتاج تجهيزًا الآن 🎉");
       }
     },
-    onError: (error: unknown) => {
-      toast.error(error instanceof Error ? error.message : "تعذر إكمال الطلب الرقمي");
-    },
+    onError: handleCompletionError,
   });
 
   /*
@@ -932,9 +940,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
         );
       }
     },
-    onError: (error: unknown) => {
-      toast.error(error instanceof Error ? error.message : "تعذر إكمال الطلب يدوياً");
-    },
+    onError: handleCompletionError,
   });
 
   const selectedThread =
@@ -1193,7 +1199,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
                   }
                 }}
                 onCompleteOrder={(orderId) =>
-                  completeDigitalMutation.mutateAsync({
+                  completeDigitalMutation.mutate({
                     orderId,
                     threadId: selectedThreadId || undefined,
                   })
@@ -1296,7 +1302,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
           : {})}
         onConfirm={({ reason, confirmText }) => {
           if (!manualCompletion) return;
-          return completeDigitalManualMutation.mutateAsync({
+          completeDigitalManualMutation.mutate({
             orderId: manualCompletion.orderId,
             threadId: selectedThreadId || undefined,
             reason,
