@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
+import { useSlideshowPaused } from "@/hooks/useSlideshowPaused";
 import { usePageSettled } from "@/hooks/usePageSettled";
 import { cdnImage } from "@/lib/img";
 
@@ -53,22 +54,8 @@ export function CategoryBannerSlideshow({
 }: CategoryBannerSlideshowProps) {
   const [index, setIndex] = useState(0);
 
-  /*
-    Reactive, and read in RENDER as well as in the effect below.
-
-    The first version of this asked `matchMedia` once inside the effect and
-    then enforced the answer imperatively — `start(); if (matches) stop();`.
-    That is not a rule, it is a correction, and the very next thing to call
-    `start()` undid it: `onVisibility` restarted the timer on any tab switch,
-    and a member who had asked for less motion got a full-bleed photograph
-    sliding across their screen every two and a half seconds for the rest of
-    the session. Four separate reviewers found it, which is four more than
-    would have found it in production.
-
-    The preference now gates the timer from INSIDE `start()`, where nothing
-    can step over it, and gates the slide itself as well — the timer was only
-    ever half of the motion.
-  */
+  const frame = useRef<HTMLDivElement>(null);
+  const paused = useSlideshowPaused(frame);
   const reduceMotion = useReducedMotion();
 
   /*
@@ -92,7 +79,7 @@ export function CategoryBannerSlideshow({
     and the swap costs nothing.
   */
   useEffect(() => {
-    if (banners.length <= 1 || !settled || reduceMotion) return;
+    if (banners.length <= 1 || !settled || reduceMotion || paused) return;
     const next = banners[(index + 1) % banners.length];
     if (!next) return;
     const img = new Image();
@@ -101,56 +88,19 @@ export function CategoryBannerSlideshow({
     img.sizes = BANNER_SIZES;
     img.srcset = bannerSrcSet(next);
     img.src = cdnImage(next, { width: 800 });
-  }, [banners, index, settled, reduceMotion]);
+  }, [banners, index, settled, reduceMotion, paused]);
 
   useEffect(() => {
-    if (banners.length <= 1 || !settled) return;
-
-    /*
-      Someone who asked for less motion gets the first picture, held still —
-      and the effect does not even install a timer to be re-armed later.
-    */
-    if (reduceMotion) return;
-
-    let timer: ReturnType<typeof setInterval> | null = null;
-
-    const stop = () => {
-      if (timer !== null) clearInterval(timer);
-      timer = null;
-    };
-
-    /*
-      Every guard lives HERE, in the one function that starts the timer, so
-      that no caller can start one the guards would have refused. The
-      visibility handler below is exactly such a caller, and it is how the
-      reduced-motion preference came to be defeated by a tab switch.
-
-      A hidden tab still runs its timers, and the browser throttles them into
-      bursts — so returning used to replay every flip it had "missed" at once.
-    */
-    const start = () => {
-      if (timer !== null) return;
-      if (reduceMotion) return;
-      if (typeof document !== "undefined" && document.hidden) return;
-      timer = setInterval(() => {
-        setIndex((prev) => (prev + 1) % banners.length);
-      }, interval);
-    };
-
-    const onVisibility = () => (document.hidden ? stop() : start());
-
-    start();
-    document.addEventListener("visibilitychange", onVisibility);
-
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [banners, interval, reduceMotion, settled]);
+    if (banners.length <= 1 || !settled || reduceMotion || paused) return;
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % banners.length);
+    }, interval);
+    return () => clearInterval(timer);
+  }, [banners, interval, reduceMotion, settled, paused]);
 
   if (banners.length === 0) {
     return (
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
+      <div ref={frame} className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/20 to-transparent" />
       </div>
     );
@@ -159,7 +109,7 @@ export function CategoryBannerSlideshow({
   const current = banners[index] || banners[0] || "";
 
   return (
-    <div className="relative w-full h-full">
+    <div ref={frame} className="relative w-full h-full">
       <AnimatePresence initial={false}>
         <m.img
           key={index}

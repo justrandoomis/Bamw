@@ -15,10 +15,9 @@ import { CatalogueTitleCard } from "@/components/games-db/CatalogueTitleCard";
 import { GAME_GENRES, canonicalGenreIds } from "@/lib/genres";
 import {
   DEFAULT_SORT,
-  categoryShelf,
+  prepareCategoryShelf,
   firstScreenCount,
   isNintendoGamesCategory,
-  shelfGenreIds,
   type PlatformOption,
   type SortOption,
 } from "@/lib/categoryShelf";
@@ -137,13 +136,15 @@ function CategoryPage() {
   );
   const catalogueGenres = catalogue.genres;
 
-  // Extract all available genres for this category
+  // Only a change of catalogue or category needs another pass over the genre tags.
+  const shelf = useMemo(
+    () => store?.products ? prepareCategoryShelf(store.products, categoryId) : null,
+    [store?.products, categoryId],
+  );
+  const filterShelf = useMemo(() => shelf?.order(sortBy), [shelf, sortBy]);
+
   const availableGenres = useMemo<GenreItem[]>(() => {
-    const fromShelf = store?.products
-      ? shelfGenreIds(store.products, categoryId)
-      : seed
-        ? new Set(seed.genreIds)
-        : null;
+    const fromShelf = shelf?.genreIds ?? seed?.genreIds;
     if (!fromShelf) return [];
 
     /*
@@ -163,7 +164,7 @@ function CategoryPage() {
     }
 
     return shelves;
-  }, [store?.products, seed, categoryId, isNintendoGames, catalogueGenres]);
+  }, [shelf, seed, isNintendoGames, catalogueGenres]);
 
   const seedApplies =
     !store?.products &&
@@ -173,9 +174,9 @@ function CategoryPage() {
     selectedGenre === "all";
 
   const products = useMemo(() => {
-    if (!store?.products) return seedApplies && seed ? seed.cards : [];
-    return categoryShelf(store.products, categoryId, { sortBy, platform, selectedGenre });
-  }, [store?.products, seedApplies, seed, categoryId, sortBy, platform, selectedGenre]);
+    if (!filterShelf) return seedApplies && seed ? seed.cards : [];
+    return filterShelf({ platform, selectedGenre });
+  }, [filterShelf, seedApplies, seed, platform, selectedGenre]);
   /* The seed carries a first screen; the count is the whole shelf's. */
   const productCount = seedApplies && seed ? seed.total : products.length;
   const isLoading = storeLoading && !seedApplies;

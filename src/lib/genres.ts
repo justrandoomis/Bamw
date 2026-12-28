@@ -71,13 +71,26 @@ const GENRE_RULES: readonly [string, RegExp][] = [
   ["arcade", /arcade|أركيد/i],
 ];
 
+// Repeated tags like "action RPG" appear on hundreds of cards. Keep just
+// short tag strings and their ids, with a hard bound even in a long-lived Worker.
+const genreCache = new Map<string, readonly string[]>();
+
 /** The shop genre ids one raw genre or tag belongs to (possibly none). */
 export function canonicalGenreIds(raw: unknown): string[] {
   if (typeof raw !== "string") return [];
   const text = raw.trim().toLowerCase();
   if (!text || text === "undefined" || text === "null") return [];
+  const cached = genreCache.get(text);
+  if (cached) return [...cached];
+  const ids = matchGenreIds(text);
+  if (text.length <= 96 && genreCache.size < 512) genreCache.set(text, ids);
+  // Callers own their result, including the first caller.
+  return [...ids];
+}
+
+function matchGenreIds(text: string): string[] {
   // Already an id ("action", "visual_novel") or an Arabic label ("أكشن").
-  const direct = GAME_GENRES.find((g) => g.id === text || g.label === raw.trim());
+  const direct = GAME_GENRES.find((g) => g.id === text || g.label === text);
   if (direct) return [direct.id];
   const ids: string[] = [];
   for (const [id, pattern] of GENRE_RULES) {

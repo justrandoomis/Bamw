@@ -1,59 +1,71 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 /**
- * Reveals a long list in batches. The sentinel element sits right after the last
- * rendered item; only when it actually enters the viewport (no early
- * pre-loading) does the next batch get revealed, after a short pause so the
- * spinner is visible and the staggered reveal reads as a new batch.
+ * The cards are already in memory. Reveal a batch a few cards before the
+ * edge so a quick swipe never has to wait for a spinner or a timer.
  */
-export function useBatches<T>(items: T[], size = 8, pause = 550) {
+export function useBatches<T>(
+  items: T[],
+  size = 8,
+  axis: "horizontal" | "vertical" = "horizontal",
+) {
   const [count, setCount] = useState(size);
-  const [loading, setLoading] = useState(false);
-  const sentinel = useRef<HTMLDivElement | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Reset when the source list changes length (filters, fresh data).
-  useEffect(() => {
-    setCount(size);
-    setLoading(false);
-  }, [items.length, size]);
-
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
-
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const hasMore = count < items.length;
 
-  const loadMore = useCallback(() => {
-    if (timer.current) return;
-    setLoading(true);
-    timer.current = setTimeout(() => {
-      timer.current = null;
-      setLoading(false);
-      setCount((c) => Math.min(c + size, items.length));
-    }, pause);
-  }, [items.length, size, pause]);
+  useEffect(() => {
+    setCount(size);
+  }, [items.length, size]);
 
   useEffect(() => {
-    const el = sentinel.current;
+    const el = sentinelRef.current;
     if (!el || !hasMore) return;
-    const io = new IntersectionObserver(
+    // A viewport rootMargin cannot expand the clip of a nested scroller.
+    // Use its own scrollport, with equal lead distance in LTR and RTL.
+    const horizontal = axis === "horizontal";
+    const root = horizontal ? el.parentElement : null;
+    const ahead = horizontal ? 420 : 720;
+    let active = true;
+    const advance = () => {
+      if (!active) return;
+      active = false;
+      setCount((current) => Math.min(current + size, items.length));
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      const target = root ?? window;
+      const check = () => {
+        const edge = el.getBoundingClientRect();
+        const bounds = root?.getBoundingClientRect();
+        if (bounds
+          ? edge.left <= bounds.right + ahead && edge.right >= bounds.left - ahead
+          : edge.top <= window.innerHeight + ahead && edge.bottom >= -ahead
+        ) advance();
+      };
+      target.addEventListener("scroll", check, { passive: true });
+      window.addEventListener("resize", check);
+      check();
+      return () => {
+        active = false;
+        target.removeEventListener("scroll", check);
+        window.removeEventListener("resize", check);
+      };
+    }
+
+    const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) loadMore();
+        if (entries.some((entry) => entry.isIntersecting)) advance();
       },
-      { rootMargin: "0px", threshold: 0.1 },
+      { root, rootMargin: horizontal ? `0px ${ahead}px` : `${ahead}px 0px` },
     );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [hasMore, loadMore]);
+    observer.observe(el);
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+    // Recheck after each batch, even on a display wider than a whole batch.
+  }, [axis, count, hasMore, items.length, size]);
 
   const visible = useMemo(() => items.slice(0, count), [items, count]);
-
-  /** Delay (ms) for an item's reveal, based on its position inside its batch. */
-  const delayFor = useCallback((index: number) => (index % size) * 70, [size]);
-
-  return { visible, hasMore, loading, sentinelRef: sentinel, batchSize: size, delayFor, loadMore };
+  return { visible, hasMore, sentinelRef };
 }

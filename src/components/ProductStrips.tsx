@@ -16,7 +16,7 @@ import NintendoGameCard from "./NintendoGameCard";
 const PRIORITY_CARDS = 3;
 
 /**
- * How many cards of each batch get the fade-up entrance. The home page mounts
+ * How many cards get the initial fade-up entrance. The home page mounts
  * five or six shelves at once; giving every card its own entrance was ~30
  * simultaneous animations at load for cards mostly off to the side of a
  * horizontal scroller. The first few — the ones actually in view — still rise.
@@ -29,23 +29,6 @@ const ANIMATED_PER_BATCH = 4;
 */
 const STRIP_CARD_ART_SIZES = "(min-width: 640px) 144px, 126px";
 
-/**
- * The spinner at the end of a shelf turns only while a batch is actually on
- * its way. It used to spin forever at the far end of every horizontal shelf
- * that had more to show — off-screen, but still a running animation each.
- */
-function ShelfSpinner({ loading, className }: { loading: boolean; className: string }) {
-  return (
-    <div
-      className={`${className} rounded-full border-2 border-border border-t-red-500 ${loading ? "animate-spin" : ""}`}
-    />
-  );
-}
-
-/**
- * Horizontal cartridge shelf. Renders in batches: reaching the end of the strip
- * reveals the next batch with the staggered fade-in.
- */
 export function CartridgeStrip({
   games,
   clickedId,
@@ -55,7 +38,7 @@ export function CartridgeStrip({
   clickedId: string | number | null;
   onSelect: (game: any) => void;
 }) {
-  const { visible, hasMore, sentinelRef, delayFor, loading, batchSize } = useBatches(games, 8);
+  const { visible, hasMore, sentinelRef } = useBatches(games, 8);
 
   return (
     <div
@@ -73,8 +56,8 @@ export function CartridgeStrip({
         <StaggerItem
           key={game.id}
           className="shrink-0"
-          delay={delayFor(i)}
-          animate={i % batchSize < ANIMATED_PER_BATCH}
+          delay={i * 35}
+          animate={i < ANIMATED_PER_BATCH}
         >
           <Cartridge
             game={game}
@@ -91,12 +74,7 @@ export function CartridgeStrip({
         </StaggerItem>
       ))}
       {hasMore && (
-        <div
-          ref={sentinelRef}
-          className="shrink-0 w-[115px] h-[196px] flex items-center justify-center"
-        >
-          <ShelfSpinner loading={loading} className="w-6 h-6" />
-        </div>
+        <div ref={sentinelRef} className="w-px shrink-0 self-stretch" aria-hidden="true" />
       )}
     </div>
   );
@@ -132,15 +110,11 @@ export function NintendoGameStrip({
   formatPrice: (value: number | string) => string;
   direction: "ltr" | "rtl";
 }) {
-  const { visible, hasMore, sentinelRef, delayFor, loading, batchSize } = useBatches(
-    products,
-    12,
-    250,
-  );
+  const { visible, hasMore, sentinelRef } = useBatches(products, 12);
 
   return (
     <div
-      className="flex w-full max-w-full touch-pan-x snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-4 pb-3 pt-1 no-scrollbar sm:gap-3 sm:px-8"
+      className="flex w-full max-w-full snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-4 pb-3 pt-1 no-scrollbar sm:gap-3 sm:px-8"
       dir={direction}
       role="group"
       aria-label="Nintendo Switch games"
@@ -149,8 +123,7 @@ export function NintendoGameStrip({
         <StaggerItem
           key={String(product.id ?? product.slug ?? index)}
           className="shrink-0 snap-start"
-          delay={delayFor(index)}
-          animate={index >= batchSize && index % batchSize < ANIMATED_PER_BATCH}
+          animate={false}
         >
           <NintendoGameCard
             product={product}
@@ -163,13 +136,7 @@ export function NintendoGameStrip({
       ))}
 
       {hasMore ? (
-        <div
-          ref={sentinelRef}
-          className="flex min-h-[190px] w-16 shrink-0 items-center justify-center"
-          aria-hidden="true"
-        >
-          <ShelfSpinner loading={loading} className="h-6 w-6" />
-        </div>
+        <div ref={sentinelRef} className="w-px shrink-0 self-stretch" aria-hidden="true" />
       ) : null}
     </div>
   );
@@ -206,9 +173,6 @@ export function ProductStrip({
     visible,
     hasMore,
     sentinelRef,
-    delayFor,
-    loading: batchLoading,
-    batchSize,
   } = useBatches(products, 8);
 
   if (loading && products.length === 0) {
@@ -236,8 +200,8 @@ export function ProductStrip({
         <StaggerItem
           key={product.id || i}
           className="shrink-0"
-          delay={delayFor(i)}
-          animate={i % batchSize < ANIMATED_PER_BATCH}
+          delay={i * 35}
+          animate={i < ANIMATED_PER_BATCH}
         >
           <div
             className={`w-[140px] sm:w-[160px] bg-card rounded-2xl p-2 shadow-sm border border-border snap-start cursor-pointer hover:shadow-md transition-all group relative ${clickedId === product.id ? "scale-[0.98] opacity-90" : ""}`}
@@ -245,7 +209,7 @@ export function ProductStrip({
             onClick={() => {
               if (clickedId != null) return;
               setClickedId(product.id);
-              setTimeout(() => onSelect(product), 50);
+              onSelect(product);
             }}
           >
             <div className="overflow-hidden rounded-xl mb-3 relative">
@@ -291,9 +255,7 @@ export function ProductStrip({
         </StaggerItem>
       ))}
       {hasMore && (
-        <div ref={sentinelRef} className="shrink-0 w-[140px] flex items-center justify-center">
-          <ShelfSpinner loading={batchLoading} className="w-6 h-6" />
-        </div>
+        <div ref={sentinelRef} className="w-px shrink-0 self-stretch" aria-hidden="true" />
       )}
     </div>
   );

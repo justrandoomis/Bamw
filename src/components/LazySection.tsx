@@ -19,6 +19,11 @@ export function LazySection({
   useEffect(() => {
     if (!ref || isVisible) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];

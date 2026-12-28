@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { replaceEqualDeep, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 import {
@@ -6,6 +6,7 @@ import {
   clearCatalogSnapshot,
   readCatalogSnapshot,
   rememberCatalogVersion,
+  seenCatalogVersion,
   writeCatalogSnapshot,
 } from "@/lib/catalog-cache";
 import { useClientReady } from "@/lib/hydration";
@@ -34,36 +35,44 @@ function getCachedStoreData(): StoreData | undefined {
   return undefined;
 }
 
-/** Save fresh snapshot in the background, stamped with the version it came from. */
+// A burst of refreshes should schedule one write, for the latest public answer.
+let pendingSnapshot: { data: StoreData; version: number; clears: number } | null = null;
+
 function saveCachedStoreData(data: StoreData, version: number) {
-  if (data && Array.isArray(data.products) && data.products.length > 0) {
-    /*
-      Serialising 2,000+ products and writing them to localStorage is one
-      long synchronous task (tens of ms on a phone) — and it ran on every
-      revalidation, right when the fresh catalogue is re-rendering the page.
-      It is written when the browser is idle instead.
-    */
-    const write = () => saveSnapshotNow(data, version);
-    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      window.requestIdleCallback(write, { timeout: 3000 });
-    } else {
-      setTimeout(write, 0);
-    }
+  if (!Array.isArray(data.products) || !data.products.length || version < seenCatalogVersion()) {
+    return;
+  }
+  const scheduled = pendingSnapshot !== null;
+  pendingSnapshot = { data, version, clears: catalogSnapshotClears() };
+  if (scheduled) return;
+
+  if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+    window.requestIdleCallback(flushSnapshot, { timeout: 3000 });
+  } else {
+    setTimeout(flushSnapshot, 0);
   }
 }
 
-function saveSnapshotNow(data: StoreData, version: number) {
-  {
-    // Don't store oversized fields in localStorage
-    const compact: StoreData = {
-      products: data.products,
-      categories: Array.isArray(data.categories) ? data.categories : [],
-      banners: Array.isArray(data.banners) ? data.banners : [],
-      bundles: Array.isArray(data.bundles) ? data.bundles : [],
-      settings: data.settings && typeof data.settings === "object" ? data.settings : {},
-    };
-    writeCatalogSnapshot(compact, version);
+function flushSnapshot() {
+  const snapshot = pendingSnapshot;
+  pendingSnapshot = null;
+  // A sign-out, mutation or newer revision in another tab can precede idle time.
+  if (
+    !snapshot ||
+    snapshot.clears !== catalogSnapshotClears() ||
+    snapshot.version < seenCatalogVersion()
+  ) {
+    return;
   }
+  const { data, version } = snapshot;
+  const compact: StoreData = {
+    products: data.products,
+    categories: Array.isArray(data.categories) ? data.categories : [],
+    banners: Array.isArray(data.banners) ? data.banners : [],
+    bundles: Array.isArray(data.bundles) ? data.bundles : [],
+    settings: data.settings && typeof data.settings === "object" ? data.settings : {},
+  };
+  writeCatalogSnapshot(compact, version);
 }
 
 /**
@@ -109,6 +118,16 @@ let inFlightFetch: Promise<StoreData> | null = null;
   the comparison free and leaves every memo keyed on it intact.
 */
 let lastParsed: { etag: string; data: StoreData; clears: number } | null = null;
+
+// React Query merges the first response with the device snapshot and preserves
+// unchanged products on edits. Remember that merged object for the ETag hit:
+// returning the original JSON makes every refresh compare the entire tree again.
+function shareStoreData(previous: unknown, next: unknown): StoreData {
+  const shared = replaceEqualDeep(previous, next as StoreData);
+  if (lastParsed && lastParsed.data === next) lastParsed.data = shared;
+  if (pendingSnapshot && pendingSnapshot.data === next) pendingSnapshot.data = shared;
+  return shared;
+}
 
 async function fetchStoreData(): Promise<StoreData> {
   if (inFlightFetch) return inFlightFetch;
@@ -268,6 +287,7 @@ export function useStoreData() {
   const query = useQuery<StoreData>({
     queryKey: ["store"],
     queryFn: fetchStoreData,
+    structuralSharing: shareStoreData,
     initialData: () => (hydrated ? getCachedStoreData() : undefined),
     /*
       The snapshot from the device is for first paint and nothing else, so it

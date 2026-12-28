@@ -8,12 +8,10 @@ import StaggerItem from "@/components/StaggerItem";
 import { useBatches } from "@/hooks/useBatches";
 import { useStoreData } from "@/hooks/useStoreData";
 import { GAME_GENRES, productGenreIds } from "@/lib/genres";
-import { getNintendoMediaUrl } from "@/lib/nintendoImages";
 import { filterPurchasable } from "@/lib/purchasable";
 import { picturedFirst, squareCardFirst } from "@/lib/listingOrder";
 import { isGameProduct } from "@/lib/productSection";
 import { playSound } from "@/utils/audio";
-import { preloadGameCovers } from "@/lib/imagePreloader";
 import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/games")({
@@ -58,12 +56,6 @@ function GamesPage() {
     [store?.products],
   );
 
-  useEffect(() => {
-    if (products.length > 0) {
-      preloadGameCovers(products, 30);
-    }
-  }, [products]);
-
   /*
     Square art first on the cartridge platform.
 
@@ -81,7 +73,6 @@ function GamesPage() {
         id: p["id"],
         title: p["titleEn"] || p["english_name"] || p["title"],
         subtitle: p["developer"] || p["publisher"] || "Nintendo Switch",
-        image: getNintendoMediaUrl(p, "square-card"),
         // The cartridge label window reads `nintendo_card_image` when the
         // record has one, so hand it the whole record rather than a URL.
         source: p,
@@ -133,7 +124,7 @@ function GamesPage() {
   }, [loaded, all.length]);
 
   // Load in batches of full rows, revealed with the staggered animation.
-  const { visible, hasMore, sentinelRef, delayFor } = useBatches(all, columns * 3);
+  const { visible, hasMore, sentinelRef } = useBatches(all, columns * 3, "vertical");
 
   const rows = useMemo(() => {
     const out: (typeof visible)[] = [];
@@ -145,9 +136,7 @@ function GamesPage() {
   const openGame = useCallback(
     (game: CartridgeGame) => {
       setClickedId(game.id);
-      setTimeout(() => {
-        void navigate({ to: "/product/$productId", params: { productId: String(game.id) } });
-      }, 400);
+      void navigate({ to: "/product/$productId", params: { productId: String(game.id) } });
     },
     [navigate],
   );
@@ -224,10 +213,11 @@ function GamesPage() {
                   dir="ltr"
                 >
                   {row.map((game, colIndex) => (
-                    <StaggerItem key={game.id} delay={delayFor(rowIndex * columns + colIndex)}>
+                    <StaggerItem key={game.id} animate={rowIndex === 0} delay={Math.min(colIndex, 3) * 35}>
                       <Cartridge
                         game={game}
                         animate={false}
+                        priority={rowIndex === 0 && colIndex < 3}
                         clicked={clickedId === game.id}
                         onSelect={openGame}
                         titleAs="h2"
@@ -248,9 +238,7 @@ function GamesPage() {
               </div>
             ))}
             {hasMore && (
-              <div ref={sentinelRef} className="flex justify-center py-8">
-                <div className="w-8 h-8 border-[3px] border-border border-t-red-500 rounded-full animate-spin" />
-              </div>
+              <div ref={sentinelRef} className="h-px" aria-hidden="true" />
             )}
           </div>
         )}

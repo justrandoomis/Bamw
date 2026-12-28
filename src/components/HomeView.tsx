@@ -18,18 +18,15 @@ import {
   CartridgeSkeleton,
   NintendoGameStrip,
 } from "./ProductStrips";
-import { BundleStrip } from "./BundleStrip";
 import type { AccountBundle } from "@/lib/types";
 import { rankByPreference } from "@/lib/recommend";
 import { useAuth } from "@/hooks/useAuth";
 import { cdnImage } from "@/lib/img";
-import { getNintendoMediaUrl, resolveNintendoImageUrl } from "@/lib/nintendoImages";
+import { resolveNintendoImageUrl } from "@/lib/nintendoImages";
 import { homeGames } from "@/lib/homeShelf";
 import { preloadImage } from "@/lib/imagePreloader";
 import { LazySection } from "./LazySection";
-import NintendoNews from "./NintendoNews";
-import { HomeBananaMarket } from "./HomeBananaMarket";
-import { HomeGameZone } from "./HomeGameZone";
+import { useSlideshowPaused } from "@/hooks/useSlideshowPaused";
 import { StoreServices } from "./StoreServices";
 import { SectionErrorBoundary } from "./SectionErrorBoundary";
 import { isUnderMaintenance } from "@/lib/maintenance";
@@ -39,6 +36,15 @@ import { pageHasSettled, usePageSettled } from "@/hooks/usePageSettled";
 import { prefersReducedMotion, useReducedMotion } from "@/hooks/useReducedMotion";
 import type { PromotionsData } from "@/lib/promotions";
 
+
+// LazySection gates rendering. Split these imports as well so code for the
+// lower shelves does not block hydration of the header and the first games.
+const BundleStrip = lazy(() => import("./BundleStrip").then((m) => ({ default: m.BundleStrip })));
+const HomeBananaMarket = lazy(() =>
+  import("./HomeBananaMarket").then((m) => ({ default: m.HomeBananaMarket })),
+);
+const HomeGameZone = lazy(() => import("./HomeGameZone"));
+const NintendoNews = lazy(() => import("./NintendoNews"));
 
 const iconMap: Record<string, any> = {
   Headset,
@@ -81,7 +87,6 @@ function CartridgeShelf({
         slug: p.slug,
         title: p.titleEn || p.english_name || p.title || "Game",
         price: p.price ?? 0,
-        image: getNintendoMediaUrl(p, "square-card"),
         source: p,
         subtitle: p.developer || p.publisher || "Nintendo Switch",
         rating: p.metacriticRating ?? null,
@@ -165,32 +170,23 @@ export default function HomeView({
     the shelves stay, so their skeletons hold the page's shape.
   */
   const shelvesLoading = isPending && adminProducts.length === 0;
-  const hardwareShelf = useMemo(
-    () =>
-      adminProducts
-        .filter((p) => {
-          const resolved = getProductCategory(p);
-          return resolved === "hardware" || resolved === "accessory";
-        })
-        .slice(0, 12),
-    [adminProducts],
-  );
-  const amiiboShelf = useMemo(
-    () => adminProducts.filter((p) => getProductCategory(p) === "amiibo").slice(0, 12),
-    [adminProducts],
-  );
-  const giftCardShelf = useMemo(
-    () => adminProducts.filter((p) => getProductCategory(p) === "gift_card").slice(0, 12),
-    [adminProducts],
-  );
-  const usedShelf = useMemo(
-    () => adminProducts.filter((p) => getProductCategory(p) === "used").slice(0, 12),
-    [adminProducts],
-  );
-  const hasCartridges = useMemo(
-    () => adminProducts.some((p) => isGameProduct(p)),
-    [adminProducts],
-  );
+  const { hardwareShelf, amiiboShelf, giftCardShelf, usedShelf, hasCartridges } = useMemo(() => {
+    const hardwareShelf: any[] = [];
+    const amiiboShelf: any[] = [];
+    const giftCardShelf: any[] = [];
+    const usedShelf: any[] = [];
+    let hasCartridges = false;
+    for (const p of adminProducts) {
+      const section = getProductCategory(p);
+      if (section === "game") hasCartridges = true;
+      else if (section === "hardware" || section === "accessory") {
+        if (hardwareShelf.length < 12) hardwareShelf.push(p);
+      } else if (section === "amiibo" && amiiboShelf.length < 12) amiiboShelf.push(p);
+      else if (section === "gift_card" && giftCardShelf.length < 12) giftCardShelf.push(p);
+      else if (section === "used" && usedShelf.length < 12) usedShelf.push(p);
+    }
+    return { hardwareShelf, amiiboShelf, giftCardShelf, usedShelf, hasCartridges };
+  }, [adminProducts]);
   const shows = (items: unknown[]) => shelvesLoading || items.length > 0;
 
   /*
@@ -477,11 +473,12 @@ export default function HomeView({
 
         {/* Section 2: Account Bundles (Horizontal Strip) */}
         <SectionErrorBoundary sectionName="BundleStrip">
-          <LazySection>
-            <BundleStrip
-              bundles={(store?.bundles ?? []) as AccountBundle[]}
-              products={store?.products ?? []}
-            />
+          <LazySection rootMargin="500px 0px">
+            {store?.bundles?.some((bundle) => bundle.isActive !== false) ? (
+              <Suspense fallback={<div aria-hidden="true" className="h-40" />}>
+                <BundleStrip bundles={store.bundles as AccountBundle[]} products={store.products ?? []} />
+              </Suspense>
+            ) : null}
           </LazySection>
         </SectionErrorBoundary>
 
@@ -710,7 +707,7 @@ export default function HomeView({
         */}
         {isUnderMaintenance("bananaMarket") || isUnderMaintenance("bananas") ? null : (
           <SectionErrorBoundary sectionName="BananaMarket">
-            <LazySection>
+            <LazySection rootMargin="500px 0px">
               <Suspense
                 fallback={
                   <div className="h-40 animate-pulse animate-skeleton-shimmer bg-muted/10 rounded-3xl mx-4" />
@@ -729,15 +726,17 @@ export default function HomeView({
         */}
         {isUnderMaintenance("roulette") ? null : (
           <SectionErrorBoundary sectionName="HomeGameZone">
-            <LazySection>
-              <HomeGameZone />
+            <LazySection rootMargin="500px 0px">
+              <Suspense fallback={<div aria-hidden="true" className="h-40" />}>
+                <HomeGameZone />
+              </Suspense>
             </LazySection>
           </SectionErrorBoundary>
         )}
 
         {/* Section 10: News */}
         <SectionErrorBoundary sectionName="NintendoNews">
-          <LazySection>
+          <LazySection rootMargin="500px 0px">
             <section className="mt-8 mb-12 w-full max-w-full">
               <div className="flex items-center gap-2 mb-4 px-4 sm:px-8">
                 <h3 className="text-xl font-bold text-foreground">{tr("أحدث أخبار نينتندو")}</h3>
@@ -793,7 +792,9 @@ function HomeHero({
     opened from inside the app, where there is nothing left to load.
   */
   const pageSettled = usePageSettled();
+  const heroRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const paused = useSlideshowPaused(heroRef) || !pageSettled || reduced;
   const [arrivedSettled] = useState(pageHasSettled);
   const [advanced, setAdvanced] = useState(false);
   // The index test covers the render in which the hero first moves on (the effect below runs after it).
@@ -805,16 +806,16 @@ function HomeHero({
     if (currentBannerIndex !== 0) setAdvanced(true);
   }, [currentBannerIndex]);
   useEffect(() => {
-    if (banners.length <= 1 || !pageSettled || reduced) return;
+    if (banners.length <= 1 || paused) return;
     const timer = setTimeout(
       () => setCurrentBannerIndex((prev) => (prev + 1) % banners.length),
       currentIsPromo ? PROMO_SLIDE_MS : 5000,
     );
     return () => clearTimeout(timer);
-  }, [banners.length, currentBannerIndex, currentIsPromo, pageSettled, reduced]);
+  }, [banners.length, currentBannerIndex, currentIsPromo, paused]);
 
   return (
-    <div className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[270px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
+    <div ref={heroRef} className="w-full aspect-[16/9] sm:aspect-[21/9] min-h-[270px] max-h-[360px] sm:max-h-[440px] md:max-h-[500px] relative z-0 overflow-hidden flex bg-gradient-to-br from-[#1b1c20] to-[#2d1215]">
       {showSkeleton ? (
         <div className="w-full h-full bg-[var(--surface)] animate-pulse animate-skeleton-shimmer" />
       ) : banners.length > 0 ? (
@@ -866,6 +867,7 @@ function HomeHero({
                       slide={banner}
                       repeat={promoRepeat}
                       covers={promoCovers}
+                      paused={paused}
                       enter={enter}
                     />
                   ) : banner.imageUrl && !isImgFailed ? (

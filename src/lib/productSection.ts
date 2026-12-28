@@ -43,6 +43,14 @@ export function categoryFilterAliases(categoryId?: string): string[] {
   return [id];
 }
 
+// Build once. Category lookup is on every storefront listing and filter path.
+const sectionByAlias = new Map<string, CategoryType>();
+for (const section of Object.keys(SECTION_CATEGORY_ALIASES) as CategoryType[]) {
+  for (const alias of SECTION_CATEGORY_ALIASES[section]) {
+    if (!sectionByAlias.has(alias)) sectionByAlias.set(alias, section);
+  }
+}
+
 export function resolveCategoryType(
   categoryId?: string,
   categoryTitle?: string,
@@ -52,11 +60,8 @@ export function resolveCategoryType(
   const cid = String(categoryId || "").trim().toLowerCase();
 
   // 1. Exact canonical category IDs / Slugs from database (Source of Truth)
-  for (const [section, aliases] of Object.entries(SECTION_CATEGORY_ALIASES) as Array<
-    [CategoryType, readonly string[]]
-  >) {
-    if (aliases.includes(cid)) return section;
-  }
+  const section = sectionByAlias.get(cid);
+  if (section) return section;
 
   // 2. Category Title check (if custom category title is provided)
   const title = String(categoryTitle || "").trim().toLowerCase();
