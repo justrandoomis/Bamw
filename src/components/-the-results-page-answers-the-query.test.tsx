@@ -291,6 +291,22 @@ describe("the rest of Nintendo's games", () => {
 });
 
 describe("submitting", () => {
+  it("keeps the current matches out of draft renders until the URL changes", () => {
+    currentSearch = { q: "زيلدا" };
+    const view = render(<SearchPage />);
+    const box = screen.getByRole("searchbox");
+    const calls = catalogueCalls.length;
+    fireEvent.change(box, { target: { value: "مار" } });
+    fireEvent.change(box, { target: { value: "ماريو" } });
+    expect(catalogueCalls).toHaveLength(calls);
+    expect(shown()).toEqual(["p1"]);
+
+    currentSearch = { q: "ماريو" };
+    view.rerender(<SearchPage />);
+    expect(shown()).toEqual(["p2"]);
+    expect(catalogueCalls.at(-1)?.q).toBe("ماريو");
+  });
+
   it("pushes a history entry, so back leaves the results", () => {
     render(<SearchPage />);
     const box = screen.getByRole("searchbox");

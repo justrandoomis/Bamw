@@ -9,7 +9,7 @@
  * and reads `q` out of the URL for this component to answer.
  */
 import { Search as SearchIcon, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { CatalogueTitleCard } from "@/components/games-db/CatalogueTitleCard";
 import {
@@ -23,12 +23,12 @@ import AppShell from "@/components/AppShell";
 import { ProductCard } from "@/components/ProductCard";
 import { useI18n } from "@/i18n";
 import { getProductCategory, type CategoryType } from "@/lib/productSection";
-import { filterPurchasable } from "@/lib/purchasable";
 import {
   catalogueIndex,
   catalogueQuery,
   searchProducts,
   suggestSearch,
+  warmCatalogueIndex,
 } from "@/lib/search/products";
 import { useStoreData } from "@/hooks/useStoreData";
 import { playSound } from "@/utils/audio";
@@ -47,11 +47,26 @@ const SECTION_LABELS: Record<CategoryType, string> = {
 const SUGGESTIONS = ["زيلدا", "ماريو كارت", "بوكيمون", "بطاقة شحن", "سويتش 2", "أميبو"];
 
 export default function SearchResultsPage({ q = "" }: { q?: string }) {
-  const navigate = useNavigate();
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
 
+  return (
+    <AppShell currentView="search">
+      <div className="min-h-screen bg-[var(--page)] px-4 pt-6 pb-24">
+        <div className="mx-auto w-full max-w-6xl">
+          <h1 className="sr-only">{t("البحث")}</h1>
+          <SearchPanel q={q} />
+        </div>
+      </div>
+    </AppShell>
+  );
+}
+
+// Keep draft edits local: neither the app shell nor the result cards need to
+// render again until the URL query changes.
+function SearchPanel({ q }: { q: string }) {
+  const navigate = useNavigate();
+  const { t } = useI18n();
   const [draft, setDraft] = useState(q);
-  const [section, setSection] = useState<CategoryType | "all">("all");
   const inputRef = useRef<HTMLInputElement>(null);
 
   /* The URL is the source of truth; a back or forward navigation rewrites the box. */
@@ -71,23 +86,89 @@ export default function SearchResultsPage({ q = "" }: { q?: string }) {
     return () => clearTimeout(timer);
   }, [draft, q, navigate]);
 
-  const { data: store, isPending } = useStoreData();
-
-  const products = useMemo(
-    () =>
-      filterPurchasable<Record<string, unknown>>(
-        (store?.products ?? []) as Record<string, unknown>[],
-      ),
-    [store?.products],
+  const submit = useCallback(
+    (value: string) => {
+      const next = value.trim();
+      inputRef.current?.blur();
+      void navigate({ to: "/search", search: next ? { q: next } : {} });
+    },
+    [navigate],
   );
 
-  /* Indexing the catalogue costs about twice what answering a query does, so
-     it happens once per catalogue rather than once per keystroke — and once
-     per visit rather than once per page: the header's box shares the same
-     index (see `catalogueIndex`). */
+  const askFor = useCallback(
+    (suggestion: string) => {
+      playSound("bumper_end", 0.5);
+      setDraft(suggestion);
+      submit(suggestion);
+    },
+    [submit],
+  );
+
+  return (
+    <>
+      <form
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit(draft);
+        }}
+        className="relative"
+      >
+        <input
+          ref={inputRef}
+          type="search"
+          inputMode="search"
+          enterKeyHint="search"
+          autoComplete="off"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          placeholder={t("ابحث عن لعبة أو بطاقة أو جهاز...")}
+          aria-label={t("ابحث عن لعبة أو بطاقة أو جهاز...")}
+          className="h-12 w-full rounded-full border border-border bg-card px-5 ps-12 text-sm font-semibold text-foreground shadow-sm outline-none transition-colors focus:border-primary/60"
+        />
+        <SearchIcon className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        {draft && (
+          <button
+            type="button"
+            onClick={() => {
+              setDraft("");
+              inputRef.current?.focus();
+            }}
+            aria-label={t("مسح البحث")}
+            className="absolute end-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/70"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </form>
+
+      <SearchMatches q={q} askFor={askFor} />
+    </>
+  );
+}
+
+const SearchMatches = memo(function SearchMatches({
+  q,
+  askFor,
+}: {
+  q: string;
+  askFor: (suggestion: string) => void;
+}) {
+  const { t, lang } = useI18n();
+  const [section, setSection] = useState<CategoryType | "all">("all");
+  const { data: store, isPending } = useStoreData();
+
+  // catalogueIndex already filters for purchasability, so its length is
+  // enough for the loading state. With an empty box, build it in idle slices.
+  const hasQuery = Boolean(q.trim());
+  useEffect(() => {
+    if (!hasQuery && store?.products) {
+      return warmCatalogueIndex(store.products as Record<string, unknown>[]);
+    }
+  }, [hasQuery, store?.products]);
   const index = useMemo(
-    () => catalogueIndex((store?.products ?? []) as Record<string, unknown>[]),
-    [store?.products],
+    () => (hasQuery ? catalogueIndex((store?.products ?? []) as Record<string, unknown>[]) : []),
+    [hasQuery, store?.products],
   );
 
   const results = useMemo(
@@ -126,18 +207,6 @@ export default function SearchResultsPage({ q = "" }: { q?: string }) {
     [results, section],
   );
 
-  const submit = (value: string) => {
-    const next = value.trim();
-    inputRef.current?.blur();
-    void navigate({ to: "/search", search: next ? { q: next } : {} });
-  };
-
-  const askFor = (suggestion: string) => {
-    playSound("bumper_end", 0.5);
-    setDraft(suggestion);
-    submit(suggestion);
-  };
-
   /*
     The shop carries some seventeen hundred games; Nintendo's index has twenty
     thousand. The rest of them — the ones the shop does not sell — answer the
@@ -152,171 +221,121 @@ export default function SearchResultsPage({ q = "" }: { q?: string }) {
   const catalogueQ = useMemo(() => (q.trim() ? catalogueQuery(index, q.trim()) : ""), [index, q]);
   const catalogue = useNintendoCatalogue(
     { q: catalogueQ, sort: "new" },
-    { enabled: Boolean(q.trim()) && (!isPending || products.length > 0) },
+    { enabled: hasQuery && (!isPending || index.length > 0) },
   );
-  const showCatalogue = Boolean(q.trim()) && (section === "all" || section === "game");
+  const showCatalogue = hasQuery && (section === "all" || section === "game");
   const catalogueFound = showCatalogue && catalogue.total > 0;
   const catalogueWaiting = showCatalogue && catalogue.isPending;
 
   return (
-    /*
-      «search», not «store».
+    <>
+      {/* One live region for the whole page: screen readers hear the count change. */}
+      <p className="mt-3 min-h-5 text-xs font-bold text-muted-foreground" aria-live="polite">
+        {!q.trim()
+          ? t("اكتب اسم اللعبة التي تبحث عنها")
+          : isPending && index.length === 0
+            ? t("جارٍ البحث...")
+            : results.length === 0
+              ? catalogueFound
+                ? `${catalogue.total.toLocaleString("en-US")} ${t("لعبة من فهرس نينتندو لـ")} «${q}»`
+                : catalogueWaiting
+                  ? t("جارٍ البحث...")
+                  : `${t("لا توجد نتائج لـ")} «${q}»`
+              : `${results.length} ${t("نتيجة لـ")} «${q}»`}
+      </p>
 
-      This page has a search box of its own, holding the query that is in the
-      URL. The header's box is suppressed on exactly this view — and while this
-      said «store» the suppression never fired, so the page carried two boxes
-      that did not agree about what had been typed.
-    */
-    <AppShell currentView="search">
-      <div className="min-h-screen bg-[var(--page)] px-4 pt-6 pb-24">
-        <div className="mx-auto w-full max-w-6xl">
-          <h1 className="sr-only">{t("البحث")}</h1>
+      {sections.length > 1 && (
+        <div className="no-scrollbar mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1">
+          {[["all", results.length] as const, ...sections].map(([key, count]) => (
+            <button
+              key={key}
+              onPointerDown={() => playSound("bumper_end", 0.5)}
+              onClick={() => setSection(key as CategoryType | "all")}
+              aria-pressed={section === key}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                section === key
+                  ? "border-border bg-foreground text-background"
+                  : "border-border bg-card text-muted-foreground"
+              }`}
+            >
+              {key === "all" ? t("كل النتائج") : t(SECTION_LABELS[key as CategoryType])} (
+              {count})
+            </button>
+          ))}
+        </div>
+      )}
 
-          <form
-            role="search"
-            onSubmit={(event) => {
-              event.preventDefault();
-              submit(draft);
-            }}
-            className="relative"
+      {suggestion && results.length === 0 ? (
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={() => askFor(suggestion.query)}
+            className="text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
           >
-            <input
-              ref={inputRef}
-              type="search"
-              inputMode="search"
-              enterKeyHint="search"
-              autoComplete="off"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder={t("ابحث عن لعبة أو بطاقة أو جهاز...")}
-              aria-label={t("ابحث عن لعبة أو بطاقة أو جهاز...")}
-              className="h-12 w-full rounded-full border border-border bg-card px-5 ps-12 text-sm font-semibold text-foreground shadow-sm outline-none transition-colors focus:border-primary/60"
-            />
-            <SearchIcon className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            {draft && (
-              <button
-                type="button"
-                onClick={() => {
-                  setDraft("");
-                  inputRef.current?.focus();
-                }}
-                aria-label={t("مسح البحث")}
-                className="absolute end-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/70"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </form>
+            {t("هل تقصد")}{" "}
+            <span className="text-foreground underline underline-offset-4" dir="auto">
+              «{suggestion.query}»
+            </span>
+            {lang === "ar" || lang === "ku" ? "؟" : "?"}
+          </button>
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
+            {suggestion.results.map((row) => (
+              <ProductCard
+                key={String(row.product["id"])}
+                product={row.product}
+                imageRole="front-box"
+              />
+            ))}
+          </div>
+        </div>
+      ) : null}
 
-          {/* One live region for the whole page: screen readers hear the count change. */}
-          <p className="mt-3 min-h-5 text-xs font-bold text-muted-foreground" aria-live="polite">
-            {!q.trim()
-              ? t("اكتب اسم اللعبة التي تبحث عنها")
-              : isPending && products.length === 0
-                ? t("جارٍ البحث...")
-                : results.length === 0
-                  ? catalogueFound
-                    ? `${catalogue.total.toLocaleString("en-US")} ${t("لعبة من فهرس نينتندو لـ")} «${q}»`
-                    : catalogueWaiting
-                      ? t("جارٍ البحث...")
-                      : `${t("لا توجد نتائج لـ")} «${q}»`
-                  : `${results.length} ${t("نتيجة لـ")} «${q}»`}
-          </p>
-
-          {sections.length > 1 && (
-            <div className="no-scrollbar mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1">
-              {[["all", results.length] as const, ...sections].map(([key, count]) => (
-                <button
-                  key={key}
-                  onPointerDown={() => playSound("bumper_end", 0.5)}
-                  onClick={() => setSection(key as CategoryType | "all")}
-                  aria-pressed={section === key}
-                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                    section === key
-                      ? "border-border bg-foreground text-background"
-                      : "border-border bg-card text-muted-foreground"
-                  }`}
-                >
-                  {key === "all" ? t("كل النتائج") : t(SECTION_LABELS[key as CategoryType])} (
-                  {count})
-                </button>
+      {isPending && index.length === 0 ? (
+        <div className="flex justify-center py-24">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-border border-t-red-500" />
+        </div>
+      ) : shown.length > 0 || catalogueFound || catalogueWaiting || suggestion ? (
+        <>
+          {shown.length > 0 ? (
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
+              {shown.map((row) => (
+                <ProductCard
+                  key={String(row.product["id"])}
+                  product={row.product}
+                  imageRole="front-box"
+                />
               ))}
             </div>
-          )}
-
-          {suggestion && results.length === 0 ? (
-            <div className="mt-6">
-              <button
-                type="button"
-                onClick={() => askFor(suggestion.query)}
-                className="text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t("هل تقصد")}{" "}
-                <span className="text-foreground underline underline-offset-4" dir="auto">
-                  «{suggestion.query}»
-                </span>
-                {lang === "ar" || lang === "ku" ? "؟" : "?"}
-              </button>
-              <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
-                {suggestion.results.map((row) => (
-                  <ProductCard
-                    key={String(row.product["id"])}
-                    product={row.product}
-                    imageRole="front-box"
-                  />
-                ))}
-              </div>
-            </div>
           ) : null}
-
-          {isPending && products.length === 0 ? (
-            <div className="flex justify-center py-24">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-border border-t-red-500" />
-            </div>
-          ) : shown.length > 0 || catalogueFound || catalogueWaiting || suggestion ? (
-            <>
-              {shown.length > 0 ? (
-                <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
-                  {shown.map((row) => (
-                    <ProductCard
-                      key={String(row.product["id"])}
-                      product={row.product}
-                      imageRole="front-box"
-                    />
-                  ))}
-                </div>
-              ) : null}
-              {showCatalogue ? <NintendoMatches catalogue={catalogue} /> : null}
-            </>
-          ) : (
-            <div className="mt-6 rounded-3xl border border-dashed border-border bg-card px-6 py-16 text-center">
-              <div className="mb-4 text-5xl">{q.trim() ? "🔍" : "🎮"}</div>
-              <h2 className="mb-1 text-lg font-bold text-foreground">
-                {q.trim() ? t("لم نجد ما يطابق بحثك") : t("ابحث في المتجر")}
-              </h2>
-              <p className="mb-6 text-sm text-muted-foreground">
-                {q.trim()
-                  ? t("جرّب اسمًا أقصر أو الاسم بالإنجليزية")
-                  : t("اكتب اسم اللعبة، أو جرّب أحد الاقتراحات")}
-              </p>
-              <div className="flex flex-wrap justify-center gap-2">
-                {SUGGESTIONS.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    onClick={() => askFor(suggestion)}
-                    className="rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-bold text-foreground transition-colors hover:bg-muted"
-                  >
-                    {suggestion}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          {showCatalogue ? <NintendoMatches catalogue={catalogue} /> : null}
+        </>
+      ) : (
+        <div className="mt-6 rounded-3xl border border-dashed border-border bg-card px-6 py-16 text-center">
+          <div className="mb-4 text-5xl">{q.trim() ? "🔍" : "🎮"}</div>
+          <h2 className="mb-1 text-lg font-bold text-foreground">
+            {q.trim() ? t("لم نجد ما يطابق بحثك") : t("ابحث في المتجر")}
+          </h2>
+          <p className="mb-6 text-sm text-muted-foreground">
+            {q.trim()
+              ? t("جرّب اسمًا أقصر أو الاسم بالإنجليزية")
+              : t("اكتب اسم اللعبة، أو جرّب أحد الاقتراحات")}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {SUGGESTIONS.map((suggestion) => (
+              <button
+                key={suggestion}
+                onClick={() => askFor(suggestion)}
+                className="rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-bold text-foreground transition-colors hover:bg-muted"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
-    </AppShell>
+      )}
+    </>
   );
-}
+});
 
 /**
  * The Nintendo games that answer the query and that the shop does not sell:

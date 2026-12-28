@@ -16,6 +16,7 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useStoreData } from "@/hooks/useStoreData";
+import { clearCatalogSnapshot, readCatalogSnapshot } from "@/lib/catalog-cache";
 
 const HEADERS = {
   "content-type": "application/json",
@@ -92,5 +93,68 @@ describe("revalidating the catalogue", () => {
 
     expect(second.json).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(result.current.data?.products?.[0]?.title).toBe("جديد"));
+  });
+
+  it("does not walk the raw response again after merging a price change", async () => {
+    const first = answer('"price-1"', "لعبة");
+    const changed = answer('"price-2"', "لعبة");
+    const repeat = answer('"price-2"', "لعبة");
+    const readPrice = vi.fn(() => 31000);
+    changed.json.mockResolvedValue({
+      products: [
+        {
+          id: "p1",
+          title: "لعبة",
+          get price() {
+            return readPrice();
+          },
+        },
+      ],
+      categories: [],
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn()
+        .mockResolvedValueOnce(first.response)
+        .mockResolvedValueOnce(changed.response)
+        .mockResolvedValueOnce(repeat.response),
+    );
+    const idle: (() => void)[] = [];
+    vi.stubGlobal("requestIdleCallback", (write: () => void) => idle.push(write));
+
+    const { Wrapper, client } = wrapper();
+    const { result } = renderHook(() => useStoreData(), { wrapper: Wrapper });
+    await waitFor(() => expect(result.current.data?.products?.[0]?.price).toBe(25000));
+    await act(async () => {
+      await client.refetchQueries({ queryKey: ["store"] });
+    });
+    expect(readPrice).toHaveBeenCalled();
+    const held = client.getQueryData(["store"]);
+    expect(held).toMatchObject({ products: [{ price: 31000 }] });
+    readPrice.mockClear();
+    await act(async () => {
+      await client.refetchQueries({ queryKey: ["store"] });
+    });
+    expect(repeat.json).not.toHaveBeenCalled();
+    expect(readPrice).not.toHaveBeenCalled();
+    expect(client.getQueryData(["store"])).toBe(held);
+    expect(idle).toHaveLength(1);
+    idle[0]!();
+    expect(readCatalogSnapshot()).toMatchObject({ products: [{ price: 31000 }] });
+  });
+
+  it("does not recreate a cleared snapshot when the idle callback runs", async () => {
+    const first = answer('"cleared"', "لعبة");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(first.response));
+    const idle: (() => void)[] = [];
+    vi.stubGlobal("requestIdleCallback", (write: () => void) => idle.push(write));
+
+    const { Wrapper } = wrapper();
+    const { result } = renderHook(() => useStoreData(), { wrapper: Wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    clearCatalogSnapshot();
+    expect(idle).toHaveLength(1);
+    idle[0]!();
+    expect(readCatalogSnapshot()).toBeUndefined();
   });
 });

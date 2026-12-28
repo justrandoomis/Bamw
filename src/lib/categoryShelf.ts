@@ -110,28 +110,62 @@ export function shelfGenreIds(products: readonly any[] | undefined, categoryId: 
   return present;
 }
 
-/** The shelf: filtered by category, device and genre, then in the chosen order. */
+type ShelfFilters = { platform: PlatformOption; selectedGenre: string };
+
+/** The server and the browser share the same visibility, ordering and filter rules. */
 export function categoryShelf(
   products: readonly any[] | undefined,
   categoryId: string,
-  options: { sortBy: SortOption; platform: PlatformOption; selectedGenre: string },
+  options: ShelfFilters & { sortBy: SortOption },
 ): any[] {
   if (!products) return [];
-  const { sortBy, platform, selectedGenre } = options;
+  const filtered = products.filter(
+    (p) => isOnCategoryShelf(p, categoryId) && matchesFilters(p, options, productGenreIds),
+  );
+  return sortShelf(filtered, options.sortBy);
+}
 
-  const filtered = products.filter((p: any) => {
-    if (!isOnCategoryShelf(p, categoryId)) return false;
+function matchesFilters(
+  product: any,
+  { platform, selectedGenre }: ShelfFilters,
+  genres: (product: any) => Set<string>,
+) {
+  return (
+    (selectedGenre === "all" || genres(product).has(selectedGenre)) &&
+    matchesNintendoPlatformFilter(product, platform)
+  );
+}
 
-    // Platform filter
-    if (!matchesNintendoPlatformFilter(p, platform)) return false;
+/**
+ * A single catalogue revision and category. Build the genre chips from the
+ * same sets that answer taps. All sorts are stable and use only row fields,
+ * so filtering the ordered list preserves the order of ties and pictured rows.
+ * Keep this index local to the route, never across catalogue revisions.
+ */
+export function prepareCategoryShelf(products: readonly any[], categoryId: string) {
+  const rows = products.filter((p) => isOnCategoryShelf(p, categoryId));
+  const byProduct = new Map<any, Set<string>>();
+  const genreIds = new Set<string>();
+  for (const p of rows) {
+    const ids = productGenreIds(p);
+    byProduct.set(p, ids);
+    for (const id of ids) genreIds.add(id);
+  }
+  const genres = (p: any) => byProduct.get(p)!;
+  return {
+    genreIds,
+    order(sortBy: SortOption) {
+      const ordered = sortShelf(rows.slice(), sortBy);
+      return (filters: ShelfFilters) =>
+        filters.platform === "all" && filters.selectedGenre === "all"
+          ? ordered
+          : ordered.filter((p) => matchesFilters(p, filters, genres));
+    },
+  };
+}
 
-    // Genre filter: the product belongs to the chosen shop genre — exactly,
-    // not by a substring of some unrelated tag.
-    if (selectedGenre !== "all" && !productGenreIds(p).has(selectedGenre)) return false;
-
-    return true;
-  });
-
+/** Called with a fresh array. Never mutate the catalogue or the prepared rows. */
+function sortShelf(filtered: any[], sortBy: SortOption): any[] {
   /*
     Sort keys computed ONCE per product, not inside the comparator.
 

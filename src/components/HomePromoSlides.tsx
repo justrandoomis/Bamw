@@ -22,9 +22,8 @@
  */
 import { AnimatePresence, m, type Transition } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
-import { usePageSettled } from "@/hooks/usePageSettled";
 import { useClientReady } from "@/lib/hydration";
 
 import { tr } from "../i18n";
@@ -61,9 +60,11 @@ export function PromoSlideView({
   slide,
   repeat,
   covers,
+  paused,
   enter = true,
 }: {
   slide: PromoSlide;
+  paused: boolean;
   repeat: boolean;
   /** Cover pictures of real games, already shuffled. May be empty. */
   covers: string[];
@@ -74,14 +75,6 @@ export function PromoSlideView({
    */
   enter?: boolean;
 }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  /*
-    Nothing loops before the page has settled (usePageSettled): the CSS loops
-    hold their first frame and the card / wheel tickers wait, then everything
-    runs exactly as before.
-  */
-  const settled = usePageSettled();
-  const paused = usePaused(ref) || !settled;
   return (
     /*
       Performance: the looping layers below are CSS animations (transform /
@@ -89,7 +82,7 @@ export function PromoSlideView({
       card / wheel tickers — while the hero is scrolled away or the tab is
       hidden. Nothing animates where nobody can see it.
     */
-    <div ref={ref} className="h-full w-full" data-promo-paused={paused ? "" : undefined}>
+    <div className="h-full w-full" data-promo-paused={paused ? "" : undefined}>
       {slide.id === "promo-buy3get1" ? (
         <Buy3Get1Slide repeat={repeat} covers={covers} paused={paused} enter={enter} />
       ) : (
@@ -97,30 +90,6 @@ export function PromoSlideView({
       )}
     </div>
   );
-}
-
-/** True while the element is off-screen or the tab is hidden. */
-function usePaused(ref: RefObject<HTMLElement | null>): boolean {
-  const [offscreen, setOffscreen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((entries) => {
-      const e = entries[entries.length - 1];
-      if (e) setOffscreen(!e.isIntersecting);
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref]);
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    const onVis = () => setHidden(document.visibilityState === "hidden");
-    onVis();
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-  return offscreen || hidden;
 }
 
 /** Inline timing for one CSS loop (see `.promo-loop` in styles.css). */

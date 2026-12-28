@@ -35,8 +35,8 @@ import { pageTitle } from "@/lib/pageTitle";
   waits on. `strict` makes a stray `motion.*` throw.
 
   The fetch starts the moment this module runs in the browser — alongside
-  hydration, not after it — because the page wrapper in AppShell starts at
-  opacity 0 and only fades in once the engine is here. A chunk that fails to
+  hydration, so interactive controls are ready for the first tap. The shell
+  stays visible while the engine loads. A chunk that fails to
   arrive is an unhandled import error, which the stale-chunk recovery in
   lib/polyfills turns into a reload.
 */
@@ -337,6 +337,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       */
       ...(matches.some(
         (match) =>
+          // Respect the same priority as useStoreData. A high-priority preload
+          // here would compete with the conversation, orders or balance.
+          /^\/(chat|orders|library|wallet)(?:\/|$)/.test(match.routeId as string) ||
           (match.routeId as string) === "/product/$productId" ||
           ((match.routeId as string) === "/category/$categoryId" &&
             Boolean((match.loaderData as { seed?: unknown } | undefined)?.seed)),

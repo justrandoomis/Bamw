@@ -1,30 +1,13 @@
-import { Suspense, lazy, useEffect, useRef, useState, useMemo, type ReactNode } from "react";
-import { playSound } from "../utils/audio";
-import {
-  Search,
-  ChevronRight,
-  Shield,
-  Globe,
-  Coins,
-  User,
-  Palette,
-  MapPin,
-  Loader2,
-} from "lucide-react";
+import { Suspense, lazy, useEffect, useRef, type ReactNode } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { m, AnimatePresence } from "motion/react";
+import { m } from "motion/react";
 import { useI18n } from "../i18n";
-import { useCurrency } from "../context/CurrencyContext";
 import { useAuth } from "../hooks/useAuth";
 import { useStoreData } from "../hooks/useStoreData";
-import { availableThemes } from "../lib/themes";
-import { THEME_COOKIE, writeCookie } from "../lib/prefs";
-import CurrencyModal from "./CurrencyModal";
-import FlowerMenu from "./FlowerMenu";
-import { cdnImage } from "@/lib/img";
 import BottomNav from "./BottomNav";
 import Header from "./Header";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useClientReady } from "@/lib/hydration";
 import { syncBrowsing } from "@/lib/browsing-sync";
 
 const viewToPath: Record<string, string> = {
@@ -80,10 +63,9 @@ export default function AppShell({
   const reduced = useReducedMotion();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const lang = useI18n((state) => state.lang);
-  const { t } = useI18n();
   const { data: store } = useStoreData();
-  const isLoading = useRouterState({ select: (s) => s.status === "pending" });
 
+  const clientReady = useClientReady();
   // Track browsing history on route change
   useEffect(() => {
     void syncBrowsing({ path: pathname, metadata: { referrer: document.referrer } });
@@ -129,24 +111,16 @@ export default function AppShell({
           !isTelegramMiniApp && currentView !== "home" ? "pt-[var(--header-h)]" : ""
         }`}
       >
-        {/*
-          `initial={false}`: the first page is painted visible straight from the
-          server HTML. It used to start at opacity 0 and wait for hydration (and
-          now the lazily loaded animation features) before anything showed;
-          route changes after that still fade.
-        */}
-        <AnimatePresence mode="wait" initial={false}>
-          <m.div
-            key={pathname}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.1 }}
-            className="flex-1"
-          >
-            {children}
-          </m.div>
-        </AnimatePresence>
+        {/* First paint is already visible. Never hold the new route for an exit animation. */}
+        <m.div
+          key={pathname}
+          initial={clientReady && !reduced ? { opacity: 0.85 } : false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduced ? 0 : 0.1 }}
+          className="flex-1"
+        >
+          {children}
+        </m.div>
       </main>
 
       {/* The dock floats, so the page fades out beneath it instead of
