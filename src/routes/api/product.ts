@@ -35,7 +35,8 @@ export const Route = createFileRoute("/api/product")({
             return json({ error: "missing_product_identifier" }, { status: 400 });
           }
 
-          const [viewer, store] = await Promise.all([getSessionUser(request), getStore()]);
+          const shopper = url.searchParams.get("shopper") === "1";
+          const [viewer, store] = await Promise.all([shopper ? null : getSessionUser(request), getStore()]);
           const products = store.products || [];
 
           const match = findProductByIdOrSlug(products, lookup);
@@ -72,7 +73,7 @@ export const Route = createFileRoute("/api/product")({
             "content-type": "application/json; charset=utf-8",
             etag,
             vary: "Cookie",
-            "cache-control": viewer?.isAdmin
+            "cache-control": viewer?.isAdmin || shopper
               ? "private, no-store"
               : deals.enabled
                 ? // A deal opens and closes by the clock: keep shared copies short.

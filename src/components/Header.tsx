@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useState, useMemo, useRef } from "react";
 import { playSound } from "../utils/audio";
 import {
   Search,
+  X,
   ChevronRight,
   Shield,
   Globe,
@@ -20,7 +21,14 @@ import { useI18n } from "../i18n";
 import { useAuth } from "../hooks/useAuth";
 import LanguageCurrencyModal from "./LanguageCurrencyModal";
 import FlowerMenu from "./FlowerMenu";
-import { cdnImage } from "@/lib/img";
+import { CameraButton } from "./search/CameraButton";
+import { useCurrency } from "@/context/CurrencyContext";
+import { listingPricing } from "@/lib/productPricing";
+import { isNintendoSwitch2Product } from "@/lib/nintendoListing";
+import { getProductSlug } from "@/lib/productRouting";
+import { offerSearch } from "@/lib/search/selection";
+import { trOptionName } from "@/i18n";
+import type { SearchOffer } from "@/lib/search/offers";
 import NintendoCover from "@/components/NintendoCover";
 import { useSettingsStore } from "../store/useSettingsStore";
 import { LANG_COOKIE, THEME_COOKIE, langFromPhone, readCookie, writeCookie } from "../lib/prefs";
@@ -34,20 +42,24 @@ import { LANG_COOKIE, THEME_COOKIE, langFromPhone, readCookie, writeCookie } fro
   it was parsed by every visitor, most of whom never search. Kept in a module
   variable so a new page's header does not fetch it again.
 */
-type SearchEngine = typeof import("@/lib/search/products");
+type SearchEngine = typeof import("@/lib/search/storefront");
 let searchEngine: Promise<SearchEngine> | null = null;
-const loadSearchEngine = () => (searchEngine ??= import("@/lib/search/products"));
+const loadSearchEngine = () => (searchEngine ??= import("@/lib/search/storefront"));
 
 export default function Header({
   currentView,
   onBack,
   onNavigate,
   products = [],
+  pending = false,
+  failed = false,
 }: {
   currentView: string;
   onBack: () => void;
   onNavigate: (view: string) => void;
   products?: any[];
+  pending?: boolean;
+  failed?: boolean;
 }) {
   const isHome = currentView === "home";
   /*
@@ -74,8 +86,6 @@ export default function Header({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  /* -1 means "nothing highlighted"; Enter then goes to the results page. */
-  const [activeIndex, setActiveIndex] = useState(-1);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { soundEnabled, musicEnabled, setSoundEnabled, setMusicEnabled } = useSettingsStore();
 
@@ -211,38 +221,52 @@ export default function Header({
     query that is already out of date.
   */
   const deferredQuery = useDeferredValue(searchQuery);
-  const searchResults = useMemo(() => {
-    if (!engine || !deferredQuery.trim()) return [];
-    return engine
-      .searchProducts(searchIndex, deferredQuery, { limit: 6 })
-      .map((row) => row.product as any);
-  }, [engine, deferredQuery, searchIndex]);
-
-  /*
-    «هل تقصد…» — an empty box is the one answer that never helps. When nothing
-    matches, the nearest query that does, and what it finds.
-  */
-  const suggestion = useMemo(() => {
-    if (!engine || !deferredQuery.trim() || searchResults.length > 0 || !searchIndex.length) {
-      return null;
-    }
-    return engine.suggestSearch(searchIndex, deferredQuery, { limit: 4 });
-  }, [engine, deferredQuery, searchIndex, searchResults.length]);
-  /* What the list shows, and what the arrow keys walk: the answers, or the suggestion's. */
-  const listed = useMemo(
+  const answer = useMemo(
     () =>
-      searchResults.length > 0
-        ? searchResults
-        : (suggestion?.results.map((row) => row.product as any) ?? []),
-    [searchResults, suggestion],
+      engine && searchArmed && deferredQuery.trim()
+        ? engine.searchStorefront(products, deferredQuery)
+        : null,
+    [engine, products, searchArmed, deferredQuery],
   );
-
-  /* A highlight that outlived the list it pointed into would open the wrong game. */
-  useEffect(() => setActiveIndex(-1), [searchQuery]);
-
-  const openProduct = (product: any) => {
+  // A spelling suggestion cannot silently discard an explicit condition or edition.
+  const suggestion = useMemo(() => {
+    if (
+      !answer ||
+      !engine ||
+      answer.matches.length ||
+      answer.alternatives.length ||
+      answer.parsed.chips.length ||
+      !answer.parsed.title ||
+      /[0-9٠-٩۰-۹]/.test(answer.parsed.title)
+    )
+      return null;
+    return engine.suggestSearch(searchIndex, answer.parsed.title, { limit: 4 });
+  }, [answer, engine, searchIndex]);
+  const stale = deferredQuery !== searchQuery;
+  const listed = useMemo((): Array<{ product: any; offer?: SearchOffer }> => {
+    if (stale || !answer) return [];
+    return answer.matches.length ? answer.matches.slice(0, 6) : (suggestion?.results ?? []);
+  }, [answer, suggestion, stale]);
+  // A refreshed list must never inherit the old row number. Derive selection
+  // synchronously so a late reset cannot clear the user's first arrow press.
+  const [highlighted, setHighlighted] = useState<(typeof listed)[number]>();
+  const activeIndex = highlighted && isSearchFocused ? listed.indexOf(highlighted) : -1;
+  useEffect(() => {
+    if (activeIndex >= 0)
+      document
+        .getElementById("header-search-option-" + activeIndex)
+        ?.scrollIntoView?.({ block: "nearest" });
+  }, [activeIndex]);
+  const openProduct = ({ product, offer }: (typeof listed)[number]) => {
+    if (stale) return;
     playSound("hover_s", 0.6);
-    onNavigate(`product/${product.id}`);
+    if (offer)
+      void navigate({
+        to: "/product/$productId",
+        params: { productId: getProductSlug(product) || String(product.id) },
+        search: offerSearch(offer),
+      });
+    else onNavigate(`product/${product.id}`);
     setSearchQuery("");
     setIsSearchFocused(false);
   };
@@ -261,17 +285,14 @@ export default function Header({
    * nothing is highlighted, the whole result set on its own page.
    */
   const onSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       if (listed.length === 0) return;
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
       // Wraps through -1, so arrowing off either end returns to the typed text.
-      setActiveIndex((current) => {
-        const next = current + step;
-        if (next < -1) return listed.length - 1;
-        if (next >= listed.length) return -1;
-        return next;
-      });
+      const next = activeIndex + step;
+      setHighlighted(listed[next < -1 ? listed.length - 1 : next]);
       return;
     }
     if (event.key === "Enter") {
@@ -282,6 +303,8 @@ export default function Header({
       return;
     }
     if (event.key === "Escape") {
+      event.preventDefault();
+      setHighlighted(undefined);
       setIsSearchFocused(false);
       searchInputRef.current?.blur();
     }
@@ -427,6 +450,8 @@ export default function Header({
               >
                 <form
                   role="search"
+                  dir={lang === "ar" || lang === "ku" ? "rtl" : "ltr"}
+                  className={overlay ? "relative text-white" : "relative text-foreground"}
                   onSubmit={(e) => {
                     e.preventDefault();
                     showAllResults();
@@ -435,6 +460,8 @@ export default function Header({
                   <input
                     ref={searchInputRef}
                     type="search"
+                    maxLength={120}
+                    dir="auto"
                     inputMode="search"
                     enterKeyHint="search"
                     autoComplete="off"
@@ -447,7 +474,10 @@ export default function Header({
                       activeIndex >= 0 ? `header-search-option-${activeIndex}` : undefined
                     }
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => {
+                      setHighlighted(undefined);
+                      setSearchQuery(e.target.value);
+                    }}
                     onFocus={() => {
                       setIsSearchFocused(true);
                       // Builds the index, once, the first time anyone means to search.
@@ -457,32 +487,61 @@ export default function Header({
                       }
                     }}
                     /* The delay lets a click on a result land before the list unmounts. */
-                    onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                    onBlur={() =>
+                      setTimeout(() => {
+                        if (document.activeElement !== searchInputRef.current) {
+                          setHighlighted(undefined);
+                          setIsSearchFocused(false);
+                        }
+                      }, 200)
+                    }
                     onKeyDown={onSearchKeyDown}
                     placeholder={t("بحث ذكي عن الألعاب...")}
                     aria-label={t("بحث ذكي عن الألعاب...")}
                     suppressHydrationWarning
-                    className={`w-full h-10 rounded-full outline-none px-4 ps-10 text-sm transition-all shadow-sm ${
+                    className={`w-full h-11 rounded-full outline-none px-11 text-base [&::-webkit-search-cancel-button]:appearance-none transition-all shadow-sm ${
                       overlay
                         ? "bg-black/30 border border-white/20 text-white placeholder-white/70 focus:border-white focus:bg-black/40"
                         : /* A field is clay pressed in: a well in the bar, not a pill on it. */
                           "clay-well bg-card/70 border border-transparent text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:bg-card"
                     }`}
                   />
+                  <div className="absolute start-0 top-0">
+                    <CameraButton
+                      onResult={(coverVisit) => {
+                        setIsSearchFocused(false);
+                        void navigate({
+                          to: "/search",
+                          search: searchQuery.trim() ? { q: searchQuery.trim() } : {},
+                          state: { coverVisit },
+                        });
+                      }}
+                    />
+                  </div>
+                  {searchQuery ? (
+                    <button
+                      type="button"
+                      className="absolute end-0 top-0 grid size-11 place-items-center rounded-full"
+                      aria-label={t("مسح البحث")}
+                      onClick={() => {
+                        setSearchQuery("");
+                        searchInputRef.current?.focus();
+                      }}
+                    >
+                      <X size={17} />
+                    </button>
+                  ) : (
+                    <Search className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2" />
+                  )}
                 </form>
-                <Search
-                  className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${
-                    overlay ? "text-white" : "text-muted-foreground"
-                  }`}
-                />
 
                 {isSearchFocused && searchQuery.trim().length > 0 && (
                   <div
                     id="header-search-results"
                     role="listbox"
-                    className="absolute top-full mt-2 left-0 right-0 bg-popover text-popover-foreground border border-border rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200 z-50"
+                    className="max-sm:fixed max-sm:inset-x-3 max-sm:top-[calc(4rem+env(safe-area-inset-top))] sm:absolute sm:top-full mt-2 sm:inset-x-0 bg-popover text-popover-foreground border border-border rounded-2xl max-h-[min(65dvh,480px)] overflow-y-auto overscroll-contain shadow-2xl motion-reduce:animate-none animate-in fade-in slide-in-from-top-2 duration-200 z-50"
                   >
-                    {searchResults.length === 0 && suggestion && (
+                    {!stale && suggestion && (
                       <button
                         type="button"
                         onClick={() => {
@@ -500,15 +559,15 @@ export default function Header({
                         {lang === "ar" || lang === "ku" ? "؟" : "?"}
                       </button>
                     )}
-                    {listed.map((p, index) => (
+                    {listed.map(({ product: p, offer }, index) => (
                       <button
                         key={p.id}
                         id={`header-search-option-${index}`}
                         role="option"
                         aria-selected={index === activeIndex}
                         type="button"
-                        onPointerEnter={() => setActiveIndex(index)}
-                        onClick={() => openProduct(p)}
+                        onPointerEnter={() => setHighlighted(listed[index])}
+                        onClick={() => openProduct({ product: p, offer })}
                         className={`w-full flex items-center gap-3 p-3 transition-colors border-b border-border last:border-0 text-left ${
                           index === activeIndex ? "bg-muted" : "hover:bg-muted/70"
                         }`}
@@ -524,6 +583,7 @@ export default function Header({
                           <div className="text-foreground font-bold text-sm truncate" dir="ltr">
                             {p.titleEn || p.english_name || p.title}
                           </div>
+                          <SuggestionPrice product={p} offer={offer} />
                           {/* The name they typed, when it is not the name shown above. */}
                           {p.titleAr && p.titleAr !== (p.titleEn || p.title) && (
                             <div className="text-muted-foreground text-[11px] truncate" dir="rtl">
@@ -536,7 +596,20 @@ export default function Header({
 
                     {listed.length === 0 ? (
                       <div className="p-4 text-center text-xs font-bold text-muted-foreground">
-                        {engine ? t("لا توجد نتائج") : t("جارٍ البحث...")}
+                        {failed
+                          ? t("تعذّر تحميل المتجر")
+                          : !engine || pending || stale
+                            ? t("جارٍ البحث...")
+                            : t("لا توجد نتائج")}
+                        {!stale && !!answer?.alternatives.length && (
+                          <button
+                            type="button"
+                            className="block w-full py-3 text-foreground underline"
+                            onClick={showAllResults}
+                          >
+                            {t("بدائل قريبة")}
+                          </button>
+                        )}
                       </div>
                     ) : (
                       <button
@@ -629,5 +702,24 @@ export default function Header({
         onClose={() => setIsLangCurrencyOpen(false)}
       />
     </>
+  );
+}
+function SuggestionPrice({
+  product,
+  offer,
+}: {
+  product: Record<string, unknown>;
+  offer?: SearchOffer;
+}) {
+  const { formatIQDPrice } = useCurrency();
+  const price = offer?.price ?? listingPricing(product).unitPrice;
+  const device = offer?.platform ? { ...product, platform: offer.platform } : product;
+  const platform = isNintendoSwitch2Product(device) ? "Switch 2" : device.platform ? "Switch" : "";
+  return (
+    <div className="flex flex-wrap items-center gap-x-2 text-xs font-semibold">
+      {platform && <span>{platform}</span>}
+      {offer?.label && <bdi className="truncate">{trOptionName(offer.label)}</bdi>}
+      {price > 0 && <bdi className="font-black">{formatIQDPrice(price)}</bdi>}
+    </div>
   );
 }

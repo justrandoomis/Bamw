@@ -1,14 +1,23 @@
+import type { SearchOffer } from "@/lib/search/offers";
+import { offerSearch } from "@/lib/search/selection";
 import React from "react";
 import { Link } from "@tanstack/react-router";
 import { Star, Sparkles } from "lucide-react";
 import NintendoCover from "@/components/NintendoCover";
 import { DealRibbon, useLiveDeal } from "@/components/deals/DealBadge";
 import { useCurrency } from "@/context/CurrencyContext";
+import { isNintendoSwitch2Product } from "@/lib/nintendoListing";
 import { listingPricing } from "@/lib/productPricing";
 import { getProductSlug } from "@/lib/productRouting";
 import { preloadImage } from "@/lib/imagePreloader";
 import { getNintendoMedia, type NintendoMediaRole } from "@/lib/nintendoImages";
-import { tr } from "@/i18n";
+import { tr, trOptionName } from "@/i18n";
+
+function cardPricing(product: Record<string, unknown>, offer?: SearchOffer) {
+  if (offer) return { price: offer.price, originalUnitPrice: offer.originalPrice };
+  const { unitPrice: price, originalUnitPrice } = listingPricing(product);
+  return { price, originalUnitPrice };
+}
 
 /**
  * A game tile.
@@ -20,17 +29,20 @@ import { tr } from "@/i18n";
  */
 export function GameCard({
   product,
+  offer,
   imageRole = "front-box",
   priority = false,
 }: {
   product: any;
+  offer?: SearchOffer;
   imageRole?: NintendoMediaRole;
   priority?: boolean;
 }) {
   const { formatIQDPrice } = useCurrency();
   const slug = getProductSlug(product) || String(product.id || "");
   const title = product.titleEn || product.english_name || product.title || "";
-  const subtitle = product.developer || product.publisher || product.category || "";
+  const subtitle =
+    trOptionName(offer?.label) || product.developer || product.publisher || product.category || "";
   /*
     The same price the other card shows, and the same one the buy sheet opens
     on. This read `product.price` raw, which is neither: a product priced
@@ -38,16 +50,17 @@ export function GameCard({
     whose only tier is an online account has a `price` the card was hiding.
     `listingPricing` is the one rule all three surfaces read.
   */
-  const { unitPrice: price, originalUnitPrice } = listingPricing(product);
+  const { price, originalUnitPrice } = cardPricing(product, offer);
   const deal = useLiveDeal(product);
   const onDeal = Boolean(deal) && originalUnitPrice > price;
   const rating = product.metacriticRating ?? product.rating;
-  const isSwitch2 =
-    product.platform === "switch2" ||
-    product.platform === "both" ||
-    String(product.tags || "")
-      .toLowerCase()
-      .includes("switch 2");
+  const isSwitch2 = offer?.platform
+    ? isNintendoSwitch2Product({ ...product, platform: offer.platform })
+    : product.platform === "switch2" ||
+      product.platform === "both" ||
+      String(product.tags || "")
+        .toLowerCase()
+        .includes("switch 2");
 
   // Warm the same picture the card is actually showing. Reaching across
   // fields here used to preload a different image from the one rendered, so
@@ -63,6 +76,7 @@ export function GameCard({
     <Link
       to="/product/$productId"
       params={{ productId: slug }}
+      search={offerSearch(offer)}
       onMouseEnter={handleHover}
       onPointerDown={handleHover}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary/50"

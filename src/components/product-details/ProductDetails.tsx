@@ -57,6 +57,7 @@ import {
   InspectionBlock,
 } from "./CategoryBlocks";
 import { ProductGallery } from "./ProductGallery";
+import { useSearchOffer } from "./searchOfferContext";
 import { GiftCardSelector } from "./GiftCardSelector";
 import { HardwareProductDetails } from "./HardwareProductDetails";
 import { SectionNav } from "./SectionNav";
@@ -110,7 +111,8 @@ function DetailsBody({
     otherwise. Landing on an arbitrary first option showed a different price
     two seconds after the card's.
   */
-  const firstOptionId = initialOptionId(view.options, view.price);
+  const searchOffer = useSearchOffer();
+  const firstOptionId = searchOffer?.optionId ?? initialOptionId(view.options, view.price);
   const [optionId, setOptionId] = useState(firstOptionId);
   /*
     And on the denomination the card priced, when the denominations are what
@@ -122,8 +124,11 @@ function DetailsBody({
     denomination — two different numbers for one product, one of them changing
     the moment a chip was clicked.
   */
-  const [variantName, setVariantName] = useState(() =>
-    initialVariantName(
+  // Legacy variants have no ID. Prefer the stable selection whenever one exists,
+  // including when different denominations have the same display label.
+  const [variantChoice, setVariantChoice] = useState<{id?:string;name:string}>(() => ({
+    id: searchOffer?.typeId,
+    name: initialVariantName(
       /*
         Only the denominations belonging to the option the page opened on.
         Preselecting one that belongs to a different option would leave
@@ -134,7 +139,7 @@ function DetailsBody({
       view.price,
       view.options,
     ),
-  );
+  }));
   const [quantity, setQuantity] = useState(1);
 
   const selectedOption = view.options.find((o) => o.id === optionId);
@@ -150,10 +155,12 @@ function DetailsBody({
   // When switching regions, the previous region's lower headline price
   // cannot be selected. Pick an actual value from the new region.
   const activeName =
-    hasCardValues && !variantName
+    hasCardValues && !variantChoice.name
       ? initialVariantName(variantsForOption, optionId === firstOptionId ? view.price : 0)
-      : variantName;
-  const selectedVariant = variantsForOption.find((v) => v.name === activeName);
+      : variantChoice.name;
+  const selectedVariant = variantsForOption.find((v) =>
+    variantChoice.id ? v.id === variantChoice.id : v.name === activeName,
+  );
 
   const resolvedPricing = resolveUnitPrice(product, {
     optionId: selectedOption?.id ?? null,
@@ -353,7 +360,7 @@ function DetailsBody({
                         onClick={() => {
                           if (hasCardValues && isSelected) return;
                           setOptionId(option.id);
-                          setVariantName("");
+                          setVariantChoice({ name:"" });
                         }}
                         className={`flex w-full min-w-0 items-center justify-between gap-3 rounded-[18px] border px-4 py-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40 ${
                           isSelected
@@ -410,7 +417,7 @@ function DetailsBody({
                 region={singleRegion}
                 variants={variantsForOption}
                 selected={selectedVariant}
-                onSelect={setVariantName}
+                onSelect={setVariantChoice}
                 formatPrice={formatIQDPrice}
               />
             ) : variantsForOption.length > 0 && (
@@ -420,14 +427,14 @@ function DetailsBody({
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {variantsForOption.map((variant) => {
-                    const isSelected = variant.name === variantName;
+                    const isSelected = variant === selectedVariant;
                     return (
                       <button
-                        key={variant.name}
+                        key={variant.id || variant.name}
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() =>
-                          setVariantName(variant.name === variantName ? "" : variant.name)
+                          setVariantChoice(isSelected ? {name:""} : variant)
                         }
                         className={`flex min-h-11 min-w-0 flex-col items-start justify-center gap-0.5 rounded-[16px] px-3.5 py-2 text-start text-[13px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-red)]/40 ${
                           isSelected

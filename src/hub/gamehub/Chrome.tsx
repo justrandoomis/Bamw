@@ -1,3 +1,5 @@
+import { useSearchOffer } from "@/components/product-details/searchOfferContext";
+import { tr, trOptionName } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Heart, ShoppingBag } from "lucide-react";
@@ -89,6 +91,7 @@ export function HubNav({ items }: { items: NavItem[] }) {
  * it never covers the final CTA it duplicates.
  */
 export function StickyBuyBar() {
+  const searchOffer = useSearchOffer();
   const { t } = useI18n();
   const { formatConverted } = useCurrency();
   const { addNotification } = useNotifications();
@@ -111,7 +114,7 @@ export function StickyBuyBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!bestOffer) return null;
+  if (!bestOffer && !searchOffer) return null;
 
   /*
     The floating bar of clay that takes over once the purchase card has
@@ -130,12 +133,12 @@ export function StickyBuyBar() {
         >
           <div className="flex items-center gap-2.5">
             <div className="min-w-0 flex-1 ps-1.5">
-              <p className="text-[11px] font-bold text-muted-foreground">{t("cta.bestPriceNow")}</p>
+              <p className="text-[11px] font-bold text-muted-foreground">{searchOffer ? trOptionName(searchOffer.label) || tr("العرض المطابق") : t("cta.bestPriceNow")}</p>
               <p className="flex items-baseline gap-2">
                 <span className="num text-[18px] font-black text-foreground">
-                  {formatConverted(bestOffer.offer.price)}
+                  {searchOffer ? formatConverted({amount:searchOffer.price,currency:"IQD"}) : bestOffer && formatConverted(bestOffer.offer.price)}
                 </span>
-                {bestOffer.offer.discountPercent != null && (
+                {!searchOffer && bestOffer?.offer.discountPercent != null && (
                   <span className="num text-[11px] font-extrabold text-good">
                     −{bestOffer.offer.discountPercent}%
                   </span>

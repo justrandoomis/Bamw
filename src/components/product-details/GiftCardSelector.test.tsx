@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, expect, it, vi } from "vitest";
 
 import { ProductDetails } from "./ProductDetails";
+import { SearchOfferContext } from "./searchOfferContext";
+import { findSearchOffer } from "@/lib/search/offers";
 
 const add = vi.fn();
 vi.mock("@/store/useCartStore", () => ({
@@ -57,6 +59,24 @@ const japan = {
 afterEach(() => {
   cleanup();
   add.mockClear();
+});
+
+it("opens a searched denomination below the fold with the matching price and no automatic action", () => {
+  const offer = findSearchOffer(japan, {
+    purchase: "card",
+    region: "JP",
+    currency: "JPY",
+    value: 5000,
+  });
+  expect(offer).toMatchObject({ optionId: "region-jp", typeId: "jp-5000", price: 72500 });
+  render(
+    <SearchOfferContext.Provider value={offer!}>
+      <ProductDetails product={japan} />
+    </SearchOfferContext.Provider>,
+  );
+  expect(screen.getByRole("radio", { checked: true }).getAttribute("value")).toBe("jp-5000");
+  expect(screen.getAllByText("72,500 IQD").length).toBeGreaterThan(0);
+  expect(add).not.toHaveBeenCalled();
 });
 
 it("offers six amounts initially and keeps a later choice, its price and both IDs through checkout", () => {

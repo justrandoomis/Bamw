@@ -97,6 +97,16 @@ describe("catalogue read ordering", () => {
     expect(status).toHaveBeenCalledWith(config);
   });
 
+  it("serves the same public projection in a staff browser when explicitly shopping", async () => {
+    admin = true;
+    const response = await answerCatalogueRead(new Request("https://banan.to/api/data?slim=1&shopper=1"));
+    const body = await response.json();
+    expect(response.headers.get("cache-control")).toContain("public");
+    expect(body).not.toHaveProperty("adminAvailabilityConfig");
+    expect(body.products[0]).not.toHaveProperty("cost");
+    expect(settings).toHaveBeenCalledOnce();
+  });
+
   it("uses one configuration read for staff and never caches a private answer", async () => {
     admin = true;
     const response = await read();

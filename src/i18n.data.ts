@@ -1,3 +1,4 @@
+import { searchTranslations } from "./lib/search/translations";
 import type { LegacyEntry } from "./i18n";
 import { LEGACY_TR } from "./i18n.tr";
 
@@ -12,6 +13,7 @@ import { LEGACY_TR } from "./i18n.tr";
  * else, so no one sees a flash of untranslated text.
  */
 export const translations: Record<string, LegacyEntry> = {
+  ...searchTranslations,
   /* Wallet, support transfers, delivery addresses and gift cards. */
   "اليابان": { en: "Japan", ku: "ژاپۆن" },
   "اختر فئة البطاقة": {

@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
 
 import SearchResultsPage from "@/components/SearchResultsPage";
+import { SECTION_CATEGORY_ALIASES, type CategoryType } from "@/lib/productSection";
 import { pageTitle } from "@/lib/pageTitle";
 
 /**
@@ -22,12 +23,18 @@ export const Route = createFileRoute("/search")({
     and break every plain `navigate({ to: "/search" })` at the type level — the
     same trap /chat documents.
   */
-  validateSearch: (search: Record<string, unknown>): { q?: string } => {
+  validateSearch: (search: Record<string, unknown>): { q?: string; section?: CategoryType } => {
     const raw = search["q"];
     // Bounded: `q` is echoed into the page and into the document title, and a
     // query string is whatever the address bar was pasted full of.
     const q = typeof raw === "string" ? raw.slice(0, 120) : "";
-    return q ? { q } : {};
+    const section = search.section;
+    return {
+      ...(q ? { q } : {}),
+      ...(typeof section === "string" && Object.hasOwn(SECTION_CATEGORY_ALIASES, section)
+        ? { section: section as CategoryType }
+        : {}),
+    };
   },
   head: () => ({
     meta: [
@@ -49,6 +56,7 @@ export const Route = createFileRoute("/search")({
 });
 
 function SearchPage() {
-  const { q } = Route.useSearch();
-  return <SearchResultsPage q={q} />;
+  const { q, section } = Route.useSearch();
+  const coverVisit = useLocation({ select: (location) => location.state.coverVisit });
+  return <SearchResultsPage q={q} initialSection={section} coverVisit={coverVisit} />;
 }

@@ -29,7 +29,8 @@ it.each(["/chat", "/orders", "/library", "/wallet", "/"])(
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(fetchData).toHaveBeenCalledOnce();
     const [url, options] = fetchData.mock.calls[0]!;
-    expect(url).toBe("/api/data?slim=1");
+    expect(url).toBe("/api/data?slim=1&shopper=1");
+    expect(options?.credentials).toBe("include");
     expect(options?.priority).toBe(path === "/" ? undefined : "low");
   },
 );

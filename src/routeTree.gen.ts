@@ -64,6 +64,7 @@ import { Route as ApiReleaseAlertsRouteImport } from './routes/api/release-alert
 import { Route as ApiRevealPasswordRouteImport } from './routes/api/reveal-password'
 import { Route as ApiReviewsRouteImport } from './routes/api/reviews'
 import { Route as ApiRouletteRouteImport } from './routes/api/roulette'
+import { Route as ApiSearchCoversRouteImport } from './routes/api/search-covers'
 import { Route as ApiStoreAdvisorRouteImport } from './routes/api/store-advisor'
 import { Route as ApiTelegramRouteImport } from './routes/api/telegram'
 import { Route as ApiTrackRouteImport } from './routes/api/track'
@@ -423,6 +424,11 @@ const ApiReviewsRoute = ApiReviewsRouteImport.update({
 const ApiRouletteRoute = ApiRouletteRouteImport.update({
   id: '/api/roulette',
   path: '/api/roulette',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSearchCoversRoute = ApiSearchCoversRouteImport.update({
+  id: '/api/search-covers',
+  path: '/api/search-covers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiStoreAdvisorRoute = ApiStoreAdvisorRouteImport.update({
@@ -924,6 +930,7 @@ export interface FileRoutesByFullPath {
   '/api/reveal-password': typeof ApiRevealPasswordRoute
   '/api/reviews': typeof ApiReviewsRoute
   '/api/roulette': typeof ApiRouletteRoute
+  '/api/search-covers': typeof ApiSearchCoversRoute
   '/api/store-advisor': typeof ApiStoreAdvisorRoute
   '/api/telegram': typeof ApiTelegramRoute
   '/api/track': typeof ApiTrackRoute
@@ -1066,6 +1073,7 @@ export interface FileRoutesByTo {
   '/api/reveal-password': typeof ApiRevealPasswordRoute
   '/api/reviews': typeof ApiReviewsRoute
   '/api/roulette': typeof ApiRouletteRoute
+  '/api/search-covers': typeof ApiSearchCoversRoute
   '/api/store-advisor': typeof ApiStoreAdvisorRoute
   '/api/telegram': typeof ApiTelegramRoute
   '/api/track': typeof ApiTrackRoute
@@ -1209,6 +1217,7 @@ export interface FileRoutesById {
   '/api/reveal-password': typeof ApiRevealPasswordRoute
   '/api/reviews': typeof ApiReviewsRoute
   '/api/roulette': typeof ApiRouletteRoute
+  '/api/search-covers': typeof ApiSearchCoversRoute
   '/api/store-advisor': typeof ApiStoreAdvisorRoute
   '/api/telegram': typeof ApiTelegramRoute
   '/api/track': typeof ApiTrackRoute
@@ -1353,6 +1362,7 @@ export interface FileRouteTypes {
     | '/api/reveal-password'
     | '/api/reviews'
     | '/api/roulette'
+    | '/api/search-covers'
     | '/api/store-advisor'
     | '/api/telegram'
     | '/api/track'
@@ -1495,6 +1505,7 @@ export interface FileRouteTypes {
     | '/api/reveal-password'
     | '/api/reviews'
     | '/api/roulette'
+    | '/api/search-covers'
     | '/api/store-advisor'
     | '/api/telegram'
     | '/api/track'
@@ -1637,6 +1648,7 @@ export interface FileRouteTypes {
     | '/api/reveal-password'
     | '/api/reviews'
     | '/api/roulette'
+    | '/api/search-covers'
     | '/api/store-advisor'
     | '/api/telegram'
     | '/api/track'
@@ -1780,6 +1792,7 @@ export interface RootRouteChildren {
   ApiRevealPasswordRoute: typeof ApiRevealPasswordRoute
   ApiReviewsRoute: typeof ApiReviewsRoute
   ApiRouletteRoute: typeof ApiRouletteRoute
+  ApiSearchCoversRoute: typeof ApiSearchCoversRoute
   ApiStoreAdvisorRoute: typeof ApiStoreAdvisorRoute
   ApiTelegramRoute: typeof ApiTelegramRoute
   ApiTrackRoute: typeof ApiTrackRoute
@@ -2240,6 +2253,13 @@ declare module '@tanstack/react-router' {
       path: '/api/roulette'
       fullPath: '/api/roulette'
       preLoaderRoute: typeof ApiRouletteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/search-covers': {
+      id: '/api/search-covers'
+      path: '/api/search-covers'
+      fullPath: '/api/search-covers'
+      preLoaderRoute: typeof ApiSearchCoversRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/store-advisor': {
@@ -2969,6 +2989,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRevealPasswordRoute: ApiRevealPasswordRoute,
   ApiReviewsRoute: ApiReviewsRoute,
   ApiRouletteRoute: ApiRouletteRoute,
+  ApiSearchCoversRoute: ApiSearchCoversRoute,
   ApiStoreAdvisorRoute: ApiStoreAdvisorRoute,
   ApiTelegramRoute: ApiTelegramRoute,
   ApiTrackRoute: ApiTrackRoute,

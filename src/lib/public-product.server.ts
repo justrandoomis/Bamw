@@ -43,6 +43,9 @@ import {
 } from "./productOptionDescriptions";
 
 /** Top-level product fields a customer never receives. */
+import { discoveryFacts } from "./search/offers";
+import { classifyTier } from "./tierPricing";
+
 export const PRIVATE_PRODUCT_FIELDS = new Set([
   "cost",
   "costPrice",
@@ -257,4 +260,52 @@ export function toPublicProduct(product: Record<string, unknown>): Record<string
 /** Convenience for list payloads. */
 export function toPublicProducts(products: readonly Record<string, unknown>[]) {
   return products.map(toPublicProduct);
+}
+
+const SEARCH_FIELDS = [
+  "isInfiniteStock", "stock", "isUsed", "condition", "availability", "available", "soldOut", "enabled", "inStock",
+  "releasedAt", "released_at", "isDlc", "includesDlc", "withDlc", "format", "purchaseType", "genreEn",
+  "cardRegion", "cardCurrency", "cardValue", "region",
+  "accountEnabled", "accountStock", "accountPrice", "accountInfinite", "accountRegion",
+  "accountOnlineEnabled", "accountOnlineStock", "accountOnlinePrice", "accountOnlineInfinite",
+  "discEnabled", "discPrice", "discStock", "discCondition", "lendEnabled", "lendPrice",
+  "lendCopies", "lendAvailableNow", "lendPreorder",
+] as const;
+
+const SELECTION_FIELDS = [
+  "id", "name", "nameEn", "price", "originalPrice", "optionId", "option_id", "typeId", "type_id",
+  "editionId", "edition_id", "active", "status", "isActive", "isHidden", "hidden", "is_hidden",
+  "visibility", "_deleted", "deleted", "isDeleted", "is_deleted", "available", "enabled", "inStock",
+  "soldOut", "stock", "isInfiniteStock", "availability", "condition", "isUsed", "kind", "format",
+  "platform", "isSwitch2Edition", "switch2Enhanced", "region", "currency", "cardCurrency", "cardRegion",
+  "cardValue", "denomination", "value", "includesDlc", "withDlc",
+] as const;
+
+function publicScalars(source: Record<string, unknown>, keys: readonly string[]) {
+  const fields: Record<string,unknown> = {};
+  for (const key of keys) {
+    const value = source[key];
+    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") fields[key] = value;
+  }
+  return fields;
+}
+
+/** Call only after visibility checks, deal pricing and toPublicProduct. */
+export function publicSearchFields(product: Record<string, unknown>) {
+  const fields = publicScalars(product,SEARCH_FIELDS);
+  const facts = discoveryFacts(product);
+  if (Object.keys(facts).length) fields.searchFacts = facts;
+  for (const key of ["options", "types", "variants", "editions"] as const) {
+    if (key === "variants" && Array.isArray(product.types)) continue;
+    const rows = product[key];
+    if (!Array.isArray(rows)) continue;
+    fields[key] = rows.map(row => {
+      if (!row || typeof row !== "object") return {};
+      const out = publicScalars(row,SELECTION_FIELDS);
+      if ((row.description || row.customerDescription) &&
+          classifyTier(row).kind.endsWith("_extras")) out.includesDlc = true;
+      return out;
+    });
+  }
+  return fields;
 }

@@ -1,3 +1,4 @@
+import type { SearchOffer } from "@/lib/search/offers";
 import React from "react";
 import { getProductCategory } from "@/lib/productSection";
 import { GameCard } from "./cards/GameCard";
@@ -17,10 +18,12 @@ import type { NintendoMediaRole } from "@/lib/nintendoImages";
  */
 export function ProductCard({
   product,
+  offer,
   imageRole = "front-box",
   priority = false,
 }: {
   product: any;
+  offer?: SearchOffer;
   /** Which picture this surface wants. Defaults to the retail box cover. */
   imageRole?: NintendoMediaRole;
   priority?: boolean;
@@ -30,16 +33,16 @@ export function ProductCard({
   const category = getProductCategory(product);
 
   if (category === "hardware") {
-    return <HardwareCard product={product} />;
+    return <HardwareCard product={product} offer={offer} />;
   }
 
   if (category === "accessory") {
-    return <AccessoryCard product={product} />;
+    return <AccessoryCard product={product} offer={offer} />;
   }
 
   if (category === "gift_card") {
-    return <GiftCardCard product={product} />;
+    return <GiftCardCard product={product} offer={offer} />;
   }
 
-  return <GameCard product={product} imageRole={imageRole} priority={priority} />;
+  return <GameCard product={product} offer={offer} imageRole={imageRole} priority={priority} />;
 }

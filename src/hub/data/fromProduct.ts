@@ -1352,7 +1352,7 @@ function buildCatalogOptions(p: Record<string, unknown>, locale: "ar" | "en") {
 }
 
 function buildCatalogTypes(p: Record<string, unknown>, locale: "ar" | "en") {
-  const rawTypes = rows(p["types"]);
+  const rawTypes = rows(Array.isArray(p["types"]) ? p["types"] : p["variants"]);
   if (!rawTypes.length) return undefined;
   const list = rawTypes
     .map((t, i) => {
@@ -1370,7 +1370,7 @@ function buildCatalogTypes(p: Record<string, unknown>, locale: "ar" | "en") {
         id: str(t["id"]) || `type-${i}`,
         name,
         label: hubOptionName(name, locale),
-        optionId: str(t["optionId"]) || undefined,
+        optionId: str(t["optionId"] ?? t["option_id"]) || undefined,
         originalPrice: num(t["originalPrice"]) || undefined,
         price: num(t["price"]) || undefined,
         cost: num(t["cost"]) || undefined,

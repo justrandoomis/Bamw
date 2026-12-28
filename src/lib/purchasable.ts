@@ -44,6 +44,7 @@ export function isProductHidden(product: unknown): boolean {
     p["is_hidden"] === true ||
     p["hidden"] === true ||
     p["isDeleted"] === true ||
+    p["_deleted"] === true ||
     p["deleted"] === true ||
     p["is_deleted"] === true
   )

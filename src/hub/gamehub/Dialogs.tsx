@@ -1,3 +1,4 @@
+import { useSearchOffer } from "@/components/product-details/searchOfferContext";
 import { useEffect, useMemo, useState } from "react";
 import { Bell, Check, Minus, Plus, ShoppingBag, TrendingDown } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
@@ -60,16 +61,24 @@ export function BuySheet({
   const addToCart = useCartStore((state) => state.add);
   const navigate = useNavigate();
 
-  const options = game.options ?? [];
-  const allTypes = game.types ?? [];
-  const editions = game.editions ?? [];
+  const searchOffer = useSearchOffer();
+  const initialOffer = editionId ? undefined : searchOffer;
+  // readOffers may synthesize an offline option from a bare headline price.
+  // It is not a parent of a selected online tier. Only expose real selectors.
+  const options = useMemo(() => {
+    if (searchOffer && !searchOffer.hubKind && !searchOffer.optionId) return [];
+    return game.options ?? [];
+  }, [searchOffer,game.options]);
+  const allTypes = useMemo(() => game.types ?? [],[game.types]);
+  const editions = useMemo(() => searchOffer && !searchOffer.editionId
+      ? [] : game.editions ?? [], [searchOffer,game.editions]);
 
-  const [selectedOptionId, setSelectedOptionId] = useState<string>(() => options[0]?.id ?? "");
+  const [selectedOptionId, setSelectedOptionId] = useState<string>(() => initialOffer?.optionId ?? initialOffer?.hubKind ?? options[0]?.id ?? "");
   const [selectedTypeId, setSelectedTypeId] = useState<string>(() =>
-    initialTypeId(game.rawProduct ?? null, game.types ?? []),
+    initialOffer?.typeId ?? initialTypeId(game.rawProduct ?? null, game.types ?? []),
   );
   const [selectedEdition, setSelectedEdition] = useState<string>(
-    () => editionId ?? editions[0]?.id ?? "",
+    () => editionId ?? initialOffer?.editionId ?? editions[0]?.id ?? "",
   );
   const [quantity, setQuantity] = useState(1);
 
@@ -84,7 +93,7 @@ export function BuySheet({
 
   useEffect(() => {
     if (open) {
-      const initialOpt = options[0]?.id ?? "";
+      const initialOpt = initialOffer?.optionId ?? initialOffer?.hubKind ?? options[0]?.id ?? "";
       setSelectedOptionId(initialOpt);
       const initialTypes = initialOpt
         ? allTypes.filter((t) => !t.optionId || t.optionId === "all" || t.optionId === initialOpt)
@@ -106,11 +115,12 @@ export function BuySheet({
         is the right one: `resolveUnitPrice` with no type returns the base price,
         which is what the card printed and what checkout charges.
       */
-      setSelectedTypeId(initialTypeId(game.rawProduct ?? null, initialTypes));
-      setSelectedEdition(editionId ?? editions[0]?.id ?? "");
+      if (initialOffer) setSelectedTypeId(initialOffer.typeId ?? "");
+      else setSelectedTypeId(initialTypeId(game.rawProduct ?? null, initialTypes));
+      setSelectedEdition(editionId ?? initialOffer?.editionId ?? editions[0]?.id ?? "");
       setQuantity(1);
     }
-  }, [open, editionId, options, allTypes, editions, game.rawProduct]);
+  }, [open, editionId, options, allTypes, editions, game.rawProduct, initialOffer]);
 
   // When selected option changes, ensure valid selected type
   const handleSelectOption = (optId: string) => {
@@ -210,6 +220,7 @@ export function BuySheet({
                   <button
                     key={`${opt.id || opt.name}-${optIdx}`}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => handleSelectOption(opt.id)}
                     className={cn(
                       "flex w-full items-center justify-between gap-3 rounded-2xl border p-3 text-start transition-all",
@@ -270,6 +281,7 @@ export function BuySheet({
                   <button
                     key={`${typ.id || typ.name}-${typIdx}`}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => {
                       setSelectedTypeId(typ.id);
                       playSound("select");
@@ -333,6 +345,7 @@ export function BuySheet({
                   <button
                     key={`${edition.id || edition.name}-${edIdx}`}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => {
                       setSelectedEdition(edition.id);
                       playSound("select");
@@ -383,7 +396,7 @@ export function BuySheet({
         )}
 
         {/* Store Offer summary if applicable */}
-        {chosen && !options.length && (
+        {chosen && !searchOffer && !options.length && (
           <div className="rounded-xl bg-muted/50 p-4">
             <div className="flex items-center justify-between gap-3 text-xs">
               <span className="muted">{t("prices.store")}</span>

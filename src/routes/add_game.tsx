@@ -1,6 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Gamepad2,
   Search,
@@ -40,6 +40,10 @@ import {
 import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/add_game")({
+  validateSearch: (search:Record<string,unknown>):{name?:string}=>{
+    const name=typeof search.name==="string"?search.name.trim().slice(0,120):"";
+    return name?{name}:{};
+  },
   loader: async () => await loadSiteContent(),
   head: () => ({
     meta: [
@@ -88,7 +92,7 @@ function AddGamePage() {
     localized(o as unknown as Record<string, unknown>, "label", lang);
 
   const [step, setStep] = useState(0);
-  const [term, setTerm] = useState("");
+  const [term, setTerm] = useState(Route.useSearch().name ?? "");
   const [searching, setSearching] = useState(false);
   const [products, setProducts] = useState<StoreProduct[]>([]);
   const [games, setGames] = useState<CatalogGame[]>([]);
@@ -168,7 +172,7 @@ function AddGamePage() {
     };
   }, [term]);
 
-  const loadHistory = async () => {
+  const loadHistory = useCallback(async () => {
     if (!user) return;
     setLoadingHistory(true);
     try {
@@ -179,11 +183,11 @@ function AddGamePage() {
     } finally {
       setLoadingHistory(false);
     }
-  };
+  }, [user]);
 
   useEffect(() => {
-    loadHistory();
-  }, [user]);
+    void loadHistory();
+  }, [loadHistory]);
 
   const startManual = () => {
     setPicked(null);

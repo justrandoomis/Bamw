@@ -346,7 +346,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               rel: "preload",
               as: "fetch",
-              href: "/api/data?slim=1",
+              href: "/api/data?slim=1&shopper=1",
               crossOrigin: "use-credentials" as const,
               /*
                 On the home page the catalogue is for the rails below the

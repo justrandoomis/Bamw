@@ -96,6 +96,13 @@ jobs:
             --mode "${{ inputs.mode || 'refresh-content' }}" \
             --batch "${{ inputs.batch || '100' }}" \
             ${{ inputs.apply && '--apply' || '' }}
+      - name: Refresh public cover fingerprints after an applied import
+        if: inputs.apply && vars.BANANTO_COVER_REFRESH == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+        run: node scripts/search-cover.mjs --d1 --incremental --publish
       - name: Upload
         if: always()
         uses: actions/upload-artifact@v4

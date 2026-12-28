@@ -15,6 +15,9 @@ import { ProductDetails } from "@/components/product-details/ProductDetails";
 import { gameFromProduct } from "@/hub/data/fromProduct";
 import { GameHub } from "@/hub/gamehub/GameHub";
 import { I18nProvider } from "@/hub/i18n";
+import { SearchOfferContext } from "@/components/product-details/searchOfferContext";
+import { availableSearchOffers } from "@/lib/search/offers";
+import { offerSearch, productSearch } from "@/lib/search/selection";
 import { tr, useI18n } from "@/i18n";
 import { useStoreData } from "@/hooks/useStoreData";
 import { detectSchema } from "@/lib/productImport/registry";
@@ -34,6 +37,7 @@ function productTitleOf(product: Record<string, unknown>): string {
 }
 
 export const Route = createFileRoute("/product/$productId")({
+  validateSearch: productSearch,
   /*
     The product, read on the server for the page it is drawn into — so the
     HTML arrives with the product on it and its picture in the first bytes,
@@ -43,7 +47,7 @@ export const Route = createFileRoute("/product/$productId")({
     See src/lib/page-seed.server.ts.
   */
   loader: async ({ params }) => ({ seed: await loadProductSeed(params.productId) }),
-  head: ({ params, loaderData }) => ({
+  head: ({ params, loaderData, match }) => ({
     /*
       The page's own record, requested while the HTML is still parsing rather
       than after the JavaScript has run. Same URL and credentials mode as the
@@ -53,7 +57,7 @@ export const Route = createFileRoute("/product/$productId")({
       starts with that record and never makes the request, and a preload
       nothing uses is a request and a console warning for nothing.
     */
-    links: loaderData?.seed
+    links: loaderData?.seed || match.search.offer
       ? []
       : [
           {
@@ -92,6 +96,7 @@ export const Route = createFileRoute("/product/$productId")({
 
 function ProductPage() {
   const { productId } = Route.useParams();
+  const { offer: offerKey } = Route.useSearch();
   const navigate = useNavigate();
   /*
     `isLoading` matters here, not just `user`.
@@ -121,11 +126,24 @@ function ProductPage() {
   );
 
   // 2. Fetch full product payload if needed
-  const { data: singleProductData, isLoading: isSingleLoading } = useQuery({
-    queryKey: isAdmin ? ["product", productId, "admin", user?.id] : ["product", productId],
+  const {
+    data: singleProductData,
+    isLoading: isSingleLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: offerKey
+      ? ["product", productId, "shopper-selection", offerKey]
+      : isAdmin
+        ? ["product", productId, "admin", user?.id]
+        : ["product", productId],
     enabled: !sessionLoading,
-    queryFn: async ({signal}) => {
-      const res = await fetch(`/api/product?id=${encodeURIComponent(productId)}`, {signal});
+    queryFn: async ({ signal }) => {
+      const res = await fetch(`/api/product?id=${encodeURIComponent(productId)}${offerKey ? "&shopper=1" : ""}`, {
+        signal,
+        ...(offerKey ? { cache: "no-store" as const, credentials: "omit" as const } : {}),
+      });
       if (!res.ok) {
         if (res.status === 404) return null;
         throw new Error("failed_to_fetch_product");
@@ -133,18 +151,27 @@ function ProductPage() {
       const body = await res.json();
       return body.product as Record<string, unknown>;
     },
-    ...(seeded && !isAdmin
+    ...(seeded && !isAdmin && !offerKey
       ? { initialData: seeded.product, initialDataUpdatedAt: seeded.at }
       : {}),
-    staleTime: 5 * 60_000,
-    gcTime: 30 * 60_000,
+    staleTime: offerKey ? 0 : 5 * 60_000,
+    ...(offerKey ? { refetchOnWindowFocus: false, gcTime: 0 } : { gcTime: 30 * 60_000 }),
   });
 
   // Staff payloads have a separate cache key and never seed the public query.
 
   // Merge: single full product takes precedence, fallback to cached product immediately
-  const product = singleProductData || cachedProduct;
-  const isLoading = !product && (sessionLoading || isSingleLoading);
+  // A stale listing (or the staff editor's raw record) cannot validate a search choice.
+  const product = offerKey ? singleProductData : singleProductData || cachedProduct;
+  const isLoading = offerKey
+    ? sessionLoading || isFetching
+    : !product && (sessionLoading || isSingleLoading);
+  const selectedOffer = useMemo(() => {
+    if (!product || !offerKey) return;
+    for (const choice of availableSearchOffers(product)) {
+      if (offerSearch(choice).offer === offerKey) return choice;
+    }
+  }, [product, offerKey]);
 
   const lang = useI18n((s) => s.lang);
   const locale = lang === "ar" ? "ar" : "en";
@@ -222,6 +249,41 @@ function ProductPage() {
     );
   }
 
+  if (offerKey && !selectedOffer) {
+    return (
+      <AppShell currentView="details" hideNav>
+        <div
+          role="alert"
+          data-search-offer="changed"
+          className="mx-auto my-8 max-w-md space-y-4 rounded-2xl border border-border bg-card p-5 text-center"
+        >
+          <p>
+            {isError
+              ? tr("تعذّر تحميل البيانات")
+              : tr("تغيّر سعر العرض أو لم يعد متاحاً. راجع السعر واختر عرضاً متاحاً.")}
+          </p>
+          <button
+            type="button"
+            className="min-h-11 rounded-xl bg-primary px-4 text-primary-foreground"
+            onClick={() => {
+              if (isError) void refetch();
+              else if (product)
+                void navigate({
+                  to: "/product/$productId",
+                  params: { productId },
+                  search: {},
+                  replace: true,
+                });
+              else void navigate({ to: "/search" });
+            }}
+          >
+            {isError ? tr("إعادة المحاولة") : product ? tr("تفاصيل المنتج") : tr("البحث")}
+          </button>
+        </div>
+      </AppShell>
+    );
+  }
+
   if (!product) {
     return (
       <AppShell currentView="details" hideNav>
@@ -246,13 +308,15 @@ function ProductPage() {
             <NotificationProvider>
               {/* The page's one main landmark: this view has no AppShell around it. */}
               <main className="clay-canvas relative min-h-screen text-foreground">
-                <GameHub
-                  game={game}
-                  onNavigateGuide={(slug) => {
-                    const el = document.getElementById("guides");
-                    el?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                />
+                <SearchOfferContext.Provider value={selectedOffer} key={offerKey}>
+                  <GameHub
+                    game={game}
+                    onNavigateGuide={(slug) => {
+                      const el = document.getElementById("guides");
+                      el?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  />
+                </SearchOfferContext.Provider>
                 {/*
                   Below the hub rather than inside it. The hub drops every
                   section it has no data for, so on one of these listings it is
@@ -273,7 +337,9 @@ function ProductPage() {
                   <div className="px-4 pb-4">
                     <p className="mx-auto flex max-w-5xl items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm font-bold text-amber-700 dark:text-amber-300">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                      {tr("هذه اللعبة لا تدعم اللغة الإنجليزية — واجهتها ونصوصها يابانية أو صينية.")}
+                      {tr(
+                        "هذه اللعبة لا تدعم اللغة الإنجليزية — واجهتها ونصوصها يابانية أو صينية.",
+                      )}
                     </p>
                   </div>
                 )}
@@ -303,7 +369,9 @@ function ProductPage() {
   return (
     <AppShell currentView="details" hideNav>
       <div className="min-h-screen">
-        <ProductDetails product={product} schema={schema} />
+        <SearchOfferContext.Provider value={selectedOffer} key={offerKey}>
+          <ProductDetails product={product} schema={schema} />
+        </SearchOfferContext.Provider>
         <div className="mx-auto max-w-6xl px-4 py-8">
           <ProductReviews productId={String(product["id"])} />
         </div>

@@ -15,6 +15,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const navigate = vi.fn();
 
 vi.mock("@tanstack/react-router", () => ({ useNavigate: () => navigate }));
+vi.mock("@/context/CurrencyContext", () => ({
+  useCurrency: () => ({
+    formatIQDPrice: (price: number) => price.toLocaleString("en-US") + " IQD",
+  }),
+}));
 vi.mock("../utils/audio", () => ({ playSound: () => {} }));
 vi.mock("../hooks/useAuth", () => ({ useAuth: () => ({ user: null, updateProfile: null }) }));
 vi.mock("./LanguageCurrencyModal", () => ({ default: () => null }));
@@ -38,7 +43,7 @@ vi.mock("../store/useSettingsStore", () => ({
 vi.mock("../i18n", () => {
   const useI18n = () => ({ t: (key: string) => key, lang: "ar" });
   (useI18n as never as { setState: unknown }).setState = () => {};
-  return { useI18n };
+  return { useI18n, trOptionName: (name: string) => name };
 });
 
 const Header = (await import("./Header")).default;
@@ -98,7 +103,8 @@ const type = async (value: string) => {
   fireEvent.focus(box());
   fireEvent.change(box(), { target: { value } });
   if (value.trim()) {
-    await waitFor(() => expect(screen.queryByText("جارٍ البحث...")).toBeNull());
+    // Includes Vite transforming the deferred module graph on a cold worker.
+    await waitFor(() => expect(screen.queryByText("جارٍ البحث...")).toBeNull(), { timeout: 10000 });
   }
 };
 const options = () => screen.queryAllByRole("option");
@@ -168,6 +174,17 @@ describe("Enter", () => {
     renderHeader();
     fireEvent.keyDown(box(), { key: "Enter" });
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("uses the latest text when Enter follows an edit immediately after highlighting", async () => {
+    renderHeader();
+    await type("ماريو");
+    fireEvent.keyDown(box(), { key: "ArrowDown" });
+    expect(options()[0]?.getAttribute("aria-selected")).toBe("true");
+    fireEvent.change(box(), { target: { value: "زيلدا" } });
+    fireEvent.keyDown(box(), { key: "Enter" });
+    expect(navigate).toHaveBeenCalledWith({ to: "/search", search: { q: "زيلدا" } });
+    expect(onNavigate).not.toHaveBeenCalled();
   });
 
   it("opens the highlighted game instead, once the customer has arrowed to one", async () => {

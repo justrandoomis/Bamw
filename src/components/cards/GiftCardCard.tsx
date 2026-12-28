@@ -1,3 +1,5 @@
+import type { SearchOffer } from "@/lib/search/offers";
+import { offerSearch } from "@/lib/search/selection";
 import React from "react";
 import { Link } from "@tanstack/react-router";
 import { CreditCard } from "lucide-react";
@@ -5,7 +7,7 @@ import { useCurrency } from "@/context/CurrencyContext";
 import { productImageUrl } from "@/lib/productImages";
 import { listingPrice } from "@/lib/productPricing";
 import { getProductSlug } from "@/lib/productRouting";
-import { tr } from "@/i18n";
+import { tr, trOptionName } from "@/i18n";
 
 /**
  * A gift / top-up card tile.
@@ -18,22 +20,23 @@ import { tr } from "@/i18n";
  * page draws from), and prints the price the details page opens on rather
  * than a base price the first selected denomination immediately contradicts.
  */
-export function GiftCardCard({ product }: { product: any }) {
+export function GiftCardCard({ product,offer }: { product: any; offer?:SearchOffer }) {
   const { formatIQDPrice } = useCurrency();
   const slug = getProductSlug(product) || String(product.id || "");
   const title = product.titleEn || product.english_name || product.title || "";
-  const subtitle =
+  const subtitle = trOptionName(offer?.label) ||
     [product.cardValue, product.cardCurrency].filter(Boolean).join(" ") ||
     product.region ||
     product.categoryTitle ||
     "Gift Card";
-  const price = listingPrice(product);
+  const price = offer?.price ?? listingPrice(product);
   const image = productImageUrl(product, "listing");
 
   return (
     <Link
       to="/product/$productId"
       params={{ productId: slug }}
+      search={offerSearch(offer)}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary/50"
     >
       <div className="relative mb-3 flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-muted/30 to-muted/10 p-3">

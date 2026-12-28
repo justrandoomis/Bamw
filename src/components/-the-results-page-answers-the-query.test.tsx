@@ -34,8 +34,14 @@ vi.mock("@/components/AppShell", () => ({
   default: ({ children }: { children?: unknown }) => <div>{children as never}</div>,
 }));
 vi.mock("@/components/ProductCard", () => ({
-  ProductCard: ({ product }: { product: Record<string, unknown> }) => (
-    <a data-testid="result" data-id={String(product["id"])}>
+  ProductCard: ({
+    product,
+    offer,
+  }: {
+    product: Record<string, unknown>;
+    offer?: { price: number };
+  }) => (
+    <a data-price={offer?.price} data-testid="result" data-id={String(product["id"])}>
       {String(product["titleEn"] ?? "")}
     </a>
   ),
@@ -297,5 +303,78 @@ describe("submitting", () => {
     fireEvent.change(box, { target: { value: "ماريو" } });
     fireEvent.submit(box.closest("form")!);
     expect(navigate).toHaveBeenCalledWith({ to: "/search", search: { q: "ماريو" } });
+  });
+});
+describe("complete filtered results", () => {
+  it("counts the last accessory without mounting all 72 tiles", () => {
+    storeState.data = {
+      products: Array.from({ length: 72 }, (_, i) => ({
+        id: "m" + i,
+        title: "Mario " + i,
+        titleEn: "Mario " + i,
+        price: 7000,
+        stock: 5,
+        sales: 100 - i,
+        categoryId: i === 71 ? "cat_accessories" : "cat_nintendo",
+      })),
+    };
+    render(<SearchResultsPage q="Mario" />);
+    expect(screen.getByText(/72 نتيجة/)).toBeTruthy();
+    expect(shown()).toHaveLength(24);
+    fireEvent.click(screen.getByText(/الملحقات \(1\)/));
+    expect(shown()).toEqual(["m71"]);
+    expect(screen.getByText(/1 نتيجة/)).toBeTruthy();
+    expect(navigate).toHaveBeenCalledWith({
+      to: "/search",
+      search: { q: "Mario", section: "accessory" },
+      replace: true,
+    });
+  });
+  it("rejects unrecognized URL filters", () => {
+    expect(validate({ q: "Mario", section: "accessory" })).toEqual({
+      q: "Mario",
+      section: "accessory",
+    });
+    for (const section of ["constructor", "__proto__", [], 12])
+      expect(validate({ section })).toEqual({});
+  });
+  it("keeps the selected price and removes only the clicked phrase", () => {
+    storeState.data = {
+      products: [
+        {
+          ...PRODUCTS[1],
+          stock: 10,
+          price: 7000,
+          types: [
+            { id: "off", name: "Offline", price: 7000 },
+            { id: "on", name: "Online", price: 18000 },
+          ],
+        },
+      ],
+    };
+    render(<SearchResultsPage q="ماريو حساب أونلاين لحد ٢٠ ألف" />);
+    expect(screen.getByTestId("result").getAttribute("data-price")).toBe("18000");
+    expect(catalogueCalls.at(-1)?.q).toBe("");
+    fireEvent.click(screen.getByText("حساب أونلاين"));
+    expect(navigate).toHaveBeenCalledWith({
+      to: "/search",
+      search: { q: "ماريو لحد ٢٠ ألف" },
+      replace: true,
+    });
+  });
+  it("distinguishes unavailable data from a search with no matches", () => {
+    storeState = { isPending: false, data: undefined, isError: true } as typeof storeState;
+    render(<SearchResultsPage q="Mario" />);
+    expect(screen.getByText("تعذّر تحميل المتجر")).toBeTruthy();
+    expect(screen.queryByText(/لا توجد نتائج/)).toBeNull();
+  });
+  it("does not show unrelated releases if a typo corrects to a console stop word", () => {
+    render(<SearchResultsPage q="switchh" />);
+    expect(catalogueCalls.at(-1)?.q).toBe("");
+    expect(screen.queryByTestId("nintendo-result")).toBeNull();
+  });
+  it("keeps Nintendo suggestions specific to the title and supported platform", () => {
+    render(<SearchResultsPage q="زيلدا سويچ ٢" />);
+    expect(catalogueCalls.at(-1)).toMatchObject({ q: "زيلدا", platform: "switch2" });
   });
 });

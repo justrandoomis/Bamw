@@ -1,3 +1,5 @@
+import { useSearchOffer } from "@/components/product-details/searchOfferContext";
+import { tr, trOptionName } from "@/i18n";
 import { useMemo, useState } from "react";
 import { m, useScroll, useTransform } from "motion/react";
 import { useRouter } from "@tanstack/react-router";
@@ -54,6 +56,7 @@ import { cdnImage } from "@/lib/img";
  * the choices and opens it.
  */
 export function Hero() {
+  const searchOffer = useSearchOffer();
   const { t, locale } = useI18n();
   const { formatConverted } = useCurrency();
   const { addNotification } = useNotifications();
@@ -419,7 +422,7 @@ export function Hero() {
         <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
           <div className="rounded-[28px] border border-[var(--clay-rim)] bg-card p-4 shadow-lg sm:p-5">
             {/* The occasion this price belongs to — Black Friday, Eid, 11.11 … */}
-            {deal && bestOffer ? (
+            {!searchOffer && deal && bestOffer ? (
               <DealBanner
                 deal={deal}
                 className="mb-3"
@@ -435,7 +438,15 @@ export function Hero() {
                   : {})}
               />
             ) : null}
-            {bestOffer ? (
+            {searchOffer ? (
+              <div data-search-offer="matched" className="space-y-1">
+                <p className="text-sm font-bold text-muted-foreground">
+                  {tr("العرض المطابق")}
+                </p>
+                {searchOffer.label && <p dir="auto" className="font-bold">{trOptionName(searchOffer.label)}</p>}
+                <p className="num text-3xl font-black">{formatConverted({amount:searchOffer.price,currency:"IQD"})}</p>
+              </div>
+            ) : bestOffer ? (
               <div>
                 <p className="text-[12px] font-bold text-muted-foreground">
                   {purchaseOptions.length > 1 ? t("hero.from") : t("hero.bestPrice")}
@@ -471,7 +482,7 @@ export function Hero() {
               <p className="text-[14px] text-muted-foreground">{t("prices.noOffers")}</p>
             )}
 
-            {purchaseOptions.length > 0 ? (
+            {!searchOffer && purchaseOptions.length > 0 ? (
               <div className="mt-4">
                 <p className="mb-2 text-[12px] font-bold text-muted-foreground">
                   {t("hero.waysToBuy")}

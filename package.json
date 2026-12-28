@@ -4,6 +4,7 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
+    "search:covers": "node scripts/search-cover.mjs",
     "dev": "vite dev --host 0.0.0.0 --port 3000",
     "build": "vite build && node scripts/verify-cloudflare-bundle.mjs",
     "build:dev": "vite build --mode development",

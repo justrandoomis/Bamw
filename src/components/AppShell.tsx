@@ -81,7 +81,7 @@ export default function AppShell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const lang = useI18n((state) => state.lang);
   const { t } = useI18n();
-  const { data: store } = useStoreData();
+  const { data: store, isPending, isError } = useStoreData();
   const isLoading = useRouterState({ select: (s) => s.status === "pending" });
 
   // Track browsing history on route change
@@ -117,6 +117,8 @@ export default function AppShell({
           onBack={onBack ?? (() => void navigate({ to: "/" }))}
           onNavigate={handleNavigate}
           products={store?.products ?? []}
+          pending={isPending}
+          failed={isError}
         />
       )}
       {/*

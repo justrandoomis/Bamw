@@ -8,7 +8,7 @@
  * keeps what only a route can own — the URL contract and the page metadata —
  * and reads `q` out of the URL for this component to answer.
  */
-import { Search as SearchIcon, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { CatalogueTitleCard } from "@/components/games-db/CatalogueTitleCard";
@@ -23,13 +23,17 @@ import AppShell from "@/components/AppShell";
 import { ProductCard } from "@/components/ProductCard";
 import { useI18n } from "@/i18n";
 import { getProductCategory, type CategoryType } from "@/lib/productSection";
-import { filterPurchasable } from "@/lib/purchasable";
+import { CameraButton } from "./search/CameraButton";
+import { readPhoto, forgetPhoto } from "@/lib/search/photoSession";
 import {
   catalogueIndex,
   catalogueQuery,
-  searchProducts,
+  searchStorefront,
+  removeStoreChip,
+  parseStoreQuery,
   suggestSearch,
-} from "@/lib/search/products";
+} from "@/lib/search/storefront";
+import { useProgressiveList } from "@/hooks/useProgressiveList";
 import { useStoreData } from "@/hooks/useStoreData";
 import { playSound } from "@/utils/audio";
 
@@ -46,274 +50,422 @@ const SECTION_LABELS: Record<CategoryType, string> = {
 /** Shown when the box is empty, and when a query found nothing. */
 const SUGGESTIONS = ["زيلدا", "ماريو كارت", "بوكيمون", "بطاقة شحن", "سويتش 2", "أميبو"];
 
-export default function SearchResultsPage({ q = "" }: { q?: string }) {
-  const navigate = useNavigate();
+const reasons = {
+  number: "رقم الجزء مختلف",
+  platform: "الجهاز مختلف",
+  edition: "الإصدار مختلف",
+  offer: "العرض لا يطابق الشروط",
+};
+const empty: Record<string, unknown>[] = [];
+type Matches = ReturnType<typeof searchStorefront>["matches"];
+function Results({ rows }: { rows: Matches }) {
+  const { t } = useI18n();
+  // Reset via React key. No search term or visual result goes into shelf storage.
+  const { visible, done, showMore, sentinelRef } = useProgressiveList(rows, {
+    initial: 24,
+    step: 24,
+  });
+  return (
+    <>
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4" dir="ltr">
+        {visible.map(({ product, offer }) => (
+          <ProductCard
+            key={String(product.id)}
+            product={product}
+            offer={offer}
+            imageRole="front-box"
+          />
+        ))}
+      </div>
+      {!done && (
+        <button
+          type="button"
+          ref={typeof IntersectionObserver !== "undefined" ? sentinelRef : undefined}
+          className="mx-auto mt-5 block rounded-full border border-border px-6 py-3 text-sm font-bold"
+          onClick={showMore}
+        >
+          {t("عرض المزيد")}
+        </button>
+      )}
+    </>
+  );
+}
+
+export default function SearchResultsPage({
+  q = "",
+  initialSection = "all",
+  coverVisit,
+}: {
+  q?: string;
+  initialSection?: CategoryType | "all";
+  coverVisit?: string;
+}) {
   const { t, lang } = useI18n();
-
+  const navigate = useNavigate();
   const [draft, setDraft] = useState(q);
-  const [section, setSection] = useState<CategoryType | "all">("all");
+  const [section, setSection] = useState(initialSection);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  /* The URL is the source of truth; a back or forward navigation rewrites the box. */
+  const photo = readPhoto(coverVisit);
+  const store = useStoreData();
+  const products = (store.data?.products ?? empty) as Record<string, unknown>[];
+  const failed = store.isError && !products.length;
+  const pending = store.isPending && !products.length;
+  const index = useMemo(() => catalogueIndex(products), [products]);
+  const { parsed, matches, alternatives } = useMemo(
+    () => searchStorefront(products, q, photo?.ids),
+    [products, q, photo],
+  );
+  const active = !!(photo || q.trim());
+  const typing = draft !== q;
   useEffect(() => setDraft(q), [q]);
-
-  /*
-    Typing rewrites the URL after a beat, replacing the entry rather than
-    pushing one. `replace` is the whole reason this is bearable: without it a
-    six-letter query buries the page the customer came from under six history
-    entries.
-  */
+  useEffect(() => setSection(initialSection), [initialSection]);
+  const queryParams = (value: string, filter: CategoryType | "all") => ({
+    ...(value ? { q: value } : {}),
+    ...(filter === "all" ? {} : { section: filter }),
+  });
+  // During an edit, old product links are hidden until the URL catches up.
   useEffect(() => {
-    if (draft === q) return;
-    const timer = setTimeout(() => {
-      void navigate({ to: "/search", search: draft ? { q: draft } : {}, replace: true });
-    }, 250);
+    if (!typing) return;
+    const timer = setTimeout(
+      () =>
+        void navigate({
+          to: "/search",
+          search: queryParams(draft, section),
+          replace: true,
+          ...(photo ? { state: { coverVisit } } : {}),
+        }),
+      250,
+    );
     return () => clearTimeout(timer);
-  }, [draft, q, navigate]);
-
-  const { data: store, isPending } = useStoreData();
-
-  const products = useMemo(
-    () =>
-      filterPurchasable<Record<string, unknown>>(
-        (store?.products ?? []) as Record<string, unknown>[],
-      ),
-    [store?.products],
-  );
-
-  /* Indexing the catalogue costs about twice what answering a query does, so
-     it happens once per catalogue rather than once per keystroke — and once
-     per visit rather than once per page: the header's box shares the same
-     index (see `catalogueIndex`). */
-  const index = useMemo(
-    () => catalogueIndex((store?.products ?? []) as Record<string, unknown>[]),
-    [store?.products],
-  );
-
-  const results = useMemo(
-    () => (q.trim() ? searchProducts(index, q, { limit: 60 }) : []),
-    [index, q],
-  );
-
-  /* «هل تقصد…»: when the shop has nothing for the query, the nearest one it has something for. */
-  const suggestion = useMemo(
-    () =>
-      q.trim() && results.length === 0 && index.length > 0
-        ? suggestSearch(index, q, { limit: 8 })
-        : null,
-    [index, q, results.length],
-  );
-
-  const sections = useMemo(() => {
+  }, [typing, draft, navigate, section, coverVisit, photo]);
+  function submit(
+    text: string,
+    filter = section,
+    visit = photo ? coverVisit : undefined,
+    replace = false,
+  ) {
+    const value = text.trim().slice(0, 120);
+    setDraft(value);
+    setSection(filter);
+    inputRef.current?.blur();
+    void navigate({
+      to: "/search",
+      search: queryParams(value, filter),
+      ...(replace ? { replace: true } : {}),
+      ...(visit ? { state: { coverVisit: visit } } : {}),
+    });
+  }
+  const counts = useMemo(() => {
     const counts = new Map<CategoryType, number>();
-    for (const row of results) {
+    for (const row of matches) {
       const key = getProductCategory(row.product);
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  }, [results]);
-
-  /* A filter that survived its own result set would show an empty page. */
-  useEffect(() => {
-    if (section !== "all" && !sections.some(([key]) => key === section)) setSection("all");
-  }, [sections, section]);
-
+  }, [matches]);
   const shown = useMemo(
     () =>
       section === "all"
-        ? results
-        : results.filter((row) => getProductCategory(row.product) === section),
-    [results, section],
+        ? matches
+        : matches.filter((row) => getProductCategory(row.product) === section),
+    [matches, section],
   );
-
-  const submit = (value: string) => {
-    const next = value.trim();
-    inputRef.current?.blur();
-    void navigate({ to: "/search", search: next ? { q: next } : {} });
-  };
-
-  const askFor = (suggestion: string) => {
-    playSound("bumper_end", 0.5);
-    setDraft(suggestion);
-    submit(suggestion);
-  };
-
-  /*
-    The shop carries some seventeen hundred games; Nintendo's index has twenty
-    thousand. The rest of them — the ones the shop does not sell — answer the
-    same query right here, below the shop's own results, where any of them can
-    be asked for. Games only: a filter to gift cards or consoles leaves them out.
-  */
-  /*
-    Nintendo's index matches every word exactly, so a typo there finds
-    nothing: the shop's own words correct it first («zelad» → «zelda»). Asked
-    once the catalogue is in hand, so a corrected query is not fetched twice.
-  */
-  const catalogueQ = useMemo(() => (q.trim() ? catalogueQuery(index, q.trim()) : ""), [index, q]);
+  const suggestion = useMemo(
+    () =>
+      !photo &&
+      section === "all" &&
+      parsed.title &&
+      !parsed.chips.length &&
+      !matches.length &&
+      !alternatives.length &&
+      index.length &&
+      !/[0-9٠-٩۰-۹]/.test(parsed.title)
+        ? suggestSearch(index, parsed.title, { limit: 8 })
+        : null,
+    [photo, section, parsed, index, matches, alternatives],
+  );
+  const games = section === "all" || section === "game";
+  const catalogueQ = useMemo(() => {
+    if (photo || !games || !parsed.allowNintendo) return "";
+    const title = catalogueQuery(index, parsed.title).trim();
+    // A correction can turn a typo into a stop word or an accessory. Sending
+    // only "switch" would fetch unrelated new releases from games-db.
+    return title === parsed.title || parseStoreQuery(title).allowNintendo ? title : "";
+  }, [index, photo, games, parsed]);
+  const showCatalogue = !!catalogueQ && !pending && !failed && !typing;
   const catalogue = useNintendoCatalogue(
-    { q: catalogueQ, sort: "new" },
-    { enabled: Boolean(q.trim()) && (!isPending || products.length > 0) },
+    {
+      q: catalogueQ,
+      sort: "new",
+      platform: parsed.platform,
+      shopGenre: parsed.genre?.toLowerCase(),
+    },
+    { enabled: showCatalogue },
   );
-  const showCatalogue = Boolean(q.trim()) && (section === "all" || section === "game");
   const catalogueFound = showCatalogue && catalogue.total > 0;
   const catalogueWaiting = showCatalogue && catalogue.isPending;
-
+  const ready = !failed && !pending && !typing;
+  const none = active && !shown.length && !catalogueFound && !catalogueWaiting;
+  const queryLabel = q.trim() ? " «" + q + "»" : "";
+  const badge =
+    "inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-3 text-xs font-bold hover:bg-muted";
   return (
-    /*
-      «search», not «store».
-
-      This page has a search box of its own, holding the query that is in the
-      URL. The header's box is suppressed on exactly this view — and while this
-      said «store» the suppression never fired, so the page carried two boxes
-      that did not agree about what had been typed.
-    */
     <AppShell currentView="search">
-      <div className="min-h-screen bg-[var(--page)] px-4 pt-6 pb-24">
+      <main
+        className="min-h-screen bg-[var(--page)] px-4 pt-6 pb-24"
+        dir={lang === "ar" || lang === "ku" ? "rtl" : "ltr"}
+      >
         <div className="mx-auto w-full max-w-6xl">
           <h1 className="sr-only">{t("البحث")}</h1>
-
           <form
             role="search"
+            className="flex items-center rounded-full border border-border bg-card px-1 shadow-sm focus-within:border-primary/70"
             onSubmit={(event) => {
               event.preventDefault();
               submit(draft);
             }}
-            className="relative"
           >
+            <CameraButton onResult={(key) => submit(draft, section, key, true)} />
             <input
-              ref={inputRef}
               type="search"
+              ref={inputRef}
               inputMode="search"
               enterKeyHint="search"
               autoComplete="off"
+              maxLength={120}
+              dir="auto"
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  setDraft(q);
+                  inputRef.current?.blur();
+                }
+              }}
               placeholder={t("ابحث عن لعبة أو بطاقة أو جهاز...")}
               aria-label={t("ابحث عن لعبة أو بطاقة أو جهاز...")}
-              className="h-12 w-full rounded-full border border-border bg-card px-5 ps-12 text-sm font-semibold text-foreground shadow-sm outline-none transition-colors focus:border-primary/60"
+              className="h-12 min-w-0 flex-1 bg-transparent px-2 text-base font-semibold text-foreground outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
-            <SearchIcon className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             {draft && (
               <button
                 type="button"
+                aria-label={t("مسح البحث")}
+                className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted"
                 onClick={() => {
                   setDraft("");
                   inputRef.current?.focus();
                 }}
-                aria-label={t("مسح البحث")}
-                className="absolute end-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/70"
               >
-                <X className="h-4 w-4" />
+                <X size={18} />
               </button>
             )}
           </form>
-
-          {/* One live region for the whole page: screen readers hear the count change. */}
-          <p className="mt-3 min-h-5 text-xs font-bold text-muted-foreground" aria-live="polite">
-            {!q.trim()
-              ? t("اكتب اسم اللعبة التي تبحث عنها")
-              : isPending && products.length === 0
-                ? t("جارٍ البحث...")
-                : results.length === 0
-                  ? catalogueFound
-                    ? `${catalogue.total.toLocaleString("en-US")} ${t("لعبة من فهرس نينتندو لـ")} «${q}»`
-                    : catalogueWaiting
-                      ? t("جارٍ البحث...")
-                      : `${t("لا توجد نتائج لـ")} «${q}»`
-                  : `${results.length} ${t("نتيجة لـ")} «${q}»`}
-          </p>
-
-          {sections.length > 1 && (
-            <div className="no-scrollbar mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1">
-              {[["all", results.length] as const, ...sections].map(([key, count]) => (
+          {(photo || (!typing && parsed.chips.length > 0)) && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {photo && (
                 <button
-                  key={key}
-                  onPointerDown={() => playSound("bumper_end", 0.5)}
-                  onClick={() => setSection(key as CategoryType | "all")}
-                  aria-pressed={section === key}
-                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                    section === key
-                      ? "border-border bg-foreground text-background"
-                      : "border-border bg-card text-muted-foreground"
-                  }`}
+                  type="button"
+                  aria-label={t("مسح الصورة")}
+                  data-private
+                  data-clarity-mask="true"
+                  data-sentry-block="true"
+                  className={badge + " ph-no-capture rr-block"}
+                  onClick={() => {
+                    forgetPhoto();
+                    submit(draft, section, "", true);
+                  }}
                 >
-                  {key === "all" ? t("كل النتائج") : t(SECTION_LABELS[key as CategoryType])} (
-                  {count})
-                </button>
-              ))}
-            </div>
-          )}
-
-          {suggestion && results.length === 0 ? (
-            <div className="mt-6">
-              <button
-                type="button"
-                onClick={() => askFor(suggestion.query)}
-                className="text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t("هل تقصد")}{" "}
-                <span className="text-foreground underline underline-offset-4" dir="auto">
-                  «{suggestion.query}»
-                </span>
-                {lang === "ar" || lang === "ku" ? "؟" : "?"}
-              </button>
-              <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
-                {suggestion.results.map((row) => (
-                  <ProductCard
-                    key={String(row.product["id"])}
-                    product={row.product}
-                    imageRole="front-box"
+                  <canvas
+                    width={photo.thumbnail.width}
+                    height={photo.thumbnail.height}
+                    className="h-9 rounded-lg"
+                    ref={(node) => {
+                      node?.getContext("2d")?.drawImage(photo.thumbnail, 0, 0);
+                    }}
                   />
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {isPending && products.length === 0 ? (
-            <div className="flex justify-center py-24">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-border border-t-red-500" />
-            </div>
-          ) : shown.length > 0 || catalogueFound || catalogueWaiting || suggestion ? (
-            <>
-              {shown.length > 0 ? (
-                <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" dir="ltr">
-                  {shown.map((row) => (
-                    <ProductCard
-                      key={String(row.product["id"])}
-                      product={row.product}
-                      imageRole="front-box"
-                    />
-                  ))}
-                </div>
-              ) : null}
-              {showCatalogue ? <NintendoMatches catalogue={catalogue} /> : null}
-            </>
-          ) : (
-            <div className="mt-6 rounded-3xl border border-dashed border-border bg-card px-6 py-16 text-center">
-              <div className="mb-4 text-5xl">{q.trim() ? "🔍" : "🎮"}</div>
-              <h2 className="mb-1 text-lg font-bold text-foreground">
-                {q.trim() ? t("لم نجد ما يطابق بحثك") : t("ابحث في المتجر")}
-              </h2>
-              <p className="mb-6 text-sm text-muted-foreground">
-                {q.trim()
-                  ? t("جرّب اسمًا أقصر أو الاسم بالإنجليزية")
-                  : t("اكتب اسم اللعبة، أو جرّب أحد الاقتراحات")}
-              </p>
-              <div className="flex flex-wrap justify-center gap-2">
-                {SUGGESTIONS.map((suggestion) => (
+                  {t("الغلاف")} <X size={14} />
+                </button>
+              )}
+              {!typing &&
+                parsed.chips.map((chip) => (
                   <button
-                    key={suggestion}
-                    onClick={() => askFor(suggestion)}
-                    className="rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-bold text-foreground transition-colors hover:bg-muted"
+                    type="button"
+                    className={badge}
+                    key={chip.start}
+                    onClick={() => submit(removeStoreChip(q, chip), section, coverVisit, true)}
                   >
-                    {suggestion}
+                    <bdi className="break-all">{q.slice(chip.start, chip.end)}</bdi>
+                    <X size={14} />
                   </button>
                 ))}
-              </div>
             </div>
           )}
+          {photo && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {t("رابط المشاركة يشمل النص والفلاتر فقط.")}
+            </p>
+          )}
+          {!typing && parsed.around != null && (
+            <button
+              type="button"
+              className={badge + " mt-2"}
+              onClick={() => inputRef.current?.focus()}
+            >
+              {t("السعر تقريبي. اكتب حدًا أعلى أو نطاقًا لتصفية العروض.")}
+            </button>
+          )}
+          <p
+            aria-live="polite"
+            className="mt-3 min-h-5 break-words text-sm font-bold text-muted-foreground"
+          >
+            {!active && !typing
+              ? t("اكتب اسم اللعبة التي تبحث عنها")
+              : failed
+                ? t("تعذّر تحميل المتجر")
+                : pending || typing
+                  ? t("جارٍ البحث...")
+                  : shown.length
+                    ? shown.length + " " + t("نتيجة لـ") + (queryLabel || " " + t("الغلاف"))
+                    : catalogueFound
+                      ? catalogue.total.toLocaleString("en-US") +
+                        " " +
+                        t("لعبة من فهرس نينتندو لـ") +
+                        queryLabel
+                      : catalogueWaiting
+                        ? t("جارٍ البحث...")
+                        : t("لا توجد نتائج لـ") + (queryLabel || " " + t("الغلاف"))}
+          </p>
+          {failed && (
+            <button type="button" className={badge} onClick={() => void store.refetch()}>
+              {t("إعادة المحاولة")}
+            </button>
+          )}
+          {ready && (
+            <>
+              {photo && shown.length > 1 && (
+                <h2 className="mt-3 font-black">{t("اختَر النسخة")}</h2>
+              )}
+              {(counts.length > 1 || section !== "all") && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    ["all", matches.length] as const,
+                    ...counts,
+                    ...(section !== "all" && !counts.some(([key]) => key === section)
+                      ? [[section, 0] as const]
+                      : []),
+                  ].map(([key, count]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={section === key}
+                      onClick={() => {
+                        playSound("bumper_end", 0.5);
+                        submit(draft, key, coverVisit, true);
+                      }}
+                      className={
+                        section === key
+                          ? "min-h-11 rounded-full bg-foreground px-3 text-xs font-bold text-background"
+                          : badge
+                      }
+                    >
+                      {key === "all" ? t("كل النتائج") : t(SECTION_LABELS[key])} ({count})
+                    </button>
+                  ))}
+                </div>
+              )}
+              {shown.length > 0 && (
+                <Results key={JSON.stringify([q, section, coverVisit])} rows={shown} />
+              )}
+              {suggestion && (
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    className="py-2 text-sm font-semibold underline"
+                    onClick={() => submit(suggestion.query)}
+                  >
+                    {t("هل تقصد")} <bdi>«{suggestion.query}»</bdi>
+                  </button>
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4" dir="ltr">
+                    {suggestion.results.map((row) => (
+                      <ProductCard
+                        key={String(row.product.id)}
+                        product={row.product}
+                        imageRole="front-box"
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+              {none && photo && (
+                <p className="mt-4 rounded-xl bg-card p-4 text-sm font-bold">
+                  {t("لا يتوافق الغلاف مع الفلاتر أو لم يعد متاحًا. امسح الصورة أو عدّل البحث.")}
+                </p>
+              )}
+              {none && parsed.discovery && (
+                <p className="mt-3 text-sm">
+                  {t("قد تنقصنا معلومات اللغة أو اللعب. جرّب إزالة القيد.")}
+                </p>
+              )}
+              {parsed.conflict && (
+                <p className="mt-3 text-sm">{t("بعض الشروط متعارضة. أزل أحدها.")}</p>
+              )}
+              {!photo && section === "all" && !shown.length && alternatives.length > 0 && (
+                <section className="mt-6">
+                  <h2 className="font-black">{t("بدائل قريبة")}</h2>
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4" dir="ltr">
+                    {alternatives.slice(0, 4).map((row) => (
+                      <div key={row.product.id} className="min-w-0">
+                        <p className="mb-2 text-center text-xs font-bold">
+                          {t(reasons[row.reason])}
+                        </p>
+                        <ProductCard product={row.product} imageRole="front-box" />
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+              {showCatalogue && <NintendoMatches catalogue={catalogue} />}
+              {!photo && (!active || none) && !suggestion && (
+                <div className="mt-6 rounded-3xl border border-dashed border-border bg-card px-5 py-10 text-center">
+                  <h2 className="text-lg font-black">
+                    {active ? t("لم نجد ما يطابق بحثك") : t("ابحث في المتجر")}
+                  </h2>
+                  <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                    {active
+                      ? t("جرّب اسمًا أقصر أو الاسم بالإنجليزية")
+                      : t("اكتب اسم اللعبة، أو جرّب أحد الاقتراحات")}
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {SUGGESTIONS.map((word) => (
+                      <button
+                        type="button"
+                        key={word}
+                        className={badge}
+                        onClick={() => submit(word, "all")}
+                      >
+                        {t(word)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {none && games && !photo && parsed.purchase !== "card" && (
+                <a
+                  className="mt-5 block text-center text-sm font-bold underline"
+                  href={
+                    parsed.title
+                      ? "/add_game?name=" + encodeURIComponent(parsed.title)
+                      : "/add_game"
+                  }
+                >
+                  {t("طلب إضافة لعبة")}
+                </a>
+              )}
+            </>
+          )}
         </div>
-      </div>
+      </main>
     </AppShell>
   );
 }
@@ -332,11 +484,17 @@ function NintendoMatches({ catalogue }: { catalogue: NintendoCatalogue }) {
       </div>
     );
   }
+  if (catalogue.isError)
+    return (
+      <p role="alert" className="mt-5 text-sm">
+        {t("تعذّر تحميل فهرس نينتندو.")}
+      </p>
+    );
   if (!catalogue.items.length) return null;
   return (
     <section className="mt-10" aria-labelledby="nintendo-matches">
       <h2 id="nintendo-matches" className="text-[16px] font-black text-foreground">
-        {t("من فهرس نينتندو")}
+        <span>{t("من فهرس نينتندو")}</span> · {t("غير متوفرة حالياً • اطلبها")}
       </h2>
       <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted-foreground">
         <span dir="ltr" className="tabular-nums">

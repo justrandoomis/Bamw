@@ -1012,7 +1012,7 @@ function nameBonus(entry: IndexedProduct, variants: QueryPlan["variants"]): numb
   return best;
 }
 
-function scoreAll(index: readonly IndexedProduct[], plan: QueryPlan): Scored[] {
+function scoreAll(index: readonly IndexedProduct[], plan: QueryPlan, storefront = false): Scored[] {
   const vocabulary = vocabularyFor(index);
   const slotRows = plan.slots.map((slot) =>
     slot.readings.map((reading) =>
@@ -1023,7 +1023,7 @@ function scoreAll(index: readonly IndexedProduct[], plan: QueryPlan): Scored[] {
     What sells nudges the order — a fifth of a prefix bonus at most — so that
     of two equally good answers the one the shop actually sells comes first.
   */
-  const popularityWeight = 0.05;
+  const popularityWeight = storefront ? 0 : 0.05;
 
   const out: Scored[] = [];
   for (let p = 0; p < index.length; p += 1) {
@@ -1073,7 +1073,7 @@ function scoreAll(index: readonly IndexedProduct[], plan: QueryPlan): Scored[] {
   out.sort(
     (a, b) =>
       b.rank - a.rank ||
-      Number(b.entry.pictured) - Number(a.entry.pictured) ||
+      (storefront ? 0 : Number(b.entry.pictured) - Number(a.entry.pictured)) ||
       b.entry.sales - a.entry.sales ||
       a.entry.displayOrder - b.entry.displayOrder,
   );
@@ -1152,6 +1152,26 @@ export function searchProducts(
 
   const seen = new Set(strict.map((item) => item.entry));
   return take([...strict, ...relaxed.filter((item) => !seen.has(item.entry))]);
+}
+
+/**
+ * The shop needs every answer, but only among eligible offers. Score on the
+ * original shared vocabulary, then apply the relative floor to the survivors.
+ * The legacy partial pass remains available to support and bundle searches.
+ */
+export function searchStoreTitles(
+  index: readonly IndexedProduct[],
+  rawTitle: string,
+  eligible: (entry: IndexedProduct) => boolean,
+): IndexedProduct[] {
+  const plan = planQuery(rawTitle);
+  if (!plan.slots.length || !index.length) return [];
+  const strict = scoreAll(index, plan, true).filter(
+    (row) => !row.missedTyped && row.score >= 0.32 && eligible(row.entry),
+  );
+  const best = strict[0]?.rank ?? 0;
+  const floor = best >= CONFIDENT_MATCH ? best * RELATIVE_FLOOR : 0;
+  return strict.filter((row) => row.rank >= floor).map((row) => row.entry);
 }
 
 /** Index and search in one call, for a caller that has no index to keep. */

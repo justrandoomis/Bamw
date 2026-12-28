@@ -31,7 +31,7 @@ export function GiftCardSelector({
   region?: OptionItem;
   variants: VariantItem[];
   selected?: VariantItem;
-  onSelect: (name: string) => void;
+  onSelect: (variant: VariantItem) => void;
   formatPrice: (price: number) => string;
 }) {
   const { t } = useTranslation();
@@ -41,7 +41,7 @@ export function GiftCardSelector({
   const visible = expanded ? variants : variants.slice(0, PREVIEW_COUNT);
   // Keep the chosen value in the last preview slot, even after collapsing
   // a long list or opening on a denomination outside the first six.
-  if (!expanded && selected && !visible.some((row) => row.name === selected.name)) {
+  if (!expanded && selected && !visible.includes(selected)) {
     visible[PREVIEW_COUNT - 1] = selected;
   }
   const notes = [...new Set([detail(region), detail(selected)].filter(Boolean))];
@@ -70,7 +70,7 @@ export function GiftCardSelector({
         className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3"
       >
         {visible.map((row) => {
-          const checked = row.name === selected?.name;
+          const checked = row === selected;
           return (
             <label key={row.id || row.name} className="relative min-w-0 cursor-pointer">
               <input
@@ -78,7 +78,7 @@ export function GiftCardSelector({
                 name={id}
                 value={row.id || row.name}
                 checked={checked}
-                onChange={() => onSelect(row.name)}
+                onChange={() => onSelect(row)}
                 className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer touch-manipulation opacity-0"
               />
               <span

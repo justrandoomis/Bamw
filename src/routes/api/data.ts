@@ -24,7 +24,7 @@ import { InlineMediaError, offloadInlineMedia } from "@/lib/inlineMedia.server";
 
 import { forceFullImport } from "@/lib/force-import.server";
 import { isProductHidden, isVisibleToPublic } from "@/lib/purchasable";
-import { redactPrivateKeys, toPublicProduct } from "@/lib/public-product.server";
+import { publicSearchFields, redactPrivateKeys, toPublicProduct } from "@/lib/public-product.server";
 import type { StoreDoc, AdminAvailabilityStatus, AdminAvailabilityConfig } from "@/lib/types";
 
 /** Cheap, stable hash used for the ETag of the catalogue payload. */
@@ -323,21 +323,9 @@ function slimStore(
           identical copy can never decide anything.
       */
       if (!trimForShoppers) return out;
-      for (const key of ["types", "options"] as const) {
-        const list = out[key];
-        if (Array.isArray(list)) {
-          out[key] = list.map((entry) => {
-            if (!entry || typeof entry !== "object") return entry;
-            const {
-              description: _d,
-              customerDescription: _c,
-              internalNote: _n,
-              ...rest
-            } = entry as Record<string, unknown>;
-            return rest;
-          });
-        }
-      }
+      delete out.types;
+      delete out.options;
+      Object.assign(out, publicSearchFields(p));
       if (out.createdAt && out.created_at === out.createdAt) delete out.created_at;
       if (out.updatedAt && out.updated_at === out.updatedAt) delete out.updated_at;
       return out;
@@ -453,7 +441,9 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
 
     // Activity and the shopper's deal settings can load independently. Use
     // the same config for the staff editor and the status it describes.
-    const session = getSessionUser(request);
+    // The storefront and its preload explicitly request the public projection.
+    // This parameter can only remove privileges, never grant them.
+    const session = url.searchParams.get("shopper") === "1" ? Promise.resolve(null) : getSessionUser(request);
     const config = getAdminAvailabilityConfig();
     const [viewer, availability, loadedConfig, settings] = await Promise.all([
       session,
@@ -520,6 +510,7 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
     };
     const shape = [
       catalogVersion,
+      "search-offers-v1",
       slim ? "slim" : "full",
       page,
       limit,
@@ -594,7 +585,7 @@ export function answerCatalogueRead(request: Request): Promise<Response> {
         revision, so without this a deploy that changes the payload's
         shape would keep serving the old shape until the next save.
       */
-      dealsKey: `${dealsKey}~${etagFor(availabilityKeyFor(availability))}~${buildCommit().slice(0, 12)}`,
+      dealsKey: `${dealsKey}~search-offers-v1~${etagFor(availabilityKeyFor(availability))}~${buildCommit().slice(0, 12)}`,
     });
     const cacheKey = cacheKeyUrl ? new Request(cacheKeyUrl, { method: "GET" }) : null;
 

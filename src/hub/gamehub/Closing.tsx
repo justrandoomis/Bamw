@@ -1,3 +1,5 @@
+import { useSearchOffer } from "@/components/product-details/searchOfferContext";
+import { tr, trOptionName } from "@/i18n";
 import { useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import {
@@ -197,6 +199,7 @@ export function PurchaseSection() {
  * on the page cannot disagree with the price table above it.
  */
 export function FinalCta() {
+  const searchOffer = useSearchOffer();
   const { t, intlLocale } = useI18n();
   const { formatConverted } = useCurrency();
   const {
@@ -231,10 +234,10 @@ export function FinalCta() {
           <div className="min-w-0">
             <p className="eyebrow mb-2 flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-warn" />
-              {t("cta.bestPriceNow")}
+              {searchOffer ? trOptionName(searchOffer.label) || tr("العرض المطابق") : t("cta.bestPriceNow")}
             </p>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t("cta.title")}</h2>
-            {bestOffer && (
+            {searchOffer ? <p className="mt-3 text-xl font-bold">{formatConverted({amount:searchOffer.price,currency:"IQD"})}</p> : bestOffer && (
               <div className="mt-3 flex flex-wrap items-baseline gap-3">
                 <span className="num text-3xl font-extrabold text-good">
                   {formatConverted(bestOffer.offer.price)}

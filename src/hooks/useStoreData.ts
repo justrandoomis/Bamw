@@ -136,7 +136,9 @@ async function fetchStoreData(): Promise<StoreData> {
           // Messages, purchases and balances have their own critical requests.
           /^\/(chat|orders|library|wallet)(?:\/|$)/.test(window.location.pathname) ||
           document.querySelector("[data-server-shelf]") !== null);
-      const res = await fetch("/api/data?slim=1", {
+      const res = await fetch("/api/data?slim=1&shopper=1", {
+        // Staff editor requests have a separate authenticated path. Storefront
+        // search must always see public fields and customer prices.
         credentials: "include",
         signal: controller.signal,
         ...(canWait ? ({ priority: "low" } as RequestInit) : {}),
