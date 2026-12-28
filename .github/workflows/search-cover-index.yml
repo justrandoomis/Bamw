@@ -6,9 +6,6 @@ on:
         description: "Publish verified fingerprints for the current visible games"
         type: boolean
         default: false
-  push:
-    branches: [claude/bananto-search-20261228]
-    paths: [".github/workflows/search-cover-index.yml", "scripts/search-cover*.mjs"]
 
 permissions:
   contents: read
@@ -19,7 +16,7 @@ concurrency:
 
 jobs:
   covers:
-    if: github.repository == 'justrandoomis/Bamw' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/claude/bananto-search-20261228')
+    if: github.repository == 'justrandoomis/Bamw' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -39,11 +36,11 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
-          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          PUBLISH: ${{ inputs.publish }}
         run: |
           set -euo pipefail
           echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
-          echo "::add-mask::$D1_DATABASE_ID"
+          if [ -n "$D1_DATABASE_ID" ]; then echo "::add-mask::$D1_DATABASE_ID"; fi
           if [ "$PUBLISH" = "true" ]; then
             node scripts/search-cover.mjs --d1 --incremental --publish
             node scripts/search-cover.mjs --d1 --verify
