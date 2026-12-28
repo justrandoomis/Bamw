@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import {
   application,
@@ -40,6 +41,13 @@ if (
   );
 const mode = modes[0];
 const dry = !!flags["dry-run"];
+// Same D1 binding as offline-cover-export, even when only the account and
+// API credentials are configured for the Actions runner.
+if (flags.d1 && !process.env.D1_DATABASE_ID) {
+  const config = await readFile(resolve("wrangler.jsonc"), "utf8");
+  const id = config.match(/"database_name"\s*:\s*"bananto"\s*,\s*"database_id"\s*:\s*"([0-9a-f-]{36})"/i);
+  process.env.D1_DATABASE_ID = process.env.CLOUDFLARE_D1_DATABASE_ID || id?.[1] || "";
+}
 const local = localFiles(resolve(".data", "search-cover", mode));
 const files = flags.d1 ? remoteFiles() : local;
 const app = await application();

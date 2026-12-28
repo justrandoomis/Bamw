@@ -115,6 +115,9 @@ export function allowedAsset(value) {
     return /^\/api\/files\/[a-z0-9][a-z0-9/_-]*\.(?:avif|png|webp|jpe?g)$/i.test(url.pathname);
   return [
     "assets.nintendo.com",
+    "assets.nintendo.eu",
+    "img-eshop.cdn.nintendo.net",
+    "store-jp.nintendo.com",
     "www.nintendo.com",
     "www.nintendo.co.jp",
     "www.nintendo.com.hk",
