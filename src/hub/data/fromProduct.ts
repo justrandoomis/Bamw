@@ -18,6 +18,8 @@ import {
 } from "@/lib/hub";
 import { isUsableImageUrl, resolveNintendoImage, resolveCaseSleeve } from "@/lib/nintendoImages";
 import { buildFitFor, buildFeatures } from "./mappers";
+import { arabicDisplayProduct, type ArabicCopy } from "./arabicCopy";
+import { catalogueGenre } from "@/hub/utils/catalogueLabels";
 import { toAmount, isVisibleToPublic } from "@/lib/purchasable";
 import { liveDealOf } from "@/lib/deals";
 import { gb } from "@/hub/utils/format";
@@ -96,29 +98,16 @@ function buildCore(p: Record<string, unknown>, locale: "ar" | "en") {
     (str(p["title"]) !== str(p["titleEn"]) ? str(p["title"]) : "");
   const title = locale === "ar" ? arabicTitle || englishTitle : englishTitle;
 
-  /*
-    The Arabic description had a spelling nobody read.
-
-    The import template writes `description_ar=`, and the schema keeps that
-    field under the snake_case target `description_ar`. Both `description` and
-    `description_en` target `description`. So this chain — which only knew
-    `descriptionAr` — never found the Arabic text, fell through to
-    `description`, and rendered the *English* copy inside an Arabic page.
-
-    Every spelling the catalogue actually contains is listed, Arabic first.
-  */
+  // Arabic aliases were resolved on the display copy.
   const desc =
     locale === "en"
       ? str(p["descriptionEn"]) || str(p["description_en"]) || str(p["description"])
-      : str(p["descriptionAr"]) ||
-        str(p["description_ar"]) ||
-        str(p["description"]) ||
-        str(p["descriptionEn"]);
+      : str(p["description"]);
 
   const tag =
     locale === "en"
       ? str(p["taglineEn"]) || str(p["tagline_en"]) || str(p["tagline"])
-      : str(p["taglineAr"]) || str(p["tagline_ar"]) || str(p["tagline"]) || str(p["taglineEn"]);
+      : str(p["tagline"]);
 
   return {
     title: title || "Product",
@@ -751,7 +740,9 @@ function buildStory(p: Record<string, unknown>, locale: "ar" | "en"): StorySecti
       title:
         localizedValue(row, "title", "titleEn", locale) ||
         (locale === "en" ? `Chapter ${i + 1}` : `فصل ${i + 1}`),
-      body: localizedValue(row, "body", "bodyEn", locale),
+      body:
+        localizedValue(row, "body", "bodyEn", locale) ||
+        localizedValue(row, "text", "textEn", locale),
       ...(optionalFlag(row["spoiler"]) ? { spoiler: true } : {}),
       ...(str(row["imageUrl"]) ? { imageId: str(row["imageUrl"]) } : {}),
     })),
@@ -817,8 +808,11 @@ function buildFaq(p: Record<string, unknown>, locale: "ar" | "en"): FaqItem[] | 
   if (!list.length) return undefined;
   return list.map((row, i) => ({
     id: `faq-${i}`,
-    question: localizedValue(row, "q", "qEn", locale),
-    answer: localizedValue(row, "a", "aEn", locale),
+    question:
+      localizedValue(row, "q", "qEn", locale) ||
+      localizedValue(row, "question", "questionEn", locale),
+    answer:
+      localizedValue(row, "a", "aEn", locale) || localizedValue(row, "answer", "answerEn", locale),
   }));
 }
 
@@ -1096,6 +1090,7 @@ function buildSimilar(
   ): SimilarGame => {
     const slug = str(cand["id"]) || getProductSlug(cand);
     const title =
+      (locale === "ar" && (str(cand.titleAr) || str(cand.title_ar))) ||
       localizedValue(cand, "title", "titleEn", locale) ||
       str(cand["titleEn"]) ||
       str(cand["title"]) ||
@@ -1198,7 +1193,10 @@ function buildSimilar(
         } else if (sharedGenre) {
           reasons.push({
             kind: "genre",
-            text: locale === "en" ? `Similar genre: ${sharedGenre}` : `نوع مشابه: ${sharedGenre}`,
+            text:
+              locale === "en"
+                ? `Similar genre: ${sharedGenre}`
+                : `نوع مشابه: ${catalogueGenre(sharedGenre, locale)}`,
           });
         } else if (
           currentDeveloper &&
@@ -1260,7 +1258,10 @@ function buildSimilar(
       );
       if (sharedGenres.length > 0) {
         score += sharedGenres.length * 15;
-        const mainShared = sharedGenres.slice(0, 2).join(locale === "en" ? " & " : " و ");
+        const mainShared = sharedGenres
+          .slice(0, 2)
+          .map((name) => catalogueGenre(name, locale))
+          .join(locale === "en" ? " & " : " و");
         reasons.push({
           kind: "genre",
           text: locale === "en" ? `Similar genre: ${mainShared}` : `نوع مشابه: ${mainShared}`,
@@ -1583,8 +1584,9 @@ export function gameFromProduct(
   product: Record<string, unknown>,
   locale: "ar" | "en" = "ar",
   allProducts?: Array<Record<string, unknown>>,
+  arabicCopy?: ArabicCopy,
 ): Game {
-  const p = product;
+  const p = locale === "ar" ? arabicDisplayProduct(product, arabicCopy) : product;
   const id = String(p["id"] ?? "");
   const nintendo = buildNintendo(p, locale);
   const platform: PlatformId =
@@ -1702,7 +1704,7 @@ export function gameFromProduct(
     ...opt("gameLanguageLocked", optionalFlag(p["gameLanguageLocked"])),
     ...opt("options", buildCatalogOptions(p, locale)),
     ...opt("types", buildCatalogTypes(p, locale)),
-    rawProduct: p,
+    rawProduct: product,
   };
 
   return game;

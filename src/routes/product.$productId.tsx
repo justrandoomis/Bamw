@@ -13,6 +13,7 @@ import { NotificationProvider } from "@/hub/context/NotificationContext";
 import { UserProvider } from "@/hub/context/UserContext";
 import { ProductDetails } from "@/components/product-details/ProductDetails";
 import { gameFromProduct } from "@/hub/data/fromProduct";
+import { arabicCopyKey, loadArabicCopy } from "@/hub/data/arabicCopy";
 import { localResearchUrl, mergeGameResearch } from "@/hub/data/localResearch";
 import { GameHub } from "@/hub/gamehub/GameHub";
 import { I18nProvider } from "@/hub/i18n";
@@ -256,12 +257,22 @@ function ProductPage() {
   }, [isGame, productId, products]);
   const similarProducts =
     similarFor?.productId === productId && similarFor.products === products ? products : undefined;
+  const copyKey =
+    isGame && locale === "ar" && displayProduct ? arabicCopyKey(displayProduct) : undefined;
+  const { data: arabicCopy } = useQuery({
+    queryKey: ["game-details", "ar", copyKey],
+    enabled: !!copyKey,
+    queryFn: () => (copyKey ? loadArabicCopy(copyKey) : null),
+    staleTime: Infinity,
+    retry: 1,
+    throwOnError: false,
+  });
   const game = useMemo(() => {
     if (!isGame || !product || !displayProduct) return null;
-    const game = gameFromProduct(displayProduct, locale, similarProducts);
+    const game = gameFromProduct(displayProduct, locale, similarProducts, arabicCopy ?? undefined);
     // Cart, sale eligibility, release alerts and offer selection read the live record.
     return displayProduct === product ? game : { ...game, rawProduct: product };
-  }, [displayProduct, product, isGame, locale, similarProducts]);
+  }, [displayProduct, product, isGame, locale, similarProducts, arabicCopy]);
 
   // Kept on the user's device; sent with a support message as a hint only.
   useEffect(() => {

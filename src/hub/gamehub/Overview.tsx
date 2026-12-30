@@ -112,8 +112,8 @@ export function FitSection() {
     <Section id="fit" title={t("fit.title")} subtitle={t("fit.subtitle")} weight="primary">
       <div
         className={cn(
-          "grid gap-4",
-          tags.length > 0 && picks.length > 0 && "lg:grid-cols-[1fr_1.1fr]",
+          "grid grid-cols-1 gap-4",
+          tags.length > 0 && picks.length > 0 && "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]",
         )}
       >
         {tags.length > 0 && (
@@ -143,15 +143,15 @@ export function FitSection() {
               </p>
               <ul
                 className={cn(
-                  "grid gap-2",
+                  "grid grid-cols-1 gap-2",
                   tags.length === 0 && picks.length > 1 && "md:grid-cols-2",
                 )}
               >
                 {picks.map((pick, index) => (
-                  <li key={`${pick.slug || pick.title}-${index}`}>
+                  <li key={`${pick.slug || pick.title}-${index}`} className="min-w-0">
                     <Link
                       to={gamePath(pick.slug)}
-                      className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-muted/60"
+                      className="group flex items-center gap-2 rounded-xl py-2 transition-colors hover:bg-muted/60 sm:gap-3 sm:px-2"
                     >
                       {pick.coverUrl && (
                         <SmartImage
@@ -162,16 +162,19 @@ export function FitSection() {
                           className="h-full w-full object-contain"
                         />
                       )}
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold transition-colors group-hover:text-nin-soft">
-                          {pick.title}
+                      <span className="min-w-0 flex-1 wrap-anywhere">
+                        <span className="block text-sm font-bold leading-snug transition-colors group-hover:text-nin-soft">
+                          <bdi>{pick.title}</bdi>
                         </span>
-                        <span dir="auto" className="line-clamp-2 text-xs leading-relaxed muted">
-                          {pick.reasons[0]?.text}
+                        <span className="line-clamp-2 text-xs leading-relaxed muted">
+                          <bdi>{pick.reasons[0]?.text}</bdi>
                         </span>
                       </span>
                       {pick.matchScore != null && (
-                        <span className="shrink-0 text-[11px] font-extrabold text-good">
+                        <span
+                          dir="ltr"
+                          className="shrink-0 text-[11px] font-extrabold whitespace-nowrap text-good tabular-nums"
+                        >
                           {Math.round(pick.matchScore * 100)}%
                         </span>
                       )}

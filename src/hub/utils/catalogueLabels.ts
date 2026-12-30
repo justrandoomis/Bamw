@@ -45,6 +45,70 @@ const genres = new Map<string, string>([
   ["sports-racing", "رياضة وسباق"],
   ["fitness", "لياقة بدنية"],
   ["kids", "للأطفال"],
+  ["table", "ألعاب الطاولة"],
+  ["tabletop", "ألعاب الطاولة"],
+  ["table-game", "ألعاب الطاولة"],
+  ["shooting", "تصويب"],
+  ["platforming", "منصات"],
+  ["family", "عائلية"],
+  ["visual-novel", "رواية مرئية"],
+  ["mystery", "غموض"],
+  ["romance", "رومانسية"],
+  ["tactical", "تكتيك"],
+  ["stealth", "تسلل"],
+  ["sandbox", "عالم حر"],
+  ["survival", "بقاء"],
+  ["soulslike", "على غرار ألعاب السولز"],
+  ["metroidvania", "مترويدفانيا"],
+  ["minigames", "ألعاب مصغّرة"],
+  ["roguelike", "روجلايك"],
+  ["social", "اجتماعية"],
+  ["musou", "قتال الحشود"],
+  ["dark-fantasy", "فانتازيا مظلمة"],
+  ["turn-based-tactics", "تكتيك بنظام الأدوار"],
+  ["social-simulation", "محاكاة اجتماعية"],
+  ["monster-taming", "ترويض الوحوش"],
+  ["cars", "سيارات"],
+  ["arcade-sim", "محاكاة بأسلوب الأركيد"],
+  ["open-world-rpg", "تقمص أدوار في عالم مفتوح"],
+  ["post-apocalyptic", "عالم ما بعد الكارثة"],
+  ["story-rich", "قصصية"],
+  ["turn-based", "نظام الأدوار"],
+  ["fantasy", "فانتازيا"],
+  ["crpg", "تقمص أدوار كلاسيكي"],
+  ["sci-fi", "خيال علمي"],
+  ["2d-fighting", "قتال ثنائي الأبعاد"],
+  ["narrative-adventure", "مغامرة قصصية"],
+  ["competitive-multiplayer", "لعب جماعي تنافسي"],
+  ["beat-em-up", "قتال الشوارع"],
+  ["educational", "تعليمية"],
+  ["interactive-exhibit", "معرض تفاعلي"],
+  ["management-simulation", "محاكاة الإدارة"],
+  ["real-time-tactics", "تكتيك في الوقت الحقيقي"],
+  ["historical", "تاريخية"],
+  ["action-strategy", "أكشن واستراتيجية"],
+  ["nintendo", "نينتندو"],
+  ["hack-and-slash", "قتال بالأسلحة البيضاء"],
+  ["character-action", "أكشن قائم على مهارات الشخصية"],
+  ["fantasy-action", "أكشن وخيال"],
+  ["supernatural", "ظواهر خارقة"],
+  ["detective", "تحقيق"],
+  ["fantasy-adventure", "مغامرة خيالية"],
+  ["storybook-adventure", "مغامرة بأسلوب القصص المصوّرة"],
+  ["horror", "رعب"],
+  ["psychological-horror", "رعب نفسي"],
+  ["first-person", "منظور الشخص الأول"],
+  ["atmospheric", "أجواء غامرة"],
+  ["cooperative-action", "أكشن تعاوني"],
+  ["2d-action", "أكشن ثنائي الأبعاد"],
+  ["motorsport", "رياضة المحركات"],
+  ["open-world-action", "أكشن في عالم مفتوح"],
+  ["action-rpg-looting", "أكشن وتقمص أدوار وجمع الغنائم"],
+  ["compilation", "مجموعة ألعاب"],
+  ["party-multiplayer", "حفلات ولعب جماعي"],
+  ["vehicular-action", "أكشن بالمركبات"],
+  ["adventure-3d-sandbox-platformer", "مغامرات ومنصات ثلاثية الأبعاد في عالم حر"],
+  ["kart-racing-open-world-racing", "سباق كارت وسباق في عالم مفتوح"],
 ]);
 
 const languageVariants = new Map<string, string>([
@@ -81,9 +145,19 @@ const languageVariants = new Map<string, string>([
   ["hindi", "الهندية"],
 ]);
 
-export function catalogueGenre(name: string, locale: string) {
+export function catalogueGenre(name: string, locale: string): string {
   if (!/^ar(?:-|$)/i.test(locale)) return name;
-  return genres.get(genreId(name)) ?? name;
+  if (name === "Adventure / Third-Person & First-Person Shooter")
+    return "مغامرات وتصويب من منظور الشخص الأول والثالث";
+  const label = genres.get(genreId(name));
+  if (label) return label;
+  if (name.includes("/")) {
+    return name
+      .split("/")
+      .map((part) => catalogueGenre(part.trim(), locale))
+      .join(" و");
+  }
+  return name;
 }
 
 export function catalogueLanguage(name: string, locale: string) {
