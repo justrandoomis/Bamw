@@ -86,7 +86,7 @@ export default function TradeRulesManager(_props: TradeRulesManagerProps) {
   // Simulator
   const [simBasePrice, setSimBasePrice] = useState<number>(50000);
   const [simSelections, setSimSelections] = useState<Record<string, string>>({});
-  const [simPayout, setSimPayout] = useState<"cash" | "store_credit">("store_credit");
+  const [simPayout, setSimPayout] = useState<"offline_game" | "store_credit">("store_credit");
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["trade-rules"],
@@ -499,34 +499,40 @@ export default function TradeRulesManager(_props: TradeRulesManagerProps) {
                       onChange={(e) => setSimBasePrice(Number(e.target.value) || 0)}
                     />
                   </Field>
-                  {categories.map((cat) => {
-                    const catRules = rules.filter((r) => r.category === cat && activeOf(r));
-                    if (catRules.length === 0) return null;
-                    return (
-                      <Field key={cat} label={CATEGORY_LABEL_AR[cat] || cat}>
-                        <SelectInput
-                          value={simSelections[cat] || catRules[0]?.key}
-                          onChange={(e) =>
-                            setSimSelections((prev) => ({ ...prev, [cat]: e.target.value }))
-                          }
-                        >
-                          {catRules.map((r) => (
-                            <option key={r.key} value={r.key}>
-                              {r.label_ar} ({signed(percentOf(r))})
-                            </option>
-                          ))}
-                        </SelectInput>
-                      </Field>
-                    );
-                  })}
-                  <Segmented<"store_credit" | "cash">
+                  {categories
+                    .filter(
+                      (cat) =>
+                        cat !== "payout_method" &&
+                        (cat !== "box_condition" || simSelections.box_presence !== "no_box"),
+                    )
+                    .map((cat) => {
+                      const catRules = rules.filter((r) => r.category === cat && activeOf(r));
+                      if (catRules.length === 0) return null;
+                      return (
+                        <Field key={cat} label={CATEGORY_LABEL_AR[cat] || cat}>
+                          <SelectInput
+                            value={simSelections[cat] || catRules[0]?.key}
+                            onChange={(e) =>
+                              setSimSelections((prev) => ({ ...prev, [cat]: e.target.value }))
+                            }
+                          >
+                            {catRules.map((r) => (
+                              <option key={r.key} value={r.key}>
+                                {r.label_ar} ({signed(percentOf(r))})
+                              </option>
+                            ))}
+                          </SelectInput>
+                        </Field>
+                      );
+                    })}
+                  <Segmented<"store_credit" | "offline_game">
                     label="طريقة استلام المقابل"
                     value={simPayout}
                     onChange={setSimPayout}
                     block
                     options={[
                       { value: "store_credit", label: "رصيد محفظة" },
-                      { value: "cash", label: "نقداً" },
+                      { value: "offline_game", label: "لعبة أوفلاين" },
                     ]}
                   />
 

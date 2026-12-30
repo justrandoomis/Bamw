@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeftRight, Ban, Wallet, X } from "lucide-react";
+import { ArrowLeftRight, Ban, Gamepad2, Wallet, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -64,6 +64,7 @@ export default function DiscTradesAdminView() {
   const [viewMode, setViewMode] = useState<View>("trades");
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
+  const [payoutFilter, setPayoutFilter] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
 
   /*
@@ -92,18 +93,19 @@ export default function DiscTradesAdminView() {
   */
   const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
-      queryKey: ["admin_disc_trades", filterStatus, debouncedSearch],
+      queryKey: ["admin_disc_trades", filterStatus, debouncedSearch, payoutFilter],
       initialPageParam: "",
       queryFn: async ({ pageParam }) => {
         const params = new URLSearchParams({ scope: "admin", limit: "50" });
         if (filterStatus !== "all") params.set("status", filterStatus);
         if (debouncedSearch) params.set("q", debouncedSearch);
+        if (payoutFilter) params.set("payout", payoutFilter);
         if (pageParam) params.set("cursor", String(pageParam));
         const res = await fetch(`/api/disc-trade?${params.toString()}`);
         if (!res.ok) throw new Error("Failed");
         return res.json();
       },
-      getNextPageParam: (lastPage: { nextCursor?: string | null }) =>
+      getNextPageParam: (lastPage: { nextCursor?: string | null; paused?: boolean }) =>
         lastPage?.nextCursor ?? undefined,
     });
 
@@ -132,6 +134,8 @@ export default function DiscTradesAdminView() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin_disc_trades"] });
+      queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
+      toast.success("تم تحديث المقايضة");
       setEditingId(null);
     },
     onError: (error: Error) => toast.error(error.message),
@@ -145,25 +149,28 @@ export default function DiscTradesAdminView() {
   */
   const trades: any[] = (data?.pages ?? []).flatMap((page: any) => page?.items ?? []);
   const editing = trades.find((trade) => trade.id === editingId) ?? null;
-  const save = (trade: any, updates: any) => updateTrade.mutate({ id: trade.id, ...updates });
+  const save = (trade: any, updates: any) =>
+    updateTrade.mutate({ id: trade.id, expected_at: trade.updated_at, ...updates });
 
   return (
     <AdminPage
       title="مقايضة الأقراص"
       count={
         viewMode === "trades" && !isLoading ? (
-          <span dir="ltr">{`${trades.length}${hasNextPage ? "+" : ""}`}</span>
+          <span
+            dir="ltr"
+            className="inline-block px-1"
+          >{`${trades.length}${hasNextPage ? "+" : ""}`}</span>
         ) : undefined
       }
       subtitle={
         /* So a quiet queue is not mistaken for a broken one. */
-        isUnderMaintenance("discTrade") ? (
+        (data?.pages?.[0]?.paused ?? isUnderMaintenance("discTrade")) ? (
           <span role="status">
-            الخدمة تحت الصيانة للزبائن: لا تُستقبل طلبات جديدة. الطلبات القائمة تُراجَع هنا
-            كالمعتاد.
+            استقبال الطلبات متوقف. يمكنك متابعة الطلبات القائمة أو تفعيل الخدمة من إعدادات الصفحة.
           </span>
         ) : (
-          "تسعير طلبات المقايضة ومتابعتها حتى الاستلام."
+          "تقييم الأقراص ومتابعة الاستلام وإيداع الرصيد أو تسليم لعبة أوفلاين."
         )
       }
       toolbar={
@@ -171,11 +178,14 @@ export default function DiscTradesAdminView() {
           label="أقسام المقايضة"
           idPrefix="disc-trades"
           value={viewMode}
-          onChange={setViewMode}
+          onChange={(view) => {
+            setViewMode(view);
+            if (view === "trades") void refetch();
+          }}
           tabs={[
             { value: "trades", label: "الطلبات" },
             { value: "rules", label: "قواعد التقييم" },
-            { value: "settings", label: "نصوص الصفحة" },
+            { value: "settings", label: "إعدادات الصفحة" },
           ]}
         />
       }
@@ -194,25 +204,38 @@ export default function DiscTradesAdminView() {
                 placeholder: "ابحث باسم اللعبة أو رقم الطلب",
               }}
               extra={
-                <SelectInput
-                  aria-label="الحالة"
-                  value={filterStatus}
-                  onChange={(e) => setFilterStatus(e.target.value)}
-                  className="lg:w-56"
-                >
-                  {/*
+                <div className="flex flex-wrap gap-2">
+                  <SelectInput
+                    aria-label="نوع التعويض"
+                    value={payoutFilter}
+                    onChange={(e) => setPayoutFilter(e.target.value)}
+                    className="lg:w-44"
+                  >
+                    <option value="">كل طرق الاستبدال</option>
+                    <option value="store_credit">رصيد المحفظة</option>
+                    <option value="offline_game">لعبة أوفلاين</option>
+                    <option value="cash">نقداً</option>
+                  </SelectInput>
+                  <SelectInput
+                    aria-label="الحالة"
+                    value={filterStatus}
+                    onChange={(e) => setFilterStatus(e.target.value)}
+                    className="lg:w-56"
+                  >
+                    {/*
                     Built from the statuses that exist, rather than typed out.
                     The previous generation of names could never match a row,
                     and there was no option for the two states a request
                     waiting for a price actually sits in.
                   */}
-                  <option value="all">كل الحالات</option>
-                  {TRADE_STATUSES.map((status) => (
-                    <option key={status} value={status}>
-                      {TRADE_STATUS_LABEL_AR[status]}
-                    </option>
-                  ))}
-                </SelectInput>
+                    <option value="all">كل الحالات</option>
+                    {TRADE_STATUSES.map((status) => (
+                      <option key={status} value={status}>
+                        {TRADE_STATUS_LABEL_AR[status]}
+                      </option>
+                    ))}
+                  </SelectInput>
+                </div>
               }
               summary={
                 filterStatus !== "all"
@@ -241,7 +264,7 @@ export default function DiscTradesAdminView() {
                   const normStatus = normalizeTradeStatus(trade.status) as TradeStatus;
                   const pricing = readTradePricing(trade);
                   const action = tradePrimaryAction(normStatus);
-                  const unpriced = pricing.needsManualPricing && startingPrice(trade) === "";
+
                   return {
                     leading: trade.photos?.[0]?.url ? (
                       <img
@@ -265,13 +288,15 @@ export default function DiscTradesAdminView() {
                       </StatusBadge>
                     ),
                     subtitle: [
+                      trade.exchangeGame
+                        ? `أوفلاين · ${trade.exchangeGame.title}`
+                        : (trade.payoutMethod ?? trade.preferred_trade) === "cash"
+                          ? "نقداً"
+                          : "رصيد متجر",
                       pricing.modeLabel,
                       trade.platform || "Nintendo Switch",
-                      (trade.payoutMethod ?? trade.preferred_trade) === "cash"
-                        ? "نقداً"
-                        : "رصيد متجر",
                     ].join(" · "),
-                    meta: `#${String(trade.id).slice(0, 8)} · ${formatRelative(trade.created_at)}`,
+                    meta: `#${String(trade.id).slice(-8)} · ${formatRelative(trade.created_at)}`,
                     trailing:
                       pricing.approvedIqd !== null ? (
                         <Money value={pricing.approvedIqd} />
@@ -287,20 +312,9 @@ export default function DiscTradesAdminView() {
                         size="sm"
                         variant="secondary"
                         disabled={updateTrade.isPending}
-                        onClick={() =>
-                          unpriced
-                            ? setEditingId(trade.id)
-                            : save(trade, {
-                                status: action.next,
-                                approved_iqd:
-                                  startingPrice(trade) !== "" && startingPrice(trade) !== null
-                                    ? Number(startingPrice(trade))
-                                    : null,
-                                admin_notes: trade.admin_notes || "",
-                              })
-                        }
+                        onClick={() => setEditingId(trade.id)}
                       >
-                        {action.label}
+                        {action.next === "completed" ? "مراجعة التسوية" : action.label}
                       </Button>
                     ) : undefined,
                   };
@@ -310,7 +324,7 @@ export default function DiscTradesAdminView() {
                     compact
                     icon={ArrowLeftRight}
                     title={
-                      searchTerm || filterStatus !== "all"
+                      searchTerm || filterStatus !== "all" || payoutFilter
                         ? "لا مقايضات تطابق بحثك."
                         : "لا طلبات مقايضة بعد."
                     }
@@ -361,7 +375,7 @@ function TradeSheet({
       onOpenChange={(open) => (open ? null : onCancel())}
       title={trade?.game_name || "طلب مقايضة"}
       description={
-        trade ? `#${String(trade.id).slice(0, 8)} · ${formatRelative(trade.created_at)}` : undefined
+        trade ? `#${String(trade.id).slice(-8)} · ${formatRelative(trade.created_at)}` : undefined
       }
       size="lg"
       dismissible={!isSaving}
@@ -384,7 +398,18 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
   const pricing = readTradePricing(trade);
   const primaryAction = tradePrimaryAction(normStatus);
   const [adminValuation, setAdminValuation] = useState(startingPrice(trade));
-  const [adminNotes, setAdminNotes] = useState(trade.admin_notes || "");
+  const [adminNotes, setAdminNotes] = useState(trade.publicReply || "");
+  const editable = normStatus === "awaiting_pricing" || normStatus === "priced";
+  const offline = trade.payoutMethod === "offline_game";
+  const payoutCash = (trade.payoutMethod ?? trade.preferred_trade) === "cash";
+  const primaryLabel =
+    primaryAction?.next === "completed"
+      ? offline
+        ? "تأكيد تسليم اللعبة"
+        : payoutCash
+          ? "تأكيد التسوية النقدية"
+          : "إيداع الرصيد"
+      : primaryAction?.label;
   const isCustom = !trade.game_id || trade.game_id === "custom";
   const { confirm, dialog } = useConfirm();
 
@@ -401,8 +426,11 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
     onSave({
       status: nextStatus,
       approved_iqd:
-        adminValuation !== "" && adminValuation !== null ? Number(adminValuation) : null,
-      admin_notes: adminNotes,
+        editable && adminValuation !== "" && adminValuation !== null
+          ? Number(adminValuation)
+          : undefined,
+      public_reply: adminNotes,
+      delivery_confirmed: offline && nextStatus === "completed",
     });
   };
 
@@ -412,8 +440,21 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
     The status is a consequence of the action, so it cannot be set to
     something the work has not reached.
   */
-  const runPrimaryAction = () => {
-    if (!primaryAction) return;
+  const runPrimaryAction = async () => {
+    if (!primaryAction || !primaryLabel) return;
+    if (
+      primaryAction.next === "completed" &&
+      !(await confirm({
+        title: primaryLabel,
+        description: offline
+          ? `هل سلّمت العميل لعبة ${trade.exchangeGame?.title}؟ تُغلق المقايضة دون إضافة رصيد.`
+          : payoutCash
+            ? `تسوية نقدية بمبلغ ${pricing.approvedLabel} دون إيداع رصيد.`
+            : `سيُضاف مبلغ ${pricing.approvedLabel} إلى محفظة العميل وتُغلق المقايضة.`,
+        confirmLabel: primaryLabel,
+      }))
+    )
+      return;
     handleSave(primaryAction.next);
   };
 
@@ -449,7 +490,6 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
 
   const open =
     normStatus !== "completed" && normStatus !== "rejected" && normStatus !== "cancelled";
-  const payoutCash = (trade.payoutMethod ?? trade.preferred_trade) === "cash";
 
   return (
     <div className="space-y-6">
@@ -464,8 +504,7 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
         {isCustom ? <StatusBadge tone="neutral">إضافة يدوية</StatusBadge> : null}
         {trade.payout_credited === 1 ? (
           <StatusBadge tone="success">
-            <Wallet className="h-3 w-3" aria-hidden />
-            تم إيداع الرصيد بالمحفظة
+            {offline ? "تم تسليم اللعبة" : payoutCash ? "تسوية نقدية" : "تم إيداع الرصيد بالمحفظة"}
           </StatusBadge>
         ) : null}
       </div>
@@ -475,6 +514,34 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
         business actually committed to. A manual request with no estimate says
         so explicitly rather than showing a bare "غير مسعر".
       */}
+      <div className="flex gap-3 items-center rounded-xl border border-border p-3">
+        {offline ? (
+          <Gamepad2 className="size-5 shrink-0" />
+        ) : (
+          <Wallet className="size-5 shrink-0" />
+        )}
+        <div className="min-w-0">
+          <h3 className="font-bold">
+            {offline ? "لعبة أوفلاين" : payoutCash ? "تسوية نقدية" : "رصيد المحفظة"}
+          </h3>
+          {trade.exchangeGame && (
+            <a
+              href={`/product/${encodeURIComponent(trade.exchangeGame.id)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-semibold underline [overflow-wrap:anywhere]"
+            >
+              <bdi>{trade.exchangeGame.title}</bdi>
+            </a>
+          )}
+          {offline && open && (
+            <p className="text-xs leading-relaxed text-muted-foreground mt-1">
+              تأكد من توفر اللعبة قبل إرسال العرض. بعد فحص القرص سلّم اللعبة ثم أكّد التسليم هنا. لا
+              يضاف رصيد.
+            </p>
+          )}
+        </div>
+      </div>
       <KeyValue
         columns={2}
         items={[
@@ -499,21 +566,6 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
                 },
               ]
             : []),
-          /*
-            `preferred_trade` is store credit on every row: the form hardcodes
-            it. The customer's real answer is the `payout_method` they picked in
-            the condition step — the one the quote was calculated from.
-          */
-          {
-            label: "نوع التعويض",
-            value: payoutCash ? "نقداً" : "رصيد متجر",
-            hint:
-              !payoutCash && Number(trade.store_offer_bonus_iqd) > 0 ? (
-                <>
-                  +<Money value={trade.store_offer_bonus_iqd} /> بونص
-                </>
-              ) : undefined,
-          },
           { label: "المنصة", value: trade.platform || "Nintendo Switch" },
           { label: "أُرسل", value: formatDate(trade.created_at, { long: true }) },
           ...(trade.user_id
@@ -592,34 +644,52 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
         </div>
       ) : null}
 
-      <FormSection
-        title="التسعير والرد"
-        description={
-          primaryAction ? `الخطوة التالية: ${primaryAction.label}` : "لا خطوة على الإدارة الآن."
-        }
-      >
-        <Field
-          label={pricing.mode === "manual" ? "أدخل السعر يدوياً" : "راجع أو عدّل السعر المعتمد"}
-          hint={
-            pricing.needsManualPricing
-              ? "هذا الطلب بانتظار التسعير اليدوي قبل إرساله للعميل."
-              : undefined
+      {trade.admin_notes && (
+        <p className="rounded-lg p-3 bg-muted text-sm [overflow-wrap:anywhere]">
+          <strong>ملاحظات داخلية سابقة</strong>
+          <br />
+          {trade.admin_notes}
+        </p>
+      )}
+      {open ? (
+        <FormSection
+          title={editable ? "التسعير والرد" : "متابعة المقايضة"}
+          description={
+            primaryAction ? `الخطوة التالية · ${primaryLabel}` : "ننتظر موافقة العميل على العرض."
           }
         >
-          <LtrInput
-            type="number"
-            dir="ltr"
-            inputMode="numeric"
-            end="د.ع"
-            placeholder={pricing.mode === "manual" ? "لا يوجد سعر تلقائي" : undefined}
-            value={adminValuation}
-            onChange={(e) => setAdminValuation(e.target.value)}
-          />
-        </Field>
-        <Field label="ملاحظات للعميل" hint="توضيح عن التقييم أو الاستلام أو حالة القرص.">
-          <TextArea rows={3} value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} />
-        </Field>
-      </FormSection>
+          {editable && (
+            <Field
+              label={pricing.mode === "manual" ? "أدخل السعر يدوياً" : "راجع أو عدّل السعر المعتمد"}
+              hint={
+                pricing.needsManualPricing
+                  ? "هذا الطلب بانتظار التسعير اليدوي قبل إرساله للعميل."
+                  : undefined
+              }
+            >
+              <LtrInput
+                type="number"
+                dir="ltr"
+                inputMode="numeric"
+                end="د.ع"
+                placeholder={pricing.mode === "manual" ? "لا يوجد سعر تلقائي" : undefined}
+                value={adminValuation}
+                onChange={(e) => setAdminValuation(e.target.value)}
+              />
+            </Field>
+          )}
+          <Field label="ملاحظات للعميل" hint="توضيح عن التقييم أو الاستلام أو حالة القرص.">
+            <TextArea
+              rows={3}
+              maxLength={1000}
+              value={adminNotes}
+              onChange={(e) => setAdminNotes(e.target.value)}
+            />
+          </Field>
+        </FormSection>
+      ) : adminNotes ? (
+        <p className="text-sm [overflow-wrap:anywhere]">{adminNotes}</p>
+      ) : null}
 
       <div className="space-y-2">
         {/*
@@ -631,15 +701,17 @@ function TradeCard({ trade, isSaving, onCancel, onSave }: any) {
             variant="primary"
             block
             loading={isSaving}
-            disabled={isSaving || (pricing.needsManualPricing && adminValuation === "")}
+            disabled={isSaving || (editable && Number(adminValuation) <= 0)}
             onClick={runPrimaryAction}
           >
-            {primaryAction.label}
+            {primaryLabel}
           </Button>
         ) : null}
-        <Button variant="secondary" block disabled={isSaving} onClick={() => handleSave()}>
-          حفظ فقط
-        </Button>
+        {open && (
+          <Button variant="secondary" block disabled={isSaving} onClick={() => handleSave()}>
+            حفظ فقط
+          </Button>
+        )}
         {open ? (
           <div className="flex flex-wrap gap-2 pt-2">
             <Button

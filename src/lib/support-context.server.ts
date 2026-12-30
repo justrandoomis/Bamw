@@ -17,7 +17,8 @@ import { isVisibleToPublic } from "./purchasable";
 import { availableMethods } from "../components/wallet/methods";
 import { readDeliveryBase, readDeliveryExceptions } from "./delivery-fee";
 import { resolvePolicy } from "./sitePolicy";
-import type { PolicyData } from "./content";
+import { mergeContent, type PolicyData } from "./content";
+import { tradePausedFor } from "./disc-exchange";
 
 import { toSafeProduct, toSafeOrder, toSafeBundle } from "./support/facts";
 import { applyDealToProduct, readDealsConfig } from "./deals";
@@ -241,6 +242,7 @@ export async function buildSupportContext(input: {
     bundles: (store.bundles ?? []).filter((b) => b && b.isActive !== false).map(toSafeBundle),
     now: now.toISOString(),
     articles,
+    discTradePaused: tradePausedFor(mergeContent(store.content).discTrade),
     policies: supportPolicies(settings, store.content?.policy),
     topUpMethods: availableMethods(settings).map((method) => method.key),
     delivery: supportDelivery(settings),

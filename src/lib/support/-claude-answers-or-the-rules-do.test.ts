@@ -212,6 +212,15 @@ describe("the request", () => {
     expect(one).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
   });
 
+  it("reflects the saved trade setting while retaining the pause for older contexts", () => {
+    const paused = "new trade-in requests are paused";
+    expect(stableSupportPrompt(ctx())).toContain(paused);
+    expect(stableSupportPrompt(ctx({ discTradePaused: true }))).toContain(paused);
+    const open = stableSupportPrompt(ctx({ discTradePaused: false }));
+    expect(open).not.toContain(paused);
+    expect(open).toContain("wallet credit or an offline game at /disc_trade");
+  });
+
   it("names the reply language per message, outside the cached part", () => {
     expect(customerTurn("how much is mario kart", ctx(), [])).toContain("en (English)");
     expect(customerTurn("بەخێربێیت، نرخی چەندە", ctx(), [])).toContain("ckb");

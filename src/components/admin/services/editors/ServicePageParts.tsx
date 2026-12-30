@@ -39,9 +39,10 @@ type ContentKey = "addGame" | "discTrade";
 export function usePageContent<T extends object>(key: ContentKey, defaults: T) {
   const queryClient = useQueryClient();
   const { data, isLoading, isError, refetch, isRefetching } = useQuery({
-    queryKey: ["admin_content"],
+    queryKey: ["admin_content", "editor"],
+    refetchOnWindowFocus: false,
     queryFn: async () => {
-      const res = await fetch("/api/content");
+      const res = await fetch("/api/content?edit=1");
       if (!res.ok) throw new Error("Failed to load content");
       return res.json();
     },

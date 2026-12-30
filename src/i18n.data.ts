@@ -14,6 +14,24 @@ import { LEGACY_TR } from "./i18n.tr";
  */
 export const translations: Record<string, LegacyEntry> = {
   ...searchTranslations,
+  "الدعم والتواصل": { en: "Contact support", ku: "پشتگیری و پەیوەندی", tr: "İletişim ve destek" },
+  "جارٍ التحميل…": { en: "Loading…", ku: "بار دەکرێت…", tr: "Yükleniyor…" },
+  "جارٍ التحميل...": { en: "Loading…", ku: "بار دەکرێت…", tr: "Yükleniyor…" },
+  "تعذّر تحميل الألعاب، أعد المحاولة": { en: "Could not load games. Try again.", ku: "یارییەکان بار نەکران. دووبارە هەوڵ بدە.", tr: "Oyunlar yüklenemedi. Tekrar deneyin." },
+  "اختياري": { en: "Optional", ku: "ئارەزوومەندانە", tr: "İsteğe bağlı" },
+  "تعذّر البحث، أعد المحاولة.": { en: "Search failed. Try again.", ku: "گەڕان سەرکەوتوو نەبوو. دووبارە هەوڵ بدە.", tr: "Arama başarısız oldu. Tekrar deneyin." },
+  "تبديل الأقراص": { en: "Disc trade-ins", ku: "گۆڕینەوەی دیسک", tr: "Disk takası" },
+  "راجع عرض الإدارة قبل تسليم قرصك. بعد الفحص تحصل على رصيد في محفظتك أو على اللعبة الأوفلاين المتفق عليها.": {
+    en: "Review the offer before handing in your disc. After inspection, you receive wallet credit or the agreed offline game.",
+    ku: "پێش ڕادەستکردنی دیسکەکەت پێشنیارەکە بخوێنەرەوە. دوای پشکنین باڵانسی جزدان یان یاری ئۆفلاینی ڕێککەوتوو وەردەگریت.",
+    tr: "Diski teslim etmeden önce teklifi inceleyin. Kontrolün ardından cüzdan bakiyesi veya kararlaştırılan çevrimdışı oyunu alırsınız."
+  },
+  "متابعة طلباتي": { en: "Track my requests", ku: "بەدواداچوونی داواکارییەکانم", tr: "Taleplerimi takip et" },
+  "المقايضة غير متاحة لهذه اللعبة حالياً": { en: "Trade-in is currently unavailable for this game.", ku: "گۆڕینەوەی ئەم یارییە لە ئێستادا بەردەست نییە.", tr: "Bu oyun için şu anda takas yapılamıyor." },
+  "مطلوب": { en: "Required", ku: "پێویستە", tr: "Zorunlu" },
+  "نقداً": { en: "Cash", ku: "نەقدی", tr: "Nakit" },
+  "تتبّع مراحل الطلب": { en: "Track request progress", ku: "قۆناغەکانی داواکاری", tr: "Talebi takip et" },
+  "تأكيد إلغاء طلب المقايضة؟": { en: "Cancel this trade-in request?", ku: "ئەم داواکارییەی گۆڕینەوە هەڵدەوەشێنیتەوە؟", tr: "Takas talebini iptal etmek istiyor musunuz?" },
   /* Wallet, support transfers, delivery addresses and gift cards. */
   "اليابان": { en: "Japan", ku: "ژاپۆن" },
   "اختر فئة البطاقة": {

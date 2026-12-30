@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   createProductsRequestGate,
   loadAdminProducts,
@@ -621,12 +622,23 @@ export default function AdminDashboard() {
     void saveToDb("problemSolutions", problemSolutions);
   }, [problemSolutions, isLoaded, saveToDb]);
 
+  // The legacy document queue has no writer today. The live queue is in D1.
+  const { data: pendingGames = 0 } = useQuery({
+    queryKey: ["admin_game_requests_pending"],
+    queryFn: async ({ signal }) => {
+      const response = await fetch("/api/game-requests?pending=1", { signal });
+      if (!response.ok) throw new Error("تعذّر تحميل عدد طلبات الألعاب");
+      const data = await response.json();
+      return Number(data.count) || 0;
+    },
+    refetchInterval: 60_000,
+  });
   const renderHome = () => (
     <AdminHome
       changeTab={openSection}
       orders={effectiveOrders}
       threads={effectiveMessages}
-      gameRequests={gameRequests as unknown as Record<string, unknown>[]}
+      requestsWaiting={pendingGames}
       products={products}
       categories={categories}
       catalogue={{
@@ -716,7 +728,16 @@ export default function AdminDashboard() {
         return <ReviewsManager />;
 
       case "game_requests":
-        return <GameRequestsView gameRequests={gameRequests} setGameRequests={setGameRequests} />;
+      case "services_requests":
+        return <>
+          <ServicesManager activeSubMenu="services_requests" />
+          {gameRequests.length > 0 && (
+            <details className="mt-6">
+              <summary className="cursor-pointer py-3 font-bold">أرشيف الطلبات القديمة ({gameRequests.length})</summary>
+              <GameRequestsView gameRequests={gameRequests} setGameRequests={setGameRequests} />
+            </details>
+          )}
+        </>;
 
       case "trade_prices":
         return <TradePriceManager />;
@@ -810,7 +831,7 @@ export default function AdminDashboard() {
   const badges = {
     orders: effectiveOrders.filter(orderNeedsAction).length,
     chats: effectiveMessages.filter(threadWaitsForAdmin).length,
-    gameRequests: gameRequests.filter((request) => request?.status === "pending").length,
+    gameRequests: pendingGames,
     learnedAnswers: learnedPending,
   };
   const navCategories = (Array.isArray(categories) ? categories : [])

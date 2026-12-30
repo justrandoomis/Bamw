@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Braces, ExternalLink, PencilLine } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { ContentDoc } from "@/lib/content";
+import { serviceContentError } from "@/lib/service-editor";
+import type { ContentDoc, PolicyData } from "@/lib/content";
 import { mergeFaq, shippedFaqCategories, shippedFaqItems } from "@/lib/siteFaq";
 import { applyGuideOverrides, shippedGuides } from "@/lib/siteGuides";
 import { mergePolicySections, shippedPolicySections } from "@/lib/sitePolicy";
@@ -39,7 +40,7 @@ const SCREENS: Record<ContentType, { title: string; subtitle: string; page: stri
     page: "/policy",
   },
   services_support: {
-    title: "إعدادات الدعم",
+    title: "الدعم وحلول المشاكل",
     subtitle: "حلول المشاكل، قنوات التواصل وأوقات العمل.",
     page: "/support",
   },
@@ -57,7 +58,7 @@ const isContentType = (type: string): type is ContentType => type in SCREENS;
  *
  * One document behind all four (`/api/content`). The screen holds an edited
  * copy; the SaveBar appears as soon as it differs from what was loaded and
- * sends the whole copy back, as before. «تعديل كنص JSON» in the ⋯ menu edits
+ * sends only changes for the current page. «تعديل كنص JSON» in the ⋯ menu edits
  * this screen's part of the document as text, for bulk changes.
  */
 export default function ContentSettingsWrapper({ type }: { type: string }) {
@@ -75,9 +76,11 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["admin_content"],
+    queryKey: ["admin_content", "editor"],
+    refetchOnWindowFocus: false,
     queryFn: async () => {
-      const res = await fetch("/api/content");
+      const res = await fetch("/api/content?edit=1");
+      if (!res.ok) throw new Error("load_failed");
       return res.json() as Promise<ContentDoc>;
     },
   });
@@ -95,40 +98,63 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
     Seeding with the merged list also makes the first save meaningful: it
     writes the whole list back as the overlay, and merging it again is a no-op.
   */
-  useEffect(() => {
-    if (!originalContent) return;
-    const clone = JSON.parse(JSON.stringify(originalContent)) as ContentDoc;
+  function loadEditor(clone: ContentDoc) {
     const seeded: Partial<ContentDoc> = {
       ...clone,
-      guides: applyGuideOverrides(shippedGuides(), clone.guides),
+      guides: applyGuideOverrides(shippedGuides(), clone.guides, true).map((g) => ({
+        ...g,
+        steps: [...(g.steps ?? [])].sort((a, b) => a.sort_order - b.sort_order),
+      })),
       policy: {
         ...clone.policy,
         sections: mergePolicySections(shippedPolicySections(), clone.policy?.sections),
       },
-      faqCategories: mergeFaq(shippedFaqCategories(), clone.faqCategories),
-      faq: mergeFaq(shippedFaqItems(), clone.faq),
+      faqCategories: mergeFaq(shippedFaqCategories(), clone.faqCategories, true),
+      faq: mergeFaq(shippedFaqItems(), clone.faq, true),
     };
     setContentState(seeded);
     setBaseline(JSON.stringify(seeded));
-  }, [originalContent]);
+  }
+
+  const loaded = useRef<ContentDoc | null>(null);
+  const current = useMemo(() => (contentState ? JSON.stringify(contentState) : ""), [contentState]);
+  const visualDirty = Boolean(contentState) && current !== baseline;
+  const dirty = jsonMode ? jsonText !== jsonBaseline : visualDirty;
+
+  useEffect(() => {
+    if (!originalContent || jsonMode || visualDirty || loaded.current === originalContent) return;
+    loaded.current = originalContent;
+    loadEditor(originalContent);
+  }, [originalContent, jsonMode, visualDirty]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
 
   const saveMutation = useMutation({
-    mutationFn: async (parsed: any) => {
+    mutationFn: async (parsed: Partial<ContentDoc>) => {
       const res = await fetch("/api/content", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed),
       });
-      if (!res.ok) throw new Error("Failed to save content");
-      return res.json();
+      const body = await res.json();
+      if (!res.ok || !body.success) throw new Error(body.error || "تعذّر الحفظ. حاول مرة أخرى.");
+      return body.data as ContentDoc;
     },
-    onSuccess: () => {
+    onSuccess: (saved) => {
+      loaded.current =
+        queryClient.setQueryData<ContentDoc>(["admin_content", "editor"], saved) ?? null;
+      loadEditor(saved);
       setError("");
       setJsonMode(false);
       queryClient.invalidateQueries({ queryKey: ["admin_content"] });
       toast.success("تم الحفظ");
     },
-    onError: () => setError("تعذّر الحفظ. حاول مرة أخرى."),
+    onError: (error) => setError(error.message),
   });
 
   const sectionJson = (state: Partial<ContentDoc>) => {
@@ -146,19 +172,37 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
     }
   };
 
-  const current = useMemo(() => (contentState ? JSON.stringify(contentState) : ""), [contentState]);
-  const visualDirty = Boolean(contentState) && current !== baseline;
-  const dirty = jsonMode ? jsonText !== jsonBaseline : visualDirty;
-
   const handleSave = () => {
     try {
       setError("");
-      if (jsonMode) {
-        const parsed = JSON.parse(jsonText);
-        saveMutation.mutate(parsed);
-      } else {
-        saveMutation.mutate(contentState);
+      if (!contentState || saveMutation.isPending) return;
+      const draft = jsonMode ? JSON.parse(jsonText) : sectionJson(contentState);
+      const before = JSON.parse(baseline);
+      const allowed = Object.keys(sectionJson(contentState));
+      if (
+        !draft ||
+        typeof draft !== "object" ||
+        Array.isArray(draft) ||
+        Object.keys(draft).some((key) => !allowed.includes(key))
+      ) {
+        setError("عدّل حقول هذه الصفحة فقط.");
+        return;
       }
+      const patch = Object.fromEntries(
+        Object.entries(draft).filter(
+          ([key, value]) => JSON.stringify(value) !== JSON.stringify(before[key]),
+        ),
+      );
+      const message = serviceContentError(patch);
+      if (message) {
+        setError(message);
+        return;
+      }
+      if (!Object.keys(patch).length) {
+        setJsonMode(false);
+        return;
+      }
+      saveMutation.mutate(patch);
     } catch (e: any) {
       setError(`صيغة JSON غير صحيحة: ${e.message}`);
     }
@@ -200,6 +244,17 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
       icon: ExternalLink,
       onSelect: () => window.open(screen.page, "_blank", "noopener"),
     },
+    ...(type === "services_support"
+      ? [
+          {
+            label: "فتح صفحة حلول المشاكل",
+            icon: ExternalLink,
+            onSelect: () => {
+              window.open("/problem", "_blank", "noopener");
+            },
+          },
+        ]
+      : []),
     jsonMode
       ? {
           label: "العودة للمحرر",
@@ -215,8 +270,10 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
         },
   ];
 
-  const set = (patch: Partial<ContentDoc>) =>
+  const set = (patch: Partial<ContentDoc>) => {
+    setError("");
     setContentState((prev) => (prev ? { ...prev, ...patch } : prev));
+  };
 
   return (
     <AdminPage title={screen.title} subtitle={screen.subtitle} secondaryActions={secondaryActions}>
@@ -257,11 +314,11 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
           />
         </Panel>
       ) : (
-        <>
+        <div inert={saveMutation.isPending}>
           {type === "services_policy" && (
             <PolicyPair
-              policy={contentState.policy as any}
-              tradePolicy={contentState.tradePolicy as any}
+              policy={contentState.policy!}
+              tradePolicy={contentState.tradePolicy!}
               onChangePolicy={(p) => set({ policy: p })}
               onChangeTradePolicy={(p) => set({ tradePolicy: p })}
             />
@@ -269,8 +326,8 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
 
           {type === "services_faq" && (
             <FaqEditor
-              categories={(contentState.faqCategories ?? []) as any}
-              faq={(contentState.faq ?? []) as any}
+              categories={contentState.faqCategories ?? []}
+              faq={contentState.faq ?? []}
               onChangeCategories={(cats) => set({ faqCategories: cats })}
               onChangeFaq={(faqs) => set({ faq: faqs })}
             />
@@ -278,20 +335,20 @@ export default function ContentSettingsWrapper({ type }: { type: string }) {
 
           {type === "services_guides" && (
             <GuidesEditor
-              guides={(contentState.guides ?? []) as any}
+              guides={contentState.guides ?? []}
               onChange={(guides) => set({ guides })}
             />
           )}
 
           {type === "services_support" && (
             <SupportEditor
-              support={(contentState.support ?? {}) as any}
+              support={contentState.support!}
               onChange={(support) => set({ support })}
-              kbArticles={(contentState.problems ?? []) as any}
+              kbArticles={contentState.problems ?? []}
               onChangeKbArticles={(problems) => set({ problems })}
             />
           )}
-        </>
+        </div>
       )}
 
       <SaveBar
@@ -314,10 +371,10 @@ function PolicyPair({
   onChangePolicy,
   onChangeTradePolicy,
 }: {
-  policy: any;
-  tradePolicy: any;
-  onChangePolicy: (p: any) => void;
-  onChangeTradePolicy: (p: any) => void;
+  policy: PolicyData;
+  tradePolicy: PolicyData;
+  onChangePolicy: (p: PolicyData) => void;
+  onChangeTradePolicy: (p: PolicyData) => void;
 }) {
   const [which, setWhich] = useState<PolicyKey>("purchase");
   return (

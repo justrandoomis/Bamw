@@ -41,6 +41,7 @@ export interface FaqItem {
 }
 
 export interface PolicySection {
+  published?: boolean;
   id: string;
   /** Stable URL fragment, so an order card can link straight to a clause. */
   anchor?: string;
@@ -126,6 +127,8 @@ export interface SupportData {
   phone: string;
   whatsapp: string;
   telegram: string;
+  instagram?: string;
+  telegram_group?: string;
   chat_link: string;
   status_message_ar: string;
   status_message_en?: string;
@@ -404,6 +407,8 @@ export interface AddGameData {
 }
 
 export interface DiscTradeData {
+  /** Older documents have enabled=true even while the service is paused. */
+  accepting_requests?: boolean;
   enabled: boolean;
 
   hero_badge_ar: string;
@@ -470,6 +475,8 @@ export interface DiscTradeData {
 /** Admin-authored troubleshooting entry shown on /problem. */
 export interface ProblemEntry {
   id: string;
+  priority?: number;
+  featured?: boolean;
   emoji?: string;
   title: string;
   description: string;
@@ -485,7 +492,7 @@ export interface ProblemEntry {
     at every step of a fix, and one picture for the whole problem cannot show
     both the button to press and the dialog it opens.
   */
-  steps?: { title: string; description: string; images?: ContentImage[] }[];
+  steps?: { title: string; description: string; note?: string; images?: ContentImage[] }[];
   /** What the customer must not do — the part that loses an account. */
   avoid?: string[];
   /** When to stop and ask a person instead. */
@@ -584,9 +591,11 @@ export const DEFAULT_CONTENT: ContentDoc = {
     hero_subtitle_ar: "نحن هنا لمساعدتك",
     support_intro_ar: "فريق بنانا ستور معك في كل خطوة",
     email: "",
-    phone: "",
+    phone: "07838455220",
     whatsapp: "",
-    telegram: "",
+    telegram: "https://t.me/banan_to",
+    instagram: "@banan.to",
+    telegram_group: "https://t.me/bananto_community",
     chat_link: "/chat",
     status_message_ar: "فريق الدعم متاح الآن",
     working_hours_ar: "١٠ صباحاً - ١٠ مساءً",
@@ -598,19 +607,18 @@ export const DEFAULT_CONTENT: ContentDoc = {
     note_ar: "نراجع الطلبات يومياً ونرد خلال ٢٤ إلى ٧٢ ساعة.",
     enabled: true,
     hero_badge_ar: "طلب خاص",
-    hero_title_ar: "ما لقيت لعبتك؟ خلّها علينا 🎮",
-    hero_subtitle_ar:
-      "ابحث عن اللعبة أولاً. إذا كانت موجودة نوصلك إليها مباشرة، وإذا لم تكن متوفرة أرسل طلب توفيرها وسنتابعها لك.",
-    search_title_ar: "ابحث عن اللعبة",
-    search_placeholder_ar: "اكتب اسم اللعبة… مثال: Mario Party Jamboree",
-    available_title_ar: "ممتاز! اللعبة متوفرة عندنا حالياً.",
-    available_description_ar: "تقدر تشتريها الآن مباشرة من صفحة المنتج.",
-    catalog_match_title_ar: "نعرف هذه اللعبة، لكنها غير متوفرة للبيع حالياً",
-    catalog_match_description_ar: "اطلب توفيرها وسنتابع لك الموضوع خطوة بخطوة.",
-    not_found_title_ar: "ما لقيناها؟ مو مشكلة.",
-    not_found_description_ar: "أرسل لنا اسم اللعبة أو رابطها وسنبحث عنها يدوياً.",
-    manual_request_cta_ar: "إضافة اللعبة يدوياً",
-    how_it_works_title_ar: "كيف تعمل الخدمة؟",
+    hero_title_ar: "طلب إضافة لعبة",
+    hero_subtitle_ar: "ابحث عن اللعبة بالاسم. إذا لم تجدها، اطلب توفيرها وتابع الرد هنا.",
+    search_title_ar: "اسم اللعبة",
+    search_placeholder_ar: "مثلاً Mario Kart أو زيلدا",
+    available_title_ar: "متوفرة في المتجر",
+    available_description_ar: "افتح صفحة اللعبة للاطلاع على النسخ والأسعار.",
+    catalog_match_title_ar: "أسماء مقترحة من دليل الألعاب",
+    catalog_match_description_ar: "اختر العنوان الكامل لطلبه.",
+    not_found_title_ar: "لم نجد اللعبة في المتجر",
+    not_found_description_ar: "يمكنك طلبها بهذا الاسم.",
+    manual_request_cta_ar: "اطلبها",
+    how_it_works_title_ar: "كيف أطلب لعبة؟",
     how_it_works: [
       {
         id: "step1",
@@ -627,7 +635,7 @@ export const DEFAULT_CONTENT: ContentDoc = {
       {
         id: "step3",
         title_ar: "تابع الطلب",
-        description_ar: "نحدث حالة الطلب حتى تصبح اللعبة متوفرة.",
+        description_ar: "نرسل لك الرد، ومعه رابط اللعبة إذا أضفناها.",
         sort_order: 3,
       },
     ],
@@ -666,15 +674,15 @@ export const DEFAULT_CONTENT: ContentDoc = {
       opt("telegram", "Telegram", 2),
       opt("phone", "الهاتف", 3),
     ],
-    form_title_ar: "المواصفات المطلوبة",
-    form_helper_ar: "كل التفاصيل اختيارية، لكنها تساعدنا نوصلك النسخة الصحيحة.",
+    form_title_ar: "تفاصيل الطلب",
+    form_helper_ar: "حدّد الجهاز والنسخة إذا كانت لديك تفضيلات. كل الحقول اختيارية.",
     review_title_ar: "مراجعة الطلب",
-    submit_button_ar: "إرسال طلب التوفير",
-    success_title_ar: "وصلنا طلبك 🎮",
-    success_description_ar: "بدأنا متابعة اللعبة، وستظهر أي تحديثات هنا وفي حسابك.",
-    history_title_ar: "طلباتي السابقة",
-    history_empty_title_ar: "أول طلب ينتظرك",
-    history_empty_description_ar: "إذا لم تجد لعبة في المتجر، اطلبها وسنحتفظ بكل التحديثات هنا.",
+    submit_button_ar: "إرسال الطلب",
+    success_title_ar: "تم استلام طلبك بنجاح!",
+    success_description_ar: "تابع حالة طلبك هنا. عند إضافة اللعبة سنرسل لك رابطها.",
+    history_title_ar: "طلباتي",
+    history_empty_title_ar: "لا توجد طلبات بعد",
+    history_empty_description_ar: "ستظهر هنا طلباتك وردود الإدارة.",
     status_content: [
       {
         status: "submitted",
@@ -715,7 +723,7 @@ export const DEFAULT_CONTENT: ContentDoc = {
     ],
     login_gate_title_ar: "سجّل دخولك لإرسال الطلب",
     login_gate_description_ar: "سجّل دخولك حتى نحفظ طلبك ونبلغك عندما تتوفر اللعبة.",
-    footer_note_ar: "لن يتم احتساب أي مبلغ الآن. سنبلغك عند توفر اللعبة أو وجود تحديث على الطلب.",
+    footer_note_ar: "طلب توفير اللعبة مجاني ولا يلزمك بالشراء.",
     section_order: ["hero", "search", "how_it_works", "history"],
     section_visibility: { hero: true, search: true, how_it_works: true, history: true },
     seo_title_ar: "طلب إضافة لعبة — بنانتو",
@@ -723,9 +731,10 @@ export const DEFAULT_CONTENT: ContentDoc = {
   },
   discTrade: {
     enabled: true,
+    accepting_requests: false,
     hero_badge_ar: "Trade-in",
-    hero_title_ar: "لعبتك القديمة لسه إلها قيمة 🎮",
-    hero_subtitle_ar: "ابحث عن لعبتك، قيّم حالتها وشاهد قيمة الاستبدال المتوقعة مباشرة.",
+    hero_title_ar: "تبديل الأقراص",
+    hero_subtitle_ar: "اختر رصيد المحفظة أو لعبة أوفلاين. قيّم قرصك وراجع العرض قبل تسليمه.",
     trust_items: [
       { id: "t1", label_ar: "تقييم واضح", sort_order: 1 },
       { id: "t2", label_ar: "حساب فوري للألعاب المسعّرة", sort_order: 2 },
@@ -757,7 +766,7 @@ export const DEFAULT_CONTENT: ContentDoc = {
     store_credit_description_ar: "يضاف المبلغ المعتمد إلى رصيد حسابك بعد إكمال الفحص.",
     payout_options: [
       opt("store_credit", "رصيد المتجر", 1, "يضاف المبلغ المعتمد إلى رصيد حسابك بعد الفحص."),
-      opt("cash", "نقداً", 2, "تستلم القيمة النقدية المعتمدة وفق طريقة التسليم المتاحة."),
+      opt("offline_game", "لعبة أوفلاين", 2, "اختر لعبة من المتجر لتأكيد توفرها قبل تسليم قرصك."),
     ],
     valuation_notice_ar:
       "هذا تقييم مبدئي يعتمد على المعلومات التي أدخلتها. يتم اعتماد القيمة النهائية بعد فحص اللعبة فعلياً.",
@@ -816,7 +825,7 @@ export const DEFAULT_CONTENT: ContentDoc = {
     section_order: ["hero", "steps", "wizard", "history"],
     section_visibility: { hero: true, steps: true, wizard: true, history: true },
     seo_title_ar: "استبدال الأقراص — بنانتو",
-    seo_description_ar: "قيّم لعبتك المستعملة واحصل على قيمة استبدال نقداً أو رصيد متجر.",
+    seo_description_ar: "استبدل قرصك برصيد في المحفظة أو لعبة أوفلاين.",
   },
   guides: [],
 };
@@ -851,6 +860,27 @@ export function mergeContent(partial: unknown): ContentDoc {
       : DEFAULT_CONTENT.discTrade,
     guides: Array.isArray(source.guides) ? source.guides : DEFAULT_CONTENT.guides,
   };
+}
+
+/** Keep suppression by id so hidden defaults cannot reappear in the public merge. */
+export function publicContent(raw: unknown): ContentDoc {
+  const doc = mergeContent(raw);
+  const visible = <T extends { id: string; published?: boolean }>(items: T[]) =>
+    (Array.isArray(items) ? items : [])
+      .filter(Boolean)
+      .map((item) => (item.published === false ? ({ id: item.id, published: false } as T) : item));
+  return stripAdminNotes({
+    ...doc,
+    faq: visible(doc.faq),
+    faqCategories: visible(doc.faqCategories),
+    guides: visible(doc.guides),
+    problems: visible(doc.problems ?? []),
+    policy: { ...doc.policy, sections: visible(doc.policy.sections ?? []) },
+    tradePolicy: {
+      ...doc.tradePolicy,
+      sections: visible(doc.tradePolicy.sections).filter((item) => item.published !== false),
+    },
+  });
 }
 
 /** Picks the localized variant of a field with an Arabic fallback. */

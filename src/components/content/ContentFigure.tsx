@@ -19,10 +19,11 @@ export function ContentFigure({
   priority = false,
 }: {
   image: ContentImage;
-  onOpen?: (image: ContentImage) => void;
+  onOpen?: (image: ContentImage, trigger: HTMLButtonElement) => void;
   priority?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
   /*
@@ -30,8 +31,16 @@ export function ContentFigure({
     event never fires and the picture stays behind its skeleton for ever.
   */
   useEffect(() => {
-    if (ref.current?.complete) setLoaded(true);
+    if (ref.current?.complete) {
+      setLoaded(true);
+      setFailed(!ref.current.naturalWidth);
+    }
   }, []);
+
+  if (failed) {
+    const description = image.caption || image.alt;
+    return description ? <p className="text-sm text-muted-foreground">{description}</p> : null;
+  }
 
   const picture = (
     <>
@@ -43,6 +52,7 @@ export function ContentFigure({
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
         /*
           `h-auto` with `max-w-full` is the whole rule: the image never exceeds
           its column and never stretches. `block` removes the inline baseline
@@ -60,7 +70,8 @@ export function ContentFigure({
       {onOpen ? (
         <button
           type="button"
-          onClick={() => onOpen(image)}
+          onClick={(event) => onOpen(image, event.currentTarget)}
+          aria-haspopup="dialog"
           aria-label={image.alt ? `تكبير الصورة: ${image.alt}` : "تكبير الصورة"}
           className="relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-background shadow-sm transition-shadow duration-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >

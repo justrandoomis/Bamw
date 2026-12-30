@@ -76,7 +76,7 @@ export default function AdminHome({
   changeTab,
   orders = [],
   threads = [],
-  gameRequests = [],
+  requestsWaiting = 0,
   products = [],
   categories = [],
   catalogue,
@@ -86,7 +86,7 @@ export default function AdminHome({
   changeTab: (tab: string) => void;
   orders?: Row[];
   threads?: Row[];
-  gameRequests?: Row[];
+  requestsWaiting?: number;
   products?: Row[];
   categories?: Row[];
   catalogue: { total: number | null; hidden: number; unpriced: number };
@@ -97,7 +97,6 @@ export default function AdminHome({
 
   const ordersWaiting = orders.filter(orderNeedsAction).length;
   const chatsWaiting = threads.filter(threadWaitsForAdmin).length;
-  const requestsWaiting = gameRequests.filter((r) => String(r?.status ?? "") === "pending").length;
   const waitingTotal = ordersWaiting + chatsWaiting + requestsWaiting;
 
   const days = PERIODS.find((p) => p.id === period)!.days;

@@ -1,215 +1,185 @@
 "use client";
 
 import { useState } from "react";
-import { Reveal } from "@/components/motion/reveal";
+import { ChevronDown, Copy, TriangleAlert } from "lucide-react";
 import { SolutionSteps } from "./solution-steps";
 import { ProblemFigure } from "./problem-figure";
 import { ContentGallery } from "@/components/content/ContentGallery";
-import { tr, useI18n } from "@/i18n";
+import { tr } from "@/i18n";
 import { CATEGORY_MAP, type Problem, type ProblemImage } from "@/lib/problems/types";
 import { highlight } from "@/lib/search/highlight";
 
-/**
- * One problem, told as an editorial section rather than an accordion row.
- *
- * Desktop alternates sides between consecutive problems: the first shows text
- * on the left and image on the right, the second flips. Because the document is
- * RTL, column 1 is the right-hand column — the mapping below is written in
- * visual terms, not DOM order.
- *
- * Below `lg` the grid collapses to a single column and the DOM order takes
- * over: title → image → explanation → steps.
- */
 export function ProblemSection({
   problem,
-  index,
   onOpenImage,
   matchedTokens = [],
-  isTargeted = false,
 }: {
   problem: Problem;
-  index: number;
   onOpenImage: (image: ProblemImage) => void;
   matchedTokens?: string[];
-  isTargeted?: boolean;
 }) {
-  const t = useI18n((state) => state.t);
-  const category = CATEGORY_MAP[problem.category];
-  const imageOnRight = index % 2 === 0;
-
-  const textCol = imageOnRight ? "lg:col-start-2" : "lg:col-start-1";
-  const mediaCol = imageOnRight ? "lg:col-start-1" : "lg:col-start-2";
-
+  const picture = problem.slots?.find((slot) => slot.url)?.url;
   return (
-    <section
+    <details
       id={problem.id}
-      aria-labelledby={`${problem.id}-title`}
-      data-targeted={isTargeted || undefined}
-      // The global scroll offset only clears the site header. On this page the
-      // search bar is also sticky, so a deep link needs to clear both.
-      className="relative scroll-mt-36 rounded-card px-1 py-8 transition-shadow duration-500 data-[targeted]:shadow-[0_0_0_4px_var(--color-primary)] sm:scroll-mt-40 sm:px-2 sm:py-12"
+      name="solutions"
+      className="group/row scroll-mt-[calc(var(--header-h)+1rem)] [overflow-wrap:anywhere]"
     >
-      <div className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-12">
-        {/* ── Header ───────────────────────────────────────────────── */}
-        <Reveal className={`${textCol} lg:row-start-1 lg:self-end`}>
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-pill border border-primary/50 bg-primary/20 px-3 py-1 text-sm font-bold text-muted-foreground">
-              <span aria-hidden>{category.emoji}</span>
-              {t(category.label)}
-            </span>
-            <code className="ltr rounded-pill border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground">
-              {problem.id}
-            </code>
-            <CopyLinkButton problemId={problem.id} />
-          </div>
-
-          <h3
-            id={`${problem.id}-title`}
-            className="text-2xl leading-tight font-extrabold text-balance text-foreground sm:text-3xl"
-            suppressHydrationWarning
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-xl p-4 text-start hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-5 [&::-webkit-details-marker]:hidden">
+        {picture && (
+          <img
+            src={picture}
+            loading="lazy"
+            alt=""
+            className="size-12 shrink-0 rounded-lg border border-border object-contain"
+          />
+        )}
+        <span className="min-w-0 flex-1">
+          <span className="mb-1 flex flex-wrap items-center gap-x-3 text-xs font-semibold text-muted-foreground">
+            {tr(CATEGORY_MAP[problem.category].label)}
+            {problem.relatedErrors
+              .filter((code) => /\d/.test(code))
+              .slice(0, 2)
+              .map((code) => (
+                <bdi key={code} dir="ltr" className="font-mono">
+                  {code}
+                </bdi>
+              ))}
+          </span>
+          <span
+            className="block text-[15px] leading-relaxed font-bold text-foreground sm:text-base"
+            dir="auto"
           >
-            <span aria-hidden className="ml-2">
-              {problem.emoji}
-            </span>
             {highlight(problem.title, matchedTokens)}
-          </h3>
-
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {problem.description}
-          </p>
-        </Reveal>
-
-        {/* ── Media ────────────────────────────────────────────────── */}
-        <div className={`${mediaCol} space-y-4 lg:row-span-2 lg:row-start-1 lg:self-center`}>
-          {problem.images.map((image, imageIndex) => (
-            <Reveal key={image.src} variant="zoom" delay={120 + imageIndex * 90}>
-              <ProblemFigure image={image} onOpen={onOpenImage} />
-            </Reveal>
-          ))}
-
-          {/*
-            The screenshots the shop owner uploads, beside the illustrations
-            committed to this repository. Renders nothing at all while the
-            slots are empty, which is the state every problem starts in.
-          */}
-          <ContentGallery images={problem.slots} />
-        </div>
-
-        {/* ── Explanation + solution ───────────────────────────────── */}
-        <div className={`${textCol} lg:row-start-2 lg:self-start`}>
-          <Reveal delay={90}>
-            <div className="rounded-2xl border border-border bg-card/80 p-4 sm:p-5">
-              <h4 className="flex items-center gap-2 text-base font-extrabold text-foreground">
-                <span aria-hidden>🤔</span>
-                {t("لماذا تحدث؟")}
-              </h4>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
-                {problem.cause}
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={140} className="mt-6 mb-3">
-            <h4 className="flex items-center gap-2 text-lg font-extrabold text-foreground">
-              <span aria-hidden>🛠️</span>
-              {t("الحل خطوة بخطوة")}
-            </h4>
-          </Reveal>
-
-          <SolutionSteps steps={problem.steps} baseDelay={170} />
-
-          {/*
-            What not to do, and when to stop.
-
-            Every one of these entries has an action that makes the situation
-            unrecoverable — deleting the user, pressing "Forgot your password",
-            retrying a wrong password until the account locks. Listing the fix
-            without listing those leaves the customer to find them.
-          */}
-          {(problem.avoid?.length ?? 0) > 0 && (
-            <Reveal delay={200} className="mt-5">
-              <div className="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-4">
-                <h4 className="flex items-center gap-2 text-base font-extrabold text-foreground">
-                  <span aria-hidden>⛔</span>
-                  {t("ما لا يجب فعله")}
-                </h4>
-                <ul className="mt-2 list-disc space-y-1 ps-5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                  {problem.avoid!.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          )}
-
-          {problem.contactAdminWhen && (
-            <Reveal delay={210} className="mt-4">
-              <p className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-[0.95rem] leading-relaxed text-foreground">
-                <span className="font-extrabold">{t("متى تتواصل معنا")}: </span>
-                {problem.contactAdminWhen}
-              </p>
-            </Reveal>
-          )}
-
-          {problem.relatedErrors.length > 0 && (
-            <Reveal delay={220} className="mt-5">
-              <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span className="font-semibold text-muted-foreground">{t("أكواد مرتبطة:")}</span>
-                {problem.relatedErrors.map((code) => (
-                  <code
-                    key={code}
-                    className="ltr rounded-pill border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground"
-                  >
-                    {code}
-                  </code>
-                ))}
-              </p>
-            </Reveal>
-          )}
-        </div>
+          </span>
+        </span>
+        <ChevronDown
+          aria-hidden
+          className="size-5 shrink-0 text-muted-foreground group-open/row:rotate-180"
+        />
+      </summary>
+      <div className="space-y-5 px-4 pb-5 sm:px-5">
+        <ProblemBody problem={problem} onOpenImage={onOpenImage} />
+        <CopyLinkButton problemId={problem.id} />
       </div>
-
-      <div aria-hidden className="bn-divider mt-10" />
-    </section>
+    </details>
   );
 }
 
-/** Copies the deep link to this exact problem. */
+/** The admin preview and the storefront share the same reading order. */
+export function ProblemBody({
+  problem,
+  onOpenImage,
+}: {
+  problem: Problem;
+  onOpenImage: (image: ProblemImage) => void;
+}) {
+  const hasScreenshot = problem.slots?.some((slot) => slot.url);
+  return (
+    <>
+      {problem.description && (
+        <p dir="auto" className="text-[15px] leading-loose whitespace-pre-line">
+          {problem.description}
+        </p>
+      )}
+      {hasScreenshot ? (
+        <ContentGallery images={problem.slots} />
+      ) : problem.images.length > 0 ? (
+        <div className="mx-auto max-w-sm space-y-2">
+          {problem.images.map((image) => (
+            <ProblemFigure key={image.src} image={image} onOpen={onOpenImage} />
+          ))}
+        </div>
+      ) : null}
+      {problem.cause && (
+        <div>
+          <h3 className="mb-1 font-bold">{tr("لماذا تحدث؟")}</h3>
+          <p
+            dir="auto"
+            className="text-[15px] leading-loose whitespace-pre-line text-muted-foreground"
+          >
+            {problem.cause}
+          </p>
+        </div>
+      )}
+      <div>
+        <h3 className="mb-3 font-bold">{tr("الحل خطوة بخطوة")}</h3>
+        <SolutionSteps steps={problem.steps} />
+      </div>
+      {Boolean(problem.avoid?.length) && (
+        <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4">
+          <h3 className="mb-2 flex items-center gap-2 font-bold">
+            <TriangleAlert className="size-4" aria-hidden />
+            {tr("ما لا يجب فعله")}
+          </h3>
+          <ul className="list-disc space-y-1 ps-5 text-sm leading-loose">
+            {problem.avoid?.map((line, index) => (
+              <li key={index}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {problem.contactAdminWhen && (
+        <div className="rounded-xl bg-muted/50 p-4 text-sm leading-loose">
+          <h3 className="font-bold">{tr("متى تتواصل معنا")}</h3>
+          <p dir="auto">{problem.contactAdminWhen}</p>
+          <a
+            className="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+            href="/support"
+          >
+            {tr("تواصل مع الدعم")}
+          </a>
+        </div>
+      )}
+      {problem.relatedErrors.length > 0 && (
+        <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          {tr("أكواد مرتبطة:")}
+          {problem.relatedErrors.map((code) => (
+            <bdi dir="ltr" key={code} className="font-mono text-xs">
+              {code}
+            </bdi>
+          ))}
+        </p>
+      )}
+    </>
+  );
+}
+
 function CopyLinkButton({ problemId }: { problemId: string }) {
   const [copied, setCopied] = useState(false);
-
+  const [manual, setManual] = useState("");
   const copy = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#${problemId}`;
+    const url = `${window.location.origin}${window.location.pathname}#${encodeURIComponent(problemId)}`;
     try {
       await navigator.clipboard.writeText(url);
+      setManual("");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard can be blocked (insecure context, denied permission).
-      // Falling back to the hash still gives the user a shareable URL.
-      window.location.hash = problemId;
+      setManual(url);
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
   };
-
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="inline-flex min-h-9 items-center gap-1.5 rounded-pill border border-border bg-card px-3 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        className="h-3.5 w-3.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={copy}
+        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 text-sm font-bold"
       >
-        <path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
-        <path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
-      </svg>
-      {copied ? tr("تم النسخ") : tr("نسخ الرابط")}
-      <span className="sr-only"> {tr("لهذه المشكلة")}</span>
-    </button>
+        <Copy className="size-4" aria-hidden />
+        {copied ? tr("تم النسخ") : tr("نسخ الرابط")}
+        <span className="sr-only"> {tr("لهذه المشكلة")}</span>
+      </button>
+      {manual && (
+        <input
+          aria-label={tr("نسخ الرابط")}
+          dir="ltr"
+          readOnly
+          value={manual}
+          onFocus={(e) => e.target.select()}
+          className="min-h-11 min-w-0 flex-1 rounded-lg border border-border px-3"
+        />
+      )}
+    </div>
   );
 }

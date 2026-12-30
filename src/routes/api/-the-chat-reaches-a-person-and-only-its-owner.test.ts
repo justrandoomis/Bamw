@@ -480,6 +480,29 @@ describe("«سأحوّلك للإدارة»", () => {
     expect(notifications[0].payload.message.text).toBe("🙋 طلب التحدث مع الإدارة");
   });
 
+  it("opens one asynchronous ticket after hours, while live hand-offs remain unavailable", async () => {
+    setAvailability("unavailable");
+    expect((await post({ action: "request_human" })).body).toMatchObject({
+      success: false,
+      isAvailable: false,
+    });
+    const first = (await post({ action: "open_ticket" })).body;
+    const next = (await post({ action: "open_ticket" })).body;
+    expect(first).toMatchObject({
+      success: true,
+      isAvailable: false,
+      targetThreadId: expect.any(String),
+    });
+    expect(next.targetThreadId).toBe(first.targetThreadId);
+    expect(await store.getThread(first.targetThreadId)).toMatchObject({
+      mode: "WAITING_FOR_ADMIN",
+      chatType: "GENERAL_SUPPORT",
+      aiPaused: true,
+    });
+    expect(messagesOf(first.targetThreadId)).toHaveLength(1);
+    expect(notifications.filter((n) => n.dedupeKey.startsWith("human_request:"))).toHaveLength(1);
+  });
+
   it("is announced once when the member taps «تحدث مع الإدارة» twice", async () => {
     await post({ action: "request_human" });
     await post({ action: "request_human" });

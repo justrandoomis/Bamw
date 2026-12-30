@@ -185,6 +185,7 @@ export default function AdminProductEditor({
   onSave,
   onCancel,
   initialCategoryId,
+  initialRequestTitle = "",
   hardwareProducts = [],
 }: any) {
   const { convertFromIQD, usdIqdRate } = useCurrency();
@@ -351,6 +352,10 @@ export default function AdminProductEditor({
     const defaultCat = initialCategoryId || (categories[0] ? categories[0].id : "cat_nintendo");
 
     const blank = createBlankProductForm(defaultCat);
+    if (initialRequestTitle) {
+      blank.title = initialRequestTitle;
+      blank.titleEn = initialRequestTitle;
+    }
     if (!blank.id) blank.id = generateId();
     return blank;
   });

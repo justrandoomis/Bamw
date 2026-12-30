@@ -244,7 +244,7 @@ export function ImageUploadField({
   const busy = uploading || importingRemote;
 
   return (
-    <div className={cn("min-w-0 space-y-2", className)}>
+    <div aria-busy={busy} className={cn("min-w-0 space-y-2", className)}>
       {label || headerAction ? (
         <div className="flex min-h-8 items-center justify-between gap-2">
           {label ? (

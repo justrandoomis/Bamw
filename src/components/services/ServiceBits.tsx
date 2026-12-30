@@ -1,4 +1,5 @@
 import React from "react";
+import { rememberAfterSignIn } from "@/lib/signInReturn";
 import { Check, LogIn } from "lucide-react";
 import { tr } from "@/i18n";
 
@@ -32,7 +33,10 @@ export function Stepper({
   onGo?: (index: number) => void;
 }) {
   return (
-    <ol className="flex items-center gap-2 overflow-x-auto pb-1" aria-label={tr("خطوات")}>
+    <ol
+      className="grid grid-cols-2 items-center gap-1.5 pb-1 min-[420px]:flex min-[420px]:flex-wrap"
+      aria-label={tr("خطوات")}
+    >
       {steps.map((label, i) => {
         const done = i < current;
         const active = i === current;
@@ -43,7 +47,7 @@ export function Stepper({
               onClick={onGo && i <= current ? () => onGo(i) : undefined}
               disabled={!onGo || i > current}
               aria-current={active ? "step" : undefined}
-              className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+              className={`flex min-h-10 w-full items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
                 active
                   ? "bg-primary text-primary-foreground"
                   : done
@@ -60,7 +64,9 @@ export function Stepper({
               </span>
               {label}
             </button>
-            {i < steps.length - 1 && <span className="w-4 h-px bg-border" aria-hidden="true" />}
+            {i < steps.length - 1 && (
+              <span className="hidden w-4 h-px bg-border sm:block" aria-hidden="true" />
+            )}
           </li>
         );
       })}
@@ -134,7 +140,8 @@ export function LoginGate({
       <h2 className="font-black text-lg text-foreground">{title}</h2>
       <p className="text-sm text-muted-foreground mt-1 mb-4">{description}</p>
       <a
-        href={`/auth?redirect=${encodeURIComponent(redirect)}`}
+        href="/auth"
+        onClick={() => rememberAfterSignIn(redirect)}
         className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold"
       >
         {tr("تسجيل الدخول والمتابعة")}

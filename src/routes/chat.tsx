@@ -7,10 +7,14 @@ import { pageTitle } from "@/lib/pageTitle";
 export const Route = createFileRoute("/chat")({
   // Returning the key unconditionally made it a *required* search param, so
   // every plain `navigate({ to: "/chat" })` in the app stopped type-checking.
-  validateSearch: (search: Record<string, unknown>): { initialOrderId?: string } =>
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { initialOrderId?: string; ticket?: string } =>
     typeof search["initialOrderId"] === "string" && search["initialOrderId"]
       ? { initialOrderId: search["initialOrderId"] }
-      : {},
+      : typeof search["ticket"] === "string" && /^[\w-]{1,128}$/.test(search["ticket"])
+        ? { ticket: search["ticket"] }
+        : {},
   head: () => ({
     meta: [
       { title: pageTitle("المحادثة والدعم — بنانا ستور") },
@@ -60,7 +64,11 @@ function ChatPage() {
       }
       style={phoneFrame}
     >
-      <ChatView onBack={goBack} initialOrderId={search.initialOrderId} />
+      <ChatView
+        onBack={goBack}
+        initialOrderId={search.initialOrderId}
+        initialThreadId={search.ticket}
+      />
     </main>
   );
 }

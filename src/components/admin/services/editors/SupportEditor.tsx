@@ -1,37 +1,20 @@
-import { FileUp, Plus, Wrench } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ExternalLink, FileUp } from "lucide-react";
+import { useState } from "react";
 
-import type { SupportData } from "@/lib/content";
-import type {
-  ContactParseResultData,
-  ServiceParseResult,
-  TroubleshootingItem,
-} from "@/lib/servicesImport";
+import { DEFAULT_CONTENT } from "@/lib/content";
+import { contactFor, supportFields } from "@/lib/service-contacts";
+import type { ProblemEntry, SupportData } from "@/lib/content";
+import type { ContactParseResultData, ServiceParseResult } from "@/lib/servicesImport";
 
-import {
-  Button,
-  DataList,
-  EmptyState,
-  Field,
-  FormSection,
-  Panel,
-  Segmented,
-  Sheet,
-  TextArea,
-  TextInput,
-  Toolbar,
-  useConfirm,
-} from "../../kit";
-import { ImageUploadField } from "../../ImageUploadField";
+import { Button, Field, FormSection, Panel, Segmented, TextArea, TextInput } from "../../kit";
 import ServiceImportModal from "../ServiceImportModal";
-import { ItemSheetFooter, ListActions } from "./editorParts";
-import { firstLine } from "./editorText";
+import { ProblemsEditor } from "./ProblemsEditor";
 
 interface SupportEditorProps {
   support: SupportData;
   onChange: (support: SupportData) => void;
-  kbArticles?: any[];
-  onChangeKbArticles?: (articles: any[]) => void;
+  kbArticles?: ProblemEntry[];
+  onChangeKbArticles?: (articles: ProblemEntry[]) => void;
 }
 
 type Tab = "problems" | "channels" | "general";
@@ -49,45 +32,9 @@ export function SupportEditor({
 }: SupportEditorProps) {
   const [showImportModal, setShowImportModal] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("problems");
-  const [search, setSearch] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [newId, setNewId] = useState<string | null>(null);
-  const { confirm, dialog } = useConfirm();
 
   const updateField = (field: keyof SupportData, value: any) => {
     onChange({ ...support, [field]: value });
-  };
-
-  // --- KB Problems Management ---
-  const addProblem = () => {
-    const newId = `kb_admin_${Math.random().toString(36).slice(2, 8)}`;
-    const newProblem = {
-      id: newId,
-      title: "",
-      category: "مشاكل عامة",
-      match: "",
-      ask: "",
-      steps: "",
-      errorCodes: "",
-      imageUrl: "",
-    };
-    if (onChangeKbArticles) {
-      onChangeKbArticles([...(kbArticles || []), newProblem]);
-    }
-    setNewId(newId);
-    setOpenId(newId);
-  };
-
-  const updateProblem = (id: string, patch: any) => {
-    if (!onChangeKbArticles) return;
-    onChangeKbArticles(
-      (kbArticles || []).map((art) => (art.id === id ? { ...art, ...patch } : art)),
-    );
-  };
-
-  const removeProblem = (id: string) => {
-    if (!onChangeKbArticles) return;
-    onChangeKbArticles((kbArticles || []).filter((art) => art.id !== id));
   };
 
   // --- Contact / Channels Import Handler ---
@@ -135,59 +82,6 @@ export function SupportEditor({
     });
   };
 
-  // --- Import Handler ---
-  const handleImportResult = (result: ServiceParseResult<TroubleshootingItem[]>) => {
-    if (result.data && Array.isArray(result.data) && onChangeKbArticles) {
-      const converted = result.data.map((item) => ({
-        id: item.id || `kb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        title: item.title,
-        category: item.category || "مشاكل عامة",
-        match: item.keywords || "",
-        ask: item.ask || "",
-        steps: Array.isArray(item.steps) ? item.steps.join("\n") : String(item.steps || ""),
-        errorCodes: item.errorCodes || "",
-        imageUrl: item.imageUrl || "",
-      }));
-      onChangeKbArticles([...(kbArticles || []), ...converted]);
-    }
-  };
-
-  const rows = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return kbArticles;
-    return kbArticles.filter((art) =>
-      `${art.title ?? ""} ${art.match ?? ""} ${art.errorCodes ?? ""}`.toLowerCase().includes(term),
-    );
-  }, [kbArticles, search]);
-
-  const open = kbArticles.find((art) => art.id === openId) ?? null;
-
-  const closeSheet = () => {
-    if (
-      open &&
-      open.id === newId &&
-      !String(open.title ?? "").trim() &&
-      !String(open.steps ?? "").trim()
-    ) {
-      removeProblem(open.id);
-    }
-    setOpenId(null);
-    setNewId(null);
-  };
-
-  const deleteOpen = async () => {
-    if (!open) return;
-    const ok = await confirm({
-      title: `حذف «${open.title || "مشكلة بلا عنوان"}»؟`,
-      description: "لن يقترحها المساعد ولا صفحة الدعم بعد الحفظ.",
-      confirmLabel: "حذف المشكلة",
-    });
-    if (!ok) return;
-    removeProblem(open.id);
-    setOpenId(null);
-    setNewId(null);
-  };
-
   return (
     <div className="space-y-4">
       <Segmented<Tab>
@@ -197,102 +91,15 @@ export function SupportEditor({
         block
         className="md:max-w-md"
         options={[
-          { value: "problems", label: "المشاكل", count: kbArticles?.length || 0 },
+          { value: "problems", label: "المشاكل" },
           { value: "channels", label: "التواصل" },
           { value: "general", label: "النصوص" },
         ]}
       />
 
       {/* 1. Problems */}
-      {activeTab === "problems" && (
-        <div className="space-y-3">
-          <p className="text-[13px] leading-relaxed text-muted-foreground">
-            يتعرّف بها المساعد الآلي وصفحة الدعم على المشكلة ورمز الخطأ ويرشدان الزبون للحل.
-          </p>
-          <ListActions
-            phone
-            addLabel="مشكلة جديدة"
-            onAdd={addProblem}
-            onImport={() => setShowImportModal(true)}
-          />
-          <Toolbar
-            search={{
-              value: search,
-              onChange: setSearch,
-              placeholder: "ابحث بالعنوان أو رمز الخطأ",
-            }}
-            actions={
-              <ListActions
-                addLabel="مشكلة جديدة"
-                onAdd={addProblem}
-                onImport={() => setShowImportModal(true)}
-              />
-            }
-          />
-          <DataList<any>
-            label="المشاكل وحلولها"
-            rows={rows}
-            rowKey={(art) => String(art.id)}
-            onRowClick={(art) => setOpenId(art.id)}
-            activeKey={openId}
-            columns={[
-              {
-                key: "title",
-                header: "المشكلة",
-                cell: (art) => (
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold">{art.title || "مشكلة بلا عنوان"}</p>
-                    <p className="truncate text-[13px] text-muted-foreground">
-                      {firstLine(art.steps) || "بلا خطوات حل"}
-                    </p>
-                  </div>
-                ),
-              },
-              {
-                key: "codes",
-                header: "رموز الأخطاء",
-                width: "w-[200px]",
-                hideBelow: "lg",
-                cell: (art) =>
-                  art.errorCodes ? (
-                    <span dir="ltr" className="block truncate text-[13px] text-muted-foreground">
-                      {art.errorCodes}
-                    </span>
-                  ) : (
-                    "—"
-                  ),
-              },
-              {
-                key: "cat",
-                header: "التصنيف",
-                width: "w-[160px]",
-                cell: (art) => art.category || "—",
-              },
-            ]}
-            card={(art) => ({
-              title: art.title || "مشكلة بلا عنوان",
-              subtitle: firstLine(art.steps, 70) || "بلا خطوات حل",
-              meta: art.errorCodes ? <span dir="ltr">{art.errorCodes}</span> : art.category,
-            })}
-            empty={
-              kbArticles.length === 0 ? (
-                <EmptyState
-                  icon={Wrench}
-                  title="لا مشاكل بعد"
-                  description="أضف مشكلة وخطوات حلها، أو استورد قالباً."
-                  action={
-                    <Button variant="secondary" icon={Plus} onClick={addProblem}>
-                      مشكلة جديدة
-                    </Button>
-                  }
-                  compact
-                />
-              ) : (
-                <EmptyState title="لا نتائج" compact />
-              )
-            }
-          />
-        </div>
+      {activeTab === "problems" && onChangeKbArticles && (
+        <ProblemsEditor entries={kbArticles} onChange={onChangeKbArticles} />
       )}
 
       {/* 2. Channels */}
@@ -311,43 +118,63 @@ export function SupportEditor({
             </Button>
           }
         >
-          <div className="grid gap-4 md:grid-cols-2">
-            <Field label="واتساب">
-              <TextInput
-                dir="ltr"
-                inputMode="tel"
-                value={support?.whatsapp || ""}
-                onChange={(e) => updateField("whatsapp", e.target.value)}
-                placeholder="+964..."
-              />
-            </Field>
-            <Field label="تيليجرام">
-              <TextInput
-                dir="ltr"
-                value={support?.telegram || ""}
-                onChange={(e) => updateField("telegram", e.target.value)}
-                placeholder="@bananastore_support"
-              />
-            </Field>
-            <Field label="البريد الإلكتروني">
-              <TextInput
-                dir="ltr"
-                type="email"
-                value={support?.email || ""}
-                onChange={(e) => updateField("email", e.target.value)}
-                placeholder="support@bananastore.com"
-              />
-            </Field>
-            <Field label="الهاتف">
-              <TextInput
-                dir="ltr"
-                inputMode="tel"
-                value={support?.phone || ""}
-                onChange={(e) => updateField("phone", e.target.value)}
-                placeholder="+964..."
-              />
-            </Field>
+          <div className="grid gap-5 md:grid-cols-2">
+            {supportFields.map((key) => {
+              const title = {
+                instagram: "إنستغرام",
+                telegram: "حساب تيليجرام",
+                telegram_group: "مجموعة تيليجرام",
+                phone: "الهاتف",
+                whatsapp: "واتساب",
+                email: "البريد الإلكتروني",
+              }[key];
+              const value = support[key] ?? "";
+              const fallback = DEFAULT_CONTENT.support[key] ?? "";
+              const link = contactFor(key, value.trim() || fallback);
+              return (
+                <div key={key} className="min-w-0 space-y-1.5">
+                  <Field label={title}>
+                    <TextInput
+                      dir="ltr"
+                      inputMode={
+                        key === "phone" || key === "whatsapp"
+                          ? "tel"
+                          : key === "email"
+                            ? "email"
+                            : "text"
+                      }
+                      value={value}
+                      onChange={(e) => updateField(key, e.target.value)}
+                      placeholder={fallback || (key === "email" ? "name@example.com" : "+964…")}
+                    />
+                  </Field>
+                  {link ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex max-w-full items-center gap-1 text-xs font-bold text-foreground underline underline-offset-4"
+                    >
+                      <ExternalLink className="size-3.5" aria-hidden />{" "}
+                      <bdi dir="ltr" className="truncate">
+                        {link.text}
+                      </bdi>
+                    </a>
+                  ) : value.trim() ? (
+                    <p className="text-xs text-destructive" role="alert">
+                      تحقّق من صيغة {title}
+                    </p>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">اختياري</p>
+                  )}
+                </div>
+              );
+            })}
           </div>
+          <p className="mt-4 text-xs leading-6 text-muted-foreground">
+            اضغط على الرابط لمعاينته. مسح الحساب أو الهاتف يعيد بيانات المتجر الافتراضية. زر التذكرة
+            يفتح محادثة داخل الموقع تلقائياً.
+          </p>
         </Panel>
       )}
 
@@ -370,6 +197,12 @@ export function SupportEditor({
             </Field>
           </FormSection>
           <FormSection title="أوقات العمل">
+            <Field label="تنبيه مؤقت" hint="اتركه فارغاً لإخفائه.">
+              <TextInput
+                value={support.emergency_notice_ar || ""}
+                onChange={(e) => updateField("emergency_notice_ar", e.target.value)}
+              />
+            </Field>
             <Field label="ساعات العمل">
               <TextInput
                 value={support?.working_hours_ar || ""}
@@ -381,81 +214,13 @@ export function SupportEditor({
         </Panel>
       )}
 
-      <Sheet
-        open={open !== null}
-        onOpenChange={(v) => (!v ? closeSheet() : undefined)}
-        title={open && open.id === newId ? "مشكلة جديدة" : "تعديل المشكلة"}
-        description="تظهر في صفحة الدعم ويستعملها المساعد الآلي."
-        size="lg"
-        footer={
-          <ItemSheetFooter
-            onDone={closeSheet}
-            onDelete={() => void deleteOpen()}
-            deleteLabel="حذف المشكلة"
-          />
-        }
-      >
-        {open ? (
-          <div className="space-y-4">
-            <Field label="عنوان المشكلة" required>
-              <TextInput
-                value={open.title || ""}
-                onChange={(e) => updateProblem(open.id, { title: e.target.value })}
-                placeholder="مثال: تعذّر الاتصال أو رمز الخطأ 2124-4508"
-              />
-            </Field>
-            <Field label="رموز الأخطاء المرتبطة" hint="افصل بينها بفاصلة.">
-              <TextInput
-                dir="ltr"
-                value={open.errorCodes || ""}
-                onChange={(e) => updateProblem(open.id, { errorCodes: e.target.value })}
-                placeholder="2124-4508, 2811-5003"
-              />
-            </Field>
-            <Field label="كلمات يكتبها الزبون" hint="افصل بينها بفاصلة.">
-              <TextInput
-                value={open.match || ""}
-                onChange={(e) => updateProblem(open.id, { match: e.target.value })}
-                placeholder="مايدخل, الباسورد غلط, خطأ اتصال"
-              />
-            </Field>
-            <Field label="سؤال قبل الحل" hint="اختياري.">
-              <TextInput
-                value={open.ask || ""}
-                onChange={(e) => updateProblem(open.id, { ask: e.target.value })}
-                placeholder="هل جهازك متصل بشبكة Wi-Fi ومحدّث لآخر إصدار؟"
-              />
-            </Field>
-            <Field label="خطوات الحل" required hint="خطوة في كل سطر.">
-              <TextArea
-                rows={6}
-                value={open.steps || ""}
-                onChange={(e) => updateProblem(open.id, { steps: e.target.value })}
-                placeholder={`1. أعد تشغيل الجهاز بالكامل.\n2. تأكد من ضبط الوقت تلقائياً.\n3. أعد محاولة تسجيل الدخول.`}
-              />
-            </Field>
-            <ImageUploadField
-              label="صورة توضيحية"
-              value={open.imageUrl || ""}
-              onChange={(url) => updateProblem(open.id, { imageUrl: url })}
-              folder="support"
-              aspect="video"
-              helperText="تظهر مع الحل في صفحة الدعم وعند المساعد."
-            />
-          </div>
-        ) : null}
-      </Sheet>
-
       {showImportModal && (
         <ServiceImportModal
-          type={activeTab === "problems" ? "troubleshooting" : "contact"}
+          type="contact"
           onClose={() => setShowImportModal(false)}
-          onImport={
-            activeTab === "problems" ? (handleImportResult as any) : (handleContactImport as any)
-          }
+          onImport={handleContactImport}
         />
       )}
-      {dialog}
     </div>
   );
 }

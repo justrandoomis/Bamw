@@ -193,7 +193,10 @@ function AuthPage() {
     */
     if (action.type === "redirect") {
       const back = takeAfterSignIn();
-      if (back === "/profile?address=add" || back === "/profile?address=default") {
+      if (back?.startsWith("/add_game?name=")) {
+        const name = new URLSearchParams(back.split("?")[1]).get("name")?.slice(0, 160);
+        void navigate({ to: "/add_game", search: { name }, replace: true });
+      } else if (back === "/profile?address=add" || back === "/profile?address=default") {
         const address = back === "/profile?address=add" ? "add" : "default";
         void navigate({ to: "/profile", search: { address }, replace: true });
       } else {

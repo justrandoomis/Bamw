@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronLeft, Search } from "lucide-react";
+import { ChevronLeft, Plus } from "lucide-react";
+import { ServiceHeading, SupportLink } from "@/components/services/ServiceHeading";
+import { ServiceSearch } from "@/components/services/ServiceSearch";
+import { serviceSearch } from "@/lib/service-search";
 import { localized, type FaqCategory, type FaqItem } from "@/lib/content";
 import { faqMoreHref } from "@/lib/siteFaq";
 import { currentLang, useI18n } from "@/i18n";
@@ -19,33 +22,25 @@ import { currentLang, useI18n } from "@/i18n";
  * which a div toggled by React state does not, and this page's whole job is
  * being findable.
  */
-export function FaqView({
-  categories,
-  items,
-}: {
-  categories: FaqCategory[];
-  items: FaqItem[];
-}) {
+export function FaqView({ categories, items }: { categories: FaqCategory[]; items: FaqItem[] }) {
   const t = useI18n((state) => state.t);
   const lang = currentLang();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
 
   const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase();
+    const matches = serviceSearch(query);
     return items.filter((item) => {
       if (category !== "all" && item.category_id !== category) return false;
-      if (!needle) return true;
-      /*
-        Searched in every language the answer has, not only the one on screen.
-        A member reading in English may still type the Arabic word they know
-        the feature by — and the keywords are written in both.
-      */
-      return `${item.question_ar} ${item.answer_ar} ${item.question_en ?? ""} ${
-        item.answer_en ?? ""
-      } ${item.keywords ?? ""}`
-        .toLowerCase()
-        .includes(needle);
+      return matches(
+        item.question_ar,
+        item.question_en,
+        item.question_tr,
+        item.answer_ar,
+        item.answer_en,
+        item.answer_tr,
+        item.keywords,
+      );
     });
   }, [items, query, category]);
 
@@ -64,33 +59,24 @@ export function FaqView({
   );
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6">
-      <header className="mb-5">
-        <h1 className="text-2xl font-black leading-tight text-foreground sm:text-3xl">
-          {t("الأسئلة الشائعة")}
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {t("أجوبة قصيرة، ورابط للشرح الكامل في الدليل أو السياسة.")}
-        </p>
-      </header>
-
-      <div className="relative mb-4">
-        <Search
-          className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-          aria-hidden
-        />
-        <input
-          type="search"
+    <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6">
+      <ServiceHeading
+        page="faq"
+        lang={lang}
+        title={t("الأسئلة الشائعة")}
+        description={t("أجوبة قصيرة، ورابط للشرح الكامل في الدليل أو السياسة.")}
+      />
+      <div className="mb-4">
+        <ServiceSearch
+          lang={lang}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("ابحث عن سؤال…")}
-          aria-label={t("ابحث في الأسئلة الشائعة")}
-          className="w-full rounded-xl border border-border bg-card py-2.5 pe-10 ps-3 text-sm outline-none focus:border-primary"
+          onChange={setQuery}
+          count={visible.length}
+          label={t("ابحث عن سؤال…")}
         />
       </div>
-
       {categories.length > 0 && (
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className="mb-6 flex flex-wrap gap-1.5">
           <Chip active={category === "all"} onClick={() => setCategory("all")}>
             {t("الكل")}
           </Chip>
@@ -109,10 +95,20 @@ export function FaqView({
       {grouped.length === 0 && orphans.length === 0 && (
         <p className="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
           {t("لا يوجد سؤال يطابق بحثك.")}
+          <button
+            type="button"
+            onClick={() => {
+              setCategory("all");
+              setQuery("");
+            }}
+            className="mx-auto mt-2 block min-h-11 px-3 font-bold text-foreground underline"
+          >
+            {t("الكل")}
+          </button>
         </p>
       )}
 
-      <div className="space-y-8">
+      <div className="space-y-6">
         {grouped.map((group) => (
           <section key={group.category.id}>
             <h2 className="mb-2 text-sm font-black text-foreground">
@@ -137,6 +133,7 @@ export function FaqView({
           </section>
         )}
       </div>
+      <SupportLink lang={lang} />
     </div>
   );
 }
@@ -155,9 +152,9 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
+      className={`min-h-10 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
         active
-          ? "border-primary bg-primary/10 text-primary"
+          ? "border-foreground bg-foreground text-background"
           : "border-border bg-card text-muted-foreground hover:text-foreground"
       }`}
     >
@@ -169,24 +166,24 @@ function Chip({
 function Answer({ item, lang, label }: { item: FaqItem; lang: string; label: string }) {
   const more = faqMoreHref(item);
   return (
-    <details id={item.id} className="group scroll-mt-24 px-4 py-3">
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 text-sm font-bold text-foreground marker:content-['']">
+    <details id={item.id} className="group scroll-mt-24 px-4 open:bg-muted/30">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm leading-6 [overflow-wrap:anywhere] font-bold text-foreground marker:content-['']">
         <span className="min-w-0">{localized(item, "question", lang)}</span>
-        <ChevronLeft
-          className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:-rotate-90"
+        <Plus
+          className="size-5 shrink-0 text-muted-foreground motion-safe:transition-transform group-open:rotate-45 group-open:text-foreground"
           aria-hidden
         />
       </summary>
-      <div className="mt-2 text-xs leading-relaxed text-muted-foreground">
+      <div className="whitespace-pre-line pb-4 text-sm leading-7 text-foreground/80 [overflow-wrap:anywhere]">
         {localized(item, "answer", lang)}
       </div>
       {more && (
         <a
           href={more}
-          className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+          className="mb-2 inline-flex min-h-10 items-center gap-1 text-sm font-bold text-foreground underline underline-offset-4"
         >
           {label}
-          <ChevronLeft className="h-3 w-3" aria-hidden />
+          <ChevronLeft className="size-4 ltr:rotate-180" aria-hidden />
         </a>
       )}
     </details>

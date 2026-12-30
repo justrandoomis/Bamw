@@ -154,6 +154,7 @@ async function chatPostLimit(
       });
       return t.allowed ? null : rateLimitResponse(t.retryAfter);
     }
+    case "open_ticket":
     case "request_human": {
       const t = await consumeRateLimit(request, "chat-human", 10, 10 * 60, userId, {
         anyAddress: true,
@@ -607,6 +608,7 @@ export const Route = createFileRoute("/api/chat")({
           const data = await body<{
             action?:
               | "request_human"
+              | "open_ticket"
               | "get_admin_availability"
               | "admin_activity"
               | "set_admin_availability"
@@ -847,10 +849,10 @@ export const Route = createFileRoute("/api/chat")({
           }
 
           // User requesting human support from automated support
-          if (data.action === "request_human") {
+          if (data.action === "request_human" || data.action === "open_ticket") {
             const availability = await getAdminAvailabilityStatus();
-            if (!availability.isAvailable) {
-              // Admin is NOT available: Never queue or set WAITING_FOR_ADMIN
+            // A ticket is asynchronous. Only a live hand-off requires an agent online.
+            if (!availability.isAvailable && data.action === "request_human") {
               return json({
                 success: false,
                 isAvailable: false,
@@ -893,10 +895,17 @@ export const Route = createFileRoute("/api/chat")({
                 senderRole: "system",
                 kind: "system",
                 body: {
-                  text: "تم إنشاء طلب محادثة مع الإدارة. تم وضع المحادثة بانتظار استلام أحد المشرفين.",
+                  text: data.action === "open_ticket"
+                    ? availability.isAvailable
+                      ? "فتحت تذكرة مع الإدارة. اكتب تفاصيل سؤالك هنا ليتابعها المشرف."
+                      : "استلمنا تذكرتك. اكتب التفاصيل هنا وسيرد المشرف خلال ساعات العمل."
+                    : "تم إنشاء طلب محادثة مع الإدارة. تم وضع المحادثة بانتظار استلام أحد المشرفين.",
                 },
               });
-            } else {
+            } else if (
+              data.action !== "open_ticket" ||
+              (humanThread.mode !== "WAITING_FOR_ADMIN" && humanThread.mode !== "ADMIN_ACTIVE")
+            ) {
               // Idempotency: only append notification if not already in waiting/active state
               const needsStateUpdate =
                 humanThread.mode !== "WAITING_FOR_ADMIN" && humanThread.mode !== "ADMIN_ACTIVE";
@@ -945,7 +954,7 @@ export const Route = createFileRoute("/api/chat")({
 
             return json({
               success: true,
-              isAvailable: true,
+              isAvailable: availability.isAvailable,
               targetThreadId: humanThread.id,
               thread: humanThread,
             });

@@ -26,6 +26,10 @@ import {
 } from "@/components/admin/kit";
 import { gameRequestLabel } from "@/lib/gameDetailRequest";
 import type { ProductRequest } from "@/lib/types";
+import { RequestProduct } from "@/components/services/RequestProduct";
+import { useRequestProducts } from "@/hooks/useRequestProducts";
+import { requestProductPath } from "@/lib/request-game-match";
+import { safeHttpUrl } from "@/lib/content";
 
 import { AddGamePageEditor } from "./editors/AddGamePageEditor";
 import { QueueList, QueueStages } from "./QueueList";
@@ -60,19 +64,7 @@ const STAGE_OF: Record<string, Stage> = {
 };
 const stageOf = (status: string): Stage => STAGE_OF[status] ?? "new";
 
-/** The one step after this status, offered on the row. */
-const NEXT: Record<string, { status: string; label: string }> = {
-  accepted: { status: "sourcing", label: "بدأ البحث" },
-  sourcing: { status: "available", label: "صار متوفراً" },
-  available: { status: "added", label: "أُضيف للمتجر" },
-};
-
-const ACCEPT_NOTE = "تم قبول طلب اللعبة وجارٍ تجهيزها وإضافتها للمتجر قريباً.";
 const REJECT_REASONS = [
-  {
-    label: "اللعبة متوفرة مسبقاً في المتجر",
-    note: "نعتذر، اللعبة متوفرة مسبقاً في المتجر، يمكنك البحث عنها وطلبها مباشرة.",
-  },
   {
     label: "غير متوافقة أو غير متاحة رقمياً",
     note: "نعتذر، اللعبة غير متوفرة حالياً أو غير متوافقة رقمياً.",
@@ -84,6 +76,7 @@ const statusOf = (status: string) => STATUS[status] ?? { label: status, tone: "n
 
 type Update = {
   id: string;
+  expectedUpdatedAt?: string;
   status?: string;
   adminNote?: string;
   linkedProductId?: string;
@@ -103,12 +96,20 @@ export default function ProductRequestsView() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState<string[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const open = (id: string, add = false) => {
+    setAdding(add);
+    setEditingId(id);
+  };
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin_product_requests"],
+    refetchInterval: editingId ? false : 45_000,
+    refetchOnWindowFocus: !editingId,
     queryFn: async () => {
       const res = await fetch("/api/game-requests");
       const json = await res.json();
+      if (!res.ok || !Array.isArray(json.requests)) throw new Error("request list");
       return json.requests as ProductRequest[];
     },
   });
@@ -120,17 +121,41 @@ export default function ProductRequestsView() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(vars),
       });
-      if (!res.ok) throw new Error("Failed to update");
-      return res.json();
+      const result = await res.json();
+      if (!res.ok) {
+        if (res.status === 409) {
+          setEditingId(null);
+          void refetch();
+        }
+        throw new Error(result.error || "تعذّر حفظ الطلب. حاول مرة أخرى.");
+      }
+      return result;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin_product_requests"] });
+      queryClient.invalidateQueries({ queryKey: ["admin_game_requests_pending"] });
+      queryClient.invalidateQueries({ queryKey: ["my-game-requests"] });
+      toast.success("حُفظ التحديث");
       setEditingId(null);
     },
-    onError: () => toast.error("تعذّر حفظ الطلب. حاول مرة أخرى."),
+    onError: (error) => toast.error(error.message),
   });
 
   const requests = useMemo(() => data ?? [], [data]);
+
+  useEffect(() => {
+    if (!data) return;
+    const url = new URL(window.location.href);
+    const id = url.searchParams.get("gameRequest");
+    if (!id) return;
+    url.searchParams.delete("gameRequest");
+    window.history.replaceState(window.history.state, "", url);
+    const row = data.find((item) => item.id === id);
+    if (row) {
+      setStage(stageOf(row.status));
+      setEditingId(id);
+    }
+  }, [data]);
 
   const counts = useMemo(() => {
     const c: Record<Stage, number> = { new: 0, progress: 0, done: 0 };
@@ -160,17 +185,21 @@ export default function ProductRequestsView() {
 
   const stageStatuses = Object.keys(STATUS).filter((s) => STAGE_OF[s] === stage);
   const editing = requests.find((r) => r.id === editingId) ?? null;
-  const save = (vars: Update) => updateRequest.mutate(vars);
+  const save = (vars: Update) =>
+    updateRequest.mutate({
+      ...vars,
+      expectedUpdatedAt: requests.find((r) => r.id === vars.id)?.updatedAt,
+    });
   const busy = updateRequest.isPending;
 
   return (
     <AdminPage
-      title="طلبات المنتجات"
-      count={isLoading ? undefined : requests.length}
-      subtitle="ألعاب ومنتجات طلب الأعضاء توفيرها."
+      title="طلبات الألعاب"
+      subtitle="اختر اللعبة المنشورة لإرسال رابطها إلى الزبون، أو أبلغه بسبب تعذّر توفيرها."
       toolbar={
         <Tabs<"requests" | "page">
-          label="أقسام طلبات المنتجات"
+          className="mx-0 px-0"
+          label="أقسام طلبات الألعاب"
           idPrefix="product-requests"
           value={tab}
           onChange={setTab}
@@ -235,33 +264,28 @@ export default function ProductRequestsView() {
                 activeKey={editingId}
                 row={(req) => {
                   const st = statusOf(req.status);
-                  const next = NEXT[req.status];
+                  const kind =
+                    req.requestType === "game"
+                      ? "طلب توفير لعبة"
+                      : gameRequestLabel(req.requestType) || req.requestType;
                   return {
                     title: req.productName || "—",
                     badge: <StatusBadge tone={st.tone}>{st.label}</StatusBadge>,
-                    subtitle: [
-                      gameRequestLabel(req.requestType) || req.requestType,
-                      req.platform,
-                      req.preferredRegion,
-                    ]
-                      .filter(Boolean)
-                      .join(" · "),
+                    subtitle: [kind, req.platform, req.preferredRegion].filter(Boolean).join(" · "),
                     meta: formatRelative(req.createdAt),
-                    onOpen: () => setEditingId(req.id),
+                    onOpen: () => open(req.id),
                     openLabel: `فتح طلب ${req.productName ?? ""}`,
                     actions:
-                      stageOf(req.status) === "new" ? (
+                      stageOf(req.status) !== "done" ? (
                         <>
                           <Button
                             size="sm"
-                            variant="secondary"
+                            variant="primary"
                             icon={Check}
                             disabled={busy}
-                            onClick={() =>
-                              save({ id: req.id, status: "accepted", userVisibleNote: ACCEPT_NOTE })
-                            }
+                            onClick={() => open(req.id, true)}
                           >
-                            قبول
+                            إضافة
                           </Button>
                           <RejectMenu
                             disabled={busy}
@@ -270,15 +294,16 @@ export default function ProductRequestsView() {
                             }
                           />
                         </>
-                      ) : next ? (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          disabled={busy}
-                          onClick={() => save({ id: req.id, status: next.status })}
+                      ) : req.status === "added" && req.linkedProductId ? (
+                        <a
+                          className="inline-flex min-h-10 items-center gap-2 text-sm font-bold"
+                          target="_blank"
+                          rel="noreferrer"
+                          href={requestProductPath(req.linkedProductId)}
                         >
-                          {next.label}
-                        </Button>
+                          <ExternalLink className="size-4" aria-hidden />
+                          فتح اللعبة
+                        </a>
                       ) : undefined,
                   };
                 }}
@@ -304,6 +329,8 @@ export default function ProductRequestsView() {
       </div>
 
       <RequestSheet
+        key={editing ? editing.id + editing.updatedAt : "closed"}
+        adding={adding}
         req={editing}
         saving={busy}
         onClose={() => setEditingId(null)}
@@ -341,41 +368,24 @@ function RejectMenu({
 
 /** The whole request, and the full reply: any status, the customer's message, the internal note. */
 function RequestSheet({
+  adding,
   req,
   saving,
   onClose,
   onSave,
 }: {
+  adding: boolean;
   req: ProductRequest | null;
   saving: boolean;
   onClose: () => void;
   onSave: (updates: Omit<Update, "id">) => void;
 }) {
-  const [status, setStatus] = useState(req?.status ?? "submitted");
+  const [status, setStatus] = useState(adding ? "added" : (req?.status ?? "submitted"));
   const [adminNote, setAdminNote] = useState(req?.adminNote || "");
-  const [userVisibleNote, setUserVisibleNote] = useState(req?.userVisibleNote || "");
+  const [userVisibleNote, setUserVisibleNote] = useState(adding ? "" : req?.userVisibleNote || "");
   const [linkedProductId, setLinkedProductId] = useState(req?.linkedProductId || "");
-
-  /*
-    Re-seeded whenever the stored request changes. After a quick «قبول» —
-    which stores a canned message for the customer — a form seeded once at
-    page load still held the old values, and saving wrote them back over the
-    newer ones.
-  */
-  useEffect(() => {
-    setStatus(req?.status ?? "submitted");
-    setAdminNote(req?.adminNote || "");
-    setUserVisibleNote(req?.userVisibleNote || "");
-    setLinkedProductId(req?.linkedProductId || "");
-  }, [
-    req?.id,
-    req?.updatedAt,
-    req?.status,
-    req?.adminNote,
-    req?.userVisibleNote,
-    req?.linkedProductId,
-  ]);
-
+  const needsProduct = status === "added";
+  const reference = safeHttpUrl(req?.referenceUrl);
   const st = req ? statusOf(req.status) : null;
 
   return (
@@ -385,7 +395,7 @@ function RequestSheet({
       title={req?.productName || "طلب"}
       description={
         req
-          ? `${gameRequestLabel(req.requestType) || req.requestType} · ${formatRelative(req.createdAt)}`
+          ? `${req.requestType === "game" ? "طلب توفير لعبة" : gameRequestLabel(req.requestType) || req.requestType} · ${formatRelative(req.createdAt)}`
           : undefined
       }
       size="lg"
@@ -398,42 +408,41 @@ function RequestSheet({
           <Button
             variant="primary"
             block
+            disabled={needsProduct && !linkedProductId}
             loading={saving}
             onClick={() => onSave({ status, adminNote, userVisibleNote, linkedProductId })}
           >
-            حفظ التحديث
+            {needsProduct && (req?.status !== "added" || req.linkedProductId !== linkedProductId)
+              ? "تأكيد الإضافة وإرسال الرابط"
+              : "حفظ التحديث"}
           </Button>
         </>
       }
     >
       {req && st ? (
         <div className="space-y-6">
+          {needsProduct && (
+            <ProductPicker req={req} id={linkedProductId} setId={setLinkedProductId} />
+          )}
           <StatusBadge tone={st.tone}>{st.label}</StatusBadge>
           <KeyValue
             columns={2}
             items={[
-              {
-                label: "المنصة / الإصدار",
-                value: `${req.platform || "—"} / ${req.preferredVersion || "—"}`,
-              },
-              /*
-                The region decides price and availability, and the customer's
-                reference link is often the fastest way to the right edition —
-                both were once collected and never shown here.
-              */
-              { label: "المنطقة المطلوبة", value: req.preferredRegion || "—" },
+              { label: "الجهاز", value: req.platform },
+              { label: "الإصدار", value: req.preferredVersion },
+              { label: "المنطقة المطلوبة", value: req.preferredRegion },
               {
                 label: "وسيلة التواصل",
-                value: req.contactMethod || "—",
+                value: req.contactMethod,
                 ltr: true,
                 copy: req.contactMethod || undefined,
               },
               ...(req.gameId ? [{ label: "معرف اللعبة", value: req.gameId, ltr: true }] : []),
               {
                 label: "رابط مرجعي",
-                value: req.referenceUrl ? (
+                value: reference ? (
                   <a
-                    href={req.referenceUrl}
+                    href={reference}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex max-w-full items-center gap-1 underline underline-offset-2"
@@ -442,21 +451,27 @@ function RequestSheet({
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
                     <span className="truncate">{req.referenceUrl}</span>
                   </a>
-                ) : (
-                  "—"
-                ),
+                ) : null,
               },
               { label: "أُرسل", value: formatDate(req.createdAt, { long: true }) },
-            ]}
+            ].filter((item) => Boolean(item.value))}
           />
-          <div className="rounded-lg bg-muted p-3 text-[14px] leading-relaxed whitespace-pre-wrap">
-            <p className="mb-1 text-[12.5px] font-bold text-muted-foreground">ملاحظات العميل</p>
-            {req.notes || "—"}
-          </div>
+          {req.notes && (
+            <div className="rounded-lg bg-muted p-3 text-[14px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <p className="mb-1 text-[12.5px] font-bold text-muted-foreground">ملاحظات العميل</p>
+              {req.notes}
+            </div>
+          )}
 
           <FormSection title="الرد">
             <Field label="الحالة">
-              <SelectInput value={status} onChange={(e) => setStatus(e.target.value)}>
+              <SelectInput
+                value={status}
+                onChange={(e) => {
+                  setStatus(e.target.value);
+                  if (userVisibleNote === req.userVisibleNote) setUserVisibleNote("");
+                }}
+              >
                 {Object.entries(STATUS).map(([value, s]) => (
                   <option key={value} value={value}>
                     {s.label}
@@ -467,35 +482,117 @@ function RequestSheet({
             <Field label="رسالة للعميل" hint="تظهر في سجل طلبه.">
               <TextArea
                 rows={3}
+                maxLength={500}
                 value={userVisibleNote}
                 onChange={(e) => setUserVisibleNote(e.target.value)}
               />
             </Field>
-            <Field label="ربط بمنتج في المتجر" hint="معرف المنتج بعد إضافته.">
-              <TextInput
-                dir="ltr"
-                value={linkedProductId}
-                onChange={(e) => setLinkedProductId(e.target.value)}
-                placeholder="product_xxx"
-              />
-            </Field>
-            {req.linkedProductId ? (
-              <a
-                href={`/product/${req.linkedProductId}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[13px] underline underline-offset-2"
-              >
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                فتح المنتج المرتبط
-              </a>
-            ) : null}
             <Field label="ملاحظة إدارية" hint="داخلية، لا يراها العميل.">
-              <TextArea rows={2} value={adminNote} onChange={(e) => setAdminNote(e.target.value)} />
+              <TextArea
+                rows={2}
+                maxLength={500}
+                value={adminNote}
+                onChange={(e) => setAdminNote(e.target.value)}
+              />
             </Field>
           </FormSection>
         </div>
       ) : null}
     </Sheet>
+  );
+}
+
+function ProductPicker({
+  req,
+  id,
+  setId,
+}: {
+  req: ProductRequest;
+  id: string;
+  setId: (id: string) => void;
+}) {
+  const [query, setQuery] = useState(req.productName);
+  const { store, products, results } = useRequestProducts(query.trim());
+  const selected = products.find((row) => String(row.id) === id);
+  const matches = results.slice(0, 6);
+
+  return (
+    <FormSection
+      title="اللعبة التي سيصل رابطها إلى الزبون"
+      description="اختر النسخة الصحيحة من المنتجات المنشورة."
+    >
+      {selected ? (
+        <div className="flex items-center gap-3 rounded-xl border border-border p-3">
+          <RequestProduct product={selected} />
+          <Button size="sm" variant="ghost" onClick={() => setId("")}>
+            تغيير
+          </Button>
+        </div>
+      ) : (
+        <>
+          <Field label="البحث في المتجر">
+            <TextInput
+              value={query}
+              maxLength={120}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="اكتب اسم اللعبة"
+            />
+          </Field>
+          {store.isPending ? (
+            <p role="status">جارٍ تحميل الألعاب…</p>
+          ) : store.isError ? (
+            <p role="alert">تعذّر تحميل المتجر.</p>
+          ) : matches.length ? (
+            <div className="divide-y divide-border">
+              {matches.map((product) => (
+                <button
+                  key={String(product.id)}
+                  type="button"
+                  className="flex w-full items-center gap-3 rounded-lg p-2 hover:bg-muted"
+                  onClick={() => setId(String(product.id))}
+                >
+                  <RequestProduct product={product} />
+                  <span className="text-sm font-bold">اختيار</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              لم نجد لعبة بهذا الاسم. جرّب اسماً آخر، أو أضف اللعبة ثم حدّث النتائج.
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={
+                "/admin?tab=listings_all&new=1&requestTitle=" + encodeURIComponent(req.productName)
+              }
+              className="inline-flex min-h-10 items-center gap-1 text-sm font-bold underline underline-offset-4"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              إضافة لعبة جديدة <ExternalLink aria-hidden className="size-4" />
+            </a>
+            <Button
+              variant="secondary"
+              size="sm"
+              loading={store.isFetching}
+              onClick={() => void store.refetch()}
+            >
+              تحديث النتائج
+            </Button>
+          </div>
+        </>
+      )}
+      {selected && (
+        <a
+          href={requestProductPath(id)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-10 items-center gap-1 text-sm font-bold underline underline-offset-4"
+        >
+          <ExternalLink className="size-4" aria-hidden /> معاينة رابط اللعبة
+        </a>
+      )}
+    </FormSection>
   );
 }

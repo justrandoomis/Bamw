@@ -41,7 +41,7 @@ const STATUSES = [
 
 const VISIBILITY = [
   { key: "hero", label: "الترويسة والترحيب" },
-  { key: "search", label: "البحث في المتجر" },
+  { key: "search", label: "البحث واستقبال طلبات جديدة" },
   { key: "how_it_works", label: "كيف تعمل الخدمة" },
   { key: "history", label: "طلبات الزبون السابقة" },
 ];
@@ -74,12 +74,6 @@ export function AddGamePageEditor() {
         <Panel>
           <FormSection title="الترويسة" description="أول ما يراه الزبون أعلى الصفحة.">
             <TextField
-              label="الشارة"
-              value={config.hero_badge_ar}
-              placeholder="طلب خاص"
-              onChange={(v) => update("hero_badge_ar", v)}
-            />
-            <TextField
               label="العنوان"
               value={config.hero_title_ar}
               onChange={(v) => update("hero_title_ar", v)}
@@ -91,7 +85,7 @@ export function AddGamePageEditor() {
               onChange={(v) => update("hero_subtitle_ar", v)}
             />
           </FormSection>
-          <FormSection title="نقاط الثقة" description="شارات قصيرة تحت الترويسة.">
+          <FormSection title="نقاط الثقة" description="تظهر أسفل شرح خطوات الخدمة.">
             <TrustItemsEditor
               items={config.trust_items || []}
               onChange={(items) => update("trust_items", items)}
@@ -138,7 +132,10 @@ export function AddGamePageEditor() {
               onChange={(v) => update("catalog_match_description_ar", v)}
             />
           </FormSection>
-          <FormSection title="غير موجودة" description="لا نتيجة، فيكتب الزبون الاسم بنفسه.">
+          <FormSection
+            title="غير موجودة"
+            description="يظهر زر الطلب بعد التحقق من الاسم في المتجر."
+          >
             <TextField
               label="العنوان"
               value={config.not_found_title_ar}
@@ -151,7 +148,7 @@ export function AddGamePageEditor() {
               onChange={(v) => update("not_found_description_ar", v)}
             />
             <TextField
-              label="زر الإدخال اليدوي"
+              label="زر طلب اللعبة"
               value={config.manual_request_cta_ar}
               onChange={(v) => update("manual_request_cta_ar", v)}
             />
@@ -219,11 +216,16 @@ export function AddGamePageEditor() {
 
       {section === "submit" && (
         <Panel>
-          <FormSection title="المراجعة والإرسال">
+          <FormSection title="تفاصيل الطلب والإرسال">
             <TextField
-              label="عنوان خطوة المراجعة"
-              value={config.review_title_ar}
-              onChange={(v) => update("review_title_ar", v)}
+              label="عنوان النموذج"
+              value={config.form_title_ar}
+              onChange={(v) => update("form_title_ar", v)}
+            />
+            <TextField
+              label="تعليمات النموذج"
+              value={config.form_helper_ar}
+              onChange={(v) => update("form_helper_ar", v)}
             />
             <TextField
               label="زر الإرسال"
@@ -265,7 +267,10 @@ export function AddGamePageEditor() {
               onChange={(v) => update("history_empty_description_ar", v)}
             />
           </FormSection>
-          <FormSection title="الزائر غير المسجّل" description="يُطلب منه تسجيل الدخول أولاً.">
+          <FormSection
+            title="الزائر غير المسجّل"
+            description="يمكن للزائر البحث أولاً. يظهر التنبيه عند طلب لعبة."
+          >
             <TextField
               label="العنوان"
               value={config.login_gate_title_ar}

@@ -30,6 +30,15 @@ const db: FakeD1 = createSqliteD1();
 (globalThis as Record<string, unknown>)["__TEST_D1__"] = db;
 let viewer: { id: string; isAdmin: boolean; phone?: string; email?: string };
 
+const catalogue = [
+  { id: "prd_link", title: "Super Mario Party", titleAr: "سوبر ماريو بارتي", price: 15000 },
+  { id: "prd_hidden", title: "Draft game", price: 15000, hidden: true },
+];
+vi.mock("@/lib/db.server", async (original) => ({
+  ...(await original<typeof import("@/lib/db.server")>()),
+  getStore: () => Promise.resolve({ products: catalogue }),
+}));
+vi.mock("@/lib/member-notify.server", { spy: true });
 vi.mock("@/lib/env.server", () => ({
   env: () => undefined,
   getEnv: () => ({ bananto: (globalThis as Record<string, unknown>)["__TEST_D1__"] }),
@@ -146,9 +155,7 @@ describe("what the admin's requests screen receives", () => {
 
     const [mine] = await list();
     expect(mine!.productName).toBe("Final Fantasy VII Rebirth");
-    expect(mine!.statusHistory).toEqual([
-      expect.objectContaining({ status: "submitted" }),
-    ]);
+    expect(mine!.statusHistory).toEqual([expect.objectContaining({ status: "submitted" })]);
   });
 
   it("does not show one customer another customer's request", async () => {
@@ -163,7 +170,11 @@ describe("what the customer is allowed to see", () => {
     await post(submission);
     viewer = { id: "usr_admin", isAdmin: true };
     const [{ id }] = await list();
-    await patch({ id, adminNote: "المورد يطلب 40 ألف — لا تقبل بأقل", userVisibleNote: "قيد المراجعة" });
+    await patch({
+      id,
+      adminNote: "المورد يطلب 40 ألف — لا تقبل بأقل",
+      userVisibleNote: "قيد المراجعة",
+    });
 
     viewer = { id: "usr_9", isAdmin: false };
     const [mine] = await list();
@@ -221,7 +232,7 @@ describe("what an admin action does to the stored request", () => {
     const [{ id }] = await list();
 
     await accept(id);
-    await patch({ id, status: "added" });
+    await patch({ id, status: "added", linkedProductId: "prd_link" });
 
     const [after] = await list();
     // The trail was re-read as "[]" every time and written back over the real
@@ -260,6 +271,52 @@ describe("what an admin action does to the stored request", () => {
     expect(after!.userVisibleNote).toBeUndefined();
     // Absent still means "no opinion" — the note the request did not mention.
     expect(after!.adminNote).toBe("ملاحظة");
+  });
+
+  it("checks both storefront titles and keeps requests for games without a listing", async () => {
+    for (const productName of ["super  Mario Party™", "سوبر ماريو بارتي"]) {
+      const response = await post({ productName });
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({ productId: "prd_link" });
+    }
+    expect((await post({ productName: "Draft game" })).status).toBe(200);
+    expect(
+      (await post({ productName: "Super Mario Party", requestType: "game_details" })).status,
+    ).toBe(200);
+    expect(await list()).toHaveLength(2);
+  });
+
+  it("creates one open request per member and type despite case and whitespace changes", async () => {
+    await post(submission);
+    expect((await post({ ...submission, productName: "final  fantasy vii rebirth" })).status).toBe(
+      400,
+    );
+    expect(await list()).toHaveLength(1);
+  });
+
+  it("requires an active listing and sends its direct link to the owner only once", async () => {
+    const { notifyMember } = await import("@/lib/member-notify.server");
+    await post(submission);
+    viewer = { id: "usr_admin", isAdmin: true };
+    const [{ id }] = await list();
+    for (const linkedProductId of ["", "prd_hidden", "https://example.com"]) {
+      expect((await patch({ id, status: "added", linkedProductId })).status).toBe(400);
+    }
+    expect(notifyMember).not.toHaveBeenCalled();
+    expect((await patch({ id, status: "added", linkedProductId: "prd_link" })).status).toBe(200);
+    expect((await patch({ id, status: "added", linkedProductId: "prd_link" })).status).toBe(200);
+    expect(notifyMember).toHaveBeenCalledTimes(1);
+    expect(notifyMember).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: "usr_9",
+        type: "request_update",
+        path: "/product/prd_link",
+        button: "فتح اللعبة",
+      }),
+    );
+    expect((await patch({ id, status: "rejected", expectedUpdatedAt: "stale" })).status).toBe(409);
+    const [after] = await list();
+    expect(after).toMatchObject({ status: "added", linkedProductId: "prd_link" });
   });
 
   it("does not move the trail when the status did not change", async () => {

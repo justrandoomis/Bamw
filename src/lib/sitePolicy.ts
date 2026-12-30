@@ -62,6 +62,8 @@ export function resolvePolicy(stored: PolicyData | undefined): PolicyData {
     ...base,
     title_ar: base.title_ar || "سياسة المتجر",
     subtitle_ar: base.subtitle_ar || "الشروط والحقوق والضمان والاسترجاع والاستخدام الصحيح",
-    sections: mergePolicySections(shippedPolicySections(), base.sections),
+    sections: mergePolicySections(shippedPolicySections(), base.sections).filter(
+      (s) => s.published !== false,
+    ),
   };
 }

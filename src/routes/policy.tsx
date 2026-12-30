@@ -29,8 +29,11 @@ export const Route = createFileRoute("/policy")({
   */
   loader: async () => {
     let stored: PolicyData | undefined;
+    let trade: PolicyData | undefined;
     try {
-      stored = (await loadSiteContent()).policy;
+      const content = await loadSiteContent();
+      stored = content.policy;
+      trade = content.tradePolicy;
     } catch (error) {
       console.error("[policy:store_unreadable]", error);
     }
@@ -38,19 +41,22 @@ export const Route = createFileRoute("/policy")({
     // because whatever a route loader imports statically is not code-split.
     const { resolvePolicy } = await import("@/lib/sitePolicy");
     // Admin-only slot notes never enter the hydration payload.
-    return { policy: stripAdminNotes(resolvePolicy(stored)) };
+    return {
+      policy: stripAdminNotes(resolvePolicy(stored)),
+      trade: trade?.sections?.length ? stripAdminNotes(trade) : undefined,
+    };
   },
   component: PolicyPage,
 });
 
 function PolicyPage() {
-  const { policy } = Route.useLoaderData();
+  const { policy, trade } = Route.useLoaderData();
 
   return (
     <div className="min-h-screen bg-background">
       <PageHeader />
       <main>
-        <PolicyView policy={policy} />
+        <PolicyView policy={policy} trade={trade} />
       </main>
     </div>
   );

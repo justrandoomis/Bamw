@@ -40,6 +40,7 @@ export function shippedFaqItems(): FaqItem[] {
 export function mergeFaq<T extends { id: string; published?: boolean; sort_order?: number }>(
   base: T[],
   stored: T[] | undefined,
+  includeHidden = false,
 ): T[] {
   const byId = new Map(base.map((entry) => [entry.id, entry]));
   for (const entry of stored ?? []) {
@@ -48,7 +49,7 @@ export function mergeFaq<T extends { id: string; published?: boolean; sort_order
     byId.set(entry.id, existing ? { ...existing, ...entry } : entry);
   }
   return [...byId.values()]
-    .filter((entry) => entry.published !== false)
+    .filter((entry) => includeHidden || entry.published !== false)
     .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 }
 
@@ -66,6 +67,6 @@ export function faqMoreHref(item: FaqItem): string | undefined {
     perfectly good way off the site — which is exactly what this guard exists
     to prevent, and exactly what "starts with /" lets through.
   */
-  if (!href || !href.startsWith("/") || href.startsWith("//")) return undefined;
+  if (!href || !/^\/(?!\/)/.test(href) || /[\\\s]/.test(href)) return undefined;
   return href;
 }

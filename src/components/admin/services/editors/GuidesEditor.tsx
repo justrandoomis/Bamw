@@ -1,3 +1,6 @@
+import { OrderControls, PublishRow } from "./OrderControls";
+import { shippedGuides } from "@/lib/siteGuides";
+import { serviceSearch } from "@/lib/service-search";
 import { BookOpen, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -11,7 +14,6 @@ import {
   Field,
   FormSection,
   IconButton,
-  Panel,
   Sheet,
   Tabs,
   tabPanelId,
@@ -31,6 +33,7 @@ interface GuidesEditorProps {
   onChange: (guides: GuideItem[]) => void;
 }
 
+const builtIn = new Set(shippedGuides().map((g) => g.id));
 const stepsLabel = (n: number) =>
   plural(n, { zero: "بلا خطوات", one: "خطوة واحدة", two: "خطوتان", few: "خطوات", many: "خطوة" });
 
@@ -44,6 +47,7 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
   const [search, setSearch] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [newId, setNewId] = useState<string | null>(null);
+  const [activeStep, setActiveStep] = useState<string | null>(null);
   const [tab, setTab] = useState<"details" | "steps">("details");
   const { confirm, dialog } = useConfirm();
 
@@ -89,9 +93,10 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
       id: "step_" + Date.now().toString(36),
       title_ar: "",
       description_ar: "",
-      sort_order: (guide.steps?.length || 0) + 1,
+      sort_order: Math.max(0, ...(guide.steps ?? []).map((step) => step.sort_order || 0)) + 1,
     };
     updateGuide(guideId, { steps: [...(guide.steps || []), newStep] });
+    setActiveStep(newStep.id);
   };
 
   const updateStep = (guideId: string, stepId: string, patch: Partial<GuideStep>) => {
@@ -105,21 +110,27 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
     const guide = guides.find((g) => g.id === guideId);
     if (!guide) return;
     updateGuide(guideId, {
-      steps: (guide.steps || []).filter((s) => s.id !== stepId),
+      steps: (guide.steps || [])
+        .filter((s) => s.id !== stepId)
+        .map((step, index) => ({ ...step, sort_order: index + 1 })),
     });
   };
 
   const handleImportResult = (result: ServiceParseResult<GuideItem[]>) => {
     if (result.data && Array.isArray(result.data)) {
-      onChange([...(guides || []), ...result.data]);
+      onChange(
+        [
+          ...guides,
+          ...result.data.filter((g) => !guides.some((existing) => existing.id === g.id)),
+        ].map((g, i) => ({ ...g, sort_order: i + 1 })),
+      );
     }
   };
 
   const rows = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return guides;
+    const matches = serviceSearch(search);
     return guides.filter((g) =>
-      `${g.title_ar ?? ""} ${g.category ?? ""} ${g.slug ?? ""}`.toLowerCase().includes(term),
+      matches(g.title_ar, g.category, g.slug, ...(g.steps ?? []).map((step) => step.title_ar)),
     );
   }, [guides, search]);
 
@@ -201,7 +212,10 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
             header: "الدليل",
             cell: (g) => (
               <div className="min-w-0">
-                <p className="truncate font-semibold">{g.title_ar || "دليل بلا عنوان"}</p>
+                <p className="truncate font-semibold">
+                  {g.published === false ? "مخفي · " : ""}
+                  {g.title_ar || "دليل بلا عنوان"}
+                </p>
                 <p className="truncate text-[13px] text-muted-foreground">{g.category || "عام"}</p>
               </div>
             ),
@@ -232,7 +246,7 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
           const missing = missingPictures(g);
           return {
             title: g.title_ar || "دليل بلا عنوان",
-            subtitle: g.category || "عام",
+            subtitle: (g.published === false ? "مخفي · " : "") + (g.category || "عام"),
             meta: [
               stepsLabel(g.steps?.length || 0),
               g.estimated_time,
@@ -270,13 +284,20 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
         footer={
           <ItemSheetFooter
             onDone={closeSheet}
-            onDelete={() => void deleteGuide()}
+            onDelete={guide && builtIn.has(guide.id) ? undefined : () => void deleteGuide()}
             deleteLabel="حذف الدليل"
           />
         }
       >
         {guide ? (
           <div className="space-y-4">
+            <PublishRow
+              rows={guides}
+              item={guide}
+              label="الدليل"
+              onChange={onChange}
+              onPublish={(published) => updateGuide(guide.id, { published })}
+            />
             <Tabs<"details" | "steps">
               label="أجزاء الدليل"
               idPrefix="guide"
@@ -308,6 +329,22 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
                       rows={3}
                       value={guide.description_ar || ""}
                       onChange={(e) => updateGuide(guide.id, { description_ar: e.target.value })}
+                    />
+                  </Field>
+                </FormSection>
+                <FormSection title="تنبيهات قبل البدء">
+                  <Field label="ملاحظة">
+                    <TextArea
+                      rows={2}
+                      value={guide.note_ar || ""}
+                      onChange={(e) => updateGuide(guide.id, { note_ar: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="تحذير">
+                    <TextArea
+                      rows={2}
+                      value={guide.warning_ar || ""}
+                      onChange={(e) => updateGuide(guide.id, { warning_ar: e.target.value })}
                     />
                   </Field>
                 </FormSection>
@@ -353,18 +390,32 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
                   <EmptyState title="لا خطوات بعد" compact />
                 ) : null}
                 {(guide.steps || []).map((step, sIdx) => (
-                  <Panel
+                  <details
                     key={step.id || sIdx}
-                    title={`الخطوة ${sIdx + 1}`}
-                    actions={
-                      <IconButton
-                        icon={Trash2}
-                        label={`حذف الخطوة ${sIdx + 1}`}
-                        onClick={() => void deleteStep(step, sIdx)}
-                      />
-                    }
+                    className="rounded-xl border border-border bg-card p-3"
+                    open={step.id === activeStep}
+                    onToggle={(e) => {
+                      if (e.currentTarget.open) setActiveStep(step.id);
+                      else setActiveStep((current) => (current === step.id ? null : current));
+                    }}
                   >
+                    <summary className="cursor-pointer py-2 text-sm font-bold leading-6">
+                      {sIdx + 1}. {step.title_ar || "خطوة جديدة"}
+                    </summary>
                     <div className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <OrderControls
+                          rows={guide.steps}
+                          item={step}
+                          label={"الخطوة " + (sIdx + 1)}
+                          onChange={(steps) => updateGuide(guide.id, { steps })}
+                        />
+                        <IconButton
+                          icon={Trash2}
+                          label={"حذف الخطوة " + (sIdx + 1)}
+                          onClick={() => void deleteStep(step, sIdx)}
+                        />
+                      </div>
                       <Field label="عنوان الخطوة">
                         <TextInput
                           value={step.title_ar || ""}
@@ -418,7 +469,7 @@ export function GuidesEditor({ guides, onChange }: GuidesEditorProps) {
                         </Field>
                       </div>
                     </div>
-                  </Panel>
+                  </details>
                 ))}
                 <Button variant="secondary" block icon={Plus} onClick={() => addStep(guide.id)}>
                   خطوة جديدة

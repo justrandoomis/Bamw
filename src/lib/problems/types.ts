@@ -65,7 +65,7 @@ export interface SolutionStep {
 }
 
 export interface Problem {
-  /** Stable public ID — also the URL hash, e.g. /problem_solution#LOGIN_001 */
+  /** Stable public ID — also the URL hash, e.g. /problem#LOGIN_001 */
   id: string;
   emoji: string;
   title: string;

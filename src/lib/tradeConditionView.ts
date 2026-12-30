@@ -79,12 +79,16 @@ export function describeSelections(raw: unknown, rules: readonly TradeRule[]): C
     byCategoryKey.set(`${rule.category} ${rule.key}`, rule);
   }
 
-  const categories = Object.keys(selections).sort((a, b) => {
-    const ai = CATEGORY_ORDER.indexOf(a);
-    const bi = CATEGORY_ORDER.indexOf(b);
-    /* A category the order does not know about goes last, not first. */
-    return (ai === -1 ? Number.MAX_SAFE_INTEGER : ai) - (bi === -1 ? Number.MAX_SAFE_INTEGER : bi);
-  });
+  const categories = Object.keys(selections)
+    .filter((cat) => !["offline_game_id", "offline_game_title"].includes(cat))
+    .sort((a, b) => {
+      const ai = CATEGORY_ORDER.indexOf(a);
+      const bi = CATEGORY_ORDER.indexOf(b);
+      /* A category the order does not know about goes last, not first. */
+      return (
+        (ai === -1 ? Number.MAX_SAFE_INTEGER : ai) - (bi === -1 ? Number.MAX_SAFE_INTEGER : bi)
+      );
+    });
 
   return categories.map((category) => {
     const value = selections[category] ?? "";
@@ -93,7 +97,10 @@ export function describeSelections(raw: unknown, rules: readonly TradeRule[]): C
       category,
       categoryLabel: CATEGORY_LABEL_AR[category] ?? category,
       value,
-      valueLabel: rule?.label_ar || rule?.label_en || value,
+      valueLabel:
+        category === "payout_method" && value === "offline_game"
+          ? "لعبة أوفلاين"
+          : rule?.label_ar || rule?.label_en || value,
       percent: typeof rule?.percent === "number" ? rule.percent : 0,
       unknown: !rule,
     };
@@ -109,7 +116,7 @@ export function describeSelections(raw: unknown, rules: readonly TradeRule[]): C
  * the quote was calculated from — settling a trade as store credit for someone
  * who asked for cash is a real mistake with the customer's money in it.
  */
-export function payoutMethodOf(raw: unknown): "store_credit" | "cash" | null {
+export function payoutMethodOf(raw: unknown): "store_credit" | "cash" | "offline_game" | null {
   const value = parseSelections(raw)["payout_method"];
-  return value === "cash" || value === "store_credit" ? value : null;
+  return value === "cash" || value === "store_credit" || value === "offline_game" ? value : null;
 }

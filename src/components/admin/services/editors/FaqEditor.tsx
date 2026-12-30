@@ -1,3 +1,6 @@
+import { OrderControls, PublishRow } from "./OrderControls";
+import { shippedFaqCategories, shippedFaqItems } from "@/lib/siteFaq";
+import { serviceSearch } from "@/lib/service-search";
 import { HelpCircle, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -30,6 +33,8 @@ interface FaqEditorProps {
   onChangeFaq: (faqs: FaqItem[]) => void;
 }
 
+const builtIn = new Set(shippedFaqItems().map((item) => item.id));
+const baseCategories = new Set(shippedFaqCategories().map((item) => item.id));
 const NO_CATEGORY = "__none";
 
 /**
@@ -68,7 +73,13 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
         : "القسم فارغ.",
       confirmLabel: "حذف القسم",
     });
-    if (ok) onChangeCategories(categories.filter((c) => c.id !== category.id));
+    if (!ok) return;
+    onChangeCategories(
+      baseCategories.has(category.id)
+        ? categories.map((c) => (c.id === category.id ? { ...c, published: false } : c))
+        : categories.filter((c) => c.id !== category.id),
+    );
+    if (categoryFilter[0] === category.id) setCategoryFilter([]);
   };
 
   // --- FAQs Management ---
@@ -78,11 +89,14 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
       ...faq,
       {
         id,
-        category_id: categories[0]?.id || "",
+        category_id:
+          categoryFilter[0] === NO_CATEGORY
+            ? ""
+            : categoryFilter[0] || categories.find((c) => c.published !== false)?.id || "",
         question_ar: "",
         answer_ar: "",
         keywords: "",
-        sort_order: faq.length + 1,
+        sort_order: Math.max(0, ...faq.map((f) => f.sort_order || 0)) + 1,
         featured: false,
         published: true,
         created_at: new Date().toISOString(),
@@ -115,19 +129,22 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         }));
-        onChangeFaq([...faq, ...mappedFaqs]);
+        onChangeFaq(
+          [...faq, ...mappedFaqs.filter((f) => !faq.some((existing) => existing.id === f.id))].map(
+            (f, i) => ({ ...f, sort_order: i + 1 }),
+          ),
+        );
       }
     }
   };
 
   const rows = useMemo(() => {
-    const term = search.trim().toLowerCase();
+    const matches = serviceSearch(search);
     const filter = categoryFilter[0];
     return faq.filter((f) => {
       if (filter === NO_CATEGORY && categories.some((c) => c.id === f.category_id)) return false;
       if (filter && filter !== NO_CATEGORY && f.category_id !== filter) return false;
-      if (!term) return true;
-      return `${f.question_ar} ${f.answer_ar} ${f.keywords ?? ""}`.toLowerCase().includes(term);
+      return matches(f.question_ar, f.answer_ar, f.keywords, f.question_en, f.answer_en);
     });
   }, [faq, categories, search, categoryFilter]);
 
@@ -230,7 +247,8 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
                 key: "cat",
                 header: "القسم",
                 width: "w-[230px]",
-                cell: (f) => categoryName(f.category_id) || "—",
+                cell: (f) =>
+                  (f.published === false ? "مخفي · " : "") + (categoryName(f.category_id) || "—"),
               },
               {
                 key: "more",
@@ -250,7 +268,9 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
             card={(f) => ({
               title: f.question_ar || "سؤال بلا نص",
               subtitle: firstLine(f.answer_ar, 70) || "بلا إجابة",
-              meta: categoryName(f.category_id) || "بدون قسم",
+              meta:
+                (f.published === false ? "مخفي · " : "") +
+                (categoryName(f.category_id) || "بدون قسم"),
             })}
             empty={
               faq.length === 0 ? (
@@ -276,7 +296,7 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
       {activeTab === "categories" && (
         <Panel
           title="أقسام الأسئلة"
-          description="تجمع الأسئلة في صفحة الأسئلة الشائعة."
+          description="رتّب الأقسام بالسهمين. أسئلة القسم المخفي تبقى ضمن أسئلة أخرى."
           flush
           actions={
             <Button variant="secondary" size="sm" icon={Plus} onClick={addCategory}>
@@ -291,7 +311,13 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
               {categories.map((c) => {
                 const used = faq.filter((f) => f.category_id === c.id).length;
                 return (
-                  <li key={c.id} className="flex items-center gap-2 px-4 py-2.5">
+                  <li key={c.id} className="flex flex-wrap items-center gap-2 px-3 py-2.5">
+                    <OrderControls
+                      rows={categories}
+                      item={c}
+                      label={c.name_ar || "القسم"}
+                      onChange={onChangeCategories}
+                    />
                     <div className="min-w-0 flex-1">
                       <TextInput
                         aria-label="اسم القسم"
@@ -309,11 +335,29 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
                         many: "سؤالاً",
                       })}
                     </span>
-                    <IconButton
-                      icon={Trash2}
-                      label={`حذف قسم ${c.name_ar}`}
-                      onClick={() => void removeCategory(c)}
-                    />
+                    {baseCategories.has(c.id) ? (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() =>
+                          onChangeCategories(
+                            categories.map((item) =>
+                              item.id === c.id
+                                ? { ...item, published: item.published === false }
+                                : item,
+                            ),
+                          )
+                        }
+                      >
+                        {c.published === false ? "إظهار" : "إخفاء"}
+                      </Button>
+                    ) : (
+                      <IconButton
+                        icon={Trash2}
+                        label={"حذف قسم " + c.name_ar}
+                        onClick={() => void removeCategory(c)}
+                      />
+                    )}
                   </li>
                 );
               })}
@@ -331,13 +375,20 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
         footer={
           <ItemSheetFooter
             onDone={closeSheet}
-            onDelete={() => void deleteOpen()}
+            onDelete={open && builtIn.has(open.id) ? undefined : () => void deleteOpen()}
             deleteLabel="حذف السؤال"
           />
         }
       >
         {open ? (
           <div className="space-y-4">
+            <PublishRow
+              rows={faq}
+              item={open}
+              label="السؤال"
+              onChange={onChangeFaq}
+              onPublish={(value) => updateFaq(open.id, "published", value)}
+            />
             <Field label="السؤال" required>
               <TextInput
                 value={open.question_ar}
@@ -381,11 +432,27 @@ export function FaqEditor({ categories, faq, onChangeCategories, onChangeFaq }: 
             >
               <TextInput
                 dir="ltr"
-                value={(open as { more_href?: string }).more_href || ""}
-                onChange={(e) => updateFaq(open.id, "more_href" as never, e.target.value)}
+                value={open.more_href || ""}
+                onChange={(e) => updateFaq(open.id, "more_href", e.target.value)}
                 placeholder="/account_guides#login-method-1"
               />
             </Field>
+            <Field
+              label="كلمات البحث"
+              hint="أضف صيغاً أخرى للسؤال أو أسماء القوائم التي يبحث عنها الزبون."
+            >
+              <TextInput
+                value={open.keywords || ""}
+                onChange={(e) => updateFaq(open.id, "keywords", e.target.value)}
+              />
+            </Field>
+            <details className="rounded-xl border border-border p-3">
+              <summary className="cursor-pointer text-sm font-bold">معاينة الإجابة</summary>
+              <h3 className="mt-3 text-sm font-bold">{open.question_ar}</h3>
+              <p className="mt-1 whitespace-pre-line text-sm leading-7 text-muted-foreground">
+                {open.answer_ar}
+              </p>
+            </details>
           </div>
         ) : null}
       </Sheet>

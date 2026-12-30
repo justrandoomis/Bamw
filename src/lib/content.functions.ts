@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { mergeContent, type ContentDoc } from "./content";
+import { publicContent, type ContentDoc } from "./content";
 
 /**
  * Public read of the editable site content, usable from route loaders during
@@ -19,6 +19,6 @@ export const loadSiteContent = createServerFn({ method: "GET" }).handler(
     */
     const { getStoreMeta } = await import("./db.server");
     const store = (await getStoreMeta()) as { content?: unknown };
-    return mergeContent(store?.content);
+    return publicContent(store?.content);
   },
 );

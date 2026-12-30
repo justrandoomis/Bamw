@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { randomId } from "@/lib/crypto.server";
-import { d1All, d1First, d1Run, ensureSchema, getD1 } from "@/lib/d1.server";
+import { d1All, d1First, d1RunChanges, ensureSchema, getD1 } from "@/lib/d1.server";
 import { body, guard, json } from "@/lib/http.server";
 import { getSessionUser, requireAdmin, requireUser } from "@/lib/session.server";
 import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
 import type { ProductRequest } from "@/lib/types";
+import { listedTitles, requestProductPath, requestTitleKey } from "@/lib/request-game-match";
+import { isProductPurchasable } from "@/lib/purchasable";
 import { toProductRequest, type ProductRequestRow } from "@/lib/product-requests";
 import { redactProductRequestForMember } from "@/lib/redaction";
 
@@ -43,7 +45,14 @@ export const Route = createFileRoute("/api/game-requests")({
             request whose name, date, contact method and status trail were all
             `undefined`. That is the blank game name in the admin list.
           */
-          if (user.isAdmin) {
+          const params = new URL(request.url).searchParams;
+          if (user.isAdmin && params.get("pending") === "1") {
+            const result = await d1First<{ count: number }>(
+              "SELECT COUNT(*) AS count FROM product_requests WHERE status IN ('submitted', 'under_review')",
+            );
+            return json({ count: result?.count ?? 0 });
+          }
+          if (user.isAdmin && params.get("mine") !== "1") {
             const rows = await d1All<ProductRequestRow>(
               "SELECT * FROM product_requests ORDER BY created_at DESC",
             );
@@ -86,34 +95,26 @@ export const Route = createFileRoute("/api/game-requests")({
           if (!throttle.allowed) return rateLimitResponse(throttle.retryAfter);
 
           const input = await body<Record<string, unknown>>(request);
-          const productName = clean(input["productName"], 120);
+          const productName = clean(input["productName"], 120).replace(/\s+/g, " ");
           const requestType = clean(input["requestType"], 40) || "game";
 
           if (productName.length < 2) {
             return json({ error: "اسم المنتج مطلوب" }, { status: 400 });
           }
 
-          /*
-            Duplicate detection, per request *type*.
-
-            It used to key on the member and the product name alone, which was
-            right while every request meant the same thing — «please stock this
-            game». It stopped being right when a listing started offering three
-            different things to ask for about a game the shop already sells:
-            somebody who asked for the details of «Fire Emblem: Three Houses»
-            and then asked for an online account of it was told they had
-            already requested that product, and the second ask was lost.
-          */
-          const existing = await d1First<{ id: string }>(
-            `SELECT id FROM product_requests
-              WHERE user_id = ? AND product_name = ? AND request_type = ?
-                AND status IN ('submitted', 'under_review', 'accepted', 'sourcing')`,
-            user.id,
-            productName,
-            requestType,
-          );
-          if (existing) {
-            return json({ error: "لديك طلب مسبق قيد المراجعة لنفس المنتج" }, { status: 400 });
+          if (requestType === "game") {
+            const { getStore } = await import("@/lib/db.server");
+            const store = await getStore();
+            if (store.content?.addGame?.enabled === false) {
+              return json({ error: "الخدمة متوقفة مؤقتاً" }, { status: 403 });
+            }
+            const match = listedTitles(store.products ?? []).get(requestTitleKey(productName))?.[0];
+            if (match) {
+              return json(
+                { error: "اللعبة متوفرة في المتجر", productId: match.id },
+                { status: 409 },
+              );
+            }
           }
 
           const now = new Date().toISOString();
@@ -136,12 +137,18 @@ export const Route = createFileRoute("/api/game-requests")({
             updatedAt: now,
           };
 
-          await d1Run(
+          // One statement so simultaneous submissions cannot both notify staff.
+          const inserted = await d1RunChanges(
             `INSERT INTO product_requests (
                id, user_id, request_type, product_name, game_id, platform, product_category,
                reference_url, notes, preferred_version, preferred_region, contact_method,
                status, status_history, created_at, updated_at
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+             WHERE NOT EXISTS (
+               SELECT 1 FROM product_requests WHERE user_id = ? AND request_type = ?
+                 AND product_name = ? COLLATE NOCASE
+                 AND status IN ('submitted', 'under_review', 'accepted', 'sourcing', 'available')
+             )`,
             row.id,
             row.userId,
             row.requestType,
@@ -158,7 +165,13 @@ export const Route = createFileRoute("/api/game-requests")({
             JSON.stringify(row.statusHistory),
             row.createdAt,
             row.updatedAt,
+            row.userId,
+            row.requestType,
+            row.productName,
           );
+          if (!inserted) {
+            return json({ error: "لديك طلب مسبق قيد المراجعة لنفس المنتج" }, { status: 400 });
+          }
 
           /*
             Through the outbox, keyed on the request id: a re-submitted form is
@@ -178,9 +191,8 @@ export const Route = createFileRoute("/api/game-requests")({
                 dedupeKey: `game_request:${row.id}`,
               },
               async () => {
-                const { notifyAdminGameRequest } = await import(
-                  "@/lib/telegram-notifications.server"
-                );
+                const { notifyAdminGameRequest } =
+                  await import("@/lib/telegram-notifications.server");
                 return notifyAdminGameRequest(requestPayload);
               },
             );
@@ -202,6 +214,7 @@ export const Route = createFileRoute("/api/game-requests")({
             adminNote?: string;
             userVisibleNote?: string;
             linkedProductId?: string;
+            expectedUpdatedAt?: string;
           }>(request);
 
           const id = clean(input.id, 60);
@@ -237,35 +250,68 @@ export const Route = createFileRoute("/api/game-requests")({
           const patched = (incoming: string | undefined, max: number, current?: string) =>
             incoming === undefined ? (current ?? null) : clean(incoming, max) || null;
 
+          if (!Object.hasOwn(REQUEST_STATUS_TEXT, newStatus)) {
+            return json({ error: "حالة الطلب غير صالحة" }, { status: 400 });
+          }
+          const changed = () =>
+            json({ error: "تغيّر الطلب منذ فتحه. راجعه مجدداً." }, { status: 409 });
+          if (
+            input.expectedUpdatedAt !== undefined &&
+            input.expectedUpdatedAt !== existing.updatedAt
+          ) {
+            return changed();
+          }
+          const linkedId = patched(input.linkedProductId, 100, existing.linkedProductId);
+          const notify =
+            newStatus !== existing.status ||
+            (newStatus === "added" && linkedId !== (existing.linkedProductId ?? null));
+          if (newStatus === "added" && notify) {
+            if (!linkedId)
+              return json({ error: "اختر لعبة من المتجر قبل إبلاغ الزبون." }, { status: 400 });
+            const { getStore } = await import("@/lib/db.server");
+            const product = (await getStore()).products?.find(
+              (item) => String(item.id) === linkedId,
+            );
+            if (!isProductPurchasable(product)) {
+              return json(
+                { error: "اللعبة غير متاحة للشراء. انشرها في المتجر أولاً." },
+                { status: 400 },
+              );
+            }
+          }
           const history = [...existing.statusHistory];
           if (newStatus !== existing.status) {
             history.push({
               status: newStatus,
               timestamp: now,
-              note: input.userVisibleNote || undefined,
+              note: clean(input.userVisibleNote, 500) || undefined,
             });
           }
 
-          await d1Run(
+          const saved = await d1RunChanges(
             `UPDATE product_requests SET 
              status = ?, admin_note = ?, user_visible_note = ?, linked_product_id = ?, status_history = ?, updated_at = ?
-             WHERE id = ?`,
+             WHERE id = ? AND updated_at = ? AND status = ?`,
             newStatus,
             patched(input.adminNote, 500, existing.adminNote),
             patched(input.userVisibleNote, 500, existing.userVisibleNote),
-            patched(input.linkedProductId, 100, existing.linkedProductId),
+            linkedId,
             JSON.stringify(history),
             now,
             id,
+            existing.updatedAt,
+            existing.status,
           );
+          if (!saved) return changed();
 
           // The member hears where their request stands, on whichever channel reaches them.
-          if (existing.userId && newStatus !== existing.status) {
+          if (existing.userId && notify) {
+            const product = newStatus === "added" ? linkedId : null;
             const { notifyMember } = await import("@/lib/member-notify.server");
             await notifyMember({
               type: "request_update",
               userId: existing.userId,
-              key: `game:${existing.id}:${newStatus}:${new Date().toISOString().slice(0, 13)}`,
+              key: `game:${existing.id}:${newStatus}:${now}`,
               title: "تحديث على طلب اللعبة",
               body: [
                 existing.productName,
@@ -274,8 +320,8 @@ export const Route = createFileRoute("/api/game-requests")({
               ]
                 .filter(Boolean)
                 .join("\n"),
-              path: "/add_game",
-              button: "متابعة الطلب",
+              path: product ? requestProductPath(product) : "/add_game#requests",
+              button: product ? "فتح اللعبة" : "متابعة الطلب",
             });
           }
 

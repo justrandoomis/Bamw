@@ -196,7 +196,17 @@ export function ListingsView({
   /** Ids with a visibility change on the way, so their buttons wait. */
   const [toggling, setToggling] = useState<Set<string>>(new Set());
 
-  useCreateIntent(() => setIsAdding(true), ["listings_all", "listings", "products"]);
+  const [requestTitle, setRequestTitle] = useState("");
+  useCreateIntent(() => {
+    const url = new URL(window.location.href);
+    const title = url.searchParams.get("requestTitle")?.trim().slice(0, 120) || "";
+    setRequestTitle(title);
+    if (url.searchParams.has("requestTitle")) {
+      url.searchParams.delete("requestTitle");
+      window.history.replaceState(window.history.state, "", url);
+    }
+    setIsAdding(true);
+  }, ["listings_all", "listings", "products"]);
 
   /*
     Counted by the endpoint over the whole catalogue. Counting the loaded rows
@@ -425,6 +435,7 @@ export function ListingsView({
           toast.success("لم يتم إجراء أي تعديلات", { id: "save-product" });
           setEditingProduct(null);
           setIsAdding(false);
+          setRequestTitle("");
           return;
         }
 
@@ -460,6 +471,7 @@ export function ListingsView({
         toast.success("تم تحديث المنتج بنجاح", { id: "save-product" });
         setEditingProduct(null);
         setIsAdding(false);
+        setRequestTitle("");
         return;
       }
 
@@ -629,6 +641,7 @@ export function ListingsView({
                 label: "فتح المنتج الموجود",
                 onClick: () => {
                   setIsAdding(false);
+                  setRequestTitle("");
                   void openProductForEdit(existing);
                 },
               },
@@ -664,6 +677,7 @@ export function ListingsView({
       toast.success("تم حفظ المنتج بنجاح", { id: "save-product" });
       setEditingProduct(null);
       setIsAdding(false);
+      setRequestTitle("");
     } catch (err: any) {
       console.error("[handleSave:error]", err);
       toast.dismiss("save-product");
@@ -788,12 +802,14 @@ export function ListingsView({
     return (
       <AdminProductEditor
         product={isAdding ? null : editingProduct}
+        initialRequestTitle={isAdding ? requestTitle : ""}
         categories={categories}
         hardwareProducts={hardwareProducts}
         initialCategoryId={categoryId || initialCategoryId}
         onSave={handleSave}
         onCancel={() => {
           setIsAdding(false);
+          setRequestTitle("");
           setEditingProduct(null);
         }}
       />

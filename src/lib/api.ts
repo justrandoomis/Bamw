@@ -455,6 +455,12 @@ export const api = {
       body: JSON.stringify({ action: "set_admin_availability", adminAvailabilityConfig }),
     }),
 
+  openSupportTicket: () =>
+    request<{ success: boolean; targetThreadId: string; isAvailable: boolean }>("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ action: "open_ticket" }),
+    }),
+
   requestHumanSupport: (threadId?: string) =>
     request<{
       success: boolean;

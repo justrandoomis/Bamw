@@ -33,7 +33,7 @@ export function shippedGuides(): GuideItem[] {
   const list = Array.isArray(source)
     ? source
     : Array.isArray((source as { default?: unknown })?.default)
-      ? ((source as { default: unknown[] }).default)
+      ? (source as { default: unknown[] }).default
       : [];
   return (list as GuideItem[]).map((guide) => ({ ...guide }));
 }
@@ -48,6 +48,7 @@ export function shippedGuides(): GuideItem[] {
 export function applyGuideOverrides(
   base: GuideItem[],
   overrides: GuideItem[] | undefined,
+  includeHidden = false,
 ): GuideItem[] {
   const byId = new Map(base.map((guide) => [guide.id, guide]));
   for (const guide of overrides ?? []) {
@@ -61,7 +62,7 @@ export function applyGuideOverrides(
     byId.set(guide.id, existing ? { ...existing, ...guide } : guide);
   }
   return [...byId.values()]
-    .filter((guide) => guide.published !== false)
+    .filter((guide) => includeHidden || guide.published !== false)
     .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 }
 

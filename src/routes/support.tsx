@@ -1,136 +1,229 @@
-import PageHeader from "@/components/PageHeader";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import {
-  MessageCircle,
-  LifeBuoy,
-  BookOpen,
-  ArrowRight,
-  Mail,
+  ArrowUpRight,
+  ChevronLeft,
   Clock,
-  ChevronRight,
-  ShieldCheck,
-  Zap,
-  HelpCircle,
+  Headphones,
+  Instagram,
+  Mail,
+  MessageCircle,
+  Phone,
+  Send,
+  Users,
 } from "lucide-react";
+import { useRef, useState } from "react";
+import PageHeader from "@/components/PageHeader";
+import { ServiceHeading } from "@/components/services/ServiceHeading";
+import { serviceText } from "@/lib/service-text";
+import { useAuth } from "@/hooks/useAuth";
 import { useI18n } from "@/i18n";
+import { rememberAfterSignIn } from "@/lib/signInReturn";
+import { api } from "@/lib/api";
+import { localized, DEFAULT_CONTENT, safeHttpUrl } from "@/lib/content";
 import { loadSiteContent } from "@/lib/content.functions";
 import { pageTitle } from "@/lib/pageTitle";
+import { supportContacts } from "@/lib/service-contacts";
 
 export const Route = createFileRoute("/support")({
   loader: async () => {
-    return await loadSiteContent();
+    try {
+      return (await loadSiteContent()).support;
+    } catch {
+      return DEFAULT_CONTENT.support;
+    }
   },
-  head: () => ({
-    meta: [{ title: pageTitle("الخدمات والدعم — بنانا ستور") }],
-  }),
+  head: () => ({ meta: [{ title: pageTitle("الدعم والتواصل — بنانا ستور") }] }),
   component: SupportComponent,
 });
 
 function SupportComponent() {
-  const t = useI18n((state) => state.t);
-  const content = Route.useLoaderData();
-  const support = content.support;
+  const support = Route.useLoaderData();
   const lang = useI18n((s) => s.lang);
-  const dir = lang === "ar" ? "rtl" : "ltr";
-
-  const getLocalized = (obj: any, key: string) => {
-    if (!obj) return "";
-    return obj[`${key}_${lang}`] || obj[`${key}_ar`] || "";
-  };
+  const { user, isLoading } = useAuth();
+  const navigate = useNavigate();
+  const client = useQueryClient();
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const opening = useRef(false);
+  const txt = (ar: string, en: string, tr: string, ku: string) => serviceText(lang, ar, en, tr, ku);
+  const labels = {
+    instagram: ["Instagram", Instagram],
+    telegram: [txt("تيليجرام", "Telegram", "Telegram", "تێلیگرام"), Send],
+    telegram_group: [
+      txt("مجموعة تيليجرام", "Telegram group", "Telegram grubu", "گرووپی تێلیگرام"),
+      Users,
+    ],
+    phone: [txt("اتصال هاتفي", "Phone", "Telefon", "تەلەفۆن"), Phone],
+    whatsapp: ["WhatsApp", MessageCircle],
+    email: [txt("البريد الإلكتروني", "Email", "E-posta", "ئیمەیڵ"), Mail],
+  } as const;
+  const hours = localized(support, "working_hours", lang);
+  const notice = localized(support, "emergency_notice", lang);
+  const quick = [
+    ["/problem", txt("حلول المشاكل", "Troubleshooting", "Sorun giderme", "چارەسەری کێشەکان")],
+    [
+      "/account_guides",
+      txt("خطوات تسجيل الدخول", "Sign-in steps", "Giriş adımları", "هەنگاوەکانی چوونەژوورەوە"),
+    ],
+    ["/faq", txt("الأسئلة الشائعة", "FAQs", "Sık sorulanlar", "پرسیارە باوەکان")],
+    ["/policy", txt("سياسة المتجر", "Store policy", "Mağaza politikası", "سیاسەتی فرۆشگا")],
+  ];
+  for (const item of [...(Array.isArray(support.services) ? support.services : [])].sort(
+    (a, b) => a.sort_order - b.sort_order,
+  )) {
+    const href = safeHttpUrl(item.link);
+    if (
+      item.active &&
+      href &&
+      localized(item, "title", lang).trim() &&
+      !quick.some(([link]) => link === href)
+    )
+      quick.push([href, localized(item, "title", lang)]);
+  }
+  async function openTicket() {
+    if (opening.current || isLoading) return;
+    if (!user) {
+      rememberAfterSignIn("/support");
+      await navigate({ to: "/auth" });
+      return;
+    }
+    opening.current = true;
+    setPending(true);
+    setFailed(false);
+    try {
+      const result = await api.openSupportTicket();
+      if (!result.success || !result.targetThreadId) throw new Error("No ticket");
+      void client.invalidateQueries({ queryKey: ["threads"] });
+      await navigate({ to: "/chat", search: { ticket: result.targetThreadId } });
+    } catch {
+      setFailed(true);
+    } finally {
+      opening.current = false;
+      setPending(false);
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-background pb-24" dir={dir}>
+    <div className="min-h-screen bg-background">
       <PageHeader />
-      <main>
-      {/* Hero Section */}
-      <div className="relative pt-12 pb-20 px-4">
-        <div className="absolute top-0 left-0 w-full h-full bg-primary/5 -skew-y-3 origin-top-left -z-10" />
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-[var(--brand-red-deep)] text-sm font-bold mb-6">
-            <LifeBuoy className="w-4 h-4" />
-            {getLocalized(support, "hero_title")}
-          </div>
-          <h1 className="text-4xl md:text-5xl font-black text-foreground mb-6">
-            {getLocalized(support, "hero_subtitle")}
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-            {getLocalized(support, "support_intro")}
-          </p>
-        </div>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4">
-        {/* Quick Contact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <a
-            href={support.chat_link || "/chat"}
-            className="group bg-primary text-primary-foreground rounded-3xl p-8 shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all"
-          >
-            <MessageCircle className="w-10 h-10 mb-4 opacity-80" />
-            <h2 className="text-xl font-bold mb-2">{t("المحادثة المباشرة")}</h2>
-            <p className="text-primary-foreground/80 text-sm mb-4">
-              {t("تحدث مع أحد وكلائنا الآن للحصول على مساعدة سريعة.")}
-            </p>
-            <div className="flex items-center gap-2 text-sm font-bold">
-              {t("ابدأ الآن")}{" "}
-              <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:-translate-x-1 transition-transform" />
-            </div>
-          </a>
-          <div className="bg-card border border-border rounded-3xl p-8">
-            <Clock className="w-10 h-10 mb-4 text-primary" />
-            <h2 className="text-xl font-bold mb-2">{t("ساعات العمل")}</h2>
-            <p className="text-muted-foreground text-sm">
-              {getLocalized(support, "working_hours")}
-            </p>
-          </div>
-          <div className="bg-card border border-border rounded-3xl p-8">
-            <Mail className="w-10 h-10 mb-4 text-primary" />
-            <h2 className="text-xl font-bold mb-2">{t("البريد الإلكتروني")}</h2>
-            <p className="text-muted-foreground text-sm">{support.email || "support@banan.to"}</p>
-          </div>
-        </div>
-
-        {/* Support Services Grid */}
-        <div className="space-y-8">
-          <h2 className="text-2xl font-black text-foreground flex items-center gap-3">
-            <Zap className="w-6 h-6 text-primary" />
-            {t("خدمات الدعم المتاحة")}
+      <main className="mx-auto max-w-3xl space-y-6 px-4 pt-6 pb-32">
+        <ServiceHeading
+          page="support"
+          lang={lang}
+          title={
+            localized(support, "hero_title", lang) ||
+            txt("الدعم والتواصل", "Support", "Destek", "پشتگیری")
+          }
+          description={localized(support, "support_intro", lang)}
+        />
+        {notice && <p className="rounded-xl border border-amber-500/40 p-3 text-sm">{notice}</p>}
+        <section className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 text-lg font-black">
+            <Headphones className="size-5" aria-hidden />
+            {txt(
+              "تواصل مع الإدارة",
+              "Contact the team",
+              "Yönetimle iletişim",
+              "پەیوەندی بە بەڕێوەبەرەوە",
+            )}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {support.services
-              ?.filter((s) => s.active)
-              .sort((a, b) => a.sort_order - b.sort_order)
-              .map((service, idx) => (
-                <a
-                  key={service.id || idx}
-                  href={service.link || "#"}
-                  className="group bg-card border border-border rounded-2xl p-6 flex items-center justify-between hover:border-primary/50 transition-all hover:shadow-lg"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                      {service.icon === "faq" ? (
-                        <HelpCircle className="w-6 h-6" />
-                      ) : service.icon === "guide" ? (
-                        <BookOpen className="w-6 h-6" />
-                      ) : (
-                        <ShieldCheck className="w-6 h-6" />
-                      )}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-foreground group-hover:text-primary transition-colors">
-                        {getLocalized(service, "title")}
-                      </h3>
-                      <p className="text-xs text-muted-foreground">
-                        {getLocalized(service, "description")}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-muted-foreground rtl:rotate-180 group-hover:-translate-x-1 transition-transform" />
-                </a>
-              ))}
+          <p className="mt-2 text-sm leading-7 text-muted-foreground">
+            {txt(
+              "افتح تذكرة داخل الموقع واكتب سؤالك. إذا عندك تذكرة مفتوحة، نرجعك لنفس المحادثة.",
+              "Start a ticket on the site or return to your open conversation.",
+              "Talep açın veya açık görüşmenize dönün.",
+              "داواکارییەک بکەرەوە یان بگەڕێوە بۆ گفتوگۆکەت.",
+            )}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              disabled={isLoading || pending}
+              onClick={openTicket}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground disabled:opacity-60 sm:w-auto"
+            >
+              <MessageCircle className="size-5" aria-hidden />
+              {pending
+                ? txt("جارٍ فتح التذكرة…", "Opening…", "Açılıyor…", "دەکرێتەوە…")
+                : !user && !isLoading
+                  ? txt(
+                      "سجّل الدخول لفتح تذكرة",
+                      "Sign in to open a ticket",
+                      "Talep açmak için giriş yap",
+                      "بچۆ ژوورەوە بۆ داواکاری",
+                    )
+                  : txt(
+                      "فتح تذكرة مع الإدارة",
+                      "Open support ticket",
+                      "Destek talebi aç",
+                      "داواکاری بکەرەوە",
+                    )}
+            </button>
+            {hours && (
+              <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                <Clock className="size-4 shrink-0" aria-hidden />
+                {hours}
+              </p>
+            )}
           </div>
-        </div>
-      </div>
+          {failed && (
+            <p className="mt-3 text-sm text-destructive" role="alert">
+              {txt(
+                "تعذّر فتح التذكرة. حاول مرة أخرى أو استخدم إحدى وسائل التواصل أدناه.",
+                "Could not open the ticket. Try again or use a contact below.",
+                "Talep açılamadı. Tekrar deneyin.",
+                "داواکاری نەکرایەوە. دووبارە هەوڵ بدە.",
+              )}
+            </p>
+          )}
+        </section>
+        <section>
+          <h2 className="mb-3 font-black">
+            {txt("قنوات التواصل", "Contact options", "İletişim kanalları", "پەیوەندی")}
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {supportContacts(support).map(({ key, href, text }) => {
+              const [label, Icon] = labels[key];
+              return (
+                <a
+                  key={key}
+                  href={href}
+                  target={href.startsWith("https:") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
+                >
+                  <Icon className="size-5 shrink-0 text-foreground" aria-hidden />
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold">{label}</span>
+                    <bdi
+                      dir="ltr"
+                      className="text-sm font-medium text-muted-foreground [overflow-wrap:anywhere]"
+                    >
+                      {text}
+                    </bdi>
+                  </div>
+                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+        <nav
+          aria-label={txt("المساعدة", "Help", "Yardım", "یارمەتی")}
+          className="grid gap-x-6 sm:grid-cols-2"
+        >
+          {quick.map(([href, title]) => (
+            <a
+              key={href}
+              href={href}
+              className="flex min-h-12 items-center justify-between border-b border-border text-sm font-bold hover:text-primary"
+            >
+              {title}
+              <ChevronLeft className="size-4 ltr:rotate-180" aria-hidden />
+            </a>
+          ))}
+        </nav>
       </main>
     </div>
   );

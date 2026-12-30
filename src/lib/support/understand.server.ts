@@ -149,9 +149,9 @@ One JSON object:
  * send the same bytes and the second one reads the cache.
  */
 export function stableSupportPrompt(ctx: SupportContext): string {
-  const discTrade = isUnderMaintenance("discTrade")
+  const discTrade = (ctx.discTradePaused ?? isUnderMaintenance("discTrade"))
     ? "UNDER MAINTENANCE: new trade-in requests are paused for now. Trades a member already submitted carry on and can be followed on the trade page."
-    : "Members can exchange physical discs for new games or store credit.";
+    : "Members can request wallet credit or an offline game at /disc_trade. Staff confirm availability and the offer before the member hands over the disc. Settlement follows inspection.";
   const bananas =
     isUnderMaintenance("bananas") || isUnderMaintenance("bananaMarket")
       ? "UNDER MAINTENANCE: earning, redeeming and trading bananas are paused for now; every balance is kept in full."

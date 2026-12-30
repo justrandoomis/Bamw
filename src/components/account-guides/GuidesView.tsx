@@ -1,6 +1,9 @@
 "use client";
 
-import { AlertTriangle, ChevronLeft, Info } from "lucide-react";
+import { useState } from "react";
+import { ServiceHeading, SupportLink } from "@/components/services/ServiceHeading";
+import { serviceText } from "@/lib/service-text";
+import { AlertTriangle, ChevronLeft, Check, Info, ArrowUp } from "lucide-react";
 import { localized, type GuideItem } from "@/lib/content";
 import { guideAnchor, guideSteps } from "@/lib/siteGuides";
 import { ContentGallery } from "@/components/content/ContentGallery";
@@ -31,66 +34,73 @@ export function GuidesView({ guides }: { guides: GuideItem[] }) {
   */
   const t = useI18n((state) => state.t);
   const lang = currentLang();
-  const byId = (id: string) => guides.find((guide) => guide.id === id);
-
-  /* The jumps a customer actually asks for, in the order they need them. */
-  const nav = [
-    { id: "login_method_1", label: t("طرق تسجيل الدخول") },
-    { id: "resend_verification", label: t("رمز التحقق") },
-    { id: "online_license", label: "Online License" },
-    { id: "download_game", label: t("تحميل اللعبة") },
-    { id: "offline_play", label: t("تشغيل حساب Offline") },
-    { id: "online_play", label: t("تشغيل حساب Online") },
-    { id: "option_vs_edition", label: t("الخيار والإصدار") },
-  ]
-    .map((entry) => ({ ...entry, guide: byId(entry.id) }))
-    .filter((entry) => entry.guide);
+  const login = guides.filter((g) => g.id === "login_method_1" || g.id === "login_method_2");
+  const rest = guides.filter((g) => !login.includes(g));
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6">
-      <header className="mb-6">
-        <h1 className="text-2xl font-black leading-tight text-foreground sm:text-3xl">
-          {t("دليل الحساب والتشغيل")}
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6" id="guide-top">
+      <ServiceHeading
+        page="account_guides"
+        lang={lang}
+        title={t("دليل الحساب والتشغيل")}
+        description={t(
+          "تسجيل الدخول مشترك بين Offline وOnline؛ الاختلاف يظهر عند تشغيل اللعبة فقط.",
+        )}
+      />
+      {guides.length > 0 && (
+        <nav aria-label={t("أقسام الدليل")} className="mb-6">
+          {login.length > 0 && (
+            <>
+              <h2 className="mb-3 text-base font-black">{t("طرق تسجيل الدخول")}</h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {login.map((guide) => (
+                  <a
+                    key={guide.id}
+                    href={"#" + guideAnchor(guide)}
+                    className="flex min-h-20 items-center gap-3 rounded-2xl border border-border bg-card p-4 hover:border-primary/40"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-black leading-6">
+                        {localized(guide, "title", lang)}
+                      </span>
+                      <span className="mt-1 block text-xs font-medium text-muted-foreground">
+                        {[guide.steps?.length + " " + t("خطوات"), guide.estimated_time]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    </span>
+                    <ChevronLeft className="size-5 shrink-0 ltr:rotate-180" aria-hidden />
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+          <div className="mt-4 grid gap-x-6 sm:grid-cols-2">
+            {rest.map((guide) => (
+              <a
+                key={guide.id}
+                href={"#" + guideAnchor(guide)}
+                className="flex min-h-12 items-center justify-between gap-2 border-b border-border py-2 text-sm font-semibold hover:text-primary"
+              >
+                {guide.id === "download_game" &&
+                lang !== "ar" &&
+                localized(guide, "title", lang) === guide.title_ar
+                  ? t("تحميل اللعبة")
+                  : localized(guide, "title", lang)}
+                <ChevronLeft className="size-4 shrink-0 ltr:rotate-180" aria-hidden />
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+      <div className="mb-6">
+        <Callout kind="note">
           {t(
             "اتبع الخطوات حسب الخيار الموجود في طلبك. لا تحذف مستخدم حساب اللعبة، ولا تغيّر بيانات الحساب، ولا تضغط Forgot your password. عند طلب رمز تحقق، أرسل صورة كاملة للشاشة داخل محادثة الطلب وانتظر تعليمات الأدمن.",
           )}
-        </p>
-      </header>
-
-      {/*
-        Said once, at the top, because it is the single thing customers get
-        wrong: the sign-in is identical for both options and only the playing
-        differs. Repeating it inside each guide would be the duplication this
-        page is meant to remove.
-      */}
-      <p className="mb-6 flex items-start gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs leading-relaxed text-foreground">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-        <span>
-          {t("تسجيل الدخول مشترك بين Offline وOnline؛ الاختلاف يظهر عند تشغيل اللعبة فقط.")}
-        </span>
-      </p>
-
-      {nav.length > 0 && (
-        <nav aria-label={t("أقسام الدليل")} className="mb-8">
-          <ul className="flex flex-wrap gap-2">
-            {nav.map((entry) => (
-              <li key={entry.id}>
-                <a
-                  href={`#${guideAnchor(entry.guide!)}`}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
-                >
-                  {entry.label}
-                  <ChevronLeft className="h-3 w-3" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
-      <div className="space-y-10">
+        </Callout>
+      </div>
+      <div className="space-y-6">
         {guides.map((guide) => (
           <GuideSection key={guide.id} guide={guide} lang={lang} />
         ))}
@@ -101,27 +111,36 @@ export function GuidesView({ guides }: { guides: GuideItem[] }) {
           {t("لا توجد أدلة منشورة حالياً.")}
         </p>
       )}
+      <SupportLink lang={lang} />
     </div>
   );
 }
 
 function GuideSection({ guide, lang }: { guide: GuideItem; lang: string }) {
   const steps = guideSteps(guide);
+  const [completed, setCompleted] = useState<string[]>([]);
+  const toggleStep = (id: string) =>
+    setCompleted((done) =>
+      done.includes(id) ? done.filter((entry) => entry !== id) : [...done, id],
+    );
+  const doneCount = steps.filter((step) => completed.includes(step.id)).length;
 
   return (
     <section
       id={guideAnchor(guide)}
       /* `scroll-mt` keeps the heading clear of the sticky header on arrival. */
-      className="scroll-mt-24 rounded-2xl border border-border bg-card p-4 sm:p-6"
+      className="scroll-mt-24 rounded-2xl border border-border bg-card p-4 [overflow-wrap:anywhere] target:ring-2 target:ring-primary sm:p-6"
     >
       <h2 className="text-lg font-black leading-snug text-foreground sm:text-xl">
         {localized(guide, "title", lang)}
-        {guide.title_en && lang !== "en" && (
-          <span dir="ltr" className="ms-2 text-xs font-bold text-muted-foreground">
-            {guide.title_en}
-          </span>
-        )}
       </h2>
+      {guide.cover_image && (
+        <ContentGallery
+          images={undefined}
+          legacy={guide.cover_image}
+          legacyAlt={localized(guide, "title", lang)}
+        />
+      )}
 
       {localized(guide, "description", lang) && (
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -136,21 +155,55 @@ function GuideSection({ guide, lang }: { guide: GuideItem; lang: string }) {
         <Callout kind="warning">{localized(guide, "warning", lang)}</Callout>
       )}
 
-      <ol className="mt-4 space-y-5">
+      {steps.length > 0 && (
+        <div className="mt-5 flex items-center gap-3 text-xs font-semibold">
+          <span>
+            {serviceText(
+              lang,
+              "حدّد الخطوات المكتملة",
+              "Mark completed steps",
+              "Adımları işaretle",
+              "هەنگاوە تەواوبووەکان دیاری بکە",
+            )}
+          </span>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+            <div
+              className="h-full rounded-full bg-primary motion-safe:transition-all"
+              style={{ width: (doneCount / steps.length) * 100 + "%" }}
+            />
+          </div>
+          <bdi dir="ltr" aria-live="polite" className="tabular-nums">
+            {doneCount} / {steps.length}
+          </bdi>
+        </div>
+      )}
+      <ol className="mt-2 divide-y divide-border">
         {steps.map((step, index) => (
-          <li key={step.id} className="flex gap-3">
-            <span
-              aria-hidden
-              className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-black text-primary"
-            >
-              {index + 1}
-            </span>
-            <div className="min-w-0 flex-1">
-              <h3 className="text-sm font-bold leading-relaxed text-foreground">
+          <li key={step.id} className="py-3">
+            <h3>
+              <button
+                type="button"
+                aria-pressed={completed.includes(step.id)}
+                onClick={() => toggleStep(step.id)}
+                className="flex min-h-11 w-full items-center gap-3 rounded-xl text-start text-sm font-bold leading-6"
+              >
+                <span
+                  aria-hidden
+                  className={
+                    "grid size-8 shrink-0 place-items-center rounded-full text-sm font-black " +
+                    (completed.includes(step.id)
+                      ? "bg-foreground text-background"
+                      : "bg-banana/30 text-foreground")
+                  }
+                >
+                  {completed.includes(step.id) ? <Check className="size-4" /> : index + 1}
+                </span>
                 {localized(step, "title", lang)}
-              </h3>
+              </button>
+            </h3>
+            <div className="min-w-0 ps-11">
               {localized(step, "description", lang) && (
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-1 whitespace-pre-line text-sm leading-7 text-foreground/80">
                   {localized(step, "description", lang)}
                 </p>
               )}
@@ -160,7 +213,7 @@ function GuideSection({ guide, lang }: { guide: GuideItem; lang: string }) {
                 images={step.images}
                 legacy={step.image}
                 legacyAlt={localized(step, "title", lang)}
-                priority={index === 0}
+                priority={index === 0 && guide.id === "login_method_1"}
               />
 
               {localized(step, "note", lang) && (
@@ -173,6 +226,13 @@ function GuideSection({ guide, lang }: { guide: GuideItem; lang: string }) {
           </li>
         ))}
       </ol>
+      <a
+        href="#guide-top"
+        className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-xs font-bold text-muted-foreground hover:text-foreground"
+      >
+        <ArrowUp aria-hidden className="size-4" />
+        {serviceText(lang, "أقسام الدليل", "Guide index", "Rehber dizini", "بەشەکان")}
+      </a>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { filledImages, type ContentImage } from "@/lib/content";
 import { ContentFigure } from "./ContentFigure";
@@ -27,54 +28,80 @@ export function ContentGallery({
   priority?: boolean;
 }) {
   const [zoomed, setZoomed] = useState<ContentImage | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const modal = useRef<HTMLDivElement | null>(null);
   const filled = filledImages(images, legacy, legacyAlt);
+
+  // The admin preview opens inside an editor sheet. In WebKit, a quick
+  // Escape can reach that sheet before the nested layer has registered.
+  useEffect(() => {
+    if (!zoomed) return;
+    function closeImage(event: KeyboardEvent) {
+      if (event.key !== "Escape" || !modal.current?.contains(document.activeElement)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setZoomed(null);
+    }
+    window.addEventListener("keydown", closeImage, true);
+    return () => window.removeEventListener("keydown", closeImage, true);
+  }, [zoomed]);
 
   if (filled.length === 0) return null;
 
   return (
     <>
-      <div
-        className={`mt-3 grid gap-3 ${filled.length > 1 ? "sm:grid-cols-2" : "grid-cols-1"}`}
-      >
+      <div className={`mt-3 grid gap-3 ${filled.length > 1 ? "sm:grid-cols-2" : "grid-cols-1"}`}>
         {filled.map((image, index) => (
           <ContentFigure
-            key={image.id || image.url}
+            key={image.id + image.url}
             image={image}
-            onOpen={setZoomed}
+            onOpen={(selected, button) => {
+              trigger.current = button;
+              setZoomed(selected);
+            }}
             priority={priority && index === 0}
           />
         ))}
       </div>
 
-      {/*
-        The native <dialog> gives modal semantics for free — focus trapped,
-        Escape closes, focus restored to the trigger — none of which is worth
-        reimplementing, and all of which a customer on a phone relies on.
-      */}
-      {zoomed ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={zoomed.alt || tr("صورة موسّعة")}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
-          onClick={() => setZoomed(null)}
+      {zoomed && (
+        <Dialog.Root
+          open
+          onOpenChange={(open) => {
+            if (!open) setZoomed(null);
+          }}
         >
-          <button
-            type="button"
-            onClick={() => setZoomed(null)}
-            aria-label={tr("إغلاق")}
-            className="absolute top-4 left-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <img
-            src={zoomed.url}
-            alt={zoomed.alt || ""}
-            className="max-h-[90vh] max-w-full rounded-xl object-contain"
-            onClick={(event) => event.stopPropagation()}
-          />
-        </div>
-      ) : null}
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-[100] bg-black/85" />
+            <Dialog.Content
+              ref={modal}
+              className="fixed top-1/2 left-1/2 z-[101] max-h-[95dvh] w-[min(95vw,1100px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-card p-3 shadow-xl"
+              aria-describedby={undefined}
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                trigger.current?.focus();
+              }}
+            >
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <Dialog.Title className="line-clamp-2 min-w-0 text-sm font-bold [overflow-wrap:anywhere]">
+                  {zoomed.caption || zoomed.alt || tr("صورة موسّعة")}
+                </Dialog.Title>
+                <Dialog.Close
+                  aria-label={tr("إغلاق")}
+                  className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-muted"
+                >
+                  <X className="size-5" aria-hidden />
+                </Dialog.Close>
+              </div>
+              <img
+                src={zoomed.url}
+                alt={zoomed.alt || ""}
+                className="mx-auto max-h-[calc(95dvh-5rem)] max-w-full rounded-xl object-contain"
+              />
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      )}
     </>
   );
 }

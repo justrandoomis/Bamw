@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import AppShell from "../components/AppShell";
+import PageHeader from "@/components/PageHeader";
 import { ProblemSolutionView } from "@/components/problem-solution/problem-solution-view";
 import { loadSiteContent } from "@/lib/content.functions";
 import { stripAdminNotes } from "@/lib/content";
@@ -55,8 +55,13 @@ export const Route = createFileRoute("/problem")({
       console.error("[problem:overrides_unmergeable]", error);
     }
 
-    // Admin-only slot notes never enter the hydration payload.
-    return { problems: stripAdminNotes(problems), counts: countCategories(problems) };
+    // Image hints are instructions for staff. Step hints are advice for readers.
+    const items = problems.map((problem) => ({
+      ...problem,
+      slots: stripAdminNotes(problem.slots),
+      steps: problem.steps.map((step) => ({ ...step, slots: stripAdminNotes(step.slots) })),
+    }));
+    return { problems: items, counts: countCategories(problems) };
   },
   component: ProblemPage,
 });
@@ -65,8 +70,9 @@ function ProblemPage() {
   const { problems, counts } = Route.useLoaderData();
 
   return (
-    <AppShell currentView="problem">
+    <>
+      <PageHeader view="problem" />
       <ProblemSolutionView problems={problems} counts={counts} />
-    </AppShell>
+    </>
   );
 }

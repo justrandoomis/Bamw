@@ -5,7 +5,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeftRight,
   ArrowLeft,
   ArrowRight,
   Camera,
@@ -14,15 +13,12 @@ import {
   Gamepad2,
   History,
   Info,
-  PlusCircle,
   Search,
   Sparkles,
   Trash2,
   Wallet,
   Banknote,
   X,
-  ShieldCheck,
-  HelpCircle,
 } from "lucide-react";
 import { m, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
@@ -30,7 +26,16 @@ import { toast } from "sonner";
 import { tr, useI18n } from "@/i18n";
 import { useAuth } from "@/hooks/useAuth";
 import { MaintenanceNotice } from "@/components/MaintenanceNotice";
-import { isUnderMaintenance } from "@/lib/maintenance";
+import { TradeReward, OfflineInstructions } from "@/components/services/TradeReward";
+import { ServiceHeading } from "@/components/services/ServiceHeading";
+import { serviceText } from "@/lib/service-text";
+import { dirOf } from "@/lib/prefs";
+import {
+  conditionCategories,
+  tradePausedFor,
+  tradePhotoLimit,
+  type ExchangeGame,
+} from "@/lib/disc-exchange";
 import { loadSiteContent } from "@/lib/content.functions";
 import { localized, statusCopy } from "@/lib/content";
 import type { DiscTradeData } from "@/lib/content";
@@ -39,16 +44,12 @@ import {
   TRADE_STATUS_LABEL_AR,
   TRADE_STATUS_BADGE_STYLE,
   normalizeTradeStatus,
-  canTransition,
   groupRulesByCategory,
-  orderedCategories,
   type TradeRule,
   type TradeStatus,
 } from "@/lib/trade-calc";
 import {
-  Badge,
   ChoiceCard,
-  Chip,
   LoginGate,
   Skeleton,
   StatusTimeline,
@@ -64,7 +65,7 @@ export const Route = createFileRoute("/disc_trade")({
       { title: pageTitle("استبدال ومقايضة الأقراص — بنانتو") },
       {
         name: "description",
-        content: "قيّم لعبتك المستعملة خطوة بخطوة واحصل على قيمة استبدال نقداً أو رصيد متجر.",
+        content: "استبدل قرصك برصيد في المحفظة أو لعبة أوفلاين.",
       },
       { property: "og:title", content: "استبدال ومقايضة الأقراص — بنانتو" },
       {
@@ -95,6 +96,7 @@ interface CatalogGame {
   title: string;
   canonical_name?: string;
   platform?: string;
+  trade_enabled?: number | boolean;
   cover_url?: string;
   trade_value_iqd?: number;
   store_offer_bonus_iqd?: number;
@@ -118,21 +120,32 @@ interface TradeRow {
 
 function DiscTradePage() {
   const lang = useI18n((s) => s.lang);
-  const dir = lang === "ar" ? "rtl" : "ltr";
+  const dir = dirOf(lang);
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const content = Route.useLoaderData();
   const cfg = content.discTrade as DiscTradeData;
   const L = (key: string) => localized(cfg as unknown as Record<string, unknown>, key, lang);
-  const visible = (key: string) => cfg.section_visibility?.[key] !== false;
+  const visible = (key: string) =>
+    cfg.section_visibility?.[key] !== false ||
+    (key === "history" &&
+      trades.some((t) => !["completed", "rejected", "cancelled"].includes(t.status)));
   /*
     «وقف ميزه استبدال الاقراص وجعلها تحت الصيانه». New trades stop; the history
     below stays, because a member with a trade in progress still has to follow
     it, accept the offer or cancel — and the server keeps those open.
   */
-  const tradePaused = isUnderMaintenance("discTrade");
+  const tradePaused = tradePausedFor(cfg);
 
-  const [step, setStep] = useState(0);
+  const [step, changeStep] = useState(0);
+  const wizardRef = useRef<HTMLElement>(null);
+  const [target, setTarget] = useState<ExchangeGame | null>(null);
+  const setStep = (index: number) => {
+    setAccepted(false);
+    changeStep(index);
+    wizardRef.current?.focus({ preventScroll: true });
+    wizardRef.current?.scrollIntoView({ block: "start" });
+  };
   const [term, setTerm] = useState("");
   const [platformFilter, setPlatformFilter] = useState<"all" | "switch2" | "switch1" | "top">(
     "all",
@@ -144,45 +157,54 @@ function DiscTradePage() {
   const [photos, setPhotos] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
   const [notes, setNotes] = useState("");
-  /*
-    The customer's own answer, not a constant.
-
-    This was `const payout = "store_credit"` and was sent for every request, so
-    the column said store credit on every row — including the rows where the
-    member picked cash in the condition step, and where the quote they accepted
-    was calculated from that choice. Settlement now reads the selection, and so
-    does this: one answer, in one place.
-  */
-  const payout = selections["payout_method"] === "cash" ? "cash" : "store_credit";
+  const offline = selections.payout_method === "offline_game";
+  const walletMethod = selections["payout_method"] === "cash" ? "cash" : "store_credit";
+  const payout = offline ? "offline_game" : walletMethod;
   const [accepted, setAccepted] = useState(false);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const maxPhotos = Math.max(1, Number(cfg.photos_max) || 5);
+  const maxPhotos = tradePhotoLimit(cfg.photos_max);
 
-  const { data: rulesData } = useQuery({
+  const {
+    data: rulesData,
+    isError: rulesError,
+    isLoading: rulesLoading,
+    refetch: retryRules,
+  } = useQuery({
     queryKey: ["trade_rules"],
-    queryFn: async () => (await fetch("/api/game-catalog?mode=rules")).json(),
-    enabled: !tradePaused,
+    queryFn: async () => {
+      const response = await fetch("/api/disc-trade?scope=rules");
+      if (!response.ok) throw new Error("trade_rules");
+      return response.json();
+    },
+    enabled: !tradePaused && !!user,
   });
-  const rules = (rulesData?.rules || []) as TradeRule[];
+  const rules = useMemo(() => (rulesData?.rules || []) as TradeRule[], [rulesData]);
   const grouped = useMemo(() => groupRulesByCategory(rules), [rules]);
-  const categories = useMemo(() => orderedCategories(rules), [rules]);
+  const categories = conditionCategories(rules, selections);
 
   // Featured / catalog list from official dataset
-  const { data: featuredData } = useQuery({
+  const {
+    data: featuredData,
+    isLoading: catalogLoading,
+    isError: catalogError,
+    refetch: refreshCatalog,
+  } = useQuery({
     queryKey: ["trade_catalog_featured"],
     queryFn: async () => {
-      const res = await fetch("/api/game-catalog?mode=search&q=&limit=60");
+      const res = await fetch("/api/game-catalog?mode=search&q=&limit=36");
+      if (!res.ok) throw new Error("trade_catalog");
       return res.json();
     },
-    enabled: !tradePaused,
+    enabled: !tradePaused && !!user,
   });
-  const featuredGames = (featuredData?.items || []) as CatalogGame[];
+  const featuredGames = useMemo(() => (featuredData?.items || []) as CatalogGame[], [featuredData]);
 
   useEffect(() => {
     const q = term.trim();
-    if (q.length < 2) {
+    if (q.length < 2 || tradePaused || !user) {
+      setSearching(false);
       setResults([]);
       return;
     }
@@ -193,10 +215,14 @@ function DiscTradePage() {
         const res = await fetch(
           `/api/game-catalog?mode=search&q=${encodeURIComponent(q)}&limit=24`,
         );
+        if (!res.ok) throw new Error("catalog_search");
         const data = await res.json();
         if (!cancelled) setResults((data.items || []) as CatalogGame[]);
       } catch {
-        if (!cancelled) setResults([]);
+        if (!cancelled) {
+          setResults([]);
+          toast.error(tr("تعذّر البحث، أعد المحاولة."));
+        }
       } finally {
         if (!cancelled) setSearching(false);
       }
@@ -205,10 +231,12 @@ function DiscTradePage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [term]);
+  }, [term, tradePaused, user]);
 
   const displayedGames = useMemo(() => {
-    const source = term.trim().length >= 2 ? results : featuredGames;
+    const source = (term.trim().length >= 2 ? results : featuredGames).filter(
+      (g) => g.trade_enabled !== 0 && g.trade_enabled !== false,
+    );
     if (platformFilter === "switch2") {
       return source.filter(
         (g) =>
@@ -240,7 +268,12 @@ function DiscTradePage() {
     ? Math.round((answeredCategories / categories.length) * 100)
     : 0;
 
-  const { data: quoteData, isFetching: quoting } = useQuery({
+  const {
+    data: quoteData,
+    isFetching: quoting,
+    isError: quoteError,
+    refetch: retryQuote,
+  } = useQuery({
     queryKey: ["trade_quote", game?.game_id, selections],
     queryFn: async () => {
       const res = await fetch("/api/disc-trade", {
@@ -248,35 +281,42 @@ function DiscTradePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "quote", game_id: game?.game_id, selections }),
       });
+      if (!res.ok) throw new Error("trade_quote");
       return res.json();
     },
-    enabled: !!game?.game_id && !isCustom,
+    enabled: !tradePaused && !!user && !!game?.game_id && !isCustom,
   });
   const quote = isCustom ? null : quoteData?.quote;
   const priced = isCustom ? false : Boolean(quoteData?.priced);
 
-  const { data: historyData, isLoading: historyLoading } = useQuery({
-    queryKey: ["my_disc_trades"],
-    queryFn: async () => (await fetch("/api/disc-trade")).json(),
+  const {
+    data: historyData,
+    isLoading: historyLoading,
+    isError: historyError,
+    refetch: retryHistory,
+  } = useQuery({
+    queryKey: ["my_disc_trades", user?.id],
+    queryFn: async () => {
+      const res = await fetch("/api/disc-trade");
+      if (!res.ok) throw new Error("trade_history");
+      return res.json();
+    },
     enabled: !!user,
   });
   const trades = (historyData?.items || []) as TradeRow[];
 
-  const defaults = () => {
-    const next: Record<string, string> = {};
-    for (const cat of categories) {
-      const first = grouped[cat]?.[0];
-      if (first) next[cat] = first.key;
-    }
-    return next;
+  const startEvaluation = () => {
+    setSelections({ payout_method: payout });
+    setPhotos([]);
+    setNotes("");
+    setStep(1);
   };
 
   const pickGame = (g: CatalogGame) => {
     setGame({ ...g, is_custom: false, platform: g.platform || "Nintendo Switch" });
-    setSelections(defaults());
+    startEvaluation();
     setResults([]);
     setTerm("");
-    setStep(1);
   };
 
   const startManual = () => {
@@ -286,9 +326,8 @@ function DiscTradePage() {
       title: term.trim(),
       platform: "Nintendo Switch",
     });
-    setSelections(defaults());
+    startEvaluation();
     setResults([]);
-    setStep(1);
   };
 
   const onPickFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -310,11 +349,13 @@ function DiscTradePage() {
         });
         const data = await res.json();
         if (!res.ok || !data.url) {
-          toast.error(data.error || (tr("تعذر رفع الصورة")));
+          toast.error(data.error || tr("تعذر رفع الصورة"));
           continue;
         }
         setPhotos((prev) => [...prev, data.url as string]);
       }
+    } catch {
+      toast.error(tr("تعذر رفع الصورة"));
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -339,32 +380,38 @@ function DiscTradePage() {
           selections,
           notes: notes.trim() || null,
           payout_type: payout,
+          accepted,
+          offline_game_id: offline ? target?.id : undefined,
           photo_url: photos[0] ?? null,
           images: photos.map((url) => ({ url })),
         }),
       });
       const data = await res.json();
-      if (!res.ok)
-        throw new Error(data.error || (tr("فشل إرسال الطلب")));
+      if (!res.ok) throw new Error(data.error || tr("فشل إرسال الطلب"));
       return data as { id: string };
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
       setSubmittedId(data.id);
-      toast.success(
-        L("success_title") ||
-          (tr("تم إرسال طلب المقايضة بنجاح!")),
-      );
+      window.scrollTo({ top: 0 });
+      toast.success(L("success_title") || tr("تم إرسال طلب المقايضة بنجاح!"));
     },
-    onError: (err: Error) => toast.error(err.message),
+    onError: (err: Error) => {
+      toast.error(err.message);
+      void queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
+    },
   });
 
   const cancelTrade = useMutation({
-    mutationFn: async (tradeId: string) => {
+    mutationFn: async (trade: { id: string; updated_at: string }) => {
       const res = await fetch("/api/disc-trade", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "cancel", trade_id: tradeId }),
+        body: JSON.stringify({
+          action: "cancel",
+          trade_id: trade.id,
+          expected_at: trade.updated_at,
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to cancel");
@@ -374,15 +421,22 @@ function DiscTradePage() {
       queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
       toast.success(tr("تم إلغاء الطلب بنجاح"));
     },
-    onError: (err: Error) => toast.error(err.message),
+    onError: (err: Error) => {
+      toast.error(err.message);
+      void queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
+    },
   });
 
   const acceptOffer = useMutation({
-    mutationFn: async (tradeId: string) => {
+    mutationFn: async (trade: { id: string; updated_at: string }) => {
       const res = await fetch("/api/disc-trade", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "accept", trade_id: tradeId }),
+        body: JSON.stringify({
+          action: "accept",
+          trade_id: trade.id,
+          expected_at: trade.updated_at,
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to accept offer");
@@ -390,11 +444,12 @@ function DiscTradePage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
-      toast.success(
-        tr("تم قبول العرض! بانتظار تسليم اللعبة للمحل أو الشحن"),
-      );
+      toast.success(tr("تم قبول العرض! بانتظار تسليم اللعبة للمحل أو الشحن"));
     },
-    onError: (err: Error) => toast.error(err.message),
+    onError: (err: Error) => {
+      toast.error(err.message);
+      void queryClient.invalidateQueries({ queryKey: ["my_disc_trades"] });
+    },
   });
 
   const reset = () => {
@@ -402,90 +457,117 @@ function DiscTradePage() {
     setStep(0);
     setGame(null);
     setSelections({});
+    setTarget(null);
     setPhotos([]);
     setNotes("");
     setAccepted(false);
     setTerm("");
   };
 
-  if (cfg.enabled === false) {
-    return (
-      <div className="min-h-screen bg-background grid place-items-center px-4" dir={dir}>
-        <PageHeader />
-        <div className="text-center max-w-md">
-          <h1 className="text-2xl font-black mb-2">
-            {tr("الخدمة متوقفة مؤقتاً")}
-          </h1>
-          <p className="text-muted-foreground">
-            {tr("سنعيد تفعيل استبدال الأقراص قريباً.")}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   const Back = dir === "rtl" ? ArrowRight : ArrowLeft;
-  const stepLabels = [
-    tr("اللعبة"),
-    tr("الحالة"),
-    tr("الصور"),
-    tr("العرض"),
-  ];
+  const gameLabel = serviceText(
+    lang,
+    "مقابل لعبة أوفلاين",
+    "Offline game",
+    "Çevrimdışı oyun",
+    "یاری ئۆفلاین",
+  );
+  const creditLabel = serviceText(
+    lang,
+    "مقابل رصيد في المحفظة",
+    "Wallet credit",
+    "Cüzdan bakiyesi",
+    "باڵانسی جزدان",
+  );
+  const stepLabels = [tr("اللعبة"), tr("الحالة"), tr("الصور"), tr("العرض")];
 
   return (
-    <div className="min-h-screen bg-background pb-28 selection:bg-primary/20" dir={dir}>
+    <div className="min-h-screen bg-background selection:bg-primary/20" dir={dir}>
       <PageHeader />
 
-      {/* Hero */}
-      {visible("hero") && (
-        <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-card to-background">
-          <div
-            className="absolute inset-0 opacity-40 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(120% 80% at 50% -20%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 60%)",
-            }}
-            aria-hidden="true"
-          />
-          <div className="relative max-w-3xl mx-auto px-4 py-12 md:py-16 text-center">
-            <Badge>{L("hero_badge") || (lang === "ar" ? "Trade-in" : "Trade-in")}</Badge>
-            <h1 className="mt-4 text-3xl md:text-5xl font-black tracking-tight text-foreground flex items-center justify-center gap-3">
-              <ArrowLeftRight className="w-8 h-8 text-primary" aria-hidden="true" />
-              {L("hero_title")}
-            </h1>
-            <p className="mt-4 text-muted-foreground text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-              {L("hero_subtitle")}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {(cfg.trust_items ?? []).map((it) => (
-                <Chip key={it.id}>
-                  {localized(it as unknown as Record<string, unknown>, "label", lang)}
-                </Chip>
-              ))}
-            </div>
-            <a
-              href="/policy?tab=trade"
-              className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
-            >
-              <Info className="w-4 h-4" aria-hidden="true" />{" "}
-              {tr("شروط وسياسة المقايضة المعتمدة")}
-            </a>
-          </div>
-        </section>
-      )}
+      <main className="max-w-3xl mx-auto px-4 pt-6 pb-32 space-y-6">
+        <ServiceHeading
+          page="disc_trade"
+          lang={lang}
+          title={(visible("hero") && L("hero_title")) || tr("تبديل الأقراص")}
+          description={visible("hero") ? L("hero_subtitle") : undefined}
+        />
 
-      <main className="max-w-3xl mx-auto px-4 mt-8 space-y-10">
+        {(visible("steps") || visible("hero")) && (
+          <details className="rounded-2xl bg-card border border-border px-4">
+            <summary className="cursor-pointer text-sm font-bold py-4">
+              {tr("كيف تتم عملية المقايضة؟")}
+            </summary>
+            <div className="space-y-3 pb-4">
+              {visible("hero") && (
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {[
+                    L("hero_badge"),
+                    ...(cfg.trust_items ?? []).map((it) =>
+                      localized(it as unknown as Record<string, unknown>, "label", lang),
+                    ),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              )}
+              {visible("steps") && (
+                <ol className="space-y-2">
+                  {[...(cfg.steps ?? [])]
+                    .sort((a, b) => a.sort_order - b.sort_order)
+                    .map((s, i) => (
+                      <li key={s.id} className="flex gap-2 text-sm">
+                        <span
+                          aria-hidden
+                          className="grid place-items-center shrink-0 size-6 text-xs font-bold rounded-full bg-muted"
+                        >
+                          {i + 1}
+                        </span>
+                        <div>
+                          <strong>
+                            {localized(s as unknown as Record<string, unknown>, "title", lang)}
+                          </strong>
+                          <p className="text-muted-foreground">
+                            {localized(
+                              s as unknown as Record<string, unknown>,
+                              "description",
+                              lang,
+                            )}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                </ol>
+              )}
+              <p className="text-sm leading-relaxed">
+                {tr(
+                  "راجع عرض الإدارة قبل تسليم قرصك. بعد الفحص تحصل على رصيد في محفظتك أو على اللعبة الأوفلاين المتفق عليها.",
+                )}
+              </p>
+              <a
+                href="/policy?tab=trade"
+                className="inline-flex items-center gap-1.5 text-sm underline font-bold"
+              >
+                <Info className="w-4 h-4" aria-hidden="true" />{" "}
+                {tr("شروط وسياسة المقايضة المعتمدة")}
+              </a>
+            </div>
+          </details>
+        )}
+
+        {user && trades.length > 0 && visible("history") && (
+          <a className="block w-fit underline font-semibold text-sm" href="#trade-history">
+            {tr("متابعة طلباتي")} ({trades.length})
+          </a>
+        )}
         {tradePaused ? (
           <MaintenanceNotice feature="discTrade" />
         ) : !user ? (
           <LoginGate
-            title={
-              L("login_gate_title") ||
-              (tr("سجّل دخولك لحفظ التقييم"))
-            }
+            title={L("login_gate_title") || tr("سجّل دخولك لحفظ التقييم")}
             description={
               L("login_gate_description") ||
-              (tr("تحتاج لتسجيل الدخول لحفظ التقييم وإرسال طلب المقايضة ومتابعة رصيد المحفظة."))
+              tr("تحتاج لتسجيل الدخول لحفظ التقييم وإرسال طلب المقايضة ومتابعة رصيد المحفظة.")
             }
             redirect="/disc_trade"
           />
@@ -519,8 +601,16 @@ function DiscTradePage() {
             </div>
           </m.section>
         ) : (
-          <section className="rounded-3xl border border-border bg-card p-5 md:p-8 shadow-sm">
-            <Stepper steps={stepLabels} current={step} onGo={setStep} />
+          <section
+            tabIndex={-1}
+            ref={wizardRef}
+            className="scroll-mt-24 outline-none rounded-3xl border border-border bg-card p-4 md:p-6 shadow-sm"
+          >
+            <Stepper
+              steps={stepLabels}
+              current={step}
+              onGo={uploading || submit.isPending ? undefined : setStep}
+            />
 
             <AnimatePresence mode="wait">
               {step === 0 && (
@@ -532,197 +622,178 @@ function DiscTradePage() {
                   transition={{ duration: 0.2 }}
                   className="mt-6 space-y-6"
                 >
-                  <div>
-                    <h2 className="font-black text-lg text-foreground">{L("search_title")}</h2>
-                    <div className="relative mt-3">
-                      <Search
-                        className={`absolute ${dir === "rtl" ? "right-4" : "left-4"} top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none`}
-                        aria-hidden="true"
-                      />
-                      <input
-                        type="search"
-                        aria-label={L("search_title")}
-                        placeholder={L("search_placeholder")}
-                        value={term}
-                        onChange={(e) => setTerm(e.target.value)}
-                        className={`w-full bg-background border-2 border-border focus:border-primary rounded-2xl py-4 ${
-                          dir === "rtl" ? "pr-12 pl-12" : "pl-12 pr-12"
-                        } text-base outline-none transition-colors shadow-sm`}
-                      />
-                      {term && (
-                        <button
-                          type="button"
-                          onClick={() => setTerm("")}
-                          className={`absolute ${dir === "rtl" ? "left-4" : "right-4"} top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1`}
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
+                  <TradeReward
+                    offline={offline}
+                    target={target}
+                    onChange={(method) =>
+                      setSelections((prev) => ({ ...prev, payout_method: method }))
+                    }
+                    onGame={setTarget}
+                  />
 
-                  {/* Filter Chips */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setPlatformFilter("all")}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                        platformFilter === "all"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "bg-muted text-muted-foreground hover:text-foreground border border-border"
-                      }`}
-                    >
-                      {tr("جميع الألعاب")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPlatformFilter("switch2")}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                        platformFilter === "switch2"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "bg-muted text-muted-foreground hover:text-foreground border border-border"
-                      }`}
-                    >
-                      🎮 {tr("ألعاب Switch 2")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPlatformFilter("switch1")}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                        platformFilter === "switch1"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "bg-muted text-muted-foreground hover:text-foreground border border-border"
-                      }`}
-                    >
-                      🕹️ {tr("ألعاب Switch 1")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPlatformFilter("top")}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                        platformFilter === "top"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "bg-muted text-muted-foreground hover:text-foreground border border-border"
-                      }`}
-                    >
-                      💎 {tr("الأعلى قيمة")}
-                    </button>
-                  </div>
-
-                  {searching && (
-                    <div className="space-y-3" aria-busy="true">
-                      <Skeleton className="h-20" />
-                      <Skeleton className="h-20" />
-                    </div>
-                  )}
-
-                  {!searching && displayedGames.length > 0 && (
-                    <div>
-                      <div className="text-xs font-bold text-muted-foreground mb-2.5 flex items-center justify-between">
-                        <span>
-                          {term.trim().length >= 2
-                            ? `${tr("نتائج البحث")} (${displayedGames.length})`
-                            : `${tr("ألعاب الكتالوج المعتمد للمقايضة")} (${displayedGames.length})`}
-                        </span>
-                        <span className="text-[11px] text-primary font-bold">
-                          {tr("تسعير رسمي معتمد")}
-                        </span>
+                  {(!offline || target) && (
+                    <>
+                      <div>
+                        <h2 className="font-black text-lg text-foreground">{L("search_title")}</h2>
+                        <div className="relative mt-3">
+                          <Search
+                            className={`absolute ${dir === "rtl" ? "right-4" : "left-4"} top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none`}
+                            aria-hidden="true"
+                          />
+                          <input
+                            type="search"
+                            maxLength={120}
+                            aria-label={L("search_title")}
+                            placeholder={L("search_placeholder")}
+                            value={term}
+                            onChange={(e) => setTerm(e.target.value)}
+                            className={`w-full bg-background border-2 border-border focus:border-primary rounded-2xl py-4 ${
+                              dir === "rtl" ? "pr-12 pl-12" : "pl-12 pr-12"
+                            } text-base outline-none transition-colors shadow-sm`}
+                          />
+                          {term && (
+                            <button
+                              type="button"
+                              aria-label={tr("مسح البحث")}
+                              onClick={() => setTerm("")}
+                              className={`absolute ${dir === "rtl" ? "left-4" : "right-4"} top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1`}
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
                       </div>
 
-                      <ul className="divide-y divide-border rounded-2xl border border-border overflow-hidden max-h-[460px] overflow-y-auto bg-background shadow-sm">
-                        {displayedGames.map((g) => {
-                          const baseVal = Number(g.trade_value_iqd || 0);
-                          const bonusVal = Number(g.store_offer_bonus_iqd || 0);
-                          const totalCredit = baseVal + bonusVal;
+                      <div className="flex flex-wrap items-center gap-2">
+                        {(
+                          [
+                            ["all", tr("جميع الألعاب")],
+                            ["switch1", "Switch"],
+                            ["switch2", "Switch 2"],
+                            ["top", tr("الأعلى قيمة")],
+                          ] as const
+                        ).map(([id, label]) => (
+                          <button
+                            key={id}
+                            type="button"
+                            aria-pressed={platformFilter === id}
+                            onClick={() => setPlatformFilter(id)}
+                            className={`min-h-10 px-3 rounded-xl text-xs font-bold ${platformFilter === id ? "bg-foreground text-background" : "bg-muted hover:text-foreground"}`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                      {catalogError && !term && (
+                        <button
+                          type="button"
+                          className="text-sm underline min-h-11"
+                          onClick={() => void refreshCatalog()}
+                        >
+                          {tr("تعذّر تحميل الألعاب، أعد المحاولة")}
+                        </button>
+                      )}
+                      {(searching || (catalogLoading && !term)) && (
+                        <div className="space-y-3" aria-busy="true">
+                          <Skeleton className="h-20" />
+                          <Skeleton className="h-20" />
+                        </div>
+                      )}
 
-                          return (
-                            <li key={g.game_id || g.title}>
-                              <button
-                                type="button"
-                                onClick={() => pickGame(g)}
-                                className="w-full flex items-center gap-4 p-3.5 text-start hover:bg-muted/50 transition-colors"
-                              >
-                                {g.cover_url ? (
-                                  <img
-                                    src={g.cover_url}
-                                    alt={g.title}
-                                    loading="lazy"
-                                    className="w-12 h-16 rounded-lg object-cover shrink-0 shadow-sm"
-                                  />
-                                ) : (
-                                  <span className="grid place-items-center w-12 h-16 rounded-lg bg-muted shrink-0">
-                                    <Gamepad2
-                                      className="w-5 h-5 text-muted-foreground"
-                                      aria-hidden="true"
-                                    />
-                                  </span>
-                                )}
-                                <span className="flex-1 min-w-0">
-                                  <span className="block font-bold text-sm text-foreground truncate">
-                                    {g.canonical_name || g.title}
-                                  </span>
-                                  <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mt-1">
-                                    {g.switch_version ? (
-                                      <span className="bg-primary/10 text-primary font-bold text-[10px] px-2 py-0.5 rounded">
-                                        {g.switch_version}
-                                      </span>
-                                    ) : (
-                                      <span>{g.platform || "Nintendo Switch"}</span>
-                                    )}
-                                    {baseVal > 0 ? (
-                                      <span className="font-black text-amber-600 dark:text-amber-400">
-                                        {formatIqd(baseVal)}
-                                      </span>
-                                    ) : (
-                                      <span>
-                                        {tr("السعر بعد الفحص")}
-                                      </span>
-                                    )}
-                                    {bonusVal > 0 && (
-                                      <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] px-2 py-0.5 rounded">
-                                        +{formatIqd(bonusVal)}{" "}
-                                        {tr("مكافأة متجر")}
-                                      </span>
-                                    )}
-                                  </span>
-                                </span>
+                      {!searching && displayedGames.length > 0 && (
+                        <div>
+                          <div className="text-xs font-bold text-muted-foreground mb-2.5 flex items-center justify-between">
+                            <span>
+                              {term.trim().length >= 2
+                                ? `${tr("نتائج البحث")} (${displayedGames.length})`
+                                : `${tr("ألعاب الكتالوج المعتمد للمقايضة")} (${displayedGames.length})`}
+                            </span>
+                            <span className="text-[11px] text-primary font-bold">
+                              {tr("القيمة الأساسية للعبة")}
+                            </span>
+                          </div>
 
-                                <div className="text-end shrink-0">
-                                  {totalCredit > 0 && (
-                                    <div className="text-xs font-black text-foreground">
-                                      {formatIqd(totalCredit)}
+                          <ul className="divide-y divide-border rounded-2xl border border-border overflow-hidden max-h-[300px] overflow-y-auto bg-background shadow-sm">
+                            {displayedGames.map((g) => {
+                              const baseVal = Number(g.trade_value_iqd || 0);
+
+                              return (
+                                <li key={g.game_id || g.title}>
+                                  <button
+                                    type="button"
+                                    onClick={() => pickGame(g)}
+                                    className="w-full flex items-center gap-2.5 p-3 text-start hover:bg-muted/50 transition-colors"
+                                  >
+                                    {g.cover_url ? (
+                                      <img
+                                        src={g.cover_url}
+                                        alt={g.title}
+                                        loading="lazy"
+                                        className="w-12 h-16 rounded-lg object-cover shrink-0 shadow-sm"
+                                      />
+                                    ) : (
+                                      <span className="grid place-items-center w-12 h-16 rounded-lg bg-muted shrink-0">
+                                        <Gamepad2
+                                          className="w-5 h-5 text-muted-foreground"
+                                          aria-hidden="true"
+                                        />
+                                      </span>
+                                    )}
+                                    <span className="flex-1 min-w-0">
+                                      <span className="block font-bold text-sm text-foreground [overflow-wrap:anywhere]">
+                                        {g.canonical_name || g.title}
+                                      </span>
+                                      <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mt-1">
+                                        {g.switch_version ? (
+                                          <span className="bg-primary/10 text-primary font-bold text-[10px] px-2 py-0.5 rounded">
+                                            {g.switch_version}
+                                          </span>
+                                        ) : (
+                                          <span>{g.platform || "Nintendo Switch"}</span>
+                                        )}
+                                        {baseVal > 0 ? (
+                                          <span className="font-bold text-foreground">
+                                            {formatIqd(baseVal)}
+                                          </span>
+                                        ) : (
+                                          <span>{tr("السعر بعد الفحص")}</span>
+                                        )}
+                                      </span>
+                                    </span>
+
+                                    <div className="text-end shrink-0">
+                                      <ChevronRight
+                                        className={`w-4 h-4 text-muted-foreground inline-block mt-1 ${
+                                          dir === "rtl" ? "rotate-180" : ""
+                                        }`}
+                                        aria-hidden="true"
+                                      />
                                     </div>
-                                  )}
-                                  <ChevronRight
-                                    className={`w-4 h-4 text-muted-foreground inline-block mt-1 ${
-                                      dir === "rtl" ? "rotate-180" : ""
-                                    }`}
-                                    aria-hidden="true"
-                                  />
-                                </div>
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  )}
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      )}
 
-                  <div className="rounded-2xl border border-dashed border-border p-6 text-center bg-muted/20">
-                    <PlusCircle className="w-6 h-6 text-primary mx-auto" aria-hidden="true" />
-                    <p className="mt-2 font-bold text-sm text-foreground">{L("no_game_title")}</p>
-                    <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-                      {L("no_game_description")}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={startManual}
-                      className="mt-4 px-6 py-2.5 rounded-xl bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity shadow-sm"
-                    >
-                      {L("manual_entry_title") ||
-                        (tr("إدخال يدوي مباشر"))}
-                    </button>
-                  </div>
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                        <div className="flex-auto">
+                          <p className="font-bold text-sm">{L("no_game_title")}</p>
+                          <p className="text-xs mt-1 text-muted-foreground">
+                            {L("no_game_description")}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={startManual}
+                          className="px-4 min-h-11 rounded-xl bg-muted font-bold text-sm"
+                        >
+                          {L("manual_entry_title") || tr("إدخال يدوي مباشر")}
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </m.div>
               )}
 
@@ -795,7 +866,15 @@ function DiscTradePage() {
                     </div>
                   </div>
 
-                  {categories.length === 0 ? (
+                  {rulesError ? (
+                    <button
+                      type="button"
+                      className="underline min-h-11"
+                      onClick={() => void retryRules()}
+                    >
+                      {tr("إعادة المحاولة")}
+                    </button>
+                  ) : rulesLoading ? (
                     <div className="space-y-2">
                       <Skeleton className="h-16 w-full" />
                       <Skeleton className="h-16 w-full" />
@@ -807,10 +886,7 @@ function DiscTradePage() {
                       if (!options.length) return null;
                       const answered = Boolean(selections[cat]);
                       return (
-                        <fieldset
-                          key={cat}
-                          className="rounded-2xl border border-border bg-background p-4 shadow-sm"
-                        >
+                        <fieldset key={cat} className="border-t border-border pt-3">
                           <legend className="px-1 text-xs font-bold text-foreground inline-flex items-center gap-1.5">
                             {answered && (
                               <CheckCircle2
@@ -825,12 +901,12 @@ function DiscTradePage() {
                               {override.description_ar}
                             </p>
                           )}
-                          <div className="grid sm:grid-cols-2 gap-2 mt-1">
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-1">
                             {options.map((r) => (
                               <ChoiceCard
                                 key={r.key}
                                 selected={selections[cat] === r.key}
-                                title={r.label_ar}
+                                title={lang === "en" && r.label_en ? r.label_en : r.label_ar}
                                 hint={
                                   Number(r.percent) !== 0
                                     ? `${Number(r.percent) > 0 ? "+" : ""}${r.percent}%`
@@ -845,12 +921,21 @@ function DiscTradePage() {
                     })
                   )}
 
-                  {/* Sticky Price Preview Widget */}
-                  <div className="sticky bottom-20 rounded-2xl border border-primary/30 bg-card/95 backdrop-blur p-4 shadow-lg">
+                  <div className="rounded-2xl bg-muted p-4" aria-live="polite">
                     <p className="text-[11px] font-bold text-muted-foreground">
                       {tr("القيمة التقديرية الحالية")}
                     </p>
-                    {isCustom ? (
+                    {quoteError ? (
+                      <button
+                        type="button"
+                        className="min-h-11 underline"
+                        onClick={() => void retryQuote()}
+                      >
+                        {tr("إعادة المحاولة")}
+                      </button>
+                    ) : quoteData?.trade_enabled === false ? (
+                      <p role="alert">{tr("المقايضة غير متاحة لهذه اللعبة حالياً")}</p>
+                    ) : isCustom ? (
                       <p className="mt-1 text-sm font-bold text-foreground">
                         {tr("السعر بعد المراجعة من فريق بنانتو")}
                       </p>
@@ -866,8 +951,13 @@ function DiscTradePage() {
                       </p>
                     )}
                     <p className="mt-1 text-[11px] text-muted-foreground inline-flex items-center gap-1">
-                      <Wallet className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                      {tr("تُضاف القيمة إلى محفظتك بعد فحص القرص")}
+                      {offline ? (
+                        <>
+                          {gameLabel} · <bdi>{target?.title}</bdi>
+                        </>
+                      ) : (
+                        tr("تُضاف القيمة إلى محفظتك بعد فحص القرص")
+                      )}
                     </p>
                   </div>
 
@@ -877,12 +967,19 @@ function DiscTradePage() {
                       onClick={() => setStep(0)}
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground inline-flex items-center justify-center gap-2 hover:bg-muted/80 transition-colors text-sm"
                     >
-                      <Back className="w-4 h-4" aria-hidden="true" />{" "}
-                      {tr("رجوع")}
+                      <Back className="w-4 h-4" aria-hidden="true" /> {tr("رجوع")}
                     </button>
                     <button
                       type="button"
-                      disabled={!game.title.trim()}
+                      disabled={
+                        !game.title.trim() ||
+                        rulesLoading ||
+                        rulesError ||
+                        quoteError ||
+                        quoting ||
+                        quoteData?.trade_enabled === false ||
+                        answeredCategories < categories.length
+                      }
                       onClick={() => setStep(2)}
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-50 hover:opacity-90 transition-opacity shadow-sm"
                     >
@@ -903,6 +1000,12 @@ function DiscTradePage() {
                 >
                   <div>
                     <h2 className="font-black text-lg text-foreground">{L("photos_title")}</h2>
+                    <p className="mt-1 text-sm">
+                      {cfg.photos_required ? tr("مطلوب") : tr("اختياري")} ·{" "}
+                      <bdi>
+                        {photos.length}/{maxPhotos}
+                      </bdi>
+                    </p>
                     <p className="text-xs text-muted-foreground mt-1">{L("photos_description")}</p>
                   </div>
 
@@ -912,7 +1015,11 @@ function DiscTradePage() {
                         key={url}
                         className="relative rounded-2xl overflow-hidden border border-border aspect-square shadow-sm"
                       >
-                        <img src={url} alt={tr("صورة اللعبة")} className="w-full h-full object-cover" />
+                        <img
+                          src={url}
+                          alt={tr("صورة اللعبة")}
+                          className="w-full h-full object-cover"
+                        />
                         <button
                           type="button"
                           aria-label={tr("حذف الصورة")}
@@ -932,9 +1039,7 @@ function DiscTradePage() {
                       >
                         <Camera className="w-6 h-6" aria-hidden="true" />
                         <span className="text-xs font-bold mt-1.5">
-                          {uploading
-                            ? tr("جارٍ الرفع…")
-                            : tr("إضافة صورة")}
+                          {uploading ? tr("جارٍ الرفع…") : tr("إضافة صورة")}
                         </span>
                       </button>
                     )}
@@ -942,7 +1047,7 @@ function DiscTradePage() {
                   <input
                     ref={fileRef}
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
                     multiple
                     className="hidden"
                     onChange={onPickFiles}
@@ -954,12 +1059,11 @@ function DiscTradePage() {
                     </legend>
                     <textarea
                       rows={3}
+                      aria-label={tr("ملاحظات إضافية (اختياري)")}
                       maxLength={1000}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder={
-                        tr("أي تفاصيل إضافية حول حالة الغلاف أو القرص...")
-                      }
+                      placeholder={tr("أي تفاصيل إضافية حول حالة الغلاف أو القرص...")}
                       className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary text-sm resize-none shadow-sm"
                     />
                   </fieldset>
@@ -967,6 +1071,7 @@ function DiscTradePage() {
                   <div className="flex gap-3">
                     <button
                       type="button"
+                      disabled={uploading}
                       onClick={() => setStep(1)}
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground text-sm hover:bg-muted/80 transition-colors"
                     >
@@ -974,7 +1079,7 @@ function DiscTradePage() {
                     </button>
                     <button
                       type="button"
-                      disabled={cfg.photos_required !== false && photos.length === 0}
+                      disabled={uploading || (cfg.photos_required !== false && photos.length === 0)}
                       onClick={() => setStep(3)}
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-50 hover:opacity-90 transition-opacity shadow-sm"
                     >
@@ -994,6 +1099,26 @@ function DiscTradePage() {
                   className="mt-6 space-y-6"
                 >
                   <h2 className="font-black text-lg text-foreground">{L("offer_title")}</h2>
+                  <div className="rounded-xl bg-muted px-4 py-3 text-sm">
+                    <p className="font-bold [overflow-wrap:anywhere]">
+                      <bdi>{game?.title}</bdi>
+                    </p>
+                    <p className="mt-1 leading-relaxed [overflow-wrap:anywhere]">
+                      {offline ? (
+                        <>
+                          {gameLabel} · <bdi>{target?.title}</bdi>
+                        </>
+                      ) : (
+                        creditLabel
+                      )}
+                    </p>
+                    <p className="text-muted-foreground mt-1">
+                      {tr("الصور")} · {photos.length}
+                    </p>
+                    {notes.trim() && (
+                      <p className="text-muted-foreground [overflow-wrap:anywhere]">{notes}</p>
+                    )}
+                  </div>
 
                   <div className="rounded-2xl border border-border p-5 bg-background space-y-4 shadow-sm">
                     {quoting ? (
@@ -1003,14 +1128,14 @@ function DiscTradePage() {
                         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-border pb-4">
                           <div>
                             <span className="text-xs font-bold text-muted-foreground block">
-                              {tr("قيمة الاستبدال المقدرة (رصيد المحفظة):")}
+                              {tr("القيمة التقديرية الحالية")}
                             </span>
                             <span className="text-3xl font-black text-foreground">
                               {formatIqd(Number(quote.final_iqd))}
                             </span>
                           </div>
 
-                          {Number(quote.store_offer_bonus_iqd) > 0 && (
+                          {!offline && Number(quote.store_offer_bonus_iqd) > 0 && (
                             <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3.5 py-2">
                               <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 block">
                                 {tr("مكافأة مشتريات المتجر الإضافية:")}
@@ -1024,9 +1149,7 @@ function DiscTradePage() {
 
                         <ul className="space-y-2 pt-1">
                           <li className="flex justify-between text-xs text-muted-foreground">
-                            <span>
-                              {tr("القيمة الأساسية للعبة")}
-                            </span>
+                            <span>{tr("القيمة الأساسية للعبة")}</span>
                             <span className="font-bold">{formatIqd(Number(quote.base_iqd))}</span>
                           </li>
                           {(quote.lines ?? []).map(
@@ -1049,7 +1172,7 @@ function DiscTradePage() {
                             ),
                           )}
 
-                          {Number(quote.store_offer_bonus_iqd) > 0 && (
+                          {!offline && Number(quote.store_offer_bonus_iqd) > 0 && (
                             <li className="flex justify-between text-xs text-emerald-600 dark:text-emerald-400 pt-2 border-t border-dashed border-border font-bold">
                               <span className="flex items-center gap-1">
                                 <Sparkles className="w-3.5 h-3.5" />
@@ -1077,17 +1200,19 @@ function DiscTradePage() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 flex items-start gap-3">
-                    <Wallet className="w-5 h-5 text-primary mt-0.5 shrink-0" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-bold text-foreground">
-                        {tr("الدفع عبر المحفظة المعتمدة")}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                        {tr("تُضاف القيمة المعتمدة إلى رصيد محفظتك في بنانتو بعد إتمام الفحص الفني. لا يوجد دفع نقدي لهذه الخدمة.")}
-                      </p>
-                    </div>
-                  </div>
+                  <p className="text-sm leading-relaxed">
+                    {offline
+                      ? <OfflineInstructions lang={lang} />
+                      : tr("تُضاف القيمة إلى محفظتك بعد فحص القرص")}
+                  </p>
+                  <a
+                    className="block underline text-sm font-semibold"
+                    href="/policy?tab=trade"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {tr("شروط وسياسة المقايضة المعتمدة")}
+                  </a>
 
                   <label className="flex items-start gap-3 text-xs text-foreground cursor-pointer bg-card border border-border p-3.5 rounded-xl hover:border-primary/40 transition-colors">
                     <input
@@ -1102,6 +1227,7 @@ function DiscTradePage() {
                   <div className="flex gap-3">
                     <button
                       type="button"
+                      disabled={submit.isPending}
                       onClick={() => setStep(2)}
                       className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground text-sm hover:bg-muted/80 transition-colors"
                     >
@@ -1109,13 +1235,17 @@ function DiscTradePage() {
                     </button>
                     <button
                       type="button"
-                      disabled={!accepted || submit.isPending}
+                      disabled={
+                        !accepted ||
+                        submit.isPending ||
+                        quoting ||
+                        quoteError ||
+                        quoteData?.trade_enabled === false
+                      }
                       onClick={() => submit.mutate()}
                       className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-50 hover:opacity-90 transition-opacity shadow-sm"
                     >
-                      {submit.isPending
-                        ? tr("جارٍ الإرسال…")
-                        : L("submit_button")}
+                      {submit.isPending ? tr("جارٍ الإرسال…") : L("submit_button")}
                     </button>
                   </div>
                 </m.div>
@@ -1124,44 +1254,22 @@ function DiscTradePage() {
           </section>
         )}
 
-        {/* Steps / Process */}
-        {visible("steps") && (cfg.steps ?? []).length > 0 && (
-          <section className="space-y-4">
-            <h2 className="font-black text-lg text-foreground flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-primary" />
-              {tr("كيف تتم عملية المقايضة؟")}
-            </h2>
-            <div className="grid sm:grid-cols-4 gap-3.5">
-              {[...(cfg.steps ?? [])]
-                .sort((a, b) => a.sort_order - b.sort_order)
-                .map((s, i) => (
-                  <div
-                    key={s.id}
-                    className="rounded-2xl border border-border bg-card p-5 hover:border-primary/30 transition-colors shadow-sm"
-                  >
-                    <span className="grid place-items-center w-8 h-8 rounded-xl bg-primary/10 text-primary font-black text-sm">
-                      {i + 1}
-                    </span>
-                    <h3 className="mt-3 font-bold text-sm text-foreground">
-                      {localized(s as unknown as Record<string, unknown>, "title", lang)}
-                    </h3>
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                      {localized(s as unknown as Record<string, unknown>, "description", lang)}
-                    </p>
-                  </div>
-                ))}
-            </div>
-          </section>
-        )}
-
         {/* Trade History */}
         {user && visible("history") && (
-          <section className="space-y-4">
+          <section id="trade-history" className="scroll-mt-20 space-y-4">
             <h2 className="font-black text-lg text-foreground flex items-center gap-2">
               <History className="w-5 h-5 text-primary" aria-hidden="true" />
               {L("history_title")}
             </h2>
-            {historyLoading ? (
+            {historyError ? (
+              <button
+                type="button"
+                className="underline min-h-11"
+                onClick={() => void retryHistory()}
+              >
+                {tr("إعادة المحاولة")}
+              </button>
+            ) : historyLoading ? (
               <div className="space-y-3">
                 <Skeleton className="h-28" />
                 <Skeleton className="h-28" />
@@ -1205,7 +1313,26 @@ function DiscTradePage() {
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <h3 className="font-bold text-foreground text-base">{trade.game_name}</h3>
+                          <h3 className="font-bold text-foreground text-base [overflow-wrap:anywhere]">
+                            <bdi>{trade.game_name}</bdi>
+                          </h3>
+                          <p className="text-sm mt-1 [overflow-wrap:anywhere]">
+                            {trade.exchangeGame ? (
+                              <>
+                                {gameLabel} ·{" "}
+                                <a
+                                  className="underline"
+                                  href={`/product/${encodeURIComponent(trade.exchangeGame.id)}`}
+                                >
+                                  <bdi>{trade.exchangeGame.title}</bdi>
+                                </a>
+                              </>
+                            ) : trade.payoutMethod === "cash" ? (
+                              tr("نقداً")
+                            ) : (
+                              creditLabel
+                            )}
+                          </p>
                           <span
                             className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                               TRADE_PRICING_MODE_BADGE_STYLE[pricing.mode]
@@ -1274,11 +1401,23 @@ function DiscTradePage() {
                         sending them to a wallet page that would not show it.
                       */}
                       {trade.payout_credited === 1 &&
-                        (trade.payoutMethod === "cash" || trade.payout_type === "cash" ? (
+                        (trade.payoutMethod === "offline_game" ? (
+                          <p className="rounded-xl bg-muted p-3 text-sm font-semibold">
+                            {serviceText(
+                              lang,
+                              "أكدت الإدارة تسليم اللعبة الأوفلاين.",
+                              "Staff confirmed delivery of the offline game.",
+                              "Çevrimdışı oyun teslimatı onaylandı.",
+                              "گەیاندنی یاریی ئۆفلاین پشتڕاست کرایەوە.",
+                            )}
+                          </p>
+                        ) : trade.payoutMethod === "cash" || trade.payout_type === "cash" ? (
                           <div className="flex items-center gap-1.5 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                             <Banknote className="w-4 h-4" />
                             {tr("اكتملت المقايضة. مبلغ")}{" "}
-                            {Number(trade.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()}{" "}
+                            {Number(
+                              trade.payout_amount_credited ?? pricing.approvedIqd ?? 0,
+                            ).toLocaleString()}{" "}
                             {tr("د.ع يُسلَّم نقداً حسب اختيارك.")}
                           </div>
                         ) : (
@@ -1286,7 +1425,9 @@ function DiscTradePage() {
                             <span className="flex items-center gap-1.5">
                               <Wallet className="w-4 h-4" />
                               {tr("تم إيداع مبلغ المقايضة")} (
-                              {Number(trade.payout_amount_credited ?? pricing.approvedIqd ?? 0).toLocaleString()}{" "}
+                              {Number(
+                                trade.payout_amount_credited ?? pricing.approvedIqd ?? 0,
+                              ).toLocaleString()}{" "}
                               {tr("د.ع")}) {tr("في محفظتك بنجاح!")}
                             </span>
                             <a href="/wallet" className="underline hover:opacity-80">
@@ -1301,16 +1442,21 @@ function DiscTradePage() {
                         </p>
                       ) : (
                         <div>
-                          <StatusTimeline nodes={nodes} />
+                          <details>
+                            <summary className="cursor-pointer py-2 font-bold text-sm">
+                              {tr("تتبّع مراحل الطلب")}
+                            </summary>
+                            <StatusTimeline nodes={nodes} />
+                          </details>
                         </div>
                       )}
 
-                      {trade.admin_notes && (
+                      {trade.publicReply && (
                         <p className="rounded-2xl bg-primary/5 border border-primary/15 p-3.5 text-xs text-foreground font-medium">
                           <strong className="block text-primary text-[11px] mb-0.5">
                             {tr("ملاحظات الإدارة:")}
                           </strong>
-                          {trade.admin_notes}
+                          {trade.publicReply}
                         </p>
                       )}
 
@@ -1319,16 +1465,19 @@ function DiscTradePage() {
                         <div className="pt-2 border-t border-border flex flex-wrap items-center justify-end gap-2.5">
                           <button
                             type="button"
-                            disabled={cancelTrade.isPending}
-                            onClick={() => cancelTrade.mutate(trade.id)}
+                            disabled={cancelTrade.isPending || acceptOffer.isPending}
+                            onClick={() => {
+                              if (window.confirm(tr("تأكيد إلغاء طلب المقايضة؟")))
+                                cancelTrade.mutate(trade);
+                            }}
                             className="px-3.5 py-1.5 rounded-xl border border-border text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                           >
                             {tr("إلغاء الطلب")}
                           </button>
                           <button
                             type="button"
-                            disabled={acceptOffer.isPending}
-                            onClick={() => acceptOffer.mutate(trade.id)}
+                            disabled={cancelTrade.isPending || acceptOffer.isPending}
+                            onClick={() => acceptOffer.mutate(trade)}
                             className="px-4 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-opacity shadow-sm"
                           >
                             {acceptOffer.isPending
@@ -1345,8 +1494,11 @@ function DiscTradePage() {
                         <div className="pt-2 border-t border-border flex justify-end">
                           <button
                             type="button"
-                            disabled={cancelTrade.isPending}
-                            onClick={() => cancelTrade.mutate(trade.id)}
+                            disabled={cancelTrade.isPending || acceptOffer.isPending}
+                            onClick={() => {
+                              if (window.confirm(tr("تأكيد إلغاء طلب المقايضة؟")))
+                                cancelTrade.mutate(trade);
+                            }}
                             className="text-xs text-rose-500 hover:underline font-bold px-2 py-1"
                           >
                             {cancelTrade.isPending

@@ -1,6 +1,7 @@
 import { SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 
+import { tradePausedFor } from "@/lib/disc-exchange";
 import type { DiscTradeData } from "@/lib/content";
 import { DEFAULT_CONTENT } from "@/lib/content";
 import { TRADE_STATUS_LABEL_AR, TRADE_STATUSES } from "@/lib/trade-calc";
@@ -43,7 +44,7 @@ const STATUSES = TRADE_STATUSES.map((status) => ({
 const VISIBILITY = [
   { key: "hero", label: "الترويسة والترحيب" },
   { key: "steps", label: "كيف تتم عملية الاستبدال" },
-  { key: "history", label: "مقايضات الزبون السابقة" },
+  { key: "history", label: "المقايضات المنتهية عند عدم وجود طلب نشط" },
 ];
 
 /**
@@ -63,10 +64,18 @@ export function DiscTradePageEditor({ onOpenRules }: { onOpenRules?: () => void 
     <ServicePageFrame<SectionId>
       page="استبدال الأقراص"
       path="/disc_trade"
-      enabled={config.enabled !== false}
-      onEnabledChange={(on) => update("enabled", on)}
+      enabled={!tradePausedFor(config)}
+      onEnabledChange={(on) =>
+        state.setConfig((prev) => ({ ...prev, enabled: on, accepting_requests: on }))
+      }
       defaults="تعود كل نصوص صفحة الاستبدال إلى الأصل."
-      onRestoreDefaults={() => state.setConfig(DEFAULT_CONTENT.discTrade)}
+      onRestoreDefaults={() =>
+        state.setConfig({
+          ...DEFAULT_CONTENT.discTrade,
+          enabled: config.enabled,
+          accepting_requests: config.accepting_requests,
+        })
+      }
       sections={SECTIONS}
       section={section}
       onSectionChange={setSection}
@@ -74,6 +83,18 @@ export function DiscTradePageEditor({ onOpenRules }: { onOpenRules?: () => void 
     >
       {section === "hero" && (
         <Panel>
+          <FormSection
+            title="استقبال الطلبات"
+            description={
+              tradePausedFor(config)
+                ? "أوقفنا الطلبات الجديدة. فعّل الخدمة من المفتاح أعلاه ثم احفظ. تبقى الطلبات السابقة متاحة للمتابعة."
+                : "يختار العميل رصيد المحفظة أو لعبة أوفلاين. تأكد من تسليم اللعبة قبل إكمال المقايضة. لا يُضاف رصيد في هذه الحالة."
+            }
+          >
+            <p className="text-sm text-muted-foreground">
+              الطلبات النقدية السابقة تحتفظ بطريقة تسويتها.
+            </p>
+          </FormSection>
           <FormSection title="الترويسة" description="أول ما يراه الزبون أعلى الصفحة.">
             <TextField
               label="الشارة"
@@ -177,7 +198,12 @@ export function DiscTradePageEditor({ onOpenRules }: { onOpenRules?: () => void 
                   min={1}
                   max={10}
                   value={config.photos_max || 5}
-                  onChange={(e) => update("photos_max", Number(e.target.value) || 5)}
+                  onChange={(e) =>
+                    update(
+                      "photos_max",
+                      Math.min(10, Math.max(1, Math.trunc(Number(e.target.value)) || 1)),
+                    )
+                  }
                 />
               </div>
             </Field>
@@ -249,7 +275,7 @@ export function DiscTradePageEditor({ onOpenRules }: { onOpenRules?: () => void 
               onChange={(v) => update("success_description_ar", v)}
             />
           </FormSection>
-          <FormSection title="سجل المقايضات" description="مقايضات الزبون السابقة.">
+          <FormSection title="سجل المقايضات" description="المقايضات المنتهية عند عدم وجود طلب نشط.">
             <TextField
               label="العنوان"
               value={config.history_title_ar}

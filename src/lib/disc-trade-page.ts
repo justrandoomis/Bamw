@@ -61,6 +61,7 @@ export const DEFAULT_PAGE_SIZE = 50;
 export interface TradePageRequest {
   /** A normalized `TradeStatus`, or "" for every status. */
   status?: string;
+  payout?: string;
   /** `created_at|id` of the last row of the previous page. */
   cursor?: string;
   limit?: number;
@@ -129,6 +130,13 @@ export function adminTradePageQuery(request: TradePageRequest): TradePageQuery {
       where.push(`status IN (${placeholders})`);
       binds.push(...aliases);
     }
+  }
+
+  if (request.payout && ["cash", "store_credit", "offline_game"].includes(request.payout)) {
+    // Some legacy trades say store credit in the column despite selecting cash.
+    where.push(`COALESCE(CASE WHEN json_valid(selections) THEN json_extract(selections,'$.payout_method') END,
+        NULLIF(payout_type,''), NULLIF(preferred_trade,''), 'store_credit') = ?`);
+    binds.push(request.payout);
   }
 
   const cursor = parseCursor(request.cursor);

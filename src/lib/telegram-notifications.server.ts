@@ -646,15 +646,17 @@ export async function notifyAdminGameRequest(params: {
     (request.notes ? `📝 <b>ملاحظات:</b> ${escapeHtml(redactSecrets(request.notes))}\n` : "") +
     `\nيمكنك مراجعة الطلب وتحديث حالته للعميل 👇`;
 
-  const replyMarkup = buildInlineAppButton(
-    `🎮 فتح طلبات الألعاب في MiniApp`,
-    `gamereq_${request.id}`,
-    // The browser fallback, for an admin who cannot open the Mini App. There
-    // is no `/game-request` page — the requests screen lives under the admin
-    // panel, and `/add_game` is the customer-facing one — so that link was a
-    // 404 every time it was tapped.
-    `/admin`,
-  );
+  // The authenticated queue selects the request even when the Mini App is unavailable.
+  const replyMarkup = {
+    inline_keyboard: [
+      [
+        {
+          text: "مراجعة طلب اللعبة",
+          url: `${telegramPublicOrigin()}/admin?tab=game_requests&gameRequest=${encodeURIComponent(request.id)}`,
+        },
+      ],
+    ],
+  };
 
   return sendAdminNotification("general", messageText, { reply_markup: replyMarkup });
 }

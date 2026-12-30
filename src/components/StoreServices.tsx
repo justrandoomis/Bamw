@@ -109,6 +109,19 @@ const services: {
 ];
 
 export function StoreServices() {
+  const [tradePaused, setTradePaused] = React.useState(() => isUnderMaintenance("discTrade"));
+  React.useEffect(() => {
+    const controller = new AbortController();
+    void fetch("/api/disc-trade?scope=availability", { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (typeof data?.paused === "boolean") setTradePaused(data.paused);
+      })
+      .catch(() => {
+        /* Keep the safe default and the link to the service. */
+      });
+    return () => controller.abort();
+  }, []);
   return (
     <section className="pb-4 font-sans bg-transparent w-full max-w-full overflow-hidden" dir="rtl">
       {/* Header Area */}
@@ -154,7 +167,12 @@ export function StoreServices() {
             than a gap where the member last saw it. Its link still opens the
             page, which explains and shows any trade already in progress.
           */
-          const paused = service.maintenance ? isUnderMaintenance(service.maintenance) : false;
+          const paused =
+            service.maintenance === "discTrade"
+              ? tradePaused
+              : service.maintenance
+                ? isUnderMaintenance(service.maintenance)
+                : false;
           const cardContent = (
             <>
               {paused && (
@@ -256,12 +274,12 @@ export function StoreServices() {
 
           if (linkTo) {
             return (
-              <m.div
-                key={service.id}
-                whileHover={{ y: -6, scale: 1.02 }}
-                className={className}
-              >
-                <Link to={linkTo as any} aria-label={tr(service.title)} className="absolute inset-0 z-30" />
+              <m.div key={service.id} whileHover={{ y: -6, scale: 1.02 }} className={className}>
+                <Link
+                  to={linkTo as any}
+                  aria-label={tr(service.title)}
+                  className="absolute inset-0 z-30"
+                />
                 {cardContent}
               </m.div>
             );

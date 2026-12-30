@@ -20,7 +20,6 @@ import {
   Package,
   PercentCircle,
   PieChart,
-  Plus,
   RefreshCw,
   Settings,
   ShieldCheck,
@@ -109,13 +108,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         label: "طلبات الألعاب",
         icon: Ticket,
         badge: "gameRequests",
-        keywords: "طلبات اضافة لعبة requests",
-      },
-      {
-        id: "services_requests",
-        label: "طلبات المنتجات",
-        icon: Plus,
-        keywords: "طلب منتج غير موجود requests",
+        keywords: "طلبات اضافة لعبة طلب منتج غير موجود طلبات المنتجات requests",
       },
       {
         id: "services_disc_trades",
@@ -253,7 +246,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { id: "services_faq", label: "الأسئلة الشائعة", icon: HelpCircle, keywords: "faq" },
       { id: "services_policy", label: "السياسات", icon: ShieldCheck, keywords: "سياسة policy" },
       { id: "services_guides", label: "إرشادات الحساب", icon: BookOpen, keywords: "شرح guides" },
-      { id: "services_support", label: "إعدادات الدعم", icon: LifeBuoy, keywords: "دعم support" },
+      { id: "services_support", label: "الدعم وحلول المشاكل", icon: LifeBuoy, keywords: "إعدادات الدعم التواصل المشاكل الصور support problems" },
     ],
   },
   {
@@ -301,6 +294,7 @@ const ALL_ITEMS = ADMIN_NAV.flatMap((group) => group.items.map((item) => ({ grou
  * that names them: two older spellings of the trade screens.
  */
 const LEGACY_IDS: Record<string, string> = {
+  services_requests: "game_requests",
   disc_trades_admin: "services_disc_trades",
   trade_prices: "services_trade_library",
 };

@@ -1,3 +1,6 @@
+import { PublishRow } from "./OrderControls";
+import { serviceSearch } from "@/lib/service-search";
+import { shippedPolicySections } from "@/lib/sitePolicy";
 import { FileUp, Plus, ScrollText } from "lucide-react";
 import { useState } from "react";
 
@@ -40,7 +43,11 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
   const [newId, setNewId] = useState<string | null>(null);
   const { confirm, dialog } = useConfirm();
 
+  const [search, setSearch] = useState("");
+  const matches = serviceSearch(search);
   const sections = policy.sections || [];
+  const rows = sections.filter((s) => matches(s.title_ar, s.summary_ar, s.body_ar, s.anchor));
+  const builtIn = new Set(shippedPolicySections().map((s) => s.id));
 
   const updateField = (field: keyof PolicyData, value: any) => {
     onChange({ ...policy, [field]: value });
@@ -118,33 +125,58 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
   };
 
   return (
-    <div className="space-y-8">
-      <Panel title={label} description="رأس الصفحة وما يقرؤه الزبون أولاً.">
-        <div className="space-y-4">
-          <Field label="العنوان">
-            <TextInput
-              value={policy.title_ar || ""}
-              onChange={(e) => updateField("title_ar", e.target.value)}
-            />
-          </Field>
-          <Field label="الوصف الفرعي">
-            <TextInput
-              value={policy.subtitle_ar || ""}
-              onChange={(e) => updateField("subtitle_ar", e.target.value)}
-            />
-          </Field>
-          <Field label="ملاحظة مهمة" hint="تظهر في أعلى الصفحة قبل البنود.">
+    <div className="space-y-5">
+      <details>
+        <summary className="mb-2 cursor-pointer rounded-xl border border-border bg-card p-4 text-sm font-bold">
+          عنوان الصفحة والتنبيهات والإصدار
+        </summary>
+        <Panel title={label} description="رأس الصفحة وما يقرؤه الزبون أولاً.">
+          <div className="space-y-4">
+            <Field label="العنوان">
+              <TextInput
+                value={policy.title_ar || ""}
+                onChange={(e) => updateField("title_ar", e.target.value)}
+              />
+            </Field>
+            <Field label="الوصف الفرعي">
+              <TextInput
+                value={policy.subtitle_ar || ""}
+                onChange={(e) => updateField("subtitle_ar", e.target.value)}
+              />
+            </Field>
+            <Field label="ملاحظة مهمة" hint="تظهر في أعلى الصفحة قبل البنود.">
+              <TextArea
+                rows={3}
+                value={policy.important_notices || ""}
+                onChange={(e) => updateField("important_notices", e.target.value)}
+              />
+            </Field>
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Field label="الإصدار">
+              <TextInput
+                value={policy.version || ""}
+                onChange={(e) => updateField("version", e.target.value)}
+              />
+            </Field>
+            <Field label="آخر تحديث">
+              <TextInput
+                value={policy.last_updated || ""}
+                onChange={(e) => updateField("last_updated", e.target.value)}
+              />
+            </Field>
+          </div>
+          <Field label="ملاحظة ختامية">
             <TextArea
-              rows={3}
-              value={policy.important_notices || ""}
-              onChange={(e) => updateField("important_notices", e.target.value)}
+              rows={2}
+              value={policy.contact_note || ""}
+              onChange={(e) => updateField("contact_note", e.target.value)}
             />
           </Field>
-        </div>
-      </Panel>
-
+        </Panel>
+      </details>
       <Section
-        title="البنود"
+        title={"البنود (" + rows.length + ")"}
         actions={
           <>
             <Button
@@ -161,9 +193,16 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
           </>
         }
       >
+        <TextInput
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          aria-label="ابحث في البنود"
+          placeholder="ابحث في العناوين والنصوص والروابط"
+        />
         <DataList<PolicySection>
           label={`بنود ${label}`}
-          rows={sections}
+          rows={rows}
           rowKey={(s) => s.id}
           onRowClick={(s) => setOpenId(s.id)}
           activeKey={openId}
@@ -205,18 +244,28 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
               key: "flag",
               header: "",
               width: "w-[96px]",
-              cell: (s) => (s.highlight ? <StatusBadge tone="brand">مهم</StatusBadge> : null),
+              cell: (s) =>
+                s.published === false ? (
+                  <StatusBadge>مخفي</StatusBadge>
+                ) : s.highlight ? (
+                  <StatusBadge tone="brand">مهم</StatusBadge>
+                ) : null,
             },
           ]}
           card={(s) => ({
             title: `${sections.indexOf(s) + 1}. ${s.title_ar || "بند بلا عنوان"}`,
             subtitle: s.summary_ar || firstLine(s.body_ar, 70) || "بلا نص",
-            badge: s.highlight ? <StatusBadge tone="brand">مهم</StatusBadge> : undefined,
+            badge:
+              s.published === false ? (
+                <StatusBadge>مخفي</StatusBadge>
+              ) : s.highlight ? (
+                <StatusBadge tone="brand">مهم</StatusBadge>
+              ) : undefined,
           })}
           empty={
             <EmptyState
               icon={ScrollText}
-              title="لا بنود بعد"
+              title={search ? "لا بنود تطابق البحث" : "لا بنود بعد"}
               description="أضف بنداً للبدء."
               action={
                 <Button variant="secondary" icon={Plus} onClick={addSection}>
@@ -238,13 +287,20 @@ export function PolicyEditor({ policy, onChange, label }: PolicyEditorProps) {
         footer={
           <ItemSheetFooter
             onDone={closeSheet}
-            onDelete={() => void deleteOpen()}
+            onDelete={open && builtIn.has(open.id) ? undefined : () => void deleteOpen()}
             deleteLabel="حذف البند"
           />
         }
       >
         {open ? (
           <div className="space-y-4">
+            <PublishRow
+              rows={sections}
+              item={open}
+              label="البند"
+              onChange={(updated) => onChange({ ...policy, sections: updated })}
+              onPublish={(value) => updateSection(open.id, "published", value)}
+            />
             <Field label="عنوان البند" required>
               <TextInput
                 value={open.title_ar || ""}

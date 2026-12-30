@@ -1,6 +1,11 @@
 "use client";
 
-import { ShieldAlert } from "lucide-react";
+import { useState } from "react";
+import { ServiceHeading, SupportLink } from "@/components/services/ServiceHeading";
+import { serviceText } from "@/lib/service-text";
+import { ServiceSearch } from "@/components/services/ServiceSearch";
+import { serviceSearch } from "@/lib/service-search";
+import { ArrowUp, ChevronDown, ChevronLeft, ShieldAlert } from "lucide-react";
 import { localized, type PolicyData, type PolicySection } from "@/lib/content";
 import { currentLang, useI18n } from "@/i18n";
 import { policyAnchor } from "@/lib/sitePolicy";
@@ -21,23 +26,73 @@ import { ContentGallery } from "@/components/content/ContentGallery";
  * So each clause carries one sentence, the summary lists them, and every entry
  * links to its own anchor. The full text is one tap away and unchanged.
  */
-export function PolicyView({ policy }: { policy: PolicyData }) {
+export function PolicyView({ policy, trade }: { policy: PolicyData; trade?: PolicyData }) {
+  const [showTrade, setShowTrade] = useState(false);
+  const lang = currentLang();
+  const selected = showTrade && trade ? trade : policy;
+  return (
+    <PolicyDocument policy={selected} key={showTrade ? "trade" : "purchase"}>
+      {trade && (
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-muted p-1">
+          {[
+            serviceText(
+              lang,
+              "الشراء والضمان",
+              "Purchases & warranty",
+              "Satın alma",
+              "کڕین و گەرەنتی",
+            ),
+            serviceText(lang, "تبديل الأقراص", "Disc trades", "Disk takası", "گۆڕینەوەی دیسک"),
+          ].map((label, index) => (
+            <button
+              type="button"
+              key={index}
+              aria-pressed={showTrade === Boolean(index)}
+              onClick={() => setShowTrade(Boolean(index))}
+              className="min-h-11 rounded-xl text-sm font-bold aria-pressed:bg-card aria-pressed:shadow-sm"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </PolicyDocument>
+  );
+}
+
+function PolicyDocument({ policy, children }: { policy: PolicyData; children: React.ReactNode }) {
   const t = useI18n((state) => state.t);
   const lang = currentLang();
   const sections = policy.sections ?? [];
-  const summarised = sections.filter((section) => localized(section, "summary", lang).trim());
-
+  const [query, setQuery] = useState("");
+  const match = serviceSearch(query);
+  const results = sections.filter((section) =>
+    match(
+      localized(section, "title", lang),
+      localized(section, "summary", lang),
+      localized(section, "body", lang),
+      section.title_ar,
+      section.body_ar,
+      section.title_en,
+      section.body_en,
+    ),
+  );
+  const hint = serviceText(
+    lang,
+    "ابحث في بنود السياسة",
+    "Search the policy",
+    "Politikada ara",
+    "گەڕان لە سیاسەت",
+  );
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6">
-      <header className="mb-6">
-        <h1 className="text-2xl font-black leading-tight text-foreground sm:text-3xl">
-          {localized(policy, "title", lang) || t("سياسة المتجر")}
-        </h1>
-        {localized(policy, "subtitle", lang) && (
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {localized(policy, "subtitle", lang)}
-          </p>
-        )}
+    <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6" id="policy-top">
+      <ServiceHeading
+        page="policy"
+        title={localized(policy, "title", lang) || t("سياسة المتجر")}
+        description={localized(policy, "subtitle", lang)}
+        lang={lang}
+      />
+      <div className="mb-4">
         {(policy.version || policy.last_updated) && (
           <p className="mt-2 text-[11px] text-muted-foreground">
             {policy.version ? `${t("الإصدار")} ${policy.version}` : ""}
@@ -45,8 +100,9 @@ export function PolicyView({ policy }: { policy: PolicyData }) {
             {policy.last_updated ? `${t("آخر تحديث")} ${policy.last_updated}` : ""}
           </p>
         )}
-      </header>
+      </div>
 
+      {children}
       {policy.important_notices?.trim() && (
         <p className="mb-6 flex items-start gap-2 rounded-xl border border-destructive/25 bg-destructive/5 p-3 text-xs leading-relaxed text-foreground">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
@@ -54,30 +110,55 @@ export function PolicyView({ policy }: { policy: PolicyData }) {
         </p>
       )}
 
-      {summarised.length > 0 && (
-        <nav aria-label={t("ملخص السياسة")} className="mb-8 rounded-2xl border border-border bg-card p-4">
-          <h2 className="mb-3 text-sm font-black text-foreground">{t("الملخص")}</h2>
-          <ul className="space-y-2.5">
-            {summarised.map((section) => (
-              <li key={section.id} className="text-xs leading-relaxed">
-                <a
-                  href={`#${policyAnchor(section)}`}
-                  className="font-bold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
-                >
-                  {localized(section, "title", lang)}
-                </a>
-                <span className="text-muted-foreground">
-                  {" — "}
-                  {localized(section, "summary", lang)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      {sections.length > 0 && (
+        <ServiceSearch
+          label={hint}
+          lang={lang}
+          value={query}
+          onChange={setQuery}
+          count={results.length}
+        />
       )}
-
-      <div className="space-y-8">
-        {sections.map((section) => (
+      {results.length > 0 && !query && (
+        <details className="group mt-4 rounded-2xl border border-border bg-card">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm font-bold">
+            <span>
+              {t("الملخص")} · {results.length}
+            </span>
+            <ChevronDown className="size-4 group-open:rotate-180" aria-hidden />
+          </summary>
+          <nav aria-label={t("ملخص السياسة")} className="grid gap-x-5 px-4 pb-3 sm:grid-cols-2">
+            {results.map((section) => (
+              <a
+                key={section.id}
+                href={"#" + policyAnchor(section)}
+                className="flex min-h-12 items-center gap-2 border-t border-border py-3 text-sm hover:text-primary"
+              >
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  <strong className="block">{localized(section, "title", lang)}</strong>
+                  <span className="text-xs leading-6 text-muted-foreground">
+                    {localized(section, "summary", lang)}
+                  </span>
+                </span>
+                <ChevronLeft className="size-4 shrink-0 ltr:rotate-180" aria-hidden />
+              </a>
+            ))}
+          </nav>
+        </details>
+      )}
+      {query && results.length === 0 && (
+        <p className="p-5 text-center text-sm" role="status">
+          {serviceText(
+            lang,
+            "لا يوجد بند يطابق بحثك.",
+            "No matching clauses.",
+            "Sonuç bulunamadı.",
+            "هیچ ئەنجامێک نییە.",
+          )}
+        </p>
+      )}
+      <div className="mt-5 space-y-4">
+        {results.map((section) => (
           <PolicyClause key={section.id} section={section} lang={lang} />
         ))}
       </div>
@@ -93,6 +174,7 @@ export function PolicyView({ policy }: { policy: PolicyData }) {
           {t("لا توجد بنود منشورة حالياً.")}
         </p>
       )}
+      <SupportLink lang={lang} />
     </div>
   );
 }
@@ -101,20 +183,29 @@ function PolicyClause({ section, lang }: { section: PolicySection; lang: string 
   return (
     <section
       id={policyAnchor(section)}
-      className={`scroll-mt-24 rounded-2xl border p-4 sm:p-5 ${
-        section.highlight ? "border-primary/30 bg-primary/5" : "border-border bg-card"
+      className={`scroll-mt-24 rounded-2xl border p-4 [overflow-wrap:anywhere] target:ring-2 target:ring-primary sm:p-6 ${
+        section.highlight ? "border-banana/60 bg-card" : "border-border bg-card"
       }`}
     >
-      <h2 className="text-base font-black leading-snug text-foreground sm:text-lg">
-        {localized(section, "title", lang)}
-      </h2>
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="text-base font-black leading-7 text-foreground sm:text-lg">
+          {localized(section, "title", lang)}
+        </h2>
+        <a
+          href="#policy-top"
+          aria-label={serviceText(lang, "أعلى الصفحة", "Back to top", "Yukarı", "سەرەوە")}
+          className="-m-2 grid size-10 shrink-0 place-items-center rounded-xl text-muted-foreground hover:bg-muted"
+        >
+          <ArrowUp className="size-4" aria-hidden />
+        </a>
+      </div>
 
       {/*
         `whitespace-pre-line`, not `pre-wrap`: these clauses are written as
         lines and bullets, and `pre-wrap` also preserves the indentation of the
         source, which on a 360px screen pushes the text off its own column.
       */}
-      <div className="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground">
+      <div className="mt-2 whitespace-pre-line break-words text-sm leading-8 text-foreground/85">
         {localized(section, "body", lang)}
       </div>
 

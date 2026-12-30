@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { serviceContentError } from "@/lib/service-editor";
 import { createAuditLog, getStoreMeta, updateStore } from "@/lib/db.server";
 import { body, guard, json } from "@/lib/http.server";
 import { requireAdmin } from "@/lib/session.server";
-import { mergeContent, type ContentDoc } from "@/lib/content";
+import { mergeContent, publicContent, type ContentDoc } from "@/lib/content";
 import { findForbiddenSecret } from "@/lib/telegram-admin-routing.server";
 import { looksLikeInternalNote } from "@/lib/internalMetadata";
 import type { StoreDoc } from "@/lib/types";
@@ -42,11 +43,16 @@ function shapeOf(patch: Partial<ContentDoc>): Record<string, unknown> {
 export const Route = createFileRoute("/api/content")({
   server: {
     handlers: {
-      GET: async () =>
+      GET: async ({ request }) =>
         guard(async () => {
-          /* The page copy only — see the note in `content.functions.ts`. */
+          const editing = new URL(request.url).searchParams.get("edit") === "1";
+          if (editing) await requireAdmin(request);
           const store = (await getStoreMeta()) as StoreDoc & { content?: unknown };
-          return json(mergeContent(store.content), {
+          if (editing)
+            return json(mergeContent(store.content), {
+              headers: { "cache-control": "private, no-store" },
+            });
+          return json(publicContent(store.content), {
             headers: { "cache-control": "public, max-age=30, stale-while-revalidate=300" },
           });
         }),
@@ -56,6 +62,8 @@ export const Route = createFileRoute("/api/content")({
           const admin = await requireAdmin(request);
           const patch = await body<Partial<ContentDoc>>(request);
 
+          const message = serviceContentError(patch);
+          if (message) return json({ error: message }, { status: 400 });
           const strings = textOf(patch);
 
           /*

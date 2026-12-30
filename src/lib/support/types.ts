@@ -229,6 +229,8 @@ export interface SupportContext {
   delivery?: { base: number; cities: { city: string; price: number }[] };
   /** the member's own wallet — absent when it could not be read */
   wallet?: SafeWallet;
+  /** Store-wide availability of new disc exchanges. */
+  discTradePaused?: boolean;
   /** the member's own trade-ins */
   trades?: SafeTrade[];
   memory: SupportMemory;

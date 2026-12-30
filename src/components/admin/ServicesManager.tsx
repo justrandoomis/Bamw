@@ -22,7 +22,7 @@ export default function ServicesManager({ activeSubMenu }: { activeSubMenu: stri
       activeSubMenu,
     )
   ) {
-    return <ContentSettingsWrapper type={activeSubMenu} />;
+    return <ContentSettingsWrapper key={activeSubMenu} type={activeSubMenu} />;
   }
   return (
     <EmptyState

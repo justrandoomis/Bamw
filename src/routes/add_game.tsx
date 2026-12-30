@@ -1,48 +1,44 @@
-import PageHeader from "@/components/PageHeader";
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
 import {
-  Gamepad2,
-  Search,
-  PackageOpen,
+  ArrowUpRight,
   CheckCircle2,
-  ChevronRight,
-  Sparkles,
-  ArrowRight,
-  ArrowLeft,
+  ChevronDown,
   History,
-  ShieldCheck,
-  RotateCcw,
-  ExternalLink,
-  Store,
-  Layers,
+  LoaderCircle,
+  Plus,
+  Search,
   X,
 } from "lucide-react";
-import { m, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
-
 import { tr, useI18n } from "@/i18n";
+import { dirOf } from "@/lib/prefs";
 import { useAuth } from "@/hooks/useAuth";
 import { loadSiteContent } from "@/lib/content.functions";
-import { activeOptions, localized, statusCopy } from "@/lib/content";
-import type { AddGameData, SelectOption } from "@/lib/content";
+import {
+  activeOptions,
+  DEFAULT_CONTENT,
+  localized,
+  statusCopy,
+  type AddGameData,
+  type SelectOption,
+} from "@/lib/content";
 import type { ProductRequest } from "@/lib/types";
 import { askAboutTelegramAfterOrder } from "@/lib/telegramNudge";
-import {
-  Badge,
-  ChoiceCard,
-  Chip,
-  LoginGate,
-  Skeleton,
-  StatusTimeline,
-  Stepper,
-} from "@/components/services/ServiceBits";
+import { requestProductPath, requestTitleKey } from "@/lib/request-game-match";
+import PageHeader from "@/components/PageHeader";
+import { RequestProduct } from "@/components/services/RequestProduct";
+import { useRequestProducts } from "@/hooks/useRequestProducts";
+import { LoginGate } from "@/components/services/ServiceBits";
+import { ServiceHeading } from "@/components/services/ServiceHeading";
+import { serviceText } from "@/lib/service-text";
 import { pageTitle } from "@/lib/pageTitle";
 
 export const Route = createFileRoute("/add_game")({
-  validateSearch: (search:Record<string,unknown>):{name?:string}=>{
-    const name=typeof search.name==="string"?search.name.trim().slice(0,120):"";
-    return name?{name}:{};
+  validateSearch: (search: Record<string, unknown>): { name?: string } => {
+    const name = typeof search.name === "string" ? search.name.trim().slice(0, 120) : "";
+    return name ? { name } : {};
   },
   loader: async () => await loadSiteContent(),
   head: () => ({
@@ -64,939 +60,643 @@ export const Route = createFileRoute("/add_game")({
   component: AddGamePage,
 });
 
-const FLOW: string[] = ["submitted", "under_review", "accepted", "sourcing", "available", "added"];
+type CatalogGame = { game_id: string; title: string; platform?: string };
 
-interface CatalogGame {
-  game_id: string;
-  title: string;
-  platform?: string;
-  cover_url?: string;
-}
-interface StoreProduct {
-  id: string;
-  title: string;
-  price?: number;
-  images?: string[];
-  status?: string;
-}
+const panel = "rounded-2xl border border-border bg-card p-4 sm:p-6";
+const primary =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-bold text-primary-foreground disabled:opacity-55";
+const field =
+  "min-h-12 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2 text-base font-medium focus-visible:outline-2 focus-visible:outline-primary";
+const quiet = "min-h-11 rounded-xl px-3 text-sm font-bold text-muted-foreground hover:bg-muted";
+const defaultOptions = {
+  requestType: "",
+  platform: "",
+  preferredVersion: "",
+  preferredRegion: "",
+  contactMethod: "",
+};
 
 function AddGamePage() {
   const lang = useI18n((s) => s.lang);
-  const dir = lang === "ar" ? "rtl" : "ltr";
-  const { user } = useAuth();
-  const content = Route.useLoaderData();
-  const cfg = content.addGame as AddGameData;
-  const L = (key: string) => localized(cfg as unknown as Record<string, unknown>, key, lang);
+  const { user, isLoading } = useAuth();
+  const cfg = Route.useLoaderData().addGame as AddGameData;
+  const { name } = Route.useSearch();
+  const text = (ar: string, en: string, turkish: string, ku: string) =>
+    serviceText(lang, ar, en, turkish, ku);
+  const L = (key: string, fallback?: string) => {
+    const copy = localized(cfg, key, lang);
+    return fallback && (!copy || copy === localized(DEFAULT_CONTENT.addGame, key, "ar"))
+      ? fallback
+      : tr(copy);
+  };
   const visible = (key: string) => cfg.section_visibility?.[key] !== false;
-  const optLabel = (o: SelectOption) =>
-    localized(o as unknown as Record<string, unknown>, "label", lang);
-
-  const [step, setStep] = useState(0);
-  const [term, setTerm] = useState(Route.useSearch().name ?? "");
-  const [searching, setSearching] = useState(false);
-  const [products, setProducts] = useState<StoreProduct[]>([]);
-  const [games, setGames] = useState<CatalogGame[]>([]);
+  const [term, setTerm] = useState(name ?? "");
+  const query = term.trim();
+  const [debounced, setDebounced] = useState("");
   const [picked, setPicked] = useState<CatalogGame | null>(null);
-  const [manualName, setManualName] = useState("");
-  const [requests, setRequests] = useState<ProductRequest[]>([]);
-  const [loadingHistory, setLoadingHistory] = useState(false);
+  const [sent, setSent] = useState<ProductRequest | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState<ProductRequest | null>(null);
+  const [form, setForm] = useState(defaultOptions);
+  const [notes, setNotes] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const next = useRef<HTMLHeadingElement>(null);
+  const { store, results, exact, titles } = useRequestProducts(debounced);
+  const canSearch = cfg.enabled !== false && visible("search");
+  const pending = query !== debounced || store.isPending;
+  const ready = query.length >= 2 && !pending && !store.isError;
+  const available = !!exact?.length;
+  const openGame = text("فتح اللعبة", "Open game", "Oyunu aç", "کردنەوەی یاری");
+  const order = L(
+    "manual_request_cta",
+    text("اطلبها", "Request this game", "Oyunu iste", "داوای بکە"),
+  );
 
-  const [form, setForm] = useState({
-    requestType: "game",
-    platform: "",
-    preferredVersion: "",
-    preferredRegion: "",
-    contactMethod: "",
-    notes: "",
+  useEffect(() => {
+    setTerm(name ?? "");
+    setPicked(null);
+    setSent(null);
+  }, [name]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(query), 210);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  useEffect(() => {
+    if (picked || sent) next.current?.focus();
+  }, [picked, sent]);
+
+  // The Nintendo catalogue can suggest a more precise title. Only a public
+  // shop listing establishes availability, even if suggestions are offline.
+  const suggestions = useQuery({
+    queryKey: ["game-request-suggestions", debounced],
+    enabled:
+      canSearch &&
+      ready &&
+      !picked &&
+      !sent &&
+      !available &&
+      !results.length &&
+      debounced.length >= 3,
+    queryFn: async ({ signal }) => {
+      const response = await fetch(
+        "/api/game-catalog?mode=search&q=" + encodeURIComponent(debounced),
+        { signal },
+      );
+      if (!response.ok) throw new Error("catalogue");
+      const payload = await response.json();
+      return (payload.items ?? []) as CatalogGame[];
+    },
+    retry: false,
+    staleTime: 60_000,
   });
 
-  const types = useMemo(() => activeOptions(cfg.allowed_request_types), [cfg]);
-  const platforms = useMemo(() => activeOptions(cfg.platforms), [cfg]);
-  const versions = useMemo(() => activeOptions(cfg.versions), [cfg]);
-  const regions = useMemo(() => activeOptions(cfg.regions), [cfg]);
-  const contacts = useMemo(() => activeOptions(cfg.contact_methods), [cfg]);
+  const history = useQuery({
+    queryKey: ["my-game-requests", user?.id],
+    enabled: !!user && visible("history"),
+    queryFn: async ({ signal }) => {
+      const response = await fetch("/api/game-requests?mine=1", { signal });
+      if (!response.ok) throw new Error("history");
+      const data = await response.json();
+      return data.requests as ProductRequest[];
+    },
+    refetchInterval: 60_000,
+  });
 
-  // Set defaults once options load
-  useEffect(() => {
-    setForm((prev) => ({
-      ...prev,
-      requestType: prev.requestType || types[0]?.value || "game",
-      platform: prev.platform || platforms[0]?.value || "",
-      preferredVersion: prev.preferredVersion || versions[0]?.value || "",
-      preferredRegion: prev.preferredRegion || regions[0]?.value || "",
-      contactMethod: prev.contactMethod || contacts[0]?.value || "",
-    }));
-  }, [types, platforms, versions, regions, contacts]);
+  const choices: { key: keyof typeof defaultOptions; title: string; options: SelectOption[] }[] = [
+    {
+      key: "requestType",
+      title: tr("نوع الطلب"),
+      options: activeOptions(cfg.allowed_request_types),
+    },
+    { key: "platform", title: tr("الجهاز / المنصة"), options: activeOptions(cfg.platforms) },
+    { key: "preferredVersion", title: tr("النسخة"), options: activeOptions(cfg.versions) },
+    { key: "preferredRegion", title: tr("المنطقة"), options: activeOptions(cfg.regions) },
+    {
+      key: "contactMethod",
+      title: tr("طريقة التواصل"),
+      options: activeOptions(cfg.contact_methods),
+    },
+  ];
 
-  // Live dual search (store products + catalog games)
-  useEffect(() => {
-    const q = term.trim();
-    if (q.length < 2) {
-      setProducts([]);
-      setGames([]);
-      return;
-    }
-    let cancelled = false;
-    setSearching(true);
-    const timer = setTimeout(async () => {
-      try {
-        const [pRes, gRes] = await Promise.all([
-          fetch(`/api/products?search=${encodeURIComponent(q)}&limit=4`).catch(() => null),
-          fetch(`/api/game-catalog?mode=search&q=${encodeURIComponent(q)}&limit=6`).catch(
-            () => null,
-          ),
-        ]);
-        if (cancelled) return;
-        if (pRes && pRes.ok) {
-          const pData = await pRes.json();
-          const items = Array.isArray(pData) ? pData : pData.items || pData.products || [];
-          setProducts(items.slice(0, 4));
-        } else {
-          setProducts([]);
-        }
-        if (gRes && gRes.ok) {
-          const gData = await gRes.json();
-          setGames((gData.items || []) as CatalogGame[]);
-        } else {
-          setGames([]);
-        }
-      } finally {
-        if (!cancelled) setSearching(false);
-      }
-    }, 260);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [term]);
+  function choose(game: CatalogGame) {
+    setPicked(game);
+    const platform = choices[1].options.find((o) => o.value === game.platform)?.value ?? "";
+    setForm({ ...defaultOptions, platform, requestType: choices[0].options[0]?.value || "game" });
+    setNotes("");
+  }
 
-  const loadHistory = useCallback(async () => {
-    if (!user) return;
-    setLoadingHistory(true);
-    try {
-      const res = await fetch("/api/game-requests");
-      if (!res.ok) return;
-      const data = await res.json();
-      setRequests((data.requests || []) as ProductRequest[]);
-    } finally {
-      setLoadingHistory(false);
-    }
-  }, [user]);
-
-  useEffect(() => {
-    void loadHistory();
-  }, [loadHistory]);
-
-  const startManual = () => {
+  function reset(title = "") {
+    setSent(null);
     setPicked(null);
-    setManualName(term.trim());
-    setStep(1);
-  };
+    setTerm(title);
+    requestAnimationFrame(() => input.current?.focus());
+  }
 
-  const chosenName = picked ? picked.title : manualName;
-
-  const submit = async () => {
-    const name = chosenName.trim();
-    if (!name) {
-      toast.error(tr("يرجى تحديد أو كتابة اسم اللعبة"));
-      return;
-    }
+  async function submit() {
+    if (!user || !picked || submitting) return;
     setSubmitting(true);
     try {
-      const res = await fetch("/api/game-requests", {
+      const response = await fetch("/api/game-requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          productName: name,
-          gameId: picked?.game_id || null,
-          requestType: form.requestType || "game",
-          platform: form.platform || picked?.platform || null,
-          preferredVersion: form.preferredVersion || null,
-          preferredRegion: form.preferredRegion || null,
-          contactMethod: form.contactMethod || null,
-          notes: form.notes.trim() || null,
+          ...form,
+          productName: picked.title,
+          gameId: picked.game_id,
+          notes: notes.trim(),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        toast.error(data.error || (tr("فشل إرسال الطلب")));
+      const data = await response.json();
+      if (!response.ok) {
+        if (response.status === 409 && data.productId) {
+          window.location.assign(requestProductPath(String(data.productId)));
+          return;
+        }
+        toast.error(data.error || tr("فشل إرسال الطلب"));
         return;
       }
-      setDone(data.request as ProductRequest);
-      toast.success(
-        L("success_title") || (tr("تم استلام طلبك بنجاح!")),
-      );
-      // The answer to a request goes out on Telegram too.
-      askAboutTelegramAfterOrder(String((data.request as ProductRequest)?.id ?? "game-request"));
-      loadHistory();
+      setSent(data.request);
+      setPicked(null);
+      if (visible("history")) void history.refetch();
+      askAboutTelegramAfterOrder(String(data.request.id));
     } catch {
       toast.error(tr("حدث خطأ في الاتصال، حاول ثانية"));
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const reset = () => {
-    setDone(null);
-    setPicked(null);
-    setManualName("");
-    setTerm("");
-    setStep(0);
-  };
-
-  if (cfg.enabled === false) {
-    return (
-      <div className="min-h-screen bg-background grid place-items-center px-4" dir={dir}>
-        <PageHeader />
-        <div className="text-center max-w-md">
-          <h1 className="text-2xl font-black mb-2">
-            {tr("الخدمة متوقفة مؤقتاً")}
-          </h1>
-          <p className="text-muted-foreground">
-            {tr("سنعيد تفعيل خدمة طلب الألعاب قريباً.")}
-          </p>
-        </div>
-      </div>
-    );
   }
 
-  const Back = dir === "rtl" ? ArrowRight : ArrowLeft;
-  const Next = dir === "rtl" ? ArrowLeft : ArrowRight;
-  const stepLabels = [
-    tr("البحث والتحقق"),
-    tr("تفاصيل الطلب"),
-    tr("المراجعة والتأكيد"),
-  ];
+  const title = L(
+    "hero_title",
+    text("طلب إضافة لعبة", "Request a game", "Oyun iste", "داواکردنی یاری"),
+  );
+  const subtitle = L(
+    "hero_subtitle",
+    text(
+      "ابحث عن اللعبة بالاسم. إذا لم تجدها، اطلب توفيرها وتابع الرد هنا.",
+      "Search by title. If it’s missing, request it and track the reply here.",
+      "Adıyla ara. Bulamazsan oyunu iste ve yanıtı burada takip et.",
+      "بە ناو بگەڕێ. ئەگەر نەبوو داوای بکە و لێرە وەڵامەکە ببینە.",
+    ),
+  );
+  const retry = tr("إعادة المحاولة");
+  const notFound = L(
+    "not_found_title",
+    text(
+      "لم نجد اللعبة في المتجر",
+      "No listing found",
+      "Mağazada bulunamadı",
+      "یارییەکە نەدۆزرایەوە",
+    ),
+  );
+  const detailsTitle = picked?.title ?? query;
+  const catalog =
+    suggestions.data
+      ?.filter(
+        (item) =>
+          item.title &&
+          item.game_id &&
+          item.title.length <= 120 &&
+          !titles.has(requestTitleKey(item.title)) &&
+          requestTitleKey(item.title) !== requestTitleKey(query),
+      )
+      .slice(0, 3) ?? [];
 
   return (
-    <div className="min-h-screen bg-background pb-28 selection:bg-primary/20" dir={dir}>
+    <div dir={dirOf(lang)} className="min-h-screen bg-background">
       <PageHeader />
-
-      {/* Hero Section */}
-      {visible("hero") && (
-        <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-card to-background">
-          <div
-            className="absolute inset-0 opacity-40 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(100% 80% at 50% -20%, color-mix(in oklab, var(--primary) 25%, transparent), transparent 70%)",
-            }}
-            aria-hidden="true"
-          />
-          <div className="relative max-w-3xl mx-auto px-4 py-12 md:py-16 text-center">
-            <Badge>{L("hero_badge") || (tr("طلب خاص"))}</Badge>
-            <h1 className="mt-4 text-3xl md:text-5xl font-black tracking-tight text-foreground flex items-center justify-center gap-3">
-              <Gamepad2 className="w-8 h-8 text-primary" aria-hidden="true" />
-              {L("hero_title")}
-            </h1>
-            <p className="mt-4 text-muted-foreground text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-              {L("hero_subtitle")}
+      <main className="mx-auto max-w-3xl space-y-6 px-4 pt-6 pb-32">
+        {visible("hero") ? (
+          <ServiceHeading page="add_game" lang={lang} title={title} description={subtitle} />
+        ) : (
+          <h1 className="sr-only">{title}</h1>
+        )}
+        {!canSearch ? (
+          <section className={panel}>
+            <h2 className="font-bold">{tr("الخدمة متوقفة مؤقتاً")}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {tr("سنعيد تفعيل خدمة طلب الألعاب قريباً.")}
             </p>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {(cfg.trust_items ?? []).map((it) => (
-                <Chip key={it.id}>
-                  {localized(it as unknown as Record<string, unknown>, "label", lang)}
-                </Chip>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <main className="max-w-3xl mx-auto px-4 mt-8 space-y-10">
-        {!user ? (
-          <LoginGate
-            title={
-              L("login_gate_title") ||
-              (tr("سجّل دخولك لمتابعة طلبك"))
-            }
-            description={
-              L("login_gate_description") ||
-              (tr("تحتاج لتسجيل الدخول حتى تتمكن من إرسال طلب توفير اللعبة ومتابعة التحديثات."))
-            }
-            redirect="/add_game"
-          />
-        ) : done ? (
-          <m.section
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="rounded-3xl border border-border bg-card p-8 md:p-10 text-center shadow-sm"
-          >
-            <div className="mx-auto mb-4 grid place-items-center w-16 h-16 rounded-2xl bg-primary/10 text-primary">
-              <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
-            </div>
-            <h2 className="text-2xl font-black text-foreground">{L("success_title")}</h2>
-            <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto leading-relaxed">
-              {L("success_description")}
+          </section>
+        ) : sent ? (
+          <section className={panel + " space-y-3 text-center"} role="status">
+            <CheckCircle2
+              className="mx-auto size-9 text-emerald-600 dark:text-emerald-400"
+              aria-hidden
+            />
+            <h2 ref={next} tabIndex={-1} className="text-xl font-black">
+              {L("success_title", tr("تم استلام طلبك بنجاح!"))}
+            </h2>
+            <bdi className="block font-bold [overflow-wrap:anywhere]">{sent.productName}</bdi>
+            <p className="text-sm text-muted-foreground">{L("success_description")}</p>
+            <p className="text-xs text-muted-foreground">
+              {tr("رقم الطلب:")} <bdi>{sent.id}</bdi>
             </p>
-
-            <div className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-muted px-4 py-2 text-xs font-mono font-bold text-foreground">
-              <span>{tr("رقم الطلب:")}</span>
-              <span>{done.id}</span>
-            </div>
-
-            <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+            <button type="button" className={primary} onClick={() => reset()}>
+              {tr("طلب لعبة أخرى")}
+            </button>
+          </section>
+        ) : picked ? (
+          <section className={panel + " space-y-4"}>
+            <div className="flex items-center justify-between gap-3">
+              <h2
+                ref={next}
+                tabIndex={-1}
+                className="min-w-0 text-lg font-black [overflow-wrap:anywhere]"
+              >
+                <bdi>{detailsTitle}</bdi>
+              </h2>
               <button
                 type="button"
-                onClick={reset}
-                className="px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm"
+                className={quiet + " shrink-0"}
+                disabled={submitting}
+                onClick={() => reset(detailsTitle)}
               >
-                <RotateCcw className="w-4 h-4" />
-                {tr("طلب لعبة أخرى")}
+                {tr("تعديل")}
               </button>
             </div>
-          </m.section>
-        ) : (
-          <section className="rounded-3xl border border-border bg-card p-5 md:p-8 shadow-sm">
-            <Stepper steps={stepLabels} current={step} onGo={setStep} />
-
-            <AnimatePresence mode="wait">
-              {step === 0 && (
-                <m.div
-                  key="step-0"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="mt-6 space-y-6"
-                >
-                  <div>
-                    <h2 className="font-black text-lg text-foreground">{L("search_title")}</h2>
-                    <p className="text-xs text-muted-foreground mt-1">{L("hero_subtitle")}</p>
-                  </div>
-
-                  <div className="relative">
-                    <Search
-                      className={`absolute ${dir === "rtl" ? "right-4" : "left-4"} top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none`}
-                      aria-hidden="true"
-                    />
-                    <input
-                      type="search"
-                      aria-label={L("search_title")}
-                      placeholder={L("search_placeholder")}
-                      value={term}
-                      onChange={(e) => setTerm(e.target.value)}
-                      className={`w-full bg-background border-2 border-border focus:border-primary rounded-2xl py-4 ${
-                        dir === "rtl" ? "pr-12 pl-12" : "pl-12 pr-12"
-                      } text-base outline-none transition-colors shadow-sm`}
-                    />
-                    {term && (
-                      <button
-                        type="button"
-                        onClick={() => setTerm("")}
-                        className={`absolute ${dir === "rtl" ? "left-4" : "right-4"} top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1`}
-                        aria-label={tr("مسح البحث")}
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-
-                  {searching && (
-                    <div className="space-y-3" aria-busy="true">
-                      <Skeleton className="h-20" />
-                      <Skeleton className="h-20" />
-                    </div>
-                  )}
-
-                  {!searching && term.trim().length >= 2 && (
-                    <div className="space-y-6">
-                      {/* Section 1: In Store Products */}
-                      {products.length > 0 && (
-                        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 md:p-5">
-                          <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
-                            <Store className="w-4 h-4" />
-                            <h3>{L("available_title")}</h3>
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {L("available_description")}
-                          </p>
-                          <div className="mt-3 grid sm:grid-cols-2 gap-2.5" dir="ltr">
-                            {products.map((p) => (
-                              <a
-                                key={p.id}
-                                href={`/product/${p.id}`}
-                                className="flex items-center gap-3 p-3 rounded-xl bg-background border border-emerald-500/20 hover:border-emerald-500/50 transition-colors shadow-sm"
-                              >
-                                {p.images?.[0] ? (
-                                  <img
-                                    src={p.images[0]}
-                                    alt={(p as any).titleEn || (p as any).english_name || p.title}
-                                    loading="lazy"
-                                    className="w-12 h-12 rounded-lg object-cover shrink-0"
-                                  />
-                                ) : (
-                                  <span className="grid place-items-center w-12 h-12 rounded-lg bg-muted shrink-0">
-                                    <PackageOpen
-                                      className="w-5 h-5 text-muted-foreground"
-                                      aria-hidden="true"
-                                    />
-                                  </span>
-                                )}
-                                <span className="flex-1 min-w-0">
-                                  <span className="block font-bold text-xs truncate text-foreground">
-                                    {(p as any).titleEn || (p as any).english_name || p.title}
-                                  </span>
-                                  {typeof p.price === "number" && (
-                                    <span className="block text-xs font-black text-primary mt-0.5">
-                                      {p.price.toLocaleString("en-US")} {tr("د.ع")}
-                                    </span>
-                                  )}
-                                </span>
-                                <ExternalLink
-                                  className="w-3.5 h-3.5 text-muted-foreground shrink-0"
-                                  aria-hidden="true"
-                                />
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Section 2: Catalog Matches */}
-                      {games.length > 0 && (
-                        <div>
-                          <div className="flex items-center justify-between mb-2">
-                            <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
-                              <Layers className="w-4 h-4 text-primary" />
-                              {L("catalog_match_title")}
-                            </h3>
-                            <span className="text-[11px] text-muted-foreground font-bold">
-                              {games.length} {tr("نتائج متطابقة")}
-                            </span>
-                          </div>
-                          <p className="text-xs text-muted-foreground mb-3">
-                            {L("catalog_match_description")}
-                          </p>
-                          <div className="grid sm:grid-cols-2 gap-3" dir="ltr">
-                            {games.map((g) => (
-                              <div
-                                key={g.game_id}
-                                className="rounded-2xl border border-border bg-background p-3.5 flex flex-col justify-between gap-3 hover:border-primary/40 transition-colors shadow-sm"
-                              >
-                                <div className="flex gap-3">
-                                  {g.cover_url ? (
-                                    <img
-                                      src={g.cover_url}
-                                      alt={
-                                        (g as any).titleEn ||
-                                        (g as any).english_name ||
-                                        (g as any).title ||
-                                        (g as any).name ||
-                                        ""
-                                      }
-                                      loading="lazy"
-                                      className="w-12 h-16 rounded-xl object-cover shrink-0 shadow-sm"
-                                    />
-                                  ) : (
-                                    <span className="grid place-items-center w-12 h-16 rounded-xl bg-muted shrink-0">
-                                      <Gamepad2
-                                        className="w-5 h-5 text-muted-foreground"
-                                        aria-hidden="true"
-                                      />
-                                    </span>
-                                  )}
-                                  <span className="min-w-0">
-                                    <span className="block font-bold text-sm text-foreground line-clamp-2">
-                                      {(g as any).titleEn ||
-                                        (g as any).english_name ||
-                                        (g as any).title ||
-                                        (g as any).name ||
-                                        ""}
-                                    </span>
-                                    {g.platform && (
-                                      <span className="inline-block mt-1 text-[11px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                                        {g.platform}
-                                      </span>
-                                    )}
-                                  </span>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setPicked(g);
-                                    setManualName("");
-                                    if (g.platform) {
-                                      setForm((f) => ({
-                                        ...f,
-                                        platform: g.platform || f.platform,
-                                      }));
-                                    }
-                                    setStep(1);
-                                  }}
-                                  className="w-full py-2.5 rounded-xl bg-primary/10 text-primary font-bold text-xs hover:bg-primary hover:text-primary-foreground transition-all"
-                                >
-                                  {tr("اطلب توفير هذه اللعبة")}
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Section 3: Not Found / Custom Request */}
-                      <div className="rounded-2xl border border-dashed border-border bg-muted/30 p-6 text-center">
-                        <Sparkles className="w-6 h-6 text-primary mx-auto" aria-hidden="true" />
-                        <p className="mt-2 font-black text-sm text-foreground">
-                          {L("not_found_title")}
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-                          {L("not_found_description")}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={startManual}
-                          className="mt-4 px-6 py-2.5 rounded-xl bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity shadow-sm"
-                        >
-                          {L("manual_request_cta")}
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  {!searching && term.trim().length < 2 && (
-                    <div className="rounded-2xl border border-dashed border-border p-8 text-center bg-muted/20">
-                      <Gamepad2 className="w-8 h-8 text-muted-foreground mx-auto opacity-50" />
-                      <p className="mt-3 font-bold text-sm text-foreground">
-                        {tr("اكتب اسم اللعبة للبحث والتأكد أولاً")}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {tr("أو اضغط على زر الإدخال المباشر إذا كنت تعرف تفاصيل طلبك.")}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={startManual}
-                        className="mt-4 px-5 py-2 rounded-xl bg-muted text-foreground font-bold text-xs hover:bg-card border border-border transition-colors"
-                      >
-                        {L("manual_request_cta") ||
-                          (tr("إدخال يدوي مباشر"))}
-                      </button>
-                    </div>
-                  )}
-                </m.div>
-              )}
-
-              {step === 1 && (
-                <m.div
-                  key="step-1"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="mt-6 space-y-6"
-                >
-                  <div>
-                    <h2 className="font-black text-lg text-foreground">{L("form_title")}</h2>
-                    <p className="text-xs text-muted-foreground mt-1">{L("form_helper")}</p>
-                  </div>
-
-                  {picked ? (
-                    <div className="flex items-center justify-between gap-3 rounded-2xl bg-muted p-3.5 border border-border">
-                      <div className="flex items-center gap-3">
-                        {picked.cover_url && (
-                          <img
-                            src={picked.cover_url}
-                            alt={
-                              (picked as any).titleEn ||
-                              (picked as any).english_name ||
-                              (picked as any).title ||
-                              (picked as any).name ||
-                              ""
-                            }
-                            loading="lazy"
-                            className="w-11 h-14 rounded-lg object-cover shadow-sm"
-                          />
-                        )}
-                        <div>
-                          <p className="font-bold text-sm text-foreground">
-                            {(picked as any).titleEn ||
-                              (picked as any).english_name ||
-                              (picked as any).title ||
-                              (picked as any).name ||
-                              ""}
-                          </p>
-                          <p className="text-xs text-muted-foreground">{picked.platform}</p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPicked(null);
-                          setStep(0);
-                        }}
-                        className="text-xs font-bold text-primary hover:underline px-2"
-                      >
-                        {tr("تغيير")}
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {types.length > 1 && (
-                        <FieldGroup label={tr("نوع الطلب")}>
-                          <div className="grid sm:grid-cols-2 gap-2">
-                            {types.map((o) => (
-                              <ChoiceCard
-                                key={o.value}
-                                selected={form.requestType === o.value}
-                                title={optLabel(o)}
-                                onSelect={() => setForm((f) => ({ ...f, requestType: o.value }))}
-                              />
-                            ))}
-                          </div>
-                        </FieldGroup>
-                      )}
-                      <FieldGroup
-                        label={tr("اسم اللعبة أو المنتج")}
-                      >
-                        <input
-                          type="text"
-                          value={manualName}
-                          onChange={(e) => setManualName(e.target.value)}
-                          maxLength={120}
-                          placeholder={
-                            tr("اكتب اسم اللعبة بدقة...")
-                          }
-                          className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary text-sm shadow-sm"
-                        />
-                      </FieldGroup>
-                    </div>
-                  )}
-
-                  {platforms.length > 0 && (
-                    <FieldGroup label={tr("الجهاز / المنصة")}>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        {platforms.map((o) => (
-                          <ChoiceCard
-                            key={o.value}
-                            selected={form.platform === o.value}
-                            title={optLabel(o)}
-                            onSelect={() =>
-                              setForm((f) => ({
-                                ...f,
-                                platform: f.platform === o.value ? "" : o.value,
-                              }))
-                            }
-                          />
-                        ))}
-                      </div>
-                    </FieldGroup>
-                  )}
-
-                  {versions.length > 0 && (
-                    <FieldGroup label={tr("النسخة المفضلة")}>
-                      <ChipRow
-                        options={versions}
-                        value={form.preferredVersion}
-                        label={optLabel}
-                        onChange={(v) => setForm((f) => ({ ...f, preferredVersion: v }))}
-                      />
-                    </FieldGroup>
-                  )}
-
-                  {regions.length > 0 && (
-                    <FieldGroup label={tr("الريجون / المنطقة")}>
-                      <ChipRow
-                        options={regions}
-                        value={form.preferredRegion}
-                        label={optLabel}
-                        onChange={(v) => setForm((f) => ({ ...f, preferredRegion: v }))}
-                      />
-                    </FieldGroup>
-                  )}
-
-                  {contacts.length > 0 && (
-                    <FieldGroup
-                      label={tr("طريقة التواصل المفضلة")}
-                    >
-                      <ChipRow
-                        options={contacts}
-                        value={form.contactMethod}
-                        label={optLabel}
-                        onChange={(v) => setForm((f) => ({ ...f, contactMethod: v }))}
-                      />
-                    </FieldGroup>
-                  )}
-
-                  <FieldGroup
-                    label={
-                      tr("ملاحظات إضافية (اختياري)")
-                    }
-                  >
-                    <textarea
-                      rows={3}
-                      maxLength={1000}
-                      value={form.notes}
-                      onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-                      placeholder={
-                        tr("أي تفاصيل أخرى ترغب بإخبارنا بها...")
-                      }
-                      className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary text-sm resize-none shadow-sm"
-                    />
-                  </FieldGroup>
-
-                  <div className="flex gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setStep(0)}
-                      className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground inline-flex items-center justify-center gap-2 hover:bg-muted/80 transition-colors text-sm"
-                    >
-                      <Back className="w-4 h-4" aria-hidden="true" />{" "}
-                      {tr("رجوع")}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={chosenName.trim().length < 2}
-                      onClick={() => setStep(2)}
-                      className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold disabled:opacity-50 inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity text-sm shadow-sm"
-                    >
-                      {tr("مراجعة الطلب")}{" "}
-                      <Next className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </m.div>
-              )}
-
-              {step === 2 && (
-                <m.div
-                  key="step-2"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="mt-6 space-y-6"
-                >
-                  <div>
-                    <h2 className="font-black text-lg text-foreground">{L("review_title")}</h2>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {tr("تأكد من صحة بيانات الطلب قبل الإرسال النهائي.")}
-                    </p>
-                  </div>
-
-                  <dl className="rounded-2xl border border-border divide-y divide-border overflow-hidden shadow-sm">
-                    <Row
-                      label={tr("اللعبة / المنتج")}
-                      value={chosenName}
-                    />
-                    <Row
-                      label={tr("المنصة")}
-                      value={optLabelOf(platforms, form.platform, lang)}
-                    />
-                    <Row
-                      label={tr("النسخة")}
-                      value={optLabelOf(versions, form.preferredVersion, lang)}
-                    />
-                    <Row
-                      label={tr("المنطقة")}
-                      value={optLabelOf(regions, form.preferredRegion, lang)}
-                    />
-                    <Row
-                      label={tr("طريقة التواصل")}
-                      value={optLabelOf(contacts, form.contactMethod, lang)}
-                    />
-                    <Row label={tr("ملاحظات")} value={form.notes} />
-                  </dl>
-
-                  <p className="text-xs text-muted-foreground flex items-start gap-2 bg-muted/40 p-3 rounded-xl border border-border">
-                    <ShieldCheck
-                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{L("footer_note")}</span>
-                  </p>
-
-                  <div className="flex gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setStep(1)}
-                      className="flex-1 py-3 rounded-2xl bg-muted font-bold text-foreground text-sm hover:bg-muted/80 transition-colors"
-                    >
-                      {tr("تعديل")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={submit}
-                      disabled={submitting}
-                      className="flex-1 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-60 hover:opacity-90 transition-opacity shadow-sm"
-                    >
-                      {submitting
-                        ? tr("جارٍ الإرسال…")
-                        : L("submit_button")}
-                    </button>
-                  </div>
-                </m.div>
-              )}
-            </AnimatePresence>
-          </section>
-        )}
-
-        {/* How it Works Section */}
-        {visible("how_it_works") && (cfg.how_it_works ?? []).length > 0 && (
-          <section className="space-y-4">
-            <h2 className="font-black text-lg text-foreground flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-primary" />
-              {L("how_it_works_title")}
-            </h2>
-            <div className="grid sm:grid-cols-3 gap-3.5">
-              {[...(cfg.how_it_works ?? [])]
-                .sort((a, b) => a.sort_order - b.sort_order)
-                .map((s, i) => (
-                  <div
-                    key={s.id}
-                    className="rounded-2xl border border-border bg-card p-5 hover:border-primary/30 transition-colors shadow-sm"
-                  >
-                    <span className="grid place-items-center w-8 h-8 rounded-xl bg-primary/10 text-primary font-black text-sm">
-                      {i + 1}
-                    </span>
-                    <h3 className="mt-3 font-bold text-sm text-foreground">
-                      {localized(s as unknown as Record<string, unknown>, "title", lang)}
-                    </h3>
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                      {localized(s as unknown as Record<string, unknown>, "description", lang)}
-                    </p>
-                  </div>
-                ))}
-            </div>
-          </section>
-        )}
-
-        {/* Request History Section */}
-        {user && visible("history") && (
-          <section className="space-y-4">
-            <h2 className="font-black text-lg text-foreground flex items-center gap-2">
-              <History className="w-5 h-5 text-primary" aria-hidden="true" />
-              {L("history_title")}
-            </h2>
-            {loadingHistory ? (
-              <div className="space-y-3">
-                <Skeleton className="h-28" />
-                <Skeleton className="h-28" />
-              </div>
-            ) : requests.length === 0 ? (
-              <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
-                <p className="font-bold text-foreground">{L("history_empty_title")}</p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {L("history_empty_description")}
-                </p>
-              </div>
+            {!user ? (
+              <LoginGate
+                title={L("login_gate_title")}
+                description={L("login_gate_description")}
+                redirect={"/add_game?name=" + encodeURIComponent(detailsTitle)}
+              />
             ) : (
-              <div className="space-y-4">
-                {requests.map((req) => {
-                  const currentIdx = FLOW.indexOf(req.status);
-                  const copy = statusCopy(cfg.status_content, req.status, lang);
-                  const nodes = FLOW.map((s, i) => {
-                    const c = statusCopy(cfg.status_content, s, lang);
-                    return {
-                      status: s,
-                      title: c.title,
-                      description: i === currentIdx ? c.description : "",
-                      done: currentIdx > i,
-                      current: currentIdx === i,
-                    };
-                  });
-                  const terminal = req.status === "rejected" || req.status === "cancelled";
-                  return (
-                    <article
-                      key={req.id}
-                      className="rounded-3xl border border-border bg-card p-5 md:p-6 shadow-sm hover:border-primary/30 transition-colors"
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                          <h3 className="font-bold text-foreground text-base">{req.productName}</h3>
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {new Date(req.createdAt).toLocaleDateString(
-                              lang === "ar" ? "ar-EG" : "en-US",
-                              { year: "numeric", month: "short", day: "numeric" },
-                            )}
-                          </p>
-                        </div>
-                        <span className="rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-black">
-                          {copy.title}
-                        </span>
-                      </div>
-                      {terminal ? (
-                        <p className="mt-4 text-sm text-muted-foreground bg-muted/40 p-3 rounded-xl">
-                          {copy.description}
-                        </p>
-                      ) : (
-                        <div className="mt-5">
-                          <StatusTimeline nodes={nodes} />
-                        </div>
+              <form
+                className="space-y-4"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void submit();
+                }}
+              >
+                <h3 className="font-bold">{L("form_title")}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{L("form_helper")}</p>
+                <div className="grid grid-cols-2 gap-3">
+                  {choices
+                    .filter(({ key, options }) => options.length > (key === "requestType" ? 1 : 0))
+                    .map(({ key, title, options }) => (
+                      <label
+                        key={key}
+                        className={`grid min-w-0 content-end gap-1.5 text-sm font-bold ${key === "platform" || key === "requestType" ? "col-span-2 sm:col-span-1" : ""} ${key === "contactMethod" ? "col-span-2 sm:col-span-1" : ""}`}
+                      >
+                        {title}
+                        <select
+                          className={field}
+                          value={form[key]}
+                          onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                        >
+                          {key !== "requestType" && <option value="">{tr("اختياري")}</option>}
+                          {options.map((o) => (
+                            <option key={o.value} value={o.value}>
+                              {tr(localized(o, "label", lang))}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    ))}
+                </div>
+                <label className="grid gap-1.5 text-sm font-bold">
+                  {tr("ملاحظات")}
+                  <textarea
+                    rows={2}
+                    maxLength={1000}
+                    className={field}
+                    value={notes}
+                    placeholder={tr("أي تفاصيل أخرى ترغب بإخبارنا بها...")}
+                    onChange={(e) => setNotes(e.target.value)}
+                  />
+                </label>
+                {L("footer_note") && (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {L("footer_note")}
+                  </p>
+                )}
+                <button className={primary + " w-full"} disabled={submitting} type="submit">
+                  {submitting && <LoaderCircle aria-hidden className="size-4 animate-spin" />}
+                  {L("submit_button")}
+                </button>
+              </form>
+            )}
+          </section>
+        ) : (
+          <section className={panel + " space-y-4"}>
+            <div className="space-y-2">
+              <label htmlFor="game-search" className="block text-base font-black">
+                {L("search_title", text("اسم اللعبة", "Game title", "Oyun adı", "ناوی یاری"))}
+              </label>
+              <div className="relative">
+                <Search
+                  aria-hidden
+                  className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+                />
+                <input
+                  id="game-search"
+                  type="text"
+                  role="searchbox"
+                  autoComplete="off"
+                  maxLength={120}
+                  ref={input}
+                  className={field + " px-12"}
+                  value={term}
+                  placeholder={L(
+                    "search_placeholder",
+                    text(
+                      "مثلاً Mario Kart أو زيلدا",
+                      "Try Mario Kart or Zelda",
+                      "Mario Kart veya Zelda",
+                      "بۆ نموونە Mario Kart یان زێلدا",
+                    ),
+                  )}
+                  onChange={(e) => setTerm(e.target.value)}
+                />
+                {term && (
+                  <button
+                    type="button"
+                    className="absolute end-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl text-muted-foreground hover:bg-muted"
+                    aria-label={tr("مسح البحث")}
+                    onClick={() => reset()}
+                  >
+                    <X aria-hidden className="size-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              {query.length < 2 ? (
+                <p className="text-sm text-muted-foreground">
+                  {text(
+                    "اكتب حرفين على الأقل للبحث بالعربية أو الإنجليزية.",
+                    "Enter at least two letters in Arabic or English.",
+                    "Arapça veya İngilizce en az iki harf gir.",
+                    "بە عەرەبی یان ئینگلیزی دوو پیت یان زیاتر بنووسە.",
+                  )}
+                </p>
+              ) : pending ? (
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <LoaderCircle aria-hidden className="size-4 animate-spin" />
+                  {tr("جارٍ البحث...")}
+                </p>
+              ) : store.isError ? (
+                <div role="alert">
+                  <p>
+                    {text(
+                      "تعذّر التحقق من المتجر.",
+                      "Couldn’t check the store.",
+                      "Mağaza kontrol edilemedi.",
+                      "نەتوانرا فرۆشگا بپشکنرێت.",
+                    )}
+                  </p>
+                  <button type="button" className={quiet} onClick={() => void store.refetch()}>
+                    {retry}
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-1 text-sm">
+                  <h2 className="font-bold">
+                    {available
+                      ? L(
+                          "available_title",
+                          text(
+                            "متوفرة في المتجر",
+                            "Available in the store",
+                            "Mağazada mevcut",
+                            "لە فرۆشگا بەردەستە",
+                          ),
+                        )
+                      : results.length
+                        ? text(
+                            "ألعاب بأسماء مشابهة",
+                            "Similar titles",
+                            "Benzer oyunlar",
+                            "یارییە هاوشێوەکان",
+                          )
+                        : notFound}
+                  </h2>
+                  {(available || !results.length) && (
+                    <p className="text-muted-foreground">
+                      {available
+                        ? L("available_description")
+                        : L(
+                            "not_found_description",
+                            text(
+                              "يمكنك طلبها بهذا الاسم.",
+                              "You can request this title.",
+                              "Bu adla isteyebilirsin.",
+                              "دەتوانیت بەم ناوە داوای بکەیت.",
+                            ),
+                          )}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+            {ready && !!results.length && (
+              <div className="divide-y divide-border">
+                {results.slice(0, 5).map((product) => (
+                  <a
+                    key={String(product.id)}
+                    href={requestProductPath(String(product.id))}
+                    className="flex min-h-16 items-center gap-3 rounded-lg py-2 hover:bg-muted"
+                  >
+                    <RequestProduct product={product} />
+                    <span className="inline-flex items-center gap-1 text-xs font-bold">
+                      {openGame}
+                      <ArrowUpRight aria-hidden className="size-4" />
+                    </span>
+                  </a>
+                ))}
+                {results.length > 5 && (
+                  <a
+                    className="block py-3 text-center text-sm font-bold"
+                    href={"/search?q=" + encodeURIComponent(query)}
+                  >
+                    {tr("عرض المزيد")}
+                  </a>
+                )}
+              </div>
+            )}
+            {ready && !available && (
+              <div className="space-y-3">
+                {!!results.length && (
+                  <p className="text-sm text-muted-foreground">
+                    {text(
+                      "لم تجد النسخة التي تريدها؟",
+                      "Can’t find your edition?",
+                      "İstediğin sürüm yok mu?",
+                      "وەشانی دڵخوازت نەدۆزییەوە؟",
+                    )}
+                  </p>
+                )}
+                <button
+                  className={primary + " w-full"}
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => choose({ game_id: "", title: query })}
+                >
+                  <Plus aria-hidden className="size-4 shrink-0" />
+                  {order}
+                  <bdi className="max-w-[58%] truncate">{query}</bdi>
+                </button>
+                {!results.length && !!catalog.length && (
+                  <div className="space-y-1 border-t border-border pt-3 text-sm">
+                    <h3 className="font-bold">
+                      {L(
+                        "catalog_match_title",
+                        text(
+                          "أسماء مقترحة من دليل الألعاب",
+                          "Suggested titles",
+                          "Önerilen oyunlar",
+                          "ناوە پێشنیارکراوەکان",
+                        ),
                       )}
-                      {req.userVisibleNote && (
-                        <p className="mt-4 rounded-2xl bg-primary/5 border border-primary/15 p-3.5 text-xs text-foreground font-medium">
-                          {req.userVisibleNote}
-                        </p>
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {L(
+                        "catalog_match_description",
+                        text(
+                          "اختر العنوان الكامل لطلبه.",
+                          "Choose a full title to request it.",
+                          "İstemek için tam adı seç.",
+                          "ناوی تەواو هەڵبژێرە.",
+                        ),
                       )}
-                    </article>
-                  );
-                })}
+                    </p>
+                    {catalog.map((game) => (
+                      <button
+                        key={game.game_id}
+                        className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg py-2 text-start font-medium hover:bg-muted"
+                        type="button"
+                        onClick={() => choose(game)}
+                      >
+                        <bdi>{game.title}</bdi>
+                        <Plus aria-hidden className="size-4 shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </section>
         )}
+        {user && visible("history") && (
+          <section id="requests" className={panel + " scroll-mt-20"}>
+            <h2 className="flex items-center gap-2 font-black">
+              <History aria-hidden className="size-5" />
+              {L("history_title", text("طلباتي", "My requests", "İsteklerim", "داواکارییەکانم"))}
+            </h2>
+            {history.isPending ? (
+              <LoaderCircle
+                className="mt-3 size-5 animate-spin"
+                aria-label={tr("جارٍ التحميل...")}
+              />
+            ) : history.isError ? (
+              <button type="button" className={quiet} onClick={() => void history.refetch()}>
+                {retry}
+              </button>
+            ) : !history.data?.length ? (
+              <div className="mt-3 text-sm text-muted-foreground">
+                <p className="font-bold">
+                  {L(
+                    "history_empty_title",
+                    text(
+                      "لا توجد طلبات بعد",
+                      "No requests yet",
+                      "Henüz istek yok",
+                      "هێشتا هیچ داواکارییەک نییە",
+                    ),
+                  )}
+                </p>
+                <p className="mt-1">{L("history_empty_description")}</p>
+              </div>
+            ) : (
+              <ul className="mt-3 divide-y divide-border">
+                {history.data.map((item) => {
+                  const status = statusCopy(cfg.status_content, item.status, lang);
+                  return (
+                    <li key={item.id} className="space-y-2 py-3 text-sm [overflow-wrap:anywhere]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <bdi className="font-bold">{item.productName}</bdi>
+                        <span className="rounded-lg bg-muted px-2 py-1 text-xs font-semibold">
+                          {tr(status.title)}
+                        </span>
+                      </div>
+                      {item.userVisibleNote && (
+                        <p className="whitespace-pre-wrap">{item.userVisibleNote}</p>
+                      )}
+                      {item.status === "added" && item.linkedProductId && (
+                        <a href={requestProductPath(item.linkedProductId)} className={primary}>
+                          {openGame}
+                          <ArrowUpRight aria-hidden className="size-4" />
+                        </a>
+                      )}
+                      <details>
+                        <summary className="min-h-9 cursor-pointer py-2 text-xs font-bold text-muted-foreground">
+                          {tr("تفاصيل الطلب")} · <bdi>{item.id}</bdi>
+                        </summary>
+                        <ol className="space-y-3 border-s-2 border-border ps-3">
+                          {item.statusHistory.map((entry, i) => {
+                            const stage = statusCopy(cfg.status_content, entry.status, lang);
+                            return (
+                              <li key={i}>
+                                <p className="font-bold">
+                                  {tr(stage.title)}{" "}
+                                  <time
+                                    className="text-xs font-normal text-muted-foreground"
+                                    dateTime={entry.timestamp}
+                                  >
+                                    {new Date(entry.timestamp).toLocaleDateString(lang)}
+                                  </time>
+                                </p>
+                                <p className="text-xs leading-relaxed text-muted-foreground">
+                                  {tr(stage.description)}
+                                </p>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        )}
+        {canSearch && !sent && !picked && visible("how_it_works") && (
+          <details className="group px-1 text-sm">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold">
+              {L(
+                "how_it_works_title",
+                text(
+                  "كيف أطلب لعبة؟",
+                  "How do I request a game?",
+                  "Nasıl oyun isterim?",
+                  "چۆن داوای یاری بکەم؟",
+                ),
+              )}
+              <ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
+            </summary>
+            <ol className="mt-3 grid gap-4 sm:grid-cols-3">
+              {[...(cfg.how_it_works ?? [])]
+                .sort((a, b) => a.sort_order - b.sort_order)
+                .map((step, i) => (
+                  <li key={step.id}>
+                    <h3 className="font-bold">
+                      {i + 1}. {tr(localized(step, "title", lang))}
+                    </h3>
+                    <p className="mt-1 leading-relaxed text-muted-foreground">
+                      {tr(localized(step, "description", lang))}
+                    </p>
+                  </li>
+                ))}
+            </ol>
+            <p className="mt-4 text-xs leading-6 text-muted-foreground">
+              {(cfg.trust_items ?? []).map((t) => tr(localized(t, "label", lang))).join(" · ")}
+            </p>
+          </details>
+        )}
       </main>
-    </div>
-  );
-}
-
-function optLabelOf(options: SelectOption[], value: string, lang: string): string {
-  const found = options.find((o) => o.value === value);
-  return found ? localized(found as unknown as Record<string, unknown>, "label", lang) : value;
-}
-
-function FieldGroup({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <fieldset>
-      <legend className="text-xs font-bold text-foreground mb-2">{label}</legend>
-      {children}
-    </fieldset>
-  );
-}
-
-function ChipRow({
-  options,
-  value,
-  label,
-  onChange,
-}: {
-  options: SelectOption[];
-  value: string;
-  label: (o: SelectOption) => string;
-  onChange: (value: string) => void;
-}) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {options.map((o) => {
-        const selected = value === o.value;
-        return (
-          <button
-            key={o.value}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => onChange(selected ? "" : o.value)}
-            className={`rounded-full px-4 py-2 text-xs font-bold border transition-colors ${
-              selected
-                ? "bg-primary text-primary-foreground border-primary shadow-sm"
-                : "bg-background text-muted-foreground border-border hover:border-primary/40"
-            }`}
-          >
-            {label(o)}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function Row({ label, value }: { label: string; value?: string }) {
-  if (!value) return null;
-  return (
-    <div className="flex items-start justify-between gap-4 px-4 py-3 bg-background">
-      <dt className="text-xs font-bold text-muted-foreground">{label}</dt>
-      <dd className="text-xs font-bold text-foreground text-end">{value}</dd>
     </div>
   );
 }
