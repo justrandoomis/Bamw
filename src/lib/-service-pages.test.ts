@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_CONTENT, publicContent, type FaqItem } from "./content";
+import { DEFAULT_CONTENT, mergeContent, publicContent, type FaqItem } from "./content";
 import { serviceSearch } from "./service-search";
 import { contactFor, supportContacts } from "./service-contacts";
 import { moveRow, serviceContentError } from "./service-editor";
@@ -8,6 +8,30 @@ import { applyGuideOverrides, shippedGuides } from "./siteGuides";
 import { resolvePolicy, shippedPolicySections } from "./sitePolicy";
 
 describe("customer support pages", () => {
+  it("separates the legacy Telegram group from the account and updates the old request label", () => {
+    const legacy = {
+      support: { telegram: "https://t.me/bananto_community" },
+      addGame: { manual_request_cta_ar: "إضافة اللعبة يدوياً" },
+    };
+    for (const doc of [mergeContent(legacy), publicContent(legacy)]) {
+      expect(supportContacts(doc.support).map((c) => c.href)).toEqual([
+        "https://instagram.com/banan.to",
+        "https://t.me/banan_to",
+        "https://t.me/bananto_community",
+        "tel:+9647838455220",
+      ]);
+      expect(doc.addGame.manual_request_cta_ar).toBe("اطلبها");
+    }
+    expect(legacy.support.telegram).toBe("https://t.me/bananto_community");
+    const edited = mergeContent({
+      support: { telegram: "@new_shop", telegram_group: "@new_group" },
+      addGame: { manual_request_cta_ar: "أرسل طلباً" },
+    });
+    expect(edited.support.telegram).toBe("@new_shop");
+    expect(edited.support.telegram_group).toBe("@new_group");
+    expect(edited.addGame.manual_request_cta_ar).toBe("أرسل طلباً");
+  });
+
   it("builds direct contacts even for an older page with empty fields", () => {
     const contacts = supportContacts({
       ...DEFAULT_CONTENT.support,

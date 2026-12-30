@@ -833,6 +833,21 @@ export const DEFAULT_CONTENT: ContentDoc = {
 /** Fills any missing/emptied section with the shipped defaults. */
 export function mergeContent(partial: unknown): ContentDoc {
   const source = (partial ?? {}) as Partial<ContentDoc>;
+  const support = { ...DEFAULT_CONTENT.support, ...source.support };
+  const addGame = { ...DEFAULT_CONTENT.addGame, ...source.addGame };
+  // Older support pages put the community in the only Telegram field.
+  // Keep the group link in its own slot and preserve other custom accounts.
+  if (
+    typeof support.telegram === "string" &&
+    /^(?:(?:https?:\/\/)?(?:t\.me|telegram\.me)\/|@)?bananto_community\/?$/i.test(
+      support.telegram.trim(),
+    )
+  ) {
+    support.telegram = DEFAULT_CONTENT.support.telegram;
+  }
+  if (addGame.manual_request_cta_ar === "إضافة اللعبة يدوياً") {
+    addGame.manual_request_cta_ar = DEFAULT_CONTENT.addGame.manual_request_cta_ar;
+  }
   return {
     problems: Array.isArray(source.problems) ? source.problems : DEFAULT_CONTENT.problems,
     promotions: normalizePromotions(source.promotions),
@@ -849,12 +864,8 @@ export function mergeContent(partial: unknown): ContentDoc {
     tradePolicy: source.tradePolicy
       ? { ...DEFAULT_CONTENT.tradePolicy, ...source.tradePolicy }
       : DEFAULT_CONTENT.tradePolicy,
-    support: source.support
-      ? { ...DEFAULT_CONTENT.support, ...source.support }
-      : DEFAULT_CONTENT.support,
-    addGame: source.addGame
-      ? { ...DEFAULT_CONTENT.addGame, ...source.addGame }
-      : DEFAULT_CONTENT.addGame,
+    support,
+    addGame,
     discTrade: source.discTrade
       ? { ...DEFAULT_CONTENT.discTrade, ...source.discTrade }
       : DEFAULT_CONTENT.discTrade,
