@@ -24,6 +24,7 @@ import { ensureLanguageAssets, useI18n, tr } from "../i18n";
 import GlobalMusicPlayer from "../components/GlobalMusicPlayer";
 import { Toaster } from "../components/ui/sonner";
 import { useTelegramNudge } from "../lib/telegramNudge";
+import { isTelegramLaunch, prepareTelegram, telegramHomeTarget } from "../lib/telegram-webapp";
 import { isScriptImportError, handleModuleReload } from "../lib/polyfills";
 import { useAuth } from "../hooks/useAuth";
 import { useStoreData } from "../hooks/useStoreData";
@@ -456,25 +457,20 @@ function RootInner() {
       .catch((err) => console.error("Failed to ensure store categories", err));
   }, [canSeed, store?.categories]);
 
+  const router = useRouter();
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if ((window as any).Telegram?.WebApp) return;
-    const isTg =
-      window.location.pathname.startsWith("/telegram") ||
-      window.location.search.includes("tgWebAppData") ||
-      window.location.hash.includes("tgWebAppData") ||
-      (window as any).TelegramWebviewProxy !== undefined;
-
-    if (isTg) {
-      const script = document.createElement("script");
-      script.src = "https://telegram.org/js/telegram-web-app.js?63";
-      script.async = true;
-      script.onerror = () => {
-        console.warn("[Telegram] Failed to load Telegram WebApp SDK");
-      };
-      document.head.appendChild(script);
-    }
-  }, []);
+    if (!isTelegramLaunch()) return;
+    const entry = window.location.href;
+    let active = true;
+    void prepareTelegram().then((tg) => {
+      if (!active || entry !== window.location.href || window.location.pathname !== "/") return;
+      const href = telegramHomeTarget(tg);
+      if (href) void router.navigate({ href, replace: true });
+    });
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   useEffect(() => {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;

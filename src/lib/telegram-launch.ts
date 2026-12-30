@@ -5,20 +5,54 @@ export interface TelegramLaunchInput {
   hash?: string;
 }
 
-const REFERENCE = /^[A-Za-z0-9_-]{8,128}$/;
-
-function validReference(value: unknown): string | null {
-  return typeof value === "string" && REFERENCE.test(value) ? value : null;
+/** Map only known destinations. Never follow a path supplied by a launch parameter. */
+export function telegramDestination(param: string): string | null {
+  switch (param) {
+    case "main":
+    case "home":
+    case "store":
+      return "/";
+    case "orders":
+    case "support":
+    case "wallet":
+    case "chat":
+      return `/${param}`;
+    case "account":
+      return "/profile";
+    case "notifications":
+    case "security":
+    case "contests":
+    case "referrals":
+      return `/telegram/${param}`;
+  }
+  const match = /^(order|chat|thread|trade|used|gamereq)_([A-Za-z0-9_-]{1,128})$/.exec(param);
+  if (!match) return null;
+  const [, kind, id] = match;
+  switch (kind) {
+    case "order":
+      return `/chat?initialOrderId=${id}`;
+    case "chat":
+    case "thread":
+      return `/chat?ticket=${id}`;
+    // Older alerts link to the admin queues, which must open outside the frame.
+    case "trade":
+      return "/admin?tab=services_disc_trades";
+    case "used":
+      return "/admin?tab=used_listings";
+    case "gamereq":
+      return `/admin?tab=game_requests&gameRequest=${id}`;
+    default:
+      return null;
+  }
 }
 
-/**
- * Resolve an ownership reference across Telegram client versions.
- *
- * Signed launch data is preferred. The explicit `session` parameter is used
- * by the bot's Web App button because some Android clients omit start_param
- * when a configured Main Mini App is opened.
- */
-export function resolveTelegramVerificationReference(input: TelegramLaunchInput): string | null {
+export type TelegramLaunch =
+  | { kind: "page"; path: string }
+  | { kind: "wallet"; id: string }
+  | { kind: "verify"; reference: string };
+
+/** Read hints for navigation only. The server authenticates the original initData. */
+export function resolveTelegramLaunch(input: TelegramLaunchInput): TelegramLaunch {
   const query = new URLSearchParams(input.search ?? "");
   const hash = new URLSearchParams((input.hash ?? "").replace(/^#/, ""));
   const signed = new URLSearchParams(input.initData ?? "");
@@ -44,8 +78,19 @@ export function resolveTelegramVerificationReference(input: TelegramLaunchInput)
   ];
 
   for (const candidate of candidates) {
-    const reference = validReference(candidate);
-    if (reference) return reference;
+    if (typeof candidate !== "string") continue;
+    const path = telegramDestination(candidate);
+    if (path) return { kind: "page", path };
+    const wallet = /^wallet_([A-Za-z0-9_-]{1,128})$/.exec(candidate);
+    if (wallet) return { kind: "wallet", id: wallet[1] };
+    if (/^[A-Za-z0-9_-]{8,128}$/.test(candidate)) {
+      return { kind: "verify", reference: candidate };
+    }
   }
-  return null;
+  return { kind: "page", path: "/" };
+}
+
+export function resolveTelegramVerificationReference(input: TelegramLaunchInput): string | null {
+  const launch = resolveTelegramLaunch(input);
+  return launch.kind === "verify" ? launch.reference : null;
 }

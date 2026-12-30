@@ -61,7 +61,7 @@ describe("a member's sign-in proof", () => {
 describe("the disc-trade alert's button", () => {
   it("opens a page that exists", () => {
     const fn = notifications.slice(notifications.indexOf("export async function notifyAdminDiscTrade"));
-    expect(fn).toContain("`/disc_trade`");
+    expect(fn).toContain("/admin?tab=services_disc_trades");
   });
 
   it("no longer opens /trade", () => {
@@ -71,6 +71,7 @@ describe("the disc-trade alert's button", () => {
 
   it("points at a route the router really registers", () => {
     const tree = source("src/routeTree.gen.ts");
-    expect(tree).toContain("'/disc_trade'");
+    expect(tree).toContain("'/admin/'");
+    expect(source("src/components/admin/ServicesManager.tsx")).toContain("services_disc_trades");
   });
 });

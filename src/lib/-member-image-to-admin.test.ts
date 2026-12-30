@@ -139,7 +139,8 @@ describe("the admin's Telegram", () => {
 
   it("links to authenticated chat without forwarding screenshots", () => {
     expect(notifications).not.toContain("sendTelegramPhoto");
-    expect(notifications).toContain("/chat?threadId=");
+    expect(notifications).toContain("/admin?tab=messages&thread=");
+    expect(notifications).not.toContain("/chat?threadId=");
     expect(notifications).toContain('sendAdminNotification("support", messageText');
   });
 

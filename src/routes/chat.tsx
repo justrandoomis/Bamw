@@ -1,20 +1,21 @@
-import { createFileRoute, useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  useCanGoBack,
+  useNavigate,
+  useRouter,
+} from "@tanstack/react-router";
+import { MessageSquareLock } from "lucide-react";
 
 import ChatView from "@/components/ChatView";
 import { useIsPhone, usePhoneFrame } from "@/components/admin/inbox/usePhoneFrame";
+import { useAuth } from "@/hooks/useAuth";
+import { tr } from "@/i18n";
 import { pageTitle } from "@/lib/pageTitle";
+import { chatSearch, rememberAfterSignIn } from "@/lib/signInReturn";
 
 export const Route = createFileRoute("/chat")({
-  // Returning the key unconditionally made it a *required* search param, so
-  // every plain `navigate({ to: "/chat" })` in the app stopped type-checking.
-  validateSearch: (
-    search: Record<string, unknown>,
-  ): { initialOrderId?: string; ticket?: string } =>
-    typeof search["initialOrderId"] === "string" && search["initialOrderId"]
-      ? { initialOrderId: search["initialOrderId"] }
-      : typeof search["ticket"] === "string" && /^[\w-]{1,128}$/.test(search["ticket"])
-        ? { ticket: search["ticket"] }
-        : {},
+  validateSearch: chatSearch,
   head: () => ({
     meta: [
       { title: pageTitle("المحادثة والدعم — بنانا ستور") },
@@ -35,7 +36,9 @@ function ChatPage() {
   const navigate = useNavigate();
   const router = useRouter();
   const canGoBack = useCanGoBack();
-  const search = Route.useSearch();
+  // Router search also contains unvalidated keys inherited from the URL.
+  const search = chatSearch(Route.useSearch());
+  const { user, isLoading, isFetching } = useAuth();
   /*
     On a phone the conversation fills the screen the keyboard leaves.
 
@@ -55,6 +58,51 @@ function ChatPage() {
     if (canGoBack) router.history.back();
     else void navigate({ to: "/" });
   };
+
+  // Plain /chat still serves guests. A specific order or support conversation
+  // must wait for the website session before ChatView requests its messages.
+  if (!user && (search.initialOrderId || search.ticket)) {
+    return (
+      <main className="grid min-h-dvh place-items-center px-6 py-10 text-center">
+        {isLoading || isFetching ? (
+          <p role="status" className="text-sm text-muted-foreground">
+            {tr("جاري التحميل...")}
+          </p>
+        ) : (
+          <div className="w-full max-w-sm">
+            <MessageSquareLock className="mx-auto mb-4 size-10 text-primary" aria-hidden="true" />
+            <h1 className="text-xl font-black text-foreground">
+              {search.initialOrderId ? tr("محادثة الطلب") : tr("محادثة الدعم")}
+            </h1>
+            <p className="mt-2 mb-6 text-sm text-muted-foreground">
+              {tr("سجّل الدخول لعرض طلباتك ومحادثاتك مع الدعم.")}
+            </p>
+            <button
+              type="button"
+              className="min-h-12 w-full rounded-2xl bg-primary font-bold text-primary-foreground"
+              onClick={() => {
+                const selection = search.initialOrderId
+                  ? `initialOrderId=${search.initialOrderId}`
+                  : `ticket=${search.ticket}`;
+                rememberAfterSignIn(`/chat?${selection}`);
+                void navigate({ to: "/auth", replace: true });
+              }}
+            >
+              {tr("تسجيل الدخول والمتابعة")}
+            </button>
+            <Link
+              to="/"
+              replace
+              className="mt-2 inline-flex min-h-11 items-center px-4 text-sm font-bold"
+            >
+              {tr("العودة إلى المتجر")}
+            </Link>
+          </div>
+        )}
+      </main>
+    );
+  }
+
   return (
     <main
       className={

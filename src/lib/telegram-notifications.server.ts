@@ -1,3 +1,4 @@
+import { isDigitalOrderKind } from "./delivery-kinds";
 import { isVideoUploadUrl } from "./uploads";
 import { looksLikeSecret } from "./support/sensitive";
 import { readOrderItemSelection, selectionSummary } from "./orderItemSelection";
@@ -23,7 +24,7 @@ import { buildRechargeReviewKeyboard } from "./telegram-wallet.server";
 import { d1First } from "./d1.server";
 import { normalizePhone } from "./phone";
 import { gameRequestLabel } from "./gameDetailRequest";
-import type { Order, ProductRequest, User } from "./types";
+import type { Order, ProductRequest } from "./types";
 import { isDollarRechargeMethod, rechargeCredit } from "./exchange-rate";
 
 /**
@@ -122,29 +123,44 @@ export async function getUserTelegramChatId(userId: string): Promise<string | un
   return undefined;
 }
 
-/**
- * Build inline keyboard buttons that open the Telegram Mini App or WebApp URL.
- */
-function buildInlineAppButton(text: string, startParam: string, fallbackPath = "/") {
-  const miniAppLink = telegramMiniAppDeepLink(startParam);
-  const webAppUrl = `${telegramPublicOrigin()}${fallbackPath.startsWith("/") ? fallbackPath : `/${fallbackPath}`}`;
+/** Keep pasted names on one line so they cannot add a fake payment status. */
+function customerLine(
+  user: { id: string; name?: string; username?: string; phone?: string; email?: string },
+  label = "الزبون",
+) {
+  const rawName = user.name || user.username || "";
+  const rawContact = user.phone || user.email || user.id;
+  const name = findForbiddenSecret(rawName) ? "" : rawName.replace(/\s+/g, " ").trim();
+  const contact = findForbiddenSecret(rawContact)
+    ? "محجوب"
+    : rawContact.replace(/\s+/g, " ").trim();
+  const identity = name && name !== contact ? `${escapeHtml(name)} · ` : "";
+  return `${label}  ${identity}<code>${escapeHtml(contact)}</code>`;
+}
 
+/** Browser-only admin sections have one action, pointing directly at their queue. */
+function reviewButton(text: string, path: string) {
   return {
-    inline_keyboard: [
-      [
-        {
-          text,
-          url: miniAppLink,
-        },
-      ],
-      [
-        {
-          text: "🌐 فتح عبر المتصفح",
-          url: webAppUrl,
-        },
-      ],
-    ],
+    inline_keyboard: [[{ text, url: `${telegramPublicOrigin()}${path}`, style: "primary" }]],
   };
+}
+
+/** Staff can open the authenticated inbox directly or use the Mini App. */
+function conversationButtons(threadId: string, orderId?: string) {
+  const inbox = threadId
+    ? `/admin?tab=messages&thread=${encodeURIComponent(threadId)}`
+    : "/admin?tab=orders";
+  return [
+    {
+      text: threadId ? "فتح المحادثة" : "إدارة الطلبات",
+      url: `${telegramPublicOrigin()}${inbox}`,
+      style: "primary",
+    },
+    {
+      text: orderId ? "عرض الطلب" : "فتح بالتطبيق",
+      url: telegramMiniAppDeepLink(orderId ? `order_${orderId}` : `chat_${threadId}`),
+    },
+  ];
 }
 
 /* =========================================================================
@@ -246,9 +262,10 @@ async function sendToAdminRoute(
     const lastBreak = cut.lastIndexOf("\n");
     if (lastBreak > cut.length * 0.6) cut = cut.slice(0, lastBreak);
     cut = cut.replace(/<[^>]*$/, "").replace(/&[^;\s]*$/, "");
-    const open = (cut.match(/<(b|i|code|u|s)>/g) ?? []).length;
-    const closed = (cut.match(/<\/(b|i|code|u|s)>/g) ?? []).length;
-    body = `${cut.replace(/<\/?(b|i|code|u|s)>/g, open === closed ? "$&" : "")}\n\n… <i>(اختُصرت)</i>`;
+    const open = (cut.match(/<(b|i|code|u|s|blockquote)>/g) ?? []).length;
+    const closed = (cut.match(/<\/(b|i|code|u|s|blockquote)>/g) ?? []).length;
+    if (open !== closed) cut = cut.replace(/<\/?(b|i|code|u|s|blockquote)>/g, "");
+    body = `${cut}\n\n… <i>(اختُصرت)</i>`;
   }
 
   /*
@@ -276,6 +293,7 @@ async function sendToAdminRoute(
   try {
     const res = await sendTelegramMessage(route.chatId, withRoutePrefix(route, body), {
       parse_mode: "HTML",
+      link_preview_options: { is_disabled: true },
       ...routeOptions(route),
       ...options,
     });
@@ -328,71 +346,55 @@ async function sendToAdminRoute(
   }
 }
 
+function paymentLabel(order: Order) {
+  if (order.isGift) return "هدية";
+  const cash = order.paymentMethod === "cash_on_delivery";
+  if (order.paymentStatus === "paid") return cash ? "مدفوع" : "مدفوع من المحفظة";
+  if (order.paymentStatus === "rejected") return "الدفع مرفوض";
+  if (order.paymentStatus === "review") return "الدفع قيد المراجعة";
+  return cash ? "الدفع عند الاستلام" : "بانتظار تأكيد الدفع";
+}
+
 export async function notifyAdminNewOrder(params: {
   order: Order;
   user: { id: string; name?: string; phone?: string; email?: string; username?: string };
 }): Promise<AdminNotificationResult> {
   const { order, user } = params;
 
-  const hasDigital = order.items.some(
-    (item) => !["hardware", "physical", "accessory", "device"].includes(item.kind),
-  );
+  const currency = !order.currency || order.currency === "IQD" ? "د.ع" : escapeHtml(order.currency);
 
   const itemsList = order.items
     .map((item, index) => {
-      const kindLabel = ["hardware", "physical", "accessory", "device"].includes(item.kind)
-        ? "📦 منتج فيزيائي"
-        : "🎮 حساب رقمي / لعبة";
+      const delivery = isDigitalOrderKind(item.kind) ? "رقمي" : "شحن";
       const edition = item.edition ? ` (${escapeHtml(item.edition)})` : "";
-      /*
-        The option, the type and the console, from the order's own snapshot.
-
-        The message named the game and nothing else, so whoever picked it up
-        had to open the order to find out whether it was the offline account
-        or the online one — which is the single thing they need before they
-        can start. `readOrderItemSelection` coerces every value, so an object
-        stored in `meta` cannot print as "[object Object]" here.
-      */
       const selection = selectionSummary(readOrderItemSelection(item.meta));
-      const selectionLine = selection ? `\n   ${escapeHtml(selection)}` : "";
-      return `${index + 1}. <b>${escapeHtml(item.title)}</b>${edition} — <i>${kindLabel}</i>${selectionLine}\n   الكمية: ${item.quantity || 1} | السعر: ${item.unitPrice.toLocaleString()} د.ع`;
+      return [
+        `${index + 1}. <b>${escapeHtml(item.title)}</b>${edition}`,
+        selection && escapeHtml(selection),
+        `${delivery} · ${item.quantity || 1} × ${item.unitPrice.toLocaleString("en-US")} ${currency}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
     })
-    .join("\n");
+    .join("\n\n");
 
-  const customerName = escapeHtml(user.name || user.username || "عميل بنانا");
-  const customerContact = escapeHtml(user.phone || user.email || user.id);
+  const messageText = [
+    `<b>طلب جديد</b>  <code>${escapeHtml(order.code)}</code>`,
+    `<b>${order.total.toLocaleString("en-US")} ${currency}</b> · ${paymentLabel(order)}`,
+    customerLine(user),
+    "",
+    itemsList,
+    ...(order.threadId ? ["", "استخدم «رد» هنا لتوصيل رسالتك إلى الزبون."] : []),
+  ].join("\n");
 
-  const canReply = Boolean(order.threadId);
-  const messageText =
-    `🚨 <b>طلب جديد في بنانا ستور!</b> 🍌\n\n` +
-    `🔖 <b>رمز الطلب:</b> <code>${escapeHtml(order.code)}</code>\n` +
-    `💰 <b>الإجمالي:</b> <b>${order.total.toLocaleString()} ${escapeHtml(order.currency || "IQD")}</b>\n` +
-    `💳 <b>حالة الدفع:</b> ${order.paymentStatus === "paid" ? "✅ مدفوع من المحفظة" : "⏳ بانتظار التأكيد"}\n` +
-    `👤 <b>الزبون:</b> ${customerName} (<code>${customerContact}</code>)\n` +
-    (hasDigital
-      ? `\n⚡ <b>نوع الطلب:</b> يتضمن حسابات/ألعاب رقمية تتطلب تجهيزاً في المحادثة!\n`
-      : `\n🚚 <b>نوع الطلب:</b> شحن وتوصيل فيزيائي\n`) +
-    `\n📋 <b>المنتجات المشمولة:</b>\n${itemsList}\n\n` +
-    (canReply
-      ? `↩️ <b>للرد على الزبون:</b> اضغط «رد» على هذه الرسالة واكتب — يصل ردّك إلى محادثة الطلب مباشرة.`
-      : `اضغط على الزر أدناه لفتح الطلب والبدء بتجهيزه 👇`);
-
-  /*
-    One message per order, everything on it: open the order (Mini App or
-    browser), and tell the customer it was received in one tap. The Mini App
-    button used to open a "verification link invalid" screen — `order_<id>`
-    is now read as a destination (routes/telegram/index.tsx).
-  */
-  const links = buildInlineAppButton(
-    `🎮 فتح الطلب ${order.code}`,
-    `order_${order.id}`,
-    `/orders/${order.id}`,
-  );
+  // The callback prefix takes eight of Telegram's 64 bytes. Longer ids
+  // still get both navigation links without making the keyboard invalid.
+  const canAcknowledge = order.threadId && /^[A-Za-z0-9_-]{3,56}$/.test(order.id);
   const replyMarkup = {
     inline_keyboard: [
-      ...links.inline_keyboard,
-      ...(canReply
-        ? [[{ text: "✅ أبلغ الزبون: تم استلام الطلب", callback_data: `ord:ack:${order.id}` }]]
+      conversationButtons(order.threadId, order.id),
+      ...(canAcknowledge
+        ? [[{ text: "إبلاغ الزبون باستلام الطلب", callback_data: `ord:ack:${order.id}` }]]
         : []),
     ],
   };
@@ -451,9 +453,14 @@ function customerMessagePreview(value?: string): string {
     looksLikeSecret(normalized) ||
     PRIVATE_CHAT_PATTERNS.some((pattern) => pattern.test(normalized))
   ) {
-    return "\n🔒 قد تحتوي الرسالة على بيانات حساسة. افتحها من لوحة الإدارة.";
+    return "🔒 قد تحتوي الرسالة على بيانات حساسة. افتحها من لوحة الإدارة.";
   }
-  return `\n📝 <b>نص الرسالة:</b>\n${escapeHtml(text)}`;
+  // Clip the raw text by code point before HTML escaping to keep entities
+  // and emoji intact. Inspect the full message for secrets above.
+  const chars = Array.from(text);
+  const quote = escapeHtml(chars.slice(0, 420).join(""));
+  const suffix = chars.length > 420 ? "… <i>(اختُصرت)</i>" : "";
+  return `<blockquote>${quote}${suffix}</blockquote>`;
 }
 
 /**
@@ -472,30 +479,28 @@ export async function notifyAdminCustomerMessage(params: {
   */
   if (message.senderRole !== "user") return { ok: false, skipped: true };
 
-  const customerName = escapeHtml(user.name || user.username || "عميل بنانا");
   // Attachments stay behind the authenticated inbox, even when captioned.
   const path = message.imageUrl;
-  const attachmentLine = !path ? "" : isVideoUploadUrl(path)
-    ? "\n🎬 مقطع فيديو — افتحه من لوحة الإدارة."
-    : "\n📸 مرفق — افتحه من لوحة الإدارة.";
+  const attachmentLine = !path
+    ? ""
+    : isVideoUploadUrl(path)
+      ? "🎬 مقطع فيديو — افتحه من لوحة الإدارة."
+      : "📎 مرفق — افتحه من لوحة الإدارة.";
 
-  const messageText =
-    `💬 <b>رسالة جديدة من عميل في بنانا ستور!</b> 🍌\n\n` +
-    `👤 <b>المرسل:</b> ${customerName} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
-    (thread.orderId ? `🔖 <b>مرتبط بطلب:</b> <code>${escapeHtml(thread.orderId)}</code>\n` : "") +
-    `${attachmentLine}${customerMessagePreview(message.text)}\n\n` +
-    `اضغط على الزر للرد على العميل مباشرة في MiniApp 👇`;
-
-  const startParam = thread.orderId ? `order_${thread.orderId}` : `chat_${thread.id}`;
-  const replyMarkup = buildInlineAppButton(
-    `💬 الرد على المحادثة في MiniApp`,
-    startParam,
-    `/chat?threadId=${thread.id}`,
-  );
+  const heading = thread.orderId
+    ? `<b>رسالة عن الطلب</b>  <code>${escapeHtml(thread.orderId)}</code>`
+    : "<b>رسالة دعم جديدة</b>";
+  const content = [attachmentLine, customerMessagePreview(message.text)].filter(Boolean).join("\n");
+  const messageText = [
+    `${heading}\n${customerLine(user)}`,
+    content,
+    "استخدم «رد» هنا لتوصيل رسالتك إلى الزبون.",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   const sent = await sendAdminNotification("support", messageText, {
-    link_preview_options: { is_disabled: true },
-    reply_markup: replyMarkup,
+    reply_markup: { inline_keyboard: [conversationButtons(thread.id, thread.orderId)] },
   });
 
   /*
@@ -538,21 +543,15 @@ export async function notifyAdminHumanSupportRequest(params: {
   lastUserText?: string;
 }): Promise<AdminNotificationResult> {
   const { threadId, user } = params;
-  const who = escapeHtml(user.name || user.username || user.id);
-
-  const text =
-    `🙋 <b>طلب تحدث مع الدعم البشري</b>\n\n` +
-    `👤 <b>العميل:</b> ${who}\n` +
-    `🔗 <b>المحادثة:</b> <code>${escapeHtml(threadId)}</code>` +
-    customerMessagePreview(params.lastUserText);
+  const text = [
+    `<b>طلب التحدث مع موظف</b>\n${customerLine(user)}`,
+    customerMessagePreview(params.lastUserText),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   return sendAdminNotification("support", text, {
-    link_preview_options: { is_disabled: true },
-    reply_markup: buildInlineAppButton(
-      "💬 فتح المحادثة",
-      `thread_${threadId}`,
-      `/admin/inbox?thread=${encodeURIComponent(threadId)}`,
-    ),
+    reply_markup: { inline_keyboard: [conversationButtons(threadId)] },
   });
 }
 
@@ -567,7 +566,6 @@ export async function notifyAdminWalletTopUp(params: {
   const { requestId, amount, method, user, proofUrl } = params;
   const hasEshopCode = method === "eshop_card" && params.hasEshopCode === true;
 
-  const customerName = escapeHtml(user.name || "عميل بنانا");
   const methodLabel =
     method === "zain_cash"
       ? "زين كاش"
@@ -584,7 +582,7 @@ export async function notifyAdminWalletTopUp(params: {
     the reviewer a $20 card was twenty dinars. Show the dollars and what the
     wallet will actually receive (bonus included) at the shop's rate.
   */
-  let amountLine = `<b>${amount.toLocaleString()} د.ع</b>`;
+  let amountLine = `<b>${amount.toLocaleString("en-US")} د.ع</b>`;
   let expectedIqd: number | undefined;
   if (isDollarRechargeMethod(method)) {
     // Imported here: db.server imports this module, so a static import would be a cycle.
@@ -595,20 +593,22 @@ export async function notifyAdminWalletTopUp(params: {
     if (credit.dollars) {
       expectedIqd = credit.credited;
       amountLine =
-        `<b>$${amount.toLocaleString("en-US")}</b> ← يُضاف <b>${Math.floor(credit.credited).toLocaleString("en-US")} د.ع</b>` +
-        (credit.bonusPercent ? ` (مع بونص ${credit.bonusPercent}%)` : "") +
-        ` — سعر الصرف ${credit.rate.toLocaleString("en-US")}`;
+        `<b>$${amount.toLocaleString("en-US")}</b> · يضاف للمحفظة <b>${Math.floor(credit.credited).toLocaleString("en-US")} د.ع</b>\n` +
+        `سعر الصرف ${credit.rate.toLocaleString("en-US")} د.ع` +
+        (credit.bonusPercent ? ` · مكافأة ${credit.bonusPercent}%` : "");
     }
   }
 
-  const messageText =
-    `💳 <b>طلب تعبئة رصيد محفظة جديد!</b> 🍌\n\n` +
-    `👤 <b>العميل:</b> ${customerName} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
-    `💰 <b>المبلغ المطلوب:</b> ${amountLine}\n` +
-    `🏦 <b>طريقة الدفع:</b> ${escapeHtml(methodLabel)}\n` +
-    (hasEshopCode ? "🎟 <b>كود eShop مرفق، راجع الكود قبل الموافقة.</b>\n" : "") +
-    (proofUrl ? `📎 <b>يوجد صورة إيصال مرفقة مع الطلب</b>\n` : "") +
-    `\n<code>${escapeHtml(requestId)}</code>`;
+  const messageText = [
+    `<b>طلب تعبئة المحفظة</b> · ${escapeHtml(methodLabel)}`,
+    amountLine,
+    customerLine(user),
+    hasEshopCode && "راجع كود eShop قبل الموافقة.",
+    proofUrl && "إيصال الدفع مرفق بالطلب.",
+    `رقم الطلب  <code>${escapeHtml(requestId)}</code>`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const replyMarkup = buildRechargeReviewKeyboard(requestId, hasEshopCode, expectedIqd);
 
@@ -625,7 +625,6 @@ export async function notifyAdminGameRequest(params: {
 }): Promise<AdminNotificationResult> {
   const { request, user } = params;
 
-  const customerName = escapeHtml(user.name || "عميل بنانا");
   /*
     What was actually asked for.
 
@@ -637,28 +636,22 @@ export async function notifyAdminGameRequest(params: {
     from another, or from a genuine «please stock this».
   */
   const heading = gameRequestLabel(request.requestType) || "طلب توفير لعبة / منتج";
-  const messageText =
-    `🎯 <b>${escapeHtml(heading)}</b> 🍌\n\n` +
-    `🕹️ <b>اسم اللعبة / المنتج:</b> <b>${escapeHtml(redactSecrets(request.productName))}</b>\n` +
-    `📱 <b>المنصة:</b> ${escapeHtml(request.platform || "Nintendo Switch")}\n` +
-    `👤 <b>العميل:</b> ${customerName} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
-    /* The member typed these notes, so they are scrubbed like any other. */
-    (request.notes ? `📝 <b>ملاحظات:</b> ${escapeHtml(redactSecrets(request.notes))}\n` : "") +
-    `\nيمكنك مراجعة الطلب وتحديث حالته للعميل 👇`;
+  const messageText = [
+    `<b>${escapeHtml(heading)}</b>`,
+    `${escapeHtml(redactSecrets(request.productName))} · ${escapeHtml(request.platform || "Nintendo Switch")}`,
+    customerLine(user),
+    request.notes && `\n${escapeHtml(redactSecrets(request.notes))}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-  // The authenticated queue selects the request even when the Mini App is unavailable.
-  const replyMarkup = {
-    inline_keyboard: [
-      [
-        {
-          text: "مراجعة طلب اللعبة",
-          url: `${telegramPublicOrigin()}/admin?tab=game_requests&gameRequest=${encodeURIComponent(request.id)}`,
-        },
-      ],
-    ],
-  };
-
-  return sendAdminNotification("general", messageText, { reply_markup: replyMarkup });
+  // The admin queue selects this specific request after sign-in.
+  return sendAdminNotification("general", messageText, {
+    reply_markup: reviewButton(
+      "مراجعة طلب اللعبة",
+      `/admin?tab=game_requests&gameRequest=${encodeURIComponent(request.id)}`,
+    ),
+  });
 }
 
 /**
@@ -674,34 +667,20 @@ export async function notifyAdminDiscTrade(params: {
 }): Promise<AdminNotificationResult> {
   const { tradeId, gameName, platform, finalIqd, isCustom, user } = params;
 
-  const customerName = escapeHtml(user.name || "عميل بنانا");
-  const valuationText = finalIqd
-    ? `${finalIqd.toLocaleString()} د.ع`
-    : "السعر بعد المراجعة اليدوية";
+  const valuationText =
+    isCustom || finalIqd == null
+      ? "بانتظار التسعير اليدوي"
+      : `التقييم  <b>${finalIqd.toLocaleString("en-US")} د.ع</b>`;
+  const messageText = [
+    `<b>طلب مقايضة</b>  <code>${escapeHtml(tradeId)}</code>`,
+    `${escapeHtml(redactSecrets(gameName))} · ${escapeHtml(platform)}`,
+    valuationText,
+    customerLine(user),
+  ].join("\n");
 
-  const messageText =
-    `🔄 <b>طلب مقايضة شريط ألعاب جديد!</b> 🍌\n\n` +
-    `🕹️ <b>اللعبة:</b> <b>${escapeHtml(gameName)}</b>\n` +
-    `📱 <b>المنصة:</b> ${escapeHtml(platform)}\n` +
-    `💰 <b>التقييم:</b> <b>${valuationText}</b>\n` +
-    `👤 <b>العميل:</b> ${customerName} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
-    (isCustom ? `⚠️ <i>إضافة يدوية تتطلب تسعيراً ومراجعة</i>\n` : "") +
-    `\nاضغط أدناه لمعاينة صور القرص وتأكيد المقايضة 👇`;
-
-  /*
-    `/disc_trade`, which is the route that exists.
-
-    `/trade` has never been a page. The button was the one way from this alert
-    to the request it announces, and it opened a 404 — so pricing a disc meant
-    finding the admin screen by hand and matching the id from the message.
-  */
-  const replyMarkup = buildInlineAppButton(
-    `💿 معاينة المقايضة في MiniApp`,
-    `trade_${tradeId}`,
-    `/disc_trade`,
-  );
-
-  return sendAdminNotification("general", messageText, { reply_markup: replyMarkup });
+  return sendAdminNotification("general", messageText, {
+    reply_markup: reviewButton("مراجعة المقايضات", "/admin?tab=services_disc_trades"),
+  });
 }
 
 /**
@@ -722,18 +701,19 @@ export async function notifyAdminUsedListing(params: {
 }): Promise<AdminNotificationResult> {
   const { listingId, title, priceIqd, conditionGrade, usedType, user } = params;
 
-  const messageText =
-    `🏷️ <b>عرض قطعة مستعملة بانتظار المراجعة</b> 🍌\n\n` +
-    `📦 <b>القطعة:</b> <b>${escapeHtml(title)}</b>\n` +
-    (usedType ? `🔖 <b>النوع:</b> ${escapeHtml(usedType)}\n` : "") +
-    (conditionGrade ? `⭐ <b>الحالة:</b> ${escapeHtml(conditionGrade)}\n` : "") +
-    `💰 <b>السعر:</b> <b>${Math.round(priceIqd).toLocaleString()} د.ع</b>\n` +
-    `👤 <b>البائع:</b> ${escapeHtml(user.name || "عضو")} (<code>${escapeHtml(user.phone || user.id)}</code>)\n` +
-    `\nلا يظهر العرض لأي زبون قبل موافقتك 👇`;
+  const details = [usedType, conditionGrade].filter(Boolean).join(" · ");
+  const messageText = [
+    `<b>عرض مستعمل للمراجعة</b>  <code>${escapeHtml(listingId)}</code>`,
+    `${escapeHtml(redactSecrets(title))} · <b>${Math.round(priceIqd).toLocaleString("en-US")} د.ع</b>`,
+    details && escapeHtml(details),
+    customerLine(user, "البائع"),
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-  const replyMarkup = buildInlineAppButton(`🔍 مراجعة العرض`, `used_${listingId}`, `/admin`);
-
-  return sendAdminNotification("general", messageText, { reply_markup: replyMarkup });
+  return sendAdminNotification("general", messageText, {
+    reply_markup: reviewButton("مراجعة عروض المستعمل", "/admin?tab=used_listings"),
+  });
 }
 
 /* =========================================================================
@@ -808,17 +788,21 @@ export async function notifyAdminOtpChannelDown(params: {
       "حساب otpiq تجريبي ويرسل إلى رقمك فقط — أضف رصيداً من app.otpiq.com ليصل إلى الزبائن.",
   };
   const cause =
-    otpiqCause[errorCode ?? ""] ??
-    (rejected
-      ? "المزوّد رفض مفتاح الخدمة (401/403) — تحقّق من اشتراك WaSender، ومن أن جلسة واتساب ما زالت متصلة، أو جدّد المفتاح."
-      : "المزوّد لم يقبل الإرسال — قد تكون الخدمة متوقفة مؤقتاً.");
+    channel === "telegram"
+      ? "راجع إعدادات البوت وسجل أخطاء الإرسال."
+      : (otpiqCause[errorCode ?? ""] ??
+        (rejected
+          ? "رفض المزوّد مفتاح الخدمة. راجع اشتراك WaSender واتصال جلسة واتساب."
+          : "لم يقبل المزوّد الإرسال. قد تكون الخدمة متوقفة مؤقتاً."));
 
-  const text =
-    `🚨 <b>تعطّل إرسال رمز التحقق عبر ${channel === "whatsapp" ? "واتساب" : "تلغرام"}</b>\n\n` +
-    `${cause}\n\n` +
-    `📟 <b>الرمز:</b> <code>${escapeHtml(errorCode ?? "UNKNOWN")}</code>` +
-    (status ? `\n🌐 <b>حالة المزوّد:</b> <code>${status}</code>` : "") +
-    `\n\n✅ التسجيل عبر تلغرام ما زال يعمل، والزبائن يُوجَّهون إليه تلقائياً.`;
+  const text = [
+    `<b>تعذّر إرسال رمز التحقق عبر ${channel === "whatsapp" ? "واتساب" : "تلغرام"}</b>`,
+    cause,
+    "",
+    `رمز الخطأ  <code>${escapeHtml(errorCode ?? "UNKNOWN")}</code>`,
+    ...(status ? [`حالة المزوّد  <code>${status}</code>`] : []),
+    ...(channel === "whatsapp" ? ["", "يُوجَّه الزبائن تلقائياً إلى التحقق عبر تلغرام."] : []),
+  ].join("\n");
 
   return sendAdminNotification("general", text);
 }

@@ -31,7 +31,7 @@ import OtpBoxes from "@/components/auth/OtpBoxes";
 import TelegramLinkPrompt from "@/components/auth/TelegramLinkPrompt";
 import { ASSET_BASE_URL } from "@/config/publicAssets";
 
-import { takeAfterSignIn } from "@/lib/signInReturn";
+import { chatSearch, takeAfterSignIn } from "@/lib/signInReturn";
 import { authPageAction } from "@/lib/authRedirect";
 import { useAuth } from "@/hooks/useAuth";
 import type { OtpChannel } from "@/lib/otp.server";
@@ -196,6 +196,13 @@ function AuthPage() {
       if (back?.startsWith("/add_game?name=")) {
         const name = new URLSearchParams(back.split("?")[1]).get("name")?.slice(0, 160);
         void navigate({ to: "/add_game", search: { name }, replace: true });
+      } else if (back?.startsWith("/chat?")) {
+        const params = new URLSearchParams(back.slice("/chat?".length));
+        void navigate({
+          to: "/chat",
+          search: chatSearch(Object.fromEntries(params)),
+          replace: true,
+        });
       } else if (back === "/profile?address=add" || back === "/profile?address=default") {
         const address = back === "/profile?address=add" ? "add" : "default";
         void navigate({ to: "/profile", search: { address }, replace: true });

@@ -7,6 +7,7 @@ import { TelegramLayout } from "@/components/telegram/TelegramLayout";
 import type { RechargeRequestWithUser } from "@/lib/types";
 import { EshopProof, RechargeAmount } from "@/components/wallet/RechargeDetails";
 import { requestedAmount } from "@/lib/wallet-money";
+import { prepareTelegram, telegramInitData } from "@/lib/telegram-webapp";
 
 /**
  * Operator review of wallet top-ups, inside the Telegram Mini App.
@@ -36,17 +37,14 @@ const METHOD_LABEL: Record<string, string> = {
   banan_code: "كود بنانتو",
 };
 
-function launchInitData(): string {
-  if (typeof window === "undefined") return "";
-  const telegram = (window as any).Telegram?.WebApp;
-  return typeof telegram?.initData === "string" ? telegram.initData : "";
-}
-
 async function reviewApi<T>(payload: Record<string, unknown>): Promise<T> {
+  await prepareTelegram();
+  const initData = telegramInitData();
+  if (!initData) throw new Error("invalid_launch");
   const response = await fetch("/api/public/telegram/wallet-review", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ initData: launchInitData(), ...payload }),
+    body: JSON.stringify({ ...payload, initData }),
   });
   const data = (await response.json().catch(() => ({}))) as T & { error?: string };
   if (!response.ok) throw new Error((data as { error?: string }).error || "request_failed");
@@ -57,7 +55,7 @@ function ProofImage({ requestId }: { requestId: string }) {
   const [failed, setFailed] = useState(false);
   const src = useMemo(
     () =>
-      `/api/public/telegram/wallet-review?requestId=${encodeURIComponent(requestId)}&initData=${encodeURIComponent(launchInitData())}`,
+      `/api/public/telegram/wallet-review?requestId=${encodeURIComponent(requestId)}&initData=${encodeURIComponent(telegramInitData())}`,
     [requestId],
   );
 

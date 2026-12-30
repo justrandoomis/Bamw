@@ -2,58 +2,19 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useNavigate } from "@tanstack/react-router";
 import { api } from "@/lib/api";
-import { resolveTelegramVerificationReference } from "@/lib/telegram-launch";
+import { useAuth } from "@/hooks/useAuth";
+import { watchTelegramVerification } from "@/lib/telegram-verification";
+import { prepareTelegram, readTelegramLaunch, telegramInitData } from "@/lib/telegram-webapp";
 import mascot from "@/assets/bananto_logo.webp.asset.json";
-import { User, Shield, Bell, Trophy, Users, LogOut, CheckCircle2, AlertCircle } from "lucide-react";
+import { User, Shield, Bell, Trophy, Users, LogOut, CheckCircle2 } from "lucide-react";
 import AdminWalletReview from "@/components/admin/AdminWalletReview";
 
 export const Route = createFileRoute("/telegram/")({
   component: TelegramIndex,
 });
 
-declare global {
-  interface Window {
-    Telegram?: {
-      WebApp: {
-        initData: string;
-        initDataUnsafe: any;
-        version: string;
-        platform: string;
-        ready: () => void;
-        close: () => void;
-        setHeaderColor?: (color: string) => void;
-        setBackgroundColor?: (color: string) => void;
-        openTelegramLink?: (url: string) => void;
-        isVersionAtLeast?: (version: string) => boolean;
-        MainButton: {
-          text: string;
-          show: () => void;
-          hide: () => void;
-          onClick: (fn: () => void) => void;
-        };
-        requestContact?: (callback?: (shared: boolean) => void) => void;
-        expand: () => void;
-        onEvent: (eventType: string, eventHandler: (event: any) => void) => void;
-        offEvent: (eventType: string, eventHandler: (event: any) => void) => void;
-        HapticFeedback?: {
-          impactOccurred: (style: "light" | "medium" | "heavy" | "rigid" | "soft") => void;
-        };
-      };
-    };
-  }
-}
-
-function readStartParam(tg: NonNullable<Window["Telegram"]>["WebApp"]): string | null {
-  return resolveTelegramVerificationReference({
-    initData: tg.initData,
-    initDataUnsafe: tg.initDataUnsafe,
-    search: window.location.search,
-    hash: window.location.hash,
-  });
-}
-
 function TelegramIndex() {
-  const [user, setUser] = useState<any>(null);
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [status, setStatus] = useState<"loading" | "ready" | "verifying" | "verified" | "failed">(
     "loading",
@@ -61,76 +22,34 @@ function TelegramIndex() {
   const [error, setError] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [logoFailed, setLogoFailed] = useState(false);
-  const [reviewMode, setReviewMode] = useState<"wallet" | null>(null);
+  const [adminLink, setAdminLink] = useState<string | null>(null);
   const [reviewId, setReviewId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (status === "verified" && !reviewMode) {
-      api
-        .me()
-        .then((res) => setUser(res?.user))
-        .catch(console.error);
-    }
-  }, [status, reviewMode]);
-
-  useEffect(() => {
     let active = true;
-    let attempts = 0;
-    let retryTimer: ReturnType<typeof setTimeout> | undefined;
-
     const initialize = async () => {
-      const tg = window.Telegram?.WebApp;
-
-      if (!tg && attempts++ < 20) {
-        retryTimer = setTimeout(() => void initialize(), 100);
+      const tg = await prepareTelegram();
+      if (!active) return;
+      const target = readTelegramLaunch(tg);
+      if (target.kind === "page") {
+        if (target.path.startsWith("/admin?")) {
+          setAdminLink(target.path);
+        } else {
+          void navigate({ href: target.path, replace: true });
+        }
         return;
       }
-      if (!active) return;
-      if (!tg) {
-        setError("تعذر التحقق من جلسة تلغرام. افتح التطبيق من زر إثبات الملكية داخل الموقع.");
+      const initData = telegramInitData();
+      if (!tg || (target.kind === "wallet" && !initData)) {
+        setError("تعذّر الاتصال بتليجرام. أغلق هذه النافذة وافتح الزر من محادثة البوت مجدداً.");
         setStatus("failed");
         return;
       }
-
-      tg.ready();
-      tg.expand();
-      tg.setHeaderColor?.("#f4f1e8");
-      tg.setBackgroundColor?.("#f4f1e8");
-
-      const verificationRef = readStartParam(tg);
-
-      if (verificationRef?.startsWith("wallet_")) {
-        setReviewMode("wallet");
-        setReviewId(verificationRef.replace("wallet_", ""));
-        setStatus("ready");
+      if (target.kind === "wallet") {
+        setReviewId(target.id);
         return;
       }
-
-      /*
-        An order card or a customer-message card in the admin's Telegram opens
-        the Mini App with `order_<id>` or `chat_<threadId>`. Those name a place
-        to go, not a proof session — read as one, the button on every order
-        notification opened a screen saying the verification link was invalid.
-      */
-      const orderRef = /^order_([A-Za-z0-9_-]{3,80})$/.exec(verificationRef ?? "");
-      const chatRef = /^chat_([A-Za-z0-9_-]{3,80})$/.exec(verificationRef ?? "");
-      if (orderRef?.[1] || chatRef?.[1]) {
-        window.location.replace(
-          orderRef?.[1]
-            ? `/orders/${encodeURIComponent(orderRef[1])}`
-            : `/chat?threadId=${encodeURIComponent(chatRef?.[1] ?? "")}`,
-        );
-        return;
-      }
-
-      if (!verificationRef) {
-        // Opened from the bot's menu or app button rather than a proof link:
-        // this screen has nothing to prove, so show the member the store
-        // instead of an error about a code they were never given.
-        window.location.replace("/");
-        return;
-      }
-
+      const verificationRef = target.reference;
       setSessionId(verificationRef);
 
       /**
@@ -150,7 +69,7 @@ function TelegramIndex() {
           setStatus("verified");
           return;
         }
-        if (existing.status === "contact_required" || existing.status === "pending") {
+        if (existing.status === "contact_required") {
           setError(null);
           setStatus("ready");
           return;
@@ -164,20 +83,20 @@ function TelegramIndex() {
       };
 
       try {
-        if (!tg.initData) {
+        if (!initData) {
           await fallbackToSessionStatus(
             "تعذر ربط جلسة تلغرام بهويتك. ارجع إلى الموقع واضغط إثبات الملكية مرة أخرى.",
           );
           return;
         }
 
-        const result = await api.bindTelegramIdentity(verificationRef, tg.initData);
+        const result = await api.bindTelegramIdentity(verificationRef, initData);
         if (!active) return;
         setError(null);
         setStatus(result.status === "verified" ? "verified" : "ready");
       } catch (err) {
         if (!active) return;
-        console.error("Identity bind failed", err);
+        console.warn("[telegram-app] تعذّر ربط الجلسة، جارٍ التحقق من حالتها");
         const message = err instanceof Error ? err.message : "فشل التحقق من هوية تلغرام";
         try {
           // Rejected launch data is recoverable whenever the bot has already
@@ -195,41 +114,24 @@ function TelegramIndex() {
     void initialize();
     return () => {
       active = false;
-      if (retryTimer) clearTimeout(retryTimer);
     };
-  }, []);
+  }, [navigate]);
 
   useEffect(() => {
-    if (!sessionId) return;
-    let active = true;
-
-    const poll = async () => {
-      try {
-        const result = await api.telegramLinkStatus(sessionId);
-        if (!active) return;
-        if (result.status === "verified") {
-          setError(null);
-          setStatus("verified");
-        } else if (result.status === "failed") {
-          setError("رقم الهاتف المرتبط بحساب تلغرام لا يطابق الرقم الذي أدخلته في الموقع.");
-          setStatus("failed");
-        } else if (result.status === "expired") {
-          setError("انتهت صلاحية جلسة التحقق. ارجع إلى الموقع واطلب رابطاً جديداً.");
-          setStatus("failed");
-        }
-      } catch {
-        // A transient connection failure must not cancel an active native
-        // contact prompt. The next poll will retry automatically.
+    if (!sessionId || (status !== "ready" && status !== "verifying")) return;
+    return watchTelegramVerification(sessionId, (next) => {
+      if (next === "verified") {
+        setError(null);
+        setStatus("verified");
+      } else if (next === "failed") {
+        setError("رقم هاتف تلغرام لا يطابق الرقم الذي أدخلته في الموقع.");
+        setStatus("failed");
+      } else if (next === "expired" || next === "unknown" || next === "used") {
+        setError("انتهت صلاحية جلسة التحقق. ارجع إلى الموقع واطلب رابطاً جديداً.");
+        setStatus("failed");
       }
-    };
-
-    void poll();
-    const timer = setInterval(() => void poll(), 1000);
-    return () => {
-      active = false;
-      clearInterval(timer);
-    };
-  }, [sessionId]);
+    });
+  }, [sessionId, status]);
 
   const handleShareContact = () => {
     const tg = window.Telegram?.WebApp;
@@ -248,7 +150,7 @@ function TelegramIndex() {
         tg.requestContact((shared: boolean) => {
           if (!shared) {
             setError("يجب السماح بمشاركة رقم الهاتف لإتمام إثبات الملكية.");
-            setStatus("ready");
+            setStatus((current) => (current === "verifying" ? "ready" : current));
           }
           // If shared=true, the polling logic will pick up the server-side verification.
         });
@@ -265,7 +167,26 @@ function TelegramIndex() {
     }
   };
 
-  if (reviewMode === "wallet" && reviewId) {
+  if (adminLink) {
+    return (
+      <main
+        dir="rtl"
+        className="flex min-h-screen flex-col items-center justify-center gap-5 p-6 text-center"
+      >
+        <p className="font-bold">لمراجعة الطلب، افتح لوحة الإدارة في المتصفح.</p>
+        <a
+          href={adminLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-2xl bg-[var(--brand-red)] px-6 py-3 font-bold text-white"
+        >
+          فتح لوحة الإدارة
+        </a>
+      </main>
+    );
+  }
+
+  if (reviewId) {
     return (
       <div
         className="min-h-screen bg-[var(--page)] text-[var(--ink-base)] flex flex-col font-sans rtl"
@@ -273,6 +194,19 @@ function TelegramIndex() {
       >
         <AdminWalletReview id={reviewId} />
       </div>
+    );
+  }
+
+  if (status === "loading") {
+    return (
+      <main
+        dir="rtl"
+        role="status"
+        className="grid min-h-dvh place-content-center justify-items-center gap-4 bg-[var(--page)] text-[var(--ink-base)]"
+      >
+        <div className="h-9 w-9 animate-spin rounded-full border-4 border-[var(--brand-red)] border-t-transparent" />
+        <p className="font-bold">جارٍ فتح بنانتو…</p>
+      </main>
     );
   }
 
@@ -300,7 +234,7 @@ function TelegramIndex() {
         <div className="text-center">
           <h1 className="text-2xl font-black text-[var(--ink-base)] tracking-tight">بنانتو</h1>
           <p className="text-[10px] font-black tracking-[0.2em] text-[var(--brand-red)] uppercase mt-1 opacity-80">
-            SECURE IDENTITY
+            {sessionId ? "التحقق من رقم الهاتف" : "تطبيق بنانتو"}
           </p>
         </div>
       </header>
@@ -311,13 +245,6 @@ function TelegramIndex() {
           className="relative bg-surface-2 p-8 text-center border border-[var(--clay-rim)] shadow-md"
           style={{ borderRadius: "28px" }}
         >
-          {status === "loading" && (
-            <div className="py-8 flex flex-col items-center gap-4">
-              <div className="w-10 h-10 border-4 border-[var(--brand-red)] border-t-transparent rounded-full animate-spin" />
-              <p className="font-bold text-[var(--ink-soft)] tracking-wider">جارٍ التحميل...</p>
-            </div>
-          )}
-
           {status === "ready" && (
             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="space-y-3">
@@ -363,99 +290,56 @@ function TelegramIndex() {
 
           {status === "verified" && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 text-right">
-              {/* Status Header */}
-              <div className="bg-surface-3 rounded-2xl p-4 border border-line-2 flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-green-500" />
-                    <span className="font-bold text-[var(--ink-base)] text-sm">Telegram مرتبط</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-line-2 pt-3">
-                  <div className="flex items-center gap-2">
-                    {user?.phoneVerifiedAt ? (
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
-                    ) : (
-                      <AlertCircle className="w-5 h-5 text-amber-500" />
-                    )}
-                    <span className="font-bold text-[var(--ink-base)] text-sm">رقم الهاتف</span>
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${user?.phoneVerifiedAt ? "text-green-600" : "text-amber-600"}`}
-                  >
-                    {user?.phoneVerifiedAt ? "موثق" : "غير موثق"}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-line-2 pt-3">
-                  <div className="flex items-center gap-2">
-                    {user?.emailVerifiedAt ? (
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
-                    ) : (
-                      <AlertCircle className="w-5 h-5 text-amber-500" />
-                    )}
-                    <span className="font-bold text-[var(--ink-base)] text-sm">
-                      البريد الإلكتروني
-                    </span>
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${user?.emailVerifiedAt ? "text-green-600" : "text-amber-600"}`}
-                  >
-                    {user?.emailVerifiedAt ? "موثق" : "غير موثق"}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-line-2 pt-3">
-                  <div className="flex items-center gap-2">
-                    <Shield className="w-5 h-5 text-[var(--brand-red)]" />
-                    <span className="font-bold text-[var(--ink-base)] text-sm">حالة الأمان</span>
-                  </div>
-                  <span className="text-xs font-bold text-[var(--brand-red)]">جيدة</span>
-                </div>
+              <div role="status" className="space-y-3 text-center">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-green-600" />
+                <h2 className="text-lg font-black">تم التحقق من رقمك</h2>
+                <p className="text-sm font-bold leading-relaxed text-[var(--ink-soft)]">
+                  أغلق هذه النافذة وارجع إلى بنانتو لإكمال العملية.
+                </p>
               </div>
 
-              {/* Navigation Grid */}
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  onClick={() => navigate({ to: "/telegram/account" })}
-                  className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
-                >
-                  <User className="w-6 h-6 text-[#0088cc]" />
-                  <span className="font-bold text-[var(--ink-base)] text-sm">حسابي</span>
-                </button>
-                <button
-                  onClick={() => navigate({ to: "/telegram/security" })}
-                  className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
-                >
-                  <Shield className="w-6 h-6 text-green-600" />
-                  <span className="font-bold text-[var(--ink-base)] text-sm">الأمان</span>
-                </button>
-                <button
-                  onClick={() => navigate({ to: "/telegram/notifications" })}
-                  className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
-                >
-                  <Bell className="w-6 h-6 text-amber-500" />
-                  <span className="font-bold text-[var(--ink-base)] text-sm">الإشعارات</span>
-                </button>
-                <button
-                  onClick={() => navigate({ to: "/telegram/contests" })}
-                  className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
-                >
-                  <Trophy className="w-6 h-6 text-purple-500" />
-                  <span className="font-bold text-[var(--ink-base)] text-sm">المسابقات</span>
-                </button>
-                <button
-                  onClick={() => navigate({ to: "/telegram/referrals" })}
-                  className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all col-span-2"
-                >
-                  <Users className="w-6 h-6 text-indigo-500" />
-                  <span className="font-bold text-[var(--ink-base)] text-sm">الإحالات</span>
-                </button>
-              </div>
+              {user && (
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    onClick={() => navigate({ to: "/telegram/account" })}
+                    className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
+                  >
+                    <User className="w-6 h-6 text-[#0088cc]" />
+                    <span className="font-bold text-[var(--ink-base)] text-sm">حسابي</span>
+                  </button>
+                  <button
+                    onClick={() => navigate({ to: "/telegram/security" })}
+                    className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
+                  >
+                    <Shield className="w-6 h-6 text-green-600" />
+                    <span className="font-bold text-[var(--ink-base)] text-sm">الأمان</span>
+                  </button>
+                  <button
+                    onClick={() => navigate({ to: "/telegram/notifications" })}
+                    className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
+                  >
+                    <Bell className="w-6 h-6 text-amber-500" />
+                    <span className="font-bold text-[var(--ink-base)] text-sm">الإشعارات</span>
+                  </button>
+                  <button
+                    onClick={() => navigate({ to: "/telegram/contests" })}
+                    className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all"
+                  >
+                    <Trophy className="w-6 h-6 text-purple-500" />
+                    <span className="font-bold text-[var(--ink-base)] text-sm">المسابقات</span>
+                  </button>
+                  <button
+                    onClick={() => navigate({ to: "/telegram/referrals" })}
+                    className="bg-surface-3 p-4 rounded-2xl border border-line-2 flex flex-col items-center gap-2 hover:bg-surface-4 active:scale-95 transition-all col-span-2"
+                  >
+                    <Users className="w-6 h-6 text-indigo-500" />
+                    <span className="font-bold text-[var(--ink-base)] text-sm">الإحالات</span>
+                  </button>
+                </div>
+              )}
 
               <button
-                onClick={() => (window as any).Telegram?.WebApp?.close()}
+                onClick={() => window.Telegram?.WebApp?.close()}
                 className="w-full bg-surface-3 text-[var(--ink-base)] py-4 rounded-[20px] font-black border-2 border-line-2 shadow-sm cursor-pointer flex items-center justify-center gap-2 mt-4"
               >
                 <LogOut className="w-5 h-5" />

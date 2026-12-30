@@ -449,23 +449,27 @@ async function overTelegram(
     html ??
     [
       `${copy.emoji} <b>${escapeHtml(copy.title)}</b>`,
-      ...(copy.code ? [`رقم الطلب: <code>${escapeHtml(copy.code)}</code>`] : []),
+      ...(copy.code ? [`رقم الطلب  <code>${escapeHtml(copy.code)}</code>`] : []),
       "",
       ...copy.lines.map((line) => escapeHtml(line)),
-    ].join("\n");
+    ].join("\n").trimEnd();
+  const action = {
+    text: copy.button,
+    url: copy.startParam
+      ? telegramMiniAppDeepLink(copy.startParam)
+      : `${telegramPublicOrigin()}${copy.path}`,
+    style: "primary",
+  };
   const result = await sendTelegramMessage(chatId, text, {
     parse_mode: "HTML",
+    link_preview_options: { is_disabled: true },
     reply_markup: {
-      inline_keyboard: [
-        [
-          {
-            text: copy.button,
-            url: copy.startParam
-              ? telegramMiniAppDeepLink(copy.startParam)
-              : `${telegramPublicOrigin()}${copy.path}`,
-          },
-        ],
-      ],
+      inline_keyboard: [[
+        action,
+        ...(copy.code && copy.code.length <= 256
+          ? [{ text: "نسخ رقم الطلب", copy_text: { text: copy.code } }]
+          : []),
+      ]],
     },
   });
   if (result?.ok) return "taken";

@@ -99,36 +99,28 @@ export default function AppShell({
     if (path !== pathname) void navigate({ to: path });
   };
 
-  const isTelegramMiniApp =
-    typeof window !== "undefined" &&
-    (window.location.search.includes("tgWebAppStartParam") ||
-      window.location.search.includes("tgWebAppData") ||
-      !!(window as any).Telegram?.WebApp?.initData);
-
   return (
     <div
       className="clay-canvas flex min-h-screen flex-col"
       dir={lang === "en" ? "ltr" : "rtl"}
       suppressHydrationWarning={true}
     >
-      {!isTelegramMiniApp && (
-        <Header
-          currentView={currentView}
-          onBack={onBack ?? (() => void navigate({ to: "/" }))}
-          onNavigate={handleNavigate}
-          products={store?.products ?? []}
-          pending={isPending}
-          failed={isError}
-        />
-      )}
+      <Header
+        currentView={currentView}
+        onBack={onBack ?? (() => void navigate({ to: "/" }))}
+        onNavigate={handleNavigate}
+        products={store?.products ?? []}
+        pending={isPending}
+        failed={isError}
+      />
       {/*
         The header is fixed, so it takes no room: the page starts exactly its
         height below the top, or the first lines sit behind it. The home page
         alone runs its banner under the bar, which is transparent there.
       */}
       <main
-        className={`relative flex-1 ${!hideNav && !isTelegramMiniApp ? "pb-[calc(88px+env(safe-area-inset-bottom))]" : ""} ${
-          !isTelegramMiniApp && currentView !== "home" ? "pt-[var(--header-h)]" : ""
+        className={`relative flex-1 ${!hideNav ? "pb-[calc(88px+env(safe-area-inset-bottom))]" : ""} ${
+          currentView !== "home" ? "pt-[var(--header-h)]" : ""
         }`}
       >
         {/*
@@ -153,7 +145,7 @@ export default function AppShell({
 
       {/* The dock floats, so the page fades out beneath it instead of
           showing through the gap under it (Apple's scroll-edge effect). */}
-      {!hideNav && !isTelegramMiniApp && (
+      {!hideNav && (
         <div
           id="app-bottom-nav"
           className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none [&>*]:pointer-events-auto before:absolute before:inset-x-0 before:bottom-0 before:h-[calc(100%+1.25rem)] before:bg-gradient-to-t before:from-[var(--page)] before:from-30% before:to-transparent"

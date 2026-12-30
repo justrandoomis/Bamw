@@ -3,9 +3,12 @@ import {
   answerCallbackQuery,
   callTelegram,
   checkChannelSubscription,
+  editTelegramMessageText,
   escapeHtml,
   requireWebhookSecret,
   sendTelegramMessage,
+  telegramBotStartDeepLink,
+  telegramPublicOrigin,
   telegramWebAppUrl,
 } from "@/lib/telegram.server";
 import { d1First, d1Run, d1RunChanges, ensureTelegramSchema } from "@/lib/d1.server";
@@ -62,6 +65,49 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
   },
 });
 
+/** Replace the subscription prompt in place when the member has just joined. */
+async function showMemberMenu(chatId: number, confirmation?: string, messageId?: number) {
+  const appUrl = telegramWebAppUrl();
+  const text = [
+    "🍌 <b>أهلاً بك في بنانتو</b>",
+    confirmation,
+    "",
+    "هنا تصلك رموز التحقق وإشعارات الطلبات.",
+    "لربط حسابك، اختر «التحقق عبر تلغرام» في الموقع.",
+  ]
+    .filter((line) => line !== undefined)
+    .join("\n");
+  const options = {
+    parse_mode: "HTML",
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: "🛍 فتح المتجر", web_app: { url: appUrl } }],
+        [
+          { text: "📦 طلباتي", web_app: { url: telegramWebAppUrl("orders") } },
+          { text: "💬 الدعم", web_app: { url: telegramWebAppUrl("support") } },
+        ],
+        [
+          { text: "🆔 معرّفي", callback_data: "get_id" },
+          { text: "🌐 فتح الموقع", url: telegramPublicOrigin() },
+        ],
+      ],
+    },
+  };
+  if (!messageId || !(await editTelegramMessageText(chatId, messageId, text, options))) {
+    await sendTelegramMessage(chatId, text, options);
+  }
+}
+
+// Members may first reach the bot with a verification token or a contest link.
+// They should also get the store shortcut without having to send /start again.
+async function setMemberMenuButton(chatId: number) {
+  const menu = await callTelegram("setChatMenuButton", {
+    chat_id: chatId,
+    menu_button: { type: "web_app", text: "بنانتو", web_app: { url: telegramWebAppUrl() } },
+  });
+  if (!menu.ok) console.warn("[telegram:warn] failed to set menu button", menu.error_code);
+}
+
 async function handleUpdate(update: any) {
   /*
     Whoever is talking to the bot has not blocked it. A chat recorded as gone
@@ -97,21 +143,19 @@ async function handleUpdate(update: any) {
     const result = await processVerificationContact(tgUserId, tgChatId, tgPhone);
 
     if (result?.matches) {
-      await sendTelegramMessage(
-        tgChatId,
-        "✅ تم إثبات ملكية رقم الهاتف بنجاح! يمكنك الآن العودة للموقع. 🍌",
-        { reply_markup: { remove_keyboard: true } },
-      );
+      await sendTelegramMessage(tgChatId, "✅ تم التحقق من رقمك. ارجع إلى الموقع لإكمال العملية.", {
+        reply_markup: { remove_keyboard: true },
+      });
     } else if (result && !result.matches) {
       await sendTelegramMessage(
         tgChatId,
-        "❌ عذراً، رقم الهاتف المشترك لا يطابق الرقم المطلوب التحقق منه. تأكد من أنك تستخدم حساب تلغرام الصحيح.",
+        "رقم تلغرام لا يطابق الرقم الذي أدخلته. تأكد من الرقم والحساب ثم أعد المحاولة.",
         { reply_markup: { remove_keyboard: true } },
       );
     } else {
       await sendTelegramMessage(
         tgChatId,
-        "⚠️ لم يتم العثور على جلسة تحقق نشطة. يرجى الضغط على زر التحقق عبر تلغرام من الموقع أولاً ثم إعادة المحاولة.",
+        "لا توجد جلسة تحقق نشطة. اختر «التحقق عبر تلغرام» في الموقع ثم أعد المحاولة.",
         { reply_markup: { remove_keyboard: true } },
       );
     }
@@ -129,14 +173,25 @@ async function handleUpdate(update: any) {
 
     const chatId = callback.message?.chat?.id;
     const userId = callback.from?.id;
+    // Member buttons, including old forwarded keyboards, belong in the sender's private chat.
+    if (
+      !chatId ||
+      callback.message?.chat?.type !== "private" ||
+      String(chatId) !== String(userId)
+    ) {
+      if (callback.id) await answerCallbackQuery(callback.id);
+      return;
+    }
 
     if (callback.data?.startsWith("verify_sub_")) {
       const target = callback.data.replace("verify_sub_", "");
-      const { isMember } = await checkChannelSubscription(userId || chatId, "@banan_to");
+      const { isMember, error } = await checkChannelSubscription(userId, "@banan_to");
       if (!isMember) {
         if (callback.id) {
           await answerCallbackQuery(callback.id, {
-            text: "❌ لم يتم التحقق من اشتراكك بعد. يرجى الاشتراك في @banan_to أولاً.",
+            text: error
+              ? "تعذّر التحقق من الاشتراك الآن. حاول مرة أخرى بعد قليل."
+              : "اشترك في قناة @banan_to ثم اضغط «تحققت من اشتراكي».",
             show_alert: true,
           });
         }
@@ -145,7 +200,7 @@ async function handleUpdate(update: any) {
 
       if (callback.id) {
         await answerCallbackQuery(callback.id, {
-          text: "✅ تم التحقق من اشتراكك بنجاح! شكراً لك.",
+          text: "✅ تأكّد اشتراكك",
         });
       }
 
@@ -159,36 +214,30 @@ async function handleUpdate(update: any) {
         first; the welcome below is for a member who arrived with no token to
         resume.
       */
-      if (await resumeLinkToken(chatId, callback.from, target)) return;
-
-      await sendTelegramMessage(
-        chatId,
-        "🎉 أهلاً بك في بنانتو! 🍌\n\nتم التحقق من اشتراكك في القناة بنجاح.\nيمكنك الآن فتح التطبيق أو ربط حسابك بالموقع.",
-        {
-          reply_markup: {
-            inline_keyboard: [
-              [
-                {
-                  text: "🍌 فتح تطبيق بنانتو",
-                  web_app: { url: telegramWebAppUrl(target !== "main" ? target : undefined) },
-                },
-                { text: "🆔 الحصول على معرّفي", callback_data: "get_id" },
-              ],
-            ],
-          },
-        },
-      );
+      if (!(await resumeLinkToken(chatId, callback.from, target))) {
+        await showMemberMenu(
+          chatId,
+          "تم التحقق من اشتراكك في القناة بنجاح.",
+          callback.message.message_id,
+        );
+      }
+      await setMemberMenuButton(chatId);
       return;
     }
 
-    if (chatId && callback.data === "get_id") {
+    if (callback.id) await answerCallbackQuery(callback.id);
+    if (callback.data === "get_id") {
       await sendTelegramMessage(
         chatId,
-        `معرف الدردشة الخاص بك: <code>${escapeHtml(String(chatId))}</code>`,
-        { parse_mode: "HTML" },
+        `معرّف تلغرام\n<code>${escapeHtml(String(chatId))}</code>`,
+        {
+          parse_mode: "HTML",
+          reply_markup: {
+            inline_keyboard: [[{ text: "نسخ المعرّف", copy_text: { text: String(chatId) } }]],
+          },
+        },
       );
     }
-    if (callback.id) await answerCallbackQuery(callback.id);
     return;
   }
 
@@ -263,75 +312,40 @@ async function handleUpdate(update: any) {
   const { handleAdminCommand } = await import("@/lib/telegram-admin-console.server");
   if (await handleAdminCommand(msg)) return;
 
-  // Verify Channel Subscription (@banan_to)
+  const [command, param] = text.split(/\s+/, 2);
+  const isStart = /^\/start(?:@\w+)?$/i.test(command);
+  const tokenCandidate = isStart ? param : undefined;
   const subCheck = await checkChannelSubscription(fromId, "@banan_to");
   if (!subCheck.isMember) {
-    const tokenCandidate = text.startsWith("/start") ? text.split(/\s+/)[1] || "main" : "main";
-    await sendTelegramMessage(
-      chatId,
-      "⚠️ *مرحباً بك في بوت بنانتو!*\n\nلاستخدام البوت والاستفادة من خدمات المتجر وإثبات الملكية، يجب عليك أولاً الاشتراك في قناتنا الرسمية:\n👉 @banan_to\n\nبعد الاشتراك، اضغط على زر *«تحققت من اشتراكي»* بالأسفل للمتابعة.",
-      {
-        reply_markup: {
-          inline_keyboard: [
-            [{ text: "📢 الاشتراك في قناة بنانتو", url: "https://t.me/banan_to" }],
-            [{ text: "✅ تحققت من اشتراكي", callback_data: `verify_sub_${tokenCandidate}` }],
-          ],
-        },
+    // Telegram limits callback_data to 64 bytes. A longer, valid /start payload
+    // can still be replayed intact via the bot link after the member joins.
+    const target =
+      tokenCandidate && /^[A-Za-z0-9_-]{8,64}$/.test(tokenCandidate) ? tokenCandidate : "main";
+    const callbackData = `verify_sub_${target}`;
+    const verify =
+      callbackData.length <= 64
+        ? { callback_data: callbackData }
+        : { url: telegramBotStartDeepLink(target) };
+    const prompt = subCheck.error
+      ? "تعذّر التحقق من الاشتراك الآن. إذا كنت مشتركاً، حاول مرة أخرى بعد قليل."
+      : "اشترك في قناة بنانتو ثم اضغط «تحققت من اشتراكي» للمتابعة.";
+    await sendTelegramMessage(chatId, `🍌 <b>أهلاً بك في بنانتو</b>\n\n${prompt}`, {
+      parse_mode: "HTML",
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: "📢 الاشتراك في قناة بنانتو", url: "https://t.me/banan_to" }],
+          [{ text: "✅ تحققت من اشتراكي", ...verify }],
+        ],
       },
-    );
+    });
     return;
   }
 
-  if (text.startsWith("/start")) {
-    const tokenCandidate = text.split(/\s+/)[1] || "";
-
-    // A contest link is a start parameter too, and it is not an account-linking
-    // token: without this it fell through to the link handler and the member
-    // was told their token was invalid instead of being entered.
-    if (/^contest_[a-z0-9]{8,64}$/i.test(tokenCandidate)) {
-      const { enterContest } = await import("@/lib/telegram-contests.server");
-      const entry = await enterContest(tokenCandidate, msg.from);
-      const reply = !entry.ok
-        ? entry.reason === "closed"
-          ? "⌛ انتهت هذه المسابقة، ترقّب القادمة!"
-          : "⚠️ لم نعثر على هذه المسابقة."
-        : entry.reason === "already_entered"
-          ? `✅ أنت مشارك بالفعل في «${escapeHtml(entry.title ?? "")}».\n👥 عدد المشاركين: ${entry.entries}`
-          : `🎉 تم تسجيل مشاركتك في «${escapeHtml(entry.title ?? "")}»!\n🏆 الجائزة: ${escapeHtml(entry.prize ?? "")}\n👥 عدد المشاركين: ${entry.entries}`;
-      await sendTelegramMessage(chatId, reply, { parse_mode: "HTML" });
-      return;
+  if (isStart || /^\/menu(?:@\w+)?$/i.test(command)) {
+    if (!(await resumeLinkToken(chatId, msg.from, tokenCandidate))) {
+      await showMemberMenu(chatId);
     }
-
-    if (await resumeLinkToken(chatId, msg.from, tokenCandidate)) return;
-
-    await sendTelegramMessage(
-      chatId,
-      'مرحباً بك في بنانتو! 🍌\n\nمن هنا تصلك رموز التحقق وإشعارات الطلبات.\nلربط حسابك، ارجع للموقع واضغط "التحقق عبر تلغرام".',
-      {
-        reply_markup: {
-          inline_keyboard: [
-            [
-              { text: "🍌 فتح تطبيق بنانتو", web_app: { url: telegramWebAppUrl() } },
-              { text: "🆔 الحصول على معرّفي", callback_data: "get_id" },
-            ],
-          ],
-        },
-      },
-    );
-
-    // Set the Menu Button to open the Mini App
-    try {
-      await callTelegram("setChatMenuButton", {
-        chat_id: chatId,
-        menu_button: {
-          type: "web_app",
-          text: "Bananto App",
-          web_app: { url: telegramWebAppUrl() },
-        },
-      });
-    } catch (e) {
-      console.warn("[telegram:warn] failed to set menu button:", e);
-    }
+    await setMemberMenuButton(chatId);
     return;
   }
 
@@ -370,30 +384,47 @@ async function resumeLinkToken(
 ): Promise<boolean> {
   const token =
     tokenCandidate && /^[A-Za-z0-9_-]{8,128}$/.test(tokenCandidate) ? tokenCandidate : null;
-  /*
-    "main" is the placeholder the gate uses when `/start` carried no parameter
-    at all. It matches the token shape, and treating it as one would answer a
-    plain visitor with a verification screen for a session that does not exist.
-  */
+  // "main" is the placeholder for a plain menu launch.
   if (!token || token === "main") return false;
+
+  // A contest link is a start parameter too, and it is not an account-linking
+  // token: without this it fell through to the link handler and the member
+  // was told their token was invalid instead of being entered.
+  if (/^contest_[a-z0-9]{8,64}$/i.test(token)) {
+    const { enterContest } = await import("@/lib/telegram-contests.server");
+    const entry = await enterContest(token, from);
+    const reply = !entry.ok
+      ? entry.reason === "closed"
+        ? "⌛ انتهت هذه المسابقة، ترقّب القادمة!"
+        : "⚠️ لم نعثر على هذه المسابقة."
+      : entry.reason === "already_entered"
+        ? `✅ أنت مشارك بالفعل في «${escapeHtml(entry.title ?? "")}».\n👥 عدد المشاركين: ${entry.entries}`
+        : `🎉 تم تسجيل مشاركتك في «${escapeHtml(entry.title ?? "")}»!\n🏆 الجائزة: ${escapeHtml(entry.prize ?? "")}\n👥 عدد المشاركين: ${entry.entries}`;
+    await sendTelegramMessage(chatId, reply, { parse_mode: "HTML" });
+    return true;
+  }
 
   const { bindSessionChat } = await import("@/lib/telegram-link.server");
   const session = await bindSessionChat(token, String(from?.id), chatId);
 
   if (session) {
     // 1. Send the Mini App button for verified launch
-    await sendTelegramMessage(chatId, "مرحباً بك! افتح تطبيق إثبات الملكية لإكمال التحقق. 🍌", {
-      reply_markup: {
-        inline_keyboard: [
-          [{ text: "🍌 فتح إثبات الملكية", web_app: { url: telegramWebAppUrl(token) } }],
-        ],
+    await sendTelegramMessage(
+      chatId,
+      "<b>إثبات ملكية الهاتف</b>\nافتح التطبيق ووافق على مشاركة رقمك لإكمال التحقق.",
+      {
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: "🍌 فتح إثبات الملكية", web_app: { url: telegramWebAppUrl(token) } }],
+          ],
+        },
       },
-    });
+    );
 
     // 2. Send the native contact sharing button as a persistent fallback
     await sendTelegramMessage(
       chatId,
-      "إذا واجهت مشكلة في التطبيق، يمكنك مشاركة رقمك مباشرة من الزر أدناه لإتمام التحقق فوراً:",
+      "إذا لم يفتح التطبيق، اضغط «مشاركة رقم هاتفي مباشرة» أسفل المحادثة.",
       {
         reply_markup: {
           keyboard: [[{ text: "📱 مشاركة رقم هاتفي مباشرة", request_contact: true }]],

@@ -1,6 +1,6 @@
 import { m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { api } from "@/lib/api";
+import { watchTelegramVerification } from "@/lib/telegram-verification";
 import { tr } from "@/i18n";
 
 /**
@@ -27,34 +27,18 @@ export default function TelegramLinkPrompt({
     "pending" | "used" | "verified" | "failed" | "expired" | "unknown" | "contact_required"
   >("pending");
   const [hasClicked, setHasClicked] = useState(false);
-  const fired = useRef(false);
+  const verified = useRef(onVerified);
+  verified.current = onVerified;
 
   useEffect(() => {
     if (!token) return;
-    let alive = true;
-    const timer = setInterval(async () => {
-      try {
-        const res = await api.telegramLinkStatus(token);
-        if (!alive) return;
-        setState(res.status);
-        if (res.status === "verified" && !fired.current) {
-          fired.current = true;
-          clearInterval(timer);
-          onVerified();
-        }
-        if (res.status === "expired" || res.status === "failed") {
-          clearInterval(timer);
-        }
-      } catch {
-        /* transient network error: keep polling */
-      }
-    }, 3000);
-
-    return () => {
-      alive = false;
-      clearInterval(timer);
-    };
-  }, [token, onVerified]);
+    setHasClicked(false);
+    setState("pending");
+    return watchTelegramVerification(token, (status) => {
+      setState(status);
+      if (status === "verified") verified.current();
+    });
+  }, [token]);
 
   const isTerminal = state === "failed" || state === "expired" || state === "unknown";
 
@@ -75,12 +59,21 @@ export default function TelegramLinkPrompt({
       </p>
 
       <div className="flex flex-col gap-3">
-        {(!hasClicked || isTerminal) && !isTerminal && (
+        {!hasClicked && !isTerminal && (
           <button
             type="button"
             onClick={() => {
               setHasClicked(true);
-              window.open(linkUrl, "_blank");
+              const tg = window.Telegram?.WebApp;
+              if (tg?.initData && tg.openTelegramLink && linkUrl.startsWith("https://t.me/")) {
+                try {
+                  tg.openTelegramLink(linkUrl);
+                  return;
+                } catch {
+                  // Older clients may expose the method without supporting it.
+                }
+              }
+              window.open(linkUrl, "_blank", "noopener");
             }}
             className="flex items-center justify-center bg-ink-base px-6 py-3.5 text-[15px] font-black text-surface shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer w-full"
             style={{ borderRadius: "22px" }}

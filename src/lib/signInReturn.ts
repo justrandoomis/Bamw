@@ -25,6 +25,18 @@ function isSafePath(value: unknown): value is string {
   return true;
 }
 
+/** Keep a single conversation selection. Never save Telegram launch data with it. */
+export function chatSearch(search: Record<string, unknown>): {
+  initialOrderId?: string;
+  ticket?: string;
+} {
+  const { initialOrderId, ticket } = search;
+  const valid = /^[\w-]{1,128}$/;
+  if (typeof initialOrderId === "string" && valid.test(initialOrderId)) return { initialOrderId };
+  if (typeof ticket === "string" && valid.test(ticket)) return { ticket };
+  return {};
+}
+
 export function rememberAfterSignIn(path: string): void {
   if (!isSafePath(path)) return;
   try {

@@ -1,6 +1,48 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveTelegramVerificationReference } from "./telegram-launch";
+import { resolveTelegramLaunch, resolveTelegramVerificationReference } from "./telegram-launch";
+
+describe("Mini App destinations", () => {
+  it.each([
+    ["main", "/"],
+    ["orders", "/orders"],
+    ["support", "/support"],
+    ["wallet", "/wallet"],
+    ["order_ord_42", "/chat?initialOrderId=ord_42"],
+    ["chat_thr_7", "/chat?ticket=thr_7"],
+    ["thread_thr_7", "/chat?ticket=thr_7"],
+    ["trade_abc", "/admin?tab=services_disc_trades"],
+    ["used_123", "/admin?tab=used_listings"],
+    ["gamereq_req_4", "/admin?tab=game_requests&gameRequest=req_4"],
+  ])("opens %s without starting phone verification", (param, path) => {
+    for (const input of [
+      { search: `?session=${param}` },
+      { hash: `#tgWebAppStartParam=${param}` },
+      { hash: `#tgWebAppData=${encodeURIComponent("start_param=" + param)}` },
+      { initData: `start_param=${param}`, search: "?session=fallback_token_01" },
+    ]) {
+      expect(resolveTelegramLaunch(input)).toEqual({ kind: "page", path });
+      expect(resolveTelegramVerificationReference(input)).toBeNull();
+    }
+  });
+
+  it("keeps wallet review separate from a member opening the wallet", () => {
+    expect(resolveTelegramLaunch({ search: "?startapp=wallet_rrq_123" })).toEqual({
+      kind: "wallet",
+      id: "rrq_123",
+    });
+  });
+
+  it.each(["", "https://example.org", "order_x/../../auth", "chat_x?ticket=other"])(
+    "does not redirect to an arbitrary location from %s",
+    (value) => {
+      expect(resolveTelegramLaunch({ search: "?session=" + encodeURIComponent(value) })).toEqual({
+        kind: "page",
+        path: "/",
+      });
+    },
+  );
+});
 
 describe("Telegram verification launch reference", () => {
   it("prefers the signed start_param over browser mirrors", () => {

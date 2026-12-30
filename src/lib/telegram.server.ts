@@ -1,4 +1,5 @@
 import { env } from "./env.server";
+import { telegramDestination } from "./telegram-launch";
 
 /**
  * Telegram Bot API client (Cloudflare Workers compatible — fetch only).
@@ -68,18 +69,15 @@ export function telegramBotStartDeepLink(startParam: string): string {
   return `https://t.me/${telegramBotUsername()}?start=${encodeURIComponent(startParam)}`;
 }
 
-/**
- * Web App URL carrying the reference explicitly for clients that omit
- * start_param.
- *
- * `/telegram` is the ownership-proof screen and needs a reference to do
- * anything. Pointing the bot's plain "open the app" button at it meant every
- * member who tapped the menu button landed on "رمز التحقق غير موجود" instead of
- * the store, so without a reference this is the storefront.
+/** Direct destination for native Web App buttons. Proof and wallet review
+ * keep an explicit session because inline launches can omit start_param.
  */
 export function telegramWebAppUrl(startParam?: string): string {
-  if (!startParam) return telegramPublicOrigin();
-  const url = new URL("/telegram", telegramPublicOrigin());
+  const origin = telegramPublicOrigin();
+  if (!startParam) return origin;
+  const path = telegramDestination(startParam);
+  if (path) return `${origin}${path}`;
+  const url = new URL("/telegram", origin);
   url.searchParams.set("session", startParam);
   return url.toString();
 }
@@ -200,37 +198,39 @@ function isGroupChat(chatId: string | number): boolean {
   return Number.isFinite(parsed) ? parsed < 0 : false;
 }
 
-/**
- * The same keyboard, with the buttons a group cannot carry made into ones it
- * can.
- *
- * `web_app` buttons exist only in a private chat with the bot. Sending one to
- * a group does not drop the button — Telegram refuses the entire message with
- * `Bad Request: BUTTON_TYPE_INVALID`, so the notification is lost whole.
- *
- * That is what stopped every admin notification the day the shop's
- * notifications moved from one person's private chat into the admin group.
- * The top-up card carries a "review in the app" `web_app` button, and it had
- * always worked, because until then it had only ever been sent to a private
- * chat.
- *
- * A Mini App opened from a `web_app` button and the same page opened from a
- * `url` button are the same page, so the conversion loses the inline frame
- * and nothing else.
- */
+/** Telegram rejects the entire send if a group receives a Web App button. */
 export function groupSafeReplyMarkup(markup: unknown): unknown {
+  return adaptInlineKeyboard(markup, true);
+}
+
+function adaptInlineKeyboard(markup: unknown, group: boolean): unknown {
   const keyboard = (markup as { inline_keyboard?: unknown })?.inline_keyboard;
   if (!Array.isArray(keyboard)) return markup;
 
   let changed = false;
   const rows = keyboard.map((row) =>
     (Array.isArray(row) ? row : []).map((button) => {
-      const webApp = (button as { web_app?: { url?: unknown } })?.web_app;
-      const url = typeof webApp?.url === "string" ? webApp.url : "";
-      if (!url) return button;
+      if (group) {
+        const url = button?.web_app?.url;
+        if (typeof url !== "string" || !url) return button;
+        changed = true;
+        const { web_app: _dropped, ...rest } = button;
+        return { ...rest, url };
+      }
+
+      // In private chats the native button also works when BotFather has no
+      // Main Mini App configured. Only translate deep links for this bot.
+      const url = button?.url;
+      if (typeof url !== "string" || !url.startsWith("https://t.me/")) return button;
+      const param = url.split("?startapp=")[1];
+      if (!param || !/^[\w-]{1,140}$/.test(param) || url !== telegramMiniAppDeepLink(param)) {
+        return button;
+      }
+      const appUrl = telegramWebAppUrl(param);
+      if (!appUrl.startsWith("https://") || new URL(appUrl).pathname === "/admin") return button;
       changed = true;
-      const { web_app: _dropped, ...rest } = button as Record<string, unknown>;
-      return { ...rest, url };
+      const { url: _deepLink, ...rest } = button;
+      return { ...rest, web_app: { url: appUrl } };
     }),
   );
 
@@ -244,11 +244,18 @@ export async function sendTelegramMessage(
 ): Promise<TelegramResponse> {
   const payload: Record<string, unknown> = { chat_id: chatId, text, ...options };
   if (!("parse_mode" in options) && looksLikeHtml(text)) payload["parse_mode"] = "HTML";
-  if (payload["reply_markup"] && isGroupChat(chatId)) {
-    payload["reply_markup"] = groupSafeReplyMarkup(payload["reply_markup"]);
+  if (payload["reply_markup"]) {
+    payload["reply_markup"] = adaptInlineKeyboard(payload["reply_markup"], isGroupChat(chatId));
   }
 
-  const res = await callTelegram("sendMessage", payload);
+  let res = await callTelegram("sendMessage", payload);
+  if (!res.ok && !isGroupChat(chatId) && /BUTTON/i.test(res.description ?? "")) {
+    // A bad Web App configuration should not cost the member every action.
+    const links = groupSafeReplyMarkup(options["reply_markup"]);
+    if (links !== payload["reply_markup"]) {
+      res = await callTelegram("sendMessage", { ...payload, reply_markup: links });
+    }
+  }
 
   /*
     A notification is worth more than its buttons.
@@ -372,6 +379,9 @@ export async function editTelegramMessageText(
     ...options,
   };
   if (!("parse_mode" in options) && looksLikeHtml(text)) payload["parse_mode"] = "HTML";
+  if (payload["reply_markup"]) {
+    payload["reply_markup"] = adaptInlineKeyboard(payload["reply_markup"], isGroupChat(chatId));
+  }
   const res = await callTelegram("editMessageText", payload);
   return res.ok;
 }

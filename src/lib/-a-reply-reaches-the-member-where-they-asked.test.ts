@@ -155,6 +155,26 @@ it("sends one escaped team reply via Telegram first", async () => {
   expect(pushToMember).not.toHaveBeenCalled();
   expect(sendEmail).not.toHaveBeenCalled();
 });
+it("gives the member an order action and a copyable number without URL previews", async () => {
+  const copy = notificationCopy({
+    type: "order_completed",
+    userId: thread.userId,
+    orderId: "ord_7",
+    orderCode: "BN-42",
+  });
+  expect(await notify.sendCopy("order_completed", thread.userId, copy)).toBe("telegram");
+  const [, text, options] = sendTelegramMessage.mock.calls[0]!;
+  expect(text).toContain("<code>BN-42</code>");
+  expect(options).toMatchObject({
+    link_preview_options: { is_disabled: true },
+    reply_markup: {
+      inline_keyboard: [[
+        { url: "https://t.me/bot/app?startapp=order_ord_7", style: "primary" },
+        { copy_text: { text: "BN-42" } },
+      ]],
+    },
+  });
+});
 it("uses the browser when Telegram is absent and opens the order", async () => {
   state.chatId = undefined;
   const e = event("text", "ord_42");

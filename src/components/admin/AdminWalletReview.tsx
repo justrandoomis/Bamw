@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { telegramInitData } from "@/lib/telegram-webapp";
 import { AlertCircle, Check, CheckCircle2, ExternalLink, ImageOff, Loader2, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -23,17 +24,11 @@ import { methodLabel } from "./rechargeMethods";
  * and approve / reject under the thumb. Each asks once more in place — no
  * dialog, the Mini App is already a small window.
  */
-function launchInitData(): string {
-  if (typeof window === "undefined") return "";
-  const telegram = (window as any).Telegram?.WebApp;
-  return typeof telegram?.initData === "string" ? telegram.initData : "";
-}
-
 async function reviewApi<T>(payload: Record<string, unknown>): Promise<T> {
   const response = await fetch("/api/public/telegram/wallet-review", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ initData: launchInitData(), ...payload }),
+    body: JSON.stringify({ initData: telegramInitData(), ...payload }),
   });
   const data = (await response.json().catch(() => ({}))) as T & { error?: string };
   if (!response.ok) throw new Error((data as { error?: string }).error || "request_failed");
@@ -68,7 +63,7 @@ export default function AdminWalletReview({ id }: { id: string }) {
   const [proofFailed, setProofFailed] = useState(false);
 
   const req = data?.request;
-  const proofSrc = `/api/public/telegram/wallet-review?requestId=${encodeURIComponent(id)}&initData=${encodeURIComponent(launchInitData())}`;
+  const proofSrc = `/api/public/telegram/wallet-review?requestId=${encodeURIComponent(id)}&initData=${encodeURIComponent(telegramInitData())}`;
 
   const settle = (action: "approve" | "reject") => ({
     mutationFn: (requestId: string) =>
