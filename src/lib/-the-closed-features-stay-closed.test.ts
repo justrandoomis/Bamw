@@ -110,7 +110,10 @@ const post = async (handlers: Handlers, url: string, payload: unknown) => {
       body: JSON.stringify(payload),
     }),
   });
-  return { status: res.status, body: (await res.json().catch(() => ({}))) as Record<string, unknown> };
+  return {
+    status: res.status,
+    body: (await res.json().catch(() => ({}))) as Record<string, unknown>,
+  };
 };
 
 async function balances() {
@@ -137,13 +140,13 @@ beforeEach(async () => {
 });
 
 describe("the switch", () => {
-  it("ships with the banana half open, and the review discount and disc trade-in closed", async () => {
+  it("ships with review rewards enabled and disc trade-in paused", async () => {
     const actual = await vi.importActual<typeof import("./maintenance")>("./maintenance");
     expect(actual.UNDER_MAINTENANCE).toEqual({
       roulette: false,
       bananas: false,
       bananaMarket: false,
-      reviewReward: true,
+      reviewReward: false,
       discTrade: true,
     });
     for (const feature of Object.keys(actual.UNDER_MAINTENANCE) as MaintenanceFeature[]) {
@@ -163,7 +166,11 @@ describe("the switch", () => {
 describe("the roulette", () => {
   it("sells no ticket, and the bananas stay where they were", async () => {
     const before = await balances();
-    const res = await post(wheel, "/api/wheel", { action: "buy_ticket", quantity: 2, requestId: "t1" });
+    const res = await post(wheel, "/api/wheel", {
+      action: "buy_ticket",
+      quantity: 2,
+      requestId: "t1",
+    });
     expect(res.status).toBe(503);
     expect(res.body).toMatchObject({ code: "maintenance", feature: "roulette" });
     expect(await balances()).toEqual(before);
@@ -171,7 +178,11 @@ describe("the roulette", () => {
 
   it("takes no spin on either route — the old wheel or the roulette", async () => {
     expect((await post(wheel, "/api/wheel", {})).status).toBe(503);
-    const spin = await post(roulette, "/api/roulette", { action: "spin", tickets: 1, requestId: "s1" });
+    const spin = await post(roulette, "/api/roulette", {
+      action: "spin",
+      tickets: 1,
+      requestId: "s1",
+    });
     expect(spin.status).toBe(503);
     expect(spin.body).toMatchObject({ code: "maintenance", feature: "roulette" });
   });
@@ -182,7 +193,10 @@ describe("the roulette", () => {
       `not_found` — which is the proof that maintenance did not stop it at
       the door. A real prize would be imported the same way.
     */
-    const claim = await post(roulette, "/api/roulette", { action: "import_prize", prizeId: "nope" });
+    const claim = await post(roulette, "/api/roulette", {
+      action: "import_prize",
+      prizeId: "nope",
+    });
     expect(claim.status).not.toBe(503);
     expect(claim.body["code"]).not.toBe("maintenance");
   });
@@ -193,7 +207,12 @@ describe("the bananas and the market", () => {
     "refuses %s as the market under maintenance",
     async (action) => {
       const before = await balances();
-      const res = await post(banana, "/api/banana", { action, quantity: 100, id: "x", requestId: "r1" });
+      const res = await post(banana, "/api/banana", {
+        action,
+        quantity: 100,
+        id: "x",
+        requestId: "r1",
+      });
       expect(res.status).toBe(503);
       expect(res.body).toMatchObject({ code: "maintenance", feature: "bananaMarket" });
       expect(await balances()).toEqual(before);
@@ -236,7 +255,10 @@ describe("the bananas and the market", () => {
     */
     const source = readFileSync(path.resolve(__dirname, "scheduled-jobs.server.ts"), "utf8");
     const body = source.slice(source.indexOf("export async function processBotTrading()"));
-    const firstStatement = body.slice(body.indexOf("{") + 1).replace(/\/\*[\s\S]*?\*\//g, "").trim();
+    const firstStatement = body
+      .slice(body.indexOf("{") + 1)
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .trim();
     expect(firstStatement.startsWith('if (isUnderMaintenance("bananaMarket")) return;')).toBe(true);
   });
 
@@ -252,7 +274,11 @@ describe("the review discount", () => {
   it("mints no new code and spends nobody's week", async () => {
     const { issueApprovedReviewReward } = await import("./review-reward.server");
     const order = { id: "ord_maint_review", userId: MEMBER.id, code: "BN-1" } as never;
-    const outcome = await issueApprovedReviewReward(order, { now: "2026-10-07T12:00:00.000Z" });
+    const outcome = await issueApprovedReviewReward(order, {
+      now: "2026-10-07T12:00:00.000Z",
+      groupId: "paused",
+      adminId: "staff",
+    });
     expect(outcome).toEqual({ ok: false, reason: "maintenance" });
 
     const { d1First } = await import("@/lib/d1.server");
@@ -316,7 +342,7 @@ describe("the disc trade-in", () => {
 /*
   The same doors with the switch read as it ships: the banana half lets a
   member through — each answer is the feature's own, never «تحت الصيانة» —
-  while the two features still closed stay shut.
+  while disc trade-in stays shut.
 */
 describe("as it ships", () => {
   beforeEach(() => {
@@ -374,17 +400,32 @@ describe("as it ships", () => {
     await expect(processBotTrading()).resolves.toBeUndefined();
   });
 
-  it("still shuts disc trade-in and the review discount", async () => {
+  it("keeps disc trade-in paused and allows an approved review to earn a gift", async () => {
     const quote = await post(discTrade, "/api/disc-trade", {
       action: "quote",
       game_name: "Mario Kart 8 Deluxe",
     });
     expect(quote.status).toBe(503);
     const { issueApprovedReviewReward } = await import("./review-reward.server");
+    const { ensureReviewsSchema } = await import("./reviews.server");
+    await ensureReviewsSchema();
+    const now = "2026-10-07T12:00:00.000Z";
+    db.raw
+      .prepare(
+        `INSERT INTO orders (id, user_id, code, status, doc, created_at, updated_at)
+      VALUES ('ord_ships_review', ?, 'BN-2', 'completed', '{}', ?, ?)`,
+      )
+      .run(MEMBER.id, now, now);
+    db.raw
+      .prepare(
+        `INSERT INTO product_reviews (id, user_id, product_id, order_id, review_group_id, status, created_at)
+      VALUES ('rv1', ?, 'p1', 'ord_ships_review', 'group1', 'awaiting_admin', ?)`,
+      )
+      .run(MEMBER.id, now);
     const outcome = await issueApprovedReviewReward(
-      { id: "ord_ships_review", userId: MEMBER.id, code: "BN-2" } as never,
-      { now: "2026-10-07T12:00:00.000Z" },
+      { id: "ord_ships_review", userId: MEMBER.id, status: "completed" },
+      { now, groupId: "group1", adminId: "staff" },
     );
-    expect(outcome).toEqual({ ok: false, reason: "maintenance" });
+    expect(outcome).toMatchObject({ ok: true, reward: { amountIqd: 1000 } });
   });
 });

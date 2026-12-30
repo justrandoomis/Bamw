@@ -25,7 +25,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   Sparkles,
-  Star,
   Tag,
   Ticket,
   Trophy,
@@ -94,7 +93,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         label: "المحادثات",
         icon: MessageSquare,
         badge: "chats",
-        keywords: "رسائل شات دعم الدعم inbox chat",
+        keywords: "رسائل شات دعم الدعم تقييم التقييمات مراجعات inbox chat reviews",
       },
       {
         id: "learned_answers",
@@ -230,7 +229,6 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     label: "الزبائن",
     items: [
       { id: "users", label: "المستخدمون", icon: Users, keywords: "اعضاء حسابات users الأعضاء" },
-      { id: "reviews", label: "التقييمات", icon: Star, keywords: "تقييم مراجعات reviews" },
       {
         id: "used_listings",
         label: "سوق المستعمل",
@@ -256,7 +254,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { id: "stats", label: "الإحصائيات", icon: BarChart2, keywords: "زيارات مشاهدات stats" },
       { id: "store_advisor", label: "مستشار المتجر", icon: Sparkles, keywords: "ذكاء advisor" },
       { id: "music", label: "الموسيقى", icon: Music, keywords: "اغاني music" },
-      { id: "settings", label: "الإعدادات", icon: Settings, keywords: "دفع زين كاش settings" },
+      { id: "settings", label: "الإعدادات", icon: Settings, keywords: "دفع زين كاش رابط منشور التقييم إنستغرام settings" },
     ],
   },
 ];
@@ -393,6 +391,8 @@ export function searchPalette(entries: PaletteEntry[], query: string): PaletteEn
 
 /** Threads a person has to answer: handed over, asked for, or waiting on the shop. */
 export function threadWaitsForAdmin(thread: Record<string, unknown> | null | undefined): boolean {
+  // A completed order can still have a review to moderate in its closed chat.
+  if (thread?.["hasPendingReview"] === true) return true;
   if (!thread || thread["status"] === "closed") return false;
   if (thread["needsAdmin"] === true || thread["humanRequested"] === true) return true;
   return thread["mode"] === "WAITING_FOR_ADMIN" || thread["mode"] === "ESCALATED";

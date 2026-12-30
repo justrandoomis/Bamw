@@ -562,7 +562,7 @@ export const DEFAULT_CONTENT: ContentDoc = {
     */
     instagram_post_url: "",
     step_one_note_ar: "اكتب رأيك بتسليم المنتجات وأرفق صورة أو مقطعاً.",
-    step_two_note_ar: "علّق على منشور الإنستغرام المثبّت، ثم أرفق صورة تعليقك.",
+    step_two_note_ar: "علّق على منشور الإنستغرام المثبّت، ثم أرفق صورة تعليقك واكتب اسم حسابك.",
   },
   faqCategories: [],
   faq: [],

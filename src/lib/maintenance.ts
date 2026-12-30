@@ -9,8 +9,7 @@
  *
  *   «ارجاع ربح الموز / ارجاع الروليت / ارجاع قسم الموز كاملا»
  *
- * So the roulette, the bananas and the banana market are open again; the
- * review discount and disc trade-in are still closed.
+ * The weekly review gift is active again. Disc trade-in remains paused.
  *
  * ONE SWITCH PER FEATURE, ASKED WHEREVER THAT FEATURE CAN MOVE VALUE. A
  * maintenance screen on its own is a curtain: the endpoints behind it would
@@ -25,8 +24,8 @@
  *     claimed, a review code already issued still works at checkout, and a
  *     disc trade already submitted can still be followed, accepted or
  *     cancelled — and settled by the admin;
- *   - the reviews themselves: a customer can still rate an order. Only the
- *     1,000-dinar code is paused.
+ *   - the reviews themselves: a customer can still rate an order. If paused, only
+ *     the 1,000-dinar code is affected.
  *
  * A constant, not a setting. It reaches production with the deploy that
  * carries it and cannot be flipped by a stray admin save; reopening a feature
@@ -47,7 +46,7 @@ export const UNDER_MAINTENANCE: Readonly<Record<MaintenanceFeature, boolean>> = 
   /** Selling to the shop, trading listings, and the market's bots. */
   bananaMarket: false,
   /** The 1,000-dinar code an approved review earns. */
-  reviewReward: true,
+  reviewReward: false,
   /** New disc trade-in requests and their quotes. Trades already submitted carry on. */
   discTrade: true,
 };

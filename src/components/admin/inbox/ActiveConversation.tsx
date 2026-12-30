@@ -50,6 +50,7 @@ import { prefersReducedMotion } from "@/components/chat/chatMotion";
 import { TypingIndicator } from "@/components/chat/TypingIndicator";
 import { createTypingBeacon } from "@/components/chat/typingSignal";
 import { MessageCard } from "./MessageCard";
+import { ReviewApprovalPanel } from "./ReviewApprovalPanel";
 import { AccountToolsModal } from "./AccountToolsModal";
 import { ChatWalletCredit } from "../WalletAdjustment";
 import { QuickRepliesModal } from "./QuickRepliesModal";
@@ -988,6 +989,8 @@ export function ActiveConversation({
         {/* 3. Messages */}
         <MessageList
           threadId={thread.id}
+          orderId={linkedOrder?.id || thread.orderId}
+          hasPendingReview={Boolean(thread.hasPendingReview)}
           messages={displayedMessages}
           order={linkedOrder}
           isLoadingMessages={isLoadingMessages}
@@ -1158,6 +1161,8 @@ export function ActiveConversation({
 
 interface MessageListProps {
   threadId: string;
+  orderId?: string;
+  hasPendingReview: boolean;
   messages: NormalizedChatMessage[];
   order: Order | null;
   isLoadingMessages: boolean;
@@ -1193,6 +1198,8 @@ const FLASH_MS = 2600;
  */
 const MessageList = memo(function MessageList({
   threadId,
+  orderId,
+  hasPendingReview,
   messages,
   order,
   isLoadingMessages,
@@ -1208,6 +1215,13 @@ const MessageList = memo(function MessageList({
   onJumpToLatest,
 }: MessageListProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const reviewEventId = messages.reduce<string | undefined>(
+    (last, message) =>
+      message.kind === "review_submitted" || message.body.type === "review_submitted"
+        ? message.id
+        : last,
+    undefined,
+  );
   const atBottom = useRef(true);
   const lastSeen = useRef<{ thread: string; first?: string; last?: string }>({ thread: "" });
   const [unseen, setUnseen] = useState(0);
@@ -1358,8 +1372,16 @@ const MessageList = memo(function MessageList({
               ))}
             </>
           )}
-
-
+          {!isLoadingMessages && !hasNewer && orderId &&
+            (hasPendingReview || reviewEventId || !order || order.status === "completed") && (
+              <ReviewApprovalPanel
+                key={orderId}
+                orderId={orderId}
+                threadId={threadId}
+                hasPendingReview={hasPendingReview}
+                eventId={reviewEventId}
+              />
+            )}
         </div>
       </div>
 

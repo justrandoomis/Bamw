@@ -1177,6 +1177,8 @@ export interface Thread {
   expiresAt?: string;
   lastMessageAt: string;
   lastMessagePreview?: string;
+  /** Computed for staff independently of delivery status. */
+  hasPendingReview?: boolean;
   userLastReadAt?: string;
   adminLastReadAt?: string;
   createdAt: string;

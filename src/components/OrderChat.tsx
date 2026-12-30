@@ -26,7 +26,7 @@ import { readGuideMessage } from "@/lib/guideMessage";
 import { isAccountKind, type ChatMessage, type Order, type OrderItem } from "@/lib/types";
 import OrderReviewModal from "@/components/OrderReviewModal";
 import { AccountBatchPanel } from "@/components/admin/AccountBatchPanel";
-import { isUnderMaintenance } from "@/lib/maintenance";
+import { RatingCard } from "@/components/chat/RatingCard";
 
 /* «كيف نخبرك عند الرد؟», loaded only once the member has sent something. */
 const ReplyNotifyCard = lazy(() => import("@/components/notifications/ReplyNotifyCard"));
@@ -637,6 +637,7 @@ export default function OrderChat({
 
   const { order } = data;
   const isCompleted = (order as any)?.status === "completed";
+  const latestReview = messages.filter((message) => message.kind === "review_submitted").at(-1);
 
   return (
     <div className="flex min-h-[70vh] flex-col overflow-hidden rounded-3xl border border-border bg-[#faf8f2] dark:bg-card/40">
@@ -701,7 +702,7 @@ export default function OrderChat({
             <p className="text-sm font-bold text-[var(--brand-red)]">
               {order.total.toLocaleString()} {order.currency}
             </p>
-            {isCompleted && (
+            {!isAdmin && isCompleted && (
               <button
                 onClick={() => setShowReviewModal(true)}
                 className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline"
@@ -716,11 +717,22 @@ export default function OrderChat({
 
       {/* Messages */}
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
-        {messages.map((message) => (
-          <Bubble key={message.id} message={message}>
-            <MessageBody message={message} order={order} />
-          </Bubble>
-        ))}
+        {messages.map((message) =>
+          !isAdmin && (message.kind === "review_request" || message.kind === "review_submitted") ? (
+            <RatingCard
+              key={message.id}
+              orderId={order.id}
+              orderCode={order.code}
+              items={order.items}
+              event={message.kind === "review_submitted" ? message.body : undefined}
+              previousReview={Boolean(latestReview && latestReview.id !== message.id)}
+            />
+          ) : (
+            <Bubble key={message.id} message={message}>
+              <MessageBody message={message} order={order} />
+            </Bubble>
+          )
+        )}
         {askHowToNotify && (
           <Suspense fallback={null}>
             <ReplyNotifyCard />
@@ -757,7 +769,7 @@ export default function OrderChat({
                 className="inline-flex items-center gap-1 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 px-3 py-1 text-xs font-bold transition-colors"
               >
                 <Sparkles className="h-3 w-3" />
-                <span>{isUnderMaintenance("reviewReward") ? tr("تقييم الطلب") : tr("تقييم وكود الخصم")}</span>
+                <span>{latestReview ? tr("متابعة التقييم") : tr("تقييم الطلب")}</span>
               </button>
             </div>
           )}

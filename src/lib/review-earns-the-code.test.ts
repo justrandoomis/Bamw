@@ -39,54 +39,7 @@ function bodyOf(source: string, signature: string): string {
   return source.slice(start, next > start ? next : source.length);
 }
 
-describe("the weekly gate", () => {
-  const gate = bodyOf(reward, "export async function issueApprovedReviewReward");
-
-  it("claims the week with a compare-and-set, not a read then a write", () => {
-    /*
-      Two admins approving two reviews by the same customer in the same second
-      must not both win. A SELECT followed by an INSERT has a window between
-      them where they both would; the `WHERE` on the upsert does not.
-    */
-    expect(gate).toContain("INSERT INTO review_reward_cooldowns");
-    expect(gate).toContain("ON CONFLICT(user_id) DO UPDATE SET");
-    expect(gate).toContain("WHERE review_reward_cooldowns.last_issued_at <= ?");
-    // And it acts on the number of rows the CAS actually changed.
-    expect(gate).toMatch(/const claimed = await d1RunChanges/);
-    expect(gate).toContain("if (claimed !== 1)");
-  });
-
-  it("is seven days, measured from the last code the customer was issued", () => {
-    expect(reward).toContain("REWARD_COOLDOWN_DAYS = 7");
-    expect(gate).toContain("REWARD_COOLDOWN_DAYS * 24 * 60 * 60 * 1000");
-  });
-
-  it("gives the week back when the mint fails", () => {
-    /*
-      The claim is taken before the coupon exists. Without the rollback a
-      customer whose mint failed is locked out for a week having received
-      nothing.
-    */
-    expect(gate).toContain("rollbackCooldownClaim");
-    const rollback = bodyOf(reward, "async function rollbackCooldownClaim");
-    // Guarded on the claim's own order and timestamp, so a concurrent winner
-    // is never undone by a loser's failure.
-    expect(rollback).toContain("AND last_order_id = ? AND last_issued_at = ?");
-    // Two statements: the first-ever claim has no previous timestamp to restore.
-    expect(rollback).toContain("DELETE FROM review_reward_cooldowns");
-    expect(rollback).toContain("SET last_issued_at = prev_issued_at");
-  });
-
-  it("reads a field rather than the row, because d1First answers with {}", () => {
-    expect(gate).toContain("held?.last_issued_at");
-    expect(gate).toMatch(/if \(!lastIssuedAt\) return \{ ok: false, reason: "failed" \}/);
-  });
-
-  it("does not spend the week again on an order that already has a code", () => {
-    expect(gate).toContain("alreadyIssued: true");
-  });
-});
-
+// Weekly and failure semantics run against SQLite in review-weekly-gate.test.ts.
 describe("nothing mints without an admin", () => {
   it("the plain star endpoint hands out no code", () => {
     expect(reviewsRoute).not.toContain("issueReviewReward");
@@ -150,10 +103,10 @@ describe("one review covers the whole order", () => {
   const submit = bodyOf(reviews, "export async function submitOrderReviewGroup");
 
   it("writes a row per product under one group id", () => {
-    expect(submit).toContain("for (const productId of productIds)");
-    expect(submit).toContain("reviewGroupId: groupId");
+    expect(submit).toContain("FROM json_each(?)");
+    expect(submit).toContain("instagram_username, review_group_id");
     // The same words on every product — the owner's rule.
-    expect(submit).toContain("comment: comment.slice(0, REVIEW_COMMENT_MAX)");
+    expect(submit).toContain("comment.slice(0, REVIEW_COMMENT_MAX)");
   });
 
   it("refuses a second live submission for the same order", () => {
@@ -191,13 +144,15 @@ describe("the surfaces", () => {
     expect(panel).toContain("group.instagramProofUrl");
   });
 
-  it("the inbox filter exists beside the closed tickets, with a server count", () => {
-    expect(customerList).toContain("التقييمات بحاجة إلى موافقة");
-    expect(customerList).toContain('id: "pending_reviews"');
-    // Counted server-side: a submission has no conversation to be counted in.
-    expect(customerList).toContain("pendingReviewCount");
-    expect(inboxView).toContain('activeFilter === "pending_reviews"');
-    expect(inboxView).toContain("ReviewApprovalPanel");
+  it("shows pending reviews inside the order chat without a separate tab", () => {
+    expect(customerList).not.toContain('id: "pending_reviews"');
+    expect(inboxView).not.toContain('activeFilter === "pending_reviews"');
+    expect(read("src/components/admin/inbox/ActiveConversation.tsx")).toContain(
+      "ReviewApprovalPanel",
+    );
+    expect(read("src/components/AdminDashboard.tsx")).not.toContain("ReviewsManager");
+    expect(panel).toContain("instagramUsername");
+    expect(sheet).toContain("instagramUsername");
   });
 
   it("the rejection reason reaches the customer", () => {

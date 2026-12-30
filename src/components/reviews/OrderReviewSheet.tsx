@@ -1,38 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, m } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import {
-  ArrowLeft,
-  Camera,
-  CheckCircle2,
-  ExternalLink,
-  Instagram,
-  Loader2,
-  Star,
-  X,
-} from "lucide-react";
+import { ArrowLeft, Camera, ExternalLink, Instagram, Loader2, Star, X } from "lucide-react";
 import { toast } from "sonner";
-import { tr } from "@/i18n";
+import { currentLang, tr } from "@/i18n";
+import { dirOf } from "@/lib/prefs";
 
 import { api, uploadFileWithProgress } from "@/lib/api";
 import { prepareServableImage } from "@/lib/imageForUpload";
 import { isVideoUrl } from "@/lib/uploads";
-import { isUnderMaintenance } from "@/lib/maintenance";
-
-/**
- * The review that earns the code, in the two steps the owner described.
- *
- * Step one is about the delivery: the products being reviewed, a comment, and
- * a photo or clip. Step two is the proof: open the shop's pinned Instagram
- * post, comment there, screenshot your own comment, attach it.
- *
- * One review covers every product in the order. That is why the products are
- * listed rather than picked — there is nothing to choose, and a picker would
- * be asking a question with one answer.
- *
- * Nothing here issues a code. Submitting says so plainly: the admin approves,
- * and then it arrives.
- */
+import { ReviewOutcome, ReviewTerms, type ReviewDecision } from "./ReviewOutcome";
 
 export interface OrderReviewSheetProps {
   orderId: string;
@@ -44,7 +22,15 @@ export interface OrderReviewSheetProps {
 interface SheetData {
   orderCode: string;
   products: { productId: string; title: string; imageUrl: string | null }[];
-  submission: { status: string; rejectionReason: string | null; createdAt: string | null } | null;
+  submission:
+    | (ReviewDecision & {
+        rating?: number;
+        comment?: string;
+        mediaUrl?: string;
+        instagramProofUrl?: string;
+        instagramUsername?: string;
+      })
+    | null;
   instagramPostUrl: string;
   stepOneNote: string;
   stepTwoNote: string;
@@ -65,7 +51,13 @@ const MB = 1024 * 1024;
 const SETTLE = { type: "spring", bounce: 0, visualDuration: 0.3 } as const;
 const ARRIVE = { type: "spring", bounce: 0.2, visualDuration: 0.4 } as const;
 
-export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: OrderReviewSheetProps) {
+export function OrderReviewSheet(props: OrderReviewSheetProps) {
+  if (!props.isOpen || !props.orderId || typeof document === "undefined") return null;
+  // Keep the dialog outside animated bubbles and discard drafts when switching orders.
+  return createPortal(<ReviewForm key={props.orderId} {...props} />, document.body);
+}
+
+function ReviewForm({ orderId, onClose, onSubmitted }: OrderReviewSheetProps) {
   const reduceMotion = useReducedMotion();
   const [data, setData] = useState<SheetData | null>(null);
   const [loadError, setLoadError] = useState("");
@@ -75,6 +67,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
   const [comment, setComment] = useState("");
   const [mediaUrl, setMediaUrl] = useState("");
   const [proofUrl, setProofUrl] = useState("");
+  const [username, setUsername] = useState("");
   const [busy, setBusy] = useState<"media" | "proof" | "submit" | null>(null);
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
@@ -83,15 +76,22 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
   const proofInput = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (!isOpen || !orderId) return;
     let cancelled = false;
-    setLoadError("");
     void (async () => {
       try {
         const result = await api.fetch<SheetData>(
           `/api/order-review?orderId=${encodeURIComponent(orderId)}`,
         );
-        if (!cancelled) setData(result);
+        if (cancelled) return;
+        const previous = result.submission;
+        if (previous?.status === "rejected") {
+          setRating(previous.rating ?? 5);
+          setComment(previous.comment ?? "");
+          setMediaUrl(previous.mediaUrl ?? "");
+          setProofUrl(previous.instagramProofUrl ?? "");
+          setUsername(previous.instagramUsername ?? "");
+        }
+        setData(result);
       } catch (error) {
         if (!cancelled) {
           setLoadError(error instanceof Error ? error.message : tr("تعذر فتح التقييم"));
@@ -101,30 +101,15 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
     return () => {
       cancelled = true;
     };
-  }, [isOpen, orderId]);
-
-  // A fresh sheet each time it opens: a half-written review for one order must
-  // never appear over another.
-  useEffect(() => {
-    if (isOpen) return;
-    setStep(1);
-    setDone(false);
-    setComment("");
-    setMediaUrl("");
-    setProofUrl("");
-    setRating(5);
-    setOpenedInstagram(false);
-    setProgress(0);
-  }, [isOpen]);
+  }, [orderId]);
 
   useEffect(() => {
-    if (!isOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !busy) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, busy, onClose]);
+  }, [busy, onClose]);
 
   const upload = useCallback(async (file: File, slot: "media" | "proof") => {
     /*
@@ -179,7 +164,9 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
   const commentMax = data?.limits.commentMax ?? 1200;
   const trimmed = comment.trim();
   const stepOneReady = trimmed.length >= commentMin && Boolean(mediaUrl) && rating >= 1;
-  const stepTwoReady = Boolean(proofUrl);
+  const instagramUsername = username.trim().replace(/^@/, "");
+  const usernameValid = /^[a-zA-Z0-9._]{1,30}$/.test(instagramUsername);
+  const stepTwoReady = Boolean(proofUrl) && usernameValid;
 
   const submit = async () => {
     if (!stepOneReady || !stepTwoReady) return;
@@ -193,6 +180,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
           comment: trimmed.slice(0, commentMax),
           mediaUrl,
           instagramProofUrl: proofUrl,
+          instagramUsername,
         }),
       });
       setDone(true);
@@ -204,17 +192,21 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
     }
   };
 
-  if (!isOpen) return null;
-
-  const alreadyIn = data?.submission?.status === "awaiting_admin";
-  const alreadyApproved = data?.submission?.status === "approved";
-  const wasRejected = data?.submission?.status === "rejected";
+  const decision: ReviewDecision | null = done
+    ? { status: "awaiting_admin" }
+    : (data?.submission ?? null);
+  const wasRejected = decision?.status === "rejected";
+  const showForm = Boolean(data && (!decision || wasRejected));
+  const direction = dirOf(currentLang());
 
   return (
     <AnimatePresence>
       <div
         className="fixed inset-0 z-[130] flex items-end justify-center sm:items-center sm:p-4"
-        dir="rtl"
+        dir={direction}
+        data-private
+        data-clarity-mask="true"
+        data-sentry-block="true"
         role="dialog"
         aria-modal="true"
         aria-label={tr("تقييم الطلب")}
@@ -243,13 +235,14 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.98 }}
           transition={reduceMotion ? { duration: 0.2 } : ARRIVE}
-          className="relative z-10 flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] border border-border/70 bg-card/95 shadow-2xl backdrop-blur-xl sm:max-h-[88vh] sm:rounded-[28px]"
+          className="relative z-10 flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] border border-border/70 bg-card/95 shadow-2xl backdrop-blur-xl sm:max-h-[88dvh] sm:rounded-[28px]"
         >
           <header className="flex shrink-0 items-start justify-between gap-3 border-b border-border/60 px-5 pb-3.5 pt-4">
             <div className="flex min-w-0 items-center gap-3">
-              {step === 2 && !done ? (
+              {showForm && step === 2 ? (
                 <button
                   type="button"
+                  disabled={Boolean(busy)}
                   onClick={() => setStep(1)}
                   className="-ms-1 rounded-full p-1.5 text-muted-foreground transition-transform active:scale-95 hover:bg-muted hover:text-foreground"
                   aria-label={tr("رجوع")}
@@ -259,12 +252,14 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
               ) : null}
               <div className="min-w-0">
                 <h2 className="text-[17px] font-black leading-tight tracking-[-0.02em] text-foreground">
-                  {done ? tr("وصل تقييمك") : tr("قيّم تسليم طلبك")}
+                  {showForm ? tr("قيّم تسليم طلبك") : tr("تقييم الطلب")}
                 </h2>
                 <p className="mt-0.5 truncate text-[11.5px] leading-relaxed text-muted-foreground">
-                  {done
-                    ? tr("بانتظار موافقة الإدارة")
-                    : `#${data?.orderCode || ""} — ${tr("خطوة")} ${step} ${tr("من")} 2`}
+                  {showForm
+                    ? `#${data?.orderCode || ""} — ${tr("خطوة")} ${step} ${tr("من")} 2`
+                    : data?.orderCode
+                      ? `#${data.orderCode}`
+                      : null}
                 </p>
               </div>
             </div>
@@ -279,7 +274,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
           </header>
 
           {/* Where they are, without a word. */}
-          {!done && (
+          {showForm && (
             <div className="flex shrink-0 gap-1.5 px-5 pt-3">
               {[1, 2].map((index) => (
                 <m.span
@@ -292,7 +287,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                     className="block h-full rounded-full bg-amber-500"
                     initial={false}
                     animate={{ scaleX: index <= step ? 1 : 0 }}
-                    style={{ transformOrigin: "right" }}
+                    style={{ transformOrigin: direction === "rtl" ? "right" : "left" }}
                     transition={reduceMotion ? { duration: 0.15 } : SETTLE}
                   />
                 </m.span>
@@ -300,7 +295,10 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
             </div>
           )}
 
-          <div className="flex-1 overflow-y-auto px-5 py-4">
+          <div
+            key={showForm ? step : "status"}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4"
+          >
             {loadError ? (
               <p className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-[12.5px] leading-relaxed text-red-700 dark:text-red-300">
                 {loadError}
@@ -309,8 +307,8 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
               <div className="flex min-h-40 items-center justify-center text-muted-foreground">
                 <Loader2 className="h-5 w-5 animate-spin" />
               </div>
-            ) : done || alreadyIn || alreadyApproved ? (
-              <SubmittedState approved={alreadyApproved && !done} />
+            ) : decision && !wasRejected ? (
+              <ReviewOutcome decision={decision} />
             ) : (
               <AnimatePresence mode="wait" initial={false}>
                 <m.div
@@ -323,10 +321,10 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                 >
                   {step === 1 ? (
                     <>
-                      {wasRejected && data.submission?.rejectionReason ? (
+                      {wasRejected ? (
                         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-[12px] leading-relaxed text-amber-900 dark:text-amber-200">
                           <span className="font-bold">{tr("لم تُقبل محاولتك السابقة:")}</span>{" "}
-                          {data.submission.rejectionReason}
+                          {decision?.rejectionReason || tr("عدّل تقييمك وأرسله مجدداً.")}
                         </p>
                       ) : null}
 
@@ -371,7 +369,8 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                             <button
                               key={star}
                               type="button"
-                              onPointerDown={() => setRating(star)}
+                              onClick={() => setRating(star)}
+                              aria-pressed={star === rating}
                               onPointerEnter={() => setHoverRating(star)}
                               onPointerLeave={() => setHoverRating(0)}
                               className="rounded-full p-0.5 transition-transform active:scale-90"
@@ -399,6 +398,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                           </span>
                           <textarea
                             value={comment}
+                            dir="auto"
                             onChange={(event) =>
                               setComment(event.target.value.slice(0, commentMax))
                             }
@@ -479,6 +479,36 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                         </m.p>
                       ) : null}
 
+                      <label className="block space-y-2">
+                        <span className="text-[12.5px] font-bold text-foreground">
+                          {tr("اسم المستخدم على إنستغرام")}
+                        </span>
+                        <input
+                          type="text"
+                          name="instagramUsername"
+                          value={username}
+                          onChange={(event) => setUsername(event.currentTarget.value)}
+                          dir="ltr"
+                          placeholder="@username"
+                          autoCapitalize="none"
+                          autoComplete="off"
+                          spellCheck={false}
+                          required
+                          aria-invalid={Boolean(username) && !usernameValid}
+                          className="block w-full rounded-xl border border-border bg-background px-3.5 py-3 text-base outline-none focus:border-amber-500"
+                        />
+                        {username && !usernameValid ? (
+                          <span
+                            role="alert"
+                            className="block text-xs text-red-600 dark:text-red-300"
+                          >
+                            {tr(
+                              "استخدم من ١ إلى ٣٠ حرفاً إنجليزياً أو رقماً أو نقطة أو شرطة سفلية.",
+                            )}
+                          </span>
+                        ) : null}
+                      </label>
+
                       <Attachment
                         label={tr("أرفق صورة تعليقك على المنشور")}
                         url={proofUrl}
@@ -499,11 +529,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                         }}
                       />
 
-                      <p className="text-[11.5px] leading-relaxed text-muted-foreground">
-                        {isUnderMaintenance("reviewReward")
-                          ? tr("كود خصم التقييم متوقف مؤقتاً للصيانة. يُنشر تقييمك بعد موافقة الإدارة.")
-                          : tr("بعد موافقة الإدارة يصلك كود خصم ١٠٠٠ دينار صالح ٧ أيام. الكود مرة واحدة كل أسبوع لكل عميل.")}
-                      </p>
+                      <ReviewTerms />
                     </>
                   )}
                 </m.div>
@@ -511,8 +537,8 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
             )}
           </div>
 
-          {data && !done && !alreadyIn && !alreadyApproved ? (
-            <footer className="shrink-0 border-t border-border/60 bg-muted/20 px-5 py-3.5">
+          {showForm ? (
+            <footer className="shrink-0 border-t border-border/60 bg-muted/20 px-5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
               {step === 1 ? (
                 <button
                   type="button"
@@ -530,7 +556,7 @@ export function OrderReviewSheet({ orderId, isOpen, onClose, onSubmitted }: Orde
                   className="flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 px-5 py-3.5 text-[13px] font-bold text-amber-950 transition-transform active:scale-[0.98] disabled:opacity-40"
                 >
                   {busy === "submit" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                  {tr("إرسال للموافقة")}
+                  {wasRejected ? tr("إعادة إرسال التقييم") : tr("إرسال للموافقة")}
                 </button>
               )}
             </footer>
@@ -605,33 +631,6 @@ function Attachment({
         </>
       )}
     </button>
-  );
-}
-
-function SubmittedState({ approved }: { approved: boolean }) {
-  return (
-    <div className="space-y-3 py-6 text-center">
-      <m.div
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={ARRIVE}
-        className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-      >
-        <CheckCircle2 className="h-9 w-9" />
-      </m.div>
-      <h3 className="text-[15px] font-black tracking-[-0.01em] text-foreground">
-        {approved ? tr("تمت الموافقة على تقييمك") : tr("وصل تقييمك")}
-      </h3>
-      <p className="mx-auto max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
-        {isUnderMaintenance("reviewReward")
-          ? approved
-            ? tr("شكراً لك على تقييمك.")
-            : tr("بانتظار موافقة الإدارة لنشر تقييمك. كود خصم التقييم متوقف مؤقتاً للصيانة.")
-          : approved
-            ? tr("شكراً لك. إن كنت مؤهلاً هذا الأسبوع فقد وصلك كود الخصم في محادثتك.")
-            : tr("بانتظار موافقة الإدارة. بعدها يصلك كود خصم ١٠٠٠ دينار صالح ٧ أيام — مرة واحدة كل أسبوع لكل عميل.")}
-      </p>
-    </div>
   );
 }
 

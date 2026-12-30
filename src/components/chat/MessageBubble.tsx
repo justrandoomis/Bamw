@@ -98,6 +98,7 @@ export interface MessageBubbleProps {
   card?: BubbleCardContext;
   /** For a credentials card: the sign-in proof for its account is already in. */
   proofSent?: boolean;
+  previousReview?: boolean;
   actions: BubbleActions;
 }
 
@@ -175,6 +176,7 @@ export const MessageBubble = memo(function MessageBubble({
   currencySymbol,
   card,
   proofSent,
+  previousReview,
   actions,
 }: MessageBubbleProps) {
   const isMine = msg.sender === "user";
@@ -291,7 +293,7 @@ export const MessageBubble = memo(function MessageBubble({
               />
             </Drawn>
           </Suspense>
-        ) : msg.type === "review_request" && msg.payload ? (
+        ) : (msg.type === "review_request" || msg.type === "review_submitted") && msg.payload ? (
           <Suspense fallback={<CardPlaceholder />}>
             <Drawn onDrawn={actions.contentGrew}>
               <LazyRatingCard
@@ -307,8 +309,8 @@ export const MessageBubble = memo(function MessageBubble({
                   })) ??
                   []
                 }
-                text={typeof msg.payload["text"] === "string" ? msg.payload["text"] : undefined}
-                locale={cardLocale}
+                event={msg.type === "review_submitted" ? msg.payload : undefined}
+                previousReview={previousReview}
               />
             </Drawn>
           </Suspense>

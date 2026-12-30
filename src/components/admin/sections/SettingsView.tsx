@@ -25,6 +25,7 @@ import {
   TextInput,
 } from "../kit";
 import { GuaranteeSettings } from "../orders/GuaranteeSettings";
+import ReviewPromptSettings from "../ReviewPromptSettings";
 
 interface SettingsForm {
   aiKey: string;
@@ -251,6 +252,7 @@ export function SettingsView() {
       )}
 
       <GuaranteeSettings />
+      <ReviewPromptSettings />
 
       <SaveBar
         dirty={dirty}

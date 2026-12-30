@@ -1,32 +1,12 @@
-/**
- * "الطلب المكتمل لا يرسل زر للتقييم مع خطوات التقييم وكود الخصم الصالح ل٧ ايام
- * بقيمه الف دينار."
- *
- * Of the four things asked for, one existed: a rating card posted into the
- * website conversation. The Telegram message did not exist — the digital
- * delivery path, which is the shop's main product, contained no notification
- * call at all, so a customer who closed the app was never told the order had
- * finished. The steps did not exist. And the reward did not exist: the one
- * function in the repository that minted a coupon had no callers, was keyed to
- * an admin approving a review rather than to an order finishing, and read
- * `review.userId` off a raw snake_case D1 row — so the code it would have
- * written was usable by anyone who learned it.
- *
- * What is asserted here is the part that must not drift: the code is worth
- * 1000 IQD, lasts 7 days, belongs to one customer, and is minted once per
- * order however many paths complete it.
- */
+/** Invitations are independent from issuance, which is exercised against SQLite in review-weekly-gate.test.ts. */
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
 const statements: { sql: string; args: unknown[] }[] = [];
 let ledger: Record<string, any> | null = null;
 let notification: Record<string, any> | null = null;
-let insertFails: ((sql: string) => string | null) | null = null;
 
 vi.mock("./d1.server", () => ({
   d1Run: async (sql: string, ...args: unknown[]) => {
-    const failure = insertFails?.(sql);
-    if (failure) throw new Error(failure);
     statements.push({ sql, args });
     if (/UPDATE review_reward_notifications/.test(sql) && notification) {
       notification = { ...notification, status: "sent", sent_at: args[0] };
@@ -36,8 +16,6 @@ vi.mock("./d1.server", () => ({
     return {};
   },
   d1RunChanges: async (sql: string, ...args: unknown[]) => {
-    const failure = insertFails?.(sql);
-    if (failure) throw new Error(failure);
     statements.push({ sql, args });
     if (/INSERT OR IGNORE INTO review_rewards/.test(sql)) {
       if (ledger) return 0;
@@ -76,8 +54,10 @@ vi.mock("./maintenance", async (importOriginal) => ({
   isUnderMaintenance: () => false,
 }));
 
-vi.mock("./push-subscriptions.server",()=>({memberHasPush:async()=>false}));
-vi.mock("./member-reach.server",()=>({memberTelegram:async()=>({chatId:telegramChatId,state:telegramChatId?"on":"off"})}));
+vi.mock("./push-subscriptions.server", () => ({ memberHasPush: async () => false }));
+vi.mock("./member-reach.server", () => ({
+  memberTelegram: async () => ({ chatId: telegramChatId, state: telegramChatId ? "on" : "off" }),
+}));
 let telegramChatId: string | null = "555000111";
 vi.mock("./telegram-notifications.server", () => ({
   getUserTelegramChatId: async () => telegramChatId,
@@ -111,88 +91,10 @@ beforeEach(() => {
   ledger = null;
   notification = null;
   telegramChatId = "555000111";
-  insertFails = null;
   vi.resetModules();
 });
 
 const couponInsert = () => statements.find((s) => s.sql.includes("INSERT INTO coupons"));
-
-describe("the reward code", () => {
-  it("is worth 1000 dinars, as a fixed amount rather than a percentage", async () => {
-    const { issueReviewReward } = await import("./review-reward.server");
-    await issueReviewReward(ORDER, { now: "2026-09-04T00:00:00.000Z" });
-
-    const insert = couponInsert();
-    expect(insert).toBeDefined();
-    expect(insert!.args).toContain("fixed");
-    expect(insert!.args).toContain(1000);
-  });
-
-  it("expires seven days after it is issued", async () => {
-    const { issueReviewReward } = await import("./review-reward.server");
-    const reward = await issueReviewReward(ORDER, { now: "2026-09-04T00:00:00.000Z" });
-
-    expect(reward?.expiresAt).toBe("2026-09-11T00:00:00.000Z");
-    expect(couponInsert()!.args).toContain("2026-09-11T00:00:00.000Z");
-  });
-
-  it("belongs to the customer who earned it, and to nobody else", async () => {
-    /*
-      `eligible_users` is what `checkCoupon` refuses everyone else by. Without
-      it the code works for whoever is shown it in a screenshot.
-    */
-    const { issueReviewReward } = await import("./review-reward.server");
-    await issueReviewReward(ORDER);
-
-    expect(couponInsert()!.args).toContain(JSON.stringify(["usr_9"]));
-  });
-
-  it("can be spent once, by one member", async () => {
-    const { issueReviewReward } = await import("./review-reward.server");
-    await issueReviewReward(ORDER);
-
-    const insert = couponInsert()!;
-    const usageLimit = insert.args[6];
-    const perUserLimit = insert.args[7];
-    expect(usageLimit).toBe(1);
-    expect(perUserLimit).toBe(1);
-  });
-
-  it("is drawn from an alphabet with no characters that read alike", async () => {
-    const { issueReviewReward } = await import("./review-reward.server");
-    const reward = await issueReviewReward(ORDER);
-
-    expect(reward?.code).toMatch(/^REV-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/);
-    // No O/0 or I/1 to mistype off a screenshot.
-    expect(reward!.code.slice(4)).not.toMatch(/[O0I1]/);
-  });
-});
-
-describe("minting is once per order", () => {
-  it("returns the existing code rather than a second one", async () => {
-    ledger = {
-      user_id: "usr_9",
-      coupon_code: "REV-ABCDEFGH",
-      amount_iqd: 1000,
-      expires_at: "2026-09-11T00:00:00.000Z",
-      issued_at: "2026-09-04T00:00:00.000Z",
-    };
-    const { issueReviewReward } = await import("./review-reward.server");
-    const reward = await issueReviewReward(ORDER);
-
-    expect(reward?.code).toBe("REV-ABCDEFGH");
-    // The durable entitlement is authoritative. Re-ensuring its coupon repairs
-    // a coupon row that may have been lost without ever minting a second code.
-    expect(couponInsert()!.args[1]).toBe("REV-ABCDEFGH");
-  });
-
-  it("never lets a failure become the order's problem", async () => {
-    insertFails = () => "D1 is down";
-    const { issueReviewReward } = await import("./review-reward.server");
-
-    await expect(issueReviewReward(ORDER)).resolves.toBeNull();
-  });
-});
 
 describe("the invitation", () => {
   it("carries numbered steps, because the card is somewhere they have to go", async () => {
@@ -234,6 +136,8 @@ describe("the invitation", () => {
     expect(text).toContain("1,000");
     expect(text).toContain("منشور الإنستغرام");
     expect(text).toContain("بعد موافقة الإدارة");
+    expect(text).toContain("اسم حسابك");
+    expect(text).toContain("مرة كل ٧ أيام");
     // No code, and none of the phrasing that used to accompany one.
     expect(text).not.toMatch(/REV-/);
     expect(text).not.toContain("مخصص لحسابك");

@@ -97,6 +97,7 @@ export default function AdminHome({
 
   const ordersWaiting = orders.filter(orderNeedsAction).length;
   const chatsWaiting = threads.filter(threadWaitsForAdmin).length;
+  const reviewsWaiting = threads.filter((thread) => thread.hasPendingReview).length;
   const waitingTotal = ordersWaiting + chatsWaiting + requestsWaiting;
 
   const days = PERIODS.find((p) => p.id === period)!.days;
@@ -120,20 +121,6 @@ export default function AdminHome({
         .slice(0, 6),
     [orders],
   );
-
-  const { data: reviews } = useQuery({
-    queryKey: ["admin_community_reviews"],
-    queryFn: async () => {
-      const res = await fetch("/api/reviews?scope=all", { credentials: "include" });
-      if (!res.ok) return { reviews: [] as Row[] };
-      return (await res.json()) as { reviews?: Row[] };
-    },
-    staleTime: 30_000,
-  });
-  const reviewList = reviews?.reviews ?? [];
-  const rating = reviewList.length
-    ? reviewList.reduce((sum, r) => sum + (Number(r?.rating) || 5), 0) / reviewList.length
-    : null;
 
   const { data: promotions } = useQuery({
     queryKey: ["admin", "promotions"],
@@ -165,7 +152,6 @@ export default function AdminHome({
       }
       secondaryActions={[
         { label: "تعديل اسم المتجر", icon: Pencil, onSelect: () => setRenaming(true) },
-        { label: "التقييمات", icon: Star, onSelect: () => changeTab("reviews") },
       ]}
     >
       <div className="space-y-8">
@@ -384,13 +370,10 @@ export default function AdminHome({
                     },
                     {
                       icon: Star,
-                      label: "التقييمات",
-                      hint:
-                        rating !== null
-                          ? `من ${formatCount(reviewList.length)} تقييم`
-                          : "لا تقييمات بعد",
-                      value: rating !== null ? rating.toFixed(1) : undefined,
-                      onClick: () => changeTab("reviews"),
+                      label: "تقييمات الطلبات في المحادثات",
+                      hint: "بانتظار الموافقة",
+                      value: formatCount(reviewsWaiting),
+                      onClick: () => changeTab("messages"),
                     },
                   ]}
                 />

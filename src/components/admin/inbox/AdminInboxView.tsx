@@ -31,7 +31,6 @@ import {
 import { CustomerList } from "./CustomerList";
 import { ActiveConversation, ConversationErrorBoundary } from "./ActiveConversation";
 import { ManualCompletionDialog } from "./ManualCompletionDialog";
-import { ReviewApprovalPanel } from "./ReviewApprovalPanel";
 import { AdminAvailabilityBar } from "./AdminAvailabilityBar";
 import { InboxFilter } from "./types";
 import {
@@ -833,17 +832,6 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     },
   });
 
-  /*
-    Only the count, so the pill has a number before the panel is ever opened.
-    It shares its cache key with the panel, so approving a card updates both.
-  */
-  const { data: reviewSubmissions } = useQuery({
-    queryKey: ["admin-review-submissions"],
-    queryFn: () => api.fetch<{ groups: unknown[]; count: number }>("/api/admin/review-submissions"),
-    refetchInterval: 120_000,
-    staleTime: 60_000,
-  });
-
   const handleCompletionError = (error: unknown) => {
     // A customer can report a problem while the manual dialog is already open.
     if (error instanceof Error && "code" in error && error.code === "ORDER_HAS_OPEN_DELIVERY_ISSUE") {
@@ -1055,8 +1043,7 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
     On a phone an open conversation is the whole screen. The attribute lets
     the admin shell hide its own bars while it is.
   */
-  const conversationOnPhone =
-    isPhone && Boolean(selectedThreadId) && activeFilter !== "pending_reviews";
+  const conversationOnPhone = isPhone && Boolean(selectedThreadId);
   const phoneFrame = usePhoneFrame(conversationOnPhone);
   /* The phone's back gesture returns to the list instead of leaving the admin. */
   useBackToClose(conversationOnPhone, () => setSelectedThreadId(null));
@@ -1112,7 +1099,6 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
               searchTerm={searchTerm}
               onChangeSearchTerm={setSearchTerm}
               isLoading={isThreadsLoading}
-              pendingReviewCount={reviewSubmissions?.count ?? 0}
               fresh={fresh}
               soundOn={soundOn}
               onToggleSound={() => setSoundOn(!soundOn)}
@@ -1129,115 +1115,103 @@ export function AdminInboxView({ initialThreadId = null, onNavigateToOrder }: Ad
             className={`min-w-0 flex-col bg-card ${
               conversationOnPhone
                 ? "fixed inset-x-0 top-0 z-40 flex"
-                : `h-full flex-1 ${
-                    !selectedThreadId && activeFilter !== "pending_reviews"
-                      ? "hidden md:flex"
-                      : "flex"
-                  }`
+                : `h-full flex-1 ${!selectedThreadId ? "hidden md:flex" : "flex"}`
             }`}
             style={{ direction: "rtl", ...phoneFrame }}
           >
-            {activeFilter === "pending_reviews" ? (
-              /*
-                A submission is not a conversation, so it gets the panel rather
-                than a thread that does not exist.
-              */
-              <ReviewApprovalPanel />
-            ) : (
-              <ActiveConversation
-                thread={selectedThread}
-                messages={liveMessages}
-                orders={orders}
-                isLoadingMessages={isMessagesLoading && liveMessages.length === 0}
-                isCustomerOnline={isCustomerOnline}
-                isCustomerTyping={isCustomerTyping}
-                customerLastReadAt={customerLastReadAt}
-                hasMore={hasMore}
-                isLoadingOlder={isLoadingOlder}
-                onLoadOlder={handleLoadOlder}
-                onBackToList={() => setSelectedThreadId(null)}
-                focusMessageId={focusHere?.messageId ?? null}
-                focusNonce={focusHere?.nonce ?? 0}
-                hasNewer={Boolean(focusHere) && hasNewer}
-                onJumpToLatest={jumpToLatest}
-                onNavigateToOrder={onNavigateToOrder}
-                onRetryMessage={handleRetryMessage}
-                onSendMessage={(payload) => {
-                  if (selectedThreadId) {
-                    sendMutation.mutate({
-                      threadId: selectedThreadId,
-                      clientMessageId:
-                        (payload as any).clientMessageId ||
-                        `admin-msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                      ...payload,
-                    });
-                  }
-                }}
-                onSetThreadMode={(mode) => {
-                  if (selectedThreadId) {
-                    modeMutation.mutate({ threadId: selectedThreadId, mode });
-                  }
-                }}
-                onSetThreadStatus={(status) => {
-                  if (selectedThreadId) {
-                    statusMutation.mutate({ threadId: selectedThreadId, status });
-                  }
-                }}
-                onSkipQueue={() => {
-                  if (selectedThreadId) {
-                    skipQueueMutation.mutate(selectedThreadId);
-                  }
-                }}
-                onResumeQueue={() => {
-                  if (selectedThreadId) {
-                    resumeQueueMutation.mutate(selectedThreadId);
-                  }
-                }}
-                onSendQueueReminder={(text) => {
-                  if (selectedThreadId) {
-                    reminderMutation.mutate({ threadId: selectedThreadId, text });
-                  }
-                }}
-                onCompleteOrder={(orderId) =>
-                  completeDigitalMutation.mutate({
-                    orderId,
-                    threadId: selectedThreadId || undefined,
-                  })
+            <ActiveConversation
+              thread={selectedThread}
+              messages={liveMessages}
+              orders={orders}
+              isLoadingMessages={isMessagesLoading && liveMessages.length === 0}
+              isCustomerOnline={isCustomerOnline}
+              isCustomerTyping={isCustomerTyping}
+              customerLastReadAt={customerLastReadAt}
+              hasMore={hasMore}
+              isLoadingOlder={isLoadingOlder}
+              onLoadOlder={handleLoadOlder}
+              onBackToList={() => setSelectedThreadId(null)}
+              focusMessageId={focusHere?.messageId ?? null}
+              focusNonce={focusHere?.nonce ?? 0}
+              hasNewer={Boolean(focusHere) && hasNewer}
+              onJumpToLatest={jumpToLatest}
+              onNavigateToOrder={onNavigateToOrder}
+              onRetryMessage={handleRetryMessage}
+              onSendMessage={(payload) => {
+                if (selectedThreadId) {
+                  sendMutation.mutate({
+                    threadId: selectedThreadId,
+                    clientMessageId:
+                      (payload as any).clientMessageId ||
+                      `admin-msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    ...payload,
+                  });
                 }
-                isCompletingOrder={completeDigitalMutation.isPending}
-                onCompleteOrderManually={(order) =>
-                  setManualCompletion({
-                    orderId: order.orderId,
-                    code: order.code,
-                    ...(typeof order.pendingCount === "number"
-                      ? { pendingCount: order.pendingCount }
-                      : {}),
-                    ...(typeof order.unmappedCount === "number"
-                      ? { unmappedCount: order.unmappedCount }
-                      : {}),
-                  })
+              }}
+              onSetThreadMode={(mode) => {
+                if (selectedThreadId) {
+                  modeMutation.mutate({ threadId: selectedThreadId, mode });
                 }
-                onDeliveryFinished={({ nextOrder }) => {
-                  void queryClient.invalidateQueries({ queryKey: ["admin-orders"] });
-                  void queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
-                  void queryClient.invalidateQueries({ queryKey: ["orders"] });
-                  if (nextOrder?.threadId) {
-                    setSelectedThreadId(nextOrder.threadId);
-                    toast.success(
-                      `تم الانتقال إلى الطلب التالي ${nextOrder.code ? `#${nextOrder.code}` : ""} ⏭️`,
-                    );
-                  } else {
-                    setSelectedThreadId(null);
-                    toast.success("لا توجد طلبات أخرى تحتاج تجهيزًا الآن 🎉");
-                  }
-                }}
-                isSending={sendMutation.isPending}
-                nextWaitingCount={nextWaitingCount}
-                onNextWaiting={() => {
-                  if (nextWaitingId) openThread(nextWaitingId);
-                }}
-              />
-            )}
+              }}
+              onSetThreadStatus={(status) => {
+                if (selectedThreadId) {
+                  statusMutation.mutate({ threadId: selectedThreadId, status });
+                }
+              }}
+              onSkipQueue={() => {
+                if (selectedThreadId) {
+                  skipQueueMutation.mutate(selectedThreadId);
+                }
+              }}
+              onResumeQueue={() => {
+                if (selectedThreadId) {
+                  resumeQueueMutation.mutate(selectedThreadId);
+                }
+              }}
+              onSendQueueReminder={(text) => {
+                if (selectedThreadId) {
+                  reminderMutation.mutate({ threadId: selectedThreadId, text });
+                }
+              }}
+              onCompleteOrder={(orderId) =>
+                completeDigitalMutation.mutate({
+                  orderId,
+                  threadId: selectedThreadId || undefined,
+                })
+              }
+              isCompletingOrder={completeDigitalMutation.isPending}
+              onCompleteOrderManually={(order) =>
+                setManualCompletion({
+                  orderId: order.orderId,
+                  code: order.code,
+                  ...(typeof order.pendingCount === "number"
+                    ? { pendingCount: order.pendingCount }
+                    : {}),
+                  ...(typeof order.unmappedCount === "number"
+                    ? { unmappedCount: order.unmappedCount }
+                    : {}),
+                })
+              }
+              onDeliveryFinished={({ nextOrder }) => {
+                void queryClient.invalidateQueries({ queryKey: ["admin-orders"] });
+                void queryClient.invalidateQueries({ queryKey: ["admin-threads"] });
+                void queryClient.invalidateQueries({ queryKey: ["orders"] });
+                if (nextOrder?.threadId) {
+                  setSelectedThreadId(nextOrder.threadId);
+                  toast.success(
+                    `تم الانتقال إلى الطلب التالي ${nextOrder.code ? `#${nextOrder.code}` : ""} ⏭️`,
+                  );
+                } else {
+                  setSelectedThreadId(null);
+                  toast.success("لا توجد طلبات أخرى تحتاج تجهيزًا الآن 🎉");
+                }
+              }}
+              isSending={sendMutation.isPending}
+              nextWaitingCount={nextWaitingCount}
+              onNextWaiting={() => {
+                if (nextWaitingId) openThread(nextWaitingId);
+              }}
+            />
           </div>
         </div>
       </div>

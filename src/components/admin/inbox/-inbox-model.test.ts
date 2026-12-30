@@ -71,6 +71,22 @@ describe("«بانتظاري» is the shell's waiting rule, longest wait first",
     expect(filterThreads(threads, lookup, "waiting_me").map((t) => t.id)).toEqual(["b", "e", "a"]);
   });
 
+  it("surfaces a review in the usual inbox without returning the order to delivery", () => {
+    const completed = order({ id: "ord-1", status: "completed" });
+    const closed = thread({
+      id: "chat-1",
+      orderId: completed.id,
+      chatType: "ORDER_SUPPORT",
+      status: "closed",
+      mode: "RESOLVED",
+      hasPendingReview: true,
+    });
+    const orders = buildOrderLookup([completed]);
+    expect(filterThreads([closed], orders, "waiting_me", "تقييم")).toEqual([closed]);
+    expect(countFilters([closed], orders)).toMatchObject({ waiting_me: 1, order_queue: 0 });
+    expect(threadWaitsForAdmin({ ...closed, hasPendingReview: false })).toBe(false);
+  });
+
   it("counts from the request for a person, not the customer's latest line", () => {
     // Asked 12 minutes ago, wrote again 2 minutes ago: waiting 12 minutes.
     const e = threads.find((t) => t.id === "e")!;

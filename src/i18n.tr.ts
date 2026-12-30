@@ -1250,6 +1250,17 @@ export const LEGACY_TR: Record<string, string> = {
   "تقييم وكود الخصم": "Değerlendir ve indirim kodu al",
 
   // Order review sheet (src/components/reviews/OrderReviewSheet.tsx).
+  "بعد الموافقة، نهديك كود خصم ١٬٠٠٠ د.ع صالحاً لمرة واحدة لمدة ٧ أيام. هدية واحدة لكل حساب كل ٧ أيام.": "Onaydan sonra 7 gün geçerli, tek kullanımlık 1.000 IQD indirim kodu kazanabilirsin. Her hesaba 7 günde bir hediye verilir.",
+  "تقييمك يحتاج إلى تعديل": "Değerlendirmenizi düzenlemeniz gerekiyor",
+  "شكراً لتقييمك! استلمت كود الخصم هذا الأسبوع. ارجع الأسبوع القادم لهدية جديدة مع تقييم طلب آخر.": "Değerlendirmeniz için teşekkürler! Bu haftaki indirim kodunuzu zaten aldınız. Yeni bir hediye için gelecek hafta başka bir siparişi değerlendirin.",
+  "عدّل تقييمك وأرسله مجدداً.": "Değerlendirmenizi düzenleyip tekrar gönderin.",
+  "وصل تقييمك لكل منتجات الطلب. سنرسل لك النتيجة هنا في المحادثة.": "Siparişteki tüm ürünler için değerlendirmenizi aldık. Sonucu bu sohbette paylaşacağız.",
+  "اسم المستخدم على إنستغرام": "Instagram kullanıcı adı",
+  "استخدم من ١ إلى ٣٠ حرفاً إنجليزياً أو رقماً أو نقطة أو شرطة سفلية.": "1–30 İngilizce harf, rakam, nokta veya alt çizgi kullanın.",
+  "إعادة إرسال التقييم": "Değerlendirmeyi yeniden gönder",
+  "تقييم واحد لكل المنتجات. أرفق صورة أو مقطعاً للتسليم، ثم اكتب اسمك على إنستغرام وأرفق لقطة لتعليقك على منشورنا.": "Tüm ürünler için tek değerlendirme yeterli. Teslimatın fotoğrafını veya videosunu, Instagram kullanıcı adınızı ve gönderimize yazdığınız yorumun ekran görüntüsünü ekleyin.",
+  "متابعة التقييم": "Değerlendirme durumunu gör",
+  "شكراً لتقييمك! هذه هديتنا لك.": "Değerlendirmeniz için teşekkürler! İşte hediyeniz.",
   "سيء": "Kötü",
   "مقبول": "İdare eder",
   "جيد": "İyi",

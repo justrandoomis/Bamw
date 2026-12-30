@@ -1,43 +1,5 @@
-/**
- * The thank-you a finished order sends: rate the order, keep the code.
- *
- * ## What was here before
- *
- * A `review_request` card in the website chat, and nothing else. No Telegram
- * message went out when an order finished — the digital-delivery path, which
- * is the shop's main product, contains no notification call at all — so a
- * customer who never reopened the site never learned the order was done, let
- * alone that they were being asked to rate it.
- *
- * The reward did not exist. One function in the repository minted a coupon,
- * `approveReview`, and nothing imported it; it was keyed to an admin approving
- * a review rather than to an order finishing, and it read `review.userId` off
- * a raw snake_case D1 row, so the coupon it would have written was bound to
- * `undefined` — usable by anyone who learned the code.
- *
- * ## What this does
- *
- * On completion it sends an invitation and nothing else — no code exists yet.
- * The code is earned: the customer writes about the delivery, comments on the
- * shop's pinned Instagram post, sends a screenshot of their own comment as
- * proof, and an admin approves it. {@link issueApprovedReviewReward} is what
- * that approval calls.
- *
- * Then, and only then, a code worth {@link REWARD_AMOUNT_IQD} that only this
- * customer can use, expiring {@link REWARD_VALID_DAYS} days later, spendable
- * once — and at most one per customer per {@link REWARD_COOLDOWN_DAYS} days,
- * which is the owner's rule: the limit is the customer's week, not the order.
- *
- * The coupon engine already supported every part of that — `discount_type`
- * `fixed`, `eligible_users`, `expiration_at`, `usage_limit` — and
- * `checkCoupon` refuses a member who is not in `eligible_users`. Nothing had
- * ever written such a row automatically.
- *
- * Never throws. A reward is a thank-you for an order that is already finished;
- * it must not be able to fail the completion that earned it.
- */
-
-import { d1First, d1Run, d1RunChanges, ensureCouponsSchema } from "./d1.server";
+/** Order completion invites a review. Only an admin decision awards a gift. */
+import { d1BatchRun, d1First, d1Run, d1RunChanges, ensureCouponsSchema } from "./d1.server";
 import { notificationCopy } from "./notification-copy";
 import { escapeHtml } from "./telegram.server";
 import type { Order } from "./types";
@@ -111,24 +73,7 @@ export async function ensureReviewRewardSchema(): Promise<void> {
       sent_at TEXT
     )
   `);
-  /*
-    The weekly gate.
-
-    One row per customer, not one per reward: the rule is about the customer's
-    week, and a table that grows with every code issued would have to be
-    aggregated to answer the only question anyone asks of it.
-
-    `prev_issued_at` is what makes a failed mint recoverable. The claim is
-    taken before the coupon is written, so if the coupon write then fails the
-    customer would be locked out for a week having received nothing; the
-    rollback restores the previous timestamp rather than deleting the row, and
-    is guarded on the code so a concurrent winner is never rolled back.
-
-    Mirrored here as well as in the migration for the reason this file already
-    documents: a database that never received the migration must self-heal.
-    Deliberately without bumping any schema version — that is what wedged
-    production once.
-  */
+  // Keep the existing per-member cooldown and legacy claims across upgrades.
   await d1Run(`
     CREATE TABLE IF NOT EXISTS review_reward_cooldowns (
       user_id          TEXT PRIMARY KEY,
@@ -164,96 +109,19 @@ export interface ReviewReward {
   expiresAt: string;
 }
 
-interface RewardRow {
-  user_id: string;
-  coupon_code: string;
-  amount_iqd: number;
-  expires_at: string;
-  issued_at?: string;
-}
-
-const couponIdForOrder = (orderId: string) => `cpn_review_${orderId}`;
-
-async function ensureRewardCoupon(
+/** The customer may recover a gift on reload, but a read never issues one. */
+export async function readReviewReward(
   orderId: string,
   userId: string,
-  reward: ReviewReward,
-  issuedAt: string,
-): Promise<void> {
-  /*
-    The ledger is the durable entitlement; the coupon is its redeemable view.
-    If a Worker died between the two writes, any later read/submission repairs
-    the coupon with exactly the same code instead of minting a second reward.
-  */
-  const couponId = couponIdForOrder(orderId);
-  const repairedLegacyCoupon = await d1RunChanges(
-    `UPDATE coupons SET
-       discount_type = 'fixed', discount_value = ?, start_at = ?, expiration_at = ?,
-       usage_limit = 1, per_user_limit = 1, eligible_products = '[]',
-       eligible_categories = '[]', eligible_users = ?, min_order_amount = 0,
-       max_discount_amount = NULL, only_digital_products = 0, is_stackable = 0,
-       once_per_user_lifetime = 0
-     WHERE code = ? AND id IN (?, ?)`,
-    reward.amountIqd,
-    issuedAt,
-    reward.expiresAt,
-    JSON.stringify([userId]),
-    reward.code,
-    couponId,
-    `cpn_${reward.code}`,
-  );
-  if (repairedLegacyCoupon === 1) return;
-
-  await d1Run(
-    `INSERT INTO coupons (
-       id, code, discount_type, discount_value, start_at, expiration_at,
-       usage_limit, per_user_limit, eligible_products, eligible_categories,
-       eligible_users, min_order_amount, max_discount_amount, is_active,
-       only_digital_products, is_stackable, once_per_user_lifetime, created_at
-     ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-     ON CONFLICT(id) DO UPDATE SET
-       code = excluded.code,
-       discount_type = 'fixed',
-       discount_value = excluded.discount_value,
-       start_at = excluded.start_at,
-       expiration_at = excluded.expiration_at,
-       usage_limit = 1,
-       per_user_limit = 1,
-       eligible_products = '[]',
-       eligible_categories = '[]',
-       eligible_users = excluded.eligible_users,
-       min_order_amount = 0,
-       max_discount_amount = NULL,
-       only_digital_products = 0,
-       is_stackable = 0,
-       once_per_user_lifetime = 0`,
-    couponId,
-    reward.code,
-    "fixed",
-    reward.amountIqd,
-    issuedAt,
-    reward.expiresAt,
-    1,
-    1,
-    "[]",
-    "[]",
-    JSON.stringify([userId]),
-    0,
-    null,
-    1,
-    0,
-    0,
-    0,
-    issuedAt,
-  );
-}
-
-async function readReward(orderId: string): Promise<RewardRow | undefined> {
-  return d1First<RewardRow>(
-    `SELECT user_id, coupon_code, amount_iqd, expires_at, issued_at
-     FROM review_rewards WHERE order_id = ?`,
+): Promise<ReviewReward | null> {
+  await ensureReviewRewardSchema();
+  const row = await d1First<ReviewReward>(
+    `SELECT coupon_code AS code, amount_iqd AS amountIqd, expires_at AS expiresAt
+     FROM review_rewards WHERE order_id = ? AND user_id = ?`,
     orderId,
+    userId,
   );
+  return row?.code ? row : null;
 }
 
 async function claimInvitation(
@@ -298,152 +166,7 @@ async function releaseInvitationClaim(orderId: string, attemptedAt: string): Pro
   );
 }
 
-/**
- * The reward for this order, minting it if this is the first time.
- *
- * Returns the existing one on a repeat call, so a customer who somehow
- * completes twice is told about the same code rather than given a second.
- */
-export async function issueReviewReward(
-  order: Order,
-  options: { now?: string } = {},
-): Promise<ReviewReward | null> {
-  const userId = String(order.userId ?? "");
-  const orderId = String(order.id ?? "");
-  /*
-    `awaiting_customer_confirmation` counts as delivered here.
-
-    The reward is issued when an admin approves a review, and a review can be
-    submitted from the thirty-minute prompt — before the sixty-minute timer has
-    completed the order. Refusing on status alone would mean an approved review
-    silently minted nothing, with the admin told it had worked.
-  */
-  const delivered =
-    order.status === "completed" || order.status === "awaiting_customer_confirmation";
-  if (!userId || !orderId || !delivered) return null;
-
-  try {
-    await Promise.all([ensureReviewRewardSchema(), ensureCouponsSchema()]);
-
-    const existing = await readReward(orderId);
-    if (existing?.coupon_code) {
-      const reward = {
-        code: existing.coupon_code,
-        amountIqd: Number(existing.amount_iqd) || REWARD_AMOUNT_IQD,
-        expiresAt: String(existing.expires_at),
-      };
-      await ensureRewardCoupon(
-        orderId,
-        String(existing.user_id || userId),
-        reward,
-        String(existing.issued_at || options.now || new Date().toISOString()),
-      );
-      return reward;
-    }
-
-    const issuedAt = options.now ?? new Date().toISOString();
-    const expiresAt = new Date(
-      Date.parse(issuedAt) + REWARD_VALID_DAYS * 24 * 60 * 60 * 1000,
-    ).toISOString();
-
-    /*
-      `coupons.code` is UNIQUE. Three attempts, because a collision is a
-      one-in-a-trillion draw and a fourth would say the CSPRNG is broken rather
-      than unlucky.
-    */
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const code = mintCode();
-      try {
-        const inserted = await d1RunChanges(
-          `INSERT OR IGNORE INTO review_rewards
-             (order_id, user_id, coupon_code, amount_iqd, expires_at, issued_at)
-           VALUES (?,?,?,?,?,?)`,
-          orderId,
-          userId,
-          code,
-          REWARD_AMOUNT_IQD,
-          expiresAt,
-          issuedAt,
-        );
-        const winner = await readReward(orderId);
-        if (!winner?.coupon_code) continue;
-        const reward = {
-          code: winner.coupon_code,
-          amountIqd: Number(winner.amount_iqd) || REWARD_AMOUNT_IQD,
-          expiresAt: String(winner.expires_at),
-        };
-        try {
-          await ensureRewardCoupon(
-            orderId,
-            String(winner.user_id || userId),
-            reward,
-            String(winner.issued_at || issuedAt),
-          );
-          return reward;
-        } catch (error) {
-          /* A fantastically unlikely code collision can be retried safely only
-             by the request that inserted this entitlement. A concurrent loser
-             must leave the winner's row alone and retry by reading it. */
-          if (inserted === 1 && winner.coupon_code === code) {
-            await d1Run(
-              `DELETE FROM review_rewards WHERE order_id = ? AND coupon_code = ?`,
-              orderId,
-              code,
-            ).catch(() => undefined);
-          }
-          throw error;
-        }
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        /*
-          A clash on `review_rewards.order_id` means another path minted one
-          between the read above and this write — return that one rather than
-          trying again with a new code.
-        */
-        if (/review_rewards/i.test(message)) {
-          const raced = await readReward(orderId);
-          if (raced?.coupon_code) {
-            const reward = {
-              code: raced.coupon_code,
-              amountIqd: Number(raced.amount_iqd) || REWARD_AMOUNT_IQD,
-              expiresAt: String(raced.expires_at),
-            };
-            await ensureRewardCoupon(
-              orderId,
-              String(raced.user_id || userId),
-              reward,
-              String(raced.issued_at || issuedAt),
-            );
-            return reward;
-          }
-        }
-        if (attempt === 2) throw error;
-      }
-    }
-    return null;
-  } catch (error) {
-    console.warn("[review-reward:issue_failed]", {
-      orderId,
-      error: error instanceof Error ? error.message : String(error),
-    });
-    return null;
-  }
-}
-
-/** How the expiry reads to a customer: a date, not a timestamp. */
-function shortDate(iso: string): string {
-  const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
-}
-
-/**
- * Tell the customer their order is done, how to rate it, and what they earned.
- *
- * The steps are numbered because "rate your order" on its own is an
- * instruction with nowhere to go — the rating card lives inside the order's
- * conversation, and a customer who has closed the app needs to be told how to
- * get back to it.
- */
+/** Send an invitation without creating a coupon. */
 export async function sendReviewInvitation(
   order: Order,
   options: { now?: string } = {},
@@ -498,9 +221,9 @@ export async function sendReviewInvitation(
             `للحصول على خصم <b>${REWARD_AMOUNT_IQD.toLocaleString("en-US")} د.ع</b>، يرجى التقييم بهذه الخطوات`,
             "1️⃣ اكتب رأيك في التسليم وأرفق صورة أو فيديو.",
             "2️⃣ علّق على منشور الإنستغرام المثبّت.",
-            "3️⃣ أرسل لقطة لتعليقك من صفحة التقييم.",
+            "3️⃣ أرفق لقطة لتعليقك واكتب اسم حسابك على الإنستغرام.",
             "",
-            "يصلك الكود بعد موافقة الإدارة، بحد أقصى مرة واحدة في الأسبوع.",
+            "يصلك الكود في محادثة الطلب بعد موافقة الإدارة. الهدية مرة كل ٧ أيام، والكود صالح لاستخدام واحد لمدة ٧ أيام.",
           ]),
     ];
 
@@ -553,7 +276,7 @@ export type ApprovedRewardOutcome =
   | { ok: true; reward: ReviewReward; alreadyIssued: boolean }
   | { ok: false; reason: "cooldown"; lastIssuedAt: string; nextEligibleAt: string }
   | { ok: false; reason: "maintenance" }
-  | { ok: false; reason: "failed" };
+  | { ok: false; reason: "failed" | "already_decided" };
 
 /** Seven days after `iso`, which is when that customer may earn again. */
 export function nextEligibleAfter(iso: string): string {
@@ -563,153 +286,129 @@ export function nextEligibleAfter(iso: string): string {
 }
 
 /**
- * Issue the reward for an approved review, at most once per customer per week.
- *
- * The gate is a compare-and-set on `review_reward_cooldowns`, not a read
- * followed by a write: two admins approving two reviews by the same customer
- * in the same second must not both win, and a check-then-mint has a window
- * between the two where they both would.
- *
- * The claim is taken *before* the coupon is minted, so a failed mint has to be
- * rolled back or the customer is locked out for a week having received
- * nothing. `prev_issued_at` is what the rollback restores, and every rollback
- * statement is guarded on the claim's own timestamp so a concurrent winner is
- * never undone by a loser's failure.
+ * Commit the decision, weekly entitlement and spendable coupon in one D1
+ * batch. A failed coupon insert must leave the group pending and the week free.
+ * Existing ledger entries are authoritative, even on databases without the
+ * original cooldown backfill. A code that has been used still counts.
  */
 export async function issueApprovedReviewReward(
-  order: Order,
-  options: { now?: string } = {},
+  order: Pick<Order, "id" | "userId" | "status">,
+  options: { now?: string; groupId: string; adminId: string },
 ): Promise<ApprovedRewardOutcome> {
-  const userId = String(order.userId ?? "");
-  const orderId = String(order.id ?? "");
-  if (!userId || !orderId) return { ok: false, reason: "failed" };
-
+  const { id: orderId, userId } = order;
+  const { groupId, adminId } = options;
   const now = options.now ?? new Date().toISOString();
+  if (!userId || !orderId || !groupId || !adminId) return { ok: false, reason: "failed" };
 
   try {
     await ensureReviewRewardSchema();
-
-    /*
-      An order that already has a reward returns it without touching the
-      cooldown. A second approval on the same order — a re-approve, a retry —
-      must not spend the customer's week again.
-    */
-    const existing = await readReward(orderId);
-    if (existing?.coupon_code) {
-      const reward = await issueReviewReward(order, { now });
-      return reward ? { ok: true, reward, alreadyIssued: true } : { ok: false, reason: "failed" };
-    }
-
-    /*
-      Under maintenance nothing new is minted, and the customer's week is not
-      spent: the cooldown claim below never runs. A code already issued was
-      returned just above and still works at checkout — it was promised.
-    */
     if (isUnderMaintenance("reviewReward")) return { ok: false, reason: "maintenance" };
-
-    const cutoff = new Date(
-      Date.parse(now) - REWARD_COOLDOWN_DAYS * 24 * 60 * 60 * 1000,
-    ).toISOString();
-
-    /*
-      Win the week, or learn that somebody else holds it. The `WHERE` on the
-      upsert is the whole gate: it fires only when the customer's last code is
-      at least seven days old.
-    */
-    const claimed = await d1RunChanges(
-      `INSERT INTO review_reward_cooldowns
-         (user_id, last_issued_at, prev_issued_at, last_coupon_code, last_order_id)
-       VALUES (?, ?, NULL, NULL, ?)
-       ON CONFLICT(user_id) DO UPDATE SET
-         prev_issued_at   = review_reward_cooldowns.last_issued_at,
-         last_issued_at   = excluded.last_issued_at,
-         last_coupon_code = NULL,
-         last_order_id    = excluded.last_order_id
-       WHERE review_reward_cooldowns.last_issued_at <= ?`,
-      userId,
-      now,
-      orderId,
-      cutoff,
-    );
-
-    if (claimed !== 1) {
-      const held = await d1First<{ last_issued_at?: string }>(
-        `SELECT last_issued_at FROM review_reward_cooldowns WHERE user_id = ?`,
-        userId,
-      );
-      /*
-        `d1First` answers with a truthy empty object when there is no binding,
-        so read the field rather than the row. Without a real timestamp there
-        is no honest cooldown to report.
-      */
-      const lastIssuedAt = String(held?.last_issued_at ?? "");
-      if (!lastIssuedAt) return { ok: false, reason: "failed" };
-      return {
-        ok: false,
-        reason: "cooldown",
-        lastIssuedAt,
-        nextEligibleAt: nextEligibleAfter(lastIssuedAt),
-      };
-    }
-
-    const reward = await issueReviewReward(order, { now });
-    if (!reward) {
-      await rollbackCooldownClaim(userId, orderId, now);
+    if (order.status !== "completed" && order.status !== "awaiting_customer_confirmation") {
       return { ok: false, reason: "failed" };
     }
+    await ensureCouponsSchema();
+    const cutoff = new Date(Date.parse(now) - REWARD_COOLDOWN_DAYS * 86400000).toISOString();
+    const expiresAt = new Date(Date.parse(now) + REWARD_VALID_DAYS * 86400000).toISOString();
+    const code = mintCode();
+    const pending = `review_group_id = ? AND order_id = ? AND user_id = ? AND status = 'awaiting_admin'
+      AND EXISTS (SELECT 1 FROM orders WHERE id = ? AND user_id = ?
+                  AND status IN ('completed', 'awaiting_customer_confirmation'))`;
+    const target = [groupId, orderId, userId, orderId, userId];
 
-    // Which code the week was spent on, for the admin panel and for support.
-    await d1Run(
-      `UPDATE review_reward_cooldowns
-       SET last_coupon_code = ?
-       WHERE user_id = ? AND last_order_id = ? AND last_issued_at = ?`,
-      reward.code,
-      userId,
-      orderId,
-      now,
-    ).catch(() => undefined);
+    const results = await d1BatchRun([
+      {
+        // The gate and insert are one statement, so racing orders cannot both win.
+        sql: `INSERT INTO review_rewards
+                (order_id, user_id, coupon_code, amount_iqd, expires_at, issued_at)
+              SELECT ?, ?, ?, ?, ?, ?
+              WHERE EXISTS (SELECT 1 FROM product_reviews AS pending_group WHERE ${pending})
+                AND NOT EXISTS (SELECT 1 FROM review_rewards AS prior WHERE prior.user_id = ? AND prior.issued_at > ?)
+                AND NOT EXISTS (SELECT 1 FROM review_reward_cooldowns AS cooldown WHERE cooldown.user_id = ? AND cooldown.last_issued_at > ?)
+              ON CONFLICT(order_id) DO NOTHING`,
+        binds: [
+          orderId,
+          userId,
+          code,
+          REWARD_AMOUNT_IQD,
+          expiresAt,
+          now,
+          ...target,
+          userId,
+          cutoff,
+          userId,
+          cutoff,
+        ],
+      },
+      {
+        // Restore a missing legacy coupon with its original dates. Never reset usage.
+        sql: `INSERT INTO coupons (
+                id, code, discount_type, discount_value, start_at, expiration_at, usage_limit,
+                per_user_limit, eligible_users, is_active, created_at
+              )
+              SELECT ?, coupon_code, 'fixed', amount_iqd, issued_at, expires_at, 1,
+                     1, ?, 1, issued_at
+              FROM review_rewards AS gift WHERE gift.order_id = ? AND gift.user_id = ?
+                AND EXISTS (SELECT 1 FROM product_reviews AS pending_group WHERE ${pending})
+                AND NOT EXISTS (
+                  SELECT 1 FROM coupons AS coupon WHERE coupon.code = gift.coupon_code
+                    AND coupon.id IN (?, 'cpn_' || gift.coupon_code)
+                )`,
+        binds: [
+          `cpn_review_${orderId}`,
+          JSON.stringify([userId]),
+          orderId,
+          userId,
+          ...target,
+          `cpn_review_${orderId}`,
+        ],
+      },
+      {
+        sql: `INSERT INTO review_reward_cooldowns (user_id, last_issued_at, last_coupon_code, last_order_id)
+              SELECT gift.user_id, gift.issued_at, gift.coupon_code, gift.order_id FROM review_rewards AS gift
+              WHERE gift.order_id = ? AND gift.user_id = ? AND gift.coupon_code = ?
+              ON CONFLICT(user_id) DO UPDATE SET
+                prev_issued_at = last_issued_at, last_issued_at = excluded.last_issued_at,
+                last_coupon_code = excluded.last_coupon_code, last_order_id = excluded.last_order_id`,
+        binds: [orderId, userId, code],
+      },
+      {
+        // Record the outcome on this review. A later week must not change it.
+        sql: `UPDATE product_reviews SET status = 'approved', approved_at = ?, approved_by = ?,
+                updated_at = ?, rejection_reason = NULL,
+                reward_limited = NOT EXISTS (SELECT 1 FROM review_rewards WHERE order_id = ? AND user_id = ?)
+              WHERE ${pending}`,
+        binds: [now, `admin:${adminId}`, now, orderId, userId, ...target],
+      },
+      {
+        sql: `SELECT coupon_code AS code, amount_iqd AS amountIqd, expires_at AS expiresAt
+              FROM review_rewards WHERE order_id = ? AND user_id = ?`,
+        binds: [orderId, userId],
+      },
+      {
+        sql: `SELECT MAX(issued) AS lastIssuedAt FROM (
+                SELECT MAX(issued_at) AS issued FROM review_rewards WHERE user_id = ?
+                UNION ALL SELECT last_issued_at FROM review_reward_cooldowns WHERE user_id = ?
+              )`,
+        binds: [userId, userId],
+      },
+    ]);
+    if (!results.length) return { ok: false, reason: "failed" };
+    if (!results[3]?.meta?.changes) return { ok: false, reason: "already_decided" };
+    const reward = results[4]?.results?.[0] as ReviewReward | undefined;
+    if (reward?.code) return { ok: true, reward, alreadyIssued: reward.code !== code };
 
-    return { ok: true, reward, alreadyIssued: false };
+    const held = results[5]?.results?.[0] as { lastIssuedAt?: string } | undefined;
+    if (!held?.lastIssuedAt) return { ok: false, reason: "failed" };
+    return {
+      ok: false,
+      reason: "cooldown",
+      lastIssuedAt: held.lastIssuedAt,
+      nextEligibleAt: nextEligibleAfter(held.lastIssuedAt),
+    };
   } catch (error) {
-    await rollbackCooldownClaim(userId, orderId, now).catch(() => undefined);
-    console.warn("[review-reward:approved_issue_failed]", {
-      orderId,
-      error: error instanceof Error ? error.message : String(error),
-    });
+    console.warn("[review-reward:approved_issue_failed]", { orderId, error });
     return { ok: false, reason: "failed" };
   }
-}
-
-/**
- * Give the week back after a claim that minted nothing.
- *
- * Two statements because the first-ever claim has no previous timestamp to
- * restore — that row has to go rather than be rewound to null, which the
- * NOT NULL column would refuse anyway. Both are guarded on the claim's own
- * order and timestamp, so a claim that some other request won is left alone.
- */
-async function rollbackCooldownClaim(
-  userId: string,
-  orderId: string,
-  claimedAt: string,
-): Promise<void> {
-  await d1Run(
-    `DELETE FROM review_reward_cooldowns
-     WHERE user_id = ? AND last_order_id = ? AND last_issued_at = ?
-       AND prev_issued_at IS NULL AND last_coupon_code IS NULL`,
-    userId,
-    orderId,
-    claimedAt,
-  );
-  await d1Run(
-    `UPDATE review_reward_cooldowns
-     SET last_issued_at = prev_issued_at, prev_issued_at = NULL, last_order_id = NULL
-     WHERE user_id = ? AND last_order_id = ? AND last_issued_at = ?
-       AND prev_issued_at IS NOT NULL AND last_coupon_code IS NULL`,
-    userId,
-    orderId,
-    claimedAt,
-  );
 }
 
 /** Which of the three triggers asked. Recorded so the owner can see what works. */

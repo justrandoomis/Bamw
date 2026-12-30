@@ -5,7 +5,7 @@ import { useI18n } from "@/i18n";
 import { playSound } from "@/utils/audio";
 import { api, fileToDataUrl } from "@/lib/api";
 import { isVideoUrl } from "@/lib/uploads";
-import ReviewRewardCode, { type ReviewRewardData } from "@/components/reviews/ReviewRewardCode";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 interface PublicReview {
@@ -20,6 +20,7 @@ interface PublicReview {
 
 interface MyReview extends PublicReview {
   status: string;
+  order_id?: string | null;
 }
 
 /** Member ratings for one product, served from Cloudflare D1. */
@@ -36,7 +37,6 @@ export default function ProductReviews({ productId }: { productId: string }) {
   const [successMsg, setSuccessMsg] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [isUploading, setIsUploading] = useState(false);
-  const [reward, setReward] = useState<ReviewRewardData | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -85,13 +85,12 @@ export default function ProductReviews({ productId }: { productId: string }) {
     setSuccessMsg("");
     try {
       playSound("select", 0.6);
-      const result = await api.fetch<{ reward?: ReviewRewardData | null }>("/api/reviews", {
+      await api.fetch("/api/reviews", {
         method: "POST",
         // Always send the field: null deliberately removes an existing image.
         body: JSON.stringify({ productId, rating, comment, imageUrl: imageUrl || null }),
       });
       setIsEditing(false);
-      setReward(result.reward ?? null);
       setSuccessMsg(t("تم نشر تقييمك الموثق بنجاح."));
       await load();
     } catch (error) {
@@ -114,7 +113,7 @@ export default function ProductReviews({ productId }: { productId: string }) {
 
       {user ? (
         <div className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
-          {myReview && !isEditing ? (
+          {myReview && (!isEditing || myReview.order_id) ? (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -134,13 +133,23 @@ export default function ProductReviews({ productId }: { productId: string }) {
                     </span>
                   )}
                 </div>
-                <button
-                  onClick={() => setIsEditing(true)}
-                  className="flex items-center gap-1 text-xs font-bold text-[var(--brand-red)] hover:underline"
-                >
-                  <Edit2 className="w-3.5 h-3.5" />
-                  {t("تعديل التقييم")}
-                </button>
+                {myReview.order_id ? (
+                  <Link
+                    to="/chat"
+                    search={{ initialOrderId: myReview.order_id }}
+                    className="text-xs font-bold text-[var(--brand-red)] hover:underline"
+                  >
+                    {t("محادثة الطلب")}
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => setIsEditing(true)}
+                    className="flex items-center gap-1 text-xs font-bold text-[var(--brand-red)] hover:underline"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                    {t("تعديل التقييم")}
+                  </button>
+                )}
               </div>
 
               {myReview.comment && (
@@ -180,6 +189,10 @@ export default function ProductReviews({ productId }: { productId: string }) {
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {t("منشور ومعتمد")}
                   </span>
+                ) : myReview.status === "awaiting_admin" ? (
+                  <span className="font-bold text-muted-foreground">{t("بانتظار موافقة الإدارة")}</span>
+                ) : myReview.status === "rejected" && myReview.order_id ? (
+                  <span className="font-bold text-amber-700 dark:text-amber-300">{t("تقييمك يحتاج إلى تعديل")}</span>
                 ) : myReview.status === "pending" ? (
                   <span className="text-xs font-bold text-muted-foreground">
                     {t("تقييم قديم قيد المراجعة")}
@@ -286,7 +299,6 @@ export default function ProductReviews({ productId }: { productId: string }) {
               <p className="text-xs text-emerald-600 bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20 font-bold">
                 {successMsg}
               </p>
-              {reward && <ReviewRewardCode reward={reward} />}
             </div>
           )}
         </div>

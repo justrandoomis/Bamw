@@ -587,13 +587,15 @@ export default function ChatView({
       };
     }
 
-    if (message.kind === "review_request" || message.body?.["type"] === "review_request") {
+    const reviewSubmitted =
+      message.kind === "review_submitted" || message.body?.["type"] === "review_submitted";
+    if (reviewSubmitted || message.kind === "review_request" || message.body?.["type"] === "review_request") {
       return {
         ...identity,
         id: message.id,
-        sender: "ai",
+        sender: mine ? "user" : "ai",
         text: String(message.body?.["text"] ?? "تقييم الطلب"),
-        type: "review_request" as const,
+        type: reviewSubmitted ? "review_submitted" : "review_request",
         payload: message.body,
         createdAt: message.createdAt,
         status: "sent",

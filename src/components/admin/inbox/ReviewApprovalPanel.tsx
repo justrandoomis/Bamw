@@ -4,259 +4,271 @@ import { Check, Instagram, Loader2, Star, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { api } from "@/lib/api";
-import { isVideoUrl } from "@/lib/uploads";
 import { isUnderMaintenance } from "@/lib/maintenance";
-
-/**
- * The submissions waiting for a person, and the decision itself.
- *
- * A code is money, so nothing here is automatic. The card shows what the
- * customer actually sent — every product the review covers, their words, the
- * delivery attachment, and the screenshot of their Instagram comment — because
- * approving without seeing the proof is the same as not asking for it.
- */
-
-export interface ReviewGroup {
-  groupId: string;
-  userId: string;
-  userName: string | null;
-  orderId: string | null;
-  orderCode: string | null;
-  rating: number;
-  comment: string;
-  screenshotUrl: string | null;
-  instagramProofUrl: string | null;
-  status: string;
-  createdAt: string;
-  products: {
-    reviewId: string;
-    productId: string;
-    title: string | null;
-    imageUrl: string | null;
-  }[];
-}
+import type { ReviewGroupSummary as ReviewGroup } from "@/lib/reviews.server";
+import { isVideoUrl } from "@/lib/uploads";
 
 interface DecisionResponse {
-  ok?: boolean;
+  group: ReviewGroup;
   reward?: { code: string; amountIqd: number; expiresAt: string } | null;
   cooldown?: { lastIssuedAt: string; nextEligibleAt: string } | null;
 }
 
 const shortDate = (iso: string) => {
   const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+  return Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleDateString("ar-IQ");
 };
 
-export function ReviewApprovalPanel() {
-  const queryClient = useQueryClient();
-  const [rejecting, setRejecting] = useState<string | null>(null);
-  const [reason, setReason] = useState("");
+interface ReviewProps {
+  threadId: string;
+  orderId: string;
+  hasPendingReview: boolean;
+  eventId?: string;
+}
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["admin-review-submissions"],
-    queryFn: () =>
-      api.fetch<{ groups: ReviewGroup[]; count: number }>("/api/admin/review-submissions"),
-    refetchInterval: 60_000,
+// Resolve evidence and actions from the order, never from the message payload.
+// Older orders can have a submission even if the chat has no review message.
+export function ReviewApprovalPanel({ threadId, orderId, hasPendingReview, eventId }: ReviewProps) {
+  const { data, isError, refetch } = useQuery({
+    queryKey: ["admin-review-submissions", orderId, hasPendingReview, eventId],
+    queryFn: ({ signal }) =>
+      api.fetch<{ groups: ReviewGroup[] }>(
+        `/api/admin/review-submissions?orderId=${encodeURIComponent(orderId)}`,
+        { signal },
+      ),
+    retry: 1,
   });
 
+  if (isError) {
+    return (
+      <div
+        className="flex items-center justify-center gap-2 text-xs text-muted-foreground"
+        dir="rtl"
+      >
+        تعذّر تحميل تقييم الطلب
+        <button
+          type="button"
+          onClick={() => void refetch()}
+          className="min-h-11 font-bold underline"
+        >
+          إعادة المحاولة
+        </button>
+      </div>
+    );
+  }
+  const group = data?.groups.find((entry) => entry.orderId === orderId);
+  if (!group) return null;
+
+  return <ReviewCard key={group.groupId} group={group} threadId={threadId} orderId={orderId} />;
+}
+
+function ReviewCard({
+  group,
+  threadId,
+  orderId,
+}: Pick<ReviewProps, "threadId" | "orderId"> & { group: ReviewGroup }) {
+  const queryClient = useQueryClient();
+  const [rejecting, setRejecting] = useState(false);
+  const [reason, setReason] = useState("");
+  const pending = group.status === "awaiting_admin";
   const decide = useMutation({
-    mutationFn: (input: { groupId: string; action: "approve" | "reject"; reason?: string }) =>
+    mutationFn: (input: { action: "approve" } | { action: "reject"; reason: string }) =>
       api.fetch<DecisionResponse>("/api/admin/review-submissions", {
         method: "POST",
-        body: JSON.stringify(input),
+        body: JSON.stringify({ orderId, groupId: group.groupId, ...input }),
       }),
     onSuccess: (result, variables) => {
-      void queryClient.invalidateQueries({ queryKey: ["admin-review-submissions"] });
       void queryClient.invalidateQueries({ queryKey: ["reviews"] });
-      setRejecting(null);
-      setReason("");
       if (variables.action === "reject") {
-        toast.success("تم رفض التقييم وإبلاغ العميل بالسبب");
-        return;
-      }
-      if (result.reward?.code) {
-        toast.success(`تمت الموافقة. كود العميل: ${result.reward.code}`);
-        return;
-      }
-      if (result.cooldown?.nextEligibleAt) {
-        /*
-          Approved, published, and no code — because the customer already had
-          one this week. Saying so is the difference between the admin trusting
-          the panel and wondering whether it worked.
-        */
-        toast.warning(
-          `تمت الموافقة بدون كود: حصل العميل على كود خلال آخر ٧ أيام. يستحق مجدداً في ${shortDate(
-            result.cooldown.nextEligibleAt,
-          )}`,
+        toast.success("تم رفض التقييم. بإمكان العميل تعديله وإرساله مجددًا.");
+      } else if (result.reward?.code) {
+        toast.success("تم قبول التقييم وإصدار الكود للعميل");
+      } else if (result.cooldown?.nextEligibleAt) {
+        toast.info(
+          `تم قبول التقييم. استلم العميل هديته هذا الأسبوع ويمكنه الحصول على كود آخر في ${shortDate(result.cooldown.nextEligibleAt)}.`,
         );
-        return;
+      } else {
+        toast.success("تم قبول التقييم ونشره");
       }
-      if (isUnderMaintenance("reviewReward")) {
-        /*
-          Approved and published, and no code — because the review discount is
-          under maintenance, not because anything failed. Saying which is what
-          keeps the admin from approving it a second time.
-        */
-        toast.info("تمت الموافقة ونُشر التقييم. لم يُصدر كود لأن خصم التقييم تحت الصيانة.");
-        return;
-      }
-      toast.success("تمت الموافقة على التقييم");
     },
     onError: (error: unknown) => {
-      toast.error(error instanceof Error ? error.message : "تعذر تنفيذ الإجراء");
+      toast.error(error instanceof Error ? error.message : "تعذّر حفظ القرار");
     },
+    // Refresh even on a conflict: a different admin may have decided first.
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["admin-review-submissions", orderId] }),
+        queryClient.invalidateQueries({ queryKey: ["thread-messages", threadId] }),
+        queryClient.invalidateQueries({ queryKey: ["admin-threads"] }),
+      ]),
   });
 
-  const groups = data?.groups ?? [];
-
-  if (isLoading) {
-    return (
-      <div className="flex h-full items-center justify-center text-muted-foreground">
-        <Loader2 className="h-5 w-5 animate-spin" />
-      </div>
-    );
-  }
-
-  if (groups.length === 0) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-2 p-10 text-center text-muted-foreground">
-        <Star className="h-8 w-8 text-muted-foreground/30" />
-        <p className="text-xs font-bold">لا توجد تقييمات بحاجة إلى موافقة</p>
-        <p className="max-w-xs text-[11px] leading-relaxed text-muted-foreground/70">
-          يصل التقييم هنا بعد أن يكتب العميل رأيه ويرفق صورة تعليقه على منشور الإنستغرام.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="h-full space-y-3 overflow-y-auto p-3" dir="rtl">
-      {groups.map((group) => {
-        const busy = decide.isPending && decide.variables?.groupId === group.groupId;
-        return (
-          <article
-            key={group.groupId}
-            className="space-y-3 rounded-2xl border border-border bg-card p-3.5 shadow-xs"
+  const details = (
+    <div className="space-y-3">
+      <ul aria-label="منتجات الطلب" className="flex flex-wrap gap-1.5">
+        {group.products.map((product) => (
+          <li
+            key={product.productId}
+            className="flex min-w-0 items-center gap-1.5 rounded-lg border border-border/60 bg-muted/40 px-2 py-1"
           >
-            <header className="flex items-start justify-between gap-2 border-b border-border/60 pb-2.5">
-              <div className="min-w-0">
-                <h3 className="truncate text-xs font-bold text-foreground">
-                  {group.userName || "عميل"}
-                </h3>
-                <p className="font-mono text-[10px] text-muted-foreground">
-                  #{group.orderCode || "—"} • {shortDate(group.createdAt)}
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-0.5">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star
-                    key={star}
-                    className={`h-3.5 w-3.5 ${
-                      star <= group.rating
-                        ? "fill-amber-400 text-amber-400"
-                        : "fill-muted text-muted-foreground/30"
-                    }`}
-                  />
-                ))}
-              </div>
-            </header>
+            {product.imageUrl ? (
+              <img
+                src={product.imageUrl}
+                alt=""
+                loading="lazy"
+                className="size-6 shrink-0 rounded object-cover"
+              />
+            ) : null}
+            <bdi className="min-w-0 break-words text-xs font-semibold">
+              {product.title || product.productId}
+            </bdi>
+          </li>
+        ))}
+      </ul>
+      <p
+        dir="auto"
+        className="whitespace-pre-wrap break-words rounded-xl bg-muted/50 p-2.5 text-sm leading-relaxed"
+      >
+        {group.comment}
+      </p>
+      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <Instagram className="size-4 text-muted-foreground" aria-hidden />
+        حساب إنستغرام
+        {group.instagramUsername ? (
+          <bdi dir="ltr" className="break-all font-semibold" translate="no">
+            @{group.instagramUsername.replace(/^@/, "")}
+          </bdi>
+        ) : (
+          <span className="text-muted-foreground">غير مذكور</span>
+        )}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <Evidence label="مرفق التقييم" url={group.screenshotUrl} />
+        <Evidence label="تعليق إنستغرام" url={group.instagramProofUrl} instagram />
+      </div>
+      {group.status === "rejected" && group.rejectionReason && (
+        <p className="break-words text-xs text-red-700 dark:text-red-300">
+          سبب الرفض · {group.rejectionReason}
+        </p>
+      )}
+    </div>
+  );
 
-            {/* Every product the one review covers. */}
-            <ul className="flex flex-wrap gap-1.5">
-              {group.products.map((product) => (
-                <li
-                  key={product.productId}
-                  className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-muted/40 px-2 py-1"
-                >
-                  {product.imageUrl ? (
-                    <img
-                      src={product.imageUrl}
-                      alt=""
-                      loading="lazy"
-                      className="h-5 w-5 rounded object-cover"
-                    />
-                  ) : null}
-                  <span className="max-w-40 truncate text-[10.5px] font-bold text-foreground">
-                    {product.title || product.productId}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="whitespace-pre-wrap rounded-xl bg-muted/40 p-2.5 text-[11.5px] leading-relaxed text-foreground">
-              {group.comment || "—"}
-            </p>
-
-            <div className="grid grid-cols-2 gap-2">
-              <Evidence label="التسليم" url={group.screenshotUrl} />
-              <Evidence label="تعليق إنستغرام" url={group.instagramProofUrl} instagram />
-            </div>
-
-            {rejecting === group.groupId ? (
-              <div className="space-y-2">
+  const busy = decide.isPending;
+  return (
+    <article
+      dir="rtl"
+      aria-label="تقييم الطلب"
+      data-private
+      data-clarity-mask="true"
+      data-sentry-block="true"
+      className="mx-auto max-w-md space-y-3 rounded-2xl border border-border bg-card p-3.5 text-foreground shadow-xs"
+    >
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 break-words">
+          <h3 className="text-sm font-bold">
+            تقييم الطلب <bdi>#{group.orderCode || orderId}</bdi>
+          </h3>
+          <p className="text-xs text-muted-foreground">
+            {group.userName || "عميل"} · {shortDate(group.createdAt)}
+          </p>
+        </div>
+        <div className="flex gap-0.5" role="img" aria-label={`${group.rating} من 5`}>
+          {[1, 2, 3, 4, 5].map((star) => (
+            <Star
+              key={star}
+              className={`size-4 ${star <= group.rating ? "fill-amber-400 text-amber-400" : "text-muted-foreground/30"}`}
+            />
+          ))}
+        </div>
+      </header>
+      {!pending ? (
+        <details>
+          <summary className="cursor-pointer py-2 text-xs font-bold text-muted-foreground">
+            {group.status === "approved"
+              ? "تقييم مقبول"
+              : group.status === "rejected"
+                ? "تقييم مرفوض"
+                : "تقييم سابق"}{" "}
+            · عرض التفاصيل
+          </summary>
+          {details}
+        </details>
+      ) : (
+        <>
+          {details}
+          {rejecting ? (
+            <div className="space-y-2">
+              <label className="block text-xs font-bold">
+                سبب الرفض الذي سيظهر للعميل
                 <textarea
                   value={reason}
-                  onChange={(event) => setReason(event.target.value.slice(0, 300))}
+                  onChange={(event) => setReason(event.target.value)}
                   rows={2}
-                  placeholder="سبب الرفض — يُعرض للعميل"
-                  className="w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-[11.5px] leading-relaxed text-start outline-none focus:border-red-500/60"
+                  maxLength={300}
+                  disabled={busy}
+                  placeholder="وضّح ما يحتاج إلى تعديل"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-start text-base font-normal leading-relaxed md:text-sm"
                 />
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setRejecting(null);
-                      setReason("");
-                    }}
-                    className="flex-1 rounded-xl border border-border px-3 py-2 text-[11.5px] font-bold text-muted-foreground cursor-pointer"
-                  >
-                    إلغاء
-                  </button>
-                  <button
-                    type="button"
-                    disabled={reason.trim().length < 3 || busy}
-                    onClick={() =>
-                      decide.mutate({
-                        groupId: group.groupId,
-                        action: "reject",
-                        reason: reason.trim(),
-                      })
-                    }
-                    className="flex-1 rounded-xl bg-red-600 px-3 py-2 text-[11.5px] font-bold text-white disabled:opacity-40 cursor-pointer"
-                  >
-                    تأكيد الرفض
-                  </button>
-                </div>
-              </div>
-            ) : (
+              </label>
               <div className="flex gap-2">
                 <button
                   type="button"
-                  onClick={() => setRejecting(group.groupId)}
                   disabled={busy}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border px-3 py-2 text-[11.5px] font-bold text-muted-foreground hover:text-foreground disabled:opacity-40 cursor-pointer"
+                  onClick={() => {
+                    setRejecting(false);
+                    setReason("");
+                  }}
+                  className="min-h-11 flex-1 rounded-xl border border-border text-xs font-bold"
                 >
-                  <X className="h-3.5 w-3.5" /> رفض
+                  إلغاء
                 </button>
                 <button
                   type="button"
-                  onClick={() => decide.mutate({ groupId: group.groupId, action: "approve" })}
-                  disabled={busy}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-[11.5px] font-bold text-white disabled:opacity-40 cursor-pointer"
+                  disabled={reason.trim().length < 3 || busy}
+                  onClick={() => decide.mutate({ action: "reject", reason: reason.trim() })}
+                  className="min-h-11 flex-1 rounded-xl bg-red-700 text-xs font-bold text-white disabled:opacity-40"
                 >
-                  {busy ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Check className="h-3.5 w-3.5" />
-                  )}
-                  موافقة وإصدار الكود
+                  تأكيد الرفض
                 </button>
               </div>
-            )}
-          </article>
-        );
-      })}
-    </div>
+            </div>
+          ) : (
+            <>
+              {!isUnderMaintenance("reviewReward") && (
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  عند الموافقة يحصل العميل على كود خصم ١٬٠٠٠ د.ع صالح لسبعة أيام، أو رسالة شكر إذا
+                  استلم كودًا خلال آخر سبعة أيام.
+                </p>
+              )}
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRejecting(true)}
+                  disabled={busy}
+                  className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border text-xs font-bold hover:bg-muted disabled:opacity-40"
+                >
+                  <X className="size-4" /> رفض
+                </button>
+                <button
+                  type="button"
+                  onClick={() => decide.mutate({ action: "approve" })}
+                  disabled={busy}
+                  className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 text-xs font-bold text-white disabled:opacity-40"
+                >
+                  {busy ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <Check className="size-4" />
+                  )}
+                  قبول التقييم
+                </button>
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </article>
   );
 }
 
@@ -296,5 +308,3 @@ function Evidence({
     </a>
   );
 }
-
-export default ReviewApprovalPanel;

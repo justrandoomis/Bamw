@@ -75,6 +75,8 @@ const MESSAGE_KIND_LABEL: Record<string, string> = {
   item_credentials: "بيانات حساب",
   item_verification_code: "كود تحقق",
   discount_code: "كود خصم",
+  review_request: "طلب تقييم",
+  review_submitted: "تقييم الطلب",
   instructions: "تعليمات",
   shipping_update: "تحديث الشحن",
 };

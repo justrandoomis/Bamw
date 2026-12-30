@@ -2999,6 +2999,50 @@ export const translations: Record<string, LegacyEntry> = {
   },
   "تقييم وكود الخصم": { en: "Rate and get a discount code", ku: "هەڵسەنگاندن و کۆدی داشکاندن" },
   /* Order review sheet (src/components/reviews/OrderReviewSheet.tsx). */
+  "بعد الموافقة، نهديك كود خصم ١٬٠٠٠ د.ع صالحاً لمرة واحدة لمدة ٧ أيام. هدية واحدة لكل حساب كل ٧ أيام.": {
+    en: "After approval, you can get a single-use 1,000 IQD code valid for 7 days. Each account gets one gift every 7 days.",
+    ku: "دوای پەسەندکردن، کۆدێکی داشکاندنی ١٬٠٠٠ دیناری بۆ یەک جار و بۆ ٧ ڕۆژ وەردەگریت. بۆ هەر هەژمارێک هەر ٧ ڕۆژ جارێک دیاری هەیە.",
+  },
+  "تقييمك يحتاج إلى تعديل": {
+    en: "Your review needs changes",
+    ku: "هەڵسەنگاندنەکەت پێویستی بە دەستکارییە",
+  },
+  "شكراً لتقييمك! استلمت كود الخصم هذا الأسبوع. ارجع الأسبوع القادم لهدية جديدة مع تقييم طلب آخر.": {
+    en: "Thanks for your review! You already received a code this week. Come back next week and review another order for a new gift.",
+    ku: "سوپاس بۆ هەڵسەنگاندنەکەت! ئەم هەفتەیە کۆدی داشکاندنت وەرگرتووە. هەفتەی داهاتوو بگەڕێوە و داواکارییەکی تر هەڵبسەنگێنە بۆ دیارییەکی نوێ.",
+  },
+  "عدّل تقييمك وأرسله مجدداً.": {
+    en: "Edit your review and send it again.",
+    ku: "هەڵسەنگاندنەکەت دەستکاری بکە و دوبارە بینێرە.",
+  },
+  "وصل تقييمك لكل منتجات الطلب. سنرسل لك النتيجة هنا في المحادثة.": {
+    en: "We received your review for all items in the order. We’ll send the decision here in the chat.",
+    ku: "هەڵسەنگاندنەکەت بۆ هەموو بەرهەمەکانی داواکارییەکە گەیشت. ئەنجامەکە لێرە لە چاتدا بۆت دەنێرین.",
+  },
+  "اسم المستخدم على إنستغرام": {
+    en: "Instagram username",
+    ku: "ناوی بەکارهێنەری ئینستاگرام",
+  },
+  "استخدم من ١ إلى ٣٠ حرفاً إنجليزياً أو رقماً أو نقطة أو شرطة سفلية.": {
+    en: "Use 1–30 English letters, numbers, dots or underscores.",
+    ku: "لە ١ بۆ ٣٠ پیتی ئینگلیزی، ژمارە، خاڵ یان هێڵی ژێرەوە بەکاربهێنە.",
+  },
+  "إعادة إرسال التقييم": {
+    en: "Resubmit review",
+    ku: "دووبارە هەڵسەنگاندنەکە بنێرە",
+  },
+  "تقييم واحد لكل المنتجات. أرفق صورة أو مقطعاً للتسليم، ثم اكتب اسمك على إنستغرام وأرفق لقطة لتعليقك على منشورنا.": {
+    en: "One review covers all items. Attach a photo or video of the delivery, then add your Instagram username and a screenshot of your comment on our post.",
+    ku: "یەک هەڵسەنگاندن بۆ هەموو بەرهەمەکان. وێنە یان ڤیدیۆی گەیاندنەکە هاوپێچ بکە، پاشان ناوی بەکارهێنەری ئینستاگرامت بنووسە و وێنەی کۆمێنتەکەت لەسەر پۆستەکەمان هاوپێچ بکە.",
+  },
+  "متابعة التقييم": {
+    en: "Check review status",
+    ku: "بەدواداچوونی هەڵسەنگاندن",
+  },
+  "شكراً لتقييمك! هذه هديتنا لك.": {
+    en: "Thanks for your review! Here’s your gift.",
+    ku: "سوپاس بۆ هەڵسەنگاندنەکەت! ئەمە دیارییەکەمانە بۆت.",
+  },
   "سيء": { en: "Bad", ku: "خراپ" },
   "مقبول": { en: "Okay", ku: "ناوەند" },
   "جيد": { en: "Good", ku: "باش" },

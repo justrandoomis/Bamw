@@ -28,7 +28,6 @@ export const KNOWN_FILTERS: readonly InboxFilter[] = [
   "open_tickets",
   "waiting_user",
   "escalated",
-  "pending_reviews",
 ];
 
 export const DEFAULT_FILTER: InboxFilter = "waiting_me";
@@ -109,9 +108,6 @@ export function matchesFilter(t: Thread, order: Order | undefined, filter: Inbox
       return isDigitalOrderThread(t) && order?.status === "completed";
     case "other_chats":
       return isClosedThread(t) || (isDigitalOrderThread(t) && order?.status === "completed");
-    /* Review submissions are not conversations; the panel lists them. */
-    case "pending_reviews":
-      return false;
     case "all":
     default:
       return true;
@@ -184,6 +180,7 @@ export function matchesSearch(t: Thread, order: Order | undefined, query: string
       t.userName,
       t.subject,
       t.lastMessagePreview,
+      t.hasPendingReview ? "تقييم بانتظار الموافقة" : "",
       t.orderId,
       order?.code,
       order?.userName,

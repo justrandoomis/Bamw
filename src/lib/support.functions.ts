@@ -38,7 +38,19 @@ export const getMyThreads = createServerFn({ method: "GET" })
 export const getAdminThreads = createServerFn({ method: "GET" })
   .middleware([requireAdmin])
   .handler(async () => {
-    const all = await listAdminInboxThreads();
+    const { pendingReviewThreads } = await import("./order-review-chat.server");
+    const [recent, pending] = await Promise.all([
+      listAdminInboxThreads(),
+      pendingReviewThreads().catch((error) => {
+        console.warn("[admin:pending_reviews_failed]", error);
+        return [];
+      }),
+    ]);
+    const byId = new Map(recent.map((thread) => [thread.id, thread]));
+    for (const thread of pending) {
+      byId.set(thread.id, { ...(byId.get(thread.id) ?? thread), hasPendingReview: true });
+    }
+    const all = [...byId.values()];
     // Exclude purely automated AI assistant threads. Only show admin / order / human requests.
     const adminVisible = (all || []).filter(isAdminThread);
 

@@ -1,5 +1,6 @@
 import type { ReviewStatus } from "./types";
-import { d1All, d1First, d1Run, getD1 } from "./d1.server";
+import { sendReviewUpdate } from "./order-review-chat.server";
+import { d1All, d1First, d1Run, d1RunChanges, getD1 } from "./d1.server";
 import type { Order } from "./types";
 import { joinShared, SCHEMA_WAIT_MS, trackShared } from "./shared-wait.server";
 
@@ -12,6 +13,8 @@ export interface ProductReviewRow {
   comment: string;
   screenshot_url: string | null;
   instagram_proof_url: string | null;
+  instagram_username?: string | null;
+  reward_limited?: number;
   status: string;
   /** The submission this row belongs to; one per product, shared across them. */
   review_group_id: string | null;
@@ -35,6 +38,8 @@ const REVIEW_TABLE = `CREATE TABLE IF NOT EXISTS product_reviews (
   comment TEXT NOT NULL DEFAULT '',
   screenshot_url TEXT,
   instagram_proof_url TEXT,
+  instagram_username TEXT,
+  reward_limited INTEGER NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'approved',
   is_auto_review INTEGER NOT NULL DEFAULT 0,
   review_due_at TEXT,
@@ -52,6 +57,8 @@ const REVIEW_COLUMNS: Record<string, string> = {
   comment: "TEXT NOT NULL DEFAULT ''",
   screenshot_url: "TEXT",
   instagram_proof_url: "TEXT",
+  instagram_username: "TEXT",
+  reward_limited: "INTEGER NOT NULL DEFAULT 0",
   status: "TEXT NOT NULL DEFAULT 'approved'",
   is_auto_review: "INTEGER NOT NULL DEFAULT 0",
   review_due_at: "TEXT",
@@ -273,21 +280,6 @@ export async function publishVerifiedReview(input: {
   comment: string;
   /** Undefined preserves existing media; null explicitly removes it. */
   screenshotUrl?: string | null;
-  /**
-   * The customer's screenshot of their own Instagram comment.
-   *
-   * It was missing from the INSERT and from the conflict update, so a fresh
-   * row wrote NULL over it — the admin's only evidence disappearing at the
-   * moment the row was written.
-   */
-  instagramProofUrl?: string | null;
-  /** The submission this row belongs to. One per product, shared across them. */
-  reviewGroupId?: string | null;
-  /**
-   * Where the row lands. Defaults to the published state this function has
-   * always written, so every existing caller behaves exactly as before; the
-   * two-step submission passes `awaiting_admin` and no approver.
-   */
   status?: ReviewStatus;
   approvedBy?: string | null;
   isAutoReview?: boolean;
@@ -308,15 +300,10 @@ export async function publishVerifiedReview(input: {
     input.orderId,
     input.orderId,
   );
+  if (existing?.review_group_id) throw new Error("ORDER_REVIEW_LOCKED");
   const id = existing?.id || (await stableReviewId(input.userId, input.orderId, input.productId));
   const screenshotUrl =
     input.screenshotUrl === undefined ? (existing?.screenshot_url ?? null) : input.screenshotUrl;
-  const instagramProofUrl =
-    input.instagramProofUrl === undefined
-      ? (existing?.instagram_proof_url ?? null)
-      : input.instagramProofUrl;
-  const reviewGroupId =
-    input.reviewGroupId === undefined ? (existing?.review_group_id ?? null) : input.reviewGroupId;
   const status: ReviewStatus = input.status ?? "approved";
   const published = status === "approved";
   /*
@@ -328,12 +315,17 @@ export async function publishVerifiedReview(input: {
   const approvedAt = published ? now : null;
   const isAutoReview = input.isAutoReview === true ? 1 : 0;
 
-  await d1Run(
+  // A product-only edit must never change a moderated order, even if a
+  // submission races the initial lookup or replaced a legacy placeholder.
+  const savedCount = await d1RunChanges(
     `INSERT INTO product_reviews (
        id, product_id, user_id, order_id, rating, comment, screenshot_url,
-       instagram_proof_url, review_group_id, status, is_auto_review, review_due_at,
-       approved_at, approved_by, rejection_reason, created_at, updated_at
-     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, NULL, ?, ?)
+       status, is_auto_review, review_due_at, approved_at, approved_by, created_at, updated_at
+     ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?
+     WHERE NOT EXISTS (
+       SELECT 1 FROM product_reviews
+       WHERE order_id = ? AND user_id = ? AND review_group_id IS NOT NULL
+     )
      ON CONFLICT(id) DO UPDATE SET
        product_id = excluded.product_id,
        user_id = excluded.user_id,
@@ -341,16 +333,13 @@ export async function publishVerifiedReview(input: {
        rating = excluded.rating,
        comment = excluded.comment,
        screenshot_url = excluded.screenshot_url,
-       instagram_proof_url = excluded.instagram_proof_url,
-       review_group_id = excluded.review_group_id,
        status = excluded.status,
        is_auto_review = excluded.is_auto_review,
        review_due_at = NULL,
        approved_at = excluded.approved_at,
        approved_by = excluded.approved_by,
-       /* A resubmission clears the old refusal rather than carrying it. */
-       rejection_reason = NULL,
-       updated_at = excluded.updated_at`,
+       updated_at = excluded.updated_at
+     WHERE product_reviews.review_group_id IS NULL`,
     id,
     input.productId,
     input.userId,
@@ -358,21 +347,22 @@ export async function publishVerifiedReview(input: {
     input.rating,
     input.comment,
     screenshotUrl,
-    instagramProofUrl,
-    reviewGroupId,
     status,
     isAutoReview,
     approvedAt,
     approvedBy,
     existing?.created_at || now,
     now,
+    input.orderId,
+    input.userId,
   );
+  if (savedCount === 0) throw new Error("ORDER_REVIEW_LOCKED");
 
   // Clean up only duplicate placeholders/rows for this exact purchase after
   // the canonical row is safely committed. Never delete first.
   await d1Run(
     `DELETE FROM product_reviews
-     WHERE user_id = ? AND order_id = ? AND product_id = ? AND id != ?`,
+     WHERE user_id = ? AND order_id = ? AND product_id = ? AND id != ? AND review_group_id IS NULL`,
     input.userId,
     input.orderId,
     input.productId,
@@ -381,6 +371,7 @@ export async function publishVerifiedReview(input: {
 
   const saved = await d1First<ProductReviewRow>(`SELECT * FROM product_reviews WHERE id = ?`, id);
   if (!saved) throw new Error("REVIEW_SAVE_FAILED");
+  if (saved.review_group_id) throw new Error("ORDER_REVIEW_LOCKED");
   return saved;
 }
 
@@ -471,6 +462,7 @@ export interface ReviewGroupSummary {
   comment: string;
   screenshotUrl: string | null;
   instagramProofUrl: string | null;
+  instagramUsername: string | null;
   status: string;
   rejectionReason: string | null;
   createdAt: string;
@@ -514,6 +506,7 @@ function toGroups(rows: GroupRow[]): ReviewGroupSummary[] {
         comment: row.comment || "",
         screenshotUrl: row.screenshot_url ?? null,
         instagramProofUrl: row.instagram_proof_url ?? null,
+        instagramUsername: row.instagram_username ?? null,
         status: row.status,
         rejectionReason: row.rejection_reason ?? null,
         createdAt: row.created_at,
@@ -537,38 +530,23 @@ function toGroups(rows: GroupRow[]): ReviewGroupSummary[] {
   return [...byGroup.values()];
 }
 
-/** Submissions waiting for an admin, oldest first — the order they are worked in. */
-export async function listReviewGroupsAwaitingAdmin(limit = 50): Promise<ReviewGroupSummary[]> {
+/** Staff only. Keep the latest decision visible after a chat reload. */
+export async function getOrderReviewGroup(orderId: string): Promise<ReviewGroupSummary | null> {
   await ensureReviewsSchema();
   const rows = await d1All<GroupRow>(
     `${GROUP_SELECT}
-     WHERE r.status = 'awaiting_admin' AND r.review_group_id IS NOT NULL
-     ORDER BY r.created_at ASC
-     LIMIT ?`,
-    /*
-      Rows, not groups. An order of several products is several rows, so ask
-      for enough of them that the cap counts submissions rather than lines.
-    */
-    Math.max(1, Math.min(500, limit * 10)),
+     WHERE r.order_id = ? AND r.user_id = o.user_id AND r.review_group_id IS NOT NULL
+     ORDER BY r.created_at DESC, r.id`,
+    orderId,
   );
-  return toGroups(rows).slice(0, limit);
-}
-
-/** How many submissions are waiting — the badge on the inbox filter. */
-export async function countReviewGroupsAwaitingAdmin(): Promise<number> {
-  await ensureReviewsSchema();
-  const row = await d1First<{ n?: number }>(
-    `SELECT COUNT(DISTINCT review_group_id) AS n FROM product_reviews
-     WHERE status = 'awaiting_admin' AND review_group_id IS NOT NULL`,
-  );
-  return Number(row?.n ?? 0) || 0;
+  return toGroups(rows)[0] ?? null;
 }
 
 export async function getReviewGroup(groupId: string): Promise<ReviewGroupSummary | null> {
   await ensureReviewsSchema();
   if (!groupId) return null;
   const rows = await d1All<GroupRow>(
-    `${GROUP_SELECT} WHERE r.review_group_id = ? ORDER BY r.created_at ASC LIMIT 100`,
+    `${GROUP_SELECT} WHERE r.review_group_id = ? ORDER BY r.created_at ASC`,
     groupId,
   );
   return toGroups(rows)[0] ?? null;
@@ -582,74 +560,66 @@ export type ReviewGroupDecision =
       /** Set when the review was approved but the customer's week was spent. */
       cooldown: { lastIssuedAt: string; nextEligibleAt: string } | null;
     }
-  | { ok: false; reason: "not_found" | "already_decided" | "invalid" };
+  | { ok: false; reason: "not_found" | "already_decided" | "invalid" | "reward_failed" };
 
-/**
- * Approve a submission: publish every product's row, then issue the code.
- *
- * The publish and the reward are deliberately separate. A customer who
- * already earned a code this week still gets their review published — the
- * review is a real one, and hiding it because of a reward rule would be
- * punishing them for reviewing twice. The caller is told about the cooldown
- * so the admin sees why no code went out.
- */
+/** Publish the entire group together with the decision about its weekly gift. */
 export async function approveReviewGroup(input: {
+  orderId: string;
   groupId: string;
   adminId: string;
   now?: string;
 }): Promise<ReviewGroupDecision> {
-  await ensureReviewsSchema();
-  const groupId = String(input.groupId ?? "").trim();
-  if (!groupId) return { ok: false, reason: "invalid" };
-
+  const { groupId, orderId, adminId } = input;
   const before = await getReviewGroup(groupId);
-  if (!before) return { ok: false, reason: "not_found" };
+  if (!before || before.orderId !== orderId) return { ok: false, reason: "not_found" };
   if (before.status !== "awaiting_admin") return { ok: false, reason: "already_decided" };
 
-  const now = input.now ?? new Date().toISOString();
-
-  /*
-    Guarded on the status it was read at, so two admins opening the same card
-    cannot both approve it — the second changes nothing and is told so.
-  */
-  const { d1RunChanges } = await import("./d1.server");
-  const moved = await d1RunChanges(
-    `UPDATE product_reviews
-     SET status = 'approved', approved_at = ?, approved_by = ?, rejection_reason = NULL,
-         updated_at = ?
-     WHERE review_group_id = ? AND status = 'awaiting_admin'`,
-    now,
-    `admin:${input.adminId}`,
-    now,
-    groupId,
+  const row = await d1First<OrderRow>(
+    "SELECT id, user_id, status FROM orders WHERE id = ? AND user_id = ?",
+    orderId,
+    before.userId,
   );
-  if (moved < 1) return { ok: false, reason: "already_decided" };
-
-  const after = (await getReviewGroup(groupId)) ?? before;
-
-  if (!before.orderId) {
-    // Published, but there is no order to attach a reward to.
-    return { ok: true, group: after, reward: null, cooldown: null };
+  if (!row?.id || !["completed", "awaiting_customer_confirmation"].includes(row.status)) {
+    return { ok: false, reason: "not_found" };
   }
-
-  const { getOrder } = await import("./db.server");
-  const order = await getOrder(before.orderId);
-  if (!order) return { ok: true, group: after, reward: null, cooldown: null };
-
+  const now = input.now ?? new Date().toISOString();
   const { issueApprovedReviewReward } = await import("./review-reward.server");
-  const outcome = await issueApprovedReviewReward(order, { now });
-  if (outcome.ok) {
-    return { ok: true, group: after, reward: outcome.reward, cooldown: null };
+  const outcome = await issueApprovedReviewReward(
+    { id: orderId, userId: before.userId, status: row.status as Order["status"] },
+    { groupId, adminId, now },
+  );
+  if (!outcome.ok && outcome.reason === "already_decided")
+    return { ok: false, reason: "already_decided" };
+  if (!outcome.ok && outcome.reason === "failed") return { ok: false, reason: "reward_failed" };
+  if (!outcome.ok && outcome.reason === "maintenance") {
+    // A paused gift does not stop moderation of reviews.
+    const moved = await d1RunChanges(
+      `UPDATE product_reviews SET status = 'approved', approved_at = ?, approved_by = ?, updated_at = ?
+       WHERE review_group_id = ? AND order_id = ? AND status = 'awaiting_admin'`,
+      now,
+      `admin:${adminId}`,
+      now,
+      groupId,
+      orderId,
+    );
+    if (!moved) return { ok: false, reason: "already_decided" };
   }
-  if (outcome.reason === "cooldown") {
-    return {
-      ok: true,
-      group: after,
-      reward: null,
-      cooldown: { lastIssuedAt: outcome.lastIssuedAt, nextEligibleAt: outcome.nextEligibleAt },
-    };
-  }
-  return { ok: true, group: after, reward: null, cooldown: null };
+  const reward = outcome.ok ? outcome.reward : null;
+  const cooldown =
+    !outcome.ok && outcome.reason === "cooldown"
+      ? { lastIssuedAt: outcome.lastIssuedAt, nextEligibleAt: outcome.nextEligibleAt }
+      : null;
+
+  await sendReviewUpdate({
+    userId: before.userId,
+    orderId,
+    groupId,
+    status: "approved",
+    now,
+    reward,
+    weeklyLimitReached: Boolean(cooldown),
+  });
+  return { ok: true, group: { ...before, status: "approved" }, reward, cooldown };
 }
 
 /**
@@ -659,6 +629,7 @@ export async function approveReviewGroup(input: {
  * admin who refused the wrong card can see what they refused.
  */
 export async function rejectReviewGroup(input: {
+  orderId: string;
   groupId: string;
   adminId: string;
   reason: string;
@@ -672,27 +643,33 @@ export async function rejectReviewGroup(input: {
   if (!groupId || reason.length < 3) return { ok: false, reason: "invalid" };
 
   const before = await getReviewGroup(groupId);
-  if (!before) return { ok: false, reason: "not_found" };
+  if (!before || before.orderId !== input.orderId) return { ok: false, reason: "not_found" };
   if (before.status !== "awaiting_admin") return { ok: false, reason: "already_decided" };
 
   const now = input.now ?? new Date().toISOString();
-  const { d1RunChanges } = await import("./d1.server");
   const moved = await d1RunChanges(
     `UPDATE product_reviews
      SET status = 'rejected', rejection_reason = ?, approved_at = NULL, approved_by = NULL,
          updated_at = ?
-     WHERE review_group_id = ? AND status = 'awaiting_admin'`,
+     WHERE review_group_id = ? AND order_id = ? AND status = 'awaiting_admin'`,
     reason,
     now,
     groupId,
+    input.orderId,
   );
   if (moved < 1) return { ok: false, reason: "already_decided" };
 
-  // No reward, and no cooldown spent: a refused submission costs the customer
-  // nothing but the attempt.
+  await sendReviewUpdate({
+    userId: before.userId,
+    orderId: input.orderId,
+    groupId,
+    status: "rejected",
+    now,
+    rejectionReason: reason,
+  });
   return {
     ok: true,
-    group: (await getReviewGroup(groupId)) ?? before,
+    group: { ...before, status: "rejected", rejectionReason: reason },
     reward: null,
     cooldown: null,
   };
@@ -711,6 +688,7 @@ export type ReviewSubmissionResult =
         | "invalid_media"
         | "proof_required"
         | "invalid_proof"
+        | "invalid_instagram_username"
         | "already_submitted"
         | "no_products";
     };
@@ -737,13 +715,14 @@ export async function submitOrderReviewGroup(input: {
   deliveryMediaUrl: string;
   /** Their screenshot of their own comment on the shop's Instagram post. */
   instagramProofUrl: string;
+  instagramUsername: string;
   now?: string;
 }): Promise<ReviewSubmissionResult> {
   await ensureReviewsSchema();
   const { isOwnReviewImageUrl, isOwnReviewMediaUrl } = await import("./uploads");
 
-  const rating = Math.round(Number(input.rating));
-  if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
+  const rating = Number(input.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
     return { ok: false, reason: "invalid_rating" };
   }
 
@@ -767,6 +746,13 @@ export async function submitOrderReviewGroup(input: {
     return { ok: false, reason: "invalid_proof" };
   }
 
+  const instagramUsername = String(input.instagramUsername ?? "")
+    .trim()
+    .replace(/^@/, "");
+  if (!/^[a-zA-Z0-9._]{1,30}$/.test(instagramUsername)) {
+    return { ok: false, reason: "invalid_instagram_username" };
+  }
+
   const orderRow = await d1First<OrderRow & { code?: string | null }>(
     `SELECT id, user_id, status, doc, updated_at, code FROM orders WHERE id = ?`,
     input.orderId,
@@ -781,47 +767,69 @@ export async function submitOrderReviewGroup(input: {
     return { ok: false, reason: "order_not_completed" };
   }
 
-  /*
-    One live submission per order. A rejected one may be sent again — that is
-    the point of telling the customer why — but a submission already waiting,
-    or already approved, is not replaced.
-  */
-  const live = await d1First<{ status?: string; review_group_id?: string | null }>(
-    `SELECT status, review_group_id FROM product_reviews
-     WHERE order_id = ? AND user_id = ? AND review_group_id IS NOT NULL
-       AND status IN ('awaiting_admin', 'approved')
-     ORDER BY created_at DESC LIMIT 1`,
-    input.orderId,
-    input.userId,
-  );
-  if (live?.status) return { ok: false, reason: "already_submitted" };
-
   const productIds = await orderProductIds(orderRow, order);
   if (productIds.length === 0) return { ok: false, reason: "no_products" };
 
   const now = input.now ?? new Date().toISOString();
-  const groupId = await stableReviewId(input.userId, input.orderId, `group:${now}`);
-
-  /*
-    Sequential, not parallel: `publishVerifiedReview` reads the existing row
-    before writing it, and D1 gives no transaction across these. One at a time
-    is slower by milliseconds and cannot interleave two reads of the same row.
-  */
-  for (const productId of productIds) {
-    await publishVerifiedReview({
-      userId: input.userId,
-      orderId: input.orderId,
+  const groupId = `rev_${crypto.randomUUID()}`;
+  const products = await Promise.all(
+    productIds.map(async (productId) => ({
       productId,
-      rating,
-      comment: comment.slice(0, REVIEW_COMMENT_MAX),
-      screenshotUrl: deliveryMediaUrl,
-      instagramProofUrl,
-      reviewGroupId: groupId,
-      status: "awaiting_admin",
-      now,
-    });
-  }
+      id: await stableReviewId(input.userId, input.orderId, productId),
+    })),
+  );
 
+  // One guarded INSERT for the entire order. json_each keeps the bind count
+  // constant even on large orders. Reuse any existing review/placeholder id.
+  const saved = await d1RunChanges(
+    `INSERT INTO product_reviews (
+       id, product_id, user_id, order_id, rating, comment, screenshot_url,
+       instagram_proof_url, instagram_username, review_group_id, status, created_at, updated_at
+     )
+     SELECT COALESCE((
+              SELECT r.id FROM product_reviews r
+              WHERE r.order_id = ? AND r.user_id = ?
+                AND r.product_id = json_extract(p.value, '$.productId')
+              ORDER BY r.created_at DESC LIMIT 1
+            ), json_extract(p.value, '$.id')),
+            json_extract(p.value, '$.productId'), ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting_admin', ?, ?
+     FROM json_each(?) p
+     WHERE NOT EXISTS (
+       SELECT 1 FROM product_reviews WHERE order_id = ? AND user_id = ?
+         AND review_group_id IS NOT NULL AND status IN ('awaiting_admin', 'approved')
+     )
+     ON CONFLICT(id) DO UPDATE SET
+       rating = excluded.rating, comment = excluded.comment, screenshot_url = excluded.screenshot_url,
+       instagram_proof_url = excluded.instagram_proof_url, instagram_username = excluded.instagram_username,
+       review_group_id = excluded.review_group_id, status = excluded.status,
+       is_auto_review = 0, review_due_at = NULL, approved_by = NULL, approved_at = NULL,
+       rejection_reason = NULL, reward_limited = 0,
+       created_at = excluded.created_at, updated_at = excluded.updated_at`,
+    input.orderId,
+    input.userId,
+    input.userId,
+    input.orderId,
+    rating,
+    comment.slice(0, REVIEW_COMMENT_MAX),
+    deliveryMediaUrl,
+    instagramProofUrl,
+    instagramUsername,
+    groupId,
+    now,
+    now,
+    JSON.stringify(products),
+    input.orderId,
+    input.userId,
+  );
+  if (!saved) return { ok: false, reason: "already_submitted" };
+
+  await sendReviewUpdate({
+    userId: input.userId,
+    orderId: input.orderId,
+    groupId,
+    status: "awaiting_admin",
+    now,
+  });
   return { ok: true, groupId, products: productIds.length };
 }
 

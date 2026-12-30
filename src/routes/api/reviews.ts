@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { d1All, d1First, d1Run, ensureSchema, getD1 } from "@/lib/d1.server";
+import { d1All, d1First, d1RunChanges, ensureSchema, getD1 } from "@/lib/d1.server";
 import { body, guard, json } from "@/lib/http.server";
 import {
   ensureReviewsSchema,
@@ -13,6 +13,29 @@ import { consumeRateLimit, rateLimitResponse } from "@/lib/rate-limit.server";
 import { isOwnReviewImageUrl } from "@/lib/uploads";
 
 type ReviewRow = ProductReviewRow & { is_buyer?: number | boolean };
+
+function isVerifiedBuyer(row: ReviewRow): boolean {
+  return (
+    row.approved_by === "system:verified_purchase" ||
+    (row.status === "approved" && !!row.review_group_id && !!row.order_id)
+  );
+}
+
+function orderReviewLocked() {
+  return json(
+    {
+      error: "order_review_locked",
+      message: "يمكنك متابعة تقييم هذا الطلب من محادثة الطلب.",
+    },
+    { status: 409 },
+  );
+}
+
+// A purchase may have acquired an order review since the product page loaded.
+function handlePublishError(error: unknown): never {
+  if (error instanceof Error && error.message === "ORDER_REVIEW_LOCKED") throw orderReviewLocked();
+  throw error;
+}
 
 const clean = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -90,7 +113,7 @@ export const Route = createFileRoute("/api/reviews")({
                 comment: row.comment,
                 screenshot_url: row.screenshot_url ?? null,
                 created_at: row.created_at,
-                is_buyer: row.approved_by === "system:verified_purchase",
+                is_buyer: isVerifiedBuyer(row),
                 user_name: row.user_name ?? null,
               }))
             : rows;
@@ -105,7 +128,8 @@ export const Route = createFileRoute("/api/reviews")({
                   comment: myReview.comment,
                   screenshot_url: myReview.screenshot_url ?? null,
                   status: myReview.status,
-                  is_buyer: myReview.approved_by === "system:verified_purchase",
+                  is_buyer: isVerifiedBuyer(myReview),
+                  order_id: myReview.review_group_id ? myReview.order_id : null,
                   created_at: myReview.created_at,
                   user_name: myReview.user_name ?? null,
                 }
@@ -169,7 +193,7 @@ export const Route = createFileRoute("/api/reviews")({
             rating,
             comment,
             ...(imageWasProvided ? { screenshotUrl: screenshotUrl || null } : {}),
-          });
+          }).catch(handlePublishError);
 
           /*
             No reward from here. This endpoint publishes a plain star rating —
@@ -204,14 +228,22 @@ export const Route = createFileRoute("/api/reviews")({
           const id = clean(input["id"], 80);
           const action = clean(input["action"], 20);
           if (!id) return json({ error: "معرّف غير صالح" }, { status: 400 });
+          const review = await d1First<ProductReviewRow>(
+            `SELECT * FROM product_reviews WHERE id = ?`,
+            id,
+          );
+          if (!review) return json({ ok: true });
+          if (review.review_group_id) return orderReviewLocked();
+
+          // Guard the write too, in case the buyer submitted between the read and this mutation.
           if (action === "delete") {
-            await d1Run(`DELETE FROM product_reviews WHERE id = ?`, id);
-          } else {
-            const review = await d1First<ProductReviewRow>(
-              `SELECT * FROM product_reviews WHERE id = ?`,
+            const removed = await d1RunChanges(
+              `DELETE FROM product_reviews WHERE id = ? AND review_group_id IS NULL`,
               id,
             );
-            if (action !== "hide" && review) {
+            if (!removed) return orderReviewLocked();
+          } else {
+            if (action !== "hide") {
               const purchase = await findCompletedPurchase(
                 review.user_id,
                 review.product_id,
@@ -225,22 +257,23 @@ export const Route = createFileRoute("/api/reviews")({
                   rating: Math.max(1, Math.min(5, Math.round(Number(review.rating) || 0))),
                   comment: review.comment || "",
                   screenshotUrl: review.screenshot_url || null,
-                });
+                }).catch(handlePublishError);
                 return json({ ok: true, verified: true });
               }
             }
             const nextStatus = action === "hide" ? "hidden" : "approved";
             const approvedAt = nextStatus === "approved" ? new Date().toISOString() : null;
-            await d1Run(
+            const changed = await d1RunChanges(
               `UPDATE product_reviews
                SET status = ?, approved_at = ?, approved_by = ?, updated_at = ?
-               WHERE id = ?`,
+               WHERE id = ? AND review_group_id IS NULL`,
               nextStatus,
               approvedAt,
               nextStatus === "approved" ? `admin:${admin.id}` : null,
               new Date().toISOString(),
               id,
             );
+            if (!changed) return orderReviewLocked();
           }
           return json({ ok: true });
         }),

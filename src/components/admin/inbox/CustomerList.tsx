@@ -41,7 +41,6 @@ const SUB_FILTERS: { id: InboxFilter; label: string }[] = [
   { id: "open_tickets", label: "التذاكر المفتوحة" },
   { id: "waiting_user", label: "بانتظار العميل" },
   { id: "escalated", label: "المصعّدة" },
-  { id: "pending_reviews", label: "التقييمات بحاجة إلى موافقة" },
 ];
 
 interface CustomerListProps {
@@ -56,8 +55,6 @@ interface CustomerListProps {
   searchTerm: string;
   onChangeSearchTerm: (term: string) => void;
   isLoading?: boolean;
-  /** Review submissions waiting for a decision — counted server-side, not from threads. */
-  pendingReviewCount?: number;
   /** Conversations the customer wrote in while the inbox was open. */
   fresh?: ReadonlyMap<string, number>;
   soundOn?: boolean;
@@ -92,6 +89,8 @@ function relativeTime(iso: string | undefined, now: number) {
 }
 
 function statusOf(t: Thread, order: Order | undefined) {
+  if (t.hasPendingReview)
+    return { label: "تقييم بانتظار الموافقة", tone: "text-amber-700 dark:text-amber-300" };
   if (isClosedThread(t) || order?.status === "completed")
     return { label: "مكتمل", tone: "text-emerald-700 dark:text-emerald-400" };
   if (t.mode === "WAITING_FOR_USER" || t.queueStatus === "snoozed")
@@ -254,7 +253,6 @@ export function CustomerList({
   searchTerm,
   onChangeSearchTerm,
   isLoading = false,
-  pendingReviewCount = 0,
   fresh,
   soundOn = false,
   onToggleSound,
@@ -387,11 +385,7 @@ export function CustomerList({
 
         <div className="-mx-3 flex gap-1.5 overflow-x-auto px-3 no-scrollbar">
           {SUB_FILTERS.map((f) => {
-            /*
-              The review count comes from the server, not from `threads`: a
-              submission has no conversation to be counted in.
-            */
-            const count = f.id === "pending_reviews" ? pendingReviewCount : (counts[f.id] ?? 0);
+            const count = counts[f.id] ?? 0;
             const selected = activeFilter === f.id;
             return (
               <button
@@ -419,14 +413,7 @@ export function CustomerList({
         ) : threads.length === 0 ? (
           <div className="space-y-2 p-10 text-center text-xs text-muted-foreground">
             <MessageSquare className="mx-auto size-8 text-muted-foreground/30" />
-            {activeFilter === "pending_reviews" ? (
-              <>
-                <div className="font-semibold">التقييمات تظهر في اللوحة المجاورة</div>
-                <p className="text-[11px] text-muted-foreground/70">
-                  التقييم ليس محادثة، لذلك لا يظهر في هذه القائمة.
-                </p>
-              </>
-            ) : searchTerm ? (
+            {searchTerm ? (
               <>
                 <div className="font-semibold">لا توجد محادثات مطابقة</div>
                 <p className="text-[11px] text-muted-foreground/70">

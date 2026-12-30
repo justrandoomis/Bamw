@@ -20,7 +20,6 @@ import DealsManager from "./admin/DealsManager";
 import ServicesManager from "./admin/ServicesManager";
 import ServicesDiscTradesAdminView from "./admin/services/DiscTradesAdminView";
 import TradePriceManager from "./admin/TradePriceManager";
-import ReviewsManager from "./admin/ReviewsManager";
 import MissingSquareImagesView from "./admin/MissingSquareImagesView";
 import BundlesManager from "./admin/BundlesManager";
 import { BananaManagementView } from "./admin/BananaManagementView";
@@ -104,6 +103,12 @@ const defaultMessages: any[] = [];
  */
 const ADMIN_PAGE_SIZE = 50;
 
+// Old moderation bookmarks now lead to order conversations.
+function sidebarFromUrl(params: URLSearchParams) {
+  const tab = params.get("tab");
+  return tab === "reviews" ? "messages" : tab || "dashboard";
+}
+
 export default function AdminDashboard() {
   const [activeSidebar, setActiveSidebar] = useState("dashboard");
   const [selectedChatThreadId, setSelectedChatThreadId] = useState<string | null>(null);
@@ -115,11 +120,8 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
-      const tabParam = params.get("tab");
       const threadParam = params.get("thread");
-      if (tabParam) {
-        setActiveSidebar(tabParam);
-      }
+      setActiveSidebar(sidebarFromUrl(params));
       if (threadParam) {
         setSelectedChatThreadId(threadParam);
       }
@@ -153,7 +155,7 @@ export default function AdminDashboard() {
   /* «Back» to an earlier admin screen: the address says which. */
   useAdminPopState(() => {
     const params = new URLSearchParams(window.location.search);
-    setActiveSidebar(params.get("tab") || "dashboard");
+    setActiveSidebar(sidebarFromUrl(params));
     const thread = params.get("thread");
     if (thread) setSelectedChatThreadId(thread);
     document.getElementById("admin-main")?.scrollTo({ top: 0 });
@@ -724,8 +726,6 @@ export default function AdminDashboard() {
         );
       case "missing_square_images":
         return <MissingSquareImagesView />;
-      case "reviews":
-        return <ReviewsManager />;
 
       case "game_requests":
       case "services_requests":

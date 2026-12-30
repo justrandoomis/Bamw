@@ -126,6 +126,8 @@ function countRows(table: string): number {
 beforeAll(async () => {
   const { ensureSchema } = await import("@/lib/d1.server");
   await ensureSchema();
+  const { ensureReviewsSchema } = await import("@/lib/reviews.server");
+  await ensureReviewsSchema();
   route = await import("./reviews");
 });
 
@@ -173,8 +175,67 @@ beforeEach(() => {
   viewer = { id: "usr_buyer" };
 });
 
+describe("order reviews on the product page", () => {
+  function seedGroup(status: string) {
+    seedOrder({});
+    db.raw
+      .prepare(
+        `INSERT INTO product_reviews
+          (id, product_id, user_id, order_id, rating, comment, status, review_group_id,
+           instagram_username, instagram_proof_url, approved_by, created_at)
+         VALUES ('rev_group_item', 'prd_game', 'usr_buyer', 'ord_1', 4, 'original', ?, 'group_1',
+                 'private_name', 'private_proof', ?, ?)`,
+      )
+      .run(status, status === "approved" ? "admin:usr_admin" : null, now);
+  }
+
+  it.each(["awaiting_admin", "rejected", "approved"])(
+    "keeps a %s order review intact through legacy product actions",
+    async (status) => {
+      seedGroup(status);
+      const response = await post({
+        productId: "prd_game",
+        orderId: "ord_1",
+        rating: 5,
+        comment: "replacement",
+      });
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({ error: "order_review_locked" });
+
+      const own = await (await get("?productId=prd_game")).json();
+      expect(own.myReview).toMatchObject({ order_id: "ord_1", status });
+      expect(own.reviews).toHaveLength(status === "approved" ? 1 : 0);
+
+      viewer = { id: "usr_admin", isAdmin: true };
+      for (const action of ["approve", "hide", "delete"]) {
+        const result = await handlers().PATCH({
+          request: new Request("https://banan.to/api/reviews", {
+            method: "PATCH",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ id: "rev_group_item", action }),
+          }),
+        });
+        expect(result.status).toBe(409);
+      }
+      expect(db.raw.prepare("SELECT status, comment FROM product_reviews").all()).toEqual([
+        { status, comment: "original" },
+      ]);
+      expect(countRows("coupons")).toBe(0);
+    },
+  );
+
+  it("identifies an approved order buyer without publishing their Instagram details or order", async () => {
+    seedGroup("approved");
+    viewer = undefined;
+    const result = await (await get("?productId=prd_game")).json();
+    expect(result.myReview).toBeNull();
+    expect(result.reviews).toMatchObject([{ is_buyer: true, comment: "original" }]);
+    expect(JSON.stringify(result)).not.toMatch(/private_name|private_proof|ord_1|group_1/);
+  });
+});
+
 describe("verified review publication", () => {
-  it("publishes a completed buyer review, preserves its image, and returns a usable 1,000 IQD code", async () => {
+  it("publishes a completed buyer rating and preserves its image without issuing a reward", async () => {
     seedOrder({});
     const imageUrl = "/api/files/reviews/usr_buyer/abc123.webp";
 

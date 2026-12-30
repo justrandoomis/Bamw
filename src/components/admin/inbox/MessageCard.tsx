@@ -187,6 +187,29 @@ function InnerMessageCard({
 
   // System notification message
   if (isSystem) {
+    const gift = body.type === "review_submitted" && body.status === "approved" ? body.reward : null;
+    if (gift && typeof gift === "object" && "code" in gift && typeof gift.code === "string") {
+      const expiry =
+        "expiresAt" in gift && typeof gift.expiresAt === "string" ? Date.parse(gift.expiresAt) : NaN;
+      return (
+        <div
+          data-private
+          data-clarity-mask="true"
+          data-sentry-block="true"
+          className="mx-auto max-w-md space-y-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-center text-xs"
+        >
+          <p>{body.text}</p>
+          <code dir="ltr" className="block select-all break-all text-sm font-bold">
+            {gift.code}
+          </code>
+          {Number.isFinite(expiry) && (
+            <p className="text-muted-foreground">
+              نهاية الصلاحية · {new Date(expiry).toLocaleString("ar-IQ")}
+            </p>
+          )}
+        </div>
+      );
+    }
     return (
       <div className="flex justify-center my-2.5 w-full">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-border/60 text-[11px] text-muted-foreground font-medium max-w-[90%] text-center">

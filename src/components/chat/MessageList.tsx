@@ -29,7 +29,7 @@ export interface MessageListProps {
   aside?: { after: string; node: ReactNode } | undefined;
 }
 
-const CARD_TYPES = new Set(["digital_order_card", "review_request", "account_card"]);
+const CARD_TYPES = new Set(["digital_order_card", "review_request", "review_submitted", "account_card"]);
 
 /**
  * The conversation's bubbles.
@@ -75,12 +75,21 @@ export const MessageList = memo(function MessageList({
     const decided = state.decided;
     const armed = enterRef.current.settled;
     let lastKnown = -1;
+    // Keep past decisions in the conversation, with actions only on the latest submission.
+    const latestReview = new Map<string, string>();
     messages.forEach((m, i) => {
+      if (m.type === "review_submitted" && m.payload?.["orderId"]) {
+        latestReview.set(String(m.payload["orderId"]), m.id);
+      }
       if (decided.has(bubbleKey(m))) lastKnown = i;
     });
     const days = messages.map(dayKey);
     return messages.map((msg, index) => {
       const key = bubbleKey(msg);
+      const lastReviewId =
+        msg.type === "review_request" || msg.type === "review_submitted"
+          ? latestReview.get(String(msg.payload?.["orderId"]))
+          : undefined;
       if (!decided.has(key)) decided.set(key, armed && index > lastKnown);
       const isMine = msg.sender === "user";
       const previous = messages[index - 1];
@@ -112,6 +121,7 @@ export const MessageList = memo(function MessageList({
         dayText: startsDay && msg.createdAt ? dayLabel(msg.createdAt, lang) : null,
         startsRun,
         endsRun,
+        previousReview: Boolean(lastReviewId && lastReviewId !== msg.id),
         speakerName: speaker?.name,
         speakerBot: speaker?.bot,
         enter: decided.get(key) === true,
@@ -176,6 +186,7 @@ export const MessageList = memo(function MessageList({
               currencySymbol={currencySymbol}
               card={isCard ? card : undefined}
               proofSent={proofSent}
+              previousReview={row.previousReview}
               actions={actions}
             />
             {asideKey === row.key && aside?.node}

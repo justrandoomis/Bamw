@@ -26,6 +26,7 @@ export type DisplayMessage = {
     | "account_card"
     | "digital_order_card"
     | "review_request"
+    | "review_submitted"
     | "order_completed";
   payload?: Record<string, unknown>;
   createdAt?: string;

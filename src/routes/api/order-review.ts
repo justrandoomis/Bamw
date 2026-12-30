@@ -12,6 +12,7 @@ import {
   submitOrderReviewGroup,
 } from "@/lib/reviews.server";
 import { requireUser } from "@/lib/session.server";
+import { readReviewReward } from "@/lib/review-reward.server";
 import { isUnderMaintenance } from "@/lib/maintenance";
 import type { StoreDoc } from "@/lib/types";
 
@@ -112,8 +113,15 @@ export const Route = createFileRoute("/api/order-review")({
             status?: string;
             rejection_reason?: string | null;
             created_at?: string;
+            rating: number;
+            comment: string;
+            screenshot_url: string | null;
+            instagram_proof_url: string | null;
+            instagram_username: string | null;
+            reward_limited: number;
           }>(
-            `SELECT review_group_id, status, rejection_reason, created_at
+            `SELECT review_group_id, status, rejection_reason, created_at, rating, comment,
+                    screenshot_url, instagram_proof_url, instagram_username, reward_limited
              FROM product_reviews
              WHERE order_id = ? AND user_id = ? AND review_group_id IS NOT NULL
              ORDER BY created_at DESC LIMIT 1`,
@@ -140,6 +148,20 @@ export const Route = createFileRoute("/api/order-review")({
             submission: existing?.status
               ? {
                   status: existing.status,
+                  reward:
+                    existing.status === "approved" && !existing.reward_limited
+                      ? await readReviewReward(orderId, user.id)
+                      : null,
+                  weeklyLimitReached: Boolean(existing.reward_limited),
+                  ...(existing.status === "rejected"
+                    ? {
+                        rating: existing.rating,
+                        comment: existing.comment,
+                        mediaUrl: existing.screenshot_url,
+                        instagramProofUrl: existing.instagram_proof_url,
+                        instagramUsername: existing.instagram_username,
+                      }
+                    : {}),
                   // A refusal is told to the customer; that is what makes it
                   // possible to send a better one.
                   rejectionReason:
@@ -173,6 +195,8 @@ export const Route = createFileRoute("/api/order-review")({
             comment: String(input["comment"] ?? ""),
             deliveryMediaUrl: String(input["mediaUrl"] ?? ""),
             instagramProofUrl: String(input["instagramProofUrl"] ?? ""),
+            instagramUsername:
+              typeof input["instagramUsername"] === "string" ? input["instagramUsername"] : "",
           });
 
           if (result.ok) {
@@ -182,7 +206,7 @@ export const Route = createFileRoute("/api/order-review")({
               products: result.products,
               message: isUnderMaintenance("reviewReward")
                 ? "تم إرسال تقييمك، شكراً لك. كود خصم التقييم متوقف مؤقتاً للصيانة."
-                : "تم إرسال تقييمك. بعد موافقة الإدارة يصلك كود الخصم.",
+                : "تم إرسال تقييمك للمراجعة. بعد الموافقة تصلك هدية الخصم في محادثة الطلب مرة واحدة كل ٧ أيام.",
             });
           }
 
@@ -194,6 +218,7 @@ export const Route = createFileRoute("/api/order-review")({
             media_required: "أرفق صورة أو مقطعاً لتسليم المنتجات",
             invalid_media: "الملف المرفق غير صالح",
             proof_required: "أرفق صورة تعليقك على منشور الإنستغرام",
+            invalid_instagram_username: "أدخل اسم حسابك على إنستغرام بشكل صحيح",
             invalid_proof: "صورة إثبات التعليق غير صالحة",
             already_submitted: "لديك تقييم لهذا الطلب قيد المراجعة أو تمت الموافقة عليه",
             no_products: "لا توجد منتجات في هذا الطلب",

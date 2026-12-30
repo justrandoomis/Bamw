@@ -25,8 +25,7 @@ const EMPTY: Saved = { url: "", stepOne: "", stepTwo: "" };
  * settings object, so a field there is erased by the next unrelated save from
  * any admin screen that round-trips settings.
  *
- * It sits inside the reviews screen, so it saves with its own button rather
- * than a page-wide SaveBar.
+ * This section saves independently of the store settings form.
  */
 export default function ReviewPromptSettings() {
   const [saved, setSaved] = useState<Saved>(EMPTY);
@@ -90,7 +89,7 @@ export default function ReviewPromptSettings() {
   return (
     <Panel
       title="منشور التقييم على إنستغرام"
-      description="الخطوة الثانية في نافذة التقييم تفتح هذا الرابط، والزبون يرفق صورة تعليقه عليه."
+      description="يفتح الزبون هذا الرابط ويرفق صورة تعليقه واسم حسابه. راجع التقييم في محادثة الطلب."
       footer={
         loading ? undefined : (
           <div className="flex items-center justify-end gap-2">
@@ -144,7 +143,7 @@ export default function ReviewPromptSettings() {
               onChange={(event) =>
                 setDraft({ ...draft, stepTwo: event.target.value.slice(0, 200) })
               }
-              placeholder="علّق على منشور الإنستغرام المثبّت، ثم أرفق صورة تعليقك."
+              placeholder="علّق على المنشور المثبّت، ثم أرفق صورة تعليقك واكتب اسم حسابك."
             />
           </Field>
         </div>
