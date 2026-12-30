@@ -155,6 +155,16 @@ it("sends one escaped team reply via Telegram first", async () => {
   expect(pushToMember).not.toHaveBeenCalled();
   expect(sendEmail).not.toHaveBeenCalled();
 });
+it("sets a parse mode, so the emphasis is not printed as asterisks", async () => {
+  const e = event();
+  await notify.sendCopy(e.type, e.userId, notificationCopy(e));
+  expect(sendTelegramMessage).toHaveBeenCalledOnce();
+  const [, text, options] = sendTelegramMessage.mock.calls[0]!;
+  expect(options).toMatchObject({ parse_mode: "HTML" });
+  expect(text).toMatch(/<b>.+<\/b>/);
+  expect(text).not.toContain("*");
+});
+
 it("gives the member an order action and a copyable number without URL previews", async () => {
   const copy = notificationCopy({
     type: "order_completed",

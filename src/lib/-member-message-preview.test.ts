@@ -107,15 +107,7 @@ describe("the send itself", () => {
     expect(notify).toContain("memberMessagePreview(");
   });
 
-  it("sets a parse mode, so the emphasis is not printed as asterisks", () => {
-    /*
-      It used Markdown `*bold*` with no parse_mode, and `looksLikeHtml` only
-      matches HTML tags, so it never set one — the member saw the asterisks.
-    */
-    expect(block).toContain('parse_mode: "HTML"');
-    expect(block).not.toMatch(/\*رسالة جديدة/);
-  });
-
+  // The actual send options are asserted in -a-reply-reaches-the-member-where-they-asked.test.ts.
   it("escapes the thread subject, which a customer chose", () => {
     expect(block).toContain("escapeHtml(copy.title)");
     expect(block).toContain("copy.lines.map((line) => escapeHtml(line))");
